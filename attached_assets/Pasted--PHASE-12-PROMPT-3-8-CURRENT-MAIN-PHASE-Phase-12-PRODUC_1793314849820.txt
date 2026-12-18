@@ -1,0 +1,5716 @@
+ننتقل الآن مباشرة إلى:
+
+PHASE 12 — PROMPT 3/~8
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+COMPLETED:
+Prompt 1/~8 — Production Infrastructure Inventory + Master Architecture Reconciliation + Local→Production Gap Analysis
+Prompt 2/~8 — Production Database + Supabase PostgreSQL + Migration Safety + Pooling + SSL + RLS + Backup / Restore
+
+CURRENT:
+Prompt 3/~8 — PRODUCTION STORAGE + PRIVATE SUPABASE STORAGE + SIGNED URLS + UPLOAD / DOWNLOAD + RETENTION + SECURITY
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+5 Prompts داخل Phase 12.
+
+المتبقي:
+
+Prompt 4/~8
+PRODUCTION AUTH
++
+SUPABASE AUTH PROVIDER
++
+GOOGLE / APPLE / EMAIL
++
+JWT VALIDATION
++
+AUTH SUBJECT ↔ APP USER
++
+COOKIE / CSRF
++
+NATIVE CALLBACKS
+
+Prompt 5/~8
+PRODUCTION REALTIME
++
+NOTIFICATIONS
++
+PUSH ONLY IF SOURCE-BACKED
++
+DELIVERY INFRASTRUCTURE
++
+SEMANTIC INVALIDATION
+
+Prompt 6/~8
+PRODUCTION DEPLOYMENT
++
+WEB
++
+API
++
+DOMAINS
++
+TLS
++
+CORS
++
+CSP
++
+SECRETS
++
+HEALTH CHECKS
++
+OBSERVABILITY
+
+Prompt 7/~8
+PRODUCTION SECURITY
++
+OPERATIONS
++
+BACKUPS
++
+ROLLBACK
++
+LOAD
++
+PERFORMANCE
++
+COST
++
+FAILURE MODES
+
+Prompt 8/~8
+FINAL PHASE-12 INTEGRATED CLOSURE
+
+
+IMPORTANT:
+
+Continue only if Phase 12 Prompt 2 returned:
+
+READY FOR PHASE 12 PROMPT 3
+
+If Prompt 2 returned:
+
+NOT READY FOR PHASE 12 PROMPT 3
+
+then STOP and resolve those database blockers first.
+
+This Prompt is focused ONLY on the Production Storage layer.
+
+Do NOT:
+
+- switch Auth provider yet,
+- configure Realtime yet,
+- configure Push yet,
+- deploy Web/API production yet,
+- change DNS,
+- configure production OAuth,
+- add CDN unless source-backed,
+- expose private files publicly,
+- put Supabase service-role credentials into Web/Native,
+- bypass Fastify file authorization,
+- redesign domain attachment semantics,
+- create a second file metadata model,
+- replace canonical DB file metadata with provider metadata,
+- invent public bucket architecture,
+- invent direct-browser uploads if current architecture does not require them,
+- migrate user data blindly,
+- rewrite unrelated file UX.
+
+The target remains:
+
+CLIENT
+→ FASTIFY AUTHORIZATION
+→ STORAGE SERVICE
+→ PRIVATE SUPABASE STORAGE
+
+and:
+
+DATABASE FILE METADATA
+remains canonical application metadata.
+
+
+أهم قاعدة:
+
+SUPABASE STORAGE
+≠
+PUBLIC FILE HOSTING
+
+
+كل الملفات الخاصة مثل:
+
+assignment attachments
+student submissions
+support attachments
+private report exports
+academic documents
+
+يجب أن تبقى:
+
+PRIVATE
+
+
+وأيضًا:
+
+OBJECT EXISTS
+≠
+USER MAY DOWNLOAD IT
+
+
+الترتيب الصحيح:
+
+REQUEST
+→ AUTH
+→ TENANT / PERSONA
+→ RESOURCE AUTHORIZATION
+→ FILE METADATA AUTHORIZATION
+→ STORAGE ACCESS
+
+
+وأيضًا:
+
+SIGNED URL
+≠
+AUTHORIZATION
+
+
+الـsigned URL يأتي:
+
+بعد authorization
+
+وليس قبله.
+
+
+وأيضًا:
+
+SIGNED URL
+يجب أن يكون:
+
+SHORT-LIVED
++
+NOT PERMANENTLY STORED
++
+NOT LOGGED
++
+NOT REUSED AS CANONICAL FILE ID
+
+
+وأيضًا:
+
+SUPABASE SERVICE ROLE
+يبقى:
+
+SERVER-ONLY
+
+ولا يجوز أبدًا أن يظهر داخل:
+
+Vite
+React
+Capacitor
+localStorage
+Preferences
+browser bundle
+native bundle.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 3 OF APPROXIMATELY 8
+
+PRODUCTION STORAGE
++
+SUPABASE STORAGE
++
+MASTER ARCHITECTURE STORAGE RECONCILIATION
++
+PROMPT-1 STORAGE TARGET REUSE
++
+PROMPT-2 DATABASE METADATA REUSE
++
+LOCAL STORAGE PROVIDER
++
+PRODUCTION STORAGE PROVIDER
++
+PROVIDER-NEUTRAL INTERFACE
++
+PRIVATE BUCKETS
++
+NO PUBLIC BUCKET SHORTCUT
++
+SERVER-SIDE AUTHORIZATION
++
+FILE METADATA
++
+OBJECT KEYS
++
+UPLOADS
++
+DOWNLOADS
++
+SIGNED URLS
++
+SHORT-LIVED ACCESS
++
+NO PERMANENT SIGNED URL STORAGE
++
+STREAMING
++
+RANGE REQUESTS WHERE SOURCE-BACKED
++
+LARGE FILES
++
+MIME
++
+MAGIC-BYTE / CONTENT VALIDATION WHERE ACTUAL
++
+FILE EXTENSIONS
++
+SIZE LIMITS
++
+CORS
++
+CACHE HEADERS
++
+CONTENT-DISPOSITION
++
+FILENAME SAFETY
++
+UNICODE
++
+BIDI
++
+PATH TRAVERSAL
++
+CRLF
++
+OBJECT OVERWRITE SAFETY
++
+COLLISION SAFETY
++
+TENANT ISOLATION
++
+USER A → USER B
++
+TENANT A → TENANT B
++
+STUDENT PEER PRIVACY
++
+TEACHER OFFERING SCOPE
++
+TENANT ADMIN BOUNDARY
++
+PLATFORM ADMIN BOUNDARY
++
+ASSIGNMENT ATTACHMENTS
++
+SUBMISSION ATTACHMENTS
++
+SUPPORT ATTACHMENTS
++
+REPORT EXPORTS
++
+BRANDING ASSETS
++
+ACADEMIC CONTENT IF ACTUAL
++
+TEMPORARY FILES
++
+RETENTION
++
+EXPIRATION
++
+ORPHAN CLEANUP
++
+DELETE SEMANTICS
++
+SOFT DELETE / HARD DELETE SOURCE-BACKED
++
+BACKUP / RECOVERY
++
+PROVIDER OUTAGE
++
+LOCAL DEVELOPMENT
++
+TEST PROVIDER
++
+NO CLIENT SERVICE ROLE
++
+NO DIRECT CLIENT PRIVATE STORAGE AUTHORITY
++
+NO PUBLIC STORAGE MIGRATION
++
+NO AUTH SWITCH
++
+NO REALTIME SWITCH
++
+NO PUSH SWITCH
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+PHASE 12:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+
+CURRENT:
+Prompt 3 — PRODUCTION STORAGE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+3 of approximately 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+2 / ~8
+
+PHASE 12 REMAINING AFTER SUCCESS:
+~5 / ~8
+
+Do not begin Prompt 4 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Implement and verify the source-backed Production Storage architecture using private Supabase Storage while preserving the current local provider, database metadata model, Fastify authorization boundary, and native/Web file flows.
+
+By the end of this Prompt:
+
+1. current storage abstraction must be source-reconciled.
+2. local storage must continue to work.
+3. production storage target must be explicit.
+4. Supabase Storage provider must integrate behind the existing storage abstraction.
+5. private objects must remain private.
+6. bucket architecture must be source-backed and minimal.
+7. client must never receive service-role credentials.
+8. authorization must occur before object access.
+9. storage object keys must not be authorization.
+10. file metadata in DB remains canonical.
+11. signed URLs, if used, must be short-lived.
+12. signed URLs must not be persisted as canonical metadata.
+13. signed URLs must not be logged.
+14. cross-user file access must remain blocked.
+15. cross-Tenant file access must remain blocked.
+16. Student peer attachments must remain blocked.
+17. Teacher cross-Offering access must remain blocked.
+18. Platform Admin must not gain academic file access implicitly.
+19. upload validation must remain server-side authoritative.
+20. MIME and extension spoofing must be handled safely.
+21. unsafe filenames must not control object keys.
+22. object overwrite/collision must be safe.
+23. delete semantics must preserve domain integrity.
+24. temporary exports/files must have explicit retention behavior.
+25. local development must not require Supabase.
+26. test environments must remain deterministic.
+27. provider outage must fail safely.
+28. no production auth/realtime/push scope should be introduced.
+29. no unnecessary direct-client upload path should be invented.
+30. source-backed large-file behavior must remain supported.
+
+
+================================================================
+ABSOLUTE RULE 1 — FILE AUTHORIZATION IS SERVER-SIDE
+================================================================
+
+Never:
+
+client has object key
+→ direct access assumed authorized.
+
+Always:
+
+Fastify resource authorization
+→ storage operation.
+
+
+================================================================
+ABSOLUTE RULE 2 — PRIVATE BUCKETS ONLY FOR PRIVATE ACADEMIC DATA
+================================================================
+
+Do not solve delivery by making bucket/object public.
+
+
+================================================================
+ABSOLUTE RULE 3 — DB METADATA REMAINS CANONICAL
+================================================================
+
+Provider object metadata is not the application source of truth for:
+
+ownership
+tenant
+assignment relation
+submission relation
+support relation
+report relation
+visibility.
+
+
+================================================================
+ABSOLUTE RULE 4 — OBJECT KEY IS NOT A SECURITY BOUNDARY
+================================================================
+
+Even an unguessable object key must still require application authorization.
+
+
+================================================================
+ABSOLUTE RULE 5 — SIGNED URL IS TEMPORARY DELIVERY
+================================================================
+
+Signed URL:
+
+- short expiry,
+- generated after auth,
+- not permanent DB value,
+- not user identity,
+- not reusable business identifier.
+
+
+================================================================
+ABSOLUTE RULE 6 — SERVICE ROLE IS SERVER-ONLY
+================================================================
+
+No service-role key in:
+
+VITE_*
+React source
+Capacitor bundle
+mobile Preferences
+frontend env
+client logs.
+
+
+================================================================
+ABSOLUTE RULE 7 — NO DIRECT CLIENT STORAGE BY DEFAULT
+================================================================
+
+If current architecture uses:
+
+client → Fastify → storage
+
+keep it.
+
+Do not introduce:
+
+client → Supabase Storage directly
+
+unless Master Architecture/current source explicitly requires presigned/direct upload.
+
+
+================================================================
+ABSOLUTE RULE 8 — LOCAL PROVIDER REMAINS
+================================================================
+
+Developers and tests must continue to work without production cloud credentials.
+
+
+================================================================
+ABSOLUTE RULE 9 — FILE NAME != OBJECT KEY
+================================================================
+
+User filename must not directly become full storage path.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO CROSS-CONTEXT LATE FILE RESULT
+================================================================
+
+If context changes:
+
+User A→B
+Tenant A→B
+Offering A→B
+route A→B
+
+a late upload/download result must not appear as current-context data incorrectly.
+
+
+================================================================
+PART A — RELOAD PROMPT-1 STORAGE DECISION
+================================================================
+
+1. Read actual Prompt-1 storage target.
+
+2. Confirm current local provider.
+
+3. production target.
+
+4. bucket expectations.
+
+5. direct-vs-proxy architecture.
+
+6. service-role/public-key implications.
+
+7. current file-size limits.
+
+8. source-backed retention requirements.
+
+9. current storage abstraction gaps.
+
+
+================================================================
+PART B — RELOAD PROMPT-2 DATABASE FILE METADATA
+================================================================
+
+Inspect actual file-related DB entities.
+
+Determine:
+
+10. file ID.
+
+11. tenant linkage.
+
+12. owner/uploader linkage.
+
+13. resource relation.
+
+14. object key/path.
+
+15. original filename.
+
+16. MIME.
+
+17. size.
+
+18. checksum actual/N/A.
+
+19. status.
+
+20. timestamps.
+
+21. deletion state.
+
+Do not duplicate metadata model.
+
+
+================================================================
+PART C — MASTER ARCHITECTURE STORAGE REQUIREMENTS
+================================================================
+
+Search source for:
+
+22. storage.
+
+23. Supabase Storage.
+
+24. private storage.
+
+25. signed URL.
+
+26. files.
+
+27. uploads.
+
+28. downloads.
+
+29. attachment.
+
+30. reports.
+
+31. exports.
+
+32. retention.
+
+33. limits.
+
+34. MIME.
+
+35. local development.
+
+36. security.
+
+37. tenant.
+
+38. native file flow.
+
+
+================================================================
+PART D — REPOSITORY STORAGE INVENTORY
+================================================================
+
+Inspect:
+
+39. storage interface.
+
+40. local storage provider.
+
+41. upload service.
+
+42. download service.
+
+43. metadata service.
+
+44. authorization checks.
+
+45. signed URL interface actual/N/A.
+
+46. cleanup service.
+
+47. file routes.
+
+48. attachment routes.
+
+49. export artifact routes.
+
+50. native file adapters.
+
+51. Web file utilities.
+
+52. MIME helpers.
+
+53. filename helpers.
+
+54. upload limits.
+
+55. CORS/security config.
+
+
+================================================================
+PART E — PROVIDER-NEUTRAL STORAGE INTERFACE
+================================================================
+
+The application-facing storage interface should expose only source-backed operations such as:
+
+56. put/upload.
+
+57. get/stream.
+
+58. delete.
+
+59. exists/head only if needed.
+
+60. signed read URL only if architecture requires.
+
+61. signed upload URL only if source-backed.
+
+62. metadata retrieval if needed.
+
+Do not expose provider-specific bucket internals throughout domain code.
+
+
+================================================================
+PART F — STORAGE PROVIDER SELECTION
+================================================================
+
+Use explicit server-side configuration.
+
+Conceptually:
+
+STORAGE_PROVIDER=local
+STORAGE_PROVIDER=supabase
+
+only if repository pattern needs this.
+
+Do not silently switch based on presence of env vars.
+
+
+================================================================
+PART G — LOCAL MODE
+================================================================
+
+Local:
+local filesystem/provider remains canonical development implementation.
+
+
+================================================================
+PART H — TEST MODE
+================================================================
+
+Use deterministic isolated local/fake provider.
+
+Never production bucket.
+
+
+================================================================
+PART I — PRODUCTION MODE
+================================================================
+
+Production:
+source-backed Supabase Storage provider required.
+
+Missing required config:
+FAIL CLOSED.
+
+Do not silently fall back to local filesystem in production.
+
+
+================================================================
+PART J — SUPABASE STORAGE SDK / API
+================================================================
+
+Use maintained server-side provider integration compatible with current stack.
+
+Do not install giant unrelated SDK surface if minimal official package/API is enough.
+
+If current Supabase package already exists:
+reuse appropriately.
+
+
+================================================================
+PART K — SERVICE-ROLE CREDENTIAL
+================================================================
+
+If server provider requires elevated storage credential:
+
+server runtime only.
+
+Never expose client-side.
+
+
+================================================================
+PART L — PUBLIC SUPABASE KEY
+================================================================
+
+Do not add public anon/publishable key merely for server storage if not needed.
+
+Prompt 4/5 may require public config later for Auth/Realtime.
+
+
+================================================================
+PART M — SUPABASE URL
+================================================================
+
+Server provider may require public project URL.
+
+It is not secret by itself, but do not confuse with service-role credential.
+
+
+================================================================
+PART N — ENV CONTRACT
+================================================================
+
+Add/reuse only actual variables.
+
+Possible categories:
+
+SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
+SUPABASE_STORAGE_BUCKET
+
+but follow repository naming.
+
+Do not invent multiple synonyms.
+
+
+================================================================
+PART O — PRODUCTION STORAGE CONFIG FAIL-CLOSED
+================================================================
+
+If production provider selected but config missing:
+startup/config validation fails.
+
+No local fallback.
+
+
+================================================================
+PART P — ENV ERROR REDACTION
+================================================================
+
+Never print credential value.
+
+
+================================================================
+PART Q — BUCKET ARCHITECTURE
+================================================================
+
+Determine source-backed number of buckets.
+
+Prefer minimal.
+
+Possible patterns:
+
+single private app-files bucket
+or
+separate private buckets for distinct retention/security categories
+
+but do not invent complexity.
+
+
+================================================================
+PART R — NO BUCKET-PER-TENANT BY DEFAULT
+================================================================
+
+Do not create one bucket per tenant unless architecture explicitly requires.
+
+Tenant isolation is application metadata + authorization + object key structure, not necessarily bucket explosion.
+
+
+================================================================
+PART S — BUCKET PRIVACY
+================================================================
+
+Protected bucket:
+private.
+
+
+================================================================
+PART T — PUBLIC BRANDING ASSETS
+================================================================
+
+If branding/logo assets are intentionally public and source says so:
+classify separately.
+
+Do not make entire academic storage public because some assets are public.
+
+
+================================================================
+PART U — BUCKET POLICIES
+================================================================
+
+Server-side service account may access bucket operationally.
+
+Application authorization happens in Fastify.
+
+Do not write broad anon policies.
+
+
+================================================================
+PART V — STORAGE RLS / PROVIDER POLICIES
+================================================================
+
+If Supabase Storage uses `storage.objects` RLS:
+understand whether server-side service-role bypass is used.
+
+Do not rely on storage RLS as sole end-user authorization if Fastify is canonical.
+
+Defense-in-depth only where actual architecture supports.
+
+
+================================================================
+PART W — CLIENT DIRECT ACCESS POLICY
+================================================================
+
+If no direct client storage:
+no end-user storage RLS path needed for normal access.
+
+Do not add broad client policies.
+
+
+================================================================
+PART X — OBJECT KEY ARCHITECTURE
+================================================================
+
+Server-generated.
+
+Use opaque/stable structure.
+
+Examples conceptually:
+
+tenant/<tenant-id>/<category>/<resource-id>/<uuid>
+
+but follow existing key semantics.
+
+Do not put:
+
+email
+student name
+support message title
+raw filename
+
+into security-sensitive path unnecessarily.
+
+
+================================================================
+PART Y — OBJECT KEY NORMALIZATION
+================================================================
+
+Avoid:
+
+`../`
+`\`
+leading slash confusion
+NUL-like characters
+control characters.
+
+Server generates keys, not user.
+
+
+================================================================
+PART Z — ORIGINAL FILENAME
+================================================================
+
+Store separately as metadata for display/download.
+
+Sanitize for headers/UI.
+
+
+================================================================
+PART AA — COLLISION SAFETY
+================================================================
+
+Two files named:
+
+assignment.pdf
+
+must not overwrite each other accidentally.
+
+Use generated storage identity.
+
+
+================================================================
+PART AB — OBJECT OVERWRITE
+================================================================
+
+Default:
+new upload should not overwrite arbitrary existing object unless source explicitly defines version replacement.
+
+If replacement exists:
+authorize and handle atomically/safely.
+
+
+================================================================
+PART AC — FILE VERSIONING
+================================================================
+
+Do not invent version-history system unless source has it.
+
+
+================================================================
+PART AD — FILE IDENTITY
+================================================================
+
+Application file ID remains DB record ID.
+
+Object key remains provider locator.
+
+Signed URL remains delivery capability.
+
+
+================================================================
+PART AE — UPLOAD PIPELINE
+================================================================
+
+Canonical:
+
+request
+→ auth
+→ resource authorization
+→ validate declared metadata
+→ receive/stream file
+→ validate actual constraints
+→ generate object key
+→ upload private object
+→ persist/update canonical metadata transactionally/safely
+→ return safe DTO.
+
+
+================================================================
+PART AF — DB/STORAGE CONSISTENCY
+================================================================
+
+Storage and DB are separate systems.
+
+Handle failure order safely.
+
+Do not assume distributed transaction.
+
+
+================================================================
+PART AG — UPLOAD STORAGE SUCCEEDS / DB FAILS
+================================================================
+
+Potential orphan object.
+
+Must detect/cleanup safely.
+
+
+================================================================
+PART AH — DB RECORD CREATED / STORAGE FAILS
+================================================================
+
+Do not leave metadata claiming ready file if object missing.
+
+Use actual current status/transaction pattern.
+
+
+================================================================
+PART AI — UPLOAD STATUS
+================================================================
+
+If current metadata has state:
+reuse.
+
+Do not invent elaborate state machine unless necessary.
+
+
+================================================================
+PART AJ — ORPHAN CLEANUP
+================================================================
+
+Implement/source-back minimal cleanup policy for failed uploads.
+
+Could be immediate best-effort + later maintenance reconciliation.
+
+Do not create cloud worker/cron unless source requires.
+
+
+================================================================
+PART AK — RETRY AFTER UNCERTAIN UPLOAD
+================================================================
+
+Do not blindly duplicate.
+
+Use canonical metadata/object state to reconcile.
+
+
+================================================================
+PART AL — IDEMPOTENCY
+================================================================
+
+If existing upload operation supports idempotency:
+preserve.
+
+Do not add complex global idempotency framework without need.
+
+
+================================================================
+PART AM — FILE SIZE LIMIT
+================================================================
+
+Use actual product/source limit.
+
+Ensure consistency across:
+
+frontend guidance
+Fastify multipart/body limits
+storage provider
+production proxy later.
+
+Do not silently reduce.
+
+
+================================================================
+PART AN — SERVER AUTHORITY ON SIZE
+================================================================
+
+Client-reported size is advisory.
+
+Server counts/validates actual bytes where architecture allows.
+
+
+================================================================
+PART AO — MIME VALIDATION
+================================================================
+
+Do not trust `Content-Type` alone.
+
+
+================================================================
+PART AP — EXTENSION VALIDATION
+================================================================
+
+Do not trust extension alone.
+
+
+================================================================
+PART AQ — MAGIC BYTES
+================================================================
+
+Use if current/source security requires and reasonable.
+
+Do not add massive malware/file inspection subsystem unless source-backed.
+
+
+================================================================
+PART AR — FILE CATEGORY ALLOWLIST
+================================================================
+
+Resource-specific allowed types.
+
+For example:
+PDF-only where source says PDF-only.
+
+Do not use one broad allowlist for every feature.
+
+
+================================================================
+PART AS — PDF VALIDATION
+================================================================
+
+If feature is PDF-only:
+verify actual file structure/signature sufficiently for current security policy.
+
+Do not trust `.pdf` filename alone.
+
+
+================================================================
+PART AT — IMAGE UPLOADS
+================================================================
+
+Only where source-backed.
+
+Validate allowed image types.
+
+
+================================================================
+PART AU — OFFICE DOCUMENTS
+================================================================
+
+Only if actual product allows.
+
+Do not enable casually.
+
+
+================================================================
+PART AV — EXECUTABLE FILES
+================================================================
+
+Reject for ordinary academic attachments unless source explicitly permits.
+
+
+================================================================
+PART AW — HTML / SVG
+================================================================
+
+Treat carefully because active content can create XSS.
+
+Do not render untrusted HTML/SVG inline by default.
+
+
+================================================================
+PART AX — CONTENT-DISPOSITION
+================================================================
+
+Private downloads should use safe filename handling.
+
+Inline vs attachment must be source-backed/type-safe.
+
+
+================================================================
+PART AY — FILENAME HEADER SAFETY
+================================================================
+
+Prevent:
+
+CRLF
+quote breaking
+header injection.
+
+Use standard filename encoding.
+
+
+================================================================
+PART AZ — UNICODE FILENAMES
+================================================================
+
+Arabic filenames must roundtrip safely.
+
+No object-key dependence.
+
+
+================================================================
+PART BA — BIDI FILENAMES
+================================================================
+
+Display safely.
+
+Preserve raw canonical filename where appropriate.
+
+Do not let bidi control affect security decisions.
+
+
+================================================================
+PART BB — PATH TRAVERSAL
+================================================================
+
+User filename never becomes filesystem/storage path directly.
+
+Test:
+
+../
+..\
+encoded traversal
+Unicode lookalikes.
+
+Blocked/neutralized.
+
+
+================================================================
+PART BC — DOWNLOAD PIPELINE
+================================================================
+
+Canonical:
+
+file ID/resource ID
+→ auth
+→ metadata fetch
+→ tenant/persona/resource authorization
+→ storage provider access
+→ stream or signed URL
+→ safe response.
+
+
+================================================================
+PART BD — DOWNLOAD BY OBJECT KEY
+================================================================
+
+Avoid public endpoint:
+
+GET /files?key=...
+
+where key itself is authority.
+
+If internal object key lookup exists:
+must still authorize canonical metadata.
+
+
+================================================================
+PART BE — STUDENT FILE ACCESS
+================================================================
+
+Student gets only own/eligible files.
+
+No peer submission access.
+
+
+================================================================
+PART BF — TEACHER FILE ACCESS
+================================================================
+
+Only managed resources/Offerings.
+
+
+================================================================
+PART BG — TENANT ADMIN FILE ACCESS
+================================================================
+
+Own Tenant according to exact role/resource policy.
+
+
+================================================================
+PART BH — PLATFORM ADMIN
+================================================================
+
+No automatic tenant academic file access.
+
+
+================================================================
+PART BI — SUPPORT FILE PRIVACY
+================================================================
+
+Requester cannot access internal-only staff attachment if source has that distinction.
+
+
+================================================================
+PART BJ — REPORT EXPORT PRIVACY
+================================================================
+
+Export file requires same authorization as report/source.
+
+Format/file possession cannot elevate access.
+
+
+================================================================
+PART BK — ASSIGNMENT ATTACHMENTS
+================================================================
+
+Published/draft visibility source-backed.
+
+
+================================================================
+PART BL — SUBMISSION ATTACHMENTS
+================================================================
+
+Student own.
+Teacher authorized.
+Peer blocked.
+
+
+================================================================
+PART BM — ASSESSMENT FILES
+================================================================
+
+If actual:
+release/attempt visibility exact.
+
+No answer-key leak.
+
+
+================================================================
+PART BN — GRADE FILES
+================================================================
+
+If actual:
+released visibility.
+
+
+================================================================
+PART BO — ACADEMIC CONTENT
+================================================================
+
+If platform stores generic public/student content:
+apply canonical resource availability rules.
+
+
+================================================================
+PART BP — SIGNED URL DECISION
+================================================================
+
+Determine whether signed URLs are actually needed.
+
+If API streaming suffices and current architecture chooses it:
+do not force signed URLs.
+
+
+================================================================
+PART BQ — SIGNED READ URL
+================================================================
+
+If used:
+generate server-side only after authorization.
+
+
+================================================================
+PART BR — SIGNED URL EXPIRY
+================================================================
+
+Short-lived.
+
+Use source-backed reasonable duration.
+
+Do not hardcode huge lifetime.
+
+
+================================================================
+PART BS — SIGNED URL STORAGE
+================================================================
+
+Never persist signed URL as canonical DB field.
+
+
+================================================================
+PART BT — SIGNED URL LOGGING
+================================================================
+
+0.
+
+
+================================================================
+PART BU — SIGNED URL CACHE
+================================================================
+
+Do not keep beyond usefulness in:
+
+localStorage
+sessionStorage
+IndexedDB
+Preferences.
+
+
+================================================================
+PART BV — SIGNED URL RESPONSE
+================================================================
+
+Return only to authorized caller.
+
+No broad shared cache.
+
+
+================================================================
+PART BW — SIGNED URL USER A→B
+================================================================
+
+If User A obtains URL then logs out:
+the URL may remain valid until short expiry because it is a capability.
+
+Security therefore depends on short lifetime + authorization before issuance.
+
+Do not pretend logout can revoke all already-issued provider URLs unless architecture supports it.
+
+
+================================================================
+PART BX — SIGNED URL REVOCATION LIMIT
+================================================================
+
+Document honestly.
+
+Do not claim instant revocation unless provider supports.
+
+
+================================================================
+PART BY — SIGNED UPLOAD URL
+================================================================
+
+Do not implement unless source explicitly requires direct upload.
+
+If direct upload is needed:
+authorization + bounded key + size/type constraints + finalization verification are mandatory.
+
+
+================================================================
+PART BZ — DIRECT CLIENT UPLOAD SECURITY
+================================================================
+
+If source-backed direct upload:
+
+client cannot choose arbitrary bucket/key.
+server issues constrained signed upload.
+server later verifies object before marking metadata ready.
+
+Otherwise N/A.
+
+
+================================================================
+PART CA — API STREAMING
+================================================================
+
+If current download path streams through API:
+preserve.
+
+Avoid loading entire large file into memory.
+
+
+================================================================
+PART CB — STREAM ERROR
+================================================================
+
+Handle provider stream failure safely.
+
+No partial success status after headers if avoidable; use current framework semantics.
+
+
+================================================================
+PART CC — LARGE FILE MEMORY
+================================================================
+
+Audit upload/download path for full buffering.
+
+If product allows large files:
+streaming/source-backed provider path preferred.
+
+Do not rewrite everything if current max is small and source supports current approach.
+
+
+================================================================
+PART CD — RANGE REQUESTS
+================================================================
+
+Only if required for:
+
+large PDFs
+media
+viewer
+
+and current architecture/source requires range support.
+
+Do not implement speculatively.
+
+
+================================================================
+PART CE — CONTENT LENGTH
+================================================================
+
+Set when known/safe.
+
+
+================================================================
+PART CF — ETAG / LAST-MODIFIED
+================================================================
+
+Use only if current provider/API caching architecture supports.
+
+Private authorization still required.
+
+
+================================================================
+PART CG — PRIVATE CACHE CONTROL
+================================================================
+
+For sensitive downloads:
+avoid shared/public caching.
+
+Use appropriate private/no-store semantics according to delivery strategy.
+
+
+================================================================
+PART CH — REPORT EXPORT CACHE
+================================================================
+
+Private.
+
+
+================================================================
+PART CI — PUBLIC BRANDING CACHE
+================================================================
+
+If source-backed public branding:
+may use public caching.
+
+Do not mix with private academic bucket.
+
+
+================================================================
+PART CJ — CORS
+================================================================
+
+If clients never call Supabase Storage directly:
+bucket/storage CORS need not be broad.
+
+API CORS remains Prompt 6.
+
+Do not open Storage to all origins.
+
+
+================================================================
+PART CK — DIRECT STORAGE CORS
+================================================================
+
+Only if source-backed direct client flow.
+
+Exact production origin(s), not wildcard.
+
+
+================================================================
+PART CL — NATIVE STORAGE CORS
+================================================================
+
+If Native client does not call provider directly:
+N/A.
+
+Do not broaden for Capacitor unnecessarily.
+
+
+================================================================
+PART CM — STORAGE HOST CSP
+================================================================
+
+If browser renders signed URLs:
+Prompt 6 CSP may need provider host.
+
+Record exact requirement, no wildcard.
+
+
+================================================================
+PART CN — STORAGE SECURITY HEADERS
+================================================================
+
+API responses should set safe content headers.
+
+Do not rely on object metadata alone.
+
+
+================================================================
+PART CO — INLINE PDF
+================================================================
+
+If source allows in-app PDF viewing:
+correct `Content-Type`.
+
+Authorization before delivery.
+
+Potential signed URL/stream strategy must work with viewer.
+
+
+================================================================
+PART CP — PDF RANGE
+================================================================
+
+If viewer requires range and source architecture expects it:
+verify provider/API compatibility.
+
+
+================================================================
+PART CQ — NATIVE FILE DOWNLOAD
+================================================================
+
+Reuse Phase-11 Prompt-5 native flow.
+
+Authorized API/storage result only.
+
+
+================================================================
+PART CR — NATIVE TEMP FILE
+================================================================
+
+Provider migration must not expose storage key/raw credentials to Native file adapter.
+
+
+================================================================
+PART CS — SHARE SHEET
+================================================================
+
+Only after authorized temporary file download.
+
+
+================================================================
+PART CT — SAVE FILE
+================================================================
+
+If source-backed:
+same.
+
+
+================================================================
+PART CU — WEB DOWNLOAD
+================================================================
+
+Preserve browser behavior.
+
+
+================================================================
+PART CV — FILE PREVIEW
+================================================================
+
+No permanent public URL.
+
+Use authorized stream/blob/short-lived signed URL.
+
+
+================================================================
+PART CW — IMAGE PREVIEW
+================================================================
+
+Same.
+
+
+================================================================
+PART CX — THUMBNAILS
+================================================================
+
+Do not add thumbnail pipeline unless source already has it.
+
+
+================================================================
+PART CY — VIRUS / MALWARE SCANNING
+================================================================
+
+Do not invent enterprise malware scanner unless Master Architecture requires.
+
+If current product accepts risky office/executable formats:
+flag production security consideration for Prompt 7.
+
+Do not claim malware scanning exists.
+
+
+================================================================
+PART CZ — STORAGE OBJECT ENCRYPTION
+================================================================
+
+Managed provider encryption at rest actual.
+
+Do not invent custom crypto.
+
+Do not claim provider setting if unverified.
+
+
+================================================================
+PART DA — TRANSPORT ENCRYPTION
+================================================================
+
+HTTPS.
+
+
+================================================================
+PART DB — OBJECT KEY PRIVACY
+================================================================
+
+Avoid user PII in key names.
+
+If current keys include PII:
+consider source-compatible migration only if security/privacy warrants.
+
+Do not rename existing data blindly.
+
+
+================================================================
+PART DC — MULTI-TENANT KEY PREFIX
+================================================================
+
+Tenant prefix may help organization but is not authorization.
+
+Still require DB/resource checks.
+
+
+================================================================
+PART DD — PROVIDER LIST OPERATIONS
+================================================================
+
+Do not allow clients to list bucket.
+
+Server should not derive authorization by "all objects under tenant prefix" without DB policy.
+
+
+================================================================
+PART DE — DELETE PIPELINE
+================================================================
+
+Canonical:
+
+domain delete authorization
+→ metadata/domain state
+→ storage deletion according to semantics.
+
+Do not let raw storage delete bypass domain rules.
+
+
+================================================================
+PART DF — DELETE ORDER
+================================================================
+
+Handle DB/storage partial failures.
+
+No metadata pointing to absent object unless state accounts for it.
+
+
+================================================================
+PART DG — SOFT DELETE
+================================================================
+
+If domain soft-deletes metadata:
+decide whether object is retained until purge.
+
+Follow source.
+
+
+================================================================
+PART DH — HARD DELETE
+================================================================
+
+Only when source lifecycle allows.
+
+
+================================================================
+PART DI — USER DELETION
+================================================================
+
+Do not implement broad account-data deletion policy unless source requires.
+
+Preserve file references/retention/audit requirements.
+
+
+================================================================
+PART DJ — TENANT DELETION
+================================================================
+
+Not automatic bucket wipe unless source explicitly defines and is safely authorized.
+
+
+================================================================
+PART DK — RESOURCE DELETE
+================================================================
+
+Assignment deletion may or may not delete attachments immediately depending history/audit.
+
+Source first.
+
+
+================================================================
+PART DL — ORPHAN RECONCILIATION
+================================================================
+
+Need safe process to identify:
+
+object without DB record
+DB record without object.
+
+Do not delete automatically by bucket listing without conservative rules.
+
+
+================================================================
+PART DM — ORPHAN CLEANUP DRY-RUN
+================================================================
+
+If cleanup command exists/added:
+dry-run/report mode preferred before destructive delete.
+
+
+================================================================
+PART DN — ORPHAN CLEANUP PRODUCTION
+================================================================
+
+Prompt 7 operational scheduling may handle.
+
+Prompt 3 should implement safe service/command only if source-required.
+
+
+================================================================
+PART DO — TEMPORARY EXPORTS
+================================================================
+
+Phase-9 rules apply.
+
+If export artifacts are temporary:
+retention/expiry explicit.
+
+
+================================================================
+PART DP — EXPORT STORAGE
+================================================================
+
+Private.
+
+Same report authorization.
+
+
+================================================================
+PART DQ — EXPORT EXPIRATION
+================================================================
+
+If source-backed:
+expired metadata/object behavior safe.
+
+
+================================================================
+PART DR — EXPORT DOWNLOAD AFTER EXPIRY
+================================================================
+
+Safe "expired/not available."
+
+No stale signed URL.
+
+
+================================================================
+PART DS — SUPPORT RETENTION
+================================================================
+
+Follow source/legal/product requirements.
+
+Do not delete support attachments arbitrarily.
+
+
+================================================================
+PART DT — SUBMISSION RETENTION
+================================================================
+
+Academic history may require retention.
+
+Do not garbage collect merely because assignment closes.
+
+
+================================================================
+PART DU — ASSIGNMENT ATTACHMENT RETENTION
+================================================================
+
+Same.
+
+
+================================================================
+PART DV — AUDIT RETENTION
+================================================================
+
+File audit records may remain after object deletion according to source.
+
+
+================================================================
+PART DW — FILE AUDIT EVENTS
+================================================================
+
+If existing Audit domain records upload/delete:
+preserve.
+
+Do not log signed URLs or service-role info.
+
+
+================================================================
+PART DX — ACCESS AUDIT
+================================================================
+
+Do not add per-download audit explosion unless source requires.
+
+
+================================================================
+PART DY — STORAGE PROVIDER OUTAGE
+================================================================
+
+Upload/download fails safely.
+
+Unrelated app domains continue when possible.
+
+
+================================================================
+PART DZ — PROVIDER TIMEOUT
+================================================================
+
+Bound.
+
+No request hangs forever.
+
+
+================================================================
+PART EA — PROVIDER 401/403
+================================================================
+
+Server provider credential/config error:
+safe 5xx operational error, not user auth misclassification.
+
+
+================================================================
+PART EB — PROVIDER 404
+================================================================
+
+If metadata exists but object missing:
+safe storage inconsistency state.
+
+Do not expose provider internals.
+
+
+================================================================
+PART EC — PROVIDER 409
+================================================================
+
+Object collision:
+generated key strategy should make rare; handle safely.
+
+
+================================================================
+PART ED — PROVIDER 429
+================================================================
+
+Safe retry classification.
+
+Do not blindly replay large upload without idempotency/reconciliation.
+
+
+================================================================
+PART EE — PROVIDER 5XX
+================================================================
+
+No metadata false-ready state.
+
+
+================================================================
+PART EF — STORAGE ERROR NORMALIZATION
+================================================================
+
+User sees safe app error.
+
+No:
+
+bucket name leakage if sensitive
+object path
+service-role details
+provider stack.
+
+
+================================================================
+PART EG — RETRY POLICY
+================================================================
+
+Reads may safely retry bounded where architecture supports.
+
+Writes/uploads need explicit/reconciliation-safe retry.
+
+No blind duplication.
+
+
+================================================================
+PART EH — USER A → USER B UPLOAD RACE
+================================================================
+
+A starts upload.
+A logs out.
+B logs in.
+Late success.
+
+B must not see A file as B operation.
+
+
+================================================================
+PART EI — TENANT A → TENANT B UPLOAD RACE
+================================================================
+
+Same.
+
+
+================================================================
+PART EJ — USER A → USER B DOWNLOAD
+================================================================
+
+A request pending.
+B logs in.
+
+Late A blob/URL/temp file must not attach to B UI state.
+
+
+================================================================
+PART EK — TENANT SWITCH DOWNLOAD
+================================================================
+
+Same.
+
+
+================================================================
+PART EL — ROUTE SWITCH
+================================================================
+
+Late file result must not reopen stale modal/detail unexpectedly.
+
+
+================================================================
+PART EM — PERSONA DOWNGRADE
+================================================================
+
+Teacher/Admin pending file access must not surface under Student context.
+
+
+================================================================
+PART EN — ACADEMIC YEAR SWITCH
+================================================================
+
+Historical/current file lists stay scoped.
+
+
+================================================================
+PART EO — OFFERING SWITCH
+================================================================
+
+No cross-Offering attachments.
+
+
+================================================================
+PART EP — CANCELLATION
+================================================================
+
+Abort/cancel upload where existing architecture supports.
+
+Do not claim server/object rollback if provider completed already; reconcile.
+
+
+================================================================
+PART EQ — PROGRESS
+================================================================
+
+Preserve Web/Native progress UX if actual.
+
+Provider change must not regress.
+
+
+================================================================
+PART ER — DOWNLOAD PROGRESS
+================================================================
+
+Only if actual.
+
+
+================================================================
+PART ES — CHECKSUM
+================================================================
+
+If current metadata supports:
+preserve.
+
+Do not add expensive full hashing unless security/integrity requires.
+
+
+================================================================
+PART ET — CONTENT-MD5 / ETAG
+================================================================
+
+Provider semantics vary.
+
+Do not treat multipart ETag as universal content hash.
+
+
+================================================================
+PART EU — DUPLICATE FILE DETECTION
+================================================================
+
+Do not deduplicate across users/tenants unless source explicitly requires.
+
+Potential privacy leak.
+
+
+================================================================
+PART EV — CONTENT-ADDRESSABLE STORAGE
+================================================================
+
+Do not add.
+
+
+================================================================
+PART EW — FILE EXISTENCE TIMING LEAK
+================================================================
+
+Unauthorized user should not learn whether private object exists.
+
+Return authorization-safe response.
+
+
+================================================================
+PART EX — STORAGE KEY ENUMERATION
+================================================================
+
+No endpoint exposing full bucket listing to ordinary user.
+
+
+================================================================
+PART EY — RAW OBJECT METADATA
+================================================================
+
+Do not send provider internal metadata unless needed.
+
+
+================================================================
+PART EZ — BUCKET NAME IN CLIENT
+================================================================
+
+If no direct client access:
+client need not know bucket name.
+
+
+================================================================
+PART FA — SIGNED URL DOMAIN
+================================================================
+
+Client may see provider host in temporary URL if signed-URL design chosen; this is not authorization.
+
+CSP Prompt 6 must account.
+
+
+================================================================
+PART FB — FILE DTO
+================================================================
+
+Return safe application fields:
+
+id
+display filename
+mime
+size
+status/resource relationship as authorized
+
+not:
+
+service role
+bucket internals
+private object key unless app genuinely needs it.
+
+
+================================================================
+PART FC — OBJECT KEY IN DTO
+================================================================
+
+Prefer absent for ordinary clients.
+
+If existing DTO contains:
+evaluate whether needed; do not use as security authority.
+
+
+================================================================
+PART FD — STORAGE PROVIDER ABSTRACTION TESTS
+================================================================
+
+Run same behavior suite against:
+
+local provider
+Supabase provider via mock/fake or actual non-production project if available.
+
+Do not require real production credentials for local test.
+
+
+================================================================
+PART FE — CONTRACT TESTS
+================================================================
+
+Provider interface parity:
+
+put
+get/stream
+delete
+signed URL actual
+not-found
+collision
+provider failure.
+
+
+================================================================
+PART FF — LOCAL PROVIDER SECURITY
+================================================================
+
+Local provider should not permit traversal/public path leak either.
+
+Production hardening must not leave local insecure enough to invalidate tests.
+
+
+================================================================
+PART FG — LOCAL STORAGE ROOT
+================================================================
+
+Outside publicly served static directory for private files.
+
+Verify.
+
+
+================================================================
+PART FH — LOCAL PATH SANITIZATION
+================================================================
+
+Server-generated path.
+
+
+================================================================
+PART FI — LOCAL TEST CLEANUP
+================================================================
+
+Temporary test files cleaned.
+
+Do not delete unrelated developer files.
+
+
+================================================================
+PART FJ — REAL SUPABASE STORAGE CONNECTIVITY
+================================================================
+
+If actual non-production/production provider credentials are available:
+perform minimal safe connectivity against designated test bucket/environment.
+
+Never print secret.
+
+Do not test destructive operations against live user data.
+
+
+================================================================
+PART FK — NO REAL PROVIDER CREDENTIAL PATH
+================================================================
+
+If no actual Supabase project/storage credentials:
+repository-side provider integration can be complete if architecture/tests/mocks pass and source allows external provisioning later.
+
+Report:
+
+DEFERRED-EXTERNAL.
+
+
+================================================================
+PART FL — BUCKET PROVISIONING
+================================================================
+
+If actual production bucket does not exist:
+do not fabricate it.
+
+If current approved tooling/credentials allow creation and Phase 12 Prompt 3 explicitly requires provider implementation now:
+only create source-defined private bucket, never public.
+
+But do not assume external provisioning authority.
+
+If unavailable:
+classify deferred.
+
+
+================================================================
+PART FM — BUCKET CREATION IDEMPOTENCY
+================================================================
+
+Provisioning instructions/scripts must be idempotent.
+
+Do not create duplicate bucket names.
+
+
+================================================================
+PART FN — BUCKET POLICY REPRODUCIBILITY
+================================================================
+
+Any required provider policy/config should be documented/scriptable, not dashboard-only mystery state.
+
+
+================================================================
+PART FO — STORAGE MIGRATION DECISION
+================================================================
+
+Determine actual:
+
+NEW EMPTY PRODUCTION STORAGE
+or
+MIGRATE EXISTING FILE OBJECTS.
+
+
+================================================================
+PART FP — NEW EMPTY STORAGE
+================================================================
+
+No data migration needed.
+
+Only provider setup + future uploads.
+
+
+================================================================
+PART FQ — EXISTING OBJECT MIGRATION
+================================================================
+
+If actual:
+design/test migration using safe non-production sample/sanitized mapping.
+
+
+================================================================
+PART FR — MIGRATION PRESERVE OBJECT KEYS
+================================================================
+
+Prefer preserve canonical keys unless source migration intentionally remaps.
+
+DB metadata must stay consistent.
+
+
+================================================================
+PART FS — OBJECT COPY VALIDATION
+================================================================
+
+If migration actual:
+compare:
+
+expected count
+size aggregate
+representative hashes if available
+metadata references.
+
+Do not print private filenames/user details unnecessarily.
+
+
+================================================================
+PART FT — PARTIAL MIGRATION
+================================================================
+
+Restart-safe.
+
+No duplicate overwrite.
+
+
+================================================================
+PART FU — MIGRATION WRITE FREEZE
+================================================================
+
+If moving live existing storage:
+plan cutover/freeze/dual-read strategy source-backed.
+
+Do not implement dual-write by default.
+
+
+================================================================
+PART FV — DUAL WRITE
+================================================================
+
+Avoid unless source specifically requires zero-downtime migration from existing provider.
+
+
+================================================================
+PART FW — DUAL READ
+================================================================
+
+Avoid long-lived fallback complexity unless actual migration needs.
+
+
+================================================================
+PART FX — STORAGE CUTOVER
+================================================================
+
+Full production cutover belongs Prompt 6 deployment coordination.
+
+Prompt 3 prepares provider + data strategy.
+
+
+================================================================
+PART FY — DATABASE FILE REFERENCES
+================================================================
+
+Do not update DB to new provider until object exists and validation passes.
+
+
+================================================================
+PART FZ — MIGRATION ROLLBACK
+================================================================
+
+Preserve old provider/object until cutover confirmed if actual live migration.
+
+Source/current reality decides.
+
+
+================================================================
+PART GA — STORAGE BACKUP
+================================================================
+
+Determine production backup/recovery expectations.
+
+Remember:
+PostgreSQL backup does NOT automatically back up storage objects.
+
+
+================================================================
+PART GB — SUPABASE STORAGE BACKUP CAPABILITY
+================================================================
+
+Do not assume.
+
+Verify current provider capabilities if relevant.
+
+If unknown:
+classify operational requirement for Prompt 7.
+
+
+================================================================
+PART GC — FILE RECOVERY STRATEGY
+================================================================
+
+Need strategy for accidental object deletion/provider incident according to product requirements.
+
+Possible:
+provider versioning/backups/export mirror
+
+but source/provider/budget first.
+
+Do not invent expensive system.
+
+
+================================================================
+PART GD — TEMP EXPORT RECOVERY
+================================================================
+
+Temporary exports may be regenerable and may not require backup.
+
+Classify accordingly.
+
+
+================================================================
+PART GE — PERSISTENT ACADEMIC FILE RECOVERY
+================================================================
+
+Submissions/academic attachments may require stronger recovery.
+
+Record source-backed operational requirement.
+
+
+================================================================
+PART GF — STORAGE DATA CLASSIFICATION
+================================================================
+
+Classify:
+
+persistent critical
+persistent normal
+temporary/regenerable
+public branding actual.
+
+Use for retention/backup.
+
+
+================================================================
+PART GG — RETENTION POLICY
+================================================================
+
+Do not hard-delete academic files based on arbitrary age.
+
+Source first.
+
+
+================================================================
+PART GH — EXPIRED TEMP ARTIFACT CLEANUP
+================================================================
+
+If actual:
+safe cleanup by canonical metadata/status/time.
+
+No raw bucket-age sweep across all objects.
+
+
+================================================================
+PART GI — CLEANUP AUTHORITY
+================================================================
+
+Server/ops job only.
+
+Not client.
+
+
+================================================================
+PART GJ — CLEANUP DRY RUN
+================================================================
+
+Preferred.
+
+
+================================================================
+PART GK — CLEANUP RACE
+================================================================
+
+Do not delete object being actively generated/downloaded if current architecture tracks state.
+
+Use conservative criteria.
+
+
+================================================================
+PART GL — REPORT EXPORT CLEANUP
+================================================================
+
+Phase-9 semantics.
+
+No deleting canonical academic records.
+
+
+================================================================
+PART GM — STORAGE QUOTAS
+================================================================
+
+Do not add per-user/tenant quota system unless source requires.
+
+
+================================================================
+PART GN — PROVIDER HARD LIMIT
+================================================================
+
+Document provider/storage limits only if known.
+
+Do not invent.
+
+
+================================================================
+PART GO — LARGE PDF
+================================================================
+
+If source supports large PDFs:
+verify production provider/route handles source-backed max.
+
+
+================================================================
+PART GP — API MEMORY
+================================================================
+
+Avoid full buffering of huge files.
+
+Use streaming or provider-compatible upload strategy.
+
+
+================================================================
+PART GQ — MULTIPART PARSER
+================================================================
+
+Audit actual Fastify multipart config.
+
+
+================================================================
+PART GR — TEMP DISK
+================================================================
+
+If upload parser spills to disk:
+production ephemeral-host implications.
+
+Do not rely on persistent local path.
+
+
+================================================================
+PART GS — TEMP DISK CLEANUP
+================================================================
+
+Safe.
+
+
+================================================================
+PART GT — REQUEST BODY LIMIT
+================================================================
+
+Align actual.
+
+
+================================================================
+PART GU — PROXY LIMIT HANDOFF
+================================================================
+
+Record required deployment proxy limit for Prompt 6.
+
+
+================================================================
+PART GV — REQUEST TIMEOUT HANDOFF
+================================================================
+
+Record required upload/download timeout.
+
+
+================================================================
+PART GW — CONTENT SECURITY POLICY HANDOFF
+================================================================
+
+Record storage host domains if signed/direct URLs exist.
+
+
+================================================================
+PART GX — CORS HANDOFF
+================================================================
+
+Record exact direct-storage origin needs or N/A.
+
+
+================================================================
+PART GY — NATIVE HANDOFF
+================================================================
+
+Prompt 11 file adapters remain unchanged.
+
+Production API/provider switch transparent.
+
+
+================================================================
+PART GZ — AUTH HANDOFF
+================================================================
+
+Prompt 4 production Auth must not change file authorization semantics.
+
+
+================================================================
+PART HA — REALTIME HANDOFF
+================================================================
+
+Prompt 5 may invalidate file-list queries semantically, but payload not file authority.
+
+
+================================================================
+PART HB — PUSH HANDOFF
+================================================================
+
+If Push source-backed:
+never place signed file URLs in push payload.
+
+
+================================================================
+PART HC — PHASE-9 REPORT HANDOFF
+================================================================
+
+Exports continue same authorization.
+
+
+================================================================
+PART HD — SECURITY HEADERS HANDOFF
+================================================================
+
+Prompt 6/7 will finalize:
+CSP
+cache control
+content disposition
+download headers.
+
+
+================================================================
+PART HE — PROVIDER SECRET ROTATION
+================================================================
+
+Storage service-role credentials must be environment-configured and rotatable without code change.
+
+
+================================================================
+PART HF — SERVICE ROLE LOG REDACTION
+================================================================
+
+0 occurrences in logs.
+
+
+================================================================
+PART HG — CLIENT BUNDLE SCAN
+================================================================
+
+Build Web and inspect for:
+
+service-role key variable/value
+storage secret
+server-only provider credential.
+
+Count:
+0.
+
+
+================================================================
+PART HH — NATIVE BUNDLE SCAN
+================================================================
+
+Same.
+
+
+================================================================
+PART HI — SOURCE MAPS
+================================================================
+
+No secrets should exist even if source maps published.
+
+
+================================================================
+PART HJ — ERROR STACK
+================================================================
+
+No provider credential.
+
+
+================================================================
+PART HK — DEBUG ENDPOINTS
+================================================================
+
+No production endpoint to:
+
+list bucket
+show object key
+show signed URL generator unrestricted
+test service-role credential.
+
+Dev-only helpers must be gated.
+
+
+================================================================
+PART HL — TEST UPLOAD ENDPOINT
+================================================================
+
+No unrestricted production route.
+
+
+================================================================
+PART HM — PLATFORM ADMIN STORAGE TOOL
+================================================================
+
+Do not add raw bucket browser unless source requires.
+
+Platform Admin operational role still not academic access.
+
+
+================================================================
+PART HN — ADMIN DOWNLOAD
+================================================================
+
+Same resource authorization rules.
+
+
+================================================================
+PART HO — FILE DELETE RBAC
+================================================================
+
+Exact permissions.
+
+Do not equate upload permission with delete permission automatically.
+
+
+================================================================
+PART HP — FILE REPLACE RBAC
+================================================================
+
+Exact.
+
+
+================================================================
+PART HQ — FILE LIST RBAC
+================================================================
+
+Exact.
+
+
+================================================================
+PART HR — FILE METADATA PRIVACY
+================================================================
+
+Even filenames may reveal private information.
+
+Unauthorized callers should not receive file metadata.
+
+
+================================================================
+PART HS — FILE SIZE/MIME PRIVACY
+================================================================
+
+Same.
+
+
+================================================================
+PART HT — EXISTENCE PRIVACY
+================================================================
+
+403/404 masking consistent with current security architecture.
+
+
+================================================================
+PART HU — CACHE KEY ISOLATION
+================================================================
+
+File lists/download metadata caches scoped by:
+
+identity
+tenant
+persona/resource
+academic year/offering where relevant.
+
+
+================================================================
+PART HV — USER A→B CACHE
+================================================================
+
+No stale metadata.
+
+
+================================================================
+PART HW — TENANT A→B CACHE
+================================================================
+
+No stale metadata.
+
+
+================================================================
+PART HX — SIGNED URL QUERY CACHE
+================================================================
+
+Prefer not long-cache ephemeral signed URLs.
+
+If TanStack cache used:
+short/scoped and cleared appropriately.
+
+
+================================================================
+PART HY — BROWSER HISTORY
+================================================================
+
+Avoid putting signed URL as app route/query if unnecessary.
+
+
+================================================================
+PART HZ — REFERRER LEAK
+================================================================
+
+Signed URL opened in provider host could leak via referrer in some flows.
+
+Use appropriate referrer policy/response strategy if relevant.
+
+Do not overcomplicate if API streaming avoids.
+
+
+================================================================
+PART IA — DOWNLOAD VIA LOCATION REDIRECT
+================================================================
+
+If API redirects to signed URL:
+consider referrer/history/cache semantics.
+
+Source-backed only.
+
+
+================================================================
+PART IB — DIRECT BLOB RESPONSE
+================================================================
+
+If API streams:
+no signed URL client exposure.
+
+Compare architecture/performance; choose source/current design.
+
+
+================================================================
+PART IC — STORAGE PROVIDER ABSTRACTION MUST SUPPORT BOTH
+================================================================
+
+Do not make domain depend on whether delivery is stream or signed URL beyond service contract.
+
+
+================================================================
+PART ID — STORAGE SDK ERRORS
+================================================================
+
+Normalize provider-specific codes into app categories.
+
+
+================================================================
+PART IE — RETRYABLE VS PERMANENT
+================================================================
+
+Differentiate:
+
+timeout/5xx/429
+vs
+missing object
+vs
+invalid config.
+
+
+================================================================
+PART IF — CONFIG FAILURE
+================================================================
+
+Production provider misconfigured:
+readiness can fail if storage is mandatory.
+
+Do not silently local-fallback.
+
+
+================================================================
+PART IG — OPTIONAL STORAGE HEALTH
+================================================================
+
+Do not make liveness depend on provider.
+
+Readiness policy Prompt 6.
+
+
+================================================================
+PART IH — HEALTH CHECK MUST NOT WRITE
+================================================================
+
+Storage health should avoid creating objects every probe.
+
+Use minimal safe check/config or occasional controlled probe if provider requires later.
+
+
+================================================================
+PART II — PROVIDER OUTAGE DOMAIN TRANSACTION
+================================================================
+
+Assignment creation should not necessarily fail if it has no file.
+
+File upload failure should fail file operation only.
+
+No unrelated academic corruption.
+
+
+================================================================
+PART IJ — ATTACHMENT REQUIRED CASE
+================================================================
+
+If domain requires attachment:
+canonical operation semantics decide.
+
+Do not alter.
+
+
+================================================================
+PART IK — FILE DELETE FAILURE
+================================================================
+
+Domain delete may need pending cleanup status rather than pretending success.
+
+Follow current source.
+
+
+================================================================
+PART IL — AUDIT FAILURE
+================================================================
+
+Do not silently lose required audit event if domain mandates transactional audit.
+
+
+================================================================
+PART IM — STORAGE CLIENT SINGLETON
+================================================================
+
+Server provider client created once per process/config.
+
+No new client per request if SDK supports shared client.
+
+
+================================================================
+PART IN — SDK HTTP CONNECTION REUSE
+================================================================
+
+Use normal provider client behavior.
+
+
+================================================================
+PART IO — PROVIDER TIMEOUT CONFIG
+================================================================
+
+Bound if supported.
+
+No infinite requests.
+
+
+================================================================
+PART IP — SDK RETRIES
+================================================================
+
+Inspect defaults.
+
+Disable/limit unsafe automatic write retries if they can duplicate semantics.
+
+If provider PUT to deterministic unique object is idempotent, reason carefully.
+
+
+================================================================
+PART IQ — UPLOAD UNIQUE KEY
+================================================================
+
+Generated unique key reduces duplicate/overwrite risk.
+
+
+================================================================
+PART IR — REPEATED REQUEST WITH SAME FILE
+================================================================
+
+May create two attachments if user explicitly uploads twice unless domain has idempotency.
+
+Do not dedupe invisibly.
+
+
+================================================================
+PART IS — FILE HASH AS DEDUPE
+================================================================
+
+Do not add cross-user dedupe.
+
+
+================================================================
+PART IT — STORAGE ECONOMICS
+================================================================
+
+Prompt 7 cost/limits later.
+
+Do not optimize by weakening privacy.
+
+
+================================================================
+PART IU — BACKUP COST
+================================================================
+
+Later.
+
+
+================================================================
+PART IV — BANDWIDTH
+================================================================
+
+Later.
+
+But record if API proxying large files materially affects hosting architecture.
+
+
+================================================================
+PART IW — DOWNLOAD STRATEGY DECISION
+================================================================
+
+If large files make API proxy expensive:
+signed URLs may be source-backed solution.
+
+Still authorization first.
+
+
+================================================================
+PART IX — UPLOAD STRATEGY DECISION
+================================================================
+
+If source allows very large files:
+direct signed upload may be necessary.
+
+Do not implement unless actual requirement, but explicitly assess.
+
+
+================================================================
+PART IY — RESUMABLE UPLOADS
+================================================================
+
+Only if actual file sizes/product requirements demand.
+
+Do not add Tus/resumable system speculatively.
+
+
+================================================================
+PART IZ — MULTIPART PROVIDER UPLOAD
+================================================================
+
+Only if provider/source requires.
+
+
+================================================================
+PART JA — INCOMPLETE MULTIPART CLEANUP
+================================================================
+
+If used:
+cleanup.
+
+Otherwise N/A.
+
+
+================================================================
+PART JB — PDF VIEWER SUPPORT
+================================================================
+
+If production app has PDF viewer:
+test authorized PDF open after provider migration.
+
+Web.
+Native.
+Arabic filename.
+Large PDF source-backed.
+
+
+================================================================
+PART JC — IMAGE ASSET SUPPORT
+================================================================
+
+Test if actual.
+
+
+================================================================
+PART JD — DOWNLOAD FILENAME
+================================================================
+
+Original display filename preserved safely.
+
+
+================================================================
+PART JE — MIME DOWNLOAD
+================================================================
+
+Correct actual safe type.
+
+
+================================================================
+PART JF — NOSNIFF
+================================================================
+
+Prompt 6 headers may enforce.
+
+Storage/API responses should avoid MIME confusion.
+
+
+================================================================
+PART JG — ACTIVE CONTENT FORCE DOWNLOAD
+================================================================
+
+If risky types are allowed:
+prefer attachment rather than inline.
+
+Source/security first.
+
+
+================================================================
+PART JH — PDF INLINE
+================================================================
+
+Safe source-supported.
+
+
+================================================================
+PART JI — IMAGE INLINE
+================================================================
+
+Only safe allowed image types.
+
+
+================================================================
+PART JJ — SVG
+================================================================
+
+If user-controlled:
+avoid inline active rendering unless sanitized.
+
+Prefer download or rasterization only if source supports.
+
+
+================================================================
+PART JK — FILE URL XSS
+================================================================
+
+Do not place untrusted filename into HTML URL unsafely.
+
+
+================================================================
+PART JL — CONTENT DISPOSITION INJECTION TEST
+================================================================
+
+Hostile filename cannot inject headers.
+
+
+================================================================
+PART JM — STORAGE PATH IN ERROR TEST
+================================================================
+
+0.
+
+
+================================================================
+PART JN — BUCKET NAME IN ERROR
+================================================================
+
+Do not unnecessarily disclose.
+
+
+================================================================
+PART JO — PROVIDER ERROR BODY
+================================================================
+
+No raw forwarding to user.
+
+
+================================================================
+PART JP — STORAGE CONTRACT TEST MATRIX
+================================================================
+
+For local provider and production-provider adapter/mock:
+
+1. upload valid.
+2. upload invalid type.
+3. oversize.
+4. empty.
+5. duplicate filename.
+6. Unicode filename.
+7. Arabic filename.
+8. bidi filename.
+9. traversal filename.
+10. CRLF filename.
+11. download valid.
+12. unauthorized.
+13. cross-Tenant.
+14. peer Student.
+15. delete valid.
+16. unauthorized delete.
+17. missing object.
+18. provider timeout.
+19. provider 5xx.
+20. provider 429.
+21. DB failure after object upload.
+22. storage failure before DB finalize.
+
+
+================================================================
+PART JQ — SIGNED URL TEST MATRIX
+================================================================
+
+If used:
+
+23. authorized issue.
+24. unauthorized denied.
+25. short expiry.
+26. no persistence.
+27. no log.
+28. no peer issue.
+29. no cross-Tenant issue.
+30. no Platform Admin implicit academic issue.
+31. expired behavior.
+
+
+================================================================
+PART JR — USER A→B TEST MATRIX
+================================================================
+
+32. pending upload.
+33. pending download.
+34. pending signed URL.
+35. cached file list.
+36. temp/native file.
+
+No leak.
+
+
+================================================================
+PART JS — TENANT A→B TEST MATRIX
+================================================================
+
+Same.
+
+
+================================================================
+PART JT — PERSONA DOWNGRADE
+================================================================
+
+Teacher/Admin→Student:
+
+file list
+download
+pending upload
+signed URL result
+metadata cache
+
+safe.
+
+
+================================================================
+PART JU — ACADEMIC YEAR SWITCH
+================================================================
+
+Historical file lists/scopes correct.
+
+
+================================================================
+PART JV — OFFERING SWITCH
+================================================================
+
+No cross Offering.
+
+
+================================================================
+PART JW — REPORT EXPORT TESTS
+================================================================
+
+Export file access matches report.
+
+
+================================================================
+PART JX — SUPPORT TESTS
+================================================================
+
+Requester vs internal attachment.
+
+
+================================================================
+PART JY — SUBMISSION TESTS
+================================================================
+
+Student own.
+Teacher authorized.
+Peer blocked.
+
+
+================================================================
+PART JZ — ASSIGNMENT TESTS
+================================================================
+
+Draft/published rules.
+
+
+================================================================
+PART KA — PLATFORM ADMIN TESTS
+================================================================
+
+No implicit academic object access via:
+
+file ID
+object key
+signed URL endpoint
+raw route.
+
+
+================================================================
+PART KB — RLS METADATA TESTS
+================================================================
+
+If file metadata tables RLS:
+preserve Prompt-2 tenant/resource protections.
+
+Storage provider integration must not bypass DB metadata auth.
+
+
+================================================================
+PART KC — SERVICE-ROLE BYPASS REALITY
+================================================================
+
+Server service-role may bypass storage policies.
+
+Therefore Fastify authorization is mandatory.
+
+Add tests proving provider call happens only after authorization.
+
+
+================================================================
+PART KD — CALL ORDER TEST
+================================================================
+
+Unauthorized request:
+storage provider should not be called.
+
+Important.
+
+
+================================================================
+PART KE — NOT-FOUND CALL ORDER
+================================================================
+
+Avoid revealing provider existence before authorization.
+
+
+================================================================
+PART KF — DELETE CALL ORDER
+================================================================
+
+Same.
+
+
+================================================================
+PART KG — SIGNED URL CALL ORDER
+================================================================
+
+Same.
+
+
+================================================================
+PART KH — STORAGE PROVIDER MOCK
+================================================================
+
+Use deterministic fake to assert no provider call for denied request.
+
+
+================================================================
+PART KI — CLIENT BUNDLE TEST
+================================================================
+
+No server provider dependency bundled into Web.
+
+
+================================================================
+PART KJ — MODULE BOUNDARIES
+================================================================
+
+Web/shared domain packages do not import server storage secret/provider internals.
+
+
+================================================================
+PART KK — SERVER STORAGE MODULE
+================================================================
+
+Provider implementation stays API/server package.
+
+
+================================================================
+PART KL — SHARED SCHEMAS
+================================================================
+
+May include safe file DTO/types, not secrets/provider clients.
+
+
+================================================================
+PART KM — NO DIRECT SDK IMPORT IN UI
+================================================================
+
+Unless source-backed public direct upload path.
+
+Default:
+0.
+
+
+================================================================
+PART KN — NATIVE MODULE
+================================================================
+
+Capacitor file adapter handles local device only, not Supabase admin credential.
+
+
+================================================================
+PART KO — API CONTRACT
+================================================================
+
+Preserve endpoints unless source-backed production change requires.
+
+Do not expose bucket/key.
+
+
+================================================================
+PART KP — OPENAPI
+================================================================
+
+Update if response semantics change, e.g. signed URL endpoint.
+
+Otherwise maintain current.
+
+
+================================================================
+PART KQ — STORAGE URL DTO
+================================================================
+
+If temporary signed URL returned:
+document as ephemeral.
+
+Do not call canonical `url` if misleading; use current naming/source pattern.
+
+
+================================================================
+PART KR — DOWNLOAD ENDPOINT
+================================================================
+
+Prefer stable app endpoint/file ID over storing provider URL.
+
+
+================================================================
+PART KS — SECURITY TEST
+================================================================
+
+Direct guess of object path cannot bypass app.
+
+
+================================================================
+PART KT — CORS TEST
+================================================================
+
+If direct provider access:
+exact origin.
+
+If no direct:
+N/A.
+
+
+================================================================
+PART KU — CACHE TEST
+================================================================
+
+Private responses not public cache.
+
+
+================================================================
+PART KV — HEADER TEST
+================================================================
+
+Filename/header injection safe.
+
+
+================================================================
+PART KW — MIME TEST
+================================================================
+
+Spoofed content not accepted as trusted type.
+
+
+================================================================
+PART KX — LARGE FILE TEST
+================================================================
+
+Use bounded synthetic file consistent with actual source limit.
+
+Do not generate multi-GB test merely to prove architecture unless existing suite supports.
+
+
+================================================================
+PART KY — ZERO BYTE TEST
+================================================================
+
+Follow product rule.
+
+
+================================================================
+PART KZ — ABORT TEST
+================================================================
+
+No ready metadata after canceled/failed upload.
+
+
+================================================================
+PART LA — ORPHAN TEST
+================================================================
+
+Forced DB failure after provider write:
+cleanup/reconciliation correct.
+
+
+================================================================
+PART LB — MISSING OBJECT TEST
+================================================================
+
+Metadata exists/object absent:
+safe error + operational signal.
+
+
+================================================================
+PART LC — DELETE FAILURE TEST
+================================================================
+
+No false success.
+
+
+================================================================
+PART LD — PROVIDER OUTAGE TEST
+================================================================
+
+Safe normalized failure.
+
+
+================================================================
+PART LE — LOCAL DEVELOPMENT TEST
+================================================================
+
+No Supabase required.
+
+
+================================================================
+PART LF — PRODUCTION CONFIG FAIL TEST
+================================================================
+
+Production Storage provider selected with missing secret:
+fails closed.
+
+
+================================================================
+PART LG — WRONG PROVIDER ENUM
+================================================================
+
+Rejected.
+
+
+================================================================
+PART LH — MALFORMED SUPABASE URL
+================================================================
+
+Rejected.
+
+
+================================================================
+PART LI — BUCKET NAME VALIDATION
+================================================================
+
+Validate config format where appropriate.
+
+Do not hardcode guessed bucket.
+
+
+================================================================
+PART LJ — SERVICE ROLE PUBLIC PREFIX TEST
+================================================================
+
+No `VITE_*SERVICE_ROLE*` or equivalent.
+
+
+================================================================
+PART LK — SECRET SCAN
+================================================================
+
+Repository.
+
+Build output.
+
+Logs.
+
+0 secrets.
+
+
+================================================================
+PART LL — STORAGE MIGRATION REPEATABILITY
+================================================================
+
+If object migration required:
+run synthetic migration x2 safely.
+
+No duplicate/corrupt result.
+
+
+================================================================
+PART LM — NEW EMPTY STORAGE PATH
+================================================================
+
+If no existing objects:
+document N/A migration.
+
+
+================================================================
+PART LN — PROVIDER PROVISIONING TEST
+================================================================
+
+If provisioning script/config exists:
+idempotent.
+
+No public bucket.
+
+
+================================================================
+PART LO — BUCKET PRIVACY TEST
+================================================================
+
+Anonymous/public direct access:
+denied for private bucket where real provider test available.
+
+If only mock/static:
+classify external provider validation honestly.
+
+
+================================================================
+PART LP — REAL PROVIDER TEST LIMITATION
+================================================================
+
+If no Supabase environment:
+do NOT claim private-bucket real-provider PASS.
+
+Use:
+
+REPOSITORY PROVIDER INTEGRATION: PASS
+REAL PROVIDER POLICY VALIDATION: DEFERRED-EXTERNAL
+
+
+================================================================
+PART LQ — PHASE-12 PROMPT-2 REGRESSION
+================================================================
+
+DB metadata/RLS must remain.
+
+
+================================================================
+PART LR — PHASE-11 REGRESSION
+================================================================
+
+Native:
+upload/picker/download/open/share flows.
+
+
+================================================================
+PART LS — PHASE-10 REGRESSION
+================================================================
+
+File UI:
+responsive
+RTL
+Arabic
+accessibility.
+
+
+================================================================
+PART LT — PHASE-9 REGRESSION
+================================================================
+
+Reports/Exports private artifacts.
+
+
+================================================================
+PART LU — PHASE-8 REGRESSION
+================================================================
+
+Support attachments.
+
+
+================================================================
+PART LV — PHASE-6 / 7 REGRESSION
+================================================================
+
+Assessment/Grade privacy if files involved.
+
+
+================================================================
+PART LW — PHASE-5 REGRESSION
+================================================================
+
+Generalized storage/file architecture.
+
+
+================================================================
+PART LX — PHASE-4 REGRESSION
+================================================================
+
+Academic Year file scope if actual.
+
+
+================================================================
+PART LY — AUTHORIZATION REGRESSION
+================================================================
+
+Student own.
+Peer blocked.
+Teacher scope.
+Tenant boundaries.
+Platform Admin boundary.
+
+
+================================================================
+PART LZ — RLS REPRESENTATIVE
+================================================================
+
+PASS.
+
+
+================================================================
+PART MA — DATABASE
+================================================================
+
+Storage provider integration should ideally require:
+0 schema migrations.
+
+If existing schema lacks source-required provider-neutral field/state:
+migration only if genuinely necessary.
+
+Do not add provider URL columns.
+
+
+================================================================
+PART MB — PROVIDER-SPECIFIC DB COLUMNS
+================================================================
+
+Avoid:
+
+supabase_public_url
+supabase_signed_url
+service_role_key
+bucket_secret
+
+in file table.
+
+
+================================================================
+PART MC — OBJECT PROVIDER COLUMN
+================================================================
+
+If app supports multiple providers over time and metadata truly needs provider identity:
+use source-backed neutral representation.
+
+Do not add unless needed.
+
+
+================================================================
+PART MD — BUCKET COLUMN
+================================================================
+
+Do not store bucket per record if one configured bucket suffices.
+
+Avoid provider leakage.
+
+
+================================================================
+PART ME — STORAGE KEY COLUMN
+================================================================
+
+Reuse actual existing locator field.
+
+
+================================================================
+PART MF — MIGRATION EXPECTATION
+================================================================
+
+Expected:
+0.
+
+Report actual.
+
+
+================================================================
+PART MG — DEPENDENCY EXPECTATION
+================================================================
+
+Potentially one minimal server-side Supabase provider dependency if not already installed and required.
+
+Do not add client SDK unnecessarily.
+
+Report actual.
+
+
+================================================================
+PART MH — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART MI — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART MJ — WEB BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART MK — API BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART ML — SHARED BUILD
+================================================================
+
+PASS / N/A.
+
+
+================================================================
+PART MM — DB CHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART MN — DB GENERATE
+================================================================
+
+CLEAN after intentional changes.
+
+
+================================================================
+PART MO — OPENAPI
+================================================================
+
+PASS / NOT AFFECTED.
+
+
+================================================================
+PART MP — FULL TEST SUITE
+================================================================
+
+Run canonical actual suite if practical.
+
+Actual counts only.
+
+
+================================================================
+PART MQ — STORAGE FOCUSED TESTS
+================================================================
+
+Run actual focused suite with counts/results.
+
+
+================================================================
+PART MR — REPEATABILITY
+================================================================
+
+Repeat high-risk storage/security flows twice.
+
+
+================================================================
+PART MS — REAL PROVIDER CONNECTIVITY
+================================================================
+
+Use only if actual credentials/environment available.
+
+Do not print secret.
+
+
+================================================================
+PART MT — DOCUMENTATION
+================================================================
+
+Update existing living production-readiness docs minimally with ACTUAL:
+
+1. local provider.
+2. production provider.
+3. bucket architecture.
+4. server credential model.
+5. object key strategy.
+6. upload flow.
+7. download flow.
+8. signed URL decision.
+9. retention classes.
+10. orphan handling.
+11. backup/recovery requirements.
+12. real provider provisioning state.
+13. Prompt-4 Auth handoff.
+
+Do NOT create a huge standalone Storage report.
+
+
+================================================================
+PART MU — NO SECRETS IN DOCS
+================================================================
+
+Variable names only.
+
+
+================================================================
+PART MV — GIT BOUNDARY
+================================================================
+
+DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+Preserve unrelated worktree changes.
+
+
+================================================================
+PART MW — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+1. making private bucket public.
+2. using object key as authorization.
+3. letting client choose arbitrary object path.
+4. exposing service-role key.
+5. putting service-role under VITE.
+6. embedding secret in Capacitor.
+7. direct-browser privileged Storage access.
+8. skipping Fastify authorization.
+9. returning provider object URL as permanent canonical URL.
+10. storing signed URL in DB.
+11. logging signed URL.
+12. creating 24h/7d signed URLs just for convenience without source.
+13. allowing peer Student downloads.
+14. allowing Teacher cross-Offering file access.
+15. allowing Platform Admin academic file bypass.
+16. trusting MIME header only.
+17. trusting extension only.
+18. using raw filename as object key.
+19. allowing traversal.
+20. allowing header injection filename.
+21. overwriting same-name objects.
+22. buffering huge files unnecessarily.
+23. adding direct upload without source.
+24. adding resumable uploads without need.
+25. adding public CDN for private files.
+26. adding client bucket listing.
+27. exposing bucket/object keys unnecessarily.
+28. deleting persistent academic files by arbitrary age.
+29. deleting user-saved external files.
+30. claiming provider backup exists without evidence.
+31. claiming real Supabase bucket privacy verified when not tested.
+32. requiring Supabase for local dev.
+33. using production bucket for tests.
+34. migrating Storage before DB metadata alignment.
+35. switching Auth/Reatime/Push.
+36. adding unrelated schema.
+37. adding unrelated dependencies.
+38. committing/pushing.
+
+
+================================================================
+PART MX — BLOCKING CONDITIONS
+================================================================
+
+Prompt 3 is NOT COMPLETE if:
+
+1. private files can be fetched without canonical authorization.
+2. bucket/object is public contrary to source.
+3. service-role credential reaches client bundle.
+4. signed URL is persisted permanently.
+5. signed URLs are logged.
+6. Student peer file access succeeds.
+7. Teacher cross-Offering file access succeeds.
+8. cross-Tenant access succeeds.
+9. Platform Admin gains implicit academic file access.
+10. object key becomes authorization.
+11. raw filename controls object path.
+12. traversal/header injection works.
+13. MIME/extension spoofing bypasses required validation.
+14. upload partial failure leaves silent false-ready metadata.
+15. delete partial failure causes silent inconsistency.
+16. User A→B late upload/download leaks.
+17. Tenant A→B late result leaks.
+18. local development requires Supabase.
+19. tests can hit production bucket.
+20. Supabase provider config can silently fall back to local in production.
+21. large-file source-backed use case is broken.
+22. PDF viewer/source-backed download flow regresses.
+23. Phase-9 private export authorization regresses.
+24. Phase-11 native file flow regresses.
+25. DB/RLS metadata protections regress.
+26. Typecheck/build fails due Prompt-3 changes.
+
+
+================================================================
+PART MY — QUALITY GATES
+================================================================
+
+Required:
+
+1. Master Architecture Storage Reconciliation:
+PASS.
+
+2. Prompt-1 Storage Target Reused:
+PASS.
+
+3. Prompt-2 File Metadata Reused:
+PASS.
+
+4. Provider-Neutral Storage Interface:
+PASS.
+
+5. Local Provider:
+PASS.
+
+6. Test Provider:
+PASS.
+
+7. Production Provider:
+PASS repository-side.
+
+8. Production Missing Config:
+FAIL-CLOSED.
+
+9. Service-Role Client Exposure:
+0.
+
+10. Private Bucket Architecture:
+PASS.
+
+11. Public Protected Bucket:
+0.
+
+12. Fastify Authorization Before Provider Call:
+PASS.
+
+13. Object Key As Authorization:
+NO.
+
+14. Canonical DB Metadata:
+PASS.
+
+15. Object Key Generation:
+PASS.
+
+16. Filename Safety:
+PASS.
+
+17. Traversal:
+BLOCKED.
+
+18. CRLF/Header Injection:
+BLOCKED.
+
+19. MIME Validation:
+PASS.
+
+20. Extension Spoof:
+BLOCKED/handled safely.
+
+21. Size Enforcement:
+PASS.
+
+22. Empty File Policy:
+PASS.
+
+23. Duplicate Filename Overwrite:
+0.
+
+24. Upload:
+PASS.
+
+25. Download:
+PASS.
+
+26. Delete:
+PASS.
+
+27. Storage/DB Partial Failure Handling:
+PASS.
+
+28. Orphan Handling:
+PASS.
+
+29. Student Peer:
+BLOCKED.
+
+30. Teacher Cross-Offering:
+BLOCKED.
+
+31. Tenant Admin Cross-Tenant:
+BLOCKED.
+
+32. Platform Admin Implicit Academic:
+BLOCKED.
+
+33. User A→B:
+PASS.
+
+34. Tenant A→B:
+PASS.
+
+35. Persona Downgrade:
+PASS.
+
+36. Academic Year Scope:
+PASS / N/A.
+
+37. Offering Scope:
+PASS / N/A.
+
+38. Signed URL:
+PASS / N/A.
+
+39. Signed URL Short Expiry:
+PASS / N/A.
+
+40. Signed URL DB Persistence:
+0.
+
+41. Signed URL Log:
+0.
+
+42. Signed URL Client Persistent Storage:
+0.
+
+43. Direct Client Upload:
+SOURCE-BACKED PASS / N/A.
+
+44. Stream/Range Behavior:
+PASS / N/A.
+
+45. PDF Viewer:
+PASS / N/A.
+
+46. Report Exports:
+PASS.
+
+47. Support Attachments:
+PASS / N/A.
+
+48. Assignment Attachments:
+PASS / N/A.
+
+49. Submission Attachments:
+PASS / N/A.
+
+50. Retention:
+PASS.
+
+51. Temporary Artifact Expiry:
+PASS / N/A.
+
+52. Backup/Recovery Requirement:
+PASS.
+
+53. Provider Outage:
+PASS.
+
+54. Error Privacy:
+PASS.
+
+55. Secret Scan:
+PASS.
+
+56. Web Bundle Secret Leak:
+0.
+
+57. Native Bundle Secret Leak:
+0.
+
+58. Local Development:
+PASS.
+
+59. Phase-12 Prompt-2 Regression:
+PASS.
+
+60. Phase-11 Regression:
+PASS.
+
+61. Phase-10 Regression:
+PASS.
+
+62. Phase-9 Regression:
+PASS.
+
+63. Authorization Regression:
+PASS.
+
+64. RLS Representative:
+PASS.
+
+65. Typecheck:
+PASS.
+
+66. Lint:
+PASS.
+
+67. Web Build:
+PASS.
+
+68. API Build:
+PASS.
+
+69. Shared Build:
+PASS / N/A.
+
+70. OpenAPI:
+PASS / NOT AFFECTED.
+
+71. db:check:
+PASS.
+
+72. db:generate:
+CLEAN.
+
+73. New Migration:
+NONE expected / actual source-backed.
+
+74. Runtime Dependency Delta:
+minimal actual.
+
+
+================================================================
+PART MZ — REPEATABILITY
+================================================================
+
+Repeat critical flows twice:
+
+1. local provider:
+PASS x2.
+
+2. production missing-config:
+PASS x2.
+
+3. authorized upload:
+PASS x2.
+
+4. unauthorized upload:
+BLOCKED x2.
+
+5. authorized download:
+PASS x2.
+
+6. Student peer:
+BLOCKED x2.
+
+7. Teacher cross-Offering:
+BLOCKED x2.
+
+8. cross-Tenant:
+BLOCKED x2.
+
+9. Platform Admin academic:
+BLOCKED x2.
+
+10. duplicate filename:
+PASS x2.
+
+11. traversal:
+BLOCKED x2.
+
+12. MIME spoof:
+SAFE x2.
+
+13. provider timeout:
+SAFE x2.
+
+14. storage success/DB failure:
+PASS x2.
+
+15. storage failure/metadata:
+PASS x2.
+
+16. User A→B:
+PASS x2.
+
+17. Tenant A→B:
+PASS x2.
+
+18. signed URL security:
+PASS x2 / N/A.
+
+19. report export:
+PASS x2.
+
+20. native file flow:
+PASS x2 / N/A.
+
+21. secret scan:
+PASS x2.
+
+22. build:
+PASS x2 where practical.
+
+23. local verify:
+PASS x2.
+
+24. required flaky tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Master Architecture storage re-read
+[ ] Prompt-1 storage target reused
+[ ] Prompt-2 DB metadata reused
+[ ] no provider behavior guessed
+
+ARCHITECTURE
+[ ] Fastify authorization
+[ ] provider-neutral storage interface
+[ ] local provider
+[ ] production provider
+[ ] DB metadata canonical
+[ ] storage provider not domain authority
+[ ] no client service-role
+
+PROVIDER CONFIG
+[ ] explicit provider selection
+[ ] local works without Supabase
+[ ] production fails closed
+[ ] malformed config rejected
+[ ] server-only secret
+[ ] no VITE secret
+[ ] no Native secret
+
+BUCKETS
+[ ] minimal
+[ ] private academic bucket(s)
+[ ] no public shortcut
+[ ] public branding separated actual/N/A
+[ ] no bucket-per-tenant explosion unless source-backed
+[ ] provisioning reproducible
+[ ] provisioning idempotent
+
+AUTHORIZATION
+[ ] auth before provider
+[ ] Student own
+[ ] Student peer blocked
+[ ] Teacher scope
+[ ] cross-Offering blocked
+[ ] Tenant Admin own
+[ ] cross-Tenant blocked
+[ ] Platform Admin operational-only
+[ ] object key not authority
+
+METADATA
+[ ] file ID
+[ ] tenant
+[ ] owner/uploader
+[ ] resource relationship
+[ ] object key
+[ ] filename
+[ ] MIME
+[ ] size
+[ ] status
+[ ] timestamps
+[ ] deletion semantics
+[ ] no signed URL stored
+
+OBJECT KEYS
+[ ] server-generated
+[ ] no raw filename
+[ ] no email/name PII unnecessarily
+[ ] traversal impossible
+[ ] collision-safe
+[ ] overwrite-safe
+[ ] tenant prefix not treated as auth
+
+UPLOAD
+[ ] resource auth
+[ ] size
+[ ] MIME
+[ ] extension
+[ ] file signature where source requires
+[ ] generated key
+[ ] provider upload
+[ ] metadata finalization
+[ ] failure cleanup
+[ ] no false-ready metadata
+[ ] no blind retry
+[ ] User A→B safe
+[ ] Tenant A→B safe
+[ ] process/lifecycle safe
+
+DOWNLOAD
+[ ] file ID / canonical metadata
+[ ] authorization
+[ ] provider lookup
+[ ] private delivery
+[ ] safe content headers
+[ ] peer blocked
+[ ] cross-Tenant blocked
+[ ] object key guessing blocked
+
+SIGNED URLS
+[ ] source-backed / N/A
+[ ] generated after authorization
+[ ] short-lived
+[ ] not DB canonical
+[ ] not logged
+[ ] not persisted client-side
+[ ] expired safe
+[ ] no peer issue
+[ ] no cross-Tenant issue
+[ ] no Push payload signed URL
+
+STREAMING
+[ ] source-backed
+[ ] no whole-file memory issue where large files actual
+[ ] error handling
+[ ] range actual/N/A
+
+FILES
+[ ] PDF actual
+[ ] images actual
+[ ] office docs actual/N/A
+[ ] executable rejected
+[ ] HTML/SVG handled safely
+
+FILENAMES
+[ ] Unicode
+[ ] Arabic
+[ ] bidi
+[ ] CRLF
+[ ] quotes
+[ ] content-disposition
+[ ] extension
+[ ] no header injection
+
+ASSIGNMENT FILES
+[ ] draft/published rules
+[ ] download
+[ ] deletion
+
+SUBMISSION FILES
+[ ] Student own
+[ ] Teacher authorized
+[ ] peer blocked
+[ ] history
+
+SUPPORT FILES
+[ ] requester/staff privacy
+[ ] internal attachments actual/N/A
+
+REPORT EXPORTS
+[ ] same report authorization
+[ ] private
+[ ] temporary retention actual
+[ ] no format privilege elevation
+
+PDF VIEWER
+[ ] authorized
+[ ] Web
+[ ] Native
+[ ] large PDF actual
+[ ] range actual/N/A
+
+RETENTION
+[ ] persistent academic
+[ ] temporary exports
+[ ] branding
+[ ] support
+[ ] submissions
+[ ] no arbitrary-age purge
+
+DELETE
+[ ] RBAC
+[ ] domain semantics
+[ ] soft/hard source-backed
+[ ] partial failure safe
+[ ] audit actual
+[ ] no raw storage delete bypass
+
+ORPHANS
+[ ] object-without-DB handling
+[ ] DB-without-object handling
+[ ] conservative cleanup
+[ ] dry run actual/source-backed
+[ ] no blind bucket sweep
+
+BACKUP / RECOVERY
+[ ] storage separate from DB backup
+[ ] persistent-file recovery requirement
+[ ] temporary exports classification
+[ ] provider capability honestly classified
+[ ] no false backup claim
+
+PROVIDER OUTAGE
+[ ] upload safe
+[ ] download safe
+[ ] no unrelated corruption
+[ ] timeout
+[ ] 429
+[ ] 5xx
+[ ] missing object
+[ ] safe errors
+
+CORS
+[ ] no direct client path => minimal/N/A
+OR
+[ ] direct path exact origins
+[ ] no wildcard
+
+CACHE
+[ ] private responses not public-cached
+[ ] signed URL not long-cached
+[ ] public branding actual/N/A
+[ ] no cross-user cache
+
+SECURITY
+[ ] service-role server-only
+[ ] client bundle leak 0
+[ ] Native bundle leak 0
+[ ] object key not auth
+[ ] file existence privacy
+[ ] bucket listing blocked
+[ ] no public academic bucket
+[ ] no raw provider errors
+
+LOCAL
+[ ] local provider
+[ ] test provider
+[ ] no cloud required
+[ ] isolated temp data
+[ ] cleanup safe
+
+REAL PROVIDER
+[ ] actual credentials status classified
+[ ] bucket provisioning status classified
+[ ] real privacy policy validation status honest
+[ ] no fabricated PASS
+
+STORAGE MIGRATION
+[ ] empty/new vs existing determined
+[ ] object migration source-backed/N/A
+[ ] no dual write unless required
+[ ] DB refs preserved
+[ ] restart safe if actual
+[ ] no live cutover yet
+
+NATIVE
+[ ] existing Prompt-5 adapters
+[ ] no service-role
+[ ] temp file privacy
+[ ] share/open/download
+[ ] no provider-specific domain logic
+
+WEB
+[ ] upload
+[ ] download
+[ ] preview
+[ ] no secret SDK config
+
+PHASE-12 P2
+[ ] metadata/RLS intact
+
+PHASE-11
+[ ] native file flow
+
+PHASE-10
+[ ] responsive
+[ ] Arabic
+[ ] RTL
+[ ] accessibility
+
+PHASE-9
+[ ] exports
+
+PHASE-8
+[ ] Support attachments
+
+PHASE-5
+[ ] storage architecture
+
+AUTHORIZATION
+[ ] Student peer blocked
+[ ] Teacher cross-Offering blocked
+[ ] Tenant Admin cross-Tenant blocked
+[ ] Platform Admin academic blocked
+
+RLS
+[ ] representative PASS
+
+DB
+[ ] migration expected 0
+[ ] db:check
+[ ] db:generate CLEAN
+[ ] no signed URL/provider secret columns
+
+API
+[ ] file DTO safe
+[ ] no raw bucket credentials
+[ ] OpenAPI parity
+
+DEPENDENCIES
+[ ] minimal
+[ ] server-side Supabase storage package only if required
+[ ] no client admin SDK
+[ ] no CDN SDK
+[ ] no unrelated dependency
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS/N/A
+
+TESTS
+[ ] focused storage
+[ ] authorization
+[ ] provider contract
+[ ] failure paths
+[ ] native regression
+[ ] report exports
+[ ] secret scan
+[ ] actual counts only
+
+REPEATABILITY
+[ ] local provider x2
+[ ] missing prod config x2
+[ ] upload x2
+[ ] download x2
+[ ] peer block x2
+[ ] cross-Tenant x2
+[ ] Platform Admin block x2
+[ ] traversal x2
+[ ] MIME spoof x2
+[ ] provider failure x2
+[ ] orphan path x2
+[ ] User A→B x2
+[ ] Tenant A→B x2
+[ ] signed URL x2/N/A
+[ ] local verify x2
+[ ] flaky required tests 0
+
+EXTERNAL
+[ ] no Web/API deployment
+[ ] no DNS change
+[ ] no Auth switch
+[ ] no Realtime switch
+[ ] no Push setup
+[ ] no production signing
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET STORAGE ARCHITECTURE
+================================================================
+
+CLIENT
+   │
+   ▼
+FASTIFY
+   │
+   ├── AUTH
+   ├── TENANT / PERSONA
+   ├── RESOURCE AUTHORIZATION
+   └── FILE METADATA AUTHORIZATION
+   │
+   ▼
+STORAGE SERVICE
+   │
+   ├── LOCAL PROVIDER (development/test)
+   └── SUPABASE STORAGE PROVIDER (production)
+            │
+            ▼
+        PRIVATE BUCKET
+
+
+No public academic file URL.
+
+
+================================================================
+UPLOAD TARGET
+================================================================
+
+AUTHORIZED USER
+      │
+      ▼
+RESOURCE AUTHORIZATION
+      │
+      ▼
+SERVER FILE VALIDATION
+      │
+      ▼
+SERVER-GENERATED OBJECT KEY
+      │
+      ▼
+PRIVATE STORAGE
+      │
+      ▼
+CANONICAL FILE METADATA
+      │
+      ▼
+SAFE FILE DTO
+
+
+================================================================
+DOWNLOAD TARGET
+================================================================
+
+FILE ID
+   │
+   ▼
+DB METADATA
+   │
+   ▼
+RESOURCE AUTHORIZATION
+   │
+   ▼
+STORAGE PROVIDER
+   │
+   ├── API STREAM
+   └── SHORT-LIVED SIGNED URL IF SOURCE-BACKED
+   │
+   ▼
+AUTHORIZED CLIENT
+
+
+================================================================
+SIGNED URL TARGET
+================================================================
+
+AUTHORIZED REQUEST
+        │
+        ▼
+SHORT-LIVED SIGNED URL
+        │
+        ▼
+TEMPORARY DELIVERY
+
+
+Never:
+
+signed URL
+→ DB canonical field
+→ persistent client cache
+→ Push payload
+→ logs
+
+
+================================================================
+PARTIAL FAILURE TARGET
+================================================================
+
+STORAGE WRITE SUCCEEDS
+       │
+       ▼
+DB FINALIZATION FAILS
+       │
+       ▼
+ORPHAN RECONCILIATION / CLEANUP
+
+
+OR
+
+
+DB PREPARATION SUCCEEDS
+       │
+       ▼
+STORAGE WRITE FAILS
+       │
+       ▼
+NOT READY / ROLLBACK SAFE STATE
+
+
+Never:
+metadata says READY when object does not exist.
+
+
+================================================================
+SECURITY TARGET
+================================================================
+
+SERVICE ROLE
+    │
+    ▼
+SERVER ONLY
+
+
+CLIENT
+    │
+    X
+NO SERVICE ROLE
+
+
+Object key:
+locator only.
+
+Not authority.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Production Storage report.
+
+Return only a concise terminal summary using ACTUAL repository/source values.
+
+Do NOT fabricate:
+
+- Supabase project
+- bucket name
+- bucket privacy state
+- service-role credentials
+- provider encryption state
+- backup capability
+- signed URL expiry
+- file-size limits
+- migration counts
+- test counts
+- PASS values
+
+
+FIRST LINE MUST BE:
+
+PHASE 12 — PROMPT 3: COMPLETE
+
+or
+
+PHASE 12 — PROMPT 3: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 12 — PROMPT 3: COMPLETE
+or
+PHASE 12 — PROMPT 3: NOT COMPLETE
+
+
+Production Storage:
+<PASS / NOT COMPLETE>
+
+
+Prompt-2 Prerequisite:
+<READY / NOT READY>
+
+
+Master Architecture Storage Reconciliation:
+<PASS / FAIL>
+
+
+Current Storage Provider:
+<actual>
+
+
+Production Storage Target:
+<actual>
+
+
+Provider-Neutral Storage Interface:
+<PASS / FAIL>
+
+
+Production Provider Implementation:
+<PASS / FAIL>
+
+
+Real Supabase Project:
+<actual / NOT PROVISIONED / UNKNOWN>
+
+Real Supabase Storage Connectivity:
+<PASS / DEFERRED-EXTERNAL / NOT EXECUTABLE / FAIL>
+
+
+Storage Provider Selection:
+<actual>
+
+
+Production Missing Storage Config:
+<FAIL-CLOSED / FAIL>
+
+
+Service-Role Server-Only:
+<YES / FAIL>
+
+Service-Role Client Bundle Findings:
+0
+
+Service-Role Native Bundle Findings:
+0
+
+Service-Role Logs:
+0
+
+
+Supabase URL Exposure:
+<client-safe only if actually needed / server-only actual>
+
+
+Bucket Architecture:
+<actual>
+
+Private Academic Bucket:
+<YES / FAIL>
+
+Public Academic Buckets:
+0
+
+Public Branding Bucket:
+<actual / N/A>
+
+Bucket-Per-Tenant:
+<NO / actual source-backed>
+
+
+Real Provider Bucket Privacy Verified:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+
+Canonical File Metadata:
+<PASS / FAIL>
+
+Provider Metadata As Domain Source:
+NO
+
+
+Object Key Strategy:
+<PASS / FAIL>
+
+User Filename Used As Full Object Key:
+NO
+
+PII In Object Key:
+<0 / exact justified cases>
+
+Collision Safety:
+<PASS / FAIL>
+
+Unintended Overwrite:
+0
+
+
+Upload:
+<PASS / FAIL>
+
+Authorization Before Provider Call:
+<PASS / FAIL>
+
+Size Validation:
+<PASS / FAIL>
+
+MIME Validation:
+<PASS / FAIL>
+
+Extension Validation:
+<PASS / FAIL>
+
+Magic-Byte / Content Validation:
+<actual / N/A>
+
+Traversal:
+BLOCKED
+
+CRLF / Header Injection:
+BLOCKED
+
+Unicode Filename:
+<PASS / FAIL>
+
+Arabic Filename:
+<PASS / FAIL>
+
+Bidi Filename:
+<PASS / FAIL>
+
+Duplicate Filename Overwrite:
+0
+
+
+DB/Storage Partial Failure:
+<PASS / FAIL>
+
+False-Ready Metadata:
+0
+
+Orphan Object Handling:
+<PASS / FAIL>
+
+Missing-Object Metadata Handling:
+<PASS / FAIL>
+
+
+Download:
+<PASS / FAIL>
+
+Object Key As Authorization:
+NO
+
+Unauthorized:
+BLOCKED
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+Signed URLs:
+<PASS / N/A / FAIL>
+
+Signed Read URL:
+<actual / N/A>
+
+Signed Upload URL:
+<actual / N/A>
+
+Expiry:
+<actual / N/A>
+
+Permanent DB Storage:
+0
+
+Persistent Client Storage:
+0
+
+Logs:
+0
+
+Issued Before Authorization:
+NO
+
+
+Direct Client Storage Upload:
+<YES SOURCE-BACKED / NO>
+
+Direct Client Privileged Credentials:
+0
+
+
+Streaming:
+<PASS / N/A / FAIL>
+
+Whole Large File Buffering:
+<actual>
+
+Range Requests:
+<PASS / N/A / FAIL>
+
+
+PDF Viewer:
+<PASS / N/A / FAIL>
+
+Web:
+<PASS / N/A / FAIL>
+
+Native:
+<PASS / N/A / FAIL>
+
+
+Assignments:
+<PASS / N/A / FAIL>
+
+Submissions:
+<PASS / N/A / FAIL>
+
+Support Attachments:
+<PASS / N/A / FAIL>
+
+Report Exports:
+<PASS / N/A / FAIL>
+
+Academic Content:
+<PASS / N/A / FAIL>
+
+
+Retention:
+<PASS / FAIL>
+
+Persistent Academic Files:
+<actual>
+
+Temporary Artifacts:
+<actual>
+
+Expired Export Handling:
+<actual / N/A>
+
+
+Delete Semantics:
+<PASS / FAIL>
+
+Soft Delete:
+<actual / N/A>
+
+Hard Delete:
+<actual / N/A>
+
+Raw Storage Delete Bypass:
+0
+
+
+Orphan Cleanup:
+<PASS / N/A / FAIL>
+
+Dry Run:
+<actual / N/A>
+
+Blind Bucket Sweep:
+NO
+
+
+Storage Backup / Recovery:
+<PASS / DEFERRED-OPS / FAIL>
+
+Database Backup Covers Objects:
+NO
+
+Provider Backup Capability:
+<actual / UNKNOWN / DEFERRED>
+
+Persistent Academic File Recovery:
+<actual requirement>
+
+
+Provider Outage:
+<PASS / FAIL>
+
+Timeout:
+<SAFE / FAIL>
+
+429:
+<SAFE / FAIL>
+
+5XX:
+<SAFE / FAIL>
+
+404 / Missing Object:
+<SAFE / FAIL>
+
+Raw Provider Error Leaked:
+0
+
+
+User A → User B:
+<PASS / FAIL>
+
+Late Upload Leak:
+0
+
+Late Download Leak:
+0
+
+Stale File Metadata Leak:
+0
+
+Temp File Leak:
+0
+
+
+Tenant A → Tenant B:
+<PASS / FAIL>
+
+Late Upload Leak:
+0
+
+Late Download Leak:
+0
+
+Metadata Leak:
+0
+
+
+Persona Downgrade:
+<PASS / FAIL>
+
+Privileged File Result Visible In Student:
+0
+
+
+Academic Year Scope:
+<PASS / N/A / FAIL>
+
+Offering Scope:
+<PASS / N/A / FAIL>
+
+
+Cache Isolation:
+<PASS / FAIL>
+
+Persistent Signed URL Cache:
+0
+
+Cross-User File Metadata Cache:
+0
+
+Cross-Tenant File Metadata Cache:
+0
+
+
+CORS:
+<PASS / N/A / FAIL>
+
+Direct Storage CORS Required:
+<YES / NO>
+
+Wildcard Storage Origins:
+0
+
+
+Private Cache Headers:
+<PASS / FAIL>
+
+Shared/Public Cache Of Protected Files:
+0
+
+
+Content-Disposition:
+<PASS / FAIL>
+
+Filename Header Injection:
+0
+
+
+Error Privacy:
+<PASS / FAIL>
+
+Bucket/Internal Path Leak:
+<0 / actual>
+
+Service Credential Leak:
+0
+
+Provider Stack Leak:
+0
+
+
+Local Development:
+<PASS / FAIL>
+
+Supabase Credentials Required:
+NO
+
+Local Provider:
+<PASS / FAIL>
+
+
+Test Environment:
+<PASS / FAIL>
+
+Production Bucket Used By Tests:
+NO
+
+
+Storage Migration Requirement:
+<NEW EMPTY STORAGE / MIGRATE EXISTING OBJECTS / actual>
+
+
+Object Migration:
+<PASS / N/A / DEFERRED / FAIL>
+
+Dual Write:
+<NO / actual source-backed>
+
+Dual Read:
+<NO / actual source-backed>
+
+Production Cutover:
+NOT PERFORMED
+
+
+Phase-12 Prompt-2 Regression:
+<PASS / FAIL>
+
+Database File Metadata:
+<PASS / FAIL>
+
+RLS:
+<PASS / FAIL>
+
+
+Phase-11 Native File Regression:
+<PASS / FAIL>
+
+
+Phase-10 UX / RTL Regression:
+<PASS / FAIL>
+
+
+Phase-9 Reports / Exports Regression:
+<PASS / FAIL>
+
+
+Phase-8 Support Regression:
+<PASS / N/A / FAIL>
+
+
+Phase-5 Storage Regression:
+<PASS / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+
+RLS Representative:
+<PASS / FAIL>
+
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+
+Database:
+<PASS>
+
+New Migration:
+<actual / NONE>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+Server-Side Supabase Storage Dependency:
+<actual / pre-existing / NONE>
+
+Client Admin SDK:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Storage Focused Tests:
+<actual commands + actual counts/results>
+
+
+Full Regression:
+<actual commands + actual counts/results>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Local Provider:
+<PASS x2 / FAIL>
+
+Production Fail-Closed Config:
+<PASS x2 / FAIL>
+
+Authorized Upload:
+<PASS x2 / FAIL>
+
+Unauthorized Upload:
+<BLOCKED x2 / FAIL>
+
+Authorized Download:
+<PASS x2 / FAIL>
+
+Student Peer:
+<BLOCKED x2 / FAIL>
+
+Teacher Cross-Offering:
+<BLOCKED x2 / FAIL>
+
+Cross-Tenant:
+<BLOCKED x2 / FAIL>
+
+Platform Admin Academic:
+<BLOCKED x2 / FAIL>
+
+Duplicate Filename:
+<PASS x2 / FAIL>
+
+Traversal:
+<BLOCKED x2 / FAIL>
+
+MIME Spoof:
+<SAFE x2 / FAIL>
+
+Provider Timeout:
+<SAFE x2 / FAIL>
+
+Storage/DB Partial Failure:
+<PASS x2 / FAIL>
+
+User A→B:
+<PASS x2 / FAIL>
+
+Tenant A→B:
+<PASS x2 / FAIL>
+
+Signed URL Security:
+<PASS x2 / N/A / FAIL>
+
+Report Export:
+<PASS x2 / FAIL>
+
+Native File Flow:
+<PASS x2 / N/A / FAIL>
+
+Secret Scan:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / FAIL>
+
+Flaky Required Tests:
+<actual>
+
+
+Real Provider Provisioning:
+<actual / DEFERRED-EXTERNAL>
+
+Real Private Bucket Verification:
+<actual / DEFERRED-EXTERNAL>
+
+Real Provider Backup Verification:
+<actual / DEFERRED-OPS / N/A>
+
+
+Known Storage Authorization Blockers:
+<0 OR exact>
+
+Known Bucket Privacy Blockers:
+<0 OR exact>
+
+Known Signed URL Blockers:
+<0 OR exact>
+
+Known Upload Blockers:
+<0 OR exact>
+
+Known Download Blockers:
+<0 OR exact>
+
+Known Retention/Cleanup Blockers:
+<0 OR exact>
+
+Known Provider-Outage Blockers:
+<0 OR exact>
+
+Known Local Development Regressions:
+<0 OR exact>
+
+Known Native File Regressions:
+<0 OR exact>
+
+Known External Provisioning Dependencies:
+<actual / NONE>
+
+
+Production Auth Switch:
+NONE
+
+Production Realtime Switch:
+NONE
+
+Production Push Setup:
+NONE
+
+Web/API Production Deployment:
+NONE
+
+DNS Changes:
+NONE
+
+Production Signing:
+NONE
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-12 Prompt-3 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-3 gates pass:
+
+READY FOR PHASE 12 PROMPT 4
+
+Otherwise:
+
+NOT READY FOR PHASE 12 PROMPT 4
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 12 — PROMPT 4/~8
+
+PRODUCTION AUTH
++
+SUPABASE AUTH PROVIDER
++
+LOCAL AUTH PROVIDER PARITY
++
+GOOGLE OAUTH
++
+APPLE SIGN IN
++
+EMAIL / PASSWORD
++
+EMAIL VERIFICATION
++
+PASSWORD RESET
++
+JWT VALIDATION
++
+JWKS
++
+ISSUER
++
+AUDIENCE
++
+AUTH SUBJECT ↔ APPLICATION USER MAPPING
++
+IDENTITY LINKING
++
+NO AUTOMATIC SAME-EMAIL ACCOUNT TAKEOVER
++
+FASTIFY AUTHORITATIVE SESSION BOUNDARY
++
+MEMORY-ONLY ACCESS TOKEN
++
+HTTPONLY REFRESH COOKIE
++
+CSRF
++
+COOKIE PRODUCTION TOPOLOGY
++
+WEB
++
+PWA
++
+IOS
++
+ANDROID
++
+NATIVE OAUTH CALLBACKS
++
+DEEP LINKS
++
+RETURN-TO
++
+SESSION RESTORATION
++
+LOGOUT
++
+USER A → USER B
++
+TENANT / PERSONA PRIVACY
++
+NO SERVICE-ROLE END-USER AUTH
++
+NO CLIENT SECRET EXPOSURE
++
+NO DIRECT AUTH PROVIDER → ACADEMIC AUTHORIZATION
++
+LOCAL DEVELOPMENT PRESERVED
+
+
+Prompt 4 will implement the production authentication provider while preserving the existing Fastify session/security boundary and keeping application user/RBAC/resource authorization separate from the external auth identity.
+
+Do not begin Phase 12 Prompt 4 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

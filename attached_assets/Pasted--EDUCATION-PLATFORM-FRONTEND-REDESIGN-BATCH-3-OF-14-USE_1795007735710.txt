@@ -1,0 +1,1962 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 3 OF 14
+# USERS + COMMUNICATIONS + REPORTS + SETTINGS + PROFILE + SUPPORT
+
+You are now receiving the approved visual references for:
+
+**Frontend Redesign — Batch 3/14**
+
+This batch continues directly from:
+
+- the approved Campus visual identity,
+- Batch 1 foundation,
+- and Batch 2 academic operations.
+
+Do not create a new visual language.
+
+The goal is to extend the same premium Campus design system into the administrative, communication, reporting, account, and support areas of the product.
+
+This prompt is intentionally DESCRIPTIVE.
+
+It defines:
+
+- visual intent,
+- UX direction,
+- information hierarchy,
+- responsive behavior,
+- brand consistency,
+- and expected product quality.
+
+It intentionally does NOT prescribe:
+
+- exact source files,
+- exact component names,
+- exact CSS architecture,
+- exact routing implementation,
+- exact state-management code,
+- exact database/backend implementation,
+- or exact technical steps.
+
+Inspect the current repository and determine the strongest implementation strategy yourself.
+
+Use:
+
+**the attached images for visual direction**
++
+**the current repository for functional truth**
++
+**your own senior frontend/product judgment for implementation.**
+
+---
+
+# 1. BATCH 3 SCOPE
+
+This batch covers six major areas:
+
+1. User Management
+2. Communications & Announcements
+3. Reports & Analytics
+4. General / Institution Settings
+5. User Profile & Account
+6. Support Center
+
+For each major area, visual references are supplied for:
+
+- Desktop
+- Mobile
+
+There are approximately:
+
+**12 primary visual references**
+
+plus an overview image of the complete Batch 3 direction.
+
+Use desktop and mobile references together.
+
+Do not treat the mobile screens as miniaturized desktop layouts.
+
+---
+
+# 2. GLOBAL VISUAL CONTINUITY
+
+Batch 3 must immediately look like part of the same application created in Batches 1 and 2.
+
+Preserve the established Campus identity:
+
+- Deep academic emerald
+- Teal / aqua support tones
+- Selective academic gold
+- Bright cool canvas
+- Frosted glass surfaces
+- Soft borders
+- Refined shadows
+- Rounded geometry
+- Modern Arabic typography
+- Clean English typography
+- Premium iOS-inspired material quality
+
+The user should never feel they entered a different product when switching from:
+
+Dashboard
+→ Assignments
+→ Users
+→ Reports
+→ Settings
+→ Support.
+
+---
+
+# 3. PRODUCT CHARACTER
+
+The Batch 3 areas should feel slightly more operational and administrative than the academic student-facing screens.
+
+The character should communicate:
+
+- control,
+- organization,
+- trust,
+- institutional professionalism,
+- clarity,
+- security,
+- and confidence.
+
+However, avoid making the admin areas feel like an old enterprise control panel.
+
+They should still feel elegant, modern, and premium.
+
+---
+
+# 4. DEFAULT COLOR DIRECTION
+
+Continue using the approved Campus palette.
+
+Primary family:
+
+Deep Emerald:
+approximately `#0B4D42`
+
+Primary Emerald:
+approximately `#0E7A6A`
+
+Supporting Teal/Aqua:
+approved Campus secondary family
+
+Academic Gold:
+approximately `#D4A76A`
+
+Light Surfaces:
+white / ivory / pale blue-jade
+
+Semantic colors remain separate:
+
+Success:
+green
+
+Warning:
+amber
+
+Danger:
+refined red/coral
+
+Information:
+calm blue
+
+Use semantic colors for meaning.
+
+Use brand colors for identity.
+
+Do not confuse the two.
+
+---
+
+# 5. GLASS MATERIAL
+
+Continue the glass-inspired visual language.
+
+Use:
+
+- translucent white surfaces,
+- subtle cool tint,
+- thin luminous borders,
+- controlled background blur,
+- soft elevation,
+- refined shadows,
+- light reflection/highlight,
+- subtle layered depth.
+
+Do not create excessive blur.
+
+Data-dense pages must remain crisp.
+
+The glass language should create polish without reducing productivity.
+
+---
+
+# 6. DESKTOP APP SHELL
+
+All desktop Batch 3 screens should remain within the same App Shell introduced earlier.
+
+Preserve:
+
+- premium emerald sidebar,
+- Campus/institution branding,
+- user context,
+- notifications,
+- current navigation,
+- content canvas,
+- permission-aware navigation.
+
+Only the active module changes.
+
+Do not create a different shell for administrative screens.
+
+---
+
+# 7. MOBILE APP SHELL
+
+Continue the established mobile system.
+
+Preserve:
+
+- compact native-feeling header,
+- bottom navigation,
+- More navigation for secondary features,
+- safe areas,
+- touch-friendly controls,
+- strong RTL support,
+- consistent typography.
+
+Batch 3 mobile references focus on content and should naturally fit inside this shell.
+
+---
+
+# 8. PAGE HEADER LANGUAGE
+
+Use a consistent compact premium page header across Batch 3.
+
+Typical structure:
+
+- Strong title
+- Short contextual description
+- Optional contextual icon
+- Optional primary action
+- Filters or secondary controls below
+
+Avoid large marketing-style heroes on operational pages.
+
+The page title should remain immediately visible.
+
+---
+
+# 9. USER MANAGEMENT — DESKTOP
+
+The User Management reference represents an institution-level administrative workspace.
+
+The page should communicate:
+
+- user oversight,
+- role/membership awareness,
+- quick filtering,
+- efficient administration,
+- and clear account state.
+
+The visual composition includes concepts such as:
+
+- page title,
+- short description,
+- primary Add User / Invite action,
+- role/category filters,
+- user list/table,
+- user identity,
+- role/persona,
+- account/status state,
+- creation or membership date,
+- compact actions.
+
+The interface should feel efficient for an administrator managing many users.
+
+---
+
+# 10. USER MANAGEMENT INFORMATION HIERARCHY
+
+Each user record should prioritize:
+
+1. Who the user is
+2. What their relationship/persona is
+3. Their current account/membership state
+4. Relevant administrative actions
+
+Potential visible identity elements:
+
+- avatar or initials,
+- full name,
+- email where appropriate,
+- role/membership context,
+- status.
+
+Do not expose unnecessary sensitive information.
+
+---
+
+# 11. USER MANAGEMENT FILTERS
+
+The visual reference suggests filters such as:
+
+- All
+- Students
+- Teachers
+- Administrators
+
+Use actual repository concepts.
+
+Do not invent a role or filter merely because it appears in the mockup.
+
+Filters should:
+
+- look like the established segmented/pill system,
+- be easy to scan,
+- have a strong selected state,
+- remain useful on mobile.
+
+---
+
+# 12. USER STATUS
+
+Use refined status pills for real states such as those already represented by the application.
+
+Examples conceptually:
+
+- Active
+- Pending
+- Suspended
+- Invited
+- Inactive
+
+Use only real source-backed states.
+
+Do not invent account lifecycle semantics.
+
+---
+
+# 13. USER ACTIONS
+
+Desktop may use compact overflow menus for secondary administrative actions.
+
+Avoid placing many buttons inside every row.
+
+Primary user-management actions should remain obvious.
+
+Secondary/destructive actions can live behind a contextual menu where appropriate.
+
+---
+
+# 14. USER MANAGEMENT — MOBILE
+
+The mobile user-management reference converts the dense desktop table into a cleaner vertical list.
+
+The mobile experience should prioritize:
+
+- name,
+- role,
+- status,
+- avatar/initials,
+- quick access to relevant actions.
+
+Filters should remain easy to reach.
+
+If creation/invitation is allowed, a floating or prominent add action may be appropriate.
+
+Do not force desktop table columns onto a narrow screen.
+
+---
+
+# 15. USER MANAGEMENT VISUAL TONE
+
+This is an administrative tool.
+
+The page should feel:
+
+- structured,
+- efficient,
+- safe,
+- calm,
+- professional.
+
+Avoid making user-management rows overly decorative.
+
+Readability is more important than visual novelty.
+
+---
+
+# 16. COMMUNICATIONS — DESKTOP
+
+The Communications reference combines a visual hub for institution communication.
+
+It represents concepts such as:
+
+- Announcements
+- Broadcast/group communication
+- Supportive communication channels
+- Recent communication activity
+
+The visual layout includes:
+
+- page title,
+- short explanatory subtitle,
+- several high-level communication action cards,
+- announcement area,
+- recent messages/communication items,
+- clear distinction between communication types.
+
+Use actual functionality from the repository.
+
+Do NOT invent a full chat system if one does not exist.
+
+---
+
+# 17. COMMUNICATIONS — IMPORTANT PRODUCT TRUTH
+
+The reference contains concepts resembling:
+
+- New Announcement
+- Group Message
+- Chat / conversation
+
+Treat these as visual ideas.
+
+Inspect the real application.
+
+If the actual system contains:
+
+- Announcements
+- Notifications
+- Support
+- communication-related functionality
+
+map the design to those real capabilities.
+
+Do not create:
+
+- real-time chat,
+- direct messaging,
+- SMS system,
+- email composer,
+- group messaging engine
+
+unless these are already source-backed.
+
+---
+
+# 18. ANNOUNCEMENTS
+
+Announcements should visually feel important but not alarming.
+
+Use:
+
+- academic gold or brand accent,
+- publication/status indicators,
+- title,
+- date,
+- target/audience context where available,
+- concise previews.
+
+Published announcements should feel authoritative.
+
+Draft/archived states should remain visually distinct.
+
+---
+
+# 19. COMMUNICATION ACTION CARDS
+
+The reference uses large communication cards at the top.
+
+These can be interpreted as contextual shortcuts to real communication modules.
+
+Examples might include:
+
+- Create Announcement
+- View Notifications
+- Open Support
+- other real communication functions
+
+Only use actions that truly exist.
+
+Do not place dead buttons.
+
+---
+
+# 20. COMMUNICATIONS — MOBILE
+
+The mobile communication screen is intentionally simple.
+
+It uses large touch-friendly action rows/cards.
+
+The experience should allow the user to quickly identify:
+
+- what communication function they need,
+- whether they can create something,
+- where to see recent communication.
+
+Avoid dense administrative layouts on mobile.
+
+---
+
+# 21. REPORTS & ANALYTICS — DESKTOP
+
+The Reports reference represents a high-level reporting workspace.
+
+The visual direction includes:
+
+- page title,
+- academic context filter,
+- KPI summary cards,
+- report categories,
+- selected visual trend/chart,
+- quick links to detailed reports.
+
+The page should feel informative but not like an artificial business-intelligence dashboard.
+
+Reports remain education-focused.
+
+---
+
+# 22. REPORT KPI CARDS
+
+The reference contains example values such as:
+
+- total students,
+- total teachers,
+- attendance rate,
+- average performance.
+
+These numbers are EXAMPLES ONLY.
+
+Do not hardcode them.
+
+Do not invent new analytics calculations.
+
+Only show KPI summaries when the current application provides canonical, authorized, trustworthy data.
+
+If a KPI is not available:
+
+adapt the design using real report categories or source-backed summaries.
+
+---
+
+# 23. REPORTS ARE NOT DECORATIVE ANALYTICS
+
+Do not create fake graphs merely because the concept image contains charts.
+
+Charts should appear only where:
+
+- the application already has appropriate data,
+- the metric is meaningful,
+- authorization is correct,
+- and the calculation is canonical.
+
+Reports must remain honest.
+
+---
+
+# 24. REPORT CATEGORIES
+
+The existing product may contain report areas such as:
+
+- Attendance
+- Grades
+- Assignments
+- Assessments
+- Academic progress
+- Student own reports
+
+Use the actual current repository.
+
+Present available report types as refined navigation/action cards.
+
+---
+
+# 25. REPORT CHART STYLE
+
+Where real chart data exists:
+
+Use a restrained academic visual style.
+
+Preferred colors:
+
+- emerald,
+- jade,
+- teal,
+- academic gold,
+- calm information blue.
+
+Avoid:
+
+- rainbow dashboards,
+- excessive gradients,
+- flashy financial-dashboard styling.
+
+Charts should be elegant and easy to read.
+
+---
+
+# 26. REPORTS MOBILE
+
+The mobile Reports reference simplifies reporting into:
+
+- academic/context selector,
+- compact high-level indicators,
+- clear report destinations.
+
+Do not attempt to display a complex desktop analytics dashboard on a phone.
+
+Mobile should prioritize:
+
+1. selecting context,
+2. understanding key source-backed information,
+3. opening the relevant detailed report.
+
+---
+
+# 27. REPORT AUTHORIZATION
+
+Visual improvements must not change authorization.
+
+A filter is not authorization.
+
+A report card appearing in a dashboard must not grant access.
+
+Maintain existing:
+
+- student own-data rules,
+- teacher resource scope,
+- tenant scope,
+- Platform Admin boundaries.
+
+---
+
+# 28. GENERAL SETTINGS — DESKTOP
+
+The Settings reference represents institution/general configuration.
+
+The design should feel like a premium settings application rather than a long generic form.
+
+The visual includes:
+
+- page title,
+- category tabs or segmented navigation,
+- institution settings,
+- branding/appearance,
+- notifications,
+- security,
+- integrations or other real categories,
+- clear save action.
+
+Use only categories that actually exist.
+
+---
+
+# 29. SETTINGS INFORMATION ARCHITECTURE
+
+Settings should be organized into understandable groups.
+
+Potential groups depending on current functionality:
+
+- Institution
+- Branding
+- Localization
+- Timezone
+- Feature configuration
+- Notifications
+- Account/security-related configuration
+- Integrations
+
+Do not invent missing configuration.
+
+Group existing settings more clearly.
+
+---
+
+# 30. INSTITUTION SETTINGS
+
+Where supported, institution settings may contain:
+
+- institution name,
+- description,
+- logo,
+- branding colors,
+- locale,
+- timezone,
+- supported languages,
+- week start day,
+- existing feature flags.
+
+Present them elegantly.
+
+The user should clearly understand which settings affect the institution globally.
+
+---
+
+# 31. BRAND SETTINGS
+
+Brand configuration should visually reflect the Campus theming system.
+
+Potential existing controls may include:
+
+- Logo
+- Primary color
+- Accent color
+
+Provide clear preview and feedback where appropriate.
+
+Do not turn branding into a complex design editor.
+
+The institution personalizes the product.
+
+It does not rebuild the design system.
+
+---
+
+# 32. SETTINGS FORM STYLE
+
+Use:
+
+- clear labels,
+- useful descriptions,
+- grouped sections,
+- comfortable field spacing,
+- obvious save state,
+- subtle dividers,
+- premium glass containers.
+
+Avoid one huge undifferentiated form.
+
+---
+
+# 33. SETTINGS — MOBILE
+
+The mobile reference treats Settings more like a native settings application.
+
+This is a strong direction.
+
+Use clean grouped navigation rows such as:
+
+- Institution Settings
+- Appearance
+- Notifications
+- Security
+- Integrations
+
+depending on actual functions.
+
+Tapping a group can navigate to the real corresponding screen/section.
+
+The page should be comfortable on a phone.
+
+---
+
+# 34. PROFILE — DESKTOP
+
+The Profile reference represents personal account management.
+
+It visually contains:
+
+- user identity,
+- avatar,
+- name,
+- account information,
+- editable personal data,
+- password/security access,
+- preferences,
+- notifications,
+- save action.
+
+Use only actual editable profile data.
+
+Do not expose or invent fields that are not part of the account model.
+
+---
+
+# 35. PROFILE IDENTITY
+
+The profile page should visually emphasize the person.
+
+Use:
+
+- avatar or initials,
+- full name,
+- persona/membership context if appropriate,
+- email.
+
+The identity block should feel premium but restrained.
+
+Avoid social-network styling.
+
+This remains a productivity platform.
+
+---
+
+# 36. PROFILE PHOTO
+
+If the product currently supports profile/avatar upload:
+
+design it elegantly.
+
+If it does NOT:
+
+do not create an unsupported upload pipeline merely to match the image.
+
+Use:
+
+- initials,
+- generated avatar,
+- or existing image data
+
+as appropriate.
+
+---
+
+# 37. PERSONAL INFORMATION
+
+Only show fields that are genuinely part of the current user model.
+
+Do not invent:
+
+- phone number,
+- address,
+- birthday,
+- biography,
+- job title
+
+unless these exist.
+
+The screenshot is conceptual.
+
+Repository truth wins.
+
+---
+
+# 38. PROFILE SECURITY
+
+Account/security actions should feel separate from normal personal-data editing.
+
+Examples if source-backed:
+
+- Change Password
+- Session/security options
+- Authentication information
+
+Use clear visual hierarchy.
+
+Security actions should not be hidden inside decorative cards.
+
+---
+
+# 39. PROFILE PREFERENCES
+
+If the user can configure:
+
+- language,
+- notifications,
+- display-related preferences,
+- other supported preferences,
+
+present them in a coherent preferences section.
+
+Do not invent preference storage just for the mockup.
+
+---
+
+# 40. PROFILE — MOBILE
+
+The mobile Profile reference behaves like a native account/settings screen.
+
+It emphasizes:
+
+- avatar,
+- name,
+- role/context,
+- account sections,
+- personal data,
+- password/security,
+- preferences,
+- notifications.
+
+Use large touch-friendly rows.
+
+Avoid placing a large desktop form directly on mobile.
+
+---
+
+# 41. SUPPORT CENTER — DESKTOP
+
+The Support Center reference presents a calm help hub.
+
+It contains concepts such as:
+
+- search/help field,
+- frequently asked questions,
+- create/open support ticket,
+- usage guide,
+- helpful resources,
+- educational/help content.
+
+The page should immediately answer:
+
+**How can we help you?**
+
+without becoming visually noisy.
+
+---
+
+# 42. SUPPORT EXPERIENCE
+
+The existing support domain should remain the functional source of truth.
+
+If the application currently supports:
+
+- Support cases
+- Case creation
+- Case detail
+- Replies
+- Attachments
+- Staff management
+
+retain those workflows.
+
+The reference is mainly for improving the entry/support-hub experience.
+
+---
+
+# 43. SUPPORT ACTION CARDS
+
+Use large helpful cards for real actions such as:
+
+- Create Support Case
+- View My Cases
+- Help / Guide content if available
+- FAQ if available
+
+If the repository has no FAQ knowledge base:
+
+do not fabricate a huge FAQ system.
+
+The card can be adapted to actual resources.
+
+---
+
+# 44. SUPPORT SEARCH
+
+The reference contains a support search field.
+
+Only implement functional search if real searchable resources exist.
+
+Do not place a search field that returns nothing.
+
+If no searchable help library exists:
+
+replace it with a useful existing support action or simplify the page.
+
+---
+
+# 45. SUPPORT RESOURCES
+
+The concept includes resources such as:
+
+- FAQs
+- Help articles
+- Tutorials
+- Updates
+
+Treat these as inspiration.
+
+Use only real content/resources.
+
+Do not introduce a CMS or help-center backend during this visual batch unless already present.
+
+---
+
+# 46. SUPPORT MOBILE
+
+The mobile Support reference is very simple and native-feeling.
+
+It emphasizes major actions:
+
+- FAQ/help
+- Support case
+- Usage guide
+
+and a small resources section.
+
+The user should reach support quickly.
+
+Avoid burying ticket creation inside deep menus.
+
+---
+
+# 47. DATA-DENSE VS NAVIGATION-HEAVY PAGES
+
+Batch 3 contains two distinct visual families.
+
+Data-dense:
+
+- Users
+- Reports
+
+Navigation/form oriented:
+
+- Communications
+- Settings
+- Profile
+- Support
+
+Use the same design language while respecting their different productivity needs.
+
+Do not make every page a dashboard.
+
+---
+
+# 48. TABLE STYLE
+
+User Management may use tables on desktop.
+
+Keep them:
+
+- clean,
+- compact,
+- highly readable,
+- softly separated,
+- action-efficient.
+
+Use subtle row hover.
+
+Avoid strong gridlines.
+
+Mobile should convert tables into record rows/cards.
+
+---
+
+# 49. FORMS
+
+Settings and Profile forms require a unified premium form language.
+
+Use:
+
+- consistent input height,
+- clear labels,
+- description text,
+- validation states,
+- focus state,
+- clean selects,
+- toggles,
+- grouped sections.
+
+Do not use floating labels purely for aesthetics.
+
+---
+
+# 50. TOGGLES
+
+Settings screens may contain toggles.
+
+Use an iOS-inspired but Campus-branded toggle style.
+
+Active:
+
+emerald.
+
+Inactive:
+
+soft neutral.
+
+Maintain strong keyboard/focus support.
+
+Do not create switches for values that are not actually boolean.
+
+---
+
+# 51. SEGMENTED CONTROLS
+
+Tabs and segmented filters should reuse the same visual language introduced earlier.
+
+Selected:
+
+- brand emerald,
+- high contrast,
+- refined highlight.
+
+Unselected:
+
+- pale glass,
+- subtle border,
+- muted ink.
+
+Maintain consistency across:
+
+- Users
+- Communications
+- Settings
+- Reports.
+
+---
+
+# 52. ICON SYSTEM
+
+Continue using the same academic outline icon language.
+
+Relevant Batch 3 icons may include:
+
+- users,
+- user add,
+- announcement/megaphone,
+- mail,
+- message,
+- chart,
+- report,
+- settings,
+- palette,
+- security/lock,
+- link/integration,
+- profile,
+- password,
+- notification,
+- support ticket,
+- question/help,
+- book/guide.
+
+Keep stroke and visual weight consistent.
+
+---
+
+# 53. GOLD ACCENTS
+
+Academic gold can be especially useful in Batch 3 for:
+
+- announcements,
+- premium report indicators,
+- help/support highlights,
+- selected branding features.
+
+Use sparingly.
+
+Emerald remains dominant.
+
+---
+
+# 54. PROFILE / AVATAR STYLE
+
+Use a clean circular avatar treatment.
+
+Where no real photo exists:
+
+use initials or existing fallback.
+
+Do not ship fake stock profile photos as default user avatars.
+
+---
+
+# 55. SEARCH FIELDS
+
+Some references include search.
+
+Search must be functional.
+
+Good candidates may include:
+
+- users,
+- support resources,
+- reports if current filtering supports it.
+
+Never add a purely decorative search field.
+
+---
+
+# 56. FILTERS
+
+Filters should be:
+
+- concise,
+- discoverable,
+- responsive,
+- easy to clear,
+- visually coherent.
+
+On mobile, large filter sets may collapse into a sheet or compact selector.
+
+Use actual filter capability.
+
+---
+
+# 57. MOBILE UX PHILOSOPHY
+
+Batch 3 mobile screens should feel similar to native iOS productivity screens.
+
+Use:
+
+- grouped lists,
+- large touch areas,
+- simple hierarchy,
+- clear section titles,
+- compact cards,
+- minimal clutter.
+
+Avoid squeezing desktop admin dashboards into phones.
+
+---
+
+# 58. MOBILE USER ADMINISTRATION
+
+Mobile User Management should support quick inspection and common actions.
+
+Complex bulk administration may remain better suited to desktop/tablet.
+
+Do not force every advanced admin operation into a tiny viewport if a simplified mobile workflow is more usable.
+
+Preserve access to necessary functions.
+
+---
+
+# 59. MOBILE REPORTING
+
+Mobile reports should prioritize summaries and drill-down.
+
+Do not attempt to reproduce complex multi-column charts or large report tables in a single view.
+
+Allow the user to select a report and open a dedicated responsive report experience.
+
+---
+
+# 60. MOBILE SETTINGS
+
+Mobile settings should resemble a premium native settings list.
+
+Strong grouping.
+
+Clear iconography.
+
+Minimal noise.
+
+Details should open into focused screens or sections.
+
+---
+
+# 61. MOBILE PROFILE
+
+Profile mobile should prioritize identity and account actions.
+
+Use clean rows and grouped sections.
+
+Long editable forms may use dedicated edit screens/dialogs rather than showing every field immediately.
+
+Use judgment.
+
+---
+
+# 62. MOBILE SUPPORT
+
+Support should be especially simple.
+
+The user should be able to reach:
+
+- case creation,
+- existing cases,
+- help resources
+
+within very few taps.
+
+---
+
+# 63. RESPONSIVE TABLET EXPERIENCE
+
+Tablet quality is especially important for:
+
+- user management,
+- reports,
+- settings.
+
+Do not optimize only phone + desktop.
+
+At tablet width:
+
+- tables may remain tables,
+- side-by-side settings sections may become possible,
+- profile can use split layout,
+- reports can use compact charts.
+
+Treat tablet as a first-class state.
+
+---
+
+# 64. EMPTY STATES
+
+Design useful empty states.
+
+Examples conceptually:
+
+No users found
+No announcements
+No report data
+No support cases
+
+Use:
+
+- small icon,
+- clear title,
+- concise explanation,
+- relevant authorized action.
+
+Avoid giant illustrations.
+
+---
+
+# 65. LOADING STATES
+
+Use layout-aware skeletons.
+
+Examples:
+
+Users:
+table row skeletons
+
+Reports:
+metric/chart skeleton
+
+Settings:
+form block skeleton where needed
+
+Profile:
+identity/form skeleton
+
+Support:
+card/list skeleton
+
+Avoid generic full-page spinners.
+
+---
+
+# 66. ERROR STATES
+
+Errors should remain visually consistent with earlier batches.
+
+Use:
+
+- calm error surface,
+- danger icon,
+- readable message,
+- retry where safe.
+
+Do not expose technical errors.
+
+---
+
+# 67. PERMISSION STATES
+
+If the user does not have access:
+
+do not simply hide a broken page under an empty layout.
+
+Follow the existing authorization UX.
+
+Do not broaden permission solely for visual completeness.
+
+---
+
+# 68. ROLE-AWARE ADMIN FEATURES
+
+User management, institution settings, and reports are likely capability-controlled.
+
+Maintain real access boundaries.
+
+For example:
+
+A student should not see institution user administration merely because a reference image exists.
+
+A teacher should not automatically gain institution settings.
+
+Platform Admin should not automatically gain tenant academic access.
+
+---
+
+# 69. REPORT PRIVACY
+
+Reports may contain sensitive:
+
+- attendance,
+- grades,
+- assignments,
+- assessments,
+- student academic information.
+
+Preserve server/resource authorization.
+
+The visual layer must not accidentally expose private summaries through preloaded data or hidden elements.
+
+---
+
+# 70. SUPPORT PRIVACY
+
+Support cases can contain private information.
+
+Maintain:
+
+- requester boundaries,
+- staff boundaries,
+- internal-note privacy,
+- attachment privacy.
+
+Do not show staff-only controls to normal users.
+
+---
+
+# 71. SETTINGS SAFETY
+
+Be especially careful with settings that affect the institution globally.
+
+Potential destructive/high-impact changes should have:
+
+- clear explanation,
+- deliberate confirmation where existing behavior requires it,
+- visible save/result state.
+
+Do not make global institution settings feel casual.
+
+---
+
+# 72. UNSAVED CHANGES
+
+If the current Settings/Profile flows track unsaved changes:
+
+preserve that behavior.
+
+Visual redesign should make save state clear.
+
+Do not invent autosave unless existing behavior supports it.
+
+---
+
+# 73. CUSTOMER BRANDING
+
+Batch 3 Settings is particularly important for customer branding.
+
+The Campus identity is the default.
+
+When an institution provides:
+
+- name,
+- logo,
+- primary color,
+- accent color,
+
+the product should personalize correctly.
+
+Do not allow institution branding to destroy:
+
+- semantic colors,
+- contrast,
+- typography,
+- spacing,
+- component consistency.
+
+---
+
+# 74. REPORT VISUALIZATION
+
+Charts and metrics must remain subordinate to actual report meaning.
+
+Do not create analytics theater.
+
+Every chart should answer a useful question.
+
+Examples:
+
+attendance trend,
+grade distribution,
+academic progress,
+
+only when real source data exists.
+
+---
+
+# 75. DATE / TIME PRESENTATION
+
+Use localized and institution-aware date/time formatting.
+
+This affects:
+
+- user creation/invitation dates,
+- announcement dates,
+- reports,
+- support case activity.
+
+Maintain real timezone semantics.
+
+Do not copy dates from the screenshot.
+
+---
+
+# 76. ARABIC RTL
+
+The references are Arabic-first.
+
+Pay special attention to:
+
+- user table ordering,
+- report charts,
+- segmented controls,
+- setting rows,
+- profile forms,
+- help cards,
+- chevrons,
+- date alignment,
+- search icons,
+- action menus.
+
+Arabic should feel designed from the start.
+
+---
+
+# 77. ENGLISH LTR
+
+Every redesigned page must work equally well in English.
+
+Do not produce an Arabic-perfect layout that becomes awkward in LTR.
+
+Long English labels should wrap gracefully.
+
+---
+
+# 78. TYPOGRAPHY
+
+Continue the approved typography.
+
+Arabic:
+Cairo-style professional UI.
+
+English:
+Inter-style clean UI.
+
+Use consistent hierarchy:
+
+Page title:
+strong
+
+Section heading:
+semibold
+
+Card title:
+medium/semibold
+
+Body:
+regular
+
+Metadata:
+muted
+
+Tables:
+compact
+
+Numbers:
+clear.
+
+---
+
+# 79. VISUAL DENSITY
+
+User Management and Reports need more density than Support or Profile.
+
+Do not enforce one fixed density across all modules.
+
+Use the same design system with context-appropriate density.
+
+---
+
+# 80. PREMIUM DETAILS
+
+Focus on details such as:
+
+- subtle separators,
+- consistent icon boxes,
+- aligned controls,
+- accurate padding,
+- consistent badge height,
+- thoughtful typography,
+- elegant focus rings,
+- smooth transitions,
+- refined dropdowns,
+- clear card hierarchy.
+
+The final quality should feel intentional.
+
+---
+
+# 81. MOTION
+
+Use subtle motion only.
+
+Good uses:
+
+- tab selection,
+- button press,
+- menu/dialog opening,
+- list hover,
+- mobile navigation,
+- accordion/settings sections.
+
+Avoid flashy animation.
+
+Respect reduced-motion preferences.
+
+---
+
+# 82. PERFORMANCE
+
+Do not introduce excessive visual overhead.
+
+Be careful with:
+
+- giant blurred panels,
+- complex background effects,
+- chart animation,
+- many shadows,
+- heavy profile images,
+- large decorative assets.
+
+Use the glass identity efficiently.
+
+---
+
+# 83. DO NOT ADD A NEW UI FRAMEWORK
+
+Use the existing frontend stack and established design system.
+
+Do not introduce a second large component system merely to implement Batch 3.
+
+The final product must remain cohesive.
+
+---
+
+# 84. DO NOT HARD-CODE REFERENCE DATA
+
+The mockups include illustrative:
+
+- names,
+- counts,
+- percentages,
+- dates,
+- emails,
+- phone numbers,
+- institution names,
+- report values.
+
+These are NOT production values.
+
+Use actual application data.
+
+If data does not exist:
+
+show the real empty state or adapt the design.
+
+---
+
+# 85. DO NOT INVENT USER PROFILE FIELDS
+
+This is particularly important.
+
+The concept image may display:
+
+- phone,
+- avatar,
+- preferences,
+- personal data.
+
+Only use fields that are actually present in the domain.
+
+Do not extend the database merely to imitate a generated screenshot.
+
+---
+
+# 86. DO NOT INVENT COMMUNICATION SYSTEMS
+
+Do not create:
+
+- live chat,
+- direct messaging,
+- group chat,
+- SMS,
+- email marketing,
+- internal inbox
+
+unless already implemented or explicitly source-backed.
+
+Map the visual concept to real:
+
+- Announcements,
+- Notifications,
+- Support,
+- other existing communication features.
+
+---
+
+# 87. DO NOT INVENT ANALYTICS
+
+Do not create new:
+
+- KPI backend,
+- warehouse,
+- analytics tables,
+- aggregate services
+
+solely for the Reports landing page.
+
+Reuse canonical report data.
+
+---
+
+# 88. DO NOT INVENT HELP CMS
+
+Do not build a knowledge-base CMS simply because the Support concept contains guides or FAQ.
+
+Use real support resources if they exist.
+
+If they do not exist:
+
+adapt the support hub accordingly.
+
+---
+
+# 89. PRODUCT TRUTH RULE
+
+Whenever an image and the actual application disagree:
+
+**the application wins functionally.**
+
+Examples:
+
+Reference shows a user phone number.
+App has no phone.
+→ Do not invent phone.
+
+Reference shows messaging.
+App only has announcements/support.
+→ Adapt it.
+
+Reference shows KPI.
+No canonical KPI.
+→ Omit/adapt it.
+
+Reference shows integration setting.
+No integration system.
+→ Do not create a fake setting.
+
+---
+
+# 90. VISUAL TRUTH RULE
+
+Whenever functionality allows multiple good visual solutions:
+
+use the references and approved Campus identity as your visual authority.
+
+Preserve:
+
+- emerald,
+- gold,
+- glass,
+- premium academic atmosphere,
+- rounded surfaces,
+- calm spacing,
+- native-feeling mobile layouts.
+
+---
+
+# 91. CREATIVE FREEDOM
+
+You are explicitly encouraged to improve the images.
+
+Possible improvements include:
+
+- clearer filters,
+- better responsive layout,
+- improved user-table density,
+- better report hierarchy,
+- stronger Settings information architecture,
+- cleaner Profile grouping,
+- better Support discovery,
+- more accessible interaction,
+- more consistent mobile patterns.
+
+Do not feel obligated to reproduce visual mistakes.
+
+---
+
+# 92. REFERENCE ORDER
+
+Use the attached references according to their filenames/order.
+
+### DESKTOP
+
+1. Desktop User Management
+2. Desktop Communications / Announcements
+3. Desktop Reports / Analytics
+4. Desktop General Settings
+5. Desktop Profile
+6. Desktop Support Center
+
+### MOBILE
+
+7. Mobile User Management
+8. Mobile Communications
+9. Mobile Reports
+10. Mobile Settings
+11. Mobile Profile
+12. Mobile Support
+
+The Batch 3 overview board may also be included for overall visual context.
+
+---
+
+# 93. VISUAL ESSENCE PER MODULE
+
+Each feature should have a distinct functional emphasis while sharing the same design system.
+
+### Users
+Structured administration and fast identity scanning.
+
+### Communications
+Clear institutional communication and discovery.
+
+### Reports
+Trustworthy academic information and drill-down.
+
+### Settings
+Controlled configuration and clarity.
+
+### Profile
+Personal identity and account management.
+
+### Support
+Fast help, reassurance, and simple access to assistance.
+
+---
+
+# 94. EXPECTED EXPERIENCE AFTER BATCH 3
+
+After this batch, the product should feel significantly more complete.
+
+The user should be able to move from academic work into institutional administration without encountering a visual quality drop.
+
+Core experience should now feel coherent across:
+
+- Dashboard
+- Academic Operations
+- Users
+- Communication
+- Reports
+- Settings
+- Account
+- Support
+
+This should feel like a real premium commercial Education Platform.
+
+---
+
+# 95. RESPONSIBILITY
+
+You are responsible for deciding the technical implementation based on the actual current repository.
+
+Determine yourself:
+
+- which existing screens correspond to the references,
+- which patterns already exist from previous batches,
+- which shared components should be reused,
+- where current layouts should be refined,
+- what responsive structure is strongest,
+- which image concepts cannot map directly to functionality,
+- how to preserve permissions and business behavior.
+
+Do not ask the user for low-level implementation instructions that can be derived from the code.
+
+---
+
+# 96. DO NOT OVERFIT
+
+The result must remain robust with:
+
+- long Arabic names,
+- long English names,
+- many users,
+- zero users,
+- many reports,
+- no report data,
+- multiple institution brands,
+- different permissions,
+- mobile,
+- tablet,
+- desktop.
+
+Do not create CSS that only works with the exact mockup values.
+
+---
+
+# 97. BATCH 3 VISUAL ACCEPTANCE
+
+This batch is visually successful when:
+
+- all six modules clearly belong to Campus,
+- desktop pages feel refined and productive,
+- mobile pages feel focused and native,
+- the Settings area feels premium,
+- User Management remains efficient,
+- Reports remain trustworthy,
+- Support feels approachable,
+- Profile feels polished,
+- Communications reflects actual functionality,
+- Arabic RTL feels intentional,
+- English LTR remains equally polished,
+- no fake functionality or fake data is introduced.
+
+---
+
+# 98. FINAL PRINCIPLE
+
+Do not merely copy the mockups.
+
+Translate them into a real, production-quality product.
+
+Use:
+
+**the images for style**
++
+**the existing application for functionality**
++
+**professional judgment for the final experience.**
+
+The final implementation may improve on the mockups, but it should remain unmistakably faithful to the approved Campus visual identity.
+
+---
+
+# FINAL INSTRUCTION
+
+Proceed with:
+
+**Frontend Redesign — Batch 3/14**
+
+using the supplied desktop and mobile visual references.
+
+Continue the design system established in Batches 1 and 2.
+
+Preserve all actual application behavior, permissions, security boundaries, localization, and responsive behavior.
+
+Do not introduce unsupported functionality merely to reproduce generated screenshots.
+
+Use your own senior design and engineering judgment.
+
+At completion, provide a concise summary of:
+
+- which Batch 3 surfaces were redesigned,
+- important visual and UX improvements,
+- mobile/tablet improvements,
+- differences from the references and why,
+- any reference concept that could not be mapped to current functionality,
+- genuine product limitations discovered,
+- and whether Batch 3 is ready for review.
+
+Do not automatically begin Batch 4.

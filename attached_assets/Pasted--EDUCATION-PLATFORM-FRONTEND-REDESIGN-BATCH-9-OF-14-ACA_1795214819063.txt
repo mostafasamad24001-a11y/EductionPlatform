@@ -1,0 +1,1753 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 9 OF 14
+# ACADEMIC EVALUATIONS + SURVEYS & FEEDBACK + ACCREDITATION & QUALITY + ADMINISTRATIVE REPORTS + MONITORING DASHBOARDS + INTEGRATIONS
+
+You are now receiving the approved visual references for:
+
+**Frontend Redesign — Batch 9/14**
+
+This batch continues directly from the Campus Education Platform visual system established throughout Batches 1–8.
+
+Batch 9 focuses on:
+
+**Institutional Evaluation + Quality Assurance + Administrative Insight + Monitoring + External Integrations**
+
+This is one of the most institution-oriented batches in the redesign program.
+
+The experience should feel appropriate for:
+
+- schools,
+- universities,
+- colleges,
+- institutes,
+- academic administrators,
+- quality-assurance teams,
+- department leadership,
+- authorized teachers,
+- institutional operations.
+
+This prompt is intentionally DESCRIPTIVE.
+
+It defines:
+
+- visual direction,
+- UX goals,
+- information hierarchy,
+- product relationships,
+- responsive behavior,
+- institutional tone,
+- and expected quality.
+
+It intentionally does NOT prescribe:
+
+- exact source files,
+- exact routes,
+- exact React components,
+- exact API implementation,
+- exact database schema,
+- exact CSS architecture,
+- exact engineering steps,
+- or exact internal component structure.
+
+Inspect the current repository and determine the strongest implementation strategy yourself.
+
+Use:
+
+**the supplied visual references for visual intent**
++
+**the repository for functional truth**
++
+**existing canonical product data for meaning**
++
+**senior product/frontend judgment for final UX.**
+
+---
+
+# 1. BATCH 9 SCOPE
+
+The supplied visual references cover six conceptual areas:
+
+1. Academic Evaluations
+2. Surveys & Feedback
+3. Accreditation & Quality
+4. Administrative Reports
+5. Monitoring Dashboards
+6. Integrations & Connections
+
+For each area there is:
+
+- Desktop reference
+- Mobile reference
+
+There are approximately:
+
+**12 primary reference images**
+
+plus:
+
+**1 Batch 9 overview board**
+
+Use the overview board for overall art direction.
+
+Use the individual desktop/mobile references for detailed visual guidance.
+
+---
+
+# 2. CRITICAL FUNCTIONAL RULE
+
+Several Batch 9 concepts may NOT exist in the current product as dedicated domains.
+
+This is especially important for:
+
+- Academic Evaluations
+- Surveys
+- Accreditation
+- Quality Assurance
+- Integrations
+
+Administrative Reports are known to relate to existing reporting functionality.
+
+Monitoring dashboards may be partially composable from existing report/domain data.
+
+Before implementing any Batch 9 concept:
+
+inspect the repository and classify it as:
+
+A. Existing and source-backed  
+B. Existing but visually incomplete  
+C. Existing backend/domain with weak frontend  
+D. Safely composable from canonical existing data  
+E. Not source-backed
+
+For A–D:
+
+implement or refine appropriately.
+
+For E:
+
+DO NOT silently create a new business domain merely to reproduce the mockup.
+
+Report it clearly.
+
+---
+
+# 3. GLOBAL VISUAL LANGUAGE
+
+Batch 9 must remain unmistakably part of Campus Education Platform.
+
+Continue using:
+
+- deep academic emerald,
+- premium teal,
+- soft aqua,
+- selective academic gold,
+- cool white / jade-white canvas,
+- refined glass surfaces,
+- subtle borders,
+- soft depth,
+- iOS-inspired control quality,
+- premium Arabic typography,
+- clean English typography.
+
+The interface should feel:
+
+- institutional,
+- trustworthy,
+- analytical,
+- calm,
+- authoritative,
+- modern,
+- premium.
+
+Avoid:
+
+- generic BI dashboard appearance,
+- finance-software aesthetics,
+- excessive rainbow charts,
+- corporate gray overload,
+- flashy data visualizations.
+
+---
+
+# 4. BATCH 9 CHARACTER
+
+The emotional tone should be:
+
+**Quality + Oversight + Insight + Continuous Improvement**
+
+The product should communicate that institutions can understand and improve academic performance without turning the interface into a complex enterprise analytics suite.
+
+---
+
+# 5. PRIMARY COLOR SYSTEM
+
+Continue the established Campus palette.
+
+Approximate visual direction:
+
+Deep Academic Emerald:
+`#0B4D42`
+
+Primary Emerald:
+`#0E7A6A`
+
+Supporting Teal:
+existing Campus secondary family
+
+Academic Gold:
+approximately `#D4A76A`
+
+Light Canvas:
+cool white / pale blue-white / jade-white
+
+Semantic colors:
+
+Success:
+green
+
+Warning:
+amber
+
+Danger:
+coral/red
+
+Information:
+blue
+
+Do not introduce a new visual palette.
+
+---
+
+# 6. GLASS MATERIAL
+
+Use the existing premium Campus material system.
+
+Characteristics:
+
+- semi-translucent light surfaces,
+- subtle cool tint,
+- thin luminous borders,
+- soft ambient shadow,
+- restrained blur,
+- layered depth.
+
+Analytics/data areas must remain crisp.
+
+Do not use strong transparency behind:
+
+- charts,
+- tables,
+- important metrics.
+
+Readability wins over decoration.
+
+---
+
+# 7. APP SHELL CONTINUITY
+
+All desktop Batch 9 surfaces should continue inside the shared Campus App Shell.
+
+Preserve:
+
+- institution identity,
+- role-aware navigation,
+- emerald sidebar,
+- current user context,
+- notifications,
+- content canvas.
+
+Mobile continues using:
+
+- compact header,
+- bottom navigation,
+- safe-area behavior,
+- More menu,
+- native-feeling interaction.
+
+Do not create a separate “admin analytics application.”
+
+---
+
+# 8. ACADEMIC EVALUATIONS — CORE CONCEPT
+
+The Academic Evaluations reference represents institution-authorized evaluations such as:
+
+- Course evaluation
+- Instructor evaluation
+- Academic-service evaluation
+
+Conceptually, each evaluation may contain:
+
+- title,
+- evaluation target,
+- academic context,
+- deadline,
+- status,
+- start/complete action.
+
+This may or may not exist.
+
+Inspect the product first.
+
+---
+
+# 9. DO NOT CONFUSE EVALUATIONS WITH ASSESSMENTS
+
+Academic Evaluation is NOT the same as:
+
+- quiz,
+- exam,
+- student assessment.
+
+Assessments measure students.
+
+Evaluations collect feedback ABOUT:
+
+- courses,
+- instructors,
+- services,
+- academic experiences.
+
+Do not map evaluation mockups into the Assessment domain merely because both use forms/questions.
+
+---
+
+# 10. IF ACADEMIC EVALUATIONS EXIST
+
+If source-backed:
+
+design the list as a clear task-oriented experience.
+
+The user should immediately see:
+
+- what needs evaluation,
+- the target,
+- deadline,
+- current state,
+- required action.
+
+Use refined cards/rows.
+
+Avoid long survey details on the list screen.
+
+---
+
+# 11. EVALUATION STATUS
+
+Possible source-backed states may include:
+
+- Open
+- Completed
+- Upcoming
+- Closed
+
+Use only real lifecycle semantics.
+
+Do not invent states.
+
+---
+
+# 12. EVALUATION PRIVACY
+
+Academic evaluations can be sensitive.
+
+If feedback is anonymous/confidential according to actual policy:
+
+the frontend must preserve that model.
+
+Do not expose:
+
+- evaluator identities,
+- individual responses,
+- private instructor feedback
+
+unless authorized.
+
+---
+
+# 13. ACADEMIC EVALUATIONS — MOBILE
+
+The mobile reference uses simple stacked evaluation cards.
+
+Each should prioritize:
+
+- title,
+- target,
+- deadline,
+- state,
+- action.
+
+The experience should be extremely clear.
+
+---
+
+# 14. IF ACADEMIC EVALUATIONS DO NOT EXIST
+
+Do not create a fake evaluation system.
+
+Report:
+
+`Academic Evaluations are not currently source-backed.`
+
+This would require separate product/domain work.
+
+---
+
+# 15. SURVEYS & FEEDBACK — CORE CONCEPT
+
+The Surveys reference represents institutional feedback gathering.
+
+Possible conceptual examples:
+
+- student satisfaction,
+- facilities/services feedback,
+- academic activities,
+- service quality.
+
+This is a separate product domain unless a real survey engine already exists.
+
+---
+
+# 16. DO NOT INVENT A SURVEY ENGINE
+
+Do not automatically create:
+
+- survey tables,
+- question-builder,
+- answer collection,
+- anonymous response system,
+- survey analytics,
+- audience assignment
+
+during this frontend batch.
+
+Inspect the current repository first.
+
+---
+
+# 17. IF SURVEYS EXIST
+
+If real:
+
+design the survey listing around:
+
+- title,
+- audience/context,
+- open/close date,
+- state,
+- completion status,
+- clear action.
+
+The experience should feel calm and institutional.
+
+---
+
+# 18. SURVEY STATUS
+
+The concept may use states such as:
+
+- Open
+- Completed
+- Upcoming
+
+Use actual state semantics only.
+
+---
+
+# 19. SURVEY RESPONSE UX
+
+If a survey-taking interface already exists:
+
+use the Campus form system.
+
+Characteristics:
+
+- clear question hierarchy,
+- comfortable spacing,
+- simple progress,
+- accessible controls,
+- clean submission action.
+
+Do not overdecorate survey forms.
+
+---
+
+# 20. SURVEY PRIVACY
+
+Survey responses may be:
+
+- anonymous,
+- confidential,
+- identifiable.
+
+Do not guess.
+
+Use actual product policy.
+
+Never imply anonymity unless it is genuinely guaranteed.
+
+---
+
+# 21. SURVEYS — MOBILE
+
+Mobile survey listing should remain:
+
+- simple,
+- touch-friendly,
+- status-oriented.
+
+The user should see what requires attention without scrolling through unnecessary details.
+
+---
+
+# 22. ACCREDITATION & QUALITY — CORE CONCEPT
+
+The Accreditation & Quality reference represents institution-level quality tracking.
+
+Conceptually it includes:
+
+- overall quality/accreditation progress,
+- standards/criteria,
+- completed criteria,
+- pending criteria,
+- action-required criteria,
+- key quality indicators.
+
+This is potentially a large domain.
+
+Do not assume it exists.
+
+---
+
+# 23. DO NOT INVENT ACCREDITATION LOGIC
+
+Do NOT create:
+
+- accreditation frameworks,
+- standards database,
+- compliance evidence system,
+- quality-cycle workflow,
+- accreditation documents,
+- audit workflows
+
+merely because the concept image shows them.
+
+These require explicit product architecture.
+
+---
+
+# 24. IF QUALITY / ACCREDITATION EXISTS
+
+If source-backed:
+
+the visual direction should feel formal and institutional.
+
+Use:
+
+- overall progress,
+- clear quality indicators,
+- criterion lists,
+- subtle status colors,
+- restrained official iconography.
+
+Avoid flashy achievement styling.
+
+---
+
+# 25. ACCREDITATION PROGRESS
+
+Only display an overall percentage such as `92%` if a canonical metric exists.
+
+Do not average arbitrary statuses in the frontend.
+
+---
+
+# 26. QUALITY CRITERIA
+
+The mockup contains conceptual items like:
+
+- Academic program quality
+- Faculty/staff
+- Learning resources
+
+These are examples only.
+
+Use actual source-backed standards.
+
+---
+
+# 27. QUALITY STATUS
+
+Potential real statuses may include:
+
+- Completed
+- In Progress
+- Needs Action
+- Not Evaluated
+
+Use only actual states.
+
+---
+
+# 28. ACCREDITATION — MOBILE
+
+The mobile reference emphasizes:
+
+- overall progress,
+- key counts,
+- primary criteria list.
+
+If the feature exists, keep mobile focused.
+
+Complex compliance work may remain more suitable to desktop/tablet.
+
+---
+
+# 29. IF ACCREDITATION DOES NOT EXIST
+
+Do not fake it.
+
+Report:
+
+`Accreditation & Quality is not currently source-backed as a dedicated domain.`
+
+This can become future product work if desired.
+
+---
+
+# 30. ADMINISTRATIVE REPORTS — DESKTOP
+
+The Administrative Reports reference is strongly related to existing Reports functionality.
+
+This area should likely map to the real Reports V2 system.
+
+The visual includes:
+
+- page title,
+- context filters,
+- report categories,
+- open/view action,
+- export/download action,
+- report icons,
+- concise descriptions.
+
+This should feel like a premium report library.
+
+---
+
+# 31. EXISTING REPORT DOMAINS
+
+The current product may already include real reports around:
+
+- Attendance
+- Grades
+- Assignments
+- Assessments
+- Academic progress
+- Student own reports
+
+Inspect actual repository support.
+
+Use real report categories only.
+
+---
+
+# 32. REPORT FILTERS
+
+Potential filters may include:
+
+- Academic Year
+- Term
+- Program
+- Offering
+- Report type
+
+Use actual filter contracts.
+
+Do not create UI filters that the backend does not support.
+
+---
+
+# 33. REPORT EXPORTS
+
+The current product has source-backed export capabilities according to actual implementation.
+
+Only show real export formats.
+
+If only CSV currently exists:
+
+do not visually imply PDF/XLSX export.
+
+The image is conceptual.
+
+---
+
+# 34. REPORT AUTHORIZATION
+
+Reports are authorized projections.
+
+Do not treat user-selected filters as access control.
+
+Maintain:
+
+- student own-data scope,
+- teacher offering scope,
+- tenant-admin tenant scope,
+- Platform Admin separation.
+
+---
+
+# 35. ADMIN REPORTS — MOBILE
+
+The mobile reference uses a simplified list of available reports.
+
+This is appropriate.
+
+Use:
+
+- report title,
+- icon,
+- contextual action,
+- download/export if real.
+
+Do not show large desktop report tables on the initial mobile screen.
+
+---
+
+# 36. MONITORING DASHBOARDS — CORE CONCEPT
+
+The Monitoring Dashboard reference presents high-level institutional metrics.
+
+Conceptually:
+
+- student satisfaction,
+- education quality,
+- participation,
+- compliance,
+- general performance trend.
+
+This is potentially analytical and must be handled carefully.
+
+---
+
+# 37. DO NOT CREATE ANALYTICS THEATER
+
+Do not create decorative KPI cards using fake calculations.
+
+Every metric must come from:
+
+- canonical domain data,
+- trusted report API,
+- existing institutional summary.
+
+If it cannot be calculated honestly:
+
+do not show it.
+
+---
+
+# 38. DASHBOARD SOURCE OWNERSHIP
+
+Monitoring dashboards should aggregate existing truths.
+
+They should not create new independent calculations.
+
+Examples:
+
+Attendance metric:
+Attendance domain/report.
+
+Academic results:
+Grade/Reports domain.
+
+Participation:
+only if participation metric exists.
+
+Quality:
+only if quality domain exists.
+
+---
+
+# 39. KPI CARDS
+
+When source-backed:
+
+metric cards should use the existing Campus pattern.
+
+Structure:
+
+- icon,
+- value,
+- short label,
+- optional contextual status.
+
+Avoid unnecessary mini-charts inside every card.
+
+---
+
+# 40. PERFORMANCE TREND
+
+The reference includes a line chart.
+
+Only show a trend if:
+
+- comparable historical values exist,
+- periods are canonical,
+- calculation is meaningful.
+
+Do not create a line chart from arbitrary unrelated metrics.
+
+---
+
+# 41. MONITORING — MOBILE
+
+Mobile should prioritize:
+
+- 2–4 most important real KPIs,
+- one simple trend,
+- drill-down destinations.
+
+Do not reproduce a full institutional dashboard on a phone.
+
+---
+
+# 42. ADMINISTRATIVE VS ACADEMIC ANALYTICS
+
+Batch 6 already contained Academic Analytics.
+
+Do not duplicate it.
+
+Batch 6 concept:
+student/academic performance insight.
+
+Batch 9 concept:
+institutional monitoring/quality/operations.
+
+Keep these scopes distinct.
+
+---
+
+# 43. INTEGRATIONS — CORE CONCEPT
+
+The Integrations reference visually contains services such as:
+
+- Microsoft 365
+- Google Workspace
+- Zoom
+- Moodle
+- Institutional Email
+- Library System
+
+These are CONCEPTUAL EXAMPLES.
+
+Do not assume any are actually integrated.
+
+---
+
+# 44. DO NOT BUILD INTEGRATIONS FROM MOCKUPS
+
+Do NOT implement:
+
+- OAuth provider integrations,
+- Microsoft Graph,
+- Google Workspace APIs,
+- Zoom APIs,
+- Moodle integration,
+- library systems,
+- email-system integration
+
+just because their logos appear in the image.
+
+These require separate architecture, credentials, security, provider contracts, and product approval.
+
+---
+
+# 45. INTEGRATION INVENTORY
+
+Inspect the real repository and determine what external providers/integrations actually exist.
+
+Examples that may already be present in other contexts include:
+
+- Supabase
+- Authentication providers
+- Storage
+- Realtime
+- email provider architecture
+- external resource links.
+
+Do not relabel infrastructure providers as user-facing integrations unless that is the actual product design.
+
+---
+
+# 46. IF USER-FACING INTEGRATIONS EXIST
+
+If real:
+
+use the reference visual style.
+
+Each integration card can show:
+
+- provider identity,
+- purpose,
+- connection status,
+- configuration/management action where authorized.
+
+Use official provider icons/assets only where licensing/current implementation allows.
+
+---
+
+# 47. INTEGRATION STATUS
+
+Potential source-backed states:
+
+Connected
+Not Connected
+Needs Attention
+
+Use actual provider/config state.
+
+Do not hardcode connected badges.
+
+---
+
+# 48. INTEGRATION SECURITY
+
+Never expose:
+
+- secrets,
+- client secrets,
+- refresh tokens,
+- API keys,
+- service-account credentials.
+
+UI should expose status and safe management actions only.
+
+---
+
+# 49. INTEGRATION PERMISSIONS
+
+Integration configuration should be highly restricted.
+
+Students should not see institution integration controls.
+
+Teachers should not automatically configure platform providers.
+
+Use actual administrative permissions.
+
+---
+
+# 50. INTEGRATIONS — MOBILE
+
+If a real user-facing integration center exists:
+
+mobile should present a clean provider list.
+
+Show:
+
+- provider name,
+- connection state,
+- safe details action.
+
+Complex configuration may remain desktop-focused.
+
+---
+
+# 51. IF NO USER-FACING INTEGRATIONS EXIST
+
+Do not create a fake Integration Center.
+
+Report:
+
+`User-facing Integrations management is not currently source-backed.`
+
+This is acceptable.
+
+---
+
+# 52. BATCH 9 RELATION TO EXISTING REPORTS
+
+Reports are likely the strongest source-backed area in Batch 9.
+
+Use Batch 9 to mature the report-discovery experience.
+
+Do not replace canonical report pages.
+
+Improve:
+
+- report landing,
+- filters,
+- navigation,
+- export affordances,
+- responsive hierarchy.
+
+---
+
+# 53. REPORT VISUAL LANGUAGE
+
+Reports should feel:
+
+- authoritative,
+- clean,
+- data-focused,
+- professional.
+
+Use:
+
+- brand emerald for primary emphasis,
+- gold for selective high-value highlights,
+- neutral surfaces around data.
+
+Avoid heavily decorated charts.
+
+---
+
+# 54. CHART SYSTEM
+
+Reuse the same chart visual language established in previous batches.
+
+Do not create a third chart style.
+
+Preferred:
+
+- emerald lines/bars,
+- jade accents,
+- academic gold highlight,
+- calm blue support.
+
+---
+
+# 55. CHART ACCESSIBILITY
+
+Where charts exist:
+
+provide meaningful accompanying values/text.
+
+Do not make the chart the sole representation of critical information.
+
+---
+
+# 56. TABLES
+
+Administrative reports may involve tables.
+
+Use the existing professional Campus table system:
+
+- restrained headers,
+- readable density,
+- light separators,
+- correct alignment,
+- accessible semantics.
+
+---
+
+# 57. FILTER SYSTEM
+
+Reuse established filter patterns.
+
+Possible components:
+
+- segmented control,
+- select,
+- date/academic context selector.
+
+Do not create a unique filter style for quality/reporting modules.
+
+---
+
+# 58. STATUS CHIPS
+
+Reuse the established status-chip language.
+
+Possible semantic tones:
+
+Success:
+completed / compliant / connected.
+
+Warning:
+pending / attention.
+
+Danger:
+critical / disconnected / failed.
+
+Information:
+in progress.
+
+Use actual semantics.
+
+---
+
+# 59. OFFICIAL / QUALITY ICONOGRAPHY
+
+Accreditation and quality concepts may use:
+
+- shield,
+- medal,
+- certificate,
+- checklist.
+
+Keep them restrained.
+
+Do not make quality assurance feel gamified.
+
+---
+
+# 60. SURVEY ICONOGRAPHY
+
+Use:
+
+- clipboard,
+- form,
+- feedback,
+- group.
+
+Keep icon styling consistent with the existing outline icon system.
+
+---
+
+# 61. INTEGRATION ICONOGRAPHY
+
+If provider icons are real:
+
+use provider identity appropriately.
+
+Otherwise use generic integration/link icons.
+
+Do not fake third-party provider integration.
+
+---
+
+# 62. MOBILE UX PHILOSOPHY
+
+Batch 9 mobile screens should be summaries and entry points rather than full enterprise administration.
+
+Mobile should prioritize:
+
+- understanding status,
+- completing simple evaluations/surveys,
+- opening reports,
+- checking monitoring indicators,
+- viewing integration status.
+
+Complex configuration may remain more appropriate on desktop/tablet.
+
+---
+
+# 63. TABLET EXPERIENCE
+
+Tablet is valuable for:
+
+- evaluations,
+- surveys,
+- report review,
+- dashboards.
+
+Use the extra width intentionally.
+
+Potential layouts:
+
+- metrics + chart,
+- report list + filters,
+- accreditation status + criteria.
+
+Do not simply stretch phone screens.
+
+---
+
+# 64. ARABIC RTL
+
+Explicitly verify:
+
+Evaluations:
+- action placement,
+- deadline/date.
+
+Surveys:
+- status badges,
+- metadata.
+
+Accreditation:
+- metric layout,
+- criterion rows,
+- progress bars.
+
+Reports:
+- filters,
+- download actions.
+
+Dashboards:
+- chart labels,
+- metric ordering.
+
+Integrations:
+- provider cards/status.
+
+Arabic must feel intentionally designed.
+
+---
+
+# 65. ENGLISH LTR
+
+All screens must remain equally polished in English.
+
+Use logical layout rather than fixed right positioning.
+
+---
+
+# 66. LONG CONTENT
+
+Institutional names, evaluation titles, report names, and standards may be long.
+
+Support:
+
+- wrapping,
+- truncation where appropriate,
+- tooltips/details when needed.
+
+Do not break layout.
+
+---
+
+# 67. NO FAKE DATA
+
+The mockups contain illustrative:
+
+- percentages,
+- counts,
+- evaluation names,
+- standards,
+- report names,
+- integrations,
+- survey statuses.
+
+Do not hardcode any of them.
+
+Use actual product data.
+
+---
+
+# 68. NO FAKE QUALITY SCORE
+
+Do not hardcode:
+
+`92%`
+
+or any accreditation/quality score.
+
+Only display real canonical values.
+
+---
+
+# 69. NO FAKE SATISFACTION SCORE
+
+Do not invent:
+
+- student satisfaction,
+- quality score,
+- participation rate.
+
+Only use real data.
+
+---
+
+# 70. NO FAKE INTEGRATION STATUS
+
+Do not display:
+
+Connected
+
+for providers that are not actually configured.
+
+---
+
+# 71. NO FAKE REPORT EXPORT
+
+Do not show a download button for an unsupported format.
+
+---
+
+# 72. PRIVACY — EVALUATIONS
+
+If evaluations contain respondent data:
+
+respect actual privacy/anonymity policy.
+
+---
+
+# 73. PRIVACY — SURVEYS
+
+Do not expose individual survey responses to unauthorized users.
+
+---
+
+# 74. PRIVACY — REPORTS
+
+Reports may contain sensitive academic data.
+
+Maintain all existing authorization.
+
+---
+
+# 75. PRIVACY — DASHBOARDS
+
+Institutional metrics must remain audience-safe.
+
+Do not show protected student-level details merely because the dashboard aggregates data.
+
+---
+
+# 76. TENANT ISOLATION
+
+Everything in Batch 9 must remain institution-scoped where appropriate.
+
+Institution A must never see Institution B:
+
+- surveys,
+- evaluations,
+- reports,
+- quality data,
+- integration configuration.
+
+---
+
+# 77. PLATFORM ADMIN BOUNDARY
+
+Platform Admin is not automatically an academic quality administrator inside each institution.
+
+Do not broaden tenant academic access.
+
+---
+
+# 78. FORM DESIGN
+
+Evaluations/Surveys may use forms if source-backed.
+
+Use the established premium form language.
+
+Properties:
+
+- clear question groups,
+- comfortable spacing,
+- clear answer controls,
+- accessible labels,
+- strong submit action.
+
+Avoid giant decorative panels around every question.
+
+---
+
+# 79. SURVEY PROGRESS
+
+If multi-step survey progress exists:
+
+display it clearly.
+
+Do not invent completion percentage unless known.
+
+---
+
+# 80. EMPTY STATES
+
+Design meaningful empty states.
+
+Evaluations:
+No pending evaluations.
+
+Surveys:
+No surveys available.
+
+Accreditation:
+No quality framework data.
+
+Reports:
+No available reports/data.
+
+Monitoring:
+Insufficient data.
+
+Integrations:
+No configurable integrations.
+
+Do not create fake placeholder content.
+
+---
+
+# 81. LOADING STATES
+
+Use geometry-aware skeletons.
+
+Evaluations:
+task-row skeleton.
+
+Surveys:
+survey-row skeleton.
+
+Accreditation:
+metrics + criterion skeleton.
+
+Reports:
+report-list skeleton.
+
+Dashboard:
+metric/chart skeleton.
+
+Integrations:
+provider-card skeleton.
+
+---
+
+# 82. ERROR STATES
+
+Use established Campus error styling.
+
+Include:
+
+- clear explanation,
+- safe retry where appropriate,
+- restrained danger tone.
+
+Do not expose raw provider errors.
+
+---
+
+# 83. ACCESSIBILITY
+
+Maintain:
+
+- accessible form controls,
+- chart alternatives,
+- table semantics,
+- clear progress labels,
+- focus states,
+- keyboard support,
+- touch target size,
+- reduced motion,
+- contrast.
+
+---
+
+# 84. PROGRESS INDICATORS
+
+Accreditation/quality progress must have textual values.
+
+Do not rely only on ring/bar graphics.
+
+---
+
+# 85. MOTION
+
+Use restrained motion for:
+
+- tab changes,
+- KPI transitions,
+- progress,
+- chart entry,
+- filter changes.
+
+Avoid celebratory animation.
+
+---
+
+# 86. PERFORMANCE
+
+Monitoring/reporting pages can become heavy.
+
+Avoid:
+
+- loading huge datasets,
+- many charts at once,
+- oversized blur regions,
+- repeated duplicate API calls,
+- unbounded report lists.
+
+Use current pagination/query architecture.
+
+---
+
+# 87. DO NOT ADD A BI PLATFORM
+
+Do not introduce:
+
+- data warehouse,
+- OLAP,
+- BI engine,
+- dashboard builder,
+- drag-and-drop analytics
+
+during this frontend batch.
+
+---
+
+# 88. DO NOT CREATE A SURVEY BUILDER AUTOMATICALLY
+
+If survey functionality does not exist:
+
+do not create one.
+
+---
+
+# 89. DO NOT CREATE ACCREDITATION WORKFLOWS AUTOMATICALLY
+
+This requires separate domain/product planning.
+
+---
+
+# 90. DO NOT CREATE THIRD-PARTY INTEGRATIONS AUTOMATICALLY
+
+Integrations require explicit future implementation.
+
+---
+
+# 91. DESIGN SYSTEM REUSE
+
+By Batch 9, heavily reuse established Campus primitives.
+
+Potential reuse:
+
+- AppShell
+- PageHeader
+- GlassPanel
+- MetricCard
+- StatusBadge
+- ProgressRing
+- ProgressBar
+- DataTable
+- FilterPills
+- Select
+- SearchField
+- ChartContainer
+- EmptyState
+- Skeleton
+- MobileCard
+
+Do not create redundant variations.
+
+---
+
+# 92. VISUAL CONSISTENCY
+
+Batch 9 should visually connect with:
+
+Reports from Batch 3
+
+Analytics from Batch 6
+
+Institution settings from Batch 3
+
+Campus admin identity throughout all previous batches.
+
+This should feel like the mature institutional layer of the same product.
+
+---
+
+# 93. CREATIVE FREEDOM
+
+You are explicitly encouraged to improve the references.
+
+Possible improvements:
+
+- clearer evaluation task hierarchy,
+- more usable survey listing,
+- more realistic quality dashboards,
+- better report discovery,
+- fewer but more meaningful KPIs,
+- clearer integration status,
+- stronger mobile summaries,
+- better tablet layouts.
+
+Do not reproduce generated-image imperfections.
+
+---
+
+# 94. REPOSITORY TRUTH > MOCKUP
+
+Examples:
+
+No survey engine:
+→ do not invent surveys.
+
+No accreditation domain:
+→ do not fake quality tracking.
+
+No user-facing integrations:
+→ do not display Microsoft/Google/Zoom cards.
+
+CSV only:
+→ do not display fake PDF export.
+
+No satisfaction metric:
+→ do not show 92%.
+
+Existing Reports:
+→ use and improve them.
+
+---
+
+# 95. VISUAL DIRECTION REMAINS AUTHORITATIVE
+
+Where real functionality exists:
+
+the approved Batch 9 references guide the presentation.
+
+Preserve:
+
+- premium emerald identity,
+- gold highlights,
+- white/jade glass surfaces,
+- calm analytical tone,
+- polished mobile UX,
+- institutional character.
+
+---
+
+# 96. REFERENCE ORDER
+
+Use the supplied images in this order.
+
+## DESKTOP
+
+1. Desktop Academic Evaluations
+2. Desktop Surveys & Feedback
+3. Desktop Accreditation & Quality
+4. Desktop Administrative Reports
+5. Desktop Monitoring Dashboards
+6. Desktop Integrations & Connections
+
+## MOBILE
+
+7. Mobile Academic Evaluations
+8. Mobile Surveys & Feedback
+9. Mobile Accreditation & Quality
+10. Mobile Administrative Reports
+11. Mobile Monitoring Dashboards
+12. Mobile Integrations & Connections
+
+The Batch 9 overview board may be used as an additional global visual reference.
+
+---
+
+# 97. SOURCE-BACKED FEATURE REPORTING
+
+For Evaluations, Surveys, Accreditation, Monitoring, and Integrations explicitly report:
+
+FEATURE:
+<name>
+
+SOURCE STATUS:
+<EXISTING / PARTIAL / COMPOSABLE / NOT SOURCE-BACKED>
+
+RELATED EXISTING DOMAIN:
+<actual>
+
+VISUAL DECISION:
+<redesigned / adapted / omitted>
+
+FUTURE PRODUCT WORK:
+<if needed>
+
+Do not hide unsupported product areas behind static frontend mockups.
+
+---
+
+# 98. BATCH 9 SUCCESS STANDARD
+
+Batch 9 succeeds when:
+
+- all source-backed institutional reporting surfaces feel premium,
+- Reports are more discoverable and usable,
+- evaluations/surveys exist only if genuine,
+- accreditation is shown only if real,
+- dashboards use truthful metrics,
+- integrations represent only actual providers,
+- desktop remains productive,
+- mobile remains clear,
+- tablet layouts are deliberate,
+- Arabic RTL is excellent,
+- English LTR is equally polished,
+- sensitive academic data remains protected,
+- no fake analytics or integrations exist.
+
+---
+
+# 99. EXPECTED PRODUCT FEEL AFTER BATCH 9
+
+After this batch, Campus should feel substantially more mature at the institutional level.
+
+Where supported, authorized administrators should be able to move from:
+
+- academic operations,
+- reports,
+- monitoring,
+- feedback,
+- quality,
+
+without encountering a visual quality drop.
+
+The product should feel ready to support institutional decision-making while remaining honest about the features actually implemented.
+
+---
+
+# 100. FINAL PRINCIPLE
+
+Do not implement the literal screenshots.
+
+Implement the REAL institutional evaluation and monitoring experience represented by them.
+
+Use:
+
+**images for visual direction**
++
+**repository for product truth**
++
+**canonical reports/domain calculations for metrics**
++
+**professional judgment for final UX.**
+
+A smaller truthful institutional dashboard is better than a fake analytics suite.
+
+---
+
+# FINAL INSTRUCTION
+
+Proceed with:
+
+**Frontend Redesign — Batch 9/14**
+
+using the supplied desktop and mobile visual references.
+
+Continue the exact Campus visual system established throughout Batches 1–8.
+
+For Administrative Reports:
+
+map the references carefully to the existing Reports architecture.
+
+For Academic Evaluations, Surveys & Feedback, Accreditation & Quality, Monitoring Dashboards, and Integrations:
+
+first determine exactly what the current repository genuinely supports.
+
+Do not create unsupported product domains.
+
+Do not invent quality metrics.
+
+Do not invent survey responses.
+
+Do not invent connected providers.
+
+Do not weaken authorization or tenant isolation.
+
+At completion, provide a concise summary containing:
+
+- which Batch 9 areas were source-backed,
+- which screens were redesigned/refined,
+- how Administrative Reports map to the existing Reports domain,
+- whether Academic Evaluations are genuinely supported,
+- whether Surveys are supported,
+- whether Accreditation/Quality is supported,
+- which Monitoring metrics are canonical and real,
+- which external integrations genuinely exist,
+- which visual concepts were adapted or omitted,
+- mobile/tablet improvements,
+- important differences from the references,
+- genuine future product requirements discovered,
+- and whether Batch 9 is ready for review.
+
+Do not automatically begin Batch 10.

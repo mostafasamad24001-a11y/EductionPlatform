@@ -1,0 +1,6070 @@
+ننتقل الآن مباشرة إلى:
+
+PHASE 12 — PROMPT 4/~8
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+COMPLETED:
+Prompt 1/~8 — Production Infrastructure Inventory + Master Architecture Reconciliation + Local→Production Gap Analysis
+Prompt 2/~8 — Production Database + Supabase PostgreSQL + Migration Safety + Pooling + SSL + RLS + Backup / Restore
+Prompt 3/~8 — Production Storage + Private Supabase Storage + Signed URLs + Upload / Download + Retention + Security
+
+CURRENT:
+Prompt 4/~8 — PRODUCTION AUTH + SUPABASE AUTH PROVIDER + GOOGLE / APPLE / EMAIL + JWT / JWKS + IDENTITY MAPPING + COOKIE / CSRF + NATIVE CALLBACKS
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+4 Prompts داخل Phase 12.
+
+المتبقي:
+
+Prompt 5/~8
+PRODUCTION REALTIME
++
+NOTIFICATIONS
++
+PUSH ONLY IF SOURCE-BACKED
++
+SEMANTIC INVALIDATION
++
+DELIVERY INFRASTRUCTURE
+
+Prompt 6/~8
+PRODUCTION DEPLOYMENT
++
+WEB
++
+API
++
+DOMAINS
++
+TLS
++
+CORS
++
+CSP
++
+SECRETS
++
+HEALTH CHECKS
++
+OBSERVABILITY
+
+Prompt 7/~8
+PRODUCTION SECURITY + OPERATIONS HARDENING
++
+BACKUPS
++
+ROLLBACK
++
+LOAD
++
+PERFORMANCE
++
+COST
++
+FAILURE MODES
++
+INCIDENT RESPONSE
+
+Prompt 8/~8
+FINAL PHASE-12 INTEGRATED CLOSURE
+
+
+IMPORTANT:
+
+Continue only if Phase 12 Prompt 3 returned:
+
+READY FOR PHASE 12 PROMPT 4
+
+If Prompt 3 returned:
+
+NOT READY FOR PHASE 12 PROMPT 4
+
+then STOP and resolve those Storage blockers first.
+
+This Prompt is focused ONLY on Production Authentication.
+
+Do NOT:
+
+- deploy Web/API production yet,
+- configure production DNS,
+- configure production Realtime yet,
+- configure production Push yet,
+- redesign application RBAC,
+- move academic authorization into Supabase Auth,
+- make auth-provider roles equal application roles,
+- assume Supabase auth subject equals application user ID,
+- expose service-role credentials,
+- move access tokens into localStorage/Preferences,
+- weaken CSRF,
+- widen CORS,
+- remove HttpOnly refresh/session protections,
+- bypass Fastify,
+- add a second auth system,
+- remove local auth provider,
+- auto-link accounts by same email without proof,
+- fabricate Google/Apple production credentials,
+- fabricate Supabase project details,
+- fabricate callback URLs,
+- silently create production provider resources.
+
+The target remains:
+
+WEB / PWA / IOS / ANDROID
+        │
+        ▼
+      FASTIFY
+        │
+        ├── AuthProvider abstraction
+        ├── canonical app session
+        ├── access token memory-only
+        ├── HttpOnly refresh/session boundary
+        ├── CSRF
+        ├── user mapping
+        ├── RBAC/resource authorization
+        └── tenant/persona context
+        │
+        ▼
+SUPABASE AUTH / EXTERNAL IDENTITY PROVIDERS
+
+
+أهم قاعدة:
+
+AUTH PROVIDER IDENTITY
+≠
+APPLICATION AUTHORIZATION
+
+
+يعني:
+
+Google says:
+"This is user X"
+
+Apple says:
+"This is user Y"
+
+Supabase Auth says:
+"sub = abc"
+
+هذا فقط:
+
+IDENTITY PROOF
+
+وليس:
+
+role = admin
+tenant = 17
+teacher can access offering 99
+student can see grade 44
+
+
+الترتيب الصحيح:
+
+EXTERNAL IDENTITY
+→ AUTH SUBJECT
+→ CANONICAL IDENTITY MAPPING
+→ APPLICATION USER
+→ APPLICATION MEMBERSHIPS / ROLES
+→ RESOURCE AUTHORIZATION
+
+
+وأيضًا:
+
+EMAIL MATCH
+≠
+SAFE ACCOUNT LINK
+
+
+لا تربط:
+
+Google account
++
+Apple account
++
+existing password account
+
+فقط لأن email متساوي.
+
+يجب احترام:
+
+provider verification
+existing identity-linking policy
+account takeover protection.
+
+
+وأيضًا:
+
+SUPABASE SERVICE ROLE
+ليس:
+
+end-user login credential
+ليس browser credential
+ليس Native credential
+ليس shortcut لإنشاء academic authorization.
+
+
+وأيضًا:
+
+ACCESS TOKEN
+يبقى:
+
+MEMORY-ONLY
+
+ولا يجوز نقله إلى:
+
+localStorage
+sessionStorage
+IndexedDB
+Capacitor Preferences
+Filesystem
+
+
+بحجة أن Native يحتاج persistence.
+
+Session restoration must continue through the canonical secure refresh/bootstrap path.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 4 OF APPROXIMATELY 8
+
+PRODUCTION AUTHENTICATION
++
+SUPABASE AUTH PROVIDER
++
+MASTER ARCHITECTURE AUTH RECONCILIATION
++
+LOCAL AUTH PROVIDER PARITY
++
+FASTIFY AUTHORITATIVE AUTH BOUNDARY
++
+APPLICATION USER
++
+EXTERNAL AUTH SUBJECT
++
+IDENTITY MAPPING
++
+IDENTITY LINKING
++
+GOOGLE OAUTH
++
+APPLE SIGN IN
++
+EMAIL / PASSWORD
++
+EMAIL VERIFICATION
++
+PASSWORD RESET
++
+JWT VALIDATION
++
+JWKS
++
+ISSUER
++
+AUDIENCE
++
+KEY ROTATION
++
+CLOCK SKEW
++
+SESSION BOOTSTRAP
++
+MEMORY-ONLY ACCESS TOKEN
++
+HTTPONLY REFRESH COOKIE
++
+CSRF
++
+COOKIE DOMAIN
++
+SAMESITE
++
+SECURE
++
+CORS
++
+WEB
++
+PWA
++
+IOS
++
+ANDROID
++
+SYSTEM BROWSER
++
+PKCE
++
+STATE
++
+NONCE
++
+CUSTOM URL SCHEME
++
+UNIVERSAL LINKS / APP LINKS WHERE SOURCE-BACKED
++
+OAUTH CALLBACKS
++
+RETURN-TO
++
+DEEPLINK AUTH CALLBACK CLASSIFICATION
++
+SESSION RESTORATION
++
+MULTI-TAB WEB
++
+NATIVE RESUME
++
+LOGOUT
++
+TOKEN ROTATION
++
+REFRESH REPLAY
++
+USER A → USER B
++
+TENANT / PERSONA CACHE ISOLATION
++
+NO DIRECT AUTH PROVIDER → ACADEMIC AUTHORIZATION
++
+NO AUTOMATIC SAME-EMAIL TAKEOVER
++
+NO SERVICE-ROLE END-USER AUTH
++
+NO CLIENT SECRET EXPOSURE
++
+NO ACCESS TOKEN PERSISTENCE
++
+LOCAL DEVELOPMENT PRESERVED
++
+NO REALTIME SWITCH
++
+NO PUSH SWITCH
++
+NO WEB/API PRODUCTION DEPLOYMENT
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+PHASE 12:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+
+CURRENT:
+Prompt 4 — PRODUCTION AUTH
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+4 of approximately 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+3 / ~8
+
+PHASE 12 REMAINING AFTER SUCCESS:
+~4 / ~8
+
+Do not begin Prompt 5 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Implement and verify the production authentication provider architecture while preserving the existing application user model, Fastify authorization boundary, Native/Web auth behavior, local auth provider, and all Phase-11 security invariants.
+
+By the end of this Prompt:
+
+1. production AuthProvider target must be source-backed.
+2. local AuthProvider must remain functional.
+3. test auth must remain deterministic.
+4. Supabase Auth integration must sit behind canonical AuthProvider abstraction.
+5. external auth subject must map safely to application user.
+6. app user ID must not be assumed equal to auth subject.
+7. Google login must be source-backed and safe.
+8. Apple login must be source-backed and safe.
+9. email/password must follow source-backed policy.
+10. email verification behavior must be explicit.
+11. password reset behavior must be explicit.
+12. Supabase JWT verification must be correct.
+13. JWKS handling must support key rotation safely.
+14. issuer must be validated.
+15. audience must be validated if provider architecture requires it.
+16. expiry must be validated.
+17. algorithm must be constrained safely.
+18. canonical app session behavior must remain.
+19. access token must remain memory-only.
+20. refresh/session cookie must remain HttpOnly where architecture requires.
+21. CSRF protection must remain.
+22. Web auth must remain correct.
+23. PWA auth must remain correct.
+24. iOS auth must remain correct.
+25. Android auth must remain correct.
+26. Native OAuth must use secure system-browser callback flow where source-backed.
+27. PKCE/state/nonce protections must remain.
+28. OAuth callback replay must remain blocked.
+29. returnTo must remain internal-only.
+30. identity linking must not enable account takeover.
+31. User A→B transition must clear private state.
+32. tenant/persona cache isolation must remain.
+33. logout must invalidate canonical session correctly.
+34. session bootstrap must not flash private UI.
+35. 403 must not trigger refresh/logout automatically.
+36. 429 must not become auth refresh.
+37. concurrent 401 must remain single-flight.
+38. Native resume must not create refresh storms.
+39. service-role must remain server-only.
+40. provider secrets must remain server-only.
+41. local development must not require production provider credentials.
+42. no production Realtime/Push/Deployment scope must be pulled in.
+
+
+================================================================
+ABSOLUTE RULE 1 — IDENTITY != AUTHORIZATION
+================================================================
+
+Never derive application permission from:
+
+Google profile claims
+Apple claims
+Supabase user metadata
+provider email
+provider app_metadata
+
+unless authoritative application policy explicitly maps a verified canonical field.
+
+Normal academic permission remains in application DB.
+
+
+================================================================
+ABSOLUTE RULE 2 — AUTH SUBJECT != APP USER ID
+================================================================
+
+Treat these as separate identifiers unless repository/source explicitly proves equality.
+
+Use explicit mapping.
+
+
+================================================================
+ABSOLUTE RULE 3 — NO SAME-EMAIL AUTO-LINK TAKEOVER
+================================================================
+
+If external identity email matches an existing user:
+
+do NOT automatically attach the provider identity unless the canonical linking policy proves ownership safely.
+
+
+================================================================
+ABSOLUTE RULE 4 — ACCESS TOKEN MEMORY-ONLY
+================================================================
+
+No persistent client access-token storage.
+
+
+================================================================
+ABSOLUTE RULE 5 — REFRESH TOKEN / SESSION SECRET NOT JS-PERSISTED
+================================================================
+
+Do not move refresh credential into:
+
+localStorage
+sessionStorage
+IndexedDB
+Preferences
+Filesystem.
+
+
+================================================================
+ABSOLUTE RULE 6 — FASTIFY REMAINS CANONICAL APP AUTH BOUNDARY
+================================================================
+
+Do not make every browser page talk directly to Supabase Auth and then bypass existing session/security semantics unless Master Architecture explicitly requires such a rewrite.
+
+Preserve canonical backend boundary.
+
+
+================================================================
+ABSOLUTE RULE 7 — SERVICE ROLE IS NEVER END-USER AUTH
+================================================================
+
+No:
+
+browser service role
+native service role
+service-role JWT as user session
+service-role shortcut to create roles.
+
+
+================================================================
+ABSOLUTE RULE 8 — CSRF REMAINS
+================================================================
+
+Do not add:
+
+if native then skip CSRF
+
+or:
+
+if Supabase then skip CSRF.
+
+
+================================================================
+ABSOLUTE RULE 9 — PROVIDER TOKEN != APP TENANT CONTEXT
+================================================================
+
+Tenant/persona still resolved from app memberships/policy.
+
+
+================================================================
+ABSOLUTE RULE 10 — LOCAL AUTH REMAINS
+================================================================
+
+Development/tests must not require production Supabase/Google/Apple credentials.
+
+
+================================================================
+PART A — RELOAD PROMPT-1 AUTH DECISION
+================================================================
+
+1. Read actual Prompt-1 Auth target.
+
+2. Confirm current local AuthProvider.
+
+3. production target.
+
+4. Google requirement.
+
+5. Apple requirement.
+
+6. email/password requirement.
+
+7. cookie topology.
+
+8. Native callback requirements.
+
+9. public vs server-secret config.
+
+10. production domain dependencies.
+
+
+================================================================
+PART B — RELOAD PHASE-11 AUTH IMPLEMENTATION
+================================================================
+
+Inspect actual Phase-11 Prompt 3 final code/results.
+
+Reuse:
+
+11. bootstrap.
+
+12. API client.
+
+13. refresh single-flight.
+
+14. Native cookie/session behavior.
+
+15. OAuth callback parser.
+
+16. deep-link classifier.
+
+17. returnTo validator.
+
+18. App URL listener.
+
+19. Browser/system-browser integration.
+
+20. logout.
+
+21. User A→B cleanup.
+
+
+================================================================
+PART C — MASTER ARCHITECTURE AUTH REQUIREMENTS
+================================================================
+
+Search authoritative source for:
+
+22. auth.
+
+23. Supabase Auth.
+
+24. JWT.
+
+25. Google.
+
+26. Apple.
+
+27. email/password.
+
+28. email verification.
+
+29. password reset.
+
+30. session.
+
+31. refresh.
+
+32. cookie.
+
+33. CSRF.
+
+34. subject.
+
+35. identity mapping.
+
+36. role.
+
+37. native.
+
+38. callback.
+
+39. deep link.
+
+40. service role.
+
+
+================================================================
+PART D — CURRENT AUTH INVENTORY
+================================================================
+
+Inspect:
+
+41. AuthProvider interface.
+
+42. Local AuthProvider.
+
+43. user table.
+
+44. identity table if actual.
+
+45. refresh/session tables.
+
+46. login routes.
+
+47. refresh route.
+
+48. logout route.
+
+49. password reset.
+
+50. email verification.
+
+51. OAuth routes.
+
+52. Google integration.
+
+53. Apple integration.
+
+54. JWT utilities.
+
+55. cookie helpers.
+
+56. CSRF helpers.
+
+57. API client auth state.
+
+58. AuthProvider React component.
+
+59. Native auth adapters.
+
+60. tests.
+
+
+================================================================
+PART E — AUTH PROVIDER ABSTRACTION
+================================================================
+
+Production integration must extend existing abstraction.
+
+Do not create parallel:
+
+SupabaseAuthService
++
+LocalAuthService
++
+separate UI auth logic
+
+without canonical shared boundary.
+
+One provider contract.
+
+
+================================================================
+PART F — AUTH PROVIDER CAPABILITIES
+================================================================
+
+Define only source-required operations such as:
+
+61. authenticate password.
+
+62. verify external provider identity.
+
+63. validate bearer/JWT.
+
+64. resolve external subject.
+
+65. password reset initiation.
+
+66. email verification status.
+
+67. logout/revocation where supported.
+
+Do not leak provider object throughout domain code.
+
+
+================================================================
+PART G — PROVIDER SELECTION
+================================================================
+
+Explicit server-side configuration.
+
+Conceptually:
+
+AUTH_PROVIDER=local
+AUTH_PROVIDER=supabase
+
+if repository architecture uses such switch.
+
+Do not auto-switch merely because SUPABASE_URL exists.
+
+
+================================================================
+PART H — LOCAL DEVELOPMENT
+================================================================
+
+Local:
+existing local provider works with no Supabase credentials.
+
+
+================================================================
+PART I — TEST MODE
+================================================================
+
+Tests:
+deterministic local/fake provider.
+
+Never production provider by accidental fallback.
+
+
+================================================================
+PART J — PRODUCTION MODE
+================================================================
+
+Production provider selected explicitly.
+
+Missing mandatory config:
+FAIL CLOSED.
+
+
+================================================================
+PART K — SUPABASE AUTH CLIENT LOCATION
+================================================================
+
+Server provider integration should live in API/server layer.
+
+Frontend may use only source-backed public provider flow components where actually necessary.
+
+No service-role client.
+
+
+================================================================
+PART L — SERVER SUPABASE CREDENTIALS
+================================================================
+
+Classify exact actual credential types.
+
+Anything elevated:
+server-only.
+
+
+================================================================
+PART M — PUBLIC SUPABASE CONFIG
+================================================================
+
+Project URL / publishable or anon key may be client-safe if actual provider flow requires.
+
+Do not treat elevated key as public.
+
+
+================================================================
+PART N — ENV CONTRACT
+================================================================
+
+Use repository naming conventions.
+
+Potential categories:
+
+SUPABASE_URL
+SUPABASE_AUTH_ISSUER
+SUPABASE_JWKS_URL
+SUPABASE_PUBLISHABLE_KEY / ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+APPLE_SERVICE_ID
+APPLE_TEAM_ID
+APPLE_KEY_ID
+APPLE_PRIVATE_KEY
+
+But DO NOT add variables unless actual implementation requires them.
+
+No invented duplicates.
+
+
+================================================================
+PART O — CLIENT ENV PREFIX
+================================================================
+
+Audit all `VITE_*`.
+
+Server secrets:
+0 under public prefix.
+
+
+================================================================
+PART P — SECRET REDACTION
+================================================================
+
+Auth config errors must not print:
+
+private key
+client secret
+service-role
+JWT
+authorization code.
+
+
+================================================================
+PART Q — APPLICATION USER MODEL
+================================================================
+
+Application user remains canonical domain identity.
+
+External provider identity is linked to it.
+
+
+================================================================
+PART R — EXTERNAL SUBJECT
+================================================================
+
+Store/resolve:
+
+provider
+subject
+
+as stable unique external identity where schema/source supports.
+
+
+================================================================
+PART S — UNIQUE IDENTITY CONSTRAINT
+================================================================
+
+Same provider + subject must map to at most one application identity/user.
+
+
+================================================================
+PART T — APP USER ↔ IDENTITY
+================================================================
+
+One app user may potentially have multiple identities if source supports linking.
+
+Do not assume one-to-one unless current schema says so.
+
+
+================================================================
+PART U — IDENTITY TABLE
+================================================================
+
+If an identity mapping model already exists:
+reuse.
+
+If source requires one and schema lacks it:
+implement the minimal provider-neutral schema via migration.
+
+Do not embed provider-specific identity only inside user row if abstraction requires multi-provider linking.
+
+
+================================================================
+PART V — MIGRATION SCOPE
+================================================================
+
+Prompt 4 MAY add an auth identity mapping migration only if genuinely required.
+
+Do not create migration just because Supabase Auth exists.
+
+
+================================================================
+PART W — AUTH SUBJECT COLUMN
+================================================================
+
+Do not overwrite app user primary key with external subject.
+
+
+================================================================
+PART X — PROVIDER EMAIL
+================================================================
+
+Email is an attribute.
+
+Not stable universal identity key.
+
+
+================================================================
+PART Y — EMAIL VERIFICATION CLAIM
+================================================================
+
+Trust provider verification only according to provider semantics and current authoritative implementation.
+
+Do not mark unverified email verified.
+
+
+================================================================
+PART Z — EMAIL CASE
+================================================================
+
+Use canonical normalization consistent with existing app.
+
+Do not merge identities solely on lowercased email.
+
+
+================================================================
+PART AA — SAME EMAIL ACROSS PROVIDERS
+================================================================
+
+Attack scenario:
+
+existing password account:
+student@example.com
+
+Google returns:
+student@example.com
+
+Do not automatically attach unless safe source-backed linking flow proves ownership.
+
+
+================================================================
+PART AB — ACCOUNT LINKING
+================================================================
+
+If linking is source-backed:
+require current authenticated session and fresh verification / provider transaction.
+
+No arbitrary provider subject submission.
+
+
+================================================================
+PART AC — ACCOUNT UNLINKING
+================================================================
+
+Only if product supports.
+
+Ensure at least one valid login method remains if required.
+
+Otherwise N/A.
+
+
+================================================================
+PART AD — ACCOUNT MERGE
+================================================================
+
+Do not invent.
+
+High risk.
+
+N/A unless source explicitly defines.
+
+
+================================================================
+PART AE — GOOGLE AUTH
+================================================================
+
+If source-backed:
+implement production provider configuration while reusing canonical OAuth architecture.
+
+
+================================================================
+PART AF — GOOGLE CLIENT TYPES
+================================================================
+
+Inventory actual:
+
+Web client
+iOS client if needed
+Android client if needed
+
+Do not create duplicate clients unless provider/platform flow requires.
+
+
+================================================================
+PART AG — GOOGLE REDIRECT URL
+================================================================
+
+Strict configured callback.
+
+No request-derived arbitrary redirect.
+
+
+================================================================
+PART AH — GOOGLE STATE
+================================================================
+
+Mandatory where OAuth flow uses authorization-code redirect.
+
+
+================================================================
+PART AI — GOOGLE PKCE
+================================================================
+
+Use according to canonical flow/provider.
+
+Preserve Phase-11 protections.
+
+
+================================================================
+PART AJ — GOOGLE NONCE
+================================================================
+
+If OIDC flow requires/source-backed:
+validate.
+
+
+================================================================
+PART AK — GOOGLE CODE EXCHANGE
+================================================================
+
+Backend/server owns secret exchange where confidential-client flow is used.
+
+No client secret in Web/Native.
+
+
+================================================================
+PART AL — GOOGLE ID TOKEN VALIDATION
+================================================================
+
+If accepted:
+verify signature
+issuer
+audience
+expiry
+nonce where applicable.
+
+Do not decode-only.
+
+
+================================================================
+PART AM — GOOGLE EMAIL CLAIM
+================================================================
+
+Do not use email alone as subject.
+
+
+================================================================
+PART AN — APPLE SIGN IN
+================================================================
+
+If source-backed:
+implement production provider integration without weakening existing Phase-11 callback flow.
+
+
+================================================================
+PART AO — APPLE SUBJECT
+================================================================
+
+Apple `sub` / canonical subject is primary provider identity.
+
+Do not rely on email because Apple may hide relay/change availability.
+
+
+================================================================
+PART AP — APPLE EMAIL
+================================================================
+
+May be returned only initially.
+
+Do not require every subsequent login to include email.
+
+
+================================================================
+PART AQ — APPLE PRIVATE KEY
+================================================================
+
+Server secret only.
+
+Never client bundle.
+
+
+================================================================
+PART AR — APPLE CLIENT SECRET
+================================================================
+
+If generated from Team ID/Key ID/private key:
+server-side only.
+
+Correct expiry/rotation handling.
+
+
+================================================================
+PART AS — APPLE NONCE
+================================================================
+
+Use/validate where flow requires.
+
+
+================================================================
+PART AT — APPLE STATE
+================================================================
+
+Required.
+
+
+================================================================
+PART AU — APPLE CODE EXCHANGE
+================================================================
+
+Backend owns confidential exchange where actual.
+
+
+================================================================
+PART AV — APPLE ID TOKEN
+================================================================
+
+Verify:
+signature
+issuer
+audience
+expiry
+nonce actual.
+
+
+================================================================
+PART AW — APPLE RELAY EMAIL
+================================================================
+
+Treat as email attribute, not special privileged identity.
+
+
+================================================================
+PART AX — EMAIL/PASSWORD
+================================================================
+
+If source-backed:
+preserve current app UX/security while production provider becomes Supabase-backed.
+
+
+================================================================
+PART AY — PASSWORD HASHING
+================================================================
+
+If Supabase Auth owns production passwords:
+application DB must not duplicate plaintext/password hash unnecessarily.
+
+Local provider may keep local development hash model.
+
+Do not migrate password hashes to unsupported provider format blindly.
+
+
+================================================================
+PART AZ — PASSWORD MIGRATION
+================================================================
+
+If existing production users/passwords actually need migration:
+determine supported method from provider.
+
+Do not assume arbitrary password hashes can be imported.
+
+If no existing production users:
+N/A.
+
+
+================================================================
+PART BA — EMAIL VERIFICATION
+================================================================
+
+Determine source rule:
+
+required before login?
+required before privileged action?
+optional?
+
+Use actual product policy.
+
+
+================================================================
+PART BB — VERIFICATION LINK
+================================================================
+
+Configured allowlisted app origin.
+
+No arbitrary return URL.
+
+
+================================================================
+PART BC — VERIFICATION TOKEN
+================================================================
+
+Provider-managed or canonical app flow.
+
+No secrets in logs.
+
+
+================================================================
+PART BD — PASSWORD RESET
+================================================================
+
+Production reset flow must preserve safe return URL and one-time semantics.
+
+
+================================================================
+PART BE — RESET ENUMERATION
+================================================================
+
+Do not reveal whether email exists where current security policy prevents enumeration.
+
+
+================================================================
+PART BF — RESET RATE LIMIT
+================================================================
+
+Preserve current limiter.
+
+
+================================================================
+PART BG — RESET RETURN URL
+================================================================
+
+Internal allowlisted production app URL only.
+
+
+================================================================
+PART BH — PASSWORD CHANGE
+================================================================
+
+If source-backed:
+invalidate/rotate sessions according to actual policy.
+
+
+================================================================
+PART BI — SUPABASE JWT VERIFICATION
+================================================================
+
+Critical.
+
+Do not merely base64-decode token.
+
+Verify cryptographic signature.
+
+
+================================================================
+PART BJ — JWKS
+================================================================
+
+Use authoritative provider JWKS endpoint if current provider issues asymmetric JWTs.
+
+Implement safe caching and rotation behavior.
+
+
+================================================================
+PART BK — JWKS CACHE
+================================================================
+
+Bounded.
+
+Respect key rotation.
+
+Do not fetch for every request if unnecessary.
+
+
+================================================================
+PART BL — UNKNOWN KID
+================================================================
+
+Refresh JWKS safely once/bounded.
+
+No infinite fetch storm.
+
+
+================================================================
+PART BM — JWT ALGORITHM
+================================================================
+
+Restrict to expected provider algorithm(s).
+
+Never trust token `alg` blindly.
+
+
+================================================================
+PART BN — ISSUER
+================================================================
+
+Exact expected issuer.
+
+
+================================================================
+PART BO — AUDIENCE
+================================================================
+
+Validate according to actual Supabase/provider token semantics.
+
+Do not invent audience requirement unsupported by provider.
+
+
+================================================================
+PART BP — EXPIRATION
+================================================================
+
+Required.
+
+
+================================================================
+PART BQ — NOT-BEFORE
+================================================================
+
+Validate if provider uses.
+
+
+================================================================
+PART BR — CLOCK SKEW
+================================================================
+
+Small bounded tolerance only.
+
+Do not allow huge skew.
+
+
+================================================================
+PART BS — SUBJECT
+================================================================
+
+Required valid subject.
+
+
+================================================================
+PART BT — JWT TYPE
+================================================================
+
+If provider distinguishes access/id token type:
+accept only correct token for API auth.
+
+
+================================================================
+PART BU — SESSION ID / AMR
+================================================================
+
+Do not turn provider session metadata into application role.
+
+Use only where source security policy needs.
+
+
+================================================================
+PART BV — USER METADATA
+================================================================
+
+Never trust user-editable metadata for roles/tenant.
+
+
+================================================================
+PART BW — APP METADATA
+================================================================
+
+Even provider app_metadata should not become canonical academic authorization unless explicit synchronization policy exists.
+
+Application DB remains authority.
+
+
+================================================================
+PART BX — TOKEN REPLAY
+================================================================
+
+Bearer access token may be reusable until expiry by design.
+
+Canonical app session/refresh protections remain.
+
+Do not invent impossible revocation guarantees.
+
+
+================================================================
+PART BY — REFRESH ARCHITECTURE
+================================================================
+
+Reconcile production provider with existing Fastify refresh/session model.
+
+
+================================================================
+PART BZ — CANONICAL SESSION QUESTION
+================================================================
+
+Determine actual architecture:
+
+A) Fastify keeps opaque refresh session and external provider only establishes identity.
+
+or
+
+B) Fastify wraps/rotates provider refresh session securely.
+
+or source-backed equivalent.
+
+Do not invent hybrid accidentally.
+
+
+================================================================
+PART CA — HTTPONLY REFRESH COOKIE
+================================================================
+
+Preserve.
+
+
+================================================================
+PART CB — ACCESS TOKEN
+================================================================
+
+Memory-only.
+
+
+================================================================
+PART CC — BOOTSTRAP
+================================================================
+
+Page/App start:
+neutral auth state
+→ backend refresh/bootstrap
+→ identity/user
+→ tenant/persona
+→ protected content.
+
+
+================================================================
+PART CD — NO PRIVATE FLASH
+================================================================
+
+Before bootstrap:
+no stale protected UI.
+
+
+================================================================
+PART CE — CONCURRENT 401
+================================================================
+
+Single-flight refresh.
+
+
+================================================================
+PART CF — SAFE GET RETRY
+================================================================
+
+After successful refresh:
+safe idempotent reads may retry once according to existing API client.
+
+
+================================================================
+PART CG — MUTATION 401
+================================================================
+
+Do not blindly replay stateful mutation unless proven idempotent.
+
+
+================================================================
+PART CH — 403
+================================================================
+
+Authorization failure.
+
+Do not refresh/logout automatically.
+
+
+================================================================
+PART CI — 429
+================================================================
+
+Rate limit.
+
+Do not refresh auth.
+
+
+================================================================
+PART CJ — REFRESH FAILURE
+================================================================
+
+Canonical sign-out/session-expired state.
+
+
+================================================================
+PART CK — REFRESH REPLAY
+================================================================
+
+If Fastify opaque refresh rotation already detects replay:
+preserve.
+
+Do not weaken for Supabase integration.
+
+
+================================================================
+PART CL — LATE REFRESH USER A→B
+================================================================
+
+Old A refresh response cannot overwrite B.
+
+
+================================================================
+PART CM — LOGOUT DURING REFRESH
+================================================================
+
+Late refresh cannot re-login old session.
+
+
+================================================================
+PART CN — LOGOUT
+================================================================
+
+Backend session invalidation/revocation first according to canonical architecture.
+
+
+================================================================
+PART CO — CLIENT LOGOUT CLEANUP
+================================================================
+
+Clear:
+
+memory token
+private query caches
+identity-scoped route state
+pending deep link
+provider transaction state
+sensitive transient file/session state as current architecture requires.
+
+
+================================================================
+PART CP — PROVIDER LOGOUT
+================================================================
+
+Do not necessarily globally sign user out of Google/Apple unless source explicitly requires.
+
+Application logout != provider account logout.
+
+
+================================================================
+PART CQ — USER A→B
+================================================================
+
+Critical.
+
+A logout → B login.
+
+No:
+
+A queries
+A notifications
+A grade cache
+A tenant
+A persona
+A pending OAuth
+A pending route
+A signed file URL cache
+A support draft
+A toast
+
+leak.
+
+
+================================================================
+PART CR — TENANT SWITCH
+================================================================
+
+Auth identity remains same.
+
+Tenant authorization context changes separately.
+
+Do not re-authenticate unnecessarily.
+
+
+================================================================
+PART CS — PERSONA SWITCH
+================================================================
+
+Same.
+
+
+================================================================
+PART CT — PROVIDER ROLE CLAIM CHANGE
+================================================================
+
+Do not rely on it for immediate app role changes.
+
+Canonical application memberships remain source.
+
+
+================================================================
+PART CU — USER DISABLED / DELETED
+================================================================
+
+If application user disabled:
+valid provider token must still be denied by app.
+
+
+================================================================
+PART CV — PROVIDER USER VALID / APP USER MISSING
+================================================================
+
+Do not automatically create academic user unless source onboarding policy explicitly allows.
+
+
+================================================================
+PART CW — JUST-IN-TIME USER CREATION
+================================================================
+
+Only if source-backed.
+
+If enabled:
+must not grant tenant/role automatically beyond safe default/onboarding.
+
+
+================================================================
+PART CX — INVITE FLOW
+================================================================
+
+If current app uses invitation:
+external identity must attach to invited app user safely.
+
+Do not invent open signup if product is invite-only.
+
+
+================================================================
+PART CY — OPEN SIGNUP
+================================================================
+
+Source first.
+
+Do not enable production self-signup just because Supabase supports it.
+
+
+================================================================
+PART CZ — EMAIL DOMAIN RESTRICTION
+================================================================
+
+Only if source already has.
+
+Do not invent university-domain restriction.
+
+
+================================================================
+PART DA — GOOGLE ACCOUNT SELECTION
+================================================================
+
+Normal provider behavior.
+
+Do not persist provider credential.
+
+
+================================================================
+PART DB — APPLE ACCOUNT SELECTION
+================================================================
+
+Normal.
+
+
+================================================================
+PART DC — WEB OAUTH
+================================================================
+
+Use browser redirect/system appropriate canonical path.
+
+
+================================================================
+PART DD — PWA OAUTH
+================================================================
+
+Same browser flow.
+
+Do not introduce Native-only assumption.
+
+
+================================================================
+PART DE — NATIVE OAUTH
+================================================================
+
+Use Phase-11 system-browser callback architecture.
+
+Do not load OAuth login inside insecure embedded WebView if provider policy/source says system browser.
+
+
+================================================================
+PART DF — IOS CALLBACK
+================================================================
+
+Reuse registered custom scheme / Universal Link actual.
+
+No duplicate listener.
+
+
+================================================================
+PART DG — ANDROID CALLBACK
+================================================================
+
+Reuse App Link/custom-scheme intent filter actual.
+
+
+================================================================
+PART DH — CALLBACK CLASSIFIER
+================================================================
+
+OAuth callback handled before generic resource deep link.
+
+
+================================================================
+PART DI — CALLBACK MALFORMED
+================================================================
+
+Safe error.
+
+
+================================================================
+PART DJ — CALLBACK DUPLICATE
+================================================================
+
+One logical completion.
+
+
+================================================================
+PART DK — CALLBACK REPLAY
+================================================================
+
+Blocked.
+
+
+================================================================
+PART DL — CALLBACK WRONG PROVIDER
+================================================================
+
+Provider-confusion blocked.
+
+
+================================================================
+PART DM — CALLBACK WRONG STATE
+================================================================
+
+Blocked.
+
+
+================================================================
+PART DN — CALLBACK EXPIRED
+================================================================
+
+Safe failure.
+
+
+================================================================
+PART DO — CALLBACK USER A→B
+================================================================
+
+Old pending auth transaction cannot overwrite B session.
+
+
+================================================================
+PART DP — RETURNTO
+================================================================
+
+Internal app path only.
+
+
+================================================================
+PART DQ — RETURNTO ATTACKS
+================================================================
+
+Block:
+
+absolute external URL
+protocol-relative URL
+javascript:
+data:
+file:
+encoded external URL
+nested redirect chain
+malformed path.
+
+
+================================================================
+PART DR — RETURNTO AUTHORIZATION
+================================================================
+
+Even valid internal path still passes normal route/resource authorization.
+
+
+================================================================
+PART DS — DEEP LINK TENANT/PERSONA
+================================================================
+
+Never grants context.
+
+
+================================================================
+PART DT — NATIVE SESSION RESTORATION
+================================================================
+
+Cold start:
+backend bootstrap.
+
+No token from Preferences.
+
+
+================================================================
+PART DU — NATIVE RESUME
+================================================================
+
+Use Phase-11 lifecycle strategy.
+
+No refresh storm.
+
+
+================================================================
+PART DV — SYSTEM BROWSER RETURN
+================================================================
+
+OAuth special path.
+
+Normal browser return does not trigger full app re-auth/bootstrap unless stale.
+
+
+================================================================
+PART DW — COOKIE PRODUCTION TOPOLOGY
+================================================================
+
+Use Prompt-1 domain topology.
+
+Determine exact source-backed:
+
+Secure
+HttpOnly
+SameSite
+Path
+Domain.
+
+
+================================================================
+PART DX — SAME SITE
+================================================================
+
+Do not set `SameSite=None` unless production topology actually requires cross-site cookie behavior.
+
+
+================================================================
+PART DY — SECURE
+================================================================
+
+Production HTTPS:
+Secure true.
+
+
+================================================================
+PART DZ — COOKIE DOMAIN
+================================================================
+
+Prefer host-only if sufficient.
+
+Do not broaden to parent domain unnecessarily.
+
+
+================================================================
+PART EA — COOKIE PATH
+================================================================
+
+Least broad practical scope while preserving auth endpoints.
+
+
+================================================================
+PART EB — COOKIE PREFIX
+================================================================
+
+If existing/current framework supports __Host-/__Secure- safely:
+evaluate source-backed.
+
+Do not force if architecture/domain needs conflict.
+
+
+================================================================
+PART EC — COOKIE EXPIRY
+================================================================
+
+Preserve canonical refresh/session lifetime.
+
+
+================================================================
+PART ED — COOKIE ROTATION
+================================================================
+
+Preserve.
+
+
+================================================================
+PART EE — CSRF
+================================================================
+
+Stateful cookie-authenticated operations remain protected.
+
+
+================================================================
+PART EF — CSRF TOKEN ROTATION
+================================================================
+
+Use existing canonical behavior.
+
+
+================================================================
+PART EG — CSRF + OAUTH CALLBACK
+================================================================
+
+OAuth callback uses state/transaction protection; do not disable global CSRF broadly.
+
+
+================================================================
+PART EH — CSRF + NATIVE
+================================================================
+
+Native does not get blanket exemption.
+
+
+================================================================
+PART EI — CORS
+================================================================
+
+Exact Web production origin(s) + allowed Native origin model from Prompt 1/11.
+
+
+================================================================
+PART EJ — CORS CREDENTIALS
+================================================================
+
+No wildcard with credentials.
+
+
+================================================================
+PART EK — LOCALHOST
+================================================================
+
+Development only.
+
+Production should not broadly accept localhost.
+
+
+================================================================
+PART EL — ORIGIN NORMALIZATION
+================================================================
+
+Exact scheme/host/port.
+
+No suffix matching.
+
+
+================================================================
+PART EM — NATIVE ORIGIN
+================================================================
+
+Transport origin only.
+
+Not authority.
+
+
+================================================================
+PART EN — OAUTH PROVIDER ALLOWED REDIRECTS
+================================================================
+
+Strict configured list.
+
+Do not derive from untrusted Host.
+
+
+================================================================
+PART EO — CANONICAL PUBLIC URL
+================================================================
+
+Use configured production app/API URLs.
+
+No Host-header-based security redirects.
+
+
+================================================================
+PART EP — JWT + COOKIE ARCHITECTURE
+================================================================
+
+Do not accidentally maintain two unrelated auth truths.
+
+Clarify canonical contract:
+
+provider identity verification
++
+Fastify app session/token boundary.
+
+
+================================================================
+PART EQ — ACCESS TOKEN CLAIMS
+================================================================
+
+App-issued access token actual claims remain minimal/source-backed.
+
+Do not include full permissions/private user data unnecessarily.
+
+
+================================================================
+PART ER — PROVIDER TOKEN PASS-THROUGH
+================================================================
+
+If API accepts Supabase provider token directly:
+ensure canonical app user mapping + application authorization occurs for every request.
+
+But do not add this path unless Master Architecture says so.
+
+
+================================================================
+PART ES — APP-ISSUED TOKEN
+================================================================
+
+If existing architecture issues its own access token after provider identity establishment:
+preserve if source-backed.
+
+Do not rewrite unnecessarily.
+
+
+================================================================
+PART ET — AUTH TOKEN ALGORITHM
+================================================================
+
+Preserve secure canonical signing/verification.
+
+
+================================================================
+PART EU — SERVER SIGNING SECRET
+================================================================
+
+Server-only.
+
+No client.
+
+
+================================================================
+PART EV — KEY ROTATION
+================================================================
+
+If app-issued token uses symmetric secret:
+operational rotation considered later Prompt 7.
+
+If provider JWT uses JWKS:
+support provider rotation now.
+
+
+================================================================
+PART EW — MULTI-TAB WEB
+================================================================
+
+Preserve Phase-11/browser behavior.
+
+Tabs may coordinate session status without broadcasting tokens.
+
+
+================================================================
+PART EX — BROADCAST CHANNEL
+================================================================
+
+Never broadcast raw access/refresh token.
+
+
+================================================================
+PART EY — TAB LOGOUT
+================================================================
+
+Other tabs eventually reflect logout safely.
+
+
+================================================================
+PART EZ — TAB LOGIN
+================================================================
+
+Do not leak token across broadcast.
+
+Refresh/bootstrap through backend.
+
+
+================================================================
+PART FA — TAB USER SWITCH
+================================================================
+
+No stale cache.
+
+
+================================================================
+PART FB — SESSION STORAGE
+================================================================
+
+Do not use for token persistence.
+
+
+================================================================
+PART FC — LOCAL STORAGE
+================================================================
+
+No access/refresh token.
+
+
+================================================================
+PART FD — INDEXEDDB
+================================================================
+
+No token.
+
+
+================================================================
+PART FE — CAPACITOR PREFERENCES
+================================================================
+
+No token.
+
+
+================================================================
+PART FF — FILESYSTEM
+================================================================
+
+No token.
+
+
+================================================================
+PART FG — KEYCHAIN / KEYSTORE
+================================================================
+
+Do not introduce native secret storage unless Master Architecture explicitly changes canonical session strategy.
+
+Current target is cookie/bootstrap.
+
+No speculative Secure Storage plugin.
+
+
+================================================================
+PART FH — DEVICE BIOMETRICS
+================================================================
+
+Out of scope.
+
+
+================================================================
+PART FI — REMEMBER ME
+================================================================
+
+Only source-backed.
+
+Do not implement by long-lived localStorage access token.
+
+
+================================================================
+PART FJ — SESSION DURATION
+================================================================
+
+Use source/current policy.
+
+Do not lengthen for Native convenience.
+
+
+================================================================
+PART FK — ABSOLUTE SESSION LIFETIME
+================================================================
+
+If current architecture has:
+preserve.
+
+
+================================================================
+PART FL — IDLE SESSION LIFETIME
+================================================================
+
+Only if current source has.
+
+
+================================================================
+PART FM — PASSWORD RESET SESSION INVALIDATION
+================================================================
+
+Follow source/current policy.
+
+
+================================================================
+PART FN — EMAIL CHANGE
+================================================================
+
+If product supports:
+verify identity safely.
+
+Otherwise N/A.
+
+
+================================================================
+PART FO — PROVIDER EMAIL CHANGE
+================================================================
+
+Do not relink app user based solely on changed email.
+
+
+================================================================
+PART FP — PROVIDER SUBJECT STABILITY
+================================================================
+
+Provider+subject remains primary mapping.
+
+
+================================================================
+PART FQ — USER METADATA UPDATE
+================================================================
+
+Provider display name/avatar may be optional profile suggestions only if source-backed.
+
+Do not overwrite app-controlled profile fields blindly.
+
+
+================================================================
+PART FR — APP USER DELETION
+================================================================
+
+Do not automatically delete external provider account.
+
+Source first.
+
+
+================================================================
+PART FS — EXTERNAL AUTH USER DELETION
+================================================================
+
+If provider user missing:
+application session should eventually fail safely.
+
+Do not reassign identity.
+
+
+================================================================
+PART FT — DUPLICATE IDENTITY RACE
+================================================================
+
+Two concurrent first-login callbacks for same provider subject.
+
+Unique constraint/transaction should create/link at most once.
+
+
+================================================================
+PART FU — SAME EMAIL RACE
+================================================================
+
+Two external providers with same email concurrently:
+must not merge accidentally.
+
+
+================================================================
+PART FV — INVITE CLAIM RACE
+================================================================
+
+If invitation flow actual:
+one user claims once.
+
+No takeover.
+
+
+================================================================
+PART FW — AUTH TRANSACTION STORAGE
+================================================================
+
+Pending OAuth state/PKCE/nonce storage should be:
+
+short-lived
+one-time
+provider-bound
+context-safe.
+
+
+================================================================
+PART FX — OAUTH TRANSACTION DB / CACHE
+================================================================
+
+Use current implementation.
+
+Do not add Redis just to store transaction unless source requires.
+
+
+================================================================
+PART FY — PROCESS RESTART DURING OAUTH
+================================================================
+
+If pending transaction is only in-memory and current source expects restart survival:
+fix accordingly.
+
+If source permits transaction failure after server restart:
+document current behavior.
+
+Do not claim impossible durability.
+
+
+================================================================
+PART FZ — NATIVE PROCESS RESTART DURING OAUTH
+================================================================
+
+Callback must fail safely if transaction state unavailable.
+
+No state bypass.
+
+
+================================================================
+PART GA — AUTH PROVIDER OUTAGE
+================================================================
+
+Login fails safely.
+
+Existing valid app sessions follow current semantics.
+
+Do not invent offline login.
+
+
+================================================================
+PART GB — JWKS OUTAGE
+================================================================
+
+Use cached valid keys if safe/current.
+
+Unknown key + unavailable JWKS:
+fail closed.
+
+
+================================================================
+PART GC — GOOGLE OUTAGE
+================================================================
+
+Google login unavailable only.
+
+Email/password/Apple may continue if source-backed.
+
+
+================================================================
+PART GD — APPLE OUTAGE
+================================================================
+
+Same.
+
+
+================================================================
+PART GE — SUPABASE OUTAGE
+================================================================
+
+No fake login.
+
+
+================================================================
+PART GF — PROVIDER 429
+================================================================
+
+Safe localized error.
+
+No aggressive retries.
+
+
+================================================================
+PART GG — PROVIDER 5XX
+================================================================
+
+Safe.
+
+
+================================================================
+PART GH — OAUTH USER DENIES CONSENT
+================================================================
+
+Normal cancellation.
+
+No scary raw error.
+
+
+================================================================
+PART GI — OAUTH ACCESS_DENIED
+================================================================
+
+Handled separately from system failure.
+
+
+================================================================
+PART GJ — PROVIDER ERROR LEAK
+================================================================
+
+Do not expose provider secret/internal response.
+
+
+================================================================
+PART GK — JWT ERROR LEAK
+================================================================
+
+No raw token in logs.
+
+
+================================================================
+PART GL — LOGGING
+================================================================
+
+Never log:
+
+authorization header
+access token
+refresh token
+OAuth code
+PKCE verifier
+Apple private key
+Google client secret
+service role
+full callback query with secrets.
+
+
+================================================================
+PART GM — REQUEST LOG REDACTION
+================================================================
+
+Auth routes redact sensitive fields.
+
+
+================================================================
+PART GN — PASSWORD LOGGING
+================================================================
+
+0.
+
+
+================================================================
+PART GO — RESET TOKEN LOGGING
+================================================================
+
+0.
+
+
+================================================================
+PART GP — EMAIL ENUMERATION LOGS
+================================================================
+
+Operational logs may contain normalized account identifiers only according to current privacy policy; no unnecessary sensitive detail.
+
+
+================================================================
+PART GQ — SECRET SCAN
+================================================================
+
+Repository + Web build + Native bundle.
+
+No auth secrets.
+
+
+================================================================
+PART GR — FRONTEND SOURCE
+================================================================
+
+No:
+
+SUPABASE_SERVICE_ROLE_KEY
+GOOGLE_CLIENT_SECRET
+APPLE_PRIVATE_KEY
+APP JWT signing secret.
+
+
+================================================================
+PART GS — NATIVE BUNDLE
+================================================================
+
+Same.
+
+
+================================================================
+PART GT — PUBLIC PROVIDER IDS
+================================================================
+
+Client IDs/project URL may be public identifiers if required.
+
+Do not classify them as secret incorrectly.
+
+But validate they are source-backed.
+
+
+================================================================
+PART GU — CALLBACK URL IN BUNDLE
+================================================================
+
+Public and expected.
+
+No secret.
+
+
+================================================================
+PART GV — GOOGLE CLIENT SECRET
+================================================================
+
+Server only.
+
+
+================================================================
+PART GW — APPLE PRIVATE KEY
+================================================================
+
+Server only.
+
+
+================================================================
+PART GX — APPLE GENERATED CLIENT SECRET
+================================================================
+
+Server only.
+
+
+================================================================
+PART GY — SERVICE ROLE
+================================================================
+
+Server only.
+
+
+================================================================
+PART GZ — JWT APP SECRET
+================================================================
+
+Server only.
+
+
+================================================================
+PART HA — IDENTITY-MAPPING AUTHORIZATION
+================================================================
+
+Only server can create/modify provider identity mapping.
+
+Client cannot submit arbitrary provider subject mapping.
+
+
+================================================================
+PART HB — ADMIN IDENTITY LINKING
+================================================================
+
+Do not add admin "link any subject" endpoint unless source explicitly requires and strongly authorized.
+
+
+================================================================
+PART HC — PLATFORM ADMIN
+================================================================
+
+Platform Admin operational role still not automatically academic.
+
+Provider metadata cannot elevate it.
+
+
+================================================================
+PART HD — STUDENT
+================================================================
+
+Provider user with same email as teacher/admin cannot gain teacher/admin role via email matching.
+
+
+================================================================
+PART HE — TEACHER
+================================================================
+
+Membership remains DB authority.
+
+
+================================================================
+PART HF — TENANT ADMIN
+================================================================
+
+Same.
+
+
+================================================================
+PART HG — FEATURE FLAGS
+================================================================
+
+Auth provider enabled != permission.
+
+
+================================================================
+PART HH — SELF-SIGNUP ROLE
+================================================================
+
+If self signup allowed:
+default role/membership must be safe.
+
+Do not assign teacher/admin automatically.
+
+
+================================================================
+PART HI — USER PROVISIONING
+================================================================
+
+If source says users must be pre-provisioned:
+provider login without app user mapping is denied/pending onboarding.
+
+
+================================================================
+PART HJ — TENANT SELECTION AFTER LOGIN
+================================================================
+
+Use app memberships.
+
+Not provider claims.
+
+
+================================================================
+PART HK — PERSONA SELECTION
+================================================================
+
+Use app permissions/memberships.
+
+
+================================================================
+PART HL — AUTH CACHE KEYS
+================================================================
+
+All private queries scoped by canonical app user/tenant/persona.
+
+Provider subject is not sufficient alone.
+
+
+================================================================
+PART HM — LOGOUT CACHE CLEAR
+================================================================
+
+All relevant private caches cleared.
+
+
+================================================================
+PART HN — SESSION EXPIRED CACHE
+================================================================
+
+Protected stale data removed/hidden.
+
+
+================================================================
+PART HO — BROWSER BACK AFTER LOGOUT
+================================================================
+
+No private page restoration.
+
+
+================================================================
+PART HP — NATIVE BACK AFTER LOGOUT
+================================================================
+
+Same.
+
+
+================================================================
+PART HQ — PWA SERVICE WORKER
+================================================================
+
+No private auth/API responses cached across sessions.
+
+
+================================================================
+PART HR — OAUTH CALLBACK SERVICE WORKER
+================================================================
+
+Must not cache callback response in a harmful way.
+
+
+================================================================
+PART HS — PASSWORD RESET SERVICE WORKER
+================================================================
+
+Same.
+
+
+================================================================
+PART HT — EMAIL VERIFY SERVICE WORKER
+================================================================
+
+Same.
+
+
+================================================================
+PART HU — ROUTE GUARDS
+================================================================
+
+Client guards remain UX only.
+
+Server authorization remains.
+
+
+================================================================
+PART HV — DIRECT API CALL
+================================================================
+
+Valid Supabase identity cannot bypass app user status/resource policy.
+
+
+================================================================
+PART HW — DISABLED APP USER TEST
+================================================================
+
+Provider auth valid + app user disabled:
+denied.
+
+
+================================================================
+PART HX — NO MEMBERSHIP TEST
+================================================================
+
+Provider auth valid + app user no tenant membership:
+no tenant access.
+
+
+================================================================
+PART HY — CROSS-TENANT TEST
+================================================================
+
+Valid provider identity cannot choose arbitrary tenant.
+
+
+================================================================
+PART HZ — STUDENT PEER TEST
+================================================================
+
+Auth provider success does not grant peer data.
+
+
+================================================================
+PART IA — TEACHER CROSS-OFFERING TEST
+================================================================
+
+Blocked.
+
+
+================================================================
+PART IB — PLATFORM ADMIN ACADEMIC TEST
+================================================================
+
+Blocked.
+
+
+================================================================
+PART IC — JWT FOR ANOTHER PROJECT / ISSUER
+================================================================
+
+Blocked.
+
+
+================================================================
+PART ID — JWT WRONG AUDIENCE
+================================================================
+
+Blocked where audience validation applies.
+
+
+================================================================
+PART IE — JWT EXPIRED
+================================================================
+
+Blocked.
+
+
+================================================================
+PART IF — JWT FUTURE NBF
+================================================================
+
+Blocked except bounded clock skew.
+
+
+================================================================
+PART IG — JWT BAD SIGNATURE
+================================================================
+
+Blocked.
+
+
+================================================================
+PART IH — JWT ALG NONE
+================================================================
+
+Blocked.
+
+
+================================================================
+PART II — JWT ALGORITHM CONFUSION
+================================================================
+
+Blocked.
+
+
+================================================================
+PART IJ — JWT UNKNOWN KID
+================================================================
+
+Bounded JWKS refresh then fail closed if unresolved.
+
+
+================================================================
+PART IK — JWKS POISONING
+================================================================
+
+Use configured HTTPS issuer/JWKS source.
+
+Do not accept token-supplied JWKS URL.
+
+
+================================================================
+PART IL — JKU / X5U
+================================================================
+
+Do not trust token header remote key URLs unless provider library explicitly pins/handles authoritative source.
+
+
+================================================================
+PART IM — KID PATH INJECTION
+================================================================
+
+No filesystem/custom URL construction from raw kid.
+
+
+================================================================
+PART IN — ISSUER NORMALIZATION
+================================================================
+
+Exact configured issuer.
+
+No substring.
+
+
+================================================================
+PART IO — AUDIENCE ARRAY/STRING
+================================================================
+
+Handle actual JWT library semantics correctly.
+
+
+================================================================
+PART IP — CLOCK SKEW TEST
+================================================================
+
+Small intended tolerance only.
+
+
+================================================================
+PART IQ — JWKS CACHE STAMPEDE
+================================================================
+
+Concurrent unknown-key requests should not hammer provider excessively.
+
+
+================================================================
+PART IR — PROVIDER KEY ROTATION
+================================================================
+
+New key becomes accepted after bounded refresh.
+
+Old invalid key eventually rejected.
+
+
+================================================================
+PART IS — AUTH RATE LIMITS
+================================================================
+
+Preserve:
+
+login
+password reset
+verification resend
+OAuth initiation/callback abuse limits where actual.
+
+
+================================================================
+PART IT — OAUTH INITIATION RATE LIMIT
+================================================================
+
+Do not make state-storage DoS trivial.
+
+Use existing rate-limiter architecture if source-backed.
+
+
+================================================================
+PART IU — CALLBACK RATE LIMIT
+================================================================
+
+Reasonable if current architecture supports.
+
+Do not block legitimate provider redirects broadly.
+
+
+================================================================
+PART IV — CSRF ATTACK TEST
+================================================================
+
+Stateful API requests without valid CSRF:
+blocked.
+
+
+================================================================
+PART IW — NATIVE CSRF TEST
+================================================================
+
+Same canonical behavior.
+
+
+================================================================
+PART IX — CORS ATTACK TEST
+================================================================
+
+Attacker origin:
+blocked.
+
+
+================================================================
+PART IY — CORS TRUSTED WEB TEST
+================================================================
+
+Pass.
+
+
+================================================================
+PART IZ — NATIVE ORIGIN TEST
+================================================================
+
+Source-backed exact native origin:
+pass transport.
+
+Still no authorization.
+
+
+================================================================
+PART JA — COOKIE ATTRIBUTES TEST
+================================================================
+
+Production config:
+Secure
+HttpOnly
+correct SameSite
+correct Path/Domain.
+
+
+================================================================
+PART JB — LOCAL COOKIE TEST
+================================================================
+
+Local development still works without weakening production settings.
+
+
+================================================================
+PART JC — SESSION FIXATION
+================================================================
+
+Login should create/rotate canonical session as current architecture dictates.
+
+Do not reuse attacker-chosen session identifier.
+
+
+================================================================
+PART JD — PRIVILEGE CHANGE
+================================================================
+
+If membership/role changes:
+app authorization reflects DB state according to cache/invalidation policy.
+
+Do not depend on stale provider token roles.
+
+
+================================================================
+PART JE — LOGOUT ALL DEVICES
+================================================================
+
+Only if source/current product supports.
+
+Do not invent.
+
+
+================================================================
+PART JF — REFRESH SESSION DEVICE MODEL
+================================================================
+
+Preserve current refresh-session semantics.
+
+Do not overcollect device fingerprinting.
+
+
+================================================================
+PART JG — DEVICE FINGERPRINT
+================================================================
+
+Do not add invasive fingerprinting.
+
+
+================================================================
+PART JH — USER AGENT
+================================================================
+
+May be safe operational metadata if existing, but not auth authority.
+
+
+================================================================
+PART JI — IP ADDRESS
+================================================================
+
+Not identity proof.
+
+Rate limit/security signal only if current architecture uses.
+
+
+================================================================
+PART JJ — TRUSTED PROXY
+================================================================
+
+Prompt 6 finalizes production IP extraction.
+
+Do not rely on untrusted X-Forwarded-For.
+
+
+================================================================
+PART JK — EMAIL VERIFICATION RESEND
+================================================================
+
+Rate-limited and enumeration-safe.
+
+
+================================================================
+PART JL — RESET EMAIL
+================================================================
+
+Same.
+
+
+================================================================
+PART JM — LOGIN ERROR
+================================================================
+
+Do not reveal unnecessary "email exists but wrong provider" details if takeover/enumeration risk.
+
+
+================================================================
+PART JN — OAUTH ACCOUNT EXISTS DIFFERENT PROVIDER
+================================================================
+
+Return safe account-linking/login guidance consistent with product, not automatic merge.
+
+
+================================================================
+PART JO — APPLE PRIVATE RELAY
+================================================================
+
+Do not reject valid account just because relay email differs from existing visible email unless identity policy says.
+
+
+================================================================
+PART JP — GOOGLE MULTIPLE ACCOUNTS
+================================================================
+
+Provider subject mapping distinguishes.
+
+
+================================================================
+PART JQ — PROVIDER SUBJECT COLLISION
+================================================================
+
+Unique per provider namespace.
+
+Google sub "123" and Apple sub "123" are not same identity.
+
+
+================================================================
+PART JR — IDENTITY MAPPING UNIQUE INDEX
+================================================================
+
+(provider, subject) unique.
+
+
+================================================================
+PART JS — USER IDENTITY UNIQUE POLICY
+================================================================
+
+Multiple identities/user only if source allows.
+
+Enforce exact schema.
+
+
+================================================================
+PART JT — IDENTITY CREATED_AT / LAST_SEEN
+================================================================
+
+Only add metadata if source/current model needs.
+
+Do not overmodel.
+
+
+================================================================
+PART JU — PROVIDER TOKEN STORAGE
+================================================================
+
+Do not store Google/Apple access token unless app needs provider APIs.
+
+If only login:
+do not persist unnecessary provider access token.
+
+
+================================================================
+PART JV — PROVIDER REFRESH TOKEN
+================================================================
+
+Do not retain unless source needs ongoing provider API access.
+
+Authentication-only usually does not.
+
+
+================================================================
+PART JW — SUPABASE REFRESH TOKEN
+================================================================
+
+If architecture uses provider refresh token server-side:
+must remain securely server-side/HttpOnly-bound according to canonical session design.
+
+No JS storage.
+
+
+================================================================
+PART JX — TOKEN ENCRYPTION AT REST
+================================================================
+
+If storing provider refresh secret server-side:
+use source-backed secure storage strategy.
+
+Do not invent weak custom encryption.
+
+If not storing:
+N/A.
+
+
+================================================================
+PART JY — DATABASE IDENTITY SECURITY
+================================================================
+
+Identity mapping table protected by app/RLS as appropriate.
+
+No ordinary user arbitrary write.
+
+
+================================================================
+PART JZ — AUTH AUDIT EVENTS
+================================================================
+
+Preserve existing Audit/security events actual:
+
+login
+logout
+password reset
+provider link
+failed security event if source-backed.
+
+Do not log secrets.
+
+
+================================================================
+PART KA — FAILED LOGIN LOGGING
+================================================================
+
+No password.
+
+Avoid sensitive provider payload.
+
+
+================================================================
+PART KB — SUCCESS LOGIN LOGGING
+================================================================
+
+Safe user/app ID context only according to current logger.
+
+
+================================================================
+PART KC — CALLBACK LOGGING
+================================================================
+
+No code/state/nonce/verifier.
+
+
+================================================================
+PART KD — SESSION LOGGING
+================================================================
+
+No raw token/cookie.
+
+
+================================================================
+PART KE — JWT ERROR LOGGING
+================================================================
+
+Reason category only.
+
+
+================================================================
+PART KF — PROVIDER RESPONSE LOGGING
+================================================================
+
+Do not dump whole Google/Apple/Supabase response.
+
+
+================================================================
+PART KG — PASSWORD POLICY
+================================================================
+
+If production password policy is provider-managed:
+align with source product policy.
+
+Do not arbitrarily make unusable extreme rules.
+
+
+================================================================
+PART KH — BREACHED PASSWORD
+================================================================
+
+Do not add external breach API unless source/provider supports and requires.
+
+
+================================================================
+PART KI — MFA
+================================================================
+
+Do not add unless source/master architecture requires.
+
+Out of scope otherwise.
+
+
+================================================================
+PART KJ — SSO / SAML
+================================================================
+
+Do not add.
+
+
+================================================================
+PART KK — CAPTCHA
+================================================================
+
+Only if source/risk policy requires.
+
+Do not add blindly.
+
+
+================================================================
+PART KL — BOT PROTECTION
+================================================================
+
+Prompt 7 may harden rate limits/ops.
+
+No feature addition now unless necessary blocker.
+
+
+================================================================
+PART KM — AUTH PROVIDER EMAIL TEMPLATES
+================================================================
+
+Inventory only source-required redirects/branding.
+
+Do not deploy production templates if external project not provisioned.
+
+
+================================================================
+PART KN — REAL PROVIDER CONNECTIVITY
+================================================================
+
+If actual Supabase Auth non-production/production credentials exist:
+run minimal safe verification without printing values.
+
+Do not create real users in live production unless explicitly safe/authorized.
+
+
+================================================================
+PART KO — NO REAL PROVIDER CREDENTIAL PATH
+================================================================
+
+If no external project:
+repository-side production Auth integration can complete if source permits.
+
+Report:
+
+REAL SUPABASE AUTH CONNECTIVITY:
+DEFERRED-EXTERNAL
+
+Do not fabricate.
+
+
+================================================================
+PART KP — GOOGLE REAL PROVIDER TEST
+================================================================
+
+If credentials/provider console unavailable:
+code/config validation only.
+
+External callback/provider verification deferred.
+
+
+================================================================
+PART KQ — APPLE REAL PROVIDER TEST
+================================================================
+
+Same.
+
+
+================================================================
+PART KR — NATIVE EXTERNAL TESTS
+================================================================
+
+If no physical device/provider console:
+app-side callback handling can pass;
+real provider/system-browser end-to-end = deferred/manual.
+
+
+================================================================
+PART KS — CALLBACK DOMAIN DEPENDENCY
+================================================================
+
+Production domain/DNS not yet deployed.
+
+Record required URLs for Prompt 6, do not invent.
+
+
+================================================================
+PART KT — APPLE AASA / ANDROID ASSETLINKS
+================================================================
+
+Already Phase-11/Prompt-1 external dependency.
+
+Auth callback app-side must remain ready.
+
+Hosting/deployment later.
+
+
+================================================================
+PART KU — PRODUCTION AUTH ACTIVATION
+================================================================
+
+Do not cut over live production users unless source says Phase-12 Prompt 4 must activate and actual environment is provisioned/authorized.
+
+Repository implementation ≠ live cutover.
+
+
+================================================================
+PART KV — MIGRATION OF EXISTING USERS
+================================================================
+
+Determine actual:
+
+NEW PRODUCTION USER BASE
+or
+MIGRATE EXISTING USERS.
+
+
+================================================================
+PART KW — EXISTING LOCAL PASSWORD USERS
+================================================================
+
+If real existing users must move:
+do not assume password migration possible.
+
+Create source-backed transition plan:
+reset/password migration/import supported mechanism.
+
+
+================================================================
+PART KX — EXISTING OAUTH IDENTITIES
+================================================================
+
+Preserve external provider subject mappings if actual.
+
+
+================================================================
+PART KY — DUPLICATE USER PRECHECK
+================================================================
+
+Before migration/link:
+detect conflicting emails/identities.
+
+Do not merge silently.
+
+
+================================================================
+PART KZ — AUTH MIGRATION DATA SAFETY
+================================================================
+
+No real password/hash/token dumped to files/logs.
+
+
+================================================================
+PART LA — AUTH MIGRATION SCRIPT
+================================================================
+
+Create only if actual existing-user migration requires it.
+
+Otherwise N/A.
+
+
+================================================================
+PART LB — AUTH MIGRATION IDEMPOTENCY
+================================================================
+
+If created:
+restart-safe and conflict-explicit.
+
+
+================================================================
+PART LC — AUTH MIGRATION DRY RUN
+================================================================
+
+Support safe validation without mutation if practical.
+
+
+================================================================
+PART LD — AUTH MIGRATION ROLLBACK
+================================================================
+
+Do not delete old auth records before new login path validated if actual live migration.
+
+
+================================================================
+PART LE — DUAL AUTH
+================================================================
+
+Avoid long-term local+Supabase dual production auth unless source migration strategy explicitly requires temporary coexistence.
+
+
+================================================================
+PART LF — AUTH CUTOVER
+================================================================
+
+Full production cutover belongs Prompt 6 deployment coordination.
+
+Prompt 4 prepares provider integration + migration strategy.
+
+
+================================================================
+PART LG — API AUTH CONTRACT
+================================================================
+
+Existing API authorization semantics remain.
+
+No client/provider-specific role trust.
+
+
+================================================================
+PART LH — OPENAPI
+================================================================
+
+If auth endpoints/scopes change:
+update accurately.
+
+Do not publish secrets.
+
+
+================================================================
+PART LI — SWAGGER AUTH
+================================================================
+
+If Swagger UI actual:
+production exposure later Prompt 6.
+
+Do not add service-role token support.
+
+
+================================================================
+PART LJ — FILE AUTH REGRESSION
+================================================================
+
+Prompt-3 file authorization must still use app user/resource policy after new provider identity.
+
+
+================================================================
+PART LK — DATABASE RLS REGRESSION
+================================================================
+
+Prompt-2 transaction-local tenant/RLS remains.
+
+Provider identity mapping must not bypass.
+
+
+================================================================
+PART LL — REPORT AUTH REGRESSION
+================================================================
+
+Phase-9 Reports/Exports unchanged.
+
+
+================================================================
+PART LM — NOTIFICATIONS REGRESSION
+================================================================
+
+Current in-app Notifications user mapping remains canonical.
+
+
+================================================================
+PART LN — SUPPORT REGRESSION
+================================================================
+
+Requester identity/privacy unchanged.
+
+
+================================================================
+PART LO — ASSESSMENT REGRESSION
+================================================================
+
+Session refresh/OAuth changes must not duplicate Attempt/reset timer.
+
+
+================================================================
+PART LP — GRADE REGRESSION
+================================================================
+
+No provider role claim can expose unreleased grade.
+
+
+================================================================
+PART LQ — ATTENDANCE REGRESSION
+================================================================
+
+Same.
+
+
+================================================================
+PART LR — PLATFORM ADMIN REGRESSION
+================================================================
+
+Provider admin metadata cannot grant academic data.
+
+
+================================================================
+PART LS — NATIVE REGRESSION
+================================================================
+
+Re-run:
+
+cold start
+session restore
+OAuth callback
+duplicate callback
+bad state
+deep link
+logout
+User A→B
+background/resume
+Android Back
+external browser return.
+
+
+================================================================
+PART LT — WEB REGRESSION
+================================================================
+
+login
+refresh
+logout
+multi-tab
+Back/Forward
+OAuth
+password reset
+email verify.
+
+
+================================================================
+PART LU — PWA REGRESSION
+================================================================
+
+Same plus service worker.
+
+
+================================================================
+PART LV — ARABIC / RTL
+================================================================
+
+Auth screens/messages/callback errors:
+Arabic and English.
+
+No hardcoded provider errors.
+
+
+================================================================
+PART LW — ACCESSIBILITY
+================================================================
+
+Auth forms:
+labels
+errors
+focus
+password show/hide
+OAuth buttons
+verification/reset states
+session-expired state.
+
+
+================================================================
+PART LX — LARGE TEXT
+================================================================
+
+Auth remains usable.
+
+
+================================================================
+PART LY — KEYBOARD
+================================================================
+
+Tab/Enter/Escape where applicable.
+
+
+================================================================
+PART LZ — SCREEN READER
+================================================================
+
+No auth secret in aria labels.
+
+
+================================================================
+PART MA — BIDI
+================================================================
+
+Emails/provider identifiers display safely.
+
+
+================================================================
+PART MB — AUTH ERROR NORMALIZATION
+================================================================
+
+Provider-specific errors map to safe application categories.
+
+Do not expose raw provider JSON.
+
+
+================================================================
+PART MC — INVALID CREDENTIALS
+================================================================
+
+Safe localized message.
+
+
+================================================================
+PART MD — UNVERIFIED EMAIL
+================================================================
+
+Source-specific message/action.
+
+
+================================================================
+PART ME — ACCOUNT NOT PROVISIONED
+================================================================
+
+Safe message.
+
+
+================================================================
+PART MF — ACCOUNT DISABLED
+================================================================
+
+Safe message.
+
+
+================================================================
+PART MG — PROVIDER CONFLICT
+================================================================
+
+Safe linking guidance.
+
+
+================================================================
+PART MH — PROVIDER OUTAGE
+================================================================
+
+Safe retry guidance.
+
+
+================================================================
+PART MI — CALLBACK EXPIRED
+================================================================
+
+Safe restart-login action.
+
+
+================================================================
+PART MJ — SESSION EXPIRED
+================================================================
+
+Canonical Phase-10/11 UX.
+
+
+================================================================
+PART MK — AUTH ERROR CODES
+================================================================
+
+Do not leak internal enum/raw DB error.
+
+
+================================================================
+PART ML — TEST MATRIX — PROVIDER CONFIG
+================================================================
+
+Test:
+
+1. local valid config.
+2. test valid config.
+3. production missing provider config.
+4. malformed URL.
+5. malformed issuer.
+6. invalid provider enum.
+7. secret/public-env separation.
+8. no local fallback in production.
+
+
+================================================================
+PART MM — TEST MATRIX — IDENTITY
+================================================================
+
+9. existing mapped subject login.
+10. unknown subject.
+11. disabled app user.
+12. duplicate subject race.
+13. same email different provider.
+14. conflicting mapping.
+15. provider+subject uniqueness.
+16. app user ID != subject.
+
+
+================================================================
+PART MN — TEST MATRIX — JWT
+================================================================
+
+17. valid.
+18. expired.
+19. bad signature.
+20. wrong issuer.
+21. wrong audience actual.
+22. future nbf.
+23. alg none.
+24. alg confusion.
+25. unknown kid.
+26. key rotation.
+27. malformed token.
+28. missing sub.
+
+
+================================================================
+PART MO — TEST MATRIX — GOOGLE
+================================================================
+
+If source-backed:
+
+29. valid callback.
+30. bad state.
+31. expired transaction.
+32. replay.
+33. provider error.
+34. wrong audience.
+35. bad signature.
+36. email mismatch/changed.
+37. same email conflict.
+38. User A→B stale callback.
+
+
+================================================================
+PART MP — TEST MATRIX — APPLE
+================================================================
+
+If source-backed:
+
+39. valid callback.
+40. bad state.
+41. expired transaction.
+42. replay.
+43. wrong nonce.
+44. wrong audience.
+45. bad signature.
+46. relay/no email follow-up login.
+47. same email conflict.
+48. stale callback.
+
+
+================================================================
+PART MQ — TEST MATRIX — PASSWORD
+================================================================
+
+If actual:
+
+49. valid login.
+50. invalid password.
+51. unknown email enumeration-safe.
+52. unverified email actual.
+53. disabled app user.
+54. reset request.
+55. reset invalid/expired.
+56. reset returnTo attack.
+
+
+================================================================
+PART MR — TEST MATRIX — SESSION
+================================================================
+
+57. cold bootstrap.
+58. expired access/valid refresh.
+59. concurrent 401.
+60. refresh replay.
+61. refresh failure.
+62. logout during refresh.
+63. A refresh after B login.
+64. 403 no refresh.
+65. 429 no refresh.
+66. no private flash.
+
+
+================================================================
+PART MS — TEST MATRIX — COOKIE/CSRF
+================================================================
+
+67. missing CSRF blocked.
+68. bad CSRF blocked.
+69. trusted request pass.
+70. production Secure attribute.
+71. HttpOnly.
+72. SameSite.
+73. Domain/Path.
+74. Native no bypass.
+
+
+================================================================
+PART MT — TEST MATRIX — CORS
+================================================================
+
+75. trusted Web.
+76. trusted Native origin actual.
+77. attacker origin.
+78. attacker suffix.
+79. localhost production rejected.
+80. credentials + no wildcard.
+
+
+================================================================
+PART MU — TEST MATRIX — RETURNTO
+================================================================
+
+81. safe internal.
+82. external absolute blocked.
+83. protocol-relative blocked.
+84. javascript blocked.
+85. data blocked.
+86. encoded external blocked.
+87. unauthorized internal route reauthorized.
+
+
+================================================================
+PART MV — TEST MATRIX — USER A→B
+================================================================
+
+88. private cache.
+89. pending refresh.
+90. pending OAuth.
+91. route.
+92. notifications.
+93. file metadata.
+94. report.
+95. support.
+96. assessment.
+97. stale toast.
+
+
+================================================================
+PART MW — TEST MATRIX — TENANT / PERSONA
+================================================================
+
+98. same user tenant switch.
+99. teacher→student.
+100. Admin→Student.
+101. stale privileged response.
+102. no provider claim authority.
+
+
+================================================================
+PART MX — AUTHORIZATION MATRIX
+================================================================
+
+103. Student own.
+104. Student peer blocked.
+105. Teacher managed Offering.
+106. cross-Offering blocked.
+107. Tenant Admin own.
+108. cross-Tenant blocked.
+109. Platform Admin operational allowed.
+110. Platform Admin implicit academic blocked.
+
+
+================================================================
+PART MY — NATIVE MATRIX
+================================================================
+
+111. cold start.
+112. warm resume.
+113. system-browser OAuth.
+114. duplicate callback.
+115. callback-before-active.
+116. active-before-callback.
+117. logout.
+118. Android Back.
+119. deep link.
+120. no token Preferences.
+
+
+================================================================
+PART MZ — WEB MULTI-TAB MATRIX
+================================================================
+
+121. logout propagation.
+122. login propagation.
+123. session expiration.
+124. no token broadcast.
+125. A→B.
+
+
+================================================================
+PART NA — PROVIDER CALL ORDER
+================================================================
+
+Application user mapping + authorization must happen before academic resource access.
+
+Auth provider merely proves identity.
+
+
+================================================================
+PART NB — UNKNOWN PROVIDER USER
+================================================================
+
+Do not auto-create privileged membership.
+
+
+================================================================
+PART NC — AUTH DB MIGRATION EXPECTATION
+================================================================
+
+Expected:
+0 or one minimal source-backed identity mapping migration.
+
+Report actual.
+
+
+================================================================
+PART ND — MIGRATION SAFETY
+================================================================
+
+If identity mapping migration required:
+
+- preserve existing users,
+- unique provider+subject,
+- nullable/compatible rollout,
+- no forced account merge,
+- no password loss,
+- fresh DB + upgrade tests.
+
+
+================================================================
+PART NE — FRESH DB
+================================================================
+
+Prompt-2 fresh migration must still pass with any auth schema addition.
+
+
+================================================================
+PART NF — UPGRADE DB
+================================================================
+
+Existing local users preserved.
+
+
+================================================================
+PART NG — AUTH USER MIGRATION
+================================================================
+
+Separate application schema migration from external provider user provisioning.
+
+Do not conflate.
+
+
+================================================================
+PART NH — DEPENDENCY EXPECTATION
+================================================================
+
+Minimal.
+
+Possible:
+official Supabase server/Auth/JWT verification dependency if not already present.
+
+Do not add:
+
+Auth0
+Clerk
+Firebase Auth
+Passport rewrite
+new state manager
+Secure Storage plugin
+
+unless actual source requires.
+
+
+================================================================
+PART NI — JWT LIBRARY
+================================================================
+
+Prefer maintained existing library/provider SDK.
+
+Do not hand-roll cryptography.
+
+
+================================================================
+PART NJ — JWKS LIBRARY
+================================================================
+
+Use existing maintained library if present.
+
+Minimal new dependency only if necessary.
+
+
+================================================================
+PART NK — VERSION COMPATIBILITY
+================================================================
+
+No broad upgrades.
+
+
+================================================================
+PART NL — CLIENT SDK
+================================================================
+
+Do not add Supabase client to Web purely for DB/Storage.
+
+Auth public client only if actual architecture requires.
+
+Prefer backend-mediated flow if that is current source.
+
+
+================================================================
+PART NM — CAPACITOR PLUGINS
+================================================================
+
+Expected:
+0 new Native plugins.
+
+Reuse Browser/App from Phase 11.
+
+
+================================================================
+PART NN — DATABASE
+================================================================
+
+Run:
+
+db:check
+db:generate
+
+and migration/fresh/upgrade if schema changed.
+
+
+================================================================
+PART NO — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART NP — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART NQ — WEB BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART NR — API BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART NS — SHARED BUILD
+================================================================
+
+PASS / N/A.
+
+
+================================================================
+PART NT — OPENAPI
+================================================================
+
+PASS / update if auth contract changed.
+
+
+================================================================
+PART NU — FULL REGRESSION
+================================================================
+
+Run canonical suite.
+
+Actual counts only.
+
+
+================================================================
+PART NV — AUTH FOCUSED SUITE
+================================================================
+
+Actual results/counts only.
+
+
+================================================================
+PART NW — SECURITY FOCUSED SUITE
+================================================================
+
+JWT/OAuth/session/CSRF/CORS/identity mapping.
+
+
+================================================================
+PART NX — NATIVE AUTH SUITE
+================================================================
+
+Phase-11 regression.
+
+
+================================================================
+PART NY — REPEATABILITY
+================================================================
+
+Run critical auth/security flows twice.
+
+
+================================================================
+PART NZ — REAL PROVIDER LIMITATIONS
+================================================================
+
+If real Google/Apple/Supabase project/provider console is unavailable:
+do not fabricate.
+
+Use:
+
+REPOSITORY AUTH INTEGRATION:
+PASS
+
+REAL PROVIDER CONNECTIVITY:
+DEFERRED-EXTERNAL
+
+REAL GOOGLE LOGIN:
+DEFERRED-EXTERNAL
+
+REAL APPLE LOGIN:
+DEFERRED-EXTERNAL
+
+as source permits.
+
+
+================================================================
+PART OA — PRODUCTION CALLBACK LIMITATION
+================================================================
+
+No production DNS yet.
+
+Real callback-domain verification may remain deferred to Prompt 6.
+
+
+================================================================
+PART OB — PRODUCTION COOKIE LIMITATION
+================================================================
+
+Code/config topology can be verified now.
+
+Actual cross-domain cookie behavior on deployed production domain may be deployment validation later.
+
+Do not fake.
+
+
+================================================================
+PART OC — EMAIL DELIVERY LIMITATION
+================================================================
+
+If using provider default/custom email:
+real delivery may require provisioned external provider/project.
+
+Classify.
+
+
+================================================================
+PART OD — DOCUMENTATION
+================================================================
+
+Update existing living production-readiness docs minimally with ACTUAL:
+
+1. local AuthProvider.
+2. production AuthProvider.
+3. identity mapping.
+4. provider subject/app user distinction.
+5. Google flow.
+6. Apple flow.
+7. email/password.
+8. JWT/JWKS.
+9. canonical session.
+10. cookie/CSRF.
+11. Web/PWA/Native flow.
+12. callback/returnTo.
+13. existing-user migration decision.
+14. external provisioning state.
+15. Prompt-5 Realtime/Push handoff.
+
+Do NOT create a huge standalone Auth report.
+
+
+================================================================
+PART OE — NO SECRETS IN DOCS
+================================================================
+
+Variable names only.
+
+Never values.
+
+
+================================================================
+PART OF — GIT BOUNDARY
+================================================================
+
+DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+Preserve unrelated worktree changes.
+
+
+================================================================
+PART OG — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+1. assuming auth subject = app user ID.
+2. using email as universal identity key.
+3. auto-linking same-email accounts.
+4. trusting provider role metadata as academic role.
+5. trusting user-editable metadata for permissions.
+6. allowing direct provider identity to bypass app user status.
+7. exposing service role.
+8. putting service role under VITE.
+9. exposing Google client secret.
+10. exposing Apple private key.
+11. storing access token in localStorage.
+12. storing access token in Preferences.
+13. storing refresh token in JS storage.
+14. disabling CSRF.
+15. allowing wildcard CORS.
+16. allowing broad localhost in production.
+17. setting SameSite=None blindly.
+18. dropping HttpOnly.
+19. extending session duration just for Native.
+20. adding Native Secure Storage workaround without source.
+21. decoding JWT without signature verification.
+22. ignoring issuer.
+23. accepting `alg=none`.
+24. trusting token-supplied JWKS URL.
+25. accepting arbitrary audience.
+26. skipping OAuth state.
+27. skipping PKCE where flow requires.
+28. skipping nonce where flow requires.
+29. allowing callback replay.
+30. allowing external returnTo.
+31. allowing provider-confusion callback.
+32. allowing old A callback to overwrite B.
+33. treating 403 as refresh.
+34. treating 429 as refresh.
+35. blindly replaying mutations after refresh.
+36. enabling open signup if source does not allow.
+37. assigning default admin/teacher on signup.
+38. deleting local AuthProvider.
+39. requiring cloud credentials for local tests.
+40. adding Realtime/Push scope early.
+41. fabricating real provider verification.
+42. adding unrelated dependencies.
+43. committing/pushing.
+
+
+================================================================
+PART OH — BLOCKING CONDITIONS
+================================================================
+
+Prompt 4 is NOT COMPLETE if:
+
+1. external auth subject is treated as app user ID without proof.
+2. same-email account linking can create takeover.
+3. service-role/client secret appears in Web/Native bundle.
+4. access token is persistently stored client-side.
+5. refresh/session secret is JS-persisted.
+6. JWT signature verification is missing.
+7. issuer validation fails/missing where required.
+8. audience validation is wrong for actual provider semantics.
+9. OAuth state can be bypassed.
+10. OAuth replay succeeds.
+11. malicious returnTo succeeds.
+12. provider-confusion callback succeeds.
+13. old User-A callback/refresh can overwrite User B.
+14. valid provider identity can bypass disabled app user.
+15. provider claims can grant academic role/tenant.
+16. Student peer authorization regresses.
+17. Teacher cross-Offering regresses.
+18. Tenant Admin cross-Tenant regresses.
+19. Platform Admin implicit academic boundary regresses.
+20. CSRF is bypassed for Native/Supabase.
+21. CORS requires wildcard.
+22. cookie production config is insecure.
+23. Native cold-start/session restore requires persistent token.
+24. local development requires production provider.
+25. production Auth silently falls back to local provider.
+26. Google/Apple code exchange exposes secret to client.
+27. identity mapping race can duplicate/mislink users.
+28. migration loses existing users/auth state.
+29. Phase-11 Native auth regresses.
+30. Typecheck/build fails due Prompt-4 work.
+
+
+================================================================
+PART OI — QUALITY GATES
+================================================================
+
+Required:
+
+1. Master Architecture Auth Reconciliation:
+PASS.
+
+2. Prompt-1 Auth Target Reused:
+PASS.
+
+3. Phase-11 Auth Architecture Reused:
+PASS.
+
+4. Local AuthProvider:
+PASS.
+
+5. Test Auth:
+PASS.
+
+6. Production AuthProvider:
+PASS repository-side.
+
+7. Production Missing Config:
+FAIL-CLOSED.
+
+8. External Subject != App User Assumption:
+PASS.
+
+9. Identity Mapping:
+PASS.
+
+10. Provider+Subject Uniqueness:
+PASS.
+
+11. Same-Email Auto-Link:
+BLOCKED.
+
+12. App User Disabled:
+BLOCKED despite valid provider identity.
+
+13. No Membership:
+NO TENANT ACCESS.
+
+14. Google:
+PASS / N/A.
+
+15. Apple:
+PASS / N/A.
+
+16. Email/Password:
+PASS / N/A.
+
+17. Email Verification:
+PASS / N/A.
+
+18. Password Reset:
+PASS / N/A.
+
+19. JWT Signature:
+PASS.
+
+20. JWKS:
+PASS / N/A.
+
+21. Issuer:
+PASS.
+
+22. Audience:
+PASS / N/A.
+
+23. Expiry:
+PASS.
+
+24. Bad Signature:
+BLOCKED.
+
+25. Wrong Issuer:
+BLOCKED.
+
+26. Wrong Audience:
+BLOCKED / N/A.
+
+27. Alg None:
+BLOCKED.
+
+28. Unknown KID:
+SAFE.
+
+29. JWKS Rotation:
+PASS / N/A.
+
+30. Fastify Authoritative Boundary:
+PASS.
+
+31. Access Token Memory-Only:
+PASS.
+
+32. Access Token Persistent Storage:
+0.
+
+33. Refresh Token JS Storage:
+0.
+
+34. HttpOnly Refresh:
+PASS.
+
+35. CSRF:
+PASS.
+
+36. Native CSRF Bypass:
+0.
+
+37. CORS:
+PASS.
+
+38. Wildcard Credentials:
+0.
+
+39. Cookie Production Config:
+PASS.
+
+40. Session Bootstrap:
+PASS.
+
+41. Private Flash:
+0.
+
+42. Concurrent 401 Single Flight:
+PASS.
+
+43. 403 Refresh:
+NO.
+
+44. 429 Refresh:
+NO.
+
+45. Mutation Blind Replay:
+0.
+
+46. Refresh Replay:
+BLOCKED / canonical safe behavior.
+
+47. OAuth State:
+PASS.
+
+48. PKCE:
+PASS / N/A.
+
+49. Nonce:
+PASS / N/A.
+
+50. Callback Replay:
+BLOCKED.
+
+51. Callback Provider Confusion:
+BLOCKED.
+
+52. ReturnTo External:
+BLOCKED.
+
+53. User A→B:
+PASS.
+
+54. Tenant Switch:
+PASS.
+
+55. Persona Downgrade:
+PASS.
+
+56. Platform Admin Boundary:
+PASS.
+
+57. Student Peer:
+BLOCKED.
+
+58. Teacher Cross-Offering:
+BLOCKED.
+
+59. Tenant Admin Cross-Tenant:
+BLOCKED.
+
+60. Native Cold Start:
+PASS.
+
+61. Native Resume:
+PASS.
+
+62. Native OAuth Callback:
+PASS / N/A.
+
+63. Web:
+PASS.
+
+64. PWA:
+PASS / N/A.
+
+65. Multi-Tab:
+PASS.
+
+66. Secret Scan:
+PASS.
+
+67. Auth Secret Client Leak:
+0.
+
+68. Local Development:
+PASS.
+
+69. Prompt-3 Storage Regression:
+PASS.
+
+70. Prompt-2 DB/RLS Regression:
+PASS.
+
+71. Phase-11 Regression:
+PASS.
+
+72. Phase-10 UX/RTL Regression:
+PASS.
+
+73. Phase-9 Authorization Regression:
+PASS.
+
+74. Typecheck:
+PASS.
+
+75. Lint:
+PASS.
+
+76. Web Build:
+PASS.
+
+77. API Build:
+PASS.
+
+78. Shared Build:
+PASS / N/A.
+
+79. OpenAPI:
+PASS / NOT AFFECTED.
+
+80. db:check:
+PASS.
+
+81. db:generate:
+CLEAN.
+
+82. New Migration:
+NONE expected / exact source-backed.
+
+83. Runtime Dependency Delta:
+minimal actual.
+
+
+================================================================
+PART OJ — REPEATABILITY
+================================================================
+
+Repeat critical flows twice:
+
+1. local AuthProvider:
+PASS x2.
+
+2. production fail-closed config:
+PASS x2.
+
+3. valid JWT:
+PASS x2.
+
+4. bad signature:
+BLOCKED x2.
+
+5. wrong issuer:
+BLOCKED x2.
+
+6. unknown KID:
+SAFE x2.
+
+7. same-email takeover:
+BLOCKED x2.
+
+8. duplicate subject race:
+PASS x2.
+
+9. concurrent 401:
+PASS x2.
+
+10. refresh replay:
+SAFE/BLOCKED x2.
+
+11. logout during refresh:
+PASS x2.
+
+12. User A→B:
+PASS x2.
+
+13. OAuth replay:
+BLOCKED x2.
+
+14. OAuth bad state:
+BLOCKED x2.
+
+15. returnTo attack:
+BLOCKED x2.
+
+16. Google flow:
+PASS x2 / N/A.
+
+17. Apple flow:
+PASS x2 / N/A.
+
+18. password reset:
+PASS x2 / N/A.
+
+19. Native callback:
+PASS x2 / N/A.
+
+20. Student peer:
+BLOCKED x2.
+
+21. Teacher cross-Offering:
+BLOCKED x2.
+
+22. cross-Tenant:
+BLOCKED x2.
+
+23. Platform Admin academic:
+BLOCKED x2.
+
+24. secret scan:
+PASS x2.
+
+25. local verify:
+PASS x2.
+
+26. required flaky tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-1 Auth target re-read
+[ ] Phase-11 Auth implementation re-read
+[ ] Master Architecture auth sections re-read
+[ ] no provider semantics guessed
+
+ARCHITECTURE
+[ ] one AuthProvider abstraction
+[ ] local provider
+[ ] production provider
+[ ] Fastify authoritative
+[ ] app user canonical
+[ ] provider identity separate
+[ ] no duplicate auth system
+
+IDENTITY
+[ ] provider namespace
+[ ] external subject
+[ ] app user mapping
+[ ] unique provider+subject
+[ ] app user ID != subject assumption
+[ ] email not identity key
+[ ] same-email auto-link blocked
+[ ] duplicate-link race safe
+[ ] disabled user safe
+[ ] unknown provider user safe
+[ ] no automatic admin/teacher membership
+
+GOOGLE
+[ ] source-backed/N/A
+[ ] client ID classification
+[ ] client secret server-only
+[ ] redirect
+[ ] state
+[ ] PKCE actual
+[ ] nonce actual
+[ ] code exchange
+[ ] token verification
+[ ] subject
+[ ] no email takeover
+
+APPLE
+[ ] source-backed/N/A
+[ ] subject
+[ ] state
+[ ] nonce
+[ ] code exchange
+[ ] token verification
+[ ] private key server-only
+[ ] generated client secret server-only
+[ ] relay email handling
+[ ] email not identity authority
+
+EMAIL/PASSWORD
+[ ] source-backed/N/A
+[ ] login
+[ ] hashing/provider ownership
+[ ] verification
+[ ] password reset
+[ ] enumeration safety
+[ ] reset returnTo
+[ ] existing password migration actual/N/A
+
+JWT
+[ ] signature
+[ ] issuer
+[ ] audience actual
+[ ] expiry
+[ ] nbf actual
+[ ] algorithm
+[ ] subject
+[ ] unknown kid
+[ ] key rotation
+[ ] no decode-only auth
+[ ] no token-supplied JWKS URL
+
+JWKS
+[ ] configured HTTPS source
+[ ] bounded cache
+[ ] unknown-kid refresh
+[ ] no fetch storm
+[ ] fail closed
+
+SESSION
+[ ] canonical Fastify session model
+[ ] memory-only access token
+[ ] HttpOnly refresh
+[ ] single-flight refresh
+[ ] refresh replay protection
+[ ] logout
+[ ] session expiry
+[ ] no private flash
+[ ] no mutation blind retry
+[ ] 403 not refresh
+[ ] 429 not refresh
+
+CLIENT STORAGE
+[ ] localStorage token 0
+[ ] sessionStorage token 0
+[ ] IndexedDB token 0
+[ ] Preferences token 0
+[ ] Filesystem token 0
+[ ] no new Secure Storage workaround
+
+COOKIE
+[ ] Secure production
+[ ] HttpOnly
+[ ] SameSite source-backed
+[ ] Domain source-backed
+[ ] Path
+[ ] expiry
+[ ] rotation
+[ ] host-only where sufficient
+
+CSRF
+[ ] Web
+[ ] PWA
+[ ] Native
+[ ] no Supabase bypass
+[ ] no Native bypass
+
+CORS
+[ ] exact production Web
+[ ] exact Native origin model
+[ ] credentials
+[ ] no wildcard
+[ ] attacker suffix blocked
+[ ] localhost dev-only
+
+OAUTH
+[ ] system browser Native
+[ ] state
+[ ] PKCE actual
+[ ] nonce actual
+[ ] one-time transaction
+[ ] expiry
+[ ] replay blocked
+[ ] provider confusion blocked
+[ ] callback parser
+[ ] duplicate callback safe
+[ ] active-before-callback
+[ ] callback-before-active
+[ ] no secret logs
+
+RETURNTO
+[ ] internal-only
+[ ] absolute external blocked
+[ ] protocol-relative blocked
+[ ] javascript blocked
+[ ] data blocked
+[ ] encoded external blocked
+[ ] resource authorization still runs
+
+WEB
+[ ] login
+[ ] bootstrap
+[ ] logout
+[ ] refresh
+[ ] OAuth
+[ ] password reset actual
+[ ] verification actual
+[ ] Back/Forward
+[ ] multi-tab
+[ ] no token broadcast
+
+PWA
+[ ] actual/N/A
+[ ] no auth response private cache
+[ ] callback safe
+[ ] reset/verify safe
+
+IOS
+[ ] system-browser OAuth actual
+[ ] callback scheme/link actual
+[ ] cold start
+[ ] resume
+[ ] session restore
+[ ] no token Preferences
+[ ] no secret in bundle
+
+ANDROID
+[ ] system-browser OAuth actual
+[ ] callback intent link actual
+[ ] cold start
+[ ] resume
+[ ] session restore
+[ ] no token Preferences
+[ ] no secret in bundle
+
+USER A→B
+[ ] private cache
+[ ] pending refresh
+[ ] pending OAuth
+[ ] route
+[ ] notification state
+[ ] file state
+[ ] report state
+[ ] assessment state
+[ ] no stale toast
+
+TENANT / PERSONA
+[ ] tenant switch
+[ ] teacher→student
+[ ] admin→student
+[ ] no provider-claim authority
+[ ] cache isolation
+
+AUTHORIZATION
+[ ] Student own
+[ ] Student peer blocked
+[ ] Teacher managed Offering
+[ ] cross-Offering blocked
+[ ] Tenant Admin own
+[ ] cross-Tenant blocked
+[ ] Platform Admin operational-only academic boundary
+
+RLS
+[ ] Prompt-2 remains
+[ ] identity mapping does not bypass tenant context
+[ ] valid provider identity still subject to RLS/app authorization
+
+STORAGE
+[ ] Prompt-3 still authorized by app user/resource
+[ ] service role separation
+[ ] no provider identity file bypass
+
+ASSESSMENT
+[ ] no auth refresh duplicate Attempt
+[ ] no timer reset
+[ ] no callback navigation bypass
+
+REPORTS
+[ ] no provider role report elevation
+
+GRADES
+[ ] unreleased privacy
+
+ATTENDANCE
+[ ] privacy
+
+SUPPORT
+[ ] internal note privacy
+
+NOTIFICATIONS
+[ ] app user mapping canonical
+
+SECRET SECURITY
+[ ] service role client leak 0
+[ ] Google secret client leak 0
+[ ] Apple private key client leak 0
+[ ] JWT signing secret client leak 0
+[ ] auth callback secret logs 0
+[ ] password logs 0
+[ ] reset token logs 0
+
+LOCAL DEVELOPMENT
+[ ] no Supabase required
+[ ] local provider works
+[ ] deterministic test provider
+[ ] no production fallback
+
+PRODUCTION FAIL-CLOSED
+[ ] missing Auth config
+[ ] bad issuer
+[ ] malformed provider URL
+[ ] invalid provider enum
+[ ] no local fallback
+
+REAL PROVIDER
+[ ] actual Supabase status classified
+[ ] Google status classified
+[ ] Apple status classified
+[ ] no fabricated end-to-end PASS
+[ ] production DNS dependency classified
+
+EXISTING USERS
+[ ] new vs migrate decided
+[ ] no password-loss assumption
+[ ] no silent account merge
+[ ] migration source-backed/N/A
+[ ] rollback/cutover deferred appropriately
+
+DB
+[ ] identity migration actual/NONE
+[ ] fresh DB
+[ ] upgrade
+[ ] db:check
+[ ] db:generate CLEAN
+[ ] no provider secrets stored in DB
+
+DEPENDENCIES
+[ ] minimal
+[ ] no Auth0
+[ ] no Clerk
+[ ] no Firebase rewrite
+[ ] no new state manager
+[ ] no Secure Storage plugin
+[ ] no unrelated upgrades
+
+OPENAPI
+[ ] auth contract accurate
+[ ] no secret exposure
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS/N/A
+
+TESTS
+[ ] provider config
+[ ] identity mapping
+[ ] JWT
+[ ] JWKS
+[ ] Google actual/N/A
+[ ] Apple actual/N/A
+[ ] password/reset actual/N/A
+[ ] session
+[ ] CSRF
+[ ] CORS
+[ ] OAuth callback
+[ ] returnTo
+[ ] User A→B
+[ ] tenant/persona
+[ ] authorization
+[ ] Native
+[ ] Web multi-tab
+[ ] actual counts only
+
+REPEATABILITY
+[ ] local Auth x2
+[ ] fail-closed config x2
+[ ] JWT x2
+[ ] unknown kid x2
+[ ] identity race x2
+[ ] same-email attack x2
+[ ] concurrent 401 x2
+[ ] refresh replay x2
+[ ] User A→B x2
+[ ] OAuth replay x2
+[ ] bad state x2
+[ ] returnTo x2
+[ ] Native callback x2
+[ ] authorization x2
+[ ] secret scan x2
+[ ] local verify x2
+[ ] flaky required tests 0
+
+OUT OF SCOPE
+[ ] no Realtime switch
+[ ] no Push switch
+[ ] no production Web/API deployment
+[ ] no DNS changes
+[ ] no production signing
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET AUTH ARCHITECTURE
+================================================================
+
+EXTERNAL PROVIDER
+   │
+   ├── EMAIL/PASSWORD
+   ├── GOOGLE
+   └── APPLE
+        │
+        ▼
+AUTH PROVIDER IDENTITY
+        │
+        ▼
+PROVIDER + SUBJECT
+        │
+        ▼
+IDENTITY MAPPING
+        │
+        ▼
+APPLICATION USER
+        │
+        ▼
+TENANT / MEMBERSHIP / PERSONA
+        │
+        ▼
+RBAC + RESOURCE POLICY
+        │
+        ▼
+API / RLS
+
+
+External provider does not decide academic authorization.
+
+
+================================================================
+SESSION TARGET
+================================================================
+
+CLIENT
+  │
+  ▼
+MEMORY-ONLY ACCESS TOKEN
+  │
+  ▼
+FASTIFY API
+  │
+  ├── HttpOnly refresh/session cookie
+  ├── CSRF
+  ├── refresh rotation/replay protection
+  └── single-flight client refresh
+
+
+No persistent access token.
+
+
+================================================================
+NATIVE AUTH TARGET
+================================================================
+
+NATIVE APP
+   │
+   ▼
+SYSTEM BROWSER
+   │
+   ▼
+GOOGLE / APPLE / PROVIDER
+   │
+   ▼
+STRICT CALLBACK
+   │
+   ├── state
+   ├── PKCE
+   ├── nonce where applicable
+   └── one-time transaction
+   │
+   ▼
+FASTIFY SESSION
+   │
+   ▼
+AUTH BOOTSTRAP
+   │
+   ▼
+REACT APP
+
+
+No client secret inside Native app.
+
+
+================================================================
+JWT TARGET
+================================================================
+
+PROVIDER TOKEN
+    │
+    ▼
+SIGNATURE VERIFICATION
+    │
+    ├── authoritative JWKS
+    ├── issuer
+    ├── audience where applicable
+    ├── expiry
+    ├── nonce / token type where applicable
+    └── algorithm restriction
+    │
+    ▼
+EXTERNAL SUBJECT
+    │
+    ▼
+APP USER MAPPING
+
+
+================================================================
+ACCOUNT-LINKING TARGET
+================================================================
+
+SAME EMAIL
+    │
+    X
+NOT ENOUGH
+
+
+Linking requires:
+
+authenticated/current account
++
+verified provider transaction
++
+source-backed linking rules
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Production Auth report.
+
+Return only a concise terminal summary using ACTUAL repository/source values.
+
+Do NOT fabricate:
+
+- Supabase project
+- issuer
+- JWKS URL
+- Google client IDs
+- Apple IDs
+- callback domains
+- auth credentials
+- identity mappings
+- migration counts
+- test counts
+- PASS values
+- real provider validation
+
+
+FIRST LINE MUST BE:
+
+PHASE 12 — PROMPT 4: COMPLETE
+
+or
+
+PHASE 12 — PROMPT 4: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 12 — PROMPT 4: COMPLETE
+or
+PHASE 12 — PROMPT 4: NOT COMPLETE
+
+
+Production Authentication:
+<PASS / NOT COMPLETE>
+
+
+Prompt-3 Prerequisite:
+<READY / NOT READY>
+
+
+Master Architecture Auth Reconciliation:
+<PASS / FAIL>
+
+
+Current Auth Provider:
+<actual>
+
+
+Production Auth Provider:
+<actual>
+
+
+Provider Abstraction:
+<PASS / FAIL>
+
+
+Real Supabase Auth Project:
+<YES / NO / UNKNOWN>
+
+
+Real Supabase Auth Connectivity:
+<PASS / DEFERRED-EXTERNAL / NOT EXECUTABLE / FAIL>
+
+
+Production Missing Auth Config:
+<FAIL-CLOSED / FAIL>
+
+
+Local Auth:
+<PASS / FAIL>
+
+Production Credentials Required Locally:
+NO
+
+
+Test Auth:
+<PASS / FAIL>
+
+Production Provider Fallback:
+NONE
+
+
+Application User Model:
+<PASS / FAIL>
+
+External Auth Subject:
+<actual representation>
+
+Auth Subject Assumed Equal App User ID:
+NO
+
+
+Identity Mapping:
+<PASS / FAIL>
+
+Identity Mapping Storage:
+<actual>
+
+Provider+Subject Unique:
+<YES / FAIL>
+
+Duplicate Mapping Race:
+<PASS / FAIL>
+
+
+Same-Email Auto-Link:
+BLOCKED / NOT IMPLEMENTED
+
+Same-Email Account Takeover:
+0
+
+
+Unknown Provider Identity:
+<actual safe behavior>
+
+
+Disabled App User With Valid Provider Auth:
+BLOCKED
+
+
+JIT User Creation:
+<actual / N/A>
+
+Automatic Teacher/Admin Role:
+NO
+
+
+Google:
+<PASS / N/A / FAIL>
+
+Production Credentials:
+<CONFIGURED EXTERNALLY / DEFERRED-EXTERNAL / N/A>
+
+Client Secret In Client:
+0
+
+State:
+<PASS / N/A>
+
+PKCE:
+<PASS / N/A>
+
+Nonce:
+<PASS / N/A>
+
+Token Verification:
+<PASS / N/A>
+
+Same-Email Takeover:
+0
+
+
+Apple:
+<PASS / N/A / FAIL>
+
+Production Credentials:
+<CONFIGURED EXTERNALLY / DEFERRED-EXTERNAL / N/A>
+
+Private Key In Client:
+0
+
+State:
+<PASS / N/A>
+
+PKCE:
+<PASS / N/A>
+
+Nonce:
+<PASS / N/A>
+
+Token Verification:
+<PASS / N/A>
+
+Relay Email Handling:
+<PASS / N/A>
+
+
+Email / Password:
+<PASS / N/A / FAIL>
+
+Email Verification:
+<PASS / N/A / FAIL>
+
+Password Reset:
+<PASS / N/A / FAIL>
+
+Email Enumeration:
+<SAFE / FAIL>
+
+
+Existing User Migration:
+<NEW USER BASE / MIGRATE EXISTING USERS / actual>
+
+Password Migration:
+<actual / N/A / DEFERRED>
+
+Silent Account Merge:
+0
+
+
+JWT Verification:
+<PASS / FAIL>
+
+Signature:
+<PASS / FAIL>
+
+JWKS:
+<PASS / N/A / FAIL>
+
+Issuer:
+<PASS / FAIL>
+
+Audience:
+<PASS / N/A / FAIL>
+
+Expiry:
+<PASS / FAIL>
+
+NBF:
+<PASS / N/A / FAIL>
+
+Algorithm Restriction:
+<PASS / FAIL>
+
+Alg None:
+BLOCKED
+
+Bad Signature:
+BLOCKED
+
+Wrong Issuer:
+BLOCKED
+
+Wrong Audience:
+<BLOCKED / N/A>
+
+Unknown KID:
+<SAFE / FAIL>
+
+JWKS Rotation:
+<PASS / N/A / FAIL>
+
+
+Fastify Authoritative Boundary:
+YES
+
+
+Application Authorization From Provider Metadata:
+NO
+
+
+Access Token:
+<MEMORY-ONLY / FAIL>
+
+Persistent Access Token Storage:
+0
+
+localStorage:
+0
+
+sessionStorage:
+0
+
+IndexedDB:
+0
+
+Preferences:
+0
+
+Filesystem:
+0
+
+
+Refresh / Session:
+<PASS / FAIL>
+
+HttpOnly:
+<YES / FAIL>
+
+Refresh JS Storage:
+0
+
+Rotation:
+<PASS / actual>
+
+Replay Protection:
+<PASS / actual>
+
+Single-Flight Refresh:
+<PASS / FAIL>
+
+Concurrent Refresh Storm:
+0
+
+
+Private UI Flash Before Bootstrap:
+0
+
+
+403 Causes Refresh:
+NO
+
+429 Causes Refresh:
+NO
+
+Blind Mutation Replay:
+0
+
+
+Logout:
+<PASS / FAIL>
+
+Backend Session Invalidation:
+<PASS / actual>
+
+Private Cache Clear:
+<PASS / FAIL>
+
+Pending OAuth Clear:
+<PASS / FAIL>
+
+User A State Remaining After B Login:
+0
+
+
+User A → User B:
+<PASS / FAIL>
+
+Old Refresh Overwrites B:
+NO
+
+Old OAuth Callback Overwrites B:
+NO
+
+Old Private Cache Visible:
+0
+
+Old Toast Visible:
+0
+
+
+Tenant Switch:
+<PASS / FAIL>
+
+Persona Downgrade:
+<PASS / FAIL>
+
+Provider Claims Grant Tenant/Persona:
+NO
+
+
+CSRF:
+<PASS / FAIL>
+
+Native CSRF Bypass:
+0
+
+Supabase CSRF Bypass:
+0
+
+
+Cookies:
+<PASS / FAIL>
+
+Production Secure:
+<YES / FAIL>
+
+HttpOnly:
+<YES / FAIL>
+
+SameSite:
+<actual>
+
+Domain:
+<actual>
+
+Path:
+<actual>
+
+
+CORS:
+<PASS / FAIL>
+
+Wildcard Credentials:
+0
+
+Production Localhost:
+<NO / exact justified exception>
+
+Native Origins:
+<actual>
+
+
+OAuth:
+<PASS / N/A / FAIL>
+
+System Browser:
+<PASS / N/A>
+
+State:
+<PASS / FAIL>
+
+PKCE:
+<PASS / N/A / FAIL>
+
+Nonce:
+<PASS / N/A / FAIL>
+
+Duplicate Callback:
+<SAFE / FAIL>
+
+Replay:
+BLOCKED
+
+Provider Confusion:
+BLOCKED
+
+Expired Transaction:
+<SAFE / FAIL>
+
+
+ReturnTo:
+<PASS / FAIL>
+
+External URL:
+BLOCKED
+
+Protocol Relative:
+BLOCKED
+
+javascript:
+BLOCKED
+
+data:
+BLOCKED
+
+Unauthorized Internal Target:
+<REAUTHORIZED / FAIL>
+
+
+Native Auth:
+<PASS / FAIL>
+
+Cold Start:
+<PASS / FAIL>
+
+Resume:
+<PASS / FAIL>
+
+System Browser Return:
+<PASS / N/A / FAIL>
+
+iOS Callback:
+<PASS / N/A / DEFERRED-EXTERNAL / FAIL>
+
+Android Callback:
+<PASS / N/A / DEFERRED-EXTERNAL / FAIL>
+
+Token In Preferences:
+0
+
+
+Web Auth:
+<PASS / FAIL>
+
+Multi-Tab:
+<PASS / FAIL>
+
+Raw Token Broadcast:
+0
+
+
+PWA Auth:
+<PASS / N/A / FAIL>
+
+Private Auth Cache In Service Worker:
+0
+
+
+Authorization:
+<PASS / FAIL>
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+Valid Provider Identity Bypasses Disabled App User:
+NO
+
+
+RLS Representative:
+<PASS / FAIL>
+
+
+Storage Authorization Regression:
+<PASS / FAIL>
+
+Database/RLS Regression:
+<PASS / FAIL>
+
+Reports Authorization Regression:
+<PASS / FAIL>
+
+Assessment Regression:
+<PASS / FAIL>
+
+Support Privacy Regression:
+<PASS / FAIL>
+
+Notifications Regression:
+<PASS / FAIL>
+
+
+Arabic / RTL:
+<PASS / FAIL>
+
+Auth User-Facing Hardcoded English:
+<0 / actual>
+
+
+Accessibility:
+<PASS / FAIL>
+
+
+Secret Scan:
+<PASS / FAIL>
+
+Supabase Service Role Client Leak:
+0
+
+Google Client Secret Client Leak:
+0
+
+Apple Private Key Client Leak:
+0
+
+App JWT Secret Client Leak:
+0
+
+OAuth Code Logs:
+0
+
+PKCE Verifier Logs:
+0
+
+Refresh Token Logs:
+0
+
+Password Logs:
+0
+
+
+Client Bundle:
+<PASS / FAIL>
+
+Native Bundle:
+<PASS / FAIL>
+
+
+Auth Database Migration:
+<actual / NONE>
+
+Identity Mapping Migration:
+<actual / NONE>
+
+Fresh DB:
+<PASS / N/A / FAIL>
+
+Upgrade:
+<PASS / N/A / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+Supabase Auth Dependency:
+<actual / pre-existing / NONE>
+
+JWT/JWKS Dependency:
+<actual / pre-existing / NONE>
+
+New Secure Storage Plugin:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Auth Focused Tests:
+<actual commands + actual counts/results>
+
+
+Security Focused Tests:
+<actual commands + actual counts/results>
+
+
+Full Regression:
+<actual commands + actual counts/results>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Local Auth:
+<PASS x2 / FAIL>
+
+Production Fail-Closed Config:
+<PASS x2 / FAIL>
+
+Valid JWT:
+<PASS x2 / FAIL>
+
+Bad Signature:
+<BLOCKED x2 / FAIL>
+
+Wrong Issuer:
+<BLOCKED x2 / FAIL>
+
+Unknown KID:
+<SAFE x2 / FAIL>
+
+Identity Duplicate Race:
+<PASS x2 / FAIL>
+
+Same-Email Takeover:
+<BLOCKED x2 / FAIL>
+
+Concurrent 401:
+<PASS x2 / FAIL>
+
+Refresh Replay:
+<SAFE/BLOCKED x2 / FAIL>
+
+Logout During Refresh:
+<PASS x2 / FAIL>
+
+User A→B:
+<PASS x2 / FAIL>
+
+OAuth Replay:
+<BLOCKED x2 / N/A / FAIL>
+
+Bad State:
+<BLOCKED x2 / N/A / FAIL>
+
+ReturnTo Attack:
+<BLOCKED x2 / FAIL>
+
+Google:
+<PASS x2 / N/A / FAIL>
+
+Apple:
+<PASS x2 / N/A / FAIL>
+
+Native Callback:
+<PASS x2 / N/A / FAIL>
+
+Student Peer:
+<BLOCKED x2 / FAIL>
+
+Teacher Cross-Offering:
+<BLOCKED x2 / FAIL>
+
+Cross-Tenant:
+<BLOCKED x2 / FAIL>
+
+Platform Admin Academic:
+<BLOCKED x2 / FAIL>
+
+Secret Scan:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / FAIL>
+
+Flaky Required Tests:
+<actual>
+
+
+Real Supabase Auth Provider Verification:
+<actual / DEFERRED-EXTERNAL>
+
+Real Google OAuth:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Real Apple Sign In:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Real Email Delivery:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Production Callback Domain Verification:
+<actual / DEFERRED TO PROMPT 6 / N/A>
+
+
+Known Identity-Mapping Blockers:
+<0 OR exact>
+
+Known JWT/JWKS Blockers:
+<0 OR exact>
+
+Known OAuth Blockers:
+<0 OR exact>
+
+Known Cookie/CSRF Blockers:
+<0 OR exact>
+
+Known Native Auth Blockers:
+<0 OR exact>
+
+Known Existing-User Migration Blockers:
+<0 OR exact>
+
+Known Authorization Regressions:
+<0 OR exact>
+
+Known External Provisioning Dependencies:
+<actual / NONE>
+
+
+Production Realtime Switch:
+NONE
+
+Production Push Setup:
+NONE
+
+Web/API Production Deployment:
+NONE
+
+DNS Changes:
+NONE
+
+Production Signing:
+NONE
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-12 Prompt-4 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-4 gates pass:
+
+READY FOR PHASE 12 PROMPT 5
+
+Otherwise:
+
+NOT READY FOR PHASE 12 PROMPT 5
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 12 — PROMPT 5/~8
+
+PRODUCTION REALTIME
++
+NOTIFICATIONS
++
+SUPABASE REALTIME ONLY IF SOURCE-BACKED
++
+CURRENT SOCKET / POLLING / PROVIDER ABSTRACTION RECONCILIATION
++
+SEMANTIC INVALIDATION
++
+NO PROTECTED DTO TRUST
++
+AUTHORIZED REFETCH
++
+CHANNEL AUTHORIZATION
++
+TENANT / USER / PERSONA ISOLATION
++
+ACADEMIC YEAR / OFFERING SCOPING
++
+MULTI-INSTANCE API
++
+RECONNECT
++
+BACKOFF
++
+BACKGROUND / FOREGROUND
++
+WEB / PWA
++
+IOS / ANDROID
++
+PUSH ONLY IF PHASE-11 CONFIRMED
++
+APNS / FCM PRODUCTION DELIVERY ONLY IF SOURCE-BACKED
++
+TOKEN LIFECYCLE
++
+DELIVERY FAILURES
++
+DUPLICATE DELIVERY
++
+PRIVACY
++
+NO ANSWER-KEY LEAK
++
+NO SIGNED-FILE-URL PUSH
++
+IN-APP NOTIFICATIONS REMAIN CANONICAL
++
+NO CLOUD PROVIDER OVERREACH
+
+
+Prompt 5 will implement the production realtime/notification transport and, only if the source and Phase-11 final state require it, the production Push delivery path.
+
+Do not begin Phase 12 Prompt 5 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

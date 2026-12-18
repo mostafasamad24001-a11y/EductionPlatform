@@ -1,0 +1,761 @@
+{
+  "generatedAt": "2026-12-18T17:47:52.000Z",
+  "results": [
+    {
+      "dbName": "p29_medium",
+      "worker": {
+        "identity": {
+          "session_user": "education_platform_runtime",
+          "current_user": "education_platform_restricted",
+          "role_setting": "education_platform_restricted"
+        },
+        "claimRetries": 0,
+        "claimReminders": 10,
+        "claimStale": 0,
+        "idempotentSameIntentId": true,
+        "claimRetriesExec": {
+          "n": 5,
+          "min": 0.742,
+          "max": 12.437,
+          "median": 1.033,
+          "mean": 3.3064
+        },
+        "claimRetriesPlan": {
+          "n": 5,
+          "min": 0.024,
+          "max": 0.04,
+          "median": 0.027,
+          "mean": 0.0288
+        },
+        "claimRetriesBuffers": {
+          "n": 5,
+          "min": 17,
+          "max": 825,
+          "median": 46,
+          "mean": 213
+        },
+        "claimRetriesNodeTypes": {
+          "Function Scan": 1
+        },
+        "claimRetriesPlanSamples": [
+          {
+            "planningMs": 0.04,
+            "executionMs": 12.437,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 825,
+            "rootActualRows": 10,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.028,
+            "executionMs": 1.578,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 160,
+            "rootActualRows": 10,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.024,
+            "executionMs": 1.033,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 46,
+            "rootActualRows": 4,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.027,
+            "executionMs": 0.742,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 17,
+            "rootActualRows": 0,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.025,
+            "executionMs": 0.742,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 17,
+            "rootActualRows": 0,
+            "rootPlanRows": 1000
+          }
+        ]
+      },
+      "writes": [
+        {
+          "id": "W1_grade_history_append",
+          "executionMs": {
+            "n": 5,
+            "min": 0.507,
+            "max": 15.615,
+            "median": 0.52,
+            "mean": 3.5488
+          },
+          "planningMs": {
+            "n": 5,
+            "min": 0.099,
+            "max": 4.587,
+            "median": 0.104,
+            "mean": 1.0014
+          },
+          "buffers": {
+            "n": 5,
+            "min": 8,
+            "max": 89,
+            "median": 8,
+            "mean": 24.2
+          },
+          "nodeTypes": {
+            "ModifyTable": 1,
+            "Seq Scan": 1,
+            "Result": 1
+          },
+          "samples": [
+            {
+              "planningMs": 4.587,
+              "executionMs": 15.615,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 89,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.116,
+              "executionMs": 0.591,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 8,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.104,
+              "executionMs": 0.52,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 8,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.099,
+              "executionMs": 0.511,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 8,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.101,
+              "executionMs": 0.507,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 8,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            }
+          ]
+        },
+        {
+          "id": "W2_attendance_record_insert",
+          "executionMs": {
+            "n": 5,
+            "min": 0.08,
+            "max": 0.248,
+            "median": 0.086,
+            "mean": 0.117
+          },
+          "planningMs": {
+            "n": 5,
+            "min": 0.241,
+            "max": 18.137,
+            "median": 0.243,
+            "mean": 3.8274
+          },
+          "buffers": {
+            "n": 5,
+            "min": 19,
+            "max": 20,
+            "median": 19,
+            "mean": 19.2
+          },
+          "nodeTypes": {
+            "ModifyTable": 1,
+            "Limit": 2,
+            "Index Scan": 1,
+            "Index Only Scan": 1,
+            "Result": 1
+          },
+          "samples": [
+            {
+              "planningMs": 18.137,
+              "executionMs": 0.248,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 1,
+                "Index Only Scan": 1,
+                "Result": 1
+              },
+              "buffers": 20,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.275,
+              "executionMs": 0.09,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 1,
+                "Index Only Scan": 1,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.243,
+              "executionMs": 0.081,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 1,
+                "Index Only Scan": 1,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.241,
+              "executionMs": 0.086,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 1,
+                "Index Only Scan": 1,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.241,
+              "executionMs": 0.08,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 1,
+                "Index Only Scan": 1,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            }
+          ]
+        },
+        {
+          "id": "W3_delivery_intent_lease_update",
+          "executionMs": {
+            "n": 5,
+            "min": 0.153,
+            "max": 0.184,
+            "median": 0.157,
+            "mean": 0.1618
+          },
+          "planningMs": {
+            "n": 5,
+            "min": 0.133,
+            "max": 0.153,
+            "median": 0.135,
+            "mean": 0.138
+          },
+          "buffers": {
+            "n": 5,
+            "min": 27,
+            "max": 27,
+            "median": 27,
+            "mean": 27
+          },
+          "nodeTypes": {
+            "ModifyTable": 1,
+            "Limit": 1,
+            "Seq Scan": 2
+          },
+          "samples": [
+            {
+              "planningMs": 0.153,
+              "executionMs": 0.184,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 2
+              },
+              "buffers": 27,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.135,
+              "executionMs": 0.159,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 2
+              },
+              "buffers": 27,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.134,
+              "executionMs": 0.157,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 2
+              },
+              "buffers": 27,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.135,
+              "executionMs": 0.156,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 2
+              },
+              "buffers": 27,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.133,
+              "executionMs": 0.153,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 2
+              },
+              "buffers": 27,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "dbName": "p29_large",
+      "worker": {
+        "identity": {
+          "session_user": "education_platform_runtime",
+          "current_user": "education_platform_restricted",
+          "role_setting": "education_platform_restricted"
+        },
+        "claimRetries": 10,
+        "claimReminders": 10,
+        "claimStale": 0,
+        "idempotentSameIntentId": true,
+        "claimRetriesExec": {
+          "n": 5,
+          "min": 1.071,
+          "max": 10.922,
+          "median": 1.16,
+          "mean": 3.1244
+        },
+        "claimRetriesPlan": {
+          "n": 5,
+          "min": 0.019,
+          "max": 0.026,
+          "median": 0.021,
+          "mean": 0.0218
+        },
+        "claimRetriesBuffers": {
+          "n": 5,
+          "min": 195,
+          "max": 862,
+          "median": 195,
+          "mean": 328.4
+        },
+        "claimRetriesNodeTypes": {
+          "Function Scan": 1
+        },
+        "claimRetriesPlanSamples": [
+          {
+            "planningMs": 0.026,
+            "executionMs": 10.922,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 862,
+            "rootActualRows": 10,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.021,
+            "executionMs": 1.38,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 195,
+            "rootActualRows": 10,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.023,
+            "executionMs": 1.089,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 195,
+            "rootActualRows": 10,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.019,
+            "executionMs": 1.071,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 195,
+            "rootActualRows": 10,
+            "rootPlanRows": 1000
+          },
+          {
+            "planningMs": 0.02,
+            "executionMs": 1.16,
+            "nodeTypes": {
+              "Function Scan": 1
+            },
+            "buffers": 195,
+            "rootActualRows": 10,
+            "rootPlanRows": 1000
+          }
+        ]
+      },
+      "writes": [
+        {
+          "id": "W1_grade_history_append",
+          "executionMs": {
+            "n": 5,
+            "min": 0.511,
+            "max": 13.862,
+            "median": 0.527,
+            "mean": 3.1958
+          },
+          "planningMs": {
+            "n": 5,
+            "min": 0.1,
+            "max": 4.021,
+            "median": 0.101,
+            "mean": 0.886
+          },
+          "buffers": {
+            "n": 5,
+            "min": 11,
+            "max": 93,
+            "median": 11,
+            "mean": 27.4
+          },
+          "nodeTypes": {
+            "ModifyTable": 1,
+            "Seq Scan": 1,
+            "Result": 1
+          },
+          "samples": [
+            {
+              "planningMs": 4.021,
+              "executionMs": 13.862,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 93,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.107,
+              "executionMs": 0.564,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 11,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.101,
+              "executionMs": 0.527,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 11,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.101,
+              "executionMs": 0.515,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 11,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.1,
+              "executionMs": 0.511,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Seq Scan": 1,
+                "Result": 1
+              },
+              "buffers": 11,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            }
+          ]
+        },
+        {
+          "id": "W2_attendance_record_insert",
+          "executionMs": {
+            "n": 5,
+            "min": 0.042,
+            "max": 0.15,
+            "median": 0.08,
+            "mean": 0.0876
+          },
+          "planningMs": {
+            "n": 5,
+            "min": 0.247,
+            "max": 11.495,
+            "median": 0.257,
+            "mean": 2.542
+          },
+          "buffers": {
+            "n": 5,
+            "min": 19,
+            "max": 20,
+            "median": 19,
+            "mean": 19.2
+          },
+          "nodeTypes": {
+            "ModifyTable": 1,
+            "Limit": 2,
+            "Index Scan": 2,
+            "Result": 1
+          },
+          "samples": [
+            {
+              "planningMs": 11.495,
+              "executionMs": 0.15,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 2,
+                "Result": 1
+              },
+              "buffers": 20,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.257,
+              "executionMs": 0.086,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 2,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.253,
+              "executionMs": 0.08,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 2,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.247,
+              "executionMs": 0.08,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 2,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            },
+            {
+              "planningMs": 0.458,
+              "executionMs": 0.042,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 2,
+                "Index Scan": 2,
+                "Result": 1
+              },
+              "buffers": 19,
+              "rootActualRows": 0,
+              "rootPlanRows": 0
+            }
+          ]
+        },
+        {
+          "id": "W3_delivery_intent_lease_update",
+          "executionMs": {
+            "n": 5,
+            "min": 0.071,
+            "max": 0.096,
+            "median": 0.074,
+            "mean": 0.0816
+          },
+          "planningMs": {
+            "n": 5,
+            "min": 0.056,
+            "max": 0.065,
+            "median": 0.059,
+            "mean": 0.0598
+          },
+          "buffers": {
+            "n": 5,
+            "min": 36,
+            "max": 36,
+            "median": 36,
+            "mean": 36
+          },
+          "nodeTypes": {
+            "ModifyTable": 1,
+            "Limit": 1,
+            "Seq Scan": 1,
+            "Index Scan": 1
+          },
+          "samples": [
+            {
+              "planningMs": 0.065,
+              "executionMs": 0.094,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 1,
+                "Index Scan": 1
+              },
+              "buffers": 36,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.062,
+              "executionMs": 0.096,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 1,
+                "Index Scan": 1
+              },
+              "buffers": 36,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.059,
+              "executionMs": 0.071,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 1,
+                "Index Scan": 1
+              },
+              "buffers": 36,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.056,
+              "executionMs": 0.073,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 1,
+                "Index Scan": 1
+              },
+              "buffers": 36,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            },
+            {
+              "planningMs": 0.057,
+              "executionMs": 0.074,
+              "nodeTypes": {
+                "ModifyTable": 1,
+                "Limit": 1,
+                "Seq Scan": 1,
+                "Index Scan": 1
+              },
+              "buffers": 36,
+              "rootActualRows": 1,
+              "rootPlanRows": 1
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

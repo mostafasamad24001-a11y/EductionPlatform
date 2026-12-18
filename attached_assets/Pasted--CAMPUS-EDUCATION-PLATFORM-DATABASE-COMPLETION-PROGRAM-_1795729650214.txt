@@ -1,0 +1,2963 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM — MASTER PLAN V1
+
+# STAGE 02/10 — MIGRATION INTEGRITY & UPGRADE SAFETY
+# PROMPT 09/40 — MIGRATION SAFETY HARDENING & DOCUMENTATION
+
+**Target cumulative progress after successful completion: 22.5%.**
+
+**This is the final implementation and verification prompt of Stage 02.**
+
+---
+
+# SECTION A — AUTHORIZATION AND OBJECTIVES
+
+## 1. ENTRY REQUIREMENT
+
+Before beginning, read the actual persistent completion reports for:
+
+- Prompt 05 — Migration Chain & Journal Audit.
+- Prompt 06 — Unknown Migration Fingerprint Investigation.
+- Prompt 07 — Fresh Database Migration Verification.
+- Prompt 08 — Existing Database Upgrade Verification.
+
+Expected locations:
+
+- `docs/database-completion/stage-02/prompt-05-report.md`
+- `docs/database-completion/stage-02/prompt-06-report.md`
+- `docs/database-completion/stage-02/prompt-07-report.md`
+- `docs/database-completion/stage-02/prompt-08-report.md`
+
+Verify that Prompt 08 concluded with:
+
+`PROMPT 08/40 — COMPLETE`
+
+`READY FOR PROMPT 09/40 — MIGRATION SAFETY HARDENING & DOCUMENTATION`
+
+Consume its actual hardening handoff.
+
+Prompt 08 may have completed its verification scope while identifying confirmed migration safety defects requiring remediation during Prompt 09.
+
+Those defects must be addressed now where they fall within the authorized scope.
+
+Do not assume any particular defect was discovered without reading the actual reports.
+
+If mandatory predecessor requirements remain unresolved or the required evidence is missing, STOP and report the exact blockers.
+
+Do not fabricate completion evidence.
+
+---
+
+## 2. REQUIRED PREDECESSOR DOCUMENTATION
+
+Review the existing canonical documentation, including:
+
+- Database Master Plan.
+- Master Checklist.
+- Progress Tracker.
+- Findings Register.
+- Dependency Ledger.
+- Production Verification Ledger.
+- Database Architecture Contract.
+- Database Environment Contract.
+- Migration Chain Audit.
+- Complete Migration Catalog.
+- Migration Reconciliation Matrix.
+- Migration Risk Register.
+- Unknown Migration Fingerprint Investigation.
+- Migration Compatibility Matrix.
+- Fresh Database Migration Verification.
+- Fresh Database Schema Catalog.
+- Fresh Migration Ledger Reconciliation.
+- Historical Checkpoint Matrix.
+- Existing Database Upgrade Verification.
+- Upgrade Data Preservation Matrix.
+- Fresh vs Upgraded Schema Matrix.
+- Migration Failure and Concurrency Verification.
+
+Use actual existing paths.
+
+Do not recreate missing historical reports and present them as original evidence.
+
+---
+
+## 3. AUTHORIZATION
+
+You are now authorized to implement targeted migration safety improvements supported by the evidence collected during Prompts 05–08.
+
+Authorized work includes:
+
+- Migration runner hardening.
+- Migration journal validation.
+- Migration source integrity validation.
+- Migration fingerprint validation.
+- Historical alias validation.
+- Unsupported migration-history detection.
+- Migration ledger consistency validation.
+- Migration transaction safety corrections.
+- Advisory lock and connection lifecycle corrections.
+- Migration failure diagnostics.
+- Safe migration preflight tooling.
+- Verified bootstrap reproducibility improvements.
+- Migration safety regression tests.
+- Reusable isolated verification tooling.
+- Forward-only corrective migrations only where demonstrated necessary and compatible with the approved scope.
+- Operational documentation.
+- Fresh installation verification.
+- Representative existing-database upgrade verification.
+- Complete Stage 02 quality verification.
+- Persistent completion reporting.
+
+Every modification must be justified by actual evidence.
+
+Do not redesign the database architecture unnecessarily.
+
+---
+
+## 4. PRIMARY OBJECTIVE
+
+Establish a migration system that can safely support continued Campus development and future database upgrades.
+
+The completed migration system must:
+
+1. Execute canonical migrations deterministically.
+2. Preserve applied historical migration identity.
+3. Recognize explicitly supported historical states.
+4. Reject unsupported or ambiguous migration histories.
+5. Prevent unsafe continuation.
+6. Preserve existing data during supported upgrades.
+7. Maintain atomic migration and ledger behavior.
+8. Prevent duplicate execution.
+9. Safely coordinate concurrent migration attempts.
+10. Support controlled failure recovery.
+11. Provide actionable diagnostics.
+12. Remain reproducible from repository sources.
+13. Preserve existing frontend and backend behavior.
+14. Maintain separation between local verification and production approval.
+
+---
+
+## 5. PRIMARY FINDINGS
+
+Address applicable requirements associated with:
+
+- `DB-MIG-001` — Migration ordering and numbering irregularities.
+- `DB-MIG-002` — Additional unidentified historical migration fingerprint.
+- `DB-SCHEMA-001` — Documented SQL-owned schema exceptions.
+- `DB-DEP-01` — Migration integrity and upgrade safety.
+
+Also address any additional migration findings actually established during Prompts 05–08.
+
+Do not invent new findings simply to justify code changes.
+
+---
+
+## 6. STAGE 02 COMPLETION BOUNDARY
+
+The approved Stage 02 sequence is:
+
+- Prompt 05 — Migration Chain & Journal Audit.
+- Prompt 06 — Unknown Migration Fingerprint Investigation.
+- Prompt 07 — Fresh Database Migration Verification.
+- Prompt 08 — Existing Database Upgrade Verification.
+- Prompt 09 — Migration Safety Hardening & Documentation.
+
+Prompt 09 must consolidate and close the authorized local migration implementation scope.
+
+Do not begin Stage 03 database-role implementation.
+
+Do not begin Stage 04 RLS integration.
+
+Do not begin production database activation.
+
+---
+
+# SECTION B — STARTING STATE AND IMPLEMENTATION PLAN
+
+## 7. CAPTURE CURRENT REPOSITORY STATE
+
+Before making changes, capture:
+
+- Repository root.
+- Current branch.
+- Current HEAD.
+- Working-tree status.
+- Staged changes.
+- Unstaged changes.
+- Relevant untracked files.
+- Previous Stage 02 verification tooling.
+- Existing migration-related changes.
+- Existing database-completion documentation.
+
+Preserve all previous work.
+
+Do not revert or overwrite user changes.
+
+---
+
+## 8. CAPTURE IMMUTABLE MIGRATION BASELINE
+
+Record the current canonical fingerprints of:
+
+- Existing migration SQL files.
+- Migration journal.
+- Migration snapshots.
+- Historical alias definitions.
+- Migration runner source.
+
+Preserve the inventory established during previous prompts.
+
+Identify any differences before beginning implementation.
+
+Existing applied migration files must remain unchanged.
+
+If a forward-only migration becomes necessary, append it without rewriting historical SQL or changing existing migration identities.
+
+---
+
+## 9. CONSOLIDATE ACTUAL FINDINGS
+
+Create an implementation matrix before modifying source.
+
+For every migration finding record:
+
+| Finding | Actual Evidence | Current Behavior | Required Behavior | Proposed Change | Acceptance Test |
+|---|---|---|---|---|---|
+
+Classify each item as:
+
+- Implementation required.
+- Additional verification required.
+- Documentation required.
+- Intentional historical exception.
+- Already verified.
+- Unresolved historical provenance.
+- Production verification required.
+
+Do not automatically implement every possible improvement listed in this prompt.
+
+Implement necessary changes supported by evidence.
+
+---
+
+## 10. IMPLEMENTATION PRIORITY
+
+Prioritize work in the following order:
+
+1. Unsafe migration-history handling.
+2. Migration identity and ledger consistency.
+3. Canonical journal validation.
+4. Transaction and failure safety.
+5. Concurrency and connection safety.
+6. Bootstrap reproducibility.
+7. Upgrade compatibility.
+8. Regression coverage.
+9. Operational documentation.
+
+Adjust the execution sequence where actual technical dependencies require it.
+
+Document any material deviation.
+
+---
+
+# SECTION C — DATABASE ENVIRONMENT SAFETY
+
+## 11. VERIFY LOCAL POSTGRESQL
+
+Use the local PostgreSQL environment established during Stage 01.
+
+Historical observations included:
+
+- PostgreSQL 16.9.
+- Host: `127.0.0.1`.
+- Port: `55432`.
+- Development database: `education_platform_dev`.
+
+Verify actual current availability and identity.
+
+Do not assume historical environment values remain unchanged.
+
+---
+
+## 12. EFFECTIVE CONNECTION TARGETS
+
+Before any database-mutating verification, inspect the actual source-backed configuration for:
+
+- `DATABASE_URL`
+- `DATABASE_MIGRATION_URL`
+- `TEST_DATABASE_URL`
+- Test confirmation requirements.
+- Migration-specific configuration.
+- Bootstrap configuration.
+- Seed configuration.
+- Application smoke-test configuration.
+
+The default `.env` historically contained a remote database target.
+
+Do not use it for local migration verification.
+
+Use explicit process-level local overrides and verify the resolved targets.
+
+Do not print secret values.
+
+---
+
+## 13. PROTECTED DEVELOPMENT DATABASE
+
+The existing development database must remain untouched.
+
+Do not:
+
+- Apply new migrations to it.
+- Reset it.
+- Drop it.
+- Truncate it.
+- Modify its schema.
+- Modify its existing records.
+- Modify its migration ledger.
+- Delete unidentified historical fingerprints.
+- Restore another database over it.
+
+Migration hardening must be verified using disposable environments.
+
+---
+
+## 14. PRODUCTION DATABASE PROHIBITION
+
+Do not connect to:
+
+- Hosted Supabase.
+- Production PostgreSQL.
+- Remote development databases.
+- Remote staging databases.
+- Unverified database endpoints.
+
+Do not request production credentials.
+
+Do not activate a hosted database.
+
+Do not deploy migration changes.
+
+---
+
+## 15. CLUSTER-WIDE ROLE SAFETY
+
+PostgreSQL roles and role memberships are cluster-wide.
+
+Determine whether migration verification could alter shared:
+
+- Roles.
+- Memberships.
+- Role attributes.
+- Ownership.
+- Cluster-wide administrative configuration.
+
+Where such effects are possible, use a genuinely isolated disposable PostgreSQL cluster.
+
+Do not assume that separate database names isolate cluster-wide changes.
+
+Do not skip legitimate migration statements to work around insufficient isolation.
+
+---
+
+## 16. PROVIDER ISOLATION
+
+Use only:
+
+- Local or test authentication.
+- Synthetic identities.
+- Local or mocked object storage.
+- Fake notification providers.
+- Controlled local application processes.
+
+Do not send real communications.
+
+Do not contact live external providers.
+
+---
+
+# SECTION D — MIGRATION JOURNAL HARDENING
+
+## 17. CANONICAL MIGRATION ORDER
+
+Use the actual migration architecture established in Prompt 05.
+
+The historical custom runner used journal-based ordering rather than relying exclusively on timestamps.
+
+Preserve the intended canonical ordering mechanism.
+
+The runner must not accidentally reorder migrations according to:
+
+- Filesystem enumeration.
+- Lexicographic filename order.
+- Non-monotonic timestamps.
+- Migration ledger timestamps.
+
+If actual implementation already handles canonical order correctly, preserve it and strengthen verification where necessary.
+
+---
+
+## 18. JOURNAL STRUCTURE VALIDATION
+
+Review existing validation of:
+
+- Journal format.
+- Entry structure.
+- Migration identifiers.
+- Migration tags.
+- Index fields.
+- Timestamp fields.
+- Required SQL files.
+- Duplicate entries.
+- Unsupported metadata.
+
+Where evidence establishes missing validation, implement appropriate checks.
+
+Invalid migration source configuration must be rejected before executing migrations.
+
+Do not require unsupported metadata fields merely for architectural purity.
+
+---
+
+## 19. FILE-TO-JOURNAL VALIDATION
+
+Ensure the canonical migration system can identify:
+
+- Missing required SQL files.
+- Duplicate canonical migration references.
+- Invalid journal identifiers.
+- Unexpected executable migration files.
+- Ambiguous migration identity.
+
+Account for intentionally noncanonical files and documented repository conventions.
+
+Do not automatically treat backup SQL files or unrelated utilities as executable migrations.
+
+Use one clear, documented canonical discovery rule.
+
+---
+
+## 20. HISTORICAL TIMESTAMP IRREGULARITIES
+
+Preserve and address the known observations involving:
+
+- `0029_kindly_aurora`
+- `0030_academic_year_rollover`
+- `0042_support_requests`
+- `0043_soft_quicksilver`
+- `0044_audit_check_phase8`
+- `0045_default_year_trigger_repair`
+
+Do not modify historical timestamps to produce an artificially clean check.
+
+If the current runner safely uses canonical journal order, document the historical warnings and establish regression tests proving that these timestamps do not cause incorrect execution.
+
+For future migrations, introduce appropriate timestamp and ordering validation only where compatible with the actual migration-generation workflow.
+
+Do not silently permit new accidental anomalies merely because historical exceptions exist.
+
+---
+
+## 21. NUMBERING GAP POLICY
+
+The current migration chain historically transitioned from:
+
+`0033_assignment_attachments`
+
+to:
+
+`0035_teacher_feedback`
+
+Do not create migration 0034 merely to fill the gap.
+
+A migration numbering gap is acceptable only when:
+
+- The canonical journal remains complete and consistent.
+- No referenced required file is missing.
+- Execution order is deterministic.
+- Relevant installation and upgrade verification passes.
+
+Preserve the actual findings from Prompt 06.
+
+Do not assume that the unidentified historical fingerprint belongs to migration 0034.
+
+---
+
+## 22. SNAPSHOT INTEGRITY
+
+Review the existing snapshot integrity requirements.
+
+Preserve:
+
+- Existing snapshot identities.
+- Historical predecessor references.
+- Intentional handwritten SQL migrations.
+- Documented SQL-owned schema exceptions.
+
+Do not regenerate historical snapshots merely to make every migration have a corresponding snapshot.
+
+Implement only justified validation or documentation corrections.
+
+---
+
+## 23. HISTORICAL MIGRATION IMMUTABILITY
+
+Do not casually edit applied historical migration content.
+
+Prevent or document unsafe changes involving:
+
+- SQL content replacement.
+- Historical migration deletion.
+- Historical migration renumbering.
+- Journal reordering.
+- Historical fingerprint replacement.
+- Unverified alias introduction.
+
+Where appropriate, use an evidence-based migration identity manifest or existing repository safeguards.
+
+A newly created manifest alone does not prove that earlier history was never changed.
+
+Distinguish the currently established immutable baseline from independently verified historical artifacts.
+
+---
+
+# SECTION E — MIGRATION IDENTITY AND FINGERPRINT SAFETY
+
+## 24. CANONICAL FINGERPRINT ALGORITHM
+
+Preserve the actual migration fingerprint algorithm established during Prompt 05.
+
+The historical runner used SHA-256 fingerprints.
+
+Verify:
+
+- Exact input representation.
+- Encoding behavior.
+- Existing newline behavior.
+- Canonical file identity.
+- Compatibility with existing recognized ledger records.
+
+Do not introduce a new hashing algorithm or automatic normalization that invalidates existing migration identities.
+
+---
+
+## 25. DUPLICATE MIGRATION IDENTITY
+
+Ensure migration source validation and ledger reconciliation detect ambiguous migration identities where relevant.
+
+Consider:
+
+- Identical SQL content referenced under different canonical identities.
+- Duplicate journal entries.
+- Duplicate stored migration fingerprints.
+- One historical alias matching multiple canonical migrations.
+- Multiple ledger entries representing the same canonical migration.
+
+Do not reject a legitimate existing history without evaluating its documented compatibility contract.
+
+Unsupported ambiguity must not silently authorize migration execution.
+
+---
+
+## 26. HISTORICAL ALIAS CONTRACT
+
+Preserve existing legitimately recognized historical aliases.
+
+The discovery audit identified an alias associated with:
+
+`0041_notification_retry_scheduling`
+
+Use actual verified source definitions.
+
+Every supported alias must have:
+
+- A specific canonical migration identity.
+- An exact historical fingerprint.
+- Documented supporting evidence.
+- Unambiguous matching behavior.
+- Relevant compatibility tests.
+- A clearly defined support boundary.
+
+Do not automatically accept arbitrary historical hashes.
+
+Do not use wildcard aliases.
+
+Do not introduce an alias merely to suppress a migration-history warning.
+
+---
+
+## 27. ALIAS SEMANTIC COMPATIBILITY
+
+A fingerprint match may establish migration identity without independently proving schema or data compatibility.
+
+Preserve the distinction between:
+
+- Recognized historical fingerprint.
+- Recovered original migration artifact.
+- Verified equivalent database effects.
+- Verified supported upgrade path.
+
+If a historical artifact remains unavailable, document the resulting compatibility limitation.
+
+Do not treat a synthetic alias ledger as full proof of an authentic historical database upgrade.
+
+---
+
+## 28. UNKNOWN FINGERPRINT DETECTION
+
+Implement or strengthen unknown migration fingerprint detection where necessary.
+
+Before applying pending migrations, the runner must identify ledger entries that are neither:
+
+- Recognized canonical migration fingerprints.
+- Explicitly supported historical aliases.
+- Other independently verified and documented legitimate migration states.
+
+An unsupported unknown fingerprint must not silently pass migration compatibility validation.
+
+---
+
+## 29. FAIL-CLOSED UNKNOWN HISTORY POLICY
+
+When unsupported historical entries are encountered, the migration runner must fail safely before applying pending migrations or performing unsafe migration-related writes.
+
+Required behavior:
+
+- Identify the unsupported migration-history state.
+- Produce a clear diagnostic.
+- Avoid exposing secrets.
+- Do not apply pending migrations.
+- Do not modify unidentified ledger records.
+- Do not automatically insert replacement ledger records.
+- Do not automatically delete unknown history.
+- Exit with an appropriate failure status.
+
+Where ledger initialization is required for clean databases, ensure it cannot inadvertently bypass validation of an existing malformed ledger.
+
+Perform the decisive ledger validation within the appropriate concurrency-control boundary.
+
+Do not implement a general-purpose override that permits unsafe upgrades merely for convenience.
+
+---
+
+## 30. AFFECTED HISTORICAL DATABASE RESTRICTION
+
+The previously observed development ledger contained 48 records against 47 recognized canonical migrations.
+
+One fingerprint remained unidentified in the discovery report.
+
+Use the actual Prompt 06 provenance classification.
+
+If the original provenance remains unresolved, preserve:
+
+`HISTORICAL MIGRATION FINGERPRINT — PROVENANCE UNRESOLVED`
+
+`AFFECTED HISTORICAL DATABASE UPGRADE — NOT APPROVED`
+
+Runner hardening may contain the risk by preventing unsupported upgrades.
+
+It does not establish the original historical fingerprint's provenance.
+
+Do not declare DB-MIG-002 completely resolved solely because the runner now rejects unknown history.
+
+---
+
+## 31. PROHIBITED HISTORY REPAIR
+
+Do not:
+
+- Delete the unknown ledger record.
+- Replace its fingerprint.
+- Modify its historical timestamp.
+- Mark it recognized without evidence.
+- Create migration 0034 as a placeholder.
+- Add a fabricated historical alias.
+- Reset the affected database.
+- Mark all migrations as applied.
+- Disable fingerprint validation.
+
+Any extraordinary repair of the affected historical database requires separate explicit authorization, sufficient compatibility evidence, and an approved recovery strategy.
+
+---
+
+# SECTION F — MIGRATION LEDGER INTEGRITY
+
+## 32. LEDGER STRUCTURE VALIDATION
+
+Inspect the actual migration ledger contract.
+
+Where necessary, strengthen validation of:
+
+- Required ledger schema.
+- Required ledger table.
+- Required columns.
+- Expected fingerprint format.
+- Required identifier semantics.
+- Existing structural constraints.
+- Supported record formats.
+
+Do not silently rebuild a malformed existing ledger.
+
+Do not overwrite unexpected historical records.
+
+---
+
+## 33. APPLIED MIGRATION CONSISTENCY
+
+Verify that recognized applied migration identities are consistent with supported historical execution states.
+
+Detect unsupported:
+
+- Missing required earlier migrations.
+- Unexpected later migrations.
+- Duplicate canonical identities.
+- Ambiguous alias combinations.
+- Incompatible historical branches.
+- Other source-backed inconsistent states.
+
+Do not rely on timestamps or ledger count alone.
+
+If the supported migration contract requires a contiguous canonical prefix, enforce that requirement.
+
+If legitimate historical exceptions exist, document and validate them explicitly.
+
+---
+
+## 34. PENDING MIGRATION SAFETY
+
+Pending migration calculation must occur only after the applicable source and ledger validation requirements pass.
+
+Ensure the runner correctly distinguishes:
+
+- Clean empty database.
+- Supported partially migrated database.
+- Fully migrated database.
+- Recognized historical alias state.
+- Unsupported unknown state.
+- Malformed ledger state.
+
+The runner must not apply pending migrations merely because their individual fingerprints are absent.
+
+The complete starting history must be compatible with the intended upgrade.
+
+---
+
+## 35. APPLIED MIGRATION VALIDATION UNDER LOCK
+
+Inspect whether existing ledger inspection and pending migration selection occur under the relevant migration lock.
+
+If a race condition exists, correct it.
+
+The runner must not calculate pending migrations from stale ledger state while another migration process changes the same database.
+
+Where appropriate, validate static source before connecting, then validate the actual ledger and recalculate pending migrations while holding the correct lock.
+
+---
+
+## 36. SAFE LEDGER INITIALIZATION
+
+Preserve the ability to initialize a genuinely clean database.
+
+Ensure the runner distinguishes:
+
+- No migration ledger because the database is new.
+- Existing valid ledger.
+- Existing malformed ledger.
+- Existing application schema with missing migration history.
+
+A database containing application objects but no trustworthy migration ledger must not automatically be treated as a clean empty installation target.
+
+Define supported bootstrap objects carefully.
+
+Do not reject legitimate initialization objects merely because the database is not literally devoid of every schema or function.
+
+---
+
+## 37. LEDGER AUTHORITY BOUNDARY
+
+Document the migration ledger as a controlled operational record.
+
+Normal application runtime must not require migration ledger mutation authority.
+
+Detailed production role and grant implementation belongs to Stage 03.
+
+Do not begin unrelated role redesign in Prompt 09.
+
+---
+
+# SECTION G — TRANSACTION AND FAILURE SAFETY
+
+## 38. TRANSACTION BOUNDARY REVIEW
+
+Consume the actual Prompt 08 transaction verification evidence.
+
+Identify any confirmed problems involving:
+
+- Partial migration execution.
+- Migration ledger insertion.
+- Transaction commit.
+- Transaction rollback.
+- Error propagation.
+- Repeated execution after failure.
+
+Correct demonstrated runner defects without introducing unnecessary architectural complexity.
+
+---
+
+## 39. ATOMIC MIGRATION RECORDING
+
+For ordinary transactional migrations, ensure that migration SQL execution and its successful ledger record share the required transaction boundary.
+
+If migration SQL fails:
+
+- The unsuccessful migration must not be recorded as completed.
+- Uncommitted database changes must roll back.
+- Unsafe continuation must not occur.
+
+If ledger insertion fails:
+
+- Migration SQL changes within the same transaction must not remain incorrectly committed.
+
+Verify actual behavior using controlled isolated failure injection.
+
+---
+
+## 40. NONTRANSACTIONAL MIGRATION REQUIREMENTS
+
+Inspect whether the existing migration architecture supports nontransactional operations.
+
+Do not silently run unsupported operations outside a transaction.
+
+If future migrations require such operations, document their separate execution and recovery requirements.
+
+Do not introduce nontransactional migration support unless actual approved requirements establish its necessity.
+
+Avoid making unsupported exactly-once guarantees.
+
+---
+
+## 41. FAILURE STOP BEHAVIOR
+
+A failed migration must not be followed by unsafe execution of dependent pending migrations.
+
+Ensure failures:
+
+- Propagate correctly.
+- Produce a non-success exit status.
+- Identify the relevant migration.
+- Preserve valid prior committed migrations.
+- Avoid recording the failed migration as complete.
+- Preserve recoverable database state where supported.
+
+Do not conceal failures with broad exception handling.
+
+---
+
+## 42. RETRY SAFETY
+
+After a controlled transactional failure, verify that a later legitimate retry:
+
+- Reconciles existing ledger state.
+- Recognizes previously completed migrations.
+- Reattempts the failed migration when appropriate.
+- Avoids duplicate migration effects.
+- Records the successful migration correctly.
+
+Do not automatically retry indefinitely.
+
+Do not assume every migration error is transient.
+
+---
+
+## 43. AMBIGUOUS COMMIT OUTCOMES
+
+A connection failure near transaction commit may leave the application uncertain whether PostgreSQL committed the transaction.
+
+The recovery contract must require reconciliation of actual database and ledger state before further migration execution.
+
+Do not automatically assume that a failed client response means no commit occurred.
+
+Do not automatically assume success.
+
+Document safe operator behavior and verify reproducible scenarios where practical.
+
+---
+
+## 44. DIAGNOSTIC QUALITY
+
+Improve migration diagnostics where existing output is insufficient.
+
+Useful diagnostics may include:
+
+- Migration identifier.
+- Migration execution phase.
+- Ledger validation failure category.
+- Unsupported fingerprint information.
+- Lock acquisition failure.
+- Relevant sanitized PostgreSQL error code.
+- Recommended safe next action.
+
+Do not print:
+
+- Full connection strings.
+- Passwords.
+- Credentials.
+- Real business data.
+- Unnecessary sensitive SQL parameter values.
+
+Ensure diagnostic clarity does not create a secret-exposure risk.
+
+---
+
+# SECTION H — ADVISORY LOCK AND CONNECTION SAFETY
+
+## 45. EXISTING LOCK ARCHITECTURE
+
+Review the actual advisory lock implementation and Prompt 08 concurrency evidence.
+
+Preserve existing correct behavior.
+
+Correct only confirmed gaps involving:
+
+- Lock acquisition.
+- Lock ownership.
+- Reserved sessions.
+- Pending migration selection under lock.
+- Lock release.
+- Connection cleanup.
+- Concurrent migration execution.
+
+---
+
+## 46. RESERVED CONNECTION SAFETY
+
+Where session-level advisory locks are used, ensure the lock remains associated with the intended PostgreSQL session.
+
+Do not acquire a session-scoped lock on one connection and continue migration execution through an unrelated pooled connection without a verified coordination design.
+
+Preserve correct session lifecycle behavior.
+
+---
+
+## 47. CONNECTION CLEANUP
+
+Ensure resources are released appropriately after:
+
+- Successful migration execution.
+- Migration validation failure.
+- SQL failure.
+- Ledger insertion failure.
+- Lock-related failure.
+- Unexpected exception.
+- Controlled interruption.
+
+Where a connection is lost, distinguish explicit unlock behavior from PostgreSQL session termination releasing session-scoped locks.
+
+Do not claim cleanup behavior that was not established.
+
+---
+
+## 48. CONCURRENT MIGRATION CONTRACT
+
+The migration runner must prevent unsafe overlapping migration application against the same database.
+
+Acceptable verified strategies may include:
+
+- Serialized execution.
+- Explicit safe rejection of a competing migration process.
+- Another correctly implemented coordination mechanism.
+
+Do not unnecessarily replace the existing advisory-lock design if it already satisfies the requirements.
+
+---
+
+## 49. CONCURRENT MIGRATION REGRESSION
+
+Execute an actual overlapping local migration scenario after relevant hardening.
+
+Verify:
+
+- Competing migration attempts genuinely overlap.
+- Lock coordination works.
+- Ledger state is inspected safely.
+- Pending migrations are not duplicated.
+- Final schema remains consistent.
+- Final ledger remains consistent.
+- No relevant advisory lock remains unexpectedly held.
+
+Sequential execution is not proof of concurrency safety.
+
+---
+
+## 50. HOSTED CONNECTION COMPATIBILITY
+
+Preserve the distinction between:
+
+- Local direct PostgreSQL connections.
+- Hosted direct connections.
+- Session-mode poolers.
+- Transaction-mode poolers.
+
+Document migration requirements concerning:
+
+- Reserved sessions.
+- Advisory locks.
+- Transaction behavior.
+- Connection lifetime.
+- TLS configuration.
+- Provider privileges.
+
+Do not declare hosted pooler compatibility without actual authorized verification.
+
+---
+
+# SECTION I — BOOTSTRAP AND UPGRADE REPRODUCIBILITY
+
+## 51. BOOTSTRAP REQUIREMENTS
+
+Use evidence from Prompts 07 and 08 to determine whether existing bootstrap procedures are reproducible.
+
+Review:
+
+- Required schemas.
+- Required roles.
+- Authentication compatibility helpers.
+- Required extensions.
+- System reference initialization.
+- Database connection prerequisites.
+
+Do not manually patch individual databases to make migration verification succeed.
+
+Any necessary bootstrap correction must be narrowly scoped, version-controlled, reproducible and tested.
+
+---
+
+## 52. CANONICAL INITIALIZATION CONTRACT
+
+Ensure documented initialization distinguishes:
+
+- PostgreSQL infrastructure preparation.
+- Local compatibility bootstrap.
+- Canonical schema migrations.
+- System reference seeds.
+- Synthetic test data.
+- Hosted-provider-specific prerequisites.
+
+Do not combine these into an undocumented manual initialization procedure.
+
+Do not seed demo academic records automatically when only system initialization is required.
+
+---
+
+## 53. FORWARD-ONLY CORRECTIVE MIGRATIONS
+
+If actual evidence establishes a database schema defect that cannot be corrected safely through runner or bootstrap changes alone, evaluate a forward-only corrective migration.
+
+Before creating it, document:
+
+- Confirmed finding.
+- Existing schema state.
+- Intended schema state.
+- Existing-data impact.
+- Required preflight.
+- Compatibility with fresh installation.
+- Compatibility with representative supported upgrades.
+- Recovery requirements.
+
+Do not implement unrelated Stage 03–08 schema improvements.
+
+Do not modify applied historical migration SQL.
+
+Append new migration metadata according to the actual repository contract.
+
+---
+
+## 54. EXISTING-DATA PREFLIGHT
+
+Where a new approved migration introduces stronger assumptions about existing records, require relevant preflight verification.
+
+Do not silently delete, rewrite, or repair inconsistent academic data.
+
+If existing records prevent a safe migration:
+
+- Report the inconsistency.
+- Stop the unsupported upgrade.
+- Preserve affected records.
+- Require an approved remediation strategy.
+
+Do not implement unapproved destructive repair.
+
+---
+
+## 55. SQL-OWNED TABLE PRESERVATION
+
+Preserve:
+
+- `attendance_alerts`
+- `attendance_risk_policies`
+
+Verify their canonical SQL ownership.
+
+Ensure any migration tooling improvements do not:
+
+- Incorrectly remove their definitions.
+- Attempt to recreate them as Drizzle-owned tables.
+- Classify them as accidental schema drift.
+- Generate destructive changes against them.
+
+Do not change their architecture without demonstrated necessity and separate relevant authorization.
+
+---
+
+# SECTION J — AUTOMATED SAFETY REGRESSION TESTS
+
+## 56. TEST IMPLEMENTATION RULES
+
+Add or strengthen meaningful automated migration regression tests where required by actual findings.
+
+Prefer existing repository test conventions.
+
+Do not:
+
+- Introduce unnecessary testing frameworks.
+- Replace the canonical runner with an unrelated test implementation.
+- Remove existing assertions.
+- Add unconditional skips.
+- Mock away the critical behavior being verified.
+- Treat source inspection as runtime verification.
+
+Use actual PostgreSQL integration tests where required to prove transactional or locking behavior.
+
+---
+
+## 57. CANONICAL SOURCE VALIDATION TESTS
+
+Cover applicable scenarios:
+
+- Valid journal.
+- Missing referenced SQL file.
+- Duplicate journal identifier.
+- Duplicate canonical identity.
+- Invalid journal structure.
+- Known historical timestamp irregularities.
+- Supported historical numbering gap.
+- Unsupported new ordering inconsistency.
+
+Verify that invalid source configurations fail before pending migration execution.
+
+---
+
+## 58. MIGRATION LEDGER SAFETY TESTS
+
+Cover applicable scenarios:
+
+- Clean empty target.
+- Supported canonical prefix.
+- Fully migrated target.
+- Recognized historical alias.
+- Unknown fingerprint.
+- Duplicate canonical identity.
+- Unsupported missing earlier migration.
+- Incompatible out-of-order history.
+- Ambiguous historical mapping.
+- Existing application schema without trustworthy ledger history.
+
+For unsupported states, assert absence of unauthorized migration execution and preservation of existing history.
+
+---
+
+## 59. UNKNOWN FINGERPRINT NEGATIVE REGRESSION
+
+Reproduce the actual unsupported-history behavior identified during Prompt 08.
+
+Use a dedicated synthetic malformed-ledger database.
+
+After hardening, verify:
+
+- The runner rejects the unsupported state.
+- The exit result indicates failure.
+- The diagnostic identifies the relevant issue.
+- No pending migrations execute.
+- No unexpected schema mutation occurs.
+- Existing ledger records remain unchanged.
+- Synthetic business data remains unchanged where included.
+
+Do not test by modifying the original historical development ledger.
+
+---
+
+## 60. HISTORICAL ALIAS REGRESSION
+
+Verify that stricter migration-history validation does not break legitimate supported aliases.
+
+Test:
+
+- Exact alias recognition.
+- Unambiguous canonical identity.
+- Correct pending migration selection.
+- Prevention of duplicate equivalent migration execution.
+- Rejection of unrecognized or ambiguous aliases.
+
+Where authentic historical SQL is available, preserve its separate schema compatibility evidence.
+
+---
+
+## 61. TRANSACTION REGRESSION
+
+Verify applicable:
+
+- SQL failure before ledger insertion.
+- Ledger insertion failure.
+- Rollback of partial transactional changes.
+- Preservation of prior successful migrations.
+- Retry after failure.
+- Correct final ledger state.
+
+Use dedicated test-only migration fixtures.
+
+Do not edit canonical migration SQL to inject failures.
+
+---
+
+## 62. INTERRUPTION AND RECOVERY REGRESSION
+
+Where safely reproducible, verify:
+
+- Controlled interruption before commit.
+- Connection loss during migration.
+- Lock cleanup after process termination.
+- Reconciliation on subsequent execution.
+- Safe retry.
+
+Document ambiguous or unsupported scenarios accurately.
+
+Do not claim recovery guarantees beyond actual evidence.
+
+---
+
+## 63. CONCURRENCY REGRESSION
+
+Verify actual overlapping migration attempts against the same disposable database.
+
+Assert:
+
+- Correct lock coordination.
+- No unsafe duplicate execution.
+- No duplicate canonical ledger identity.
+- Correct final schema.
+- Correct final ledger.
+- Appropriate process and connection cleanup.
+
+---
+
+## 64. POSITIVE UPGRADE REGRESSION
+
+For the representative supported checkpoints established in Prompt 08, rerun relevant upgrade verification after implementing migration hardening.
+
+Verify that stricter validation does not reject supported historical states.
+
+Preserve:
+
+- Existing synthetic records.
+- Relevant academic history.
+- Institution relationships.
+- Historical grades.
+- Attendance.
+- Assignments and assessment attempts.
+- Other relevant domain records.
+
+Do not reduce the previously established representative coverage without explicit technical justification.
+
+---
+
+# SECTION K — FRESH INSTALLATION REVERIFICATION
+
+## 65. CREATE A NEW CLEAN VERIFICATION TARGET
+
+Create a new authorized disposable database or isolated cluster as required.
+
+Do not reuse a previously migrated database and describe it as a fresh installation.
+
+Verify initial schema and ledger state.
+
+---
+
+## 66. EXECUTE THE FINAL CANONICAL MIGRATION CHAIN
+
+Run the hardened migration runner against the new clean target.
+
+Use actual canonical migration files and initialization procedures.
+
+Record:
+
+- Migration count.
+- Execution order.
+- Executed migrations.
+- Failed migrations.
+- Final ledger count.
+- Recognized migration identities.
+- Unknown entries.
+- Duplicate entries.
+- Exit status.
+
+Do not hardcode the historical count of 47 if an authorized forward-only migration has legitimately changed the current inventory.
+
+---
+
+## 67. FRESH SCHEMA VERIFICATION
+
+Verify resulting:
+
+- Application tables.
+- Columns.
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- CHECK constraints.
+- Indexes.
+- Functions.
+- Triggers.
+- RLS policies.
+- Required roles.
+- SQL-owned tables.
+
+Compare against actual canonical sources and the previous Prompt 07 fresh-installation evidence.
+
+Explain every material structural difference.
+
+---
+
+## 68. REPEATED EXECUTION VERIFICATION
+
+Run the final migration command again against the same disposable database.
+
+Verify:
+
+- Already-applied migrations are recognized.
+- No unexpected migrations execute.
+- No duplicate ledger records appear.
+- No unexpected schema changes occur.
+- No unexpected synthetic data changes occur.
+
+Do not represent a nontrivial bookkeeping operation as a complete no-op.
+
+---
+
+## 69. CLEAN INSTALLATION VERDICT
+
+The fresh installation may be marked VERIFIED only when:
+
+- Complete canonical migration execution succeeds.
+- Final schema is consistent.
+- Ledger identities are consistent.
+- Required repeated execution succeeds.
+- Required focused tests pass.
+- No unauthorized manual schema patches were required.
+
+Do not approve fresh installation solely because the command exited successfully.
+
+---
+
+# SECTION L — SUPPORTED UPGRADE REVERIFICATION
+
+## 70. REUSE VERIFIED HISTORICAL CHECKPOINT DEFINITIONS
+
+Use the actual representative checkpoint definitions from Prompt 08.
+
+Reconstruct fresh disposable historical states as necessary.
+
+Do not test only databases that were already upgraded during Prompt 08.
+
+The final hardened runner must be tested against genuine pending-migration scenarios.
+
+---
+
+## 71. EXECUTE SUPPORTED UPGRADES
+
+For each required representative checkpoint:
+
+- Verify its starting migration history.
+- Prepare valid synthetic data.
+- Capture pre-upgrade manifests.
+- Execute the hardened canonical runner.
+- Verify pending migration selection.
+- Reconcile final ledger identity.
+- Verify final schema.
+- Verify data preservation.
+- Verify repeated execution where required.
+
+---
+
+## 72. DATA PRESERVATION REQUIREMENTS
+
+Compare relevant synthetic records before and after upgrade.
+
+Verify:
+
+- Stable identity.
+- Expected field values.
+- Expected transformations.
+- Valid relationships.
+- Institution association.
+- Academic history.
+- No unexplained loss.
+- No unexplained duplication.
+- No unexpected cross-tenant reassignment.
+
+Do not rely solely on total row counts.
+
+---
+
+## 73. FINAL SCHEMA EQUIVALENCE
+
+Verify that supported upgraded databases converge to the intended final schema.
+
+Compare actual definitions of:
+
+- Tables and columns.
+- Constraints.
+- Indexes.
+- Security functions.
+- Triggers.
+- RLS policies.
+- Required privileges and ownership.
+
+Document legitimate environment-specific differences.
+
+Do not normalize away security-relevant discrepancies.
+
+---
+
+## 74. UNSUPPORTED UPGRADE VERDICT
+
+Unsupported or unresolved historical states must remain blocked.
+
+Verify that the hardened runner cannot silently continue through an unsupported history.
+
+Keep the original affected historical database outside the authorized upgrade scope.
+
+Do not use successful clean and supported upgrade tests as evidence that all existing databases are compatible.
+
+---
+
+# SECTION M — APPLICATION COMPATIBILITY
+
+## 75. LOCAL APPLICATION STARTUP
+
+Verify current application startup against an appropriately prepared disposable database migrated through the final hardened migration workflow.
+
+Use explicit local database configuration.
+
+Use local/test authentication and mocked external providers.
+
+Verify:
+
+- Application initialization.
+- Database connectivity.
+- Liveness.
+- Readiness.
+- Required system initialization.
+- Controlled shutdown.
+
+---
+
+## 76. EXISTING APPLICATION CONTRACTS
+
+Ensure migration hardening does not change:
+
+- Public API request and response contracts.
+- Academic business rules.
+- Authentication behavior.
+- Authorization behavior.
+- Tenant-scoped application access.
+- Grade calculations.
+- Attendance behavior.
+- Assessment behavior.
+- Notification behavior.
+- File authorization.
+
+Only narrowly necessary migration-related compatibility changes are permitted.
+
+---
+
+## 77. DATABASE SECURITY LIMITATION
+
+Prompt 09 does not establish the final restricted runtime security architecture.
+
+Do not:
+
+- Implement the final runtime database role.
+- Redesign role memberships.
+- Integrate the Claim Bridge.
+- Implement new RLS policies.
+- Enable blanket FORCE RLS.
+- Remove application-level authorization.
+
+These belong to Stages 03 and 04.
+
+Passing migration tests under an elevated administrative connection does not prove normal API runtime RLS enforcement.
+
+---
+
+# SECTION N — FULL STAGE 02 QUALITY PIPELINE
+
+## 78. FULL QUALITY GATE REQUIREMENT
+
+Because Prompt 09 closes Stage 02, execute a fresh complete repository verification pipeline after final implementation changes.
+
+Do not reuse Stage 01 or Prompt 08 test counts as current results.
+
+Verify all effective database targets and provider configuration before execution.
+
+Use only authorized isolated local resources.
+
+---
+
+## 79. TEST PREPARATION
+
+Run the actual canonical isolated test preparation command.
+
+Historically:
+
+`corepack pnpm run test:prepare`
+
+Use the current repository-supported equivalent.
+
+Verify:
+
+- Effective test target.
+- Effective migration target.
+- System seed behavior.
+- Disposable provenance.
+- Shared-role safety.
+- Provider isolation.
+
+Report actual preparation results.
+
+---
+
+## 80. TYPECHECK
+
+Execute the current canonical typecheck workflow.
+
+Historically:
+
+`corepack pnpm run typecheck`
+
+Report:
+
+- Command.
+- Participating packages.
+- Exit status.
+- Errors.
+- Warnings.
+- Final result.
+
+Do not suppress errors.
+
+---
+
+## 81. LINT
+
+Execute the current canonical lint workflow.
+
+Historically:
+
+`corepack pnpm run lint`
+
+Report actual results.
+
+Do not introduce broad lint suppressions to conceal implementation defects.
+
+---
+
+## 82. COMPLETE REPOSITORY TESTS
+
+Execute the complete canonical test workflow.
+
+Historically:
+
+`corepack pnpm run test`
+
+The workflow must include all required:
+
+- API tests.
+- Database unit tests.
+- Database integration tests.
+- Web tests.
+- Migration safety regression tests.
+- Other currently configured required suites.
+
+Do not omit database integration tests.
+
+Do not replace the full suite with focused testing.
+
+---
+
+## 83. TEST ACCOUNTING
+
+Report actual:
+
+- Test files discovered.
+- Test files executed.
+- Tests executed.
+- Tests passed.
+- Tests failed.
+- Tests skipped.
+- Excluded suites.
+- Unexecuted required suites.
+
+Do not double-count targeted reruns.
+
+Do not describe a partial green result as a complete passing quality pipeline.
+
+---
+
+## 84. HISTORICAL TEST COMPARISON
+
+The previous Final Backend Audit historically reported:
+
+| Suite | Files | Tests |
+|---|---:|---:|
+| API | 188 | 3,481 |
+| Database Unit | 5 | 92 |
+| Database Integration | 32 | 489 |
+| Web | 183 | 2,085 |
+| TOTAL | 408 | 6,147 |
+
+Historical failures: 0.
+
+Historical skipped tests: 0.
+
+Compare the final Stage 02 results primarily against the actual Stage 01 completion baseline.
+
+Explain legitimate test additions and meaningful differences.
+
+Do not inflate test counts or preserve obsolete tests merely to maintain a numerical target.
+
+---
+
+## 85. CANONICAL BUILD
+
+Execute the current supported local/development build.
+
+Use safe configuration.
+
+Historically relevant settings included:
+
+- `VITE_AUTH_MODE=local`
+- `VITE_BUILD_TARGET=development`
+- `VITE_API_BASE_URL=/api/v1`
+
+Verify actual configuration requirements before using them.
+
+Do not deploy generated output.
+
+Report actual build warnings and failures.
+
+---
+
+## 86. OPENAPI VERIFICATION
+
+Execute the canonical OpenAPI verification workflow.
+
+Compare the actual current API contract against the Stage 01 baseline.
+
+The historical backend audit identified:
+
+- 237 runtime API routes.
+- 237 OpenAPI operations.
+- 227 v1 operations.
+- 10 v2 operations.
+
+Do not assume the current counts are identical.
+
+Migration safety hardening should not introduce unrelated public API changes.
+
+Explain any observed difference.
+
+---
+
+## 87. DATABASE INTEGRITY CHECK
+
+Execute the actual canonical database integrity command.
+
+Historically:
+
+`corepack pnpm run db:check`
+
+or the relevant database workspace equivalent.
+
+Report:
+
+- Command.
+- Exit status.
+- Actual warnings.
+- Actual errors.
+- Verification scope.
+
+Known historical ordering warnings may remain if they are intentionally preserved, fully explained and supported by successful execution evidence.
+
+Do not modify historical migration timestamps simply to eliminate them.
+
+---
+
+## 88. MIGRATION-SPECIFIC FINAL VERIFICATION
+
+Execute the final required migration safety checks covering:
+
+- Journal consistency.
+- Migration source identity.
+- Supported historical aliases.
+- Fresh installation.
+- Supported historical upgrades.
+- Synthetic data preservation.
+- Repeated execution.
+- Unsupported history rejection.
+- Transaction rollback.
+- Ledger atomicity.
+- Concurrent execution.
+- Resource cleanup.
+
+Report each independently.
+
+---
+
+## 89. FAILURE HANDLING
+
+If a required quality gate fails:
+
+- Preserve actual failure evidence.
+- Identify the exact failing command or test.
+- Determine whether the failure is related to the implementation.
+- Correct only authorized defects.
+- Re-execute affected verification.
+- Rerun the final required quality pipeline after the last meaningful correction.
+
+Do not remove or skip tests to obtain a passing result.
+
+Do not close Stage 02 with unresolved mandatory failures.
+
+---
+
+# SECTION O — OPERATIONAL DOCUMENTATION
+
+## 90. MIGRATION SAFETY CONTRACT
+
+Create:
+
+`docs/database-completion/stage-02/migration-safety-contract.md`
+
+Document:
+
+- Canonical migration source.
+- Journal ordering.
+- Migration identity.
+- Fingerprint algorithm.
+- Historical aliases.
+- Supported historical states.
+- Unsupported historical states.
+- Ledger validation.
+- Pending migration selection.
+- Transaction boundaries.
+- Locking.
+- Failure handling.
+- Retry requirements.
+- Source immutability.
+- Production limitations.
+
+Reflect actual final implementation.
+
+Do not document planned behavior as if it were implemented.
+
+---
+
+## 91. MIGRATION OPERATIONS RUNBOOK
+
+Create or update the canonical migration operations runbook.
+
+Suggested path:
+
+`docs/database-completion/stage-02/migration-operations-runbook.md`
+
+Include:
+
+### A. Safe local migration execution
+
+- Verify the target.
+- Verify disposable provenance where applicable.
+- Verify configuration.
+- Inspect migration history.
+- Execute the canonical runner.
+- Verify final ledger and schema.
+
+### B. Failed migration handling
+
+- Stop unsafe progression.
+- Capture sanitized error evidence.
+- Reconcile ledger and actual database state.
+- Determine recovery requirements.
+- Retry only when safe.
+
+### C. Unsupported migration history
+
+- Do not remove unknown records.
+- Do not bypass validation.
+- Investigate provenance.
+- Establish compatibility.
+- Obtain explicit authorization for extraordinary repair.
+
+### D. Future production migration prerequisites
+
+- Actual production metadata verification.
+- Approved migration credentials.
+- Verified connection mode.
+- TLS validation.
+- Existing-data preflight.
+- Backup availability.
+- Recovery planning.
+- Explicit execution approval.
+
+Do not execute production procedures.
+
+---
+
+## 92. FUTURE MIGRATION AUTHORING GUIDE
+
+Create or update documentation explaining how future stages should introduce migrations.
+
+Include:
+
+- Canonical schema ownership.
+- Forward-only migration principles.
+- Migration naming.
+- Journal requirements.
+- Snapshot requirements.
+- SQL-owned object handling.
+- Existing-data compatibility.
+- Constraint introduction.
+- Security migration requirements.
+- Index migration considerations.
+- Transaction compatibility.
+- Fresh-installation testing.
+- Historical-upgrade testing.
+- Recovery requirements.
+
+The guide must support the upcoming role, RLS, relational integrity and performance stages.
+
+---
+
+## 93. MIGRATION COMPATIBILITY REGISTER
+
+Update the existing compatibility matrix.
+
+For each relevant database state record:
+
+| Database State | Final Verification | Compatibility | Operational Restriction |
+|---|---|---|---|
+| Clean Fresh Database | | | |
+| Supported Early Checkpoint | | | |
+| Supported Intermediate Checkpoint | | | |
+| Supported Recent Checkpoint | | | |
+| Recognized Historical Alias State | | | |
+| Synthetic Unknown Ledger State | | | |
+| Affected Historical Development Database | | | |
+| Future Production Database | | | |
+
+Do not approve unverified states.
+
+---
+
+## 94. HISTORICAL EXCEPTION REGISTER
+
+Persist documented migration exceptions.
+
+Include where applicable:
+
+- Existing timestamp anomalies.
+- Existing numbering gap.
+- Existing supported aliases.
+- Handwritten SQL migration metadata conventions.
+- SQL-owned tables.
+- Unresolved historical fingerprints.
+
+For each record:
+
+- Why the exception exists, if established.
+- Actual supporting evidence.
+- Safety implications.
+- Verification performed.
+- Remaining limitations.
+- Future compatibility requirements.
+
+Do not create a general-purpose exception mechanism that silently accepts future invalid history.
+
+---
+
+## 95. RECOVERY DOCUMENTATION
+
+Document migration-specific recovery procedures.
+
+Distinguish:
+
+- Transaction rollback.
+- Safe retry.
+- Forward corrective migration.
+- Manual investigation.
+- Backup restoration.
+- Unsupported historical state.
+- Ambiguous commit outcome.
+
+Do not claim that every schema migration can be reversed automatically.
+
+Full database backup and restore implementation remains assigned to Stage 08.
+
+---
+
+## 96. PRODUCTION MIGRATION CHECKLIST
+
+Update the Production Verification Ledger with remaining requirements.
+
+At minimum:
+
+- Actual production migration ledger.
+- Production fingerprint reconciliation.
+- Production PostgreSQL compatibility.
+- Actual migration execution privileges.
+- Migration/runtime role separation.
+- Hosted connection mode.
+- TLS behavior.
+- Existing-data preflight.
+- Backup configuration.
+- Recovery capability.
+- Migration execution approval.
+- Post-migration production verification.
+
+All unverified production requirements must remain visible.
+
+Do not contact Supabase.
+
+---
+
+# SECTION P — FINDINGS AND DEPENDENCY CLOSURE
+
+## 97. DB-MIG-001 FINAL STAGE STATUS
+
+Evaluate the actual remaining migration-order and numbering findings.
+
+The finding may be classified locally as:
+
+- Resolved.
+- Verified historical exception.
+- Partially resolved.
+- Unresolved.
+- Blocked.
+
+A verified historical exception requires sufficient evidence that the preserved irregularities do not break supported canonical execution.
+
+Do not claim that a warning disappeared when it remains intentionally present.
+
+---
+
+## 98. DB-MIG-002 FINAL STAGE STATUS
+
+Evaluate separately:
+
+1. Historical fingerprint provenance.
+2. Runner detection of unsupported history.
+3. Prevention of unsafe upgrades.
+4. Supported historical compatibility.
+5. Affected historical database compatibility.
+6. Production migration history compatibility.
+
+If provenance remains unresolved but the runner now rejects unsupported history, record the finding as contained but not historically resolved.
+
+Do not approve upgrading the affected historical database.
+
+---
+
+## 99. DB-SCHEMA-001 FINAL STAGE STATUS
+
+Verify the intended SQL ownership of:
+
+- `attendance_alerts`
+- `attendance_risk_policies`
+
+Confirm actual fresh-installation and supported-upgrade compatibility.
+
+If sufficient evidence establishes that both are intentional, correctly migrated, documented and tested, classify them accordingly.
+
+Do not convert intentional architecture exceptions into unnecessary defects.
+
+---
+
+## 100. ADDITIONAL MIGRATION FINDINGS
+
+For every additional migration issue identified during Prompts 05–08, report:
+
+- Finding identifier.
+- Original evidence.
+- Implemented correction.
+- Actual acceptance tests.
+- Final verification status.
+- Remaining limitations.
+- Production dependency.
+
+Do not close a finding without sufficient acceptance evidence.
+
+---
+
+## 101. DB-DEP-01 FINAL STAGE STATUS
+
+Update the inherited dependency:
+
+`DB-DEP-01 — Migration Integrity & Upgrade Safety`
+
+Track independently:
+
+- Source integrity.
+- Journal integrity.
+- Migration identity.
+- Fresh installation.
+- Supported historical upgrades.
+- Data preservation.
+- Unsupported history rejection.
+- Repeated execution.
+- Transaction safety.
+- Concurrent execution.
+- Operational documentation.
+- Affected historical database verification.
+- Production migration verification.
+
+Local implementation closure must not erase unresolved historical or production restrictions.
+
+---
+
+## 102. UNRELATED FINDINGS
+
+Preserve all remaining findings assigned to later stages.
+
+Do not prematurely close:
+
+- DB-SEC-001.
+- DB-SEC-002.
+- DB-INT-001.
+- DB-INT-002.
+- DB-PERF-001.
+- DB-OPS-001.
+- DB-OPS-002.
+
+Do not close DB-DEP-02 through DB-DEP-06 merely because migration integrity has improved.
+
+---
+
+# SECTION Q — STAGE 02 COMPLETION REQUIREMENTS
+
+## 103. REVIEW ALL STAGE 02 REPORTS
+
+Review the actual completion evidence for:
+
+- Prompt 05.
+- Prompt 06.
+- Prompt 07.
+- Prompt 08.
+- Prompt 09.
+
+Verify that every mandatory stage requirement has appropriate evidence.
+
+Do not infer stage completion from prompt numbering.
+
+---
+
+## 104. LOCAL MIGRATION SAFETY REQUIREMENTS
+
+Stage 02 may be considered locally complete only when:
+
+- Canonical migration source is consistent.
+- Supported journal ordering is verified.
+- Historical migration identity is preserved.
+- Existing legitimate aliases remain supported within their verified scope.
+- Unsupported histories are safely rejected.
+- Fresh installation passes.
+- Representative supported upgrades pass.
+- Required synthetic data preservation passes.
+- Repeated execution is safe.
+- Transaction and ledger behavior are verified.
+- Required concurrent execution verification passes.
+- No unresolved critical or high-severity local migration implementation blocker remains.
+- Documentation is complete.
+
+---
+
+## 105. UNRESOLVED HISTORICAL FINGERPRINT POLICY
+
+Stage 02 may close its authorized local implementation scope while the historical fingerprint remains unresolved only if ALL of the following are established:
+
+1. Available relevant provenance evidence was investigated.
+2. The uncertainty is documented.
+3. The original historical ledger remains preserved.
+4. The affected database remains prohibited from unsupported upgrades.
+5. The hardened runner rejects unsupported history.
+6. Fresh installation and supported upgrades are independent of the unresolved history.
+7. No later local implementation stage requires modifying the affected historical database.
+8. No unresolved mandatory local migration safety requirement remains.
+9. Production history compatibility remains explicitly unverified.
+
+If these conditions cannot be established, Stage 02 must remain incomplete or blocked.
+
+Do not use this policy to conceal unresolved migration implementation defects.
+
+---
+
+## 106. FULL QUALITY GATE REQUIREMENTS
+
+Stage 02 cannot close unless the final required quality pipeline passes:
+
+- Typecheck.
+- Lint.
+- Complete API tests.
+- Database unit tests.
+- Database integration tests.
+- Web tests.
+- Required migration regression tests.
+- Build.
+- OpenAPI verification.
+- Database integrity checks.
+
+Known non-blocking warnings may remain only when accurately documented and supported by evidence.
+
+---
+
+# SECTION R — PERSISTENT TRACKING
+
+## 107. UPDATE MASTER CHECKLIST
+
+Update:
+
+`docs/database-completion/master-checklist.md`
+
+Record actual Prompt 09 status.
+
+Only after all Stage 02 requirements pass, mark:
+
+`STAGE 02 — COMPLETE WITHIN VERIFIED LOCAL SCOPE`
+
+Do not mark Stage 03 started.
+
+---
+
+## 108. UPDATE FINDINGS REGISTER
+
+Update:
+
+`docs/database-completion/findings-register.md`
+
+Preserve:
+
+- Original finding identities.
+- Original evidence.
+- Implemented corrections.
+- Current verification.
+- Remaining historical restrictions.
+- Remaining production requirements.
+
+Do not silently remove unresolved issues.
+
+---
+
+## 109. UPDATE DEPENDENCY LEDGER
+
+Update:
+
+`docs/database-completion/dependency-ledger.md`
+
+Record the local migration implementation result.
+
+Preserve historical and production dependencies that remain open.
+
+Distinguish local implementation completion from complete production verification.
+
+---
+
+## 110. UPDATE MIGRATION RISK REGISTER
+
+Update:
+
+`docs/database-completion/stage-02/migration-risk-register.md`
+
+Record:
+
+- Confirmed resolved implementation defects.
+- Verified historical exceptions.
+- Contained but unresolved risks.
+- Unsupported database histories.
+- Remaining production risks.
+- Required operational restrictions.
+
+---
+
+## 111. UPDATE PROGRESS TRACKER
+
+Only after successful Prompt 09 and Stage 02 completion, record:
+
+- Completed prompts: 9/40.
+- Remaining prompts: 31/40.
+- Cumulative progress: 22.5%.
+- Completed stages: 2/10.
+- Remaining stages: 8/10.
+- Stage 02: COMPLETE WITHIN VERIFIED LOCAL SCOPE.
+- Next stage: Stage 03.
+- Next prompt: 10/40.
+
+If completion requirements fail, preserve the previously confirmed progress.
+
+Do not advance progress merely because source changes were implemented.
+
+---
+
+## 112. PERSISTENT PROMPT 09 REPORT
+
+Create:
+
+`docs/database-completion/stage-02/prompt-09-report.md`
+
+Include actual:
+
+- Starting state.
+- Predecessor evidence.
+- Findings addressed.
+- Implementation changes.
+- Changed files.
+- Migration source integrity.
+- Regression tests.
+- Fresh-installation verification.
+- Supported-upgrade verification.
+- Failure and concurrency verification.
+- Complete quality pipeline results.
+- Remaining limitations.
+- Final readiness decision.
+
+Do not create an empty report template.
+
+---
+
+## 113. STAGE 02 COMPLETION REPORT
+
+Create:
+
+`docs/database-completion/stage-02/stage-02-completion-report.md`
+
+Include:
+
+- Stage objectives.
+- Actual Prompt 05 evidence.
+- Actual Prompt 06 evidence.
+- Actual Prompt 07 evidence.
+- Actual Prompt 08 evidence.
+- Actual Prompt 09 evidence.
+- Consolidated migration architecture.
+- Implemented hardening.
+- Final migration inventory.
+- Supported historical states.
+- Unsupported historical states.
+- Local verification results.
+- Findings dispositions.
+- Remaining production dependencies.
+- Stage 03 handoff.
+- Final Stage 02 verdict.
+
+---
+
+# SECTION S — STAGE 03 HANDOFF
+
+## 114. PREPARE ROLE ARCHITECTURE HANDOFF
+
+Prepare the requirements for:
+
+`Prompt 10/40 — Database Role Architecture`
+
+Include actual:
+
+- Current migration execution role requirements.
+- Database ownership requirements.
+- Required schema creation privileges.
+- Required migration ledger privileges.
+- Existing security function ownership.
+- Existing role-related migrations.
+- Cluster-wide role isolation requirements.
+- Runtime and migration separation requirements.
+- Current elevated local connection limitations.
+- Existing database role inventory.
+- Remaining RLS integration findings.
+
+Do not implement the final role architecture yet.
+
+---
+
+## 115. FUTURE STAGE BOUNDARIES
+
+Stage 03 will address:
+
+- Prompt 10 — Database Role Architecture.
+- Prompt 11 — Runtime Least-Privilege Hardening.
+- Prompt 12 — PUBLIC Grants & Privileged Functions.
+- Prompt 13 — Database Privilege Verification.
+
+Stage 04 will address trusted database context, Claim Bridge integration, connection isolation and effective RLS.
+
+Do not perform their implementation during Prompt 09.
+
+---
+
+# SECTION T — SAFETY AND PRESERVATION
+
+## 116. HISTORICAL SOURCE PRESERVATION
+
+Compare final historical migration fingerprints against the starting inventory.
+
+Confirm:
+
+- Existing historical SQL remains unchanged.
+- Existing journal entries remain preserved.
+- Existing snapshots remain preserved.
+- Existing historical migration identities remain preserved.
+
+If an authorized forward-only migration was created, report it separately.
+
+Do not conceal historical source modifications.
+
+---
+
+## 117. PRODUCT SOURCE PRESERVATION
+
+Preserve:
+
+- Frontend screens.
+- Navigation.
+- Localization.
+- Backend business logic.
+- Public API contracts.
+- Academic workflows.
+- Authentication.
+- Application authorization.
+- Existing notification behavior.
+- Existing file authorization.
+
+Migration-related source changes must remain narrowly scoped.
+
+---
+
+## 118. DEPENDENCY PRESERVATION
+
+Do not perform unrelated dependency updates.
+
+Do not replace:
+
+- PostgreSQL.
+- Drizzle ORM.
+- Drizzle Kit.
+- Fastify.
+- The existing test framework.
+- The existing application architecture.
+
+Document any genuinely necessary dependency requirement for separate review.
+
+---
+
+## 119. RESOURCE CLEANUP
+
+Inventory every disposable resource created during Prompt 09.
+
+Include:
+
+- Databases.
+- Isolated clusters.
+- Temporary migration fixtures.
+- Verification workspaces.
+- Application processes.
+- Migration runner processes.
+
+Clean only resources whose exact identity and disposable provenance are established.
+
+Preserve sufficient persistent evidence before cleanup.
+
+Do not delete pre-existing databases or shared roles.
+
+---
+
+## 120. GIT SAFETY
+
+Do not execute:
+
+- git add
+- git commit
+- git push
+- git pull
+- git fetch
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- Destructive checkout or restore commands.
+
+Read-only Git inspection is permitted.
+
+Preserve all previous work.
+
+Authorized implementation changes may remain in the working tree.
+
+Do not claim that the working tree is clean if changes remain.
+
+---
+
+## 121. PRODUCTION PROTECTION
+
+Do not:
+
+- Connect to a hosted database.
+- Contact Supabase.
+- Read production data.
+- Modify production credentials.
+- Configure production hosting.
+- Apply production migrations.
+- Access production storage.
+- Send real communications.
+- Deploy the application.
+
+---
+
+## 122. USER INTERVENTION POLICY
+
+Attempt to complete the authorized work using the established local environment.
+
+Do not require the user to:
+
+- Create a new Supabase project.
+- Supply production credentials.
+- Purchase cloud services.
+- Configure hosted storage.
+- Manually modify database history.
+
+If an essential blocker requires user intervention, report:
+
+- Exact blocker.
+- Actual supporting evidence.
+- Attempted actions.
+- Remaining risk.
+- Smallest required user action.
+
+Do not request unnecessary manual work.
+
+---
+
+# SECTION U — REQUIRED FINAL REPORT
+
+## 123. FIRST LINE
+
+Start with exactly one of:
+
+`PROMPT 09/40 — COMPLETE`
+
+`PROMPT 09/40 — NOT COMPLETE`
+
+`PROMPT 09/40 — BLOCKED`
+
+---
+
+## 124. EXECUTIVE SUMMARY
+
+Report:
+
+- Implementation outcome.
+- Migration safety defects addressed.
+- Fresh installation result.
+- Supported historical upgrade result.
+- Unsupported history handling result.
+- Data preservation result.
+- Transaction safety result.
+- Concurrency result.
+- Full quality pipeline result.
+- Remaining historical uncertainty.
+- Remaining production restrictions.
+- User intervention requirement.
+- Stage 03 readiness.
+
+---
+
+## 125. IMPLEMENTATION CHANGE MATRIX
+
+Provide:
+
+| Finding | Previous Behavior | Implemented Correction | Acceptance Evidence | Final Status |
+|---|---|---|---|---|
+
+Use actual source changes and verification results.
+
+Do not report recommendations as completed implementation.
+
+---
+
+## 126. MIGRATION RUNNER SAFETY MATRIX
+
+Provide:
+
+| Requirement | Previous State | Final State | Verification Result |
+|---|---|---|---|
+| Canonical Journal Order | | | |
+| Journal Validation | | | |
+| File-to-Journal Consistency | | | |
+| Migration Fingerprints | | | |
+| Historical Alias Validation | | | |
+| Unknown Fingerprint Detection | | | |
+| Unsupported History Rejection | | | |
+| Duplicate Identity Handling | | | |
+| Pending Migration Selection | | | |
+| Ledger Atomicity | | | |
+| Transaction Rollback | | | |
+| Concurrent Execution | | | |
+| Lock Cleanup | | | |
+| Connection Cleanup | | | |
+| Safe Retry | | | |
+
+Use actual evidence.
+
+---
+
+## 127. HISTORICAL MIGRATION INTEGRITY REPORT
+
+Provide:
+
+| Historical Concern | Final Classification | Evidence | Remaining Restriction |
+|---|---|---|---|
+| Duplicate Timestamp 0029/0030 | | | |
+| 0043 Ordering Warning | | | |
+| 0045 Ordering Warning | | | |
+| Missing 0034 Number | | | |
+| Historical Alias | | | |
+| Unknown Fingerprint | | | |
+| SQL-Owned Tables | | | |
+
+Do not claim unresolved provenance has been established.
+
+---
+
+## 128. FRESH INSTALLATION REPORT
+
+Provide:
+
+| Metric | Expected | Actual | Result |
+|---|---|---|---|
+| Canonical Migrations | | | |
+| Executed Migrations | | | |
+| Failed Migrations | | | |
+| Ledger Records | | | |
+| Recognized Identities | | | |
+| Unknown Records | | | |
+| Duplicate Records | | | |
+| Schema Consistency | | | |
+| Repeated Execution | | | |
+
+Use final fresh execution evidence.
+
+---
+
+## 129. SUPPORTED UPGRADE REPORT
+
+Provide:
+
+| Historical Checkpoint | Starting State | Final State | Data Preservation | Schema Equivalence | Result |
+|---|---|---|---|---|---|
+
+Identify which historical states are authentic recovered artifacts and which are canonical-prefix or constructed fixtures.
+
+---
+
+## 130. UNSUPPORTED HISTORY REGRESSION REPORT
+
+Provide:
+
+| Scenario | Expected Safe Behavior | Actual Final Behavior | Result |
+|---|---|---|---|
+| Unknown Fingerprint | | | |
+| Duplicate Identity | | | |
+| Unsupported Missing Earlier Migration | | | |
+| Ambiguous History | | | |
+| Invalid Journal | | | |
+| Untrustworthy Existing Ledger | | | |
+
+Verify preservation of schema and ledger state on rejected migration attempts.
+
+---
+
+## 131. TRANSACTION AND CONCURRENCY REPORT
+
+Provide:
+
+| Scenario | Actual Verification | Final Result | Limitation |
+|---|---|---|---|
+| SQL Failure Rollback | | | |
+| Ledger Insertion Failure | | | |
+| Retry After Failure | | | |
+| Controlled Interruption | | | |
+| Concurrent Migration Execution | | | |
+| Advisory Lock Cleanup | | | |
+| Duplicate Prevention | | | |
+
+Mark unexecuted scenarios accurately.
+
+Do not claim guarantees beyond evidence.
+
+---
+
+## 132. COMPLETE TEST RESULTS
+
+Provide:
+
+| Suite | Files | Tests | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|---:|
+| API | | | | | |
+| Database Unit | | | | | |
+| Database Integration | | | | | |
+| Web | | | | | |
+| Other Actual Suites | | | | | |
+| TOTAL | | | | | |
+
+If migration tests are included within existing suite totals, identify their count separately without double-counting.
+
+---
+
+## 133. FINAL STAGE QUALITY GATES
+
+Provide:
+
+| Quality Gate | Stage 01 Baseline | Stage 02 Final Result | Status |
+|---|---|---|---|
+| Typecheck | | | |
+| Lint | | | |
+| Test Preparation | | | |
+| API Tests | | | |
+| Database Unit Tests | | | |
+| Database Integration Tests | | | |
+| Web Tests | | | |
+| Full Repository Tests | | | |
+| Build | | | |
+| OpenAPI | | | |
+| db:check | | | |
+| Fresh Migration | | | |
+| Supported Upgrade | | | |
+| Unsupported History Rejection | | | |
+| Transaction Safety | | | |
+| Concurrent Migration Safety | | | |
+
+Report actual fresh results.
+
+---
+
+## 134. FINDINGS FINAL STATUS
+
+For every relevant migration finding, report:
+
+- Identifier.
+- Original severity.
+- Final classification.
+- Implementation status.
+- Verification status.
+- Remaining historical requirement.
+- Remaining production requirement.
+- Local closure-blocking status.
+
+Do not mark contained historical uncertainty as fully resolved.
+
+---
+
+## 135. CHANGED FILES REPORT
+
+List every changed file.
+
+For each provide:
+
+- Exact path.
+- Change category.
+- Purpose.
+- Associated finding.
+- Verification evidence.
+
+Separate:
+
+- Migration runner changes.
+- Migration validation changes.
+- Test changes.
+- Verification tooling.
+- Authorized forward-only migration, if any.
+- Operational documentation.
+- Progress documentation.
+- Unexpected changes.
+
+---
+
+## 136. HISTORICAL SOURCE INTEGRITY REPORT
+
+Report:
+
+- Starting canonical migration count.
+- Final canonical migration count.
+- Historical files modified.
+- Historical files deleted.
+- Historical files renamed.
+- Existing journal entries modified.
+- Existing snapshots modified.
+- New forward migrations.
+- Historical fingerprint comparison.
+- Historical source preservation verdict.
+
+Explain every material difference.
+
+---
+
+## 137. DOCUMENTATION DELIVERABLES
+
+List exact paths for:
+
+- Migration Safety Contract.
+- Migration Operations Runbook.
+- Future Migration Authoring Guide.
+- Migration Compatibility Register.
+- Historical Exception Register.
+- Migration Risk Register.
+- Updated Findings Register.
+- Updated Dependency Ledger.
+- Updated Production Verification Ledger.
+- Updated Master Checklist.
+- Updated Progress Tracker.
+- Prompt 09 completion report.
+- Stage 02 completion report.
+
+Verify actual existence and completeness.
+
+---
+
+## 138. STAGE 02 COMPLETION MATRIX
+
+Provide:
+
+| Prompt | Objective | Actual Completion Status | Persistent Evidence |
+|---|---|---|---|
+| 05 | Migration Chain & Journal Audit | | |
+| 06 | Unknown Fingerprint Investigation | | |
+| 07 | Fresh Migration Verification | | |
+| 08 | Existing Database Upgrade Verification | | |
+| 09 | Migration Safety Hardening | | |
+
+Do not fabricate missing predecessor evidence.
+
+---
+
+## 139. SAFETY REPORT
+
+Confirm:
+
+- Frontend source modified? YES/NO.
+- Backend business logic modified? YES/NO.
+- Migration runner modified? YES/NO.
+- Migration tests modified or added? YES/NO.
+- Historical migration SQL modified? YES/NO.
+- Existing journal entries modified? YES/NO.
+- Historical snapshots modified? YES/NO.
+- New forward migration created? YES/NO.
+- Disposable databases created? YES/NO.
+- Disposable clusters created? YES/NO.
+- Existing development database modified? YES/NO.
+- Historical development ledger modified? YES/NO.
+- Unknown historical fingerprint deleted? YES/NO.
+- Shared database roles modified? YES/NO.
+- Final role architecture implemented? YES/NO.
+- Claim Bridge integration implemented? YES/NO.
+- Production database contacted? YES/NO.
+- Supabase contacted? YES/NO.
+- Production data accessed? YES/NO.
+- Real communications sent? YES/NO.
+- Live environment files modified? YES/NO.
+- Credentials exposed? YES/NO.
+- Dependencies modified? YES/NO.
+- Deployment performed? YES/NO.
+- Documentation modified? YES/NO.
+
+Report actual behavior.
+
+---
+
+## 140. GIT REPORT
+
+Report:
+
+- Initial branch.
+- Final branch.
+- Initial HEAD.
+- Final HEAD.
+- Initial working-tree status.
+- Final working-tree status.
+- Authorized implementation changes.
+- Unexpected differences.
+- Historical migration fingerprint comparison.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 141. PROGRAM PROGRESS
+
+If all mandatory requirements pass, report:
+
+| Metric | Status |
+|---|---|
+| Completed Prompts | 9/40 |
+| Remaining Prompts | 31/40 |
+| Cumulative Progress | 22.5% |
+| Completed Stages | 2/10 |
+| Remaining Stages | 8/10 |
+| Stage 01 | COMPLETE |
+| Stage 02 | COMPLETE WITHIN VERIFIED LOCAL SCOPE |
+| Stage 03 | READY |
+| Next Prompt | 10/40 |
+| Fresh Installation | VERIFIED |
+| Supported Existing Database Upgrades | VERIFIED |
+| Unsupported Migration History Protection | VERIFIED |
+| Production Migration Readiness | NOT APPROVED |
+
+If any mandatory requirement fails, preserve the last confirmed progress.
+
+---
+
+## 142. FINAL READINESS DECISION
+
+If all mandatory Prompt 09 and Stage 02 requirements pass, conclude with:
+
+`PROMPT 09/40 — COMPLETE`
+
+`STAGE 02/10 — MIGRATION INTEGRITY & UPGRADE SAFETY — COMPLETE WITHIN VERIFIED LOCAL SCOPE`
+
+`FRESH DATABASE MIGRATION VERIFICATION — PASS`
+
+`SUPPORTED HISTORICAL DATABASE UPGRADE VERIFICATION — PASS`
+
+`MIGRATION SAFETY HARDENING — VERIFIED`
+
+If historical fingerprint provenance remains unresolved, additionally include:
+
+`HISTORICAL MIGRATION FINGERPRINT — PROVENANCE UNRESOLVED`
+
+`AFFECTED HISTORICAL DATABASE UPGRADE — NOT APPROVED`
+
+Also include:
+
+`PRODUCTION DATABASE MIGRATION READINESS — NOT APPROVED`
+
+The final readiness statements must be:
+
+`READY FOR STAGE 03 — DATABASE ROLES & PRIVILEGES`
+
+`READY FOR PROMPT 10/40 — DATABASE ROLE ARCHITECTURE`
+
+If mandatory requirements fail, conclude with:
+
+`STAGE 02 — NOT COMPLETE`
+
+`NOT READY FOR PROMPT 10/40`
+
+followed by exact blockers, supporting evidence and required recovery actions.
+
+Do not begin Prompt 10 automatically.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Prompt 09 now.
+
+Read the actual persistent completion evidence from Prompts 05, 06, 07 and 08.
+
+Consolidate every confirmed migration implementation defect and its acceptance criteria.
+
+Implement targeted migration safety hardening supported by actual evidence.
+
+Preserve canonical migration ordering, historical migration identities, existing legitimate aliases and documented SQL-owned schema exceptions.
+
+Strengthen migration journal validation, migration identity validation, unsupported history detection, ledger consistency, transaction safety, advisory locking, connection cleanup, failure diagnostics and retry behavior where actual findings establish the need.
+
+Unsupported historical migration states must fail safely before pending migrations execute.
+
+Do not silently accept unknown migration fingerprints.
+
+Do not fabricate historical aliases.
+
+Do not create migration 0034 merely to fill a numbering gap.
+
+Do not delete or modify the unidentified historical ledger entry.
+
+Do not rewrite applied historical migration SQL.
+
+Use forward-only corrective migrations only where actual evidence establishes their necessity.
+
+Do not upgrade the affected historical development database.
+
+Reverify the complete canonical migration chain against a new clean disposable database.
+
+Reverify representative supported historical upgrades with synthetic data.
+
+Verify data preservation, schema equivalence, repeated execution, unsupported history rejection, rollback, ledger atomicity, retry behavior and actual concurrent migration safety.
+
+Execute meaningful focused migration regression tests.
+
+Execute the complete fresh Stage 02 quality pipeline, including Typecheck, Lint, API tests, Database Unit tests, Database Integration tests, Web tests, Build, OpenAPI verification and database integrity checks.
+
+Do not weaken safety guards or automated assertions.
+
+Do not conceal failed or skipped verification.
+
+Do not confuse historical uncertainty containment with complete provenance resolution.
+
+Do not treat local migration verification as production approval.
+
+Do not implement final database roles.
+
+Do not implement Claim Bridge integration.
+
+Do not modify unrelated RLS policies.
+
+Do not modify frontend or backend business behavior.
+
+Do not connect to production databases.
+
+Do not contact Supabase.
+
+Do not request production credentials.
+
+Do not expose secrets.
+
+Do not perform Git mutation.
+
+Do not deploy.
+
+Create the final Migration Safety Contract, Migration Operations Runbook, Future Migration Authoring Guide, compatibility documentation, updated findings and dependency ledgers, Prompt 09 completion report and Stage 02 completion report.
+
+Close Stage 02 only when every mandatory local implementation and verification requirement passes.
+
+Preserve explicit restrictions for any affected historical database whose compatibility remains unresolved.
+
+Prepare the complete handoff to Stage 03.
+
+Update cumulative progress to 22.5% only after successful completion.
+
+Return the required evidence-based final report.
+
+STOP AFTER PROMPT 09.
+
+DO NOT BEGIN PROMPT 10.
+
+DO NOT BEGIN STAGE 03 AUTOMATICALLY.
+
+DO NOT DECLARE THE ENTIRE DATABASE COMPLETE.
+
+DO NOT CLAIM PRODUCTION READINESS.

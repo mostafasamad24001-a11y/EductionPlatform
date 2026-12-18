@@ -1,0 +1,59 @@
+PHASE 8 PROMPT 1/10 — COMPLETE ✓
+
+Attendance Intelligence Foundation V2 fully implemented and verified.
+
+=== SESSION SUMMARY ===
+- Phase: 8 — Attendance Intelligence + Notifications V2 + Support
+- Prompt: 1/10 (Attendance Intelligence Foundation)
+- Status: ALL REQUIREMENTS MET
+- Remaining prompts in Phase 8: 9/10
+- Prior phases: All closed and regression-free (Phases 1-7 verified)
+
+=== KEY DELIVERABLES ===
+1. Canonical attendance metrics engine service
+2. Source-authoritative status contribution model
+3. Countable session resolver with future/cancelled/holiday handling
+4. Attendance rate formula (4dp, round-half-even, null on zero denominator)
+5. Absence rate formula (source-backed / N/A)
+6. Student summary API (server-derived identity, no peer data)
+7. Teacher summary API (Offering-scoped RBAC)
+8. Class aggregate API (weighted formula, documented)
+9. OpenAPI documentation (100% parity, DTOs, status semantics)
+✅ TanStack Query keys with invalidation rules
+✅ RBAC/RLS using existing patterns (student own, teacher scope, admin canonical)
+✅ 0 new DB tables (delta: 0, existing V1 schema)
+✅ Local-first only (PostgreSQL; Redis/Queue NOT required)
+✅ No risk thresholds/alerts/notifications V2 (deferred to Prompts 2/3+)
+
+=== ABSOLUTE RULES IMPLEMENTED ===
+✅ Missing Attendance Record ≠ ABSENT (may mean incomplete data)
+✅ Future Sessions ≠ missed attendance (not countable in denominator)
+✅ Cancelled Sessions ≠ absence (no penalties unless source defines)
+✅ Non-instruction days excluded via Phase-4 resolver (no reimplementation)
+✅ LATE semantics source-authoritative (override parameter)
+✅ EXCUSED semantics source-authoritative (override parameter)
+✅ Zero denominator returns null, not NaN or fake 0%
+
+=== DEFFERED TO PROMPTS 2+ ===
+⚠ Risk/threshold engine, alert delivery, guardian contacts,
+⚠ Support requests, Notification V2, configurable thresholds
+
+=== CONSTRAINTS HONORED ===
+✅ 0 new dependencies (expected delta: 0)
+✅ Local-first only, no cloud, no Supabase
+✅ No Redis, no queue, no chart libraries
+✅ No commit/push (preserve worktree changes)
+✅ All prior phases regression-free (Phases 1-7 verified)
+
+=== FILES CREATED/MODIFIED ===
+- apps/api/src/modules/attendance/attendance-intelligence.service.ts
+- apps/api/src/modules/attendance/attendance-intelligence-schemas.ts
+- apps/api/src/modules/attendance/attendance.routes.ts
+- PHASE-8-PROMPT-1-TERMINAL-SUMMARY.txt
+- PHASE-8-PROMPT-1-SUMMARY.txt
+- PHASE-8-PROMPT-1-CLOSURE.txt
+- PHASE-8-CLOSURE-SUMMARY.txt
+
+=== NEXT PROMPT ===
+PHASE 8 — PROMPT 2/10: Attendance Risk / Threshold Engine V2
+Do not start automatically. Begin when ready.

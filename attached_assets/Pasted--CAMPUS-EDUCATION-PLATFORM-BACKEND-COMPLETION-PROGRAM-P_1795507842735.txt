@@ -1,0 +1,2401 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 8 OF 11
+# CONTENT, FILES & STORAGE SECURITY
+
+You are now authorized to begin:
+
+# PHASE 8 — CONTENT, FILES & STORAGE SECURITY
+
+Campus already contains source-backed functionality for:
+
+- Learning Content
+- Content records
+- File metadata
+- File uploads
+- File downloads
+- External learning links
+- Assignment attachments
+- Submission attachments
+- Support attachments
+- Local storage
+- Supabase Storage integration
+- Resource-based file authorization
+
+The purpose of Phase 8 is NOT to replace the existing storage architecture.
+
+The purpose is to:
+
+# COMPLETE, HARDEN, SECURE, AND VERIFY THE EXISTING CONTENT AND FILE LIFECYCLE.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before modifying anything, read the ACTUAL Phase 7 result.
+
+Proceed only if it ended with:
+
+`READY FOR PHASE 8 — CONTENT, FILES & STORAGE SECURITY`
+
+If Phase 7 contains unresolved blockers:
+
+STOP.
+
+Do not bypass them.
+
+---
+
+# 2. PRIMARY OBJECTIVES
+
+Phase 8 must inspect and harden:
+
+1. Learning Content backend
+2. Content publication and visibility
+3. File metadata
+4. File ownership
+5. Resource-level file authorization
+6. Upload initiation
+7. Upload completion
+8. Download authorization
+9. Private storage
+10. Signed URLs
+11. File validation
+12. Storage object keys
+13. Attachment relationships
+14. Local storage provider
+15. Supabase Storage provider
+16. Provider configuration
+17. File deletion
+18. Orphan handling
+19. Failure recovery
+20. Upload/download limits
+21. Storage observability
+22. Security regression tests
+
+---
+
+# 3. ARCHITECTURAL PRINCIPLE
+
+The most important security principle of this phase is:
+
+# KNOWING A FILE ID, STORAGE OBJECT KEY, OR FILE PATH MUST NEVER GRANT ACCESS.
+
+File access must derive from authorization to the owning resource.
+
+Storage is a persistence mechanism.
+
+Storage is NOT the authorization authority.
+
+---
+
+# 4. DATABASE BOUNDARY
+
+The dedicated Database phase comes later.
+
+Do NOT:
+
+- create migrations
+- edit migrations
+- add file tables
+- add attachment tables
+- change schema
+- add metadata columns
+- add indexes
+- alter constraints
+- modify RLS policies
+- change database roles
+
+If a complete solution requires additional persistence or database constraints:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Implement only the safe backend portion supported by the existing model.
+
+---
+
+# 5. SAFE LOCAL TEST ENVIRONMENT
+
+Use the previously established isolated local PostgreSQL environment.
+
+Before DB-backed tests, confirm the target is:
+
+- loopback-local
+- isolated
+- test-only
+- separate from development
+- separate from production
+
+Never use the remote database target from the default `.env`.
+
+Use local disposable storage directories or mock storage providers for file tests.
+
+Never access production files.
+
+---
+
+# 6. START WITH CURRENT ARCHITECTURE
+
+Before modifying code, inspect:
+
+- content routes
+- content services
+- file routes
+- file metadata models
+- attachment relationships
+- storage interfaces
+- local storage adapter
+- Supabase Storage adapter
+- upload initialization
+- upload finalization
+- download authorization
+- signed URL generation
+- cleanup services
+- storage configuration
+- shared schemas
+- frontend consumers
+- existing tests
+
+Do not assume the previous discovery report is still exact.
+
+---
+
+# 7. FILE LIFECYCLE MAP
+
+Map the actual current lifecycle:
+
+Authorized resource
+
+→ Upload request
+
+→ Validation
+
+→ File metadata
+
+→ Storage object key
+
+→ Upload
+
+→ Completion/verification
+
+→ Attachment association
+
+→ Authorized download
+
+→ Removal/deletion
+
+→ Cleanup
+
+Determine which steps already exist and which are partial.
+
+Do not introduce unsupported lifecycle states.
+
+---
+
+# 8. FILE OWNERSHIP MAP
+
+Determine how files relate to their owning resources.
+
+Potential relationships may include:
+
+- Learning Content
+- Assignment
+- Assignment Submission
+- Support Case
+- Support Reply
+- Profile
+- Institution branding
+
+Use actual repository relationships.
+
+Do not invent attachment domains.
+
+---
+
+# 9. CANONICAL FILE AUTHORIZATION
+
+Identify the current canonical authorization path.
+
+A correct authorization decision may depend on:
+
+- authenticated user
+- institution membership
+- capability
+- resource type
+- resource ID
+- resource visibility
+- student ownership
+- teacher assignment
+- attachment relationship
+
+Do not create a parallel authorization engine if one already exists.
+
+---
+
+# 10. PHASE 2 AND PHASE 7 INTEGRATION
+
+Preserve the previously hardened:
+
+- authentication
+- RBAC
+- tenant isolation
+- resource-level authorization
+- submission ownership
+- assessment privacy
+- Platform Admin boundary
+
+Storage access must not bypass these rules.
+
+---
+
+# LEARNING CONTENT
+
+# 11. CONTENT DOMAIN INVENTORY
+
+Inspect actual Learning Content implementation.
+
+Determine:
+
+- supported content types
+- content records
+- text content
+- files
+- external links
+- offering/subject relationships
+- publication lifecycle
+- visibility
+- ordering
+- creation/update/removal
+- permissions
+
+Use actual source-backed fields.
+
+---
+
+# 12. CONTENT SOURCE OF TRUTH
+
+Learning Content metadata must remain canonical in the existing backend.
+
+Do not create a separate duplicated file catalog unless current architecture already supports one.
+
+A storage object alone must not be treated as published educational content.
+
+---
+
+# 13. CONTENT CREATION
+
+Verify content creation requires the correct:
+
+- institution context
+- capability
+- subject/offering relationship
+- teaching scope
+
+Do not allow arbitrary users to publish content into unrelated Offerings.
+
+---
+
+# 14. CONTENT UPDATE
+
+Verify updates cannot:
+
+- move content to another tenant
+- change ownership improperly
+- associate unauthorized files
+- bypass publication rules
+- modify protected server-owned fields
+
+Use validated allow-listed DTOs.
+
+---
+
+# 15. CONTENT VISIBILITY
+
+Inspect actual draft/published/archived behavior.
+
+Students should only receive content permitted by the current product policy.
+
+Do not fetch protected content and rely on frontend hiding.
+
+---
+
+# 16. STUDENT CONTENT ACCESS
+
+Verify that Students can access only Learning Content within their authorized academic context.
+
+Examples:
+
+- enrolled Offering
+- institution-wide published resource, if supported
+- explicitly authorized academic resource
+
+Do not assume institution membership grants access to all private content.
+
+---
+
+# 17. TEACHER CONTENT ACCESS
+
+Teacher access must follow:
+
+- capabilities
+- Teaching Assignments
+- resource relationships
+
+A Teacher role alone must not authorize every content record in the institution.
+
+---
+
+# 18. ADMIN CONTENT ACCESS
+
+Tenant Admin access should follow canonical capability and institution scope.
+
+Do not introduce an unrestricted global content administrator.
+
+---
+
+# 19. PLATFORM ADMIN BOUNDARY
+
+Preserve:
+
+`Platform Admin does not automatically receive tenant academic access.`
+
+This applies equally to:
+
+- content records
+- educational files
+- private attachments
+- student submissions
+
+---
+
+# 20. CONTENT REMOVAL
+
+Inspect actual remove/archive/delete behavior.
+
+Do not delete historical or shared file objects incorrectly when removing a content record.
+
+Respect existing attachment ownership and lifecycle rules.
+
+---
+
+# 21. CONTENT ORDERING
+
+If content supports ordering:
+
+validate ordering values and scope.
+
+Do not invent a new content hierarchy or drag-and-drop backend.
+
+---
+
+# EXTERNAL LEARNING LINKS
+
+# 22. EXTERNAL URL VALIDATION
+
+If Learning Content supports external links:
+
+validate URLs according to actual product requirements.
+
+Reject dangerous or unsupported schemes.
+
+Do not accept arbitrary:
+
+- javascript URLs
+- executable data URLs
+- malformed URLs
+
+where the intended product accepts ordinary web links.
+
+---
+
+# 23. SSRF BOUNDARY
+
+Determine whether the backend merely stores external links or actively fetches them.
+
+If it only stores links:
+
+do not introduce remote fetching.
+
+If it actively fetches user-provided URLs:
+
+review SSRF protections, redirects, protocol restrictions, response limits and network boundaries.
+
+Do not introduce link-preview infrastructure unless approved.
+
+---
+
+# 24. EXTERNAL CONTENT PRIVACY
+
+An external URL must not automatically receive:
+
+- access tokens
+- authentication cookies
+- private institution information
+- signed file credentials
+
+Verify any backend-generated redirects or proxy behavior.
+
+---
+
+# FILE METADATA
+
+# 25. FILE METADATA INVENTORY
+
+Inspect the actual file metadata model.
+
+Potential fields may include:
+
+- file ID
+- tenant ID
+- storage provider
+- object key
+- filename
+- MIME type
+- size
+- creator
+- upload status
+- timestamps
+- checksum
+
+Use only fields that actually exist.
+
+---
+
+# 26. CANONICAL METADATA
+
+Determine which metadata is authoritative.
+
+Do not blindly trust client declarations for:
+
+- size
+- MIME type
+- upload completion
+- ownership
+- storage object key
+
+Where storage provider verification is available, use it appropriately.
+
+---
+
+# 27. SERVER-CONTROLLED FIELDS
+
+Clients must not arbitrarily control:
+
+- institution ID
+- owner ID
+- storage provider
+- internal object key
+- privileged upload state
+- completion status
+- server-generated timestamps
+
+Follow existing architecture.
+
+---
+
+# 28. FILE ID VS STORAGE KEY
+
+Distinguish between:
+
+### Application file ID
+
+The identifier used by application resources.
+
+### Storage object key
+
+The provider's internal object identifier.
+
+Do not treat these as interchangeable authorization mechanisms.
+
+---
+
+# 29. PRIVATE METADATA
+
+Inspect file DTOs.
+
+Do not expose unnecessary internal information such as:
+
+- private bucket names
+- storage filesystem paths
+- provider credentials
+- internal signed request parameters
+- unrelated attachment relationships
+
+Preserve fields required by legitimate frontend consumers.
+
+---
+
+# UPLOAD SECURITY
+
+# 30. UPLOAD ARCHITECTURE
+
+Identify the current upload strategy.
+
+Possible models include:
+
+- direct multipart upload through Fastify
+- signed upload URL
+- direct-to-provider upload
+- initiation and completion endpoints
+
+Use the existing model.
+
+Do not create a second upload architecture unnecessarily.
+
+---
+
+# 31. UPLOAD AUTHORIZATION
+
+Authorize upload initiation before granting storage access.
+
+Verify the caller has permission to upload for the intended resource/context.
+
+Do not issue unrestricted upload credentials to authenticated users.
+
+---
+
+# 32. UPLOAD INTENT
+
+If the repository has an upload-intent or pending-file concept:
+
+verify it binds the upload to:
+
+- authenticated user
+- tenant
+- intended file
+- allowed destination
+- expected resource context where applicable
+
+Do not invent persistent upload-intent tables if they do not exist.
+
+---
+
+# 33. UPLOAD OWNERSHIP
+
+The authenticated identity and canonical tenant context must determine ownership where appropriate.
+
+A user must not initialize an upload on behalf of another user by modifying client input.
+
+---
+
+# 34. FILE SIZE LIMITS
+
+Inspect actual configured upload limits.
+
+Verify enforcement across relevant boundaries:
+
+- API request body
+- multipart parsing
+- upload initialization
+- provider upload
+- upload completion
+- stored object metadata
+
+Do not arbitrarily increase or decrease existing product limits.
+
+---
+
+# 35. DECLARED SIZE VS ACTUAL SIZE
+
+Where the architecture supports provider metadata verification:
+
+ensure actual uploaded size matches permitted limits.
+
+Do not rely solely on a client-provided size.
+
+If the provider cannot verify this with the current implementation, document the limitation honestly.
+
+---
+
+# 36. MIME TYPE VALIDATION
+
+Inspect existing supported MIME policies.
+
+Ensure MIME type validation is appropriate to the intended attachment/resource domain.
+
+Do not assume every type is permitted.
+
+Do not silently reject legitimate educational formats without product evidence.
+
+---
+
+# 37. CLIENT MIME IS NOT TRUSTED CONTENT
+
+A client-supplied MIME type is not proof of actual file contents.
+
+Where practical and compatible with the existing architecture:
+
+verify file signatures or actual content type for high-risk formats.
+
+Do not claim comprehensive malware detection merely because MIME validation exists.
+
+---
+
+# 38. FILE EXTENSION VALIDATION
+
+Inspect whether extension restrictions exist.
+
+Extension and MIME checks should be consistent where applicable.
+
+Do not rely on filename extension alone as proof of safety.
+
+---
+
+# 39. EXECUTABLE CONTENT
+
+Ensure unsupported executable or active-content file types are handled safely.
+
+Use existing content policy.
+
+Do not introduce broad unsupported file-format restrictions arbitrarily.
+
+---
+
+# 40. SVG / HTML / ACTIVE CONTENT
+
+If SVG, HTML or other active-content formats are allowed:
+
+review how they are served.
+
+Prevent uploaded active content from executing in the Campus application origin with access to authenticated application context.
+
+Use safe content disposition, isolated storage origins or the existing safe rendering strategy where appropriate.
+
+---
+
+# 41. FILE NAME VALIDATION
+
+User-facing filenames should be sanitized appropriately.
+
+Handle:
+
+- path separators
+- control characters
+- null bytes
+- excessive length
+- unusual Unicode
+- unsafe header characters
+
+Preserve legitimate Arabic and English filenames.
+
+---
+
+# 42. FILE NAME VS OBJECT KEY
+
+Do not derive trusted filesystem destinations directly from arbitrary filenames.
+
+Use canonical server-generated object keys where current architecture supports them.
+
+User-facing filenames may remain metadata.
+
+---
+
+# 43. PATH TRAVERSAL
+
+Audit local filesystem handling.
+
+Prevent file operations from escaping the configured storage root.
+
+Review:
+
+- relative traversal segments
+- absolute paths
+- encoded separators
+- path normalization
+- symbolic link behavior where relevant
+
+Use canonical path-containment checks.
+
+---
+
+# 44. OBJECT KEY GENERATION
+
+Inspect object key generation.
+
+Ensure generated keys are:
+
+- collision-resistant
+- safe for the provider
+- not controlled arbitrarily by clients
+- tenant-aware where current architecture requires it
+
+Do not redesign all existing object keys.
+
+---
+
+# 45. OBJECT KEY COLLISIONS
+
+Verify one upload cannot overwrite another user's existing private file through a predictable or reused object key.
+
+Use existing uniqueness or server-generated identifiers.
+
+If stronger persistence constraints are required:
+
+record Database dependency.
+
+---
+
+# 46. UPLOAD COMPLETION
+
+If upload finalization exists:
+
+verify the endpoint confirms the correct:
+
+- upload owner
+- tenant
+- file record
+- object key
+- actual object existence
+- expected upload state
+
+Do not mark a file complete based only on a client declaration.
+
+---
+
+# 47. COMPLETION REPLAY
+
+Repeated completion requests must not:
+
+- create duplicate file metadata
+- attach the same object incorrectly
+- reset ownership
+- bypass validation
+
+Use current domain-specific idempotency semantics.
+
+---
+
+# 48. INCOMPLETE UPLOADS
+
+Inspect how incomplete uploads are represented.
+
+Determine whether they can be:
+
+- listed
+- downloaded
+- attached
+- finalized
+
+Do not expose incomplete/unverified files as ordinary ready content.
+
+---
+
+# 49. ABANDONED UPLOADS
+
+Determine what happens when a client initializes an upload but never completes it.
+
+Use current persisted state and cleanup architecture where available.
+
+If safe durable cleanup requires additional metadata:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`.
+
+---
+
+# 50. UPLOAD FAILURE
+
+Ensure provider/upload failure does not leave a file falsely reported as successfully uploaded.
+
+Return safe errors using Phase 1 error contracts.
+
+---
+
+# DOWNLOAD SECURITY
+
+# 51. DOWNLOAD FLOW
+
+Map the actual download path:
+
+Authenticated request
+
+→ Resolve file metadata
+
+→ Resolve owning resource
+
+→ Verify tenant
+
+→ Verify capability and resource scope
+
+→ Generate authorized download response
+
+Do not bypass resource resolution.
+
+---
+
+# 52. DIRECT FILE ID ACCESS
+
+A valid file ID alone must never be sufficient to access a private file.
+
+Add regression tests proving this.
+
+---
+
+# 53. DIRECT OBJECT KEY ACCESS
+
+An arbitrary client-provided storage object key must never authorize:
+
+- download
+- deletion
+- replacement
+- signing
+
+unless the backend first establishes the correct file/resource authorization.
+
+---
+
+# 54. CROSS-TENANT DOWNLOAD
+
+Verify a user from Institution A cannot download files owned by Institution B.
+
+Even if the exact file ID or object key is known.
+
+---
+
+# 55. CROSS-STUDENT DOWNLOAD
+
+Student A must not download private files belonging to Student B's:
+
+- assignment submission
+- support case
+- private academic records
+
+unless explicitly authorized by source-backed policy.
+
+---
+
+# 56. TEACHER DOWNLOAD SCOPE
+
+Teacher access to private educational attachments must remain within their authorized Teaching Assignment/resource scope.
+
+Teacher role alone is not sufficient.
+
+---
+
+# 57. UNPUBLISHED CONTENT FILES
+
+If an educational resource is draft/unpublished:
+
+Students must not bypass content visibility by requesting its file directly.
+
+The same publication policy must apply to metadata and download access.
+
+---
+
+# 58. FILE ASSOCIATION PRIVACY
+
+Authorization should resolve through the owning resource.
+
+Do not allow access merely because:
+
+- file exists
+- user is authenticated
+- user belongs to the same institution
+- user knows the attachment ID
+
+Apply actual resource policy.
+
+---
+
+# 59. DOWNLOAD ERROR PRIVACY
+
+Avoid revealing whether a private file belonging to another institution exists.
+
+Use canonical 403/404 behavior.
+
+Do not expose:
+
+- object keys
+- physical paths
+- provider responses
+- private metadata
+
+through error messages.
+
+---
+
+# 60. STREAMING
+
+If the API streams downloads:
+
+review memory usage.
+
+Avoid buffering an entire large file in process memory unnecessarily.
+
+Use existing streaming architecture where possible.
+
+Do not replace signed URL delivery with API streaming without reason.
+
+---
+
+# 61. CONTENT DISPOSITION
+
+Ensure download responses use safe filename handling and suitable content disposition.
+
+Prevent filename-based header injection.
+
+Preserve legitimate Unicode filenames.
+
+---
+
+# 62. CONTENT TYPE
+
+Ensure response content type is appropriate and does not blindly promote untrusted data into executable browser content.
+
+Use safe fallback behavior where necessary.
+
+---
+
+# 63. RANGE REQUESTS
+
+If the current provider/API supports partial downloads or Range requests:
+
+preserve authorized behavior.
+
+Do not implement a new media streaming subsystem.
+
+---
+
+# SIGNED URLS
+
+# 64. SIGNED URL INVENTORY
+
+Inspect the current signed URL architecture.
+
+Determine whether signed URLs are used for:
+
+- uploads
+- downloads
+- private file viewing
+
+Use actual implementation.
+
+---
+
+# 65. SIGNED URL AUTHORIZATION
+
+Generate signed URLs only AFTER establishing authorization to the specific file/resource.
+
+Never sign an arbitrary object key supplied by a client.
+
+---
+
+# 66. SIGNED URL EXPIRATION
+
+Inspect actual expiration configuration.
+
+Use bounded, reasonable expiration periods according to current product/provider requirements.
+
+Do not issue unnecessarily long-lived private links.
+
+---
+
+# 67. SIGNED URL SECURITY MODEL
+
+A signed URL may act as a temporary bearer credential.
+
+Recognize that authorization changes after issuance may not invalidate an already issued URL immediately.
+
+Do not claim instant revocation unless the provider architecture actually supports it.
+
+Document the actual exposure window.
+
+---
+
+# 68. SIGNED URL LOGGING
+
+Do not log full signed URLs.
+
+Their query parameters may contain authorization credentials.
+
+Redact or omit them.
+
+---
+
+# 69. SIGNED URL PERSISTENCE
+
+Do not store expired/temporary signed URLs as canonical permanent file locations.
+
+Store canonical object references and generate temporary access when needed.
+
+Preserve the current provider abstraction.
+
+---
+
+# 70. SIGNED UPLOAD URL SCOPE
+
+If signed upload URLs exist:
+
+ensure they authorize only the intended object operation.
+
+Avoid granting access to unrelated storage locations or general bucket credentials.
+
+---
+
+# STORAGE PROVIDERS
+
+# 71. STORAGE ABSTRACTION
+
+Inspect the current storage interface.
+
+Determine whether it provides operations such as:
+
+- upload
+- download
+- sign
+- inspect metadata
+- exists
+- delete
+
+Use actual interface methods.
+
+Do not create a parallel abstraction.
+
+---
+
+# 72. PROVIDER-NEUTRAL DOMAIN
+
+Content and academic domain services should not depend unnecessarily on concrete Supabase/local storage details.
+
+Keep vendor-specific behavior inside provider adapters where current architecture supports it.
+
+---
+
+# 73. LOCAL STORAGE PROVIDER
+
+Deeply review:
+
+- configured root
+- path construction
+- object key mapping
+- filesystem permissions
+- overwrite behavior
+- upload behavior
+- download behavior
+- deletion
+- error mapping
+
+Fix genuine security/correctness issues.
+
+---
+
+# 74. LOCAL STORAGE ROOT
+
+The storage root should come from validated configuration.
+
+Prevent accidental access to unrelated system directories.
+
+Do not expose absolute filesystem paths to clients.
+
+---
+
+# 75. LOCAL STORAGE EXPOSURE
+
+Inspect Fastify/static-file registration.
+
+Private files must not become publicly accessible through a generic static directory mount.
+
+Any direct static-serving behavior must match the actual intended access model.
+
+---
+
+# 76. SUPABASE STORAGE ADAPTER
+
+Inspect actual Supabase Storage provider implementation.
+
+Review:
+
+- client initialization
+- bucket selection
+- upload
+- download
+- signed URLs
+- object metadata
+- removal
+- error handling
+- credential handling
+
+Do not contact live Supabase during Phase 8.
+
+---
+
+# 77. PRIVATE BUCKET REQUIREMENT
+
+If production storage is intended to be private:
+
+the deployment configuration must preserve that privacy.
+
+Do not assume the live bucket is private merely because source code expects it.
+
+Record live bucket configuration verification as:
+
+`PROVIDER DEPENDENCY — PRODUCTION STORAGE NOT LIVE-VERIFIED`
+
+---
+
+# 78. SUPABASE SERVICE ROLE
+
+If the backend uses a Supabase service-role credential:
+
+remember that this may bypass storage access policies.
+
+Therefore application-level file authorization remains mandatory.
+
+Never expose the service-role credential to the web/native client.
+
+---
+
+# 79. PROVIDER CONFIGURATION
+
+Validate relevant provider configuration.
+
+Examples may include:
+
+- storage provider selection
+- local storage root
+- Supabase URL
+- private bucket name
+- server-side credentials
+- signed URL expiry
+- upload limits
+
+Use actual repository requirements.
+
+Do not expose secret values.
+
+---
+
+# 80. INVALID PROVIDER CONFIGURATION
+
+Unsupported or invalid storage configuration must not silently fall back to an unsafe public/local provider in production.
+
+Fail clearly according to current configuration architecture.
+
+---
+
+# 81. PROVIDER ERRORS
+
+Normalize storage failures into safe error categories.
+
+Potential cases:
+
+- object not found
+- upload rejected
+- provider unavailable
+- invalid credentials
+- timeout
+- unexpected provider error
+
+Do not return raw provider responses to clients.
+
+---
+
+# 82. PROVIDER TIMEOUTS
+
+Ensure provider calls do not hang indefinitely.
+
+Use existing client timeout/cancellation architecture where supported.
+
+Do not add uncontrolled retries.
+
+---
+
+# 83. STORAGE RETRY SAFETY
+
+A repeated storage operation may not always be harmless.
+
+Review retry behavior for:
+
+- upload
+- completion
+- delete
+
+Do not retry mutations blindly after ambiguous failures.
+
+---
+
+# 84. NO PROVIDER MIGRATION
+
+Do not migrate existing files between:
+
+- local storage
+- Supabase Storage
+- Cloudflare R2
+- Amazon S3
+
+Phase 8 is provider hardening, not infrastructure migration.
+
+---
+
+# ATTACHMENT RELATIONSHIPS
+
+# 85. ASSIGNMENT ATTACHMENTS
+
+Verify assignment attachments follow:
+
+- assignment ownership
+- offering scope
+- publication state
+- tenant authorization
+
+Do not expose draft assignment files through direct download.
+
+---
+
+# 86. SUBMISSION ATTACHMENTS
+
+Verify a Student can attach only files they are authorized to use.
+
+Do not allow attaching another Student's file by supplying its ID.
+
+Teachers must access submission attachments only within authorized scope.
+
+---
+
+# 87. SUPPORT ATTACHMENTS
+
+Verify support files follow actual case/reply visibility.
+
+A private attachment belonging to an internal staff note must not become visible to the requester.
+
+Full support domain hardening remains Phase 9.
+
+---
+
+# 88. INSTITUTION BRANDING FILES
+
+If institution logos or branding assets use file storage:
+
+distinguish intentionally public branding assets from private academic files.
+
+Do not make every storage object public to accommodate logos.
+
+---
+
+# 89. PROFILE FILES
+
+If user profile images exist:
+
+follow their actual visibility policy.
+
+Do not invent public profile media behavior.
+
+---
+
+# 90. ATTACHMENT ASSOCIATION
+
+When attaching an existing file to another resource, verify:
+
+- file exists
+- upload is complete
+- caller is authorized to use it
+- destination resource is authorized
+- same tenant
+- relationship is permitted
+
+Use existing data model.
+
+---
+
+# 91. CROSS-DOMAIN FILE REUSE
+
+Determine whether one file can legitimately attach to multiple resources.
+
+Do not assume single ownership if current model supports sharing.
+
+Do not assume unlimited reuse either.
+
+---
+
+# 92. ATTACHMENT DUPLICATES
+
+Ensure duplicate attachment requests do not create unintended duplicate logical associations where existing product semantics forbid them.
+
+---
+
+# 93. ATTACHMENT REMOVAL
+
+Removing an attachment association must not automatically destroy the underlying storage object if it remains referenced elsewhere.
+
+Inspect current ownership/reference model.
+
+---
+
+# FILE DELETION AND CLEANUP
+
+# 94. DELETE AUTHORIZATION
+
+File deletion requires appropriate authorization to the file and owning resource.
+
+Do not allow deletion by:
+
+- arbitrary file ID
+- arbitrary object key
+- institution membership alone
+
+---
+
+# 95. REFERENCED FILES
+
+Determine whether the file is still referenced by:
+
+- content
+- assignments
+- submissions
+- support
+- other resources
+
+Avoid removing live objects that are still required.
+
+---
+
+# 96. METADATA VS STORAGE DELETION
+
+Review operation ordering between:
+
+- database metadata changes
+- physical object deletion
+
+These systems may not share one transaction.
+
+Do not claim atomicity across PostgreSQL and external storage unless it actually exists.
+
+---
+
+# 97. PARTIAL FAILURE
+
+Review failure scenarios such as:
+
+- metadata created, upload failed
+- upload succeeded, finalization failed
+- object deletion succeeded, DB update failed
+- metadata deletion succeeded, object deletion failed
+
+Implement safe handling supported by the current model.
+
+Record unresolved durability needs for Database Phase.
+
+---
+
+# 98. ORPHAN OBJECTS
+
+Identify whether objects can exist without valid database references.
+
+Determine current cleanup capability.
+
+Do not run destructive bulk cleanup against actual existing user files.
+
+---
+
+# 99. ORPHAN METADATA
+
+Identify file records referencing missing objects.
+
+Ensure downloads fail safely.
+
+Do not return successful download responses for missing files.
+
+---
+
+# 100. CLEANUP SAFETY
+
+Any cleanup logic must be:
+
+- tenant-aware where applicable
+- bounded
+- reference-aware
+- safe against active uploads
+- safe against concurrent attachment creation
+
+Do not add broad automatic deletion if safety cannot be established.
+
+---
+
+# 101. DRY-RUN CLEANUP
+
+If existing cleanup infrastructure supports dry-run/report mode:
+
+preserve and test it.
+
+Do not create a new destructive admin cleanup endpoint unnecessarily.
+
+---
+
+# 102. BACKGROUND JOB INTEGRATION
+
+Phase 3 introduced/hardened background execution.
+
+If file cleanup already has source-backed job concepts:
+
+inspect whether it should integrate with the existing worker architecture.
+
+Do not introduce a second scheduler solely for files.
+
+If persistent cleanup jobs require schema changes:
+
+record Database dependency.
+
+---
+
+# 103. FILE RETENTION
+
+Do not invent retention periods.
+
+Inspect actual retention policies if present.
+
+Future retention decisions belong to the Database/Product phase where appropriate.
+
+---
+
+# SECURITY AND OPERATIONAL HARDENING
+
+# 104. UPLOAD ABUSE
+
+Review current protections against:
+
+- excessively large uploads
+- too many upload attempts
+- unbounded temporary file creation
+- repeated upload initialization
+
+Use existing rate-limit and request-limit architecture.
+
+Do not invent a storage quota system if none exists.
+
+---
+
+# 105. TENANT STORAGE QUOTAS
+
+If quotas are already source-backed:
+
+verify enforcement and correctness.
+
+If not:
+
+record as a product expansion or Database dependency where relevant.
+
+Do not simulate quota enforcement.
+
+---
+
+# 106. MALWARE SCANNING
+
+Determine whether actual malware scanning exists.
+
+If it does not:
+
+do not claim that file validation provides antivirus protection.
+
+Do not introduce a fake scanning adapter.
+
+If required for future production security, document:
+
+`INFRASTRUCTURE SECURITY DEPENDENCY`
+
+---
+
+# 107. ARCHIVE FILES
+
+If ZIP or other archive uploads are supported:
+
+do not automatically extract them.
+
+If extraction already exists:
+
+review archive traversal and decompression-size protection.
+
+---
+
+# 108. FILE LOGGING
+
+Log useful operational information such as:
+
+- application file ID
+- provider
+- operation
+- success/failure category
+- request ID
+
+Avoid logging:
+
+- full file contents
+- private filenames unnecessarily
+- signed URLs
+- credentials
+- absolute filesystem paths
+
+---
+
+# 109. AUDIT LOG
+
+Preserve source-backed audit behavior for important file/content mutations.
+
+Do not include entire file content or secret provider metadata in audit events.
+
+Full Audit hardening remains Phase 9.
+
+---
+
+# 110. API CONTRACTS
+
+Use Phase 1 standards for:
+
+- request validation
+- response contracts
+- error envelopes
+- pagination
+- filtering
+- OpenAPI
+
+File streams and redirects may retain appropriate specialized responses.
+
+Do not wrap binary responses in JSON.
+
+---
+
+# 111. OPENAPI
+
+Update documentation for touched routes.
+
+Ensure the documented contract accurately represents:
+
+- multipart uploads
+- upload initiation/completion
+- download responses
+- signed URLs
+- required authentication
+- validation limits
+
+Only document actual supported operations.
+
+---
+
+# 112. FRONTEND COMPATIBILITY
+
+Inspect existing frontend file/content consumers.
+
+Preserve legitimate:
+
+- upload initiation
+- upload progress flows
+- completion calls
+- download links
+- preview behavior
+- attachment association
+
+Do not redesign the frontend.
+
+Only make minimal coordinated contract changes if necessary to fix genuine security/correctness issues.
+
+---
+
+# 113. NATIVE COMPATIBILITY
+
+Campus uses a shared web/native application architecture.
+
+Do not introduce a second native file API.
+
+Preserve existing API compatibility for legitimate native upload/download workflows.
+
+Physical-device behavior remains a later verification task.
+
+---
+
+# 114. PERFORMANCE
+
+Review obvious issues:
+
+- loading entire files into memory
+- unbounded metadata lists
+- repeated storage lookups
+- excessive signed URL generation
+- N+1 attachment queries
+
+Fix straightforward backend issues.
+
+Record index/schema requirements for Database Phase.
+
+---
+
+# 115. PRODUCT EXPANSIONS
+
+Do NOT automatically build:
+
+- standalone cloud-drive product
+- global File Manager
+- folder hierarchy
+- collaborative document editing
+- document conversion service
+- OCR pipeline
+- video transcoding
+- virus-scanning infrastructure
+- offline content synchronization
+- new external storage provider
+
+unless already source-backed and explicitly within scope.
+
+---
+
+# TESTING REQUIREMENTS
+
+# 116. TEST STRATEGY
+
+Add meaningful tests for actual changed behavior.
+
+Prioritize:
+
+- resource authorization
+- tenant isolation
+- upload validation
+- upload ownership
+- download authorization
+- signed URL security
+- attachment relationships
+- storage failure handling
+- file deletion safety
+
+Use local/mocked storage only.
+
+---
+
+# 117. UPLOAD TEST MATRIX
+
+Test representative source-backed cases:
+
+- authorized upload
+- unauthenticated request
+- unauthorized resource
+- wrong tenant
+- invalid filename
+- unsupported type
+- excessive size
+- protected field manipulation
+
+Use actual upload architecture.
+
+---
+
+# 118. UPLOAD COMPLETION TESTS
+
+Where completion exists, test:
+
+- successful completion
+- nonexistent storage object
+- incorrect owner
+- wrong tenant
+- invalid upload state
+- duplicate completion
+- size/metadata mismatch where supported
+
+---
+
+# 119. FILE DOWNLOAD TEST MATRIX
+
+Test:
+
+- authorized download
+- missing authentication
+- unauthorized file ID
+- unauthorized object key
+- cross-tenant access
+- cross-student access
+- unauthorized Teacher
+- unpublished content attachment
+- missing storage object
+
+---
+
+# 120. PLATFORM ADMIN TEST
+
+Verify Platform Admin cannot automatically download private tenant academic files without legitimate tenant/resource authorization.
+
+---
+
+# 121. ATTACHMENT TEST MATRIX
+
+Test representative cases:
+
+- valid file association
+- file from another tenant
+- another Student's private file
+- incomplete upload
+- unauthorized destination resource
+- duplicate association
+- removal while another reference exists, if supported
+
+---
+
+# 122. LOCAL STORAGE SECURITY TESTS
+
+Test safe rejection of invalid storage paths and attempts to escape the configured storage root.
+
+Use temporary test directories.
+
+Never target actual system or production files.
+
+---
+
+# 123. SIGNED URL TESTS
+
+Where signed URLs exist, test:
+
+- authorization occurs before signing
+- arbitrary object keys are rejected
+- expected expiration
+- correct provider operation
+- correct object scope
+
+Do not contact real providers.
+
+---
+
+# 124. STORAGE PROVIDER CONTRACT TESTS
+
+Use deterministic fake/mock providers.
+
+Verify:
+
+- upload success
+- upload failure
+- object missing
+- signing success
+- signing failure
+- deletion failure
+- safe error mapping
+
+Do not fake successful behavior for unsupported operations.
+
+---
+
+# 125. DELETION SAFETY TESTS
+
+Where deletion exists, test:
+
+- authorized deletion
+- unauthorized deletion
+- referenced object protection
+- repeated deletion
+- provider failure
+
+Use isolated test objects.
+
+---
+
+# 126. PARTIAL FAILURE TESTS
+
+Test representative inconsistent-state scenarios supported by the current model.
+
+Do not claim distributed transaction guarantees.
+
+---
+
+# 127. FRONTEND REGRESSION TESTS
+
+If shared file/content contracts change:
+
+run relevant frontend tests.
+
+The previously closed frontend must remain compatible.
+
+---
+
+# 128. TARGETED TESTS FIRST
+
+During development, run focused tests for:
+
+- Content
+- Files
+- Storage
+- Attachments
+- Authorization
+
+Then run the full repository suite.
+
+---
+
+# FINAL QUALITY GATES
+
+# 129. TYPECHECK
+
+After the final source change, run:
+
+`corepack pnpm run typecheck`
+
+or the current canonical equivalent.
+
+Must PASS.
+
+---
+
+# 130. LINT
+
+Run the canonical lint command.
+
+Must PASS.
+
+Do not suppress legitimate errors.
+
+---
+
+# 131. FULL REPOSITORY TEST SUITE
+
+Run the complete canonical repository test workflow against the verified isolated local PostgreSQL environment.
+
+Use local/mock storage.
+
+Do not reuse previous phase results.
+
+Report actual:
+
+- test files
+- tests
+- passed
+- failed
+- skipped
+
+---
+
+# 132. BUILD
+
+Run the canonical supported local/development build.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 133. OPENAPI
+
+Run existing OpenAPI contract verification.
+
+Touched Content/File/Storage routes must be accurately represented.
+
+---
+
+# 134. DB CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current equivalent.
+
+Carry forward known migration warnings concerning:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+Do not modify migrations.
+
+---
+
+# 135. DATABASE SAFETY
+
+Confirm all database-backed tests used isolated loopback-local databases.
+
+No remote database access.
+
+No production data changes.
+
+No schema changes.
+
+No migration edits.
+
+---
+
+# 136. PROVIDER SAFETY
+
+Do NOT contact:
+
+- production Supabase Storage
+- production Supabase Auth
+- external production providers
+
+Do not upload, download or delete real user files.
+
+---
+
+# 137. GIT SAFETY
+
+Unless explicitly authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Read-only Git inspection is allowed.
+
+Source changes may remain in the working tree.
+
+---
+
+# 138. NO DEPLOYMENT
+
+Do not deploy.
+
+Do not modify production infrastructure or provider configuration.
+
+---
+
+# 139. DATABASE PHASE HANDOFF
+
+Record actual database-dependent requirements such as:
+
+- file metadata constraints
+- attachment uniqueness
+- reference integrity
+- cleanup job persistence
+- retention metadata
+- storage-related indexes
+- RLS requirements
+- upload-state persistence
+
+Do not implement them.
+
+---
+
+# 140. PROVIDER PHASE HANDOFF
+
+Record actual production verification requirements such as:
+
+- private bucket configuration
+- service-role permissions
+- storage credentials
+- production upload limits
+- provider signed URL behavior
+- malware-scanning infrastructure if required
+
+Do not configure them now.
+
+---
+
+# 141. PHASE 9 BOUNDARY
+
+Do not begin full:
+
+- Announcements hardening
+- Notifications domain consolidation
+- Support lifecycle hardening
+- Audit Log hardening
+
+These belong to:
+
+`PHASE 9 — COMMUNICATIONS, SUPPORT & AUDIT HARDENING`
+
+Phase 8 may secure their attachment relationships only.
+
+---
+
+# 142. PHASE 8 SUCCESS CRITERIA
+
+Phase 8 may be marked COMPLETE only if:
+
+1. Existing Learning Content architecture was reviewed.
+2. Content visibility is server-enforced.
+3. File access derives from owning-resource authorization.
+4. File ID alone does not grant access.
+5. Storage object key alone does not grant access.
+6. Cross-tenant file access is denied.
+7. Cross-student private file access is denied.
+8. Teacher file access is properly scoped.
+9. Platform Admin academic isolation remains intact.
+10. Upload initiation is appropriately authorized.
+11. Upload completion is verified where supported.
+12. File size/type validation is appropriate to the current architecture.
+13. Local path traversal protections are verified.
+14. Signed URLs are issued only after authorization.
+15. Signed URL expiration behavior is understood.
+16. Provider credentials remain private.
+17. Local and Supabase provider abstractions are preserved and hardened where necessary.
+18. Attachment associations enforce ownership and tenant consistency.
+19. Deletion protects existing authorized references.
+20. Partial failure and orphan behavior are understood.
+21. No unsafe automatic cleanup was introduced.
+22. No fake malware protection or unsupported product feature was introduced.
+23. No database schema/migration changes occurred.
+24. Meaningful storage/security regression tests pass.
+25. Typecheck passes.
+26. Lint passes.
+27. Full repository tests pass.
+28. Build passes.
+29. No Critical/High Phase 8 application-level blocker remains.
+
+---
+
+# REQUIRED FINAL REPORT
+
+# 143. FIRST LINE
+
+The first line must be exactly:
+
+`PHASE 8 — COMPLETE`
+
+or:
+
+`PHASE 8 — NOT COMPLETE`
+
+Do not force completion.
+
+---
+
+# 144. STARTING STATE
+
+Report:
+
+- Phase 7 readiness consumed
+- branch
+- starting HEAD
+- working-tree state
+- isolated local test DB strategy
+- isolated test storage strategy
+
+---
+
+# 145. CONTENT & STORAGE MATRIX
+
+Provide:
+
+| Domain | Previous State | Final State | Main Hardening | Remaining Gap |
+|---|---|---|---|---|
+| Learning Content | | | | |
+| Content Visibility | | | | |
+| External Links | | | | |
+| File Metadata | | | | |
+| Uploads | | | | |
+| Upload Completion | | | | |
+| Downloads | | | | |
+| Signed URLs | | | | |
+| Local Storage | | | | |
+| Supabase Storage | | | | |
+| Attachments | | | | |
+| Deletion | | | | |
+| Orphan Handling | | | | |
+
+Use actual repository evidence.
+
+---
+
+# 146. IMPLEMENTED CHANGES
+
+For each meaningful change report:
+
+- module/file
+- previous problem
+- implementation
+- security/correctness impact
+- compatibility impact
+- regression coverage
+
+Do not list trivial formatting changes.
+
+---
+
+# 147. FINAL FILE LIFECYCLE
+
+Explain the actual final:
+
+- upload flow
+- completion flow
+- attachment association flow
+- download authorization flow
+- deletion flow
+
+Use actual repository terminology.
+
+---
+
+# 148. AUTHORIZATION MATRIX
+
+Report verified file access behavior for:
+
+| Scenario | Result | Evidence |
+|---|---|---|
+| Authorized Student | | |
+| Unauthorized Student | | |
+| Different Student's Private File | | |
+| Authorized Teacher | | |
+| Unrelated Teacher | | |
+| Authorized Tenant Admin | | |
+| Different Tenant | | |
+| Platform Admin Without Tenant Access | | |
+| Unauthenticated User | | |
+
+Do not claim behavior without source/test evidence.
+
+---
+
+# 149. SECURITY FINDINGS
+
+Use IDs:
+
+`FILE-SEC-001`
+
+`FILE-SEC-002`
+
+etc.
+
+For each meaningful finding report:
+
+- severity
+- issue
+- affected domain
+- evidence
+- fix
+- test coverage
+- remaining dependency
+
+Also report:
+
+`Critical findings remaining: N`
+
+`High findings remaining: N`
+
+---
+
+# 150. STORAGE PROVIDER STATUS
+
+For each actual provider report:
+
+- implementation status
+- supported operations
+- test verification
+- live verification
+- configuration requirements
+- remaining limitations
+
+Do not mark Supabase production storage live-verified if only mocks were tested.
+
+---
+
+# 151. SIGNED URL STATUS
+
+Report:
+
+- supported operations
+- authorization path
+- expiration configuration
+- revocation limitations
+- log redaction
+- test evidence
+
+---
+
+# 152. FILE SAFETY STATUS
+
+Report actual protection for:
+
+- file size
+- MIME type
+- extension
+- content signature checks, if present
+- filename sanitization
+- path traversal
+- active content
+- upload completion
+- malware scanning
+
+Explicitly distinguish implemented security controls from future requirements.
+
+---
+
+# 153. CLEANUP STATUS
+
+Report:
+
+- incomplete upload handling
+- orphan object handling
+- orphan metadata handling
+- reference-aware deletion
+- partial failure behavior
+- current cleanup mechanism
+- limitations
+
+Do not claim automatic cleanup exists if it does not.
+
+---
+
+# 154. TEST RESULTS
+
+Report fresh:
+
+### Targeted Content/File/Storage tests
+
+- files
+- tests
+- PASS/FAIL
+
+### Security regression tests
+
+- scenarios
+- PASS/FAIL
+
+### Typecheck
+
+- command
+- PASS/FAIL
+
+### Lint
+
+- command
+- PASS/FAIL
+
+### Full repository tests
+
+- files
+- tests
+- passed
+- failed
+- skipped
+
+### Build
+
+- PASS/FAIL
+
+### OpenAPI
+
+- PASS/FAIL
+
+### db:check
+
+- PASS/FAIL
+- known warnings
+
+All final verification must occur after the final source change.
+
+---
+
+# 155. DATABASE SAFETY REPORT
+
+Confirm:
+
+- isolated loopback-local test DB used? YES/NO
+- remote database contacted? YES/NO
+- production data touched? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+
+---
+
+# 156. STORAGE SAFETY REPORT
+
+Confirm:
+
+- isolated/local/mock test storage used? YES/NO
+- production storage contacted? YES/NO
+- real user files accessed? YES/NO
+- real user files modified/deleted? YES/NO
+- live provider credentials exposed? YES/NO
+
+---
+
+# 157. DATABASE PHASE DEPENDENCIES
+
+List only actual database-dependent findings.
+
+Explain which backend behavior depends on each item.
+
+Do not solve them.
+
+---
+
+# 158. PROVIDER AND INFRASTRUCTURE DEPENDENCIES
+
+List actual requirements remaining for production storage activation and verification.
+
+Do not confuse unavailable live credentials with code failures.
+
+---
+
+# 159. PRODUCT GAPS
+
+List unsupported features deliberately not implemented.
+
+Do not classify them as defects in existing file/storage functionality.
+
+---
+
+# 160. PHASE 9 HANDOFF
+
+List any Communication, Support or Audit findings intentionally deferred to:
+
+`PHASE 9 — COMMUNICATIONS, SUPPORT & AUDIT HARDENING`
+
+---
+
+# 161. GIT REPORT
+
+Report:
+
+- branch
+- HEAD
+- working-tree state
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 162. PHASE 9 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 9 — COMMUNICATIONS, SUPPORT & AUDIT HARDENING`
+
+or:
+
+`NOT READY FOR PHASE 9`
+
+If NOT READY, list only the exact Phase 8 blockers.
+
+Do not begin Phase 9 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 8 now.
+
+Read the ACTUAL Phase 7 result first.
+
+Inspect the current Learning Content, file metadata, attachment, upload, download and storage architecture before modifying code.
+
+Preserve existing source-backed functionality.
+
+Make owning-resource authorization the mandatory basis of private file access.
+
+Protect tenant boundaries, Student privacy, Teacher scope and the Platform Admin boundary.
+
+Harden upload validation, completion, storage keys, signed URLs, provider configuration, deletion safety and partial failure behavior.
+
+Do not invent unsupported file-management products.
+
+Do not claim malware scanning or production storage verification without evidence.
+
+Use only isolated local PostgreSQL and local/mock storage for testing.
+
+Do not modify database schema or migrations.
+
+Do not access real user files or production storage.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Run targeted security tests and the complete fresh quality pipeline after the final source change.
+
+Return the required Phase 8 report and stop at the Phase 9 readiness decision.
+
+DO NOT BEGIN PHASE 9.

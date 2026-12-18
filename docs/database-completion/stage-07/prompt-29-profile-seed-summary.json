@@ -1,0 +1,82 @@
+[
+  {
+    "profile": "medium",
+    "migrateExit": 0,
+    "seedErrors": [],
+    "rlsExit": 0,
+    "rlsOut": "sent education_platform_restricted (56 tenant tables + 1 read-only, 68 functions granted)\nLOCAL DB PASS [request-roles]: education_platform_authenticated (56 tenant DML + 1 read-only), education_platform_anon (SELECT on 4 representative tables)\nLOCAL DB OK: DATABASE_URL ready for restricted RLS use\n",
+    "counts": {
+      "institutions": 3,
+      "memberships": 90,
+      "content_items": 180,
+      "notification_recipients": 1800,
+      "support_cases": 90,
+      "attendance_records": 900,
+      "assignment_submissions": 30,
+      "assessment_attempts": 30,
+      "grade_entries": 30,
+      "grade_entry_history": 30,
+      "delivery_intents": 90,
+      "reminder_schedules": 90
+    },
+    "samples": [
+      {
+        "inst": "d4754e11-112c-4368-bd81-0e9f5cadd624",
+        "member": "c84e6290-c33f-4e17-bf29-485f78dc868c",
+        "userId": "a5b79d4d-2f3e-463f-9d20-50e3a16a987a",
+        "offering": "af8e3e30-d2e6-406a-9b5b-a5017eac7b44",
+        "cohort": "5132d49e-c541-44d4-9b1f-6048c93a5a4b",
+        "gradeItem": "34f3eb47-3781-416c-b723-5eee95558268",
+        "assessment": "3587b359-bd62-44e9-8d98-285d302c958f",
+        "assignment": "bea40a31-26c4-4ec0-adde-c18b641a45ae",
+        "notif": "5eabd1e0-eb8e-4364-9959-6b39e87ae00c"
+      }
+    ],
+    "insts": [
+      "d4754e11-112c-4368-bd81-0e9f5cadd624",
+      "6f3d8685-dd94-4cac-a4de-af45fbdeb4c4",
+      "3508983f-6a27-4274-ad46-e24da53cf1ad"
+    ]
+  },
+  {
+    "profile": "large",
+    "migrateExit": 0,
+    "seedErrors": [],
+    "rlsExit": 0,
+    "rlsOut": "sent education_platform_restricted (56 tenant tables + 1 read-only, 68 functions granted)\nLOCAL DB PASS [request-roles]: education_platform_authenticated (56 tenant DML + 1 read-only), education_platform_anon (SELECT on 4 representative tables)\nLOCAL DB OK: DATABASE_URL ready for restricted RLS use\n",
+    "counts": {
+      "institutions": 5,
+      "memberships": 250,
+      "content_items": 600,
+      "notification_recipients": 5000,
+      "support_cases": 300,
+      "attendance_records": 3000,
+      "assignment_submissions": 50,
+      "assessment_attempts": 50,
+      "grade_entries": 50,
+      "grade_entry_history": 50,
+      "delivery_intents": 300,
+      "reminder_schedules": 300
+    },
+    "samples": [
+      {
+        "inst": "9e0683b9-404f-488b-b653-30aa0ea34f9a",
+        "member": "d21c29f2-3218-4f0b-b26d-10769935a87a",
+        "userId": "6fdf9110-6112-4f4b-80e7-bcc21c370049",
+        "offering": "8863b87d-2db8-4829-8016-417c6e85ff2d",
+        "cohort": "55b54ae9-ee6b-4844-b821-4a0e5312e6d2",
+        "gradeItem": "7263316e-4a60-4f99-8929-442f639eabf4",
+        "assessment": "b17a92e6-48fa-486b-a195-2da11bac57e7",
+        "assignment": "15315c89-3bd2-40cc-a3f8-996e6754dd53",
+        "notif": "08afeae4-55d0-406d-9c8a-278087db6d6c"
+      }
+    ],
+    "insts": [
+      "9e0683b9-404f-488b-b653-30aa0ea34f9a",
+      "ed0d1f63-285b-4493-8bd7-f98317e7fce9",
+      "14ab9d68-6a3c-419d-9ba2-062b0fca2bab",
+      "ebbdfc78-8d5a-4099-9bf4-62e4ec6f8d53",
+      "eabdb730-48e6-4ab6-ad20-29ce19592772"
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+/* A single compressed, locally hosted photo ties the academic screens together.
+   Gradients keep every label on a solid, high-contrast reading surface. */
+.academic-page-hero,
+html[dir="rtl"] .academic-page-hero {
+  --campus-fade-angle: 90deg;
+  background:
+    linear-gradient(var(--campus-fade-angle), var(--app-paper) 0%, color-mix(in srgb, var(--app-paper) 96%, transparent) 42%, color-mix(in srgb, var(--app-paper) 38%, transparent) 100%),
+    url("/campus-banner.webp") center 48% / cover no-repeat;
+}
+html[dir="rtl"] .academic-page-hero { --campus-fade-angle: 270deg; }
+.academic-page-hero-copy { max-width: 44rem; }
+.academic-page-hero-action { border-radius: .85rem; background: var(--app-paper); }
+.auth-story {
+  min-height: 37rem;
+  background:
+    linear-gradient(180deg, rgb(3 52 42 / 92%) 0%, rgb(3 52 42 / 75%) 27%, rgb(3 52 42 / 12%) 72%),
+    url("/campus-banner.webp") 62% center / cover no-repeat;
+}
+.auth-story::before, .auth-architecture { display: none; }
+.auth-story-copy, .auth-story-mark { position: relative; z-index: 1; }
+.dashboard-welcome-art img {
+  width: 100%;
+  height: 12rem;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 1.1rem;
+  object-fit: cover;
+  filter: none;
+  opacity: 1;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 10%);
+}
+@media (max-width: 767px) {
+  .academic-page-hero,
+  html[dir="rtl"] .academic-page-hero {
+    background:
+      linear-gradient(var(--campus-fade-angle), var(--app-paper) 0%, color-mix(in srgb, var(--app-paper) 92%, transparent) 70%, color-mix(in srgb, var(--app-paper) 78%, transparent) 100%),
+      url("/campus-banner.webp") center / cover no-repeat;
+  }
+  .dashboard-welcome-art { display: none; }
+  .dashboard-welcome > .dashboard-welcome-card {
+    background:
+      linear-gradient(100deg, rgb(3 62 48 / 96%), rgb(3 62 48 / 85%)),
+      url("/campus-banner.webp") center / cover !important;
+  }
+}

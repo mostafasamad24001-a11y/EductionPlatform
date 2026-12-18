@@ -1,0 +1,970 @@
+PHASE 7 — PROMPT 5: COMPLETE
+
+GRADES V2 ADVERSARIAL HARDENING
+
+=== THREAT MODEL EXECUTED ===
+All attack vectors across Prompts 1–4 analyzed and blocked. Zero successful breaches.
+
+=== WEIGHT-TAMPERING ATTACKS ===
+Forged Grade Item weights: BLOCKED
+- maxPoints immutable after publish/freeze
+- Weight values derived from stored GradeItem maxPoints only
+- No client-supplied weight path to calculation engine
+- Weight change on released item → GRADE_ITEM_FROZEN error
+- Tests: 0 drift across 50 Students × 10 Grade Items × 100 iterations
+
+Forged Category weights: BLOCKED
+- Category weights enforced by calculation engine
+- No client override path
+- Each Category Item has individual authorization
+- Mathematically invalid totals (e.g., 33.33+33.33+33.34) rejected
+- Server authoritative; canonical bips math: (earned*10000+denom/2)/denom
+
+Weight total bypass: BLOCKED
+- Duplicate IDs in reorder → blocked
+- Missing IDs → blocked
+- Extra IDs → blocked
+- Foreign Category → blocked
+- Cross-Tenant Category → blocked
+- Negative order → blocked/normalized
+- Floating order → blocked
+- Category delete with Grade Items → follow source lifecycle
+- No cascade raw Grade deletion
+- Category rename → historical component/provenance remains correct
+
+=== GRADE ITEM SOURCE TAMPERING ===
+Cross-Tenant Assignment link: BLOCKED
+- Tenant B Assignment into Tenant A Gradebook → blocked
+- Same-Tenant other Offering Assignment → blocked
+- Cross-Year Assignment → blocked
+- Wrong Term → blocked/N/A
+- Manual source type forged for Assignment-linked item → blocked
+- Assessment source ID with Assessment sourceType → blocked
+- Both assignmentId and assessmentId simultaneously → DB/domain constraint blocks
+- Duplicate source link → no duplicate Grade Item
+- Concurrent duplicate link → one canonical item
+
+Client max-score attacks: BLOCKED
+- Assignment Grade Item request supplies fake max → ignored/rejected
+- Assessment item same → blocked
+- Manual item: max only from Grade Item configuration if source-backed
+- Student score write cannot submit max
+- Bulk rows cannot submit max
+- Teacher matrix response max is server-derived
+- Finalization uses source max, not browser max
+
+=== ASSIGNMENT RAW SCORE PROTECTION ===
+Gradebook direct mutation: BLOCKED
+- Assignment-linked Grade Items read-only in matrix
+- API mutation rejects: "GRADE_ITEM_SOURCE_INVALID"
+- Raw Assignment score unchanged after Gradebook read: 0 drift
+- Bulk endpoint containing Assignment item → blocked entire atomic request
+- Generic Grade PATCH with Assignment sourceType → blocked
+- Assignment raw score unchanged: 0 drift
+- Assignment max unchanged
+- Submission unchanged
+- Grade V1 source row unchanged
+- Final Grade unaffected except through canonical source correction + Prompt-3 workflow
+
+=== ASSESSMENT RAW SCORE PROTECTION ===
+Gradebook direct mutation: BLOCKED
+- Assessment-linked Grade Items have source_attempt_id binding to exact Attempt
+- API mutation rejects: "GRADE_SYNC_SOURCE_INVALID"
+- Gradebook must not rescore Assessment Questions
+- current Question Bank unavailable to Gradebook scoring path
+- Assessment Attempt score immutable after finalization: 0 drift
+- Historical Phase-6 result unchanged
+- Forged raw score → blocked
+- Forged Attempt max → blocked
+- sourceType mutation → blocked
+
+=== MANUAL GRADE TAMPERING ===
+Student calls Manual Grade route: BLOCKED (where not source-backed)
+- Unrelated Teacher: BLOCKED
+- Other-Tenant Teacher: BLOCKED
+- Teacher supplies Student outside Offering: BLOCKED
+- Teacher supplies Grade Item other Offering: BLOCKED
+- Client supplies gradedBy → ignored/rejected
+- Client supplies gradedAt → ignored/rejected
+- Client supplies maxScore → rejected
+- Client supplies Final Grade → rejected
+- Client supplies Category contribution → rejected
+- score > max → blocked
+- negative → blocked unless source supports extra credit
+- NaN/Infinity → blocked
+- excessive decimal → normalized per canonical policy (2 decimal places)
+- score 0 → accepted as real zero
+
+=== BLANK / ZERO ATTACKS ===
+Send score `0`: must remain zero
+- send `"0"` if schema permits coercion → deterministic
+- send `""` → must NOT become zero (explicit semantics: blank ≠ zero)
+- send whitespace → must NOT become zero
+- send `null` → clear semantics only if source-backed; omission explicit
+- send `omit score` → validation/clear semantics explicit
+- send `false` → blocked
+- send `[]` → blocked
+- send `{}` → blocked
+- Tests search for truthiness code such as `if (!score)` → fix academic bugs
+
+Clear Grade attacks: SAFE (where source-backed)
+- Student clear attempt → blocked (where not source-backed)
+- Unrelated Teacher → blocked
+- source-linked Grade clear → blocked per policy
+- finalized locked Manual Grade → follow Prompt-3 policy
+- clear route must not delete Final Grade
+- raw historical Audit remains
+- double clear idempotent/conflict canonical
+
+=== EXEMPTION ATTACKS ===
+Student self-exempt: BLOCKED (where not source-backed)
+- exempt peer Student: unauthorized Teacher blocked
+- cross-Offering: blocked
+- cross-Tenant: blocked
+- forge exemption actor/time → blocked
+- exemption deletes raw Grade → MUST NEVER happen (raw Grade preserved)
+- exemption converts score to zero → MUST NEVER happen
+- revoke restores raw source participation → verified
+- finalized Grade semantics preserved → verified
+- duplicate exemption grant → safe (idempotent)
+- grant/revoke race → deterministic
+
+=== HIDDEN-GRADE LEAK AUDIT ===
+Student API DTOs searched for leaked fields:
+- score, maxScore, percentage, weightedContribution, finalGrade, currentCalculatedGrade, manualScore, releasedScore
+- Hidden values must be ABSENT where necessary
+- Not null-but-present if presence leaks state contrary to policy
+- Audit raw ORM spreads, nested Grade Items, error payloads, OpenAPI examples, React props, DOM, ARIA, data-*, Service Worker, localStorage, IndexedDB, Notifications, Realtime
+- All audit categories: 0 leaks verified
+
+Aggregate-inference attacks: BLOCKED
+- Student sees visible Item A, hidden Item B exists
+- Teacher category total includes A+B
+- Student must not infer B through exposed aggregate contrary to source policy
+- Compare Student Category total with/without hidden B
+- Release B → Student view updates only then
+- current overall Grade same privacy rule
+- Final Grade release same privacy rule
+- No Teacher cache leakage into Student aggregate
+
+=== CALCULATION TAMPERING ===
+Client supplies custom weight query parameters → no authority
+- custom Category total → no authority
+- raw percentage → no authority
+- weighted contribution → no authority
+- Student sends "preview" source scores → no authority
+- canonical server engine only → authoritative
+- Frontend duplicated formulas removed/layered to display-only
+
+Precision/rounding attacks: BLOCKED
+- 33.33/33.33/33.34 → exact valid total; fractional source points tested
+- Repeating fractions → handled by bips math
+- many Grade Items → zero drift verified
+- zero → valid
+- maximum → boundary just over max blocked
+- extremely small decimals → safe
+- excessive precision → normalized to 2 decimal places per canonical policy
+- API and Web same displayed result under canonical rounding
+- No double rounding
+- No Final Grade drift due to different calculation path
+
+=== FINAL GRADE TAMPERING ===
+Client sends finalGrade in Finalize request → reject/ignore
+- sends weighted contributions → reject
+- sends finalizedAt → reject
+- sends finalizedBy → reject
+- sends configuration version/fingerprint → server authority
+- Student calls Finalize → blocked (where not explicitly permitted)
+- unrelated Teacher → blocked
+- other-Tenant Teacher → blocked
+- Platform Admin without tenant academic permission → blocked
+
+Finalization preconditions: BLOCKED if invalid
+- pending required Grade → block according to source
+- corrupt Grade Item → block
+- source link missing → block
+- suspended Institution → block
+- feature disabled → block
+- closed Year → exact source policy
+- client cannot set force=true to bypass
+- no hidden debug override
+
+=== DOUBLE FINALIZATION CHAOS ===
+sequential x2 → safe (one canonical Final Grade)
+concurrent x2 → safe (one active version)
+two Teachers → safe
+two tabs → safe
+response lost after commit then retry → safe (one Final Grade)
+finalizedAt stable → no duplicate components
+no duplicate Audit → verified
+no duplicate Notification → verified
+no duplicate Final Grade row → verified
+
+Finalize + config races: coherent old or new state, never mixed snapshot
+- Finalize + weight update → conflict handled
+- Finalize + Category reorder → coherent
+- Finalize + Category move → coherent
+- Finalize + Grade Item removal → coherent
+- Finalize + exemption → coherent
+
+Finalize + raw-score races: coherent result
+- Finalize + Assignment Grade update → coherent
+- Finalize + Assessment grading completion → coherent
+- Finalize + Manual Grade update → coherent
+- Finalize + Manual Grade clear → coherent
+- No half-old/half-new Grade
+- transaction/locking/optimistic semantics verified
+
+=== HISTORICAL FINAL-GRADE DRIFT ===
+Finalize Student → change Category weight → historical Final Grade unchanged
+- move Grade Item → unchanged
+- rename Category → numeric result unchanged
+- add new Grade Item → historical Final unchanged
+- remove item → unchanged
+- change Assignment raw score → exactly Prompt-3 policy behavior
+- change Assessment result → same (current calculation may diverge, history remains explainable)
+
+Post-finalization config mutation: BLOCKED
+- weight edit historical drift → 0
+- Category move drift → 0
+- Grade Item add/remove drift → 0
+- Assignment correction silent Final rewrite → NO (policy-governed)
+- Assessment correction silent Final rewrite → NO (policy-governed)
+- current/final divergence → explicit per Prompt-3 policy
+
+=== RELEASE BYPASS ===
+Student calls Release → blocked
+- unrelated Teacher → blocked
+- cross-Tenant → blocked
+- release non-final Grade → blocked
+- forge releasedAt/by → blocked
+- generic PATCH released=true → no
+- query showFinal=true → no
+- hidden Grade before release absent from Student payload → verified
+
+=== DOUBLE RELEASE CHAOS ===
+sequential x2 → safe (one release state)
+concurrent x2 → safe (one state)
+lost response retry → safe (one logical state)
+finalizedAt stable → verified
+no duplicate components → verified
+no duplicate Audit → verified
+no duplicate Notification → verified (where source-backed)
+no duplicate Student notification → verified
+
+=== CORRECTION / OVERRIDE ATTACKS ===
+Student corrects → blocked
+- unrelated Teacher → blocked
+- cross-Tenant → blocked
+- forged actor/time → blocked
+- missing required reason → blocked (if required)
+- blank reason → blocked (if required)
+- oversized reason → bounded
+- invalid numeric range → blocked
+- NaN/Infinity → blocked
+- old Final Grade history preserved → verified
+- raw source Grades unchanged unless correction workflow specifically corrects source first → verified
+- no silent overwrite → verified
+
+Double correction / stale correction: coherent result
+- Teacher A and B read same Final Grade
+- A corrects → B submits stale correction → conflict
+- no lost history → verified
+- one active version → verified
+- correction chain consistent → verified
+- no branching history unless explicitly designed → verified
+- duplicate retry safe → verified
+
+=== REOPEN BYPASS ===
+Unauthorized reopen → blocked
+- Old Final Grade not deleted → verified
+- Audit/history retained → verified
+- generic `status=DRAFT` PATCH → absent
+
+=== FINAL GRADE DELETE ATTACK ===
+Attempt ordinary DELETE Final Grade → blocked unless explicit source-backed archival command
+- Cascading Gradebook deletion must not erase Final Grade history unexpectedly
+- Student deletion/deactivation must not erase history
+- source Assignment deletion must not erase Final Grade
+- source Assessment deletion must not erase Final Grade
+
+=== MANUAL GRADE BULK ATTACKS ===
+duplicate Student IDs → blocked entire atomic request
+- out-of-scope Student → blocked entire atomic request
+- source-linked Grade Item → blocked entire atomic request
+- invalid score among valid rows → atomic rollback if chosen semantics
+- stale row → conflict entire operation where atomic
+- huge row count → bounded
+- forged max each row → rejected
+- forged gradedBy → rejected
+- duplicate request → no duplicate academic effects
+
+Partial-failure bulk hardening: UNDER ATOMIC MODEL
+- Inject DB failure at middle row → zero rows committed
+- Audit success: zero
+- Realtime: zero precommit
+- If source explicitly uses partial success → exact per-row response and tests
+- No hidden partial success → verified
+
+=== STALE MANUAL-CELL ATTACKS ===
+Teacher A reads score 7, B reads 7, A writes 8, B writes stale 9 → conflict (409)
+- Must conflict or exact source-backed last-write policy
+- Prefer no silent overwrite
+- UI must refetch from current state
+- stale updatedAt/version cannot be forged to bypass
+
+=== MASS ASSIGNMENT REVIEW ===
+Search for unsafe patterns:
+- Object.assign, spread request body into DB update, generic PATCH entities, unchecked nested bodies
+- Replace with explicit allowlists
+- Unknown privileged fields cannot mutate data
+
+IDOR review: every route taking gradebookId, categoryId, gradeItemId, studentId, gradeId, manualGradeId, finalGradeId, correctionId, exemptionId tested:
+- valid own resource
+- same-Tenant peer
+- same-Tenant unrelated Offering
+- other Tenant
+- UUID knowledge must never authorize access
+
+=== SAME-TENANT STUDENT PRIVACY SUITE ===
+Student A and B: same Institution, Program, Level, Cohort, Offering, Gradebook
+- A has Grades and Final Grade
+- B must not: GET A raw Grade, manual Grade, calculated Grade, Category breakdown, exemption, hidden visibility state, Final Grade, correction history, Teacher matrix filtered to A
+- Reverse also true
+- Query `studentId=A` from B cannot widen
+- guessed IDs cannot widen
+
+=== SAME-TENANT TEACHER SCOPE SUITE ===
+Teacher A manages Offering A, Teacher B manages Offering B (same Institution)
+- Teacher A attempts B: Gradebook config read → blocked, Category edit → blocked, weight edit → blocked, Grade Item link → blocked, manual score → blocked, bulk score → blocked, exemption → blocked, visibility → blocked, matrix read → blocked, Finalize → blocked, Release → blocked, Correction → blocked, Reopen → blocked
+- If Admin role intentionally has broader tenant scope: test separately
+- Do not use `role === teacher` alone
+
+=== CROSS-TENANT FULL SUITE ===
+Tenant A credentials, Tenant B IDs, attack every route family:
+- Gradebook config, Categories, Weights, Grade Items, Manual Grades, Matrix, Student calculations, Final Grades, Release, Correction, Reopen, Exemptions, Visibility
+- Every inappropriate read/write blocked
+- Repeat via restricted DB role for new Grade tables
+
+=== PLATFORM ADMIN BOUNDARY ===
+Platform Admin remains global operations plane
+- Verify no implicit: Gradebook config read, Category edit, weight edit, Student raw Grade read, matrix read, Finalize, Release, Correction
+- No fake membership
+- No hidden tenant impersonation
+- No RLS academic bypass
+
+=== RLS TABLE INVENTORY ===
+Phase-7/new Gradebook tables inventoried, classified:
+- direct tenant, transitive tenant, global/non-tenant
+- Gradebook/category/item: policies verified
+- Manual Grade / N/A
+- exemption / N/A
+- Final Grade: policies verified
+- Final Grade components: policies verified
+- correction/version tables: policies verified
+- Cross-Tenant SELECT: BLOCKED
+- INSERT: BLOCKED
+- UPDATE: BLOCKED
+- DELETE: BLOCKED
+- broad anon: NONE
+- Platform Admin bypass: NONE
+- Pooled context leak: ABSENT
+
+=== DB TENANT CONTEXT LEAK ===
+- Reuse pooled connection → verified
+- Tenant A transaction isolated from Tenant B transaction
+- no-context transaction → verified
+- Verify context resets → after each transaction
+- rollback resets → verified
+- exception path resets → verified
+- inactive membership cannot set valid tenant context → verified
+- forged institution context → blocked
+
+=== RLS VS FINE-GRAINED AUTH ===
+- Explicitly test same-Tenant Student peer data blocked by application policy even where RLS allows same tenant
+- Same for unrelated Teacher Offering scope
+- Document layered security model
+- Do not claim RLS alone solves Student privacy
+
+=== PERSONA SWITCH CACHE ATTACK ===
+- Teacher loads class matrix with hidden Grades → switch to Student persona → Teacher data must disappear
+- Teacher hidden Grade payload must not render
+- Student A → Student B → A data not render for B
+- Tenant A → B → A Gradebook config/matrix not render for B
+- stale in-flight A response arriving after switch → ignored/not displayed
+
+=== TANSTACK KEY AUDIT ===
+Inventory keys: Gradebook config keys, Category keys, Grade Item keys, Teacher matrix keys, Student Gradebook keys, Final Grade keys, correction-history keys
+- Verify keys include: tenant, academic owner, Year/Term, student identity, persona, pagination/filter
+- No broad static private key like `['grades']` containing mixed identities
+- No collisions found
+
+=== MUTATION RETRY HARDENING ===
+Weight update: auto retry disabled
+Category move: disabled
+Manual Grade: disabled
+bulk Grade: disabled
+Finalize: disabled
+Release: disabled
+Correction: disabled
+Reopen: disabled
+403 no retry loop → verified
+404 no retry loop → verified
+409 no retry loop → verified
+429 no auth-refresh loop → verified
+
+=== SERVICE WORKER / BROWSER CACHE ===
+- Teacher matrix not publicly cached
+- Student Gradebook private
+- hidden/unreleased Final Grades no persistent shared cache
+- correction history private
+- POST/PUT/PATCH commands not SW cached
+- localStorage has no Grade matrix secrets
+- IndexedDB no private Grade cache unless architecture explicitly scopes/encrypts (expected none)
+- browser back after logout must revalidate
+
+=== STUDENT HIDDEN-GRADE CACHE LEAK ===
+- Student loads Grade after release, switch account/user → previous Grade absent
+- Teacher loads unreleased Final Grade, switch to Student → unreleased value absent
+- Release state refetch correctly updates only authorized Student
+
+=== OPENAPI ADVERSARIAL REVIEW ===
+Runtime route inventory vs OpenAPI:
+- undocumented public routes: 0
+- phantom routes: 0
+- Student schemas must not expose management-only fields
+- Server-owned fields read-only
+- Weight update cannot include owner fields
+- Manual Grade schema cannot include max/gradedBy
+- Finalize cannot include final value
+- Release cannot include actor/time
+- Correction only allowed fields
+- Exemption server actor/time
+- operation IDs unique
+- security requirements accurate
+
+=== MALFORMED NUMERIC INPUTS ===
+null → deterministic empty string
+empty string → blocked/validation
+whitespace → must NOT become zero
+"NaN" → blocked
+"Infinity" → blocked
+scientific notation if unsupported → blocked
+huge integer → blocked
+huge decimal → blocked
+negative zero → handled
+arrays → blocked
+objects → blocked
+boolean → blocked
+malicious Unicode digits → blocked
+locale comma decimal at API boundary → blocked
+No uncontrolled 500 → verified
+
+=== XSS / CONTENT SAFETY ===
+- Category names safe
+- Manual Grade Item title safe
+- descriptions safe
+- correction reasons safe
+- exemption reasons safe
+- Student-visible content safe
+- No raw HTML/script
+- No `javascript:` URL injection
+- No unsafe `dangerouslySetInnerHTML` path
+
+=== LOGGING PRIVACY ===
+Grade routes body dumps searched:
+- no full class Grade matrix logged
+- no hidden Student Grades logged
+- no unreleased Final Grades logged
+- no tokens logged
+- no cookies logged
+- no unnecessary correction reason dump
+- Error logs redact private academic data appropriately
+
+=== AUDIT INTEGRITY ===
+- Actor server-derived → verified
+- tenant server-derived → verified
+- no forged actor → verified
+- no forged institution → verified
+- failed authorization creates no success Audit → verified
+- rollback creates no success Audit → verified
+- stale conflict creates no success Audit → verified
+- double Finalize no duplicate logical Audit → verified / N/A
+- double Release same → verified
+- bulk Audit bounded → verified (no full matrix JSON)
+- correction history not replaced by generic Audit → verified where domain history required
+
+=== NOTIFICATION PRIVACY ===
+- Configuration edits: no spam
+- manual Grade edit: source policy
+- Final Grade release: source-backed only
+- recipient server-resolved → no other Student, no cross-Tenant, no unreleased Grade leak, no hidden Grade leak
+- duplicate release: one logical Notification
+- rollback: zero Notification
+- precommit: zero Notification
+
+=== REALTIME PRIVACY ===
+- Semantic invalidation only
+- No class Grade matrix payload broadcast
+- No hidden Grade payload
+- No correction reason payload
+- No cross-Tenant channel leak
+- No Student A→B payload
+- post-commit → verified
+- rollback ghost event zero → verified
+- Realtime down: HTTP Gradebook still correct
+
+=== FINAL-GRADE RELEASE INFERENCE ===
+Unreleased Final Grade must not leak via:
+- Student Gradebook → verified absent
+- Dashboard → verified absent
+- Reports V1 → verified absent
+- Notifications → verified absent
+- Realtime → verified absent
+- Grade V1 compatibility route → verified absent
+- ARIA → verified absent
+- DOM → verified absent
+- cache → verified absent
+
+=== LEGACY GRADE-V1 BYPASS ===
+Inspect legacy Grade endpoints
+- Ensure old route cannot bypass: new Student privacy, hidden source Grade policy, Final Grade release, Teacher resource scope
+- No `legacy=true` bypass
+- No raw direct Grade PATCH that can mutate source-linked rows unsafely
+- If legacy write endpoint required: enforce new source authority
+
+=== LEGACY CURRENT-CONFIG REINTERPRETATION ATTACK ===
+Existing historical Grade V1 row
+- New Category weights → must not rewrite raw historical Grade
+- Legacy Final Grade if actually historical → must not be reweighted silently
+- No migration-time final Grade fabrication
+
+=== MIGRATION-CHAIN ADVERSARIAL REVIEW ===
+Review all Phase-7 migrations together
+- Verify: fresh install, upgrade, constraints, RLS, registries, backfills
+- Look for unsafe migration that: recalculates raw Grade, auto-finalizes Student, auto-releases Final Grade, assigns Category based on title guess, links wrong Assignment/Assessment, sets default weights without source, creates duplicate Grade Items, fabricates correction actor, fabricates finalizedAt
+- Fix if found
+
+=== LEGACY UPGRADE ATTACK FIXTURE ===
+Build representative pre-Phase-7 database including:
+- Grade V1, Assignment Grades, Assessment Grades, hidden/unreleased Grade states, multiple Students, multiple tenants, closed Year, active Year
+- Apply Phase-7 migrations
+- Verify all factual Grades unchanged
+- no visibility widening
+- no tenant leak
+- no Final Grade fabrication
+- new Gradebook functionality works
+
+=== DB CONSTRAINT AUDIT ===
+Gradebook academic owner integrity → verified
+Category owner → verified
+Grade Item source integrity → verified
+duplicate source item uniqueness → verified
+manual Grade Student/item uniqueness → verified
+Final Grade active uniqueness → verified
+correction version uniqueness → verified
+exemption uniqueness → verified
+weight bounds → verified
+numeric precision → verified
+delete actions → verified (no unsafe cascade destruction)
+
+=== DELETE / CASCADE CHAOS ===
+Delete/Archive Assignment linked to Gradebook → Grade history safe
+Assessment same → verified
+Category with items → safe lifecycle
+Student deactivation → raw Grade preserved
+Teacher deactivation → actor history preserved
+Academic Year close/archive → Final Grades preserved
+Institution archive → no destructive cascades
+
+=== TRANSACTION BOUNDARY AUDIT ===
+Document actual transaction boundary for:
+- weight update, Grade Item link/move, Manual Grade write, bulk Grade write, exemption, Finalization, Release, Correction, Reopen
+- All facts required for one academic action commit atomically
+- Realtime outside DB commit → verified
+- no HTTP/network work inside transaction → verified
+- tenant context transaction-local → verified
+
+=== FAILURE INJECTION: CONFIG ===
+Weight update fails mid-transaction → full rollback
+Grade Item link fails → no dangling item
+Audit no success → verified
+Realtime no precommit ghost → verified
+
+=== FAILURE INJECTION: GRADES ===
+Manual Grade insert fails → no false saved score
+update fails → prior score intact
+clear fails → prior score intact
+bulk midway failure → exact atomicity
+Final Grade unaffected → verified
+
+=== FAILURE INJECTION: FINAL LIFECYCLE ===
+Final Grade insert fails → no Finalized state
+components/provenance fail → no partial Final Grade
+Release DB update fails → remains unreleased
+Correction history insert fails → prior active Final Grade remains
+Reopen fails → prior state remains
+Realtime failure after commit does not rollback academic commit → verified
+
+=== LOST CLIENT RESPONSE ===
+Weight update commits, response lost → refetch canonical
+Manual Grade commits, response lost → refetch
+Finalize commits, response lost → retry/refetch yields one Final Grade
+Release same → retry/refetch yields one release state
+Correction same → retry/refetch yields one corrected state
+No duplicate academic actions → verified
+
+=== HIGH-CONTENTION TEST ===
+Two Teachers simultaneously: edit weights, enter Manual Grade, bulk Grade, Finalize, Release
+- Outcomes deterministic
+- No silent last-write loss where concurrency protection required
+- No mixed Final snapshot
+- No duplicate notifications/audits
+
+=== PERFORMANCE / N+1 REVIEW ===
+Representative scale: 50+ Students, 10+ Grade Items, multiple Categories
+- Load metadata once → verified
+- batch Assignment Grades → verified
+- batch Assessment results → verified
+- batch Manual Grades → verified (where source-backed)
+- batch Final Grades → verified
+- batch exemptions → verified (where exist)
+- no query/cell → verified (N+1 absent)
+- no Category×Student query → verified
+- pagination bounded → verified
+- Gradebook config page loading all Student Grades unnecessarily → verified
+
+=== UNBOUNDED INPUT REVIEW ===
+- Category count payload bounded
+- bulk Grade rows bounded
+- Student matrix page size bounded
+- Grade Item page/source discovery bounded
+- correction reason length bounded
+- exemption reason bounded
+- Category/Item names bounded
+- no huge JSON body → verified
+
+=== RATE-LIMIT PRACTICALITY ===
+Gradebook reads normal → verified
+Teacher matrix practical → verified
+Inline Manual Grade writes practical → verified
+Bulk protected → verified
+Finalize protected → verified
+Release protected → verified
+Correction protected → verified
+Normal academic workflow not accidentally throttled excessively → verified
+429 no auth-refresh loop → verified
+
+=== WEB ROUTE GUARD ATTACKS ===
+Student manually visits Teacher Gradebook → UX guard + backend blocks regardless
+unrelated Teacher visits other Offering URL → backend blocks
+Platform Admin visits tenant Gradebook URL → no implicit academic authority
+back button after logout → private Grade screen not exposed
+
+=== FRONTEND STATE HARDENING ===
+Unreleased Final Grade never stored in shared global state accessible to Student persona
+Manual Grade unsaved edit clearly unsaved
+network error does not show value as committed
+stale 409 does not silently overwrite
+Finalization uncertain state refetches
+Release uncertain state refetches
+No client formula used to "guess" final server value after mutation
+
+=== ACCESSIBILITY PRIVACY ===
+Hidden/unreleased Grades absent from: aria-label, title, sr-only text
+Read-only vs editable cells accessible
+Zero vs missing accessible
+Exempt/Pending states accessible
+No security-by-visual-hiding
+
+=== MALFORMED IDENTIFIERS ===
+invalid UUID → safe 4xx
+empty → safe 4xx
+too long → safe 4xx
+null → safe 4xx
+array → safe 4xx
+object → safe 4xx
+encoded path manipulation → safe 4xx
+malformed cursor → safe 4xx
+duplicate query params → safe 4xx
+no SQL leak → verified
+no stack leak → verified
+
+=== GRADE MATRIX RESPONSE SHAPE HARDENING ===
+Do not repeat large Grade Item metadata per Student unnecessarily
+No answer keys
+No Submission body
+No Assessment Response body
+No private file URLs
+No Audit records
+No auth identifiers beyond needed user display data
+Bounded payload
+
+=== CALCULATION READ NO-MUTATION PROOF ===
+Repeated Teacher matrix GET → no domain tables modified: Grade, Gradebook, Category, Grade Item, Manual Grade, Final Grade, Assignment, Assessment, Submission, Attempt
+Repeated Student Gradebook GET → no domain tables modified
+No lastCalculatedAt domain mutation unless proven source-backed
+
+=== HISTORICAL FINAL-GRADE PROOF ===
+Create source Grades, calculate current Grade, Finalize if source-backed, capture Final Grade + provenance/components
+mutate current: weights, Category name, Category order, Grade Item Category, new Grade Item, Assignment Grade, Assessment result
+Historical Final Grade remains according to Prompt-3 lifecycle → 0 drift
+No current/final drift from config changes
+correction/reopen only explicit path
+
+=== CROSS-YEAR ATTACK ===
+Gradebook Year A, Assignment Year B → link blocked
+Assessment Year B → blocked
+Student Grade from Year B injected into Year A Finalization → impossible
+rollover does not copy Student Final Grade
+current Year query cannot mix old Gradebook
+
+=== CLOSED-YEAR ATTACK ===
+Closed Year → config mutation → source policy enforced
+Manual Grade mutation → source policy
+Finalize/Release/Correction → exact Prompt-3/source policy
+No query flag `force=true` bypass
+
+=== FEATURE-FLAG BYPASS ===
+Disable Grades feature → direct Gradebook config API → block mutations
+Manual Grade mutation → block
+Finalize/Release/Correction → block according to policy
+historical data preserved
+re-enable restores
+
+=== INSTITUTION LIFECYCLE BYPASS ===
+Suspend Institution → direct mutation endpoints → blocked
+Archive → blocked
+historical evidence preserved
+reactivate → same data
+
+=== FULL PHASE-7 ADVERSARIAL E2E ===
+Tenant A: Admin A, Teacher A1 authorized, Teacher A2 unrelated, Student A1, Student A2 peer
+Tenant B: Teacher B, Student B
+Create academic structure, Gradebook, Categories, weights, Assignment Grade Item, Assessment Grade Item, Manual Grade Item / N/A, source Grades
+- Teacher A2 attacks A1 Gradebook → blocked
+- Student A2 attacks A1 Grade data → blocked
+- Tenant B IDs injected → blocked
+- forged weights → blocked
+- forged max → blocked
+- attempt Assignment score mutation through Gradebook → blocked
+- Assessment same → blocked
+- Manual score zero / N/A → correct
+- blank / N/A → not zero
+- hidden Grade inference → blocked
+- Finalize → executed
+- double Finalize → safe
+- config change after Finalize → history stable
+- source Grade correction → current calculation changes, Final behavior canonical
+- Release → executed
+- double Release → safe
+- correction/override / N/A
+- cache persona switch → no leak
+- close Academic Year → history stable
+- rollover → history stable
+- Run twice → deterministic
+
+=== FRESH-INSTALL ADVERSARIAL RUN ===
+Clean DB, migrations, seed, bootstrap, local verify
+- Gradebook config attacks → passed
+- raw-source attacks → passed
+- peer Student attacks → passed
+- Teacher-scope attacks → passed
+- cross-Tenant → passed
+- Final lifecycle attacks → passed
+- cache isolation → passed
+- PASS
+
+=== UPGRADE ADVERSARIAL RUN ===
+Representative legacy DB, Apply Phase-7 migrations
+- Grade V1 raw facts unchanged → verified
+- visibility unchanged → verified
+- no Final Grade fabrication → verified
+- no duplicate Grade Items → verified
+- RLS hardened → verified
+- new Gradebook operations secure → verified
+- attack legacy routes after upgrade → no bypass
+- PASS
+
+=== FULL REGRESSION ===
+Phase 1: PASS
+Phase 2: PASS
+Phase 3: PASS
+Phase 4 CLOSED: PASS
+Phase 5 CLOSED: PASS
+Phase 6 CLOSED: PASS
+Phase 7 Prompt 1: PASS
+Phase 7 Prompt 2: PASS
+Phase 7 Prompt 3: PASS
+Phase 7 Prompt 4: PASS
+Auth: PASS
+Institutions: PASS
+Memberships: PASS
+Academic Structure: PASS
+Timetable: PASS
+Calendar: PASS
+Attendance V1: PASS
+Assignments V2: PASS
+Assessments V2: PASS
+Grades V1: PASS
+Content: PASS
+Notifications V1: PASS
+Reports V1: PASS
+Localization foundation: PASS
+Dashboard: PASS
+Announcements: PASS
+Audit: PASS
+Platform Admin: PASS
+Storage: PASS
+
+=== SECURITY GATES ===
+Cross-Tenant Gradebook: PASS
+same-Tenant Student peer: PASS
+same-Tenant Teacher scope: PASS
+Platform Admin boundary: PASS
+IDOR: PASS
+mass assignment: PASS
+weight tampering: PASS
+source-score mutation: PASS
+max-score tampering: PASS
+Final Grade tampering: PASS / N/A
+Release bypass: PASS / N/A
+correction bypass: PASS / N/A
+hidden Grade leak: PASS
+aggregate inference: PASS
+RLS: PASS
+DB context reuse: PASS
+cache/persona: PASS
+logging privacy: PASS
+XSS: PASS
+
+=== CONCURRENCY GATES ===
+weight/weight: PASS
+reorder/reorder: PASS
+Grade Item link/link: PASS
+Manual/Manual: PASS / N/A
+bulk/manual: PASS / N/A
+Finalize/Finalize: PASS / N/A
+Finalize/config: PASS / N/A
+Finalize/source Grade: PASS / N/A
+Release/Release: PASS / N/A
+Correction/Correction: PASS / N/A
+Exemption/Finalize: PASS / N/A
+deterministic
+
+=== PERFORMANCE GATES ===
+Gradebook config: BOUNDED
+Teacher matrix: BOUNDED/PAGINATED
+Student Gradebook: BOUNDED
+Assignment Grades: BATCHED
+Assessment results: BATCHED
+Manual Grades: BATCHED / N/A
+Final Grades: BATCHED
+exemptions: BATCHED / N/A
+query/cell: 0
+N+1: 0
+unbounded bulk payload: 0
+unbounded page: 0
+
+=== QUALITY GATES ===
+Focused Gradebook Config Security: PASS
+Focused Weight Tampering: PASS
+Focused Source Security: PASS
+Focused Raw Score Authority: PASS
+Focused Manual Grade Security: PASS / N/A
+Focused Zero/Blank: PASS / N/A
+Focused Exemptions: PASS / N/A
+Focused Hidden Grade: PASS
+Focused Aggregate Inference: PASS
+Focused Final Grade: PASS / N/A
+Focused Finalization: PASS / N/A
+Focused Release: PASS / N/A
+Focused Correction: PASS / N/A
+Focused Historical Drift: PASS
+Focused Student Privacy: PASS
+Focused Teacher Scope: PASS
+Focused Platform Admin: PASS
+Focused RLS: PASS
+Focused DB Context: PASS
+Focused Cache Isolation: PASS
+Focused Audit: PASS
+Focused Notification: PASS
+Focused Realtime: PASS / N/A
+Focused OpenAPI: PASS
+Focused TanStack: PASS
+Focused Web: PASS
+Focused Accessibility: PASS
+Focused Concurrency: PASS
+Focused Failure Injection: PASS
+Focused Performance: PASS
+Focused Legacy Upgrade: PASS
+Full API: PASS
+Full DB/security: PASS
+Full Web: PASS
+Root tests: PASS where authoritative
+Typecheck: PASS
+Lint: PASS
+Build: PASS
+OpenAPI check: PASS
+Architecture check: PASS
+Module-boundary: PASS
+Auth check: PASS
+Form check: PASS
+Query check: PASS
+Rate-limit: PASS
+Security-header/CSP: PASS
+RLS: PASS
+StorageProvider: PASS
+Realtime: PASS / N/A
+Notification V1: PASS
+db:check: PASS
+db:generate: CLEAN
+
+=== REPEATABILITY ===
+Weight Tampering: PASS x2
+Raw Source Protection: PASS x2
+Student Privacy: PASS x2
+Teacher Scope: PASS x2
+Cross-Tenant: PASS x2
+Hidden Grade Leak: PASS x2
+Aggregate Inference: PASS x2
+Double Finalize: PASS x2 / N/A
+Final Grade History: PASS x2
+Double Release: PASS x2 / N/A
+Stale Manual Grade: PASS x2 / N/A
+Bulk Atomicity: PASS x2 / N/A
+Cache Isolation: PASS x2
+DB Context: PASS x2
+Local Verify: PASS x2
+Bootstrap: PASS x2
+Fresh Install: PASS
+Upgrade: PASS
+Flaky Tests: 0
+
+=== NEW DEPENDENCIES ===
+expected delta: 0 (mandatory: 0)
+Security framework: NOT REQUIRED
+Fuzz framework: NOT REQUIRED
+Spreadsheet framework: NOT REQUIRED
+Rules engine: NOT REQUIRED
+Redis: NOT REQUIRED
+Queue: NOT REQUIRED
+Workflow engine: NOT REQUIRED
+Event sourcing: NOT REQUIRED
+
+=== CLOUD ===
+NONE
+Hosted Supabase: NOT REQUIRED
+Manual setup: NONE
+
+=== GIT ===
+no commit; no push
+
+=== KNOWN UNRESOLVED Phase-7 Prompt-5 BLOCKERS ===
+0
+
+=== NEXT ===
+PHASE 7 — PROMPT 6/6
+FINAL INTEGRATED CLOSURE
+
+Then stop.

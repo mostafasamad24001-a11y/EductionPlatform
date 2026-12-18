@@ -1,0 +1,1744 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 6 OF 11
+# ACADEMIC CORE HARDENING
+
+You are now authorized to begin:
+
+# PHASE 6 — ACADEMIC CORE HARDENING
+
+This phase strengthens the canonical academic structure of Campus.
+
+Campus already has substantial backend support for:
+
+- Academic Years
+- Terms
+- Programs
+- Levels
+- Cohorts
+- Subjects
+- Subject Offerings
+- Academic Enrollments
+- Offering Enrollments
+- Teaching Assignments
+- Academic Year Rollover
+
+The purpose of Phase 6 is NOT to rebuild these domains.
+
+The purpose is to:
+
+# VERIFY, HARDEN, COMPLETE, TEST, AND CONSOLIDATE THE EXISTING ACADEMIC CORE.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before modifying anything:
+
+Read the ACTUAL Phase 5 result.
+
+Proceed only if Phase 5 ended with:
+
+`READY FOR PHASE 6 — ACADEMIC CORE HARDENING`
+
+If Phase 5 has unresolved blockers:
+
+STOP.
+
+Do not bypass them.
+
+---
+
+# 2. PRIMARY OBJECTIVES
+
+Phase 6 must deeply inspect and harden:
+
+1. Academic Year lifecycle
+2. Term lifecycle
+3. Program hierarchy
+4. Level hierarchy
+5. Cohort hierarchy
+6. Subject definitions
+7. Subject Offerings
+8. Academic Enrollments
+9. Offering Enrollments
+10. Teaching Assignments
+11. Academic Year Rollover
+12. Cross-domain relationship validation
+13. Tenant isolation
+14. Resource authorization
+15. Transaction safety
+16. Conflict handling
+17. Historical integrity
+18. Negative tests
+19. Rollover regression coverage
+
+The result should be a stable academic foundation for Phase 7 workflows.
+
+---
+
+# 3. DO NOT REDESIGN THE DATABASE
+
+The dedicated Database phase comes later.
+
+Do NOT:
+
+- create migrations
+- edit migrations
+- add tables
+- add columns
+- change foreign keys
+- add indexes
+- alter constraints
+- change RLS policies
+- change production DB roles
+- restructure academic schema
+
+If a correct fix requires schema work:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Implement only the strongest safe backend-level fix possible.
+
+---
+
+# 4. PRESERVE CURRENT ACADEMIC MODEL
+
+Do NOT casually redefine:
+
+- what Academic Year means
+- what Term means
+- Program vs Level
+- Cohort meaning
+- Subject vs Offering
+- Enrollment semantics
+- Teaching Assignment semantics
+- rollover semantics
+
+Inspect the current repository first.
+
+Use current source-backed terminology.
+
+---
+
+# 5. START WITH ACADEMIC DOMAIN MAP
+
+Before editing code, map:
+
+Academic Year
+
+→ Terms
+
+→ Programs
+
+→ Levels
+
+→ Cohorts
+
+→ Subjects
+
+→ Offerings
+
+→ Students / Academic Enrollments
+
+→ Offering Enrollments
+
+→ Teachers / Teaching Assignments
+
+→ Timetable / Attendance / Assignments / Assessments / Grades
+
+→ Rollover
+
+Understand actual relationships before changing behavior.
+
+---
+
+# 6. TENANT BOUNDARY
+
+Every academic entity must belong to the correct institution context.
+
+Verify:
+
+- IDs cannot be mixed across tenants
+- parent-child relationships stay within one tenant
+- creation derives/validates tenant correctly
+- updates cannot move resources between tenants
+- list/get routes remain tenant-scoped
+
+Use the hardened Phase 2 authorization architecture.
+
+---
+
+# 7. PLATFORM ADMIN BOUNDARY
+
+Preserve:
+
+# PLATFORM ADMIN DOES NOT AUTOMATICALLY RECEIVE TENANT ACADEMIC ACCESS.
+
+Do not add academic bypasses during Phase 6.
+
+---
+
+# 8. PARENT/CHILD CONSISTENCY
+
+This is a major Phase 6 concern.
+
+Where an API accepts multiple related IDs:
+
+verify they belong together.
+
+Examples:
+
+- Term → Academic Year
+- Level → Program
+- Cohort → Program/Level/Academic Year where applicable
+- Offering → Subject/Term/Year/Cohort
+- Enrollment → Student/Academic structure
+- Teaching Assignment → Teacher/Offering
+
+Do not validate each ID independently and assume the combination is valid.
+
+---
+
+# 9. CROSS-TENANT PARENT ATTACKS
+
+Explicitly test:
+
+valid parent from Tenant A
+
++
+
+valid child from Tenant B
+
+must be rejected.
+
+Do this on representative high-risk academic relationships.
+
+---
+
+# 10. ACADEMIC YEARS — INVENTORY
+
+Inspect current Academic Year implementation.
+
+Determine:
+
+- fields
+- date boundaries
+- status/lifecycle
+- active/current concept
+- creation
+- update
+- activation
+- archival/closure if real
+- deletion rules
+- historical references
+- rollover relationship
+
+Use actual repository semantics.
+
+---
+
+# 11. ACADEMIC YEAR DATE VALIDATION
+
+Verify:
+
+- start date is valid
+- end date is valid
+- start < end
+- malformed ranges rejected
+
+Do not invent rules about exact month/day ranges unless product already defines them.
+
+---
+
+# 12. MULTIPLE ACTIVE YEARS
+
+Determine current rule.
+
+If product allows only one active/current Academic Year per institution:
+
+ensure backend enforces this as strongly as possible with existing model.
+
+If DB constraint is needed:
+
+record Database dependency.
+
+Do not assume this invariant if current product permits overlap.
+
+---
+
+# 13. YEAR STATUS TRANSITIONS
+
+If Academic Year has statuses:
+
+validate allowed transitions.
+
+Examples conceptually:
+
+draft → active → closed
+
+Use actual statuses.
+
+Do not invent a lifecycle.
+
+---
+
+# 14. HISTORICAL YEARS
+
+Do not make historical data inaccessible merely because a year is closed.
+
+Authorized historical reads should remain possible according to existing product semantics.
+
+---
+
+# 15. DELETING ACADEMIC YEARS
+
+Inspect current behavior.
+
+Do not allow destructive deletion if dependent academic/history data makes it unsafe unless canonical architecture explicitly supports it.
+
+Prefer existing archive/status behavior.
+
+Do not invent soft delete if schema lacks it.
+
+---
+
+# 16. TERMS — INVENTORY
+
+Inspect Term implementation.
+
+Verify relationship to Academic Year.
+
+Audit:
+
+- create
+- read
+- update
+- lifecycle
+- ordering
+- dates
+- authorization
+
+---
+
+# 17. TERM DATE BOUNDS
+
+A Term should respect Academic Year boundaries if that is the current product invariant.
+
+Verify this against source/business rules.
+
+Add tests.
+
+---
+
+# 18. OVERLAPPING TERMS
+
+Determine whether overlapping Terms are allowed.
+
+Do NOT invent a prohibition.
+
+If product expects non-overlap:
+
+enforce where backend can.
+
+If DB support is required:
+
+record dependency.
+
+---
+
+# 19. TERM PARENT VALIDATION
+
+A Term must not be associated with an Academic Year belonging to another institution.
+
+Test explicitly.
+
+---
+
+# 20. PROGRAMS — INVENTORY
+
+Inspect Programs.
+
+Audit:
+
+- CRUD
+- code/name validation
+- tenant scope
+- status/lifecycle
+- references from Levels/Cohorts/Enrollments
+
+Do not invent degree-credit semantics.
+
+---
+
+# 21. PROGRAM IDENTIFIERS
+
+If Program codes exist:
+
+validate canonical normalization and uniqueness behavior according to current model.
+
+If uniqueness requires DB change:
+
+record dependency.
+
+---
+
+# 22. LEVELS — INVENTORY
+
+Inspect Level implementation.
+
+Verify:
+
+- correct Program relationship
+- ordering/sequence
+- lifecycle
+- tenant scope
+- downstream Cohort/Enrollment use
+
+---
+
+# 23. LEVEL ORDER
+
+If Levels have an explicit order:
+
+validate safe numeric ordering.
+
+Do not infer progression rules solely from level number unless product already does.
+
+---
+
+# 24. MOVING LEVELS BETWEEN PROGRAMS
+
+Do not allow unsafe reassignment of a Level to a different Program when dependent records make that historically incorrect.
+
+Follow existing semantics.
+
+---
+
+# 25. COHORTS — INVENTORY
+
+Inspect Cohort model and service.
+
+Determine actual relationships such as:
+
+- Academic Year
+- Program
+- Level
+- section/group
+- status
+
+Do not assume all listed relationships exist.
+
+---
+
+# 26. COHORT CONSISTENCY
+
+Verify Cohort parent references form a valid academic combination.
+
+Example:
+
+Level must belong to selected Program.
+
+If Academic Year context exists:
+
+it must belong to the same tenant.
+
+---
+
+# 27. COHORT MEMBERSHIP
+
+Do not confuse:
+
+Cohort entity
+
+with:
+
+Academic Enrollment.
+
+Students should enter Cohorts through the canonical enrollment architecture.
+
+Do not duplicate membership data.
+
+---
+
+# 28. SUBJECTS — CANONICAL DEFINITION
+
+Preserve strict distinction:
+
+# SUBJECT ≠ SUBJECT OFFERING
+
+Subject should represent the canonical academic subject/course definition.
+
+Offering should represent delivery in an academic context.
+
+Do not conflate them.
+
+---
+
+# 29. SUBJECTS — INVENTORY
+
+Audit:
+
+- name
+- code
+- description if real
+- lifecycle
+- tenant scope
+- relationships
+- CRUD
+
+Do not introduce credit-hours or prerequisite systems unless source-backed.
+
+---
+
+# 30. SUBJECT CODE CONSISTENCY
+
+Inspect normalization/uniqueness rules.
+
+Do not silently change case sensitivity or code semantics without evidence.
+
+---
+
+# 31. SUBJECT OFFERINGS — INVENTORY
+
+Audit the full Offering model.
+
+Determine actual relationships to:
+
+- Subject
+- Academic Year
+- Term
+- Program
+- Level
+- Cohort
+- teachers
+- timetable
+- enrollments
+
+Use actual repository model.
+
+---
+
+# 32. OFFERING VALID COMBINATION
+
+An Offering must not contain a structurally invalid combination.
+
+Examples:
+
+- Term from different Academic Year
+- Level from another Program
+- Cohort from incompatible Level
+- Subject from another tenant
+
+Implement backend validation where current schema alone does not protect it.
+
+---
+
+# 33. OFFERING LIFECYCLE
+
+Inspect:
+
+- create
+- update
+- activate/publish if real
+- close/archive if real
+
+Do not invent lifecycle states.
+
+---
+
+# 34. OFFERING DUPLICATES
+
+Determine canonical duplicate rules.
+
+Do not create multiple identical offerings accidentally if current domain forbids them.
+
+If robust uniqueness requires DB constraint:
+
+record dependency.
+
+---
+
+# 35. OFFERING HISTORY
+
+Avoid destructive structural edits after downstream academic work exists where current domain expects historical stability.
+
+Examples:
+
+- attendance
+- assignments
+- assessments
+- grades
+
+Do not create broad new restriction unless source semantics justify it.
+
+---
+
+# 36. ACADEMIC ENROLLMENT — DEFINITION
+
+Preserve distinction:
+
+# ACADEMIC ENROLLMENT
+
+represents the student's broader academic placement/context.
+
+It is NOT the same as enrollment into one Subject Offering.
+
+---
+
+# 37. ACADEMIC ENROLLMENT INVENTORY
+
+Audit:
+
+- student
+- academic year
+- program
+- level
+- cohort
+- status
+- lifecycle
+- tenant
+- uniqueness
+
+Use actual current fields.
+
+---
+
+# 38. ACADEMIC ENROLLMENT AUTHORIZATION
+
+Verify appropriate administrative capability is required for mutations.
+
+Students may read their own authorized academic enrollment if product supports it.
+
+Do not allow students to change placement.
+
+---
+
+# 39. ENROLLMENT PARENT CONSISTENCY
+
+Validate academic combination.
+
+Examples if applicable:
+
+- Level belongs to Program
+- Cohort belongs to Program/Level
+- Academic Year belongs to tenant
+- Student belongs/is eligible for tenant membership
+
+Do not trust client-provided relationships.
+
+---
+
+# 40. MULTIPLE ENROLLMENTS
+
+Determine current rules for:
+
+- multiple years
+- active enrollment
+- historical enrollment
+- concurrent program enrollment
+
+Do not invent restrictions.
+
+---
+
+# 41. ENROLLMENT STATUS
+
+Validate allowed status transitions if statuses exist.
+
+Do not permit arbitrary client-controlled status values.
+
+---
+
+# 42. OFFERING ENROLLMENT — DEFINITION
+
+Preserve distinction:
+
+Offering Enrollment connects a Student to a specific Subject Offering.
+
+Do not merge it with Academic Enrollment.
+
+---
+
+# 43. OFFERING ENROLLMENT INVENTORY
+
+Audit:
+
+- student
+- offering
+- status
+- create/enroll
+- remove/withdraw
+- authorization
+- duplicate behavior
+
+---
+
+# 44. OFFERING ENROLLMENT ELIGIBILITY
+
+Verify whether current product requires:
+
+- matching Academic Enrollment
+- correct Program/Level/Cohort
+- active Academic Year
+- tenant membership
+
+Enforce only source-backed rules.
+
+---
+
+# 45. DUPLICATE OFFERING ENROLLMENT
+
+Ensure repeated enrollment requests do not unintentionally create duplicate logical enrollment where current model forbids it.
+
+Use existing uniqueness/transaction mechanisms.
+
+---
+
+# 46. WITHDRAWAL / REMOVAL
+
+Inspect existing semantics.
+
+Do not hard-delete historically important enrollment data if product currently preserves status/history.
+
+Use existing model.
+
+---
+
+# 47. TEACHING ASSIGNMENTS — DEFINITION
+
+Teaching Assignment should connect an authorized Teacher to a specific Offering/context.
+
+A Teacher role alone must not authorize every Offering.
+
+---
+
+# 48. TEACHING ASSIGNMENT INVENTORY
+
+Audit:
+
+- teacher
+- offering
+- role/type if present
+- create
+- update
+- removal
+- tenant scope
+- uniqueness
+- multiple teachers
+
+---
+
+# 49. TEACHER ELIGIBILITY
+
+Verify assigned user has appropriate tenant membership/teacher capability according to current architecture.
+
+Do not allow arbitrary users from another tenant to be assigned.
+
+---
+
+# 50. MULTIPLE TEACHERS
+
+If current product supports multiple teachers per Offering:
+
+preserve it.
+
+Do not accidentally enforce one teacher merely for simplicity.
+
+---
+
+# 51. DUPLICATE TEACHING ASSIGNMENTS
+
+Ensure repeated assignment does not create duplicate logical records if duplicates are invalid.
+
+If DB uniqueness is lacking:
+
+apply safe service-level checks and record DB dependency.
+
+---
+
+# 52. TEACHER REMOVAL
+
+Inspect downstream implications.
+
+Do not delete historical academic actions authored by a Teacher when removing their current teaching assignment.
+
+---
+
+# 53. AUTHORIZATION DERIVED FROM TEACHING ASSIGNMENTS
+
+Review downstream helper/policy logic.
+
+A Teacher's resource-level access should derive from canonical Teaching Assignments where relevant.
+
+Do not duplicate scope logic inconsistently.
+
+Deep workflow authorization is further exercised in Phase 7.
+
+---
+
+# 54. TRANSACTION SAFETY
+
+Identify academic mutations involving multiple related writes.
+
+Examples may include:
+
+- enrollment creation
+- offering setup
+- teaching assignment
+- rollover
+
+Ensure atomic operations use existing transaction architecture appropriately.
+
+Do not wrap trivial single writes unnecessarily.
+
+---
+
+# 55. PARTIAL FAILURE
+
+A multi-step academic mutation should not leave partially-created academic state after a failure.
+
+Add tests for relevant operations.
+
+---
+
+# 56. CONCURRENCY
+
+Review race-sensitive operations.
+
+Examples:
+
+- duplicate enrollment
+- duplicate offering
+- duplicate teaching assignment
+- Academic Year activation
+- rollover
+
+Use current locking/transaction mechanisms.
+
+Do not invent distributed locks.
+
+---
+
+# 57. CHECK-THEN-INSERT RACES
+
+Look for:
+
+check existence
+
+→ insert
+
+patterns that may race.
+
+If DB uniqueness already protects them:
+
+handle conflicts cleanly.
+
+If not:
+
+record Database dependency.
+
+---
+
+# 58. CONFLICT RESPONSES
+
+Use Phase 1 error contracts.
+
+Return predictable conflict errors.
+
+Do not expose raw database unique-constraint errors.
+
+---
+
+# 59. ACADEMIC YEAR ROLLOVER — CRITICAL SUBPHASE
+
+Perform a deep review of the existing Academic Year Rollover backend.
+
+This was previously identified as implemented, with:
+
+- preview concepts
+- validation
+- transaction usage
+- locking
+
+but Phase 0.5 noted a lack of clearly dedicated rollover service regression coverage.
+
+Phase 6 MUST address this.
+
+---
+
+# 60. ROLLOVER INVENTORY
+
+Map actual rollover flow:
+
+source Academic Year
+
+→ target Academic Year
+
+→ preview
+
+→ validation/conflicts
+
+→ execution
+
+→ copied/carried entities
+
+→ history/audit/result
+
+Do not guess what is carried.
+
+Inspect source.
+
+---
+
+# 61. ROLLOVER PREVIEW
+
+Preview must be:
+
+- read-only
+- deterministic for the same unchanged source state
+- permission-protected
+- tenant-scoped
+- honest about conflicts/skips
+
+Preview must not silently mutate production/domain data.
+
+---
+
+# 62. ROLLOVER EXECUTION
+
+Execution must:
+
+- require explicit authorized action
+- revalidate important assumptions
+- use transaction protection
+- avoid partial rollover
+- remain tenant-scoped
+
+Do not trust an old preview blindly if source state changed.
+
+---
+
+# 63. ROLLOVER SOURCE / TARGET
+
+Verify:
+
+- source and target are valid
+- same institution
+- not same Academic Year
+- lifecycle/status permits operation according to current rules
+
+Do not invent additional restrictions.
+
+---
+
+# 64. ROLLOVER CONTENT
+
+Document exactly what the current backend carries forward.
+
+Potential examples may include:
+
+- Programs
+- Levels
+- Cohorts
+- Offerings
+- Teaching Assignments
+
+Only report/retain what source actually implements.
+
+Do not automatically carry students/grades/attendance unless explicitly designed.
+
+---
+
+# 65. HISTORICAL INTEGRITY
+
+Rollover must not rewrite the previous academic year's historical records.
+
+Old:
+
+- attendance
+- grades
+- assignments
+- assessments
+
+must remain associated with their original year/context.
+
+---
+
+# 66. ROLLOVER DUPLICATE EXECUTION
+
+Inspect repeat execution behavior.
+
+A repeated request must not silently duplicate academic structure.
+
+Use current locking/conflict/idempotency logic.
+
+---
+
+# 67. ROLLOVER CONCURRENCY
+
+Add a DB-backed test for concurrent or overlapping rollover attempts if current locking architecture supports it.
+
+Ensure only valid execution succeeds.
+
+Avoid flaky timing.
+
+---
+
+# 68. ROLLOVER FAILURE AT MIDPOINT
+
+Where practical:
+
+test that failure during execution rolls back the transaction.
+
+No half-completed target structure should remain.
+
+---
+
+# 69. ROLLOVER AUTHORIZATION
+
+Only properly authorized tenant academic administration should execute rollover.
+
+Student/Teacher ordinary roles must be denied.
+
+Platform Admin must not automatically bypass tenant academic membership/policy.
+
+---
+
+# 70. ROLLOVER TEST COVERAGE
+
+Add dedicated rollover tests covering at minimum:
+
+- valid preview
+- preview no mutation
+- invalid source/target
+- cross-tenant denial
+- unauthorized execution
+- successful execution
+- duplicate/conflict behavior
+- transaction rollback or atomicity
+- historical source untouched
+
+Use actual current semantics.
+
+---
+
+# 71. ROLLOVER AUDIT
+
+If current Audit architecture records rollover:
+
+verify useful event metadata exists without sensitive data.
+
+Do not build a new audit system.
+
+---
+
+# 72. BULK OPERATIONS
+
+If academic administration supports bulk enrollment/assignment:
+
+inspect actual behavior.
+
+Ensure:
+
+- authorization
+- validation
+- transaction semantics
+- partial failure behavior
+
+Do not invent bulk APIs.
+
+---
+
+# 73. DELETE SAFETY
+
+Review destructive mutations across the academic core.
+
+Do not let deletion break referential/history assumptions.
+
+Use existing status/archive mechanisms where available.
+
+If DB constraints are required:
+
+record dependency.
+
+---
+
+# 74. HISTORICAL REFERENTIAL STABILITY
+
+An old grade, attendance record, assessment attempt, etc. must not suddenly refer to a different academic structure because an admin edited a parent relationship.
+
+Identify dangerous mutable relationships.
+
+If safe prevention can be done at service level:
+
+implement it.
+
+If deeper model redesign is required:
+
+defer to Database Phase.
+
+---
+
+# 75. AUDIT METADATA
+
+Academic administrative changes should use existing Audit infrastructure where currently expected.
+
+Do not add sensitive request bodies to Audit metadata.
+
+---
+
+# 76. API CONTRACTS
+
+Use Phase 1 standards for:
+
+- request validation
+- response envelope
+- errors
+- pagination
+- filters
+- OpenAPI
+
+Do not introduce domain-specific inconsistencies.
+
+---
+
+# 77. LIST ENDPOINTS
+
+Review academic lists for:
+
+- tenant filtering
+- pagination
+- relevant academic filters
+- stable ordering
+
+Do not introduce broad performance rewrites.
+
+---
+
+# 78. N+1 OBSERVATIONS
+
+If academic services show obvious N+1 patterns:
+
+fix only straightforward query issues that require no schema/index changes.
+
+Otherwise record for Phase 11/Database Phase.
+
+---
+
+# 79. SEARCH / FILTERS
+
+Validate source-backed filters such as:
+
+- Academic Year
+- Term
+- Program
+- Level
+- Cohort
+- Subject
+- Offering
+- status
+
+A filter must never bypass authorization.
+
+---
+
+# 80. CURRENT / ACTIVE CONTEXT
+
+Inspect any helper selecting:
+
+- current Academic Year
+- active Term
+
+Ensure it is deterministic and tenant-aware.
+
+Do not use global current-year state across tenants.
+
+---
+
+# 81. DEFAULT YEAR BEHAVIOR
+
+Do not silently select an arbitrary Academic Year if more than one candidate exists and product semantics require explicit context.
+
+Follow existing rules.
+
+---
+
+# 82. TENANT BRANDING / SETTINGS
+
+Do not mix academic hardening with unrelated institution settings.
+
+---
+
+# 83. CALENDAR RELATIONSHIP
+
+Phase 5 Calendar now consumes academic context.
+
+Ensure Phase 6 changes do not break:
+
+- calendar filters
+- timetable relationships
+- term/year associations
+
+Run relevant regression tests where touched.
+
+---
+
+# 84. PHASE 7 BOUNDARY
+
+Do not deeply modify:
+
+- attendance behavior
+- assignment workflow
+- assessment attempts
+- grade calculations
+
+Those belong to Phase 7.
+
+Phase 6 may strengthen their referenced academic structure only.
+
+---
+
+# 85. FILES / CONTENT
+
+Do not perform Phase 8 work.
+
+Academic entity relationships to content may be validated if required, but storage hardening remains later.
+
+---
+
+# 86. REPORTS
+
+Do not rewrite reports.
+
+Ensure academic structural changes do not break report filters/context.
+
+Phase 10 owns report consolidation.
+
+---
+
+# 87. PRODUCT EXPANSIONS
+
+Do NOT add:
+
+- degree audit
+- prerequisites
+- GPA
+- credit hours
+- elective rules
+- major/minor systems
+- graduation requirements
+
+unless already source-backed.
+
+Record them as Product Gaps only if encountered.
+
+---
+
+# 88. DATABASE PHASE CANDIDATES
+
+During Phase 6, actively note potential DB-level needs such as:
+
+- uniqueness constraints
+- composite foreign keys
+- parent consistency constraints
+- current-year uniqueness
+- indexes
+- immutable historical relationships
+
+Do not implement them.
+
+---
+
+# 89. TEST STRATEGY
+
+Add meaningful tests for changed behavior.
+
+Prioritize:
+
+- parent/child validation
+- tenant isolation
+- authorization
+- duplicate prevention
+- conflict behavior
+- concurrency
+- rollover
+
+Avoid low-value snapshots.
+
+---
+
+# 90. CROSS-TENANT TEST MATRIX
+
+At minimum include representative tests across several academic domains.
+
+Examples:
+
+Tenant A Program + Tenant B Level
+
+Tenant A Offering + Tenant B Subject
+
+Tenant A Teacher + Tenant B Offering
+
+Tenant A Student + Tenant B Enrollment
+
+All must fail safely.
+
+---
+
+# 91. STUDENT MUTATION DENIAL
+
+Students must not be able to perform academic administration mutations.
+
+Add representative regression tests if missing.
+
+---
+
+# 92. TEACHER ADMINISTRATION BOUNDARY
+
+Teachers should not automatically gain Academic Structure administration rights merely through teaching role.
+
+Use canonical capabilities.
+
+---
+
+# 93. TENANT ADMIN
+
+Tenant Admin operations should follow explicit capability model.
+
+Do not hardcode role names where capability checks already exist.
+
+---
+
+# 94. INVALID ID COMBINATIONS
+
+Test valid IDs combined into invalid relationships.
+
+This catches subtle authorization/data-integrity issues better than only malformed-ID tests.
+
+---
+
+# 95. TEST DATABASE
+
+Use the established loopback-local isolated PostgreSQL test environment.
+
+Do not use remote `.env`.
+
+---
+
+# 96. TARGETED TESTS DURING DEVELOPMENT
+
+Run focused tests by academic area first.
+
+Examples:
+
+- years/terms
+- programs/levels/cohorts
+- subjects/offerings
+- enrollments
+- teaching assignments
+- rollover
+
+Then perform the full suite.
+
+---
+
+# 97. FINAL TYPECHECK
+
+After final Phase 6 changes run canonical typecheck.
+
+Must PASS.
+
+---
+
+# 98. FINAL LINT
+
+Run canonical lint.
+
+Must PASS.
+
+---
+
+# 99. FULL TEST SUITE
+
+Run complete canonical repository test workflow against the safe isolated local test DB.
+
+Do not reuse previous phase results.
+
+Report actual new counts.
+
+---
+
+# 100. BUILD
+
+Run canonical supported development/local build.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 101. DB CHECK
+
+Run canonical `db:check`.
+
+Known migration-order warnings may remain.
+
+Do not modify migrations.
+
+---
+
+# 102. OPENAPI
+
+Run current OpenAPI/contract verification.
+
+Touched Academic Core endpoints must remain accurate.
+
+---
+
+# 103. NO PRODUCTION PROVIDERS
+
+Do not contact production services.
+
+---
+
+# 104. NO DEPLOYMENT
+
+Do not deploy backend/frontend/database.
+
+---
+
+# 105. GIT SAFETY
+
+Unless separately authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Source edits may remain in working tree.
+
+---
+
+# 106. PHASE 6 SUCCESS CRITERIA
+
+Phase 6 may be marked COMPLETE only if:
+
+1. Academic Core architecture was deeply inspected.
+2. Academic Year lifecycle is validated.
+3. Terms are correctly bound to Academic Years.
+4. Programs/Levels relationships are hardened.
+5. Cohort parent relationships are hardened.
+6. Subject vs Offering distinction is preserved.
+7. Offerings validate academic context.
+8. Academic Enrollment is distinct and consistent.
+9. Offering Enrollment is distinct and consistent.
+10. Teaching Assignments enforce tenant/teacher/offering relationships.
+11. Cross-tenant parent-child combinations are rejected.
+12. Duplicate logical relationships are handled safely.
+13. Multi-step mutations use transactions where appropriate.
+14. Academic history is not casually rewritten.
+15. Rollover preview is verified.
+16. Rollover execution is transaction-safe.
+17. Rollover duplicate/conflict behavior is verified.
+18. Dedicated rollover regression tests exist.
+19. Platform Admin tenant boundary remains intact.
+20. No unsupported academic product system was invented.
+21. No schema/migration changes occurred.
+22. Typecheck passes.
+23. Lint passes.
+24. Full tests pass after final changes.
+25. Build passes.
+26. No Critical/High Phase 6 defect remains.
+
+---
+
+# 107. REQUIRED FINAL RESPONSE — FIRST LINE
+
+First line exactly:
+
+`PHASE 6 — COMPLETE`
+
+or:
+
+`PHASE 6 — NOT COMPLETE`
+
+---
+
+# 108. REQUIRED FINAL RESPONSE — STARTING STATE
+
+Report:
+
+### Starting state
+- Phase 5 readiness consumed
+- branch
+- starting HEAD
+- working-tree state
+- local test DB strategy
+
+---
+
+# 109. REQUIRED FINAL RESPONSE — ACADEMIC DOMAIN MATRIX
+
+Provide:
+
+| Domain | Previous State | Final State | Main Hardening | Remaining Gap |
+|---|---|---|---|---|
+| Academic Years | | | | |
+| Terms | | | | |
+| Programs | | | | |
+| Levels | | | | |
+| Cohorts | | | | |
+| Subjects | | | | |
+| Offerings | | | | |
+| Academic Enrollment | | | | |
+| Offering Enrollment | | | | |
+| Teaching Assignments | | | | |
+| Rollover | | | | |
+
+Use actual evidence.
+
+---
+
+# 110. REQUIRED FINAL RESPONSE — IMPLEMENTED CHANGES
+
+For each meaningful change report:
+
+- module/file
+- issue
+- implementation
+- compatibility impact
+
+Do not list trivial formatting edits.
+
+---
+
+# 111. REQUIRED FINAL RESPONSE — INVARIANTS
+
+List the important academic invariants now enforced at backend level.
+
+Example categories:
+
+- tenant consistency
+- parent-child consistency
+- enrollment uniqueness
+- offering validity
+- teaching assignment validity
+- rollover safety
+
+Use actual implementation.
+
+---
+
+# 112. REQUIRED FINAL RESPONSE — ROLLOVER
+
+Provide a dedicated:
+
+### Academic Year Rollover
+
+Report:
+
+- preview behavior
+- execution behavior
+- entities actually carried
+- authorization
+- transaction strategy
+- concurrency/conflict handling
+- duplicate-execution behavior
+- tests added
+- known limitations
+
+Do not invent carried entities.
+
+---
+
+# 113. REQUIRED FINAL RESPONSE — AUTHORIZATION
+
+Report verified behavior for:
+
+- Student
+- Teacher
+- Tenant Admin
+- Platform Admin
+
+for Academic Core administration.
+
+---
+
+# 114. REQUIRED FINAL RESPONSE — TESTS
+
+Report fresh:
+
+### Targeted Academic Core tests
+- files/tests
+- PASS/FAIL
+
+### Rollover tests
+- tests
+- PASS/FAIL
+
+### Typecheck
+- PASS/FAIL
+
+### Lint
+- PASS/FAIL
+
+### Full repository tests
+- files
+- tests
+- passed
+- failed
+- skipped
+
+### Build
+- PASS/FAIL
+
+### OpenAPI
+- PASS/FAIL
+
+### db:check
+- PASS/FAIL + known warnings
+
+---
+
+# 115. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Confirm:
+
+- loopback-local isolated test DB used
+- remote DB contacted? YES/NO
+- production data touched? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+
+---
+
+# 116. REQUIRED FINAL RESPONSE — DATABASE PHASE HANDOFF
+
+Create:
+
+### Database Phase Dependencies
+
+List all academic-core DB items discovered.
+
+Potential categories:
+
+- missing uniqueness
+- composite FK needs
+- indexes
+- RLS
+- immutable-history constraints
+- active-year constraints
+
+Only list actual findings.
+
+Do not implement them.
+
+---
+
+# 117. REQUIRED FINAL RESPONSE — PHASE 7 HANDOFF
+
+List workflow-level issues intentionally deferred to:
+
+# PHASE 7 — ATTENDANCE, ASSIGNMENTS, ASSESSMENTS & GRADES
+
+Examples only where actually discovered:
+
+- attendance semantics
+- assessment attempt race
+- submission lifecycle
+- grade release
+
+Do not fix them here unless needed to prevent Academic Core corruption.
+
+---
+
+# 118. REQUIRED FINAL RESPONSE — PRODUCT GAPS
+
+List academic concepts intentionally not implemented because they are not source-backed.
+
+Examples if applicable:
+
+- prerequisites
+- credits
+- GPA
+- degree audit
+- graduation requirements
+
+Do not classify them as Phase 6 bugs.
+
+---
+
+# 119. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree state
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 120. PHASE 7 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 7 — ATTENDANCE, ASSIGNMENTS, ASSESSMENTS & GRADES`
+
+or:
+
+`NOT READY FOR PHASE 7`
+
+If NOT READY:
+
+list only exact Phase 6 blockers.
+
+DO NOT begin Phase 7 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 6 now.
+
+Read the ACTUAL Phase 5 result first.
+
+Inspect the current Academic Core implementation before modifying code.
+
+Preserve the existing academic model.
+
+Harden tenant consistency, parent-child relationships, lifecycle rules, duplicate prevention, transaction safety and historical integrity.
+
+Perform a deep dedicated review of Academic Year Rollover and add meaningful regression coverage.
+
+Use the existing Phase 1 API contracts and Phase 2 authorization model.
+
+Use only the safe isolated local PostgreSQL test environment.
+
+Do not modify schema or migrations.
+
+Do not invent GPA, degree-audit, prerequisite, credit, or graduation systems.
+
+Run targeted academic tests throughout development and the complete fresh quality pipeline after the final code change.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Return the required Phase 6 report and stop at the Phase 7 readiness decision.
+
+DO NOT BEGIN PHASE 7.

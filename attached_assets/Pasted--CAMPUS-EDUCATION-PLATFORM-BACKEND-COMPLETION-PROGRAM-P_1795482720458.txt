@@ -1,0 +1,1494 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 5 OF 11
+# CALENDAR + HOLIDAYS + SCHEDULING COMPLETION
+
+You are now authorized to begin:
+
+# PHASE 5 — CALENDAR, HOLIDAYS & SCHEDULING COMPLETION
+
+This phase completes the existing source-backed Calendar and scheduling backend.
+
+The prior backend discovery found that Campus already contains:
+
+- timetable/session infrastructure,
+- recurrence concepts,
+- room/session-type concepts,
+- calendar-event concepts,
+- calendar read-route source code,
+- holiday-related service logic,
+
+but some calendar read routes were not registered in the active Fastify application, and holiday functionality did not have a complete API surface.
+
+The purpose of this phase is:
+
+# COMPLETE AND HARDEN THE EXISTING CALENDAR / HOLIDAY / SCHEDULING BACKEND.
+
+Do NOT build a completely new calendar system.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before modifying anything:
+
+Read the ACTUAL Phase 4 result.
+
+Proceed only if it ended with:
+
+`READY FOR PHASE 5 — CALENDAR, HOLIDAYS & SCHEDULING COMPLETION`
+
+If Phase 4 contains an unresolved blocker:
+
+STOP.
+
+Do not bypass it.
+
+---
+
+# 2. PRIMARY OBJECTIVES
+
+Phase 5 should inspect and complete:
+
+1. Calendar route registration
+2. Calendar read API
+3. Holiday API
+4. Date-range filtering
+5. Timetable/calendar boundaries
+6. Recurrence behavior
+7. Academic context
+8. Tenant authorization
+9. Student/Teacher/Admin visibility
+10. Event visibility rules
+11. Consistent contracts
+12. Validation
+13. Tests
+14. OpenAPI
+15. Frontend compatibility
+
+The final result should allow the existing Campus frontend to consume a reliable source-backed calendar system.
+
+---
+
+# 3. DO NOT REDESIGN THE DOMAIN
+
+Preserve existing concepts.
+
+Do NOT invent a new event hierarchy if the repository already has:
+
+- timetable sessions,
+- calendar events,
+- holidays,
+- academic dates,
+- recurrence rules.
+
+Do not replace existing scheduling services with a new architecture merely for elegance.
+
+---
+
+# 4. DATABASE BOUNDARY
+
+The Database phase comes later.
+
+Do NOT:
+
+- create migrations
+- modify Drizzle schema
+- add calendar tables
+- add holiday tables
+- alter constraints
+- add indexes
+- modify RLS
+- edit migration history
+
+If correct Calendar/Holiday behavior requires a schema change:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+and implement only what can be completed safely with the existing model.
+
+---
+
+# 5. SAFE LOCAL DATABASE
+
+Use only the safe isolated local PostgreSQL configuration established previously.
+
+Never run tests against:
+
+- remote DATABASE_URL
+- hosted Supabase production
+- shared development DB
+- production data
+
+Reconfirm loopback-local test configuration before DB-backed tests.
+
+---
+
+# 6. START WITH CURRENT ARCHITECTURE INSPECTION
+
+Before changing code, inspect actual current modules for:
+
+- calendar routes
+- timetable routes
+- session routes
+- holiday service
+- recurrence logic
+- rooms
+- session types
+- academic year/term relationships
+- event schemas
+- shared types
+- frontend API consumers
+- tests
+- OpenAPI definitions
+
+Do not rely only on previous audit summaries.
+
+---
+
+# 7. CONFIRM THE UNREGISTERED ROUTES
+
+The earlier audit found calendar read routes existing in source but not registered in the active server composition.
+
+Verify current reality.
+
+Determine:
+
+- exact route files
+- intended prefixes
+- expected auth hooks
+- dependencies/plugins required
+- why they were not registered
+- whether they are production-ready as written
+
+Do NOT register them blindly before reviewing them.
+
+---
+
+# 8. REGISTER SOURCE-BACKED CALENDAR ROUTES
+
+If the routes are valid and align with current architecture:
+
+register them using the same Fastify plugin/route-registration pattern as other domains.
+
+Preserve:
+
+- API versioning
+- auth hooks
+- tenant context
+- response envelopes
+- validation conventions
+
+Do not introduce a separate Calendar API style.
+
+---
+
+# 9. CALENDAR READ MODEL
+
+Inspect what the current calendar read model returns.
+
+Determine whether it combines or exposes:
+
+- timetable sessions
+- calendar events
+- holidays
+- other academic events
+
+Do not assume every scheduling entity should be merged.
+
+Use actual source semantics.
+
+---
+
+# 10. TIMETABLE VS CALENDAR
+
+Preserve the conceptual difference:
+
+### Timetable
+Structured teaching/session schedule.
+
+### Calendar
+A date-oriented projection of relevant events.
+
+Do not duplicate timetable records into a second persistent calendar source unless the current architecture already does so.
+
+Prefer projection/read-model behavior where appropriate.
+
+---
+
+# 11. SINGLE SOURCE OF TRUTH
+
+Avoid creating two writable copies of the same event.
+
+Example:
+
+A timetable session should not become an independently editable calendar event unless product semantics explicitly require that.
+
+The calendar should reflect canonical domain data.
+
+---
+
+# 12. DATE RANGE
+
+Calendar APIs should support bounded date-range queries where appropriate.
+
+Validate:
+
+- start date
+- end date
+- start <= end
+- maximum range where sensible
+
+Do not allow accidental unbounded multi-year queries if current UI does not require them.
+
+---
+
+# 13. RANGE LIMIT
+
+Choose a reasonable bound based on:
+
+- current frontend behavior
+- existing backend conventions
+- product needs
+
+Do not use an arbitrary tiny limit that breaks legitimate semester/month views.
+
+---
+
+# 14. DATE FORMAT
+
+Use the repository's existing date/time serialization conventions.
+
+Do not globally change timezone/date libraries.
+
+---
+
+# 15. TIMEZONE SEMANTICS
+
+Inspect current scheduling semantics.
+
+Determine whether stored/session times are:
+
+- UTC
+- institution-local
+- date-only
+- timezone-aware timestamps
+
+Preserve current model.
+
+Do not silently reinterpret stored times.
+
+---
+
+# 16. INSTITUTION TIMEZONE
+
+If institution timezone settings already exist:
+
+ensure Calendar projections respect existing semantics.
+
+Do not build a new timezone system.
+
+If correct handling requires DB changes:
+
+record a dependency.
+
+---
+
+# 17. ACADEMIC YEAR FILTERING
+
+Calendar results should respect relevant academic context.
+
+Where current routes support filtering by:
+
+- academic year
+- term
+- program
+- offering
+- cohort
+
+validate the filters.
+
+Do not add every possible filter merely because it could be useful.
+
+---
+
+# 18. TENANT ISOLATION
+
+Every tenant calendar/holiday route must remain institution-scoped.
+
+Verify:
+
+Institution A cannot read or mutate Institution B calendar data by changing IDs.
+
+Use Phase 2 authorization architecture.
+
+---
+
+# 19. RESOURCE AUTHORIZATION
+
+Do not rely only on:
+
+`calendar.read`
+
+or equivalent capability.
+
+Where a Calendar projection contains protected academic information:
+
+resource scope still applies.
+
+Example:
+
+A student should not receive private events belonging only to another cohort/offering unless authorized.
+
+---
+
+# 20. STUDENT CALENDAR
+
+Inspect actual intended Student calendar behavior.
+
+Potentially relevant items may include:
+
+- enrolled offering sessions
+- institution-wide visible events
+- relevant holidays
+- own assessment/assignment dates if already source-backed
+
+Do NOT add assignment/exam calendar projection unless current backend/product already models it.
+
+---
+
+# 21. TEACHER CALENDAR
+
+Teacher visibility should follow actual teaching assignments and institution permissions.
+
+A Teacher should not automatically see every private academic schedule in the institution merely because they are a teacher.
+
+---
+
+# 22. ADMIN CALENDAR
+
+Tenant Admin may legitimately have broader institution-level calendar visibility according to existing capabilities.
+
+Keep tenant boundary intact.
+
+---
+
+# 23. PLATFORM ADMIN
+
+Platform Admin should not automatically gain private tenant academic calendar access.
+
+Preserve the Phase 2 Platform Admin boundary.
+
+---
+
+# 24. HOLIDAY SERVICE INVENTORY
+
+Inspect the existing Holiday-related service.
+
+Determine:
+
+- data source
+- CRUD support
+- tenant scope
+- academic-year relationship
+- date/date-range model
+- name/title
+- description
+- status
+- validation
+- authorization
+
+Do not assume functionality not present.
+
+---
+
+# 25. HOLIDAY API
+
+If the current service/data model supports source-backed holiday operations:
+
+create/register the minimal proper API surface.
+
+Potential operations may include:
+
+- list
+- get
+- create
+- update
+- delete/archive
+
+Only expose operations that are meaningful and supported.
+
+---
+
+# 26. HOLIDAY AUTHORIZATION
+
+Typical read behavior may be broad within an institution.
+
+Mutation must require the appropriate administrative capability.
+
+Use actual permission catalog.
+
+Do not invent a generic super-admin bypass.
+
+---
+
+# 27. HOLIDAY DATE VALIDATION
+
+Validate:
+
+- required dates
+- start/end ordering if range-based
+- duplicate/conflict behavior according to current domain
+- invalid dates
+
+Do not invent conflict rules that the product never defined.
+
+---
+
+# 28. HOLIDAYS AND TIMETABLE
+
+Determine whether holidays:
+
+- merely appear on calendar,
+- prevent session creation,
+- cancel sessions,
+- mark non-teaching days,
+- or have no automatic scheduling side effect.
+
+Use current source behavior.
+
+Do NOT invent automatic cancellation.
+
+---
+
+# 29. NO AUTOMATIC BUSINESS-RULE EXPANSION
+
+Creating a holiday does NOT automatically mean:
+
+- delete classes
+- cancel assignments
+- extend deadlines
+- reschedule exams
+
+unless existing product logic explicitly defines it.
+
+---
+
+# 30. RECURRENCE
+
+Inspect current timetable recurrence implementation.
+
+Determine:
+
+- recurrence storage
+- expansion behavior
+- start/end boundaries
+- exclusions
+- instance identity
+- timezone handling
+
+Do not replace it with a new recurrence engine without need.
+
+---
+
+# 31. RECURRENCE EXPANSION
+
+If Calendar reads recurring sessions:
+
+ensure expansion is bounded by the requested date range.
+
+Never generate infinite recurrence sequences.
+
+---
+
+# 32. RECURRENCE PERFORMANCE
+
+Avoid expanding years of recurrence unnecessarily.
+
+Bound calculation to requested Calendar window.
+
+---
+
+# 33. RECURRENCE VALIDATION
+
+Review existing rules for:
+
+- frequency
+- interval
+- days
+- end date/count
+
+Use canonical validators.
+
+Do not create unsupported recurrence patterns.
+
+---
+
+# 34. SESSION OVERRIDES
+
+If current architecture supports modified/cancelled individual recurring instances:
+
+preserve that behavior.
+
+If it does not:
+
+do not invent it.
+
+Record as product/database gap only if relevant.
+
+---
+
+# 35. ROOMS
+
+Inspect how rooms are related to sessions.
+
+Calendar responses may expose room/location only if users are authorized to see it.
+
+Do not duplicate room administration in this phase.
+
+---
+
+# 36. SESSION TYPES
+
+Preserve current session-type semantics.
+
+Do not hardcode UI labels in API logic unnecessarily.
+
+---
+
+# 37. EVENT TYPES
+
+If Calendar response combines multiple domain event types:
+
+use a stable discriminated type or equivalent existing contract.
+
+Examples conceptually:
+
+- timetable_session
+- holiday
+- calendar_event
+
+Use actual terminology.
+
+---
+
+# 38. FRONTEND COMPATIBILITY
+
+Inspect frontend Calendar/Timetable consumers before finalizing DTOs.
+
+Do not introduce an elegant response that breaks the closed frontend unnecessarily.
+
+Where the current frontend uses a compatibility shape:
+
+preserve or adapt deliberately.
+
+---
+
+# 39. ARABIC / ENGLISH CONTENT
+
+Backend should return stored/source content.
+
+Do not localize arbitrary database text server-side unless current architecture already supports localization.
+
+System enum labels should normally remain stable machine values for frontend localization.
+
+---
+
+# 40. CALENDAR EVENT CREATION
+
+If standalone Calendar events are currently writable:
+
+audit actual create/update/delete lifecycle.
+
+Ensure:
+
+- tenant scope
+- visibility
+- date validation
+- authorization
+
+If Calendar is read-only projection:
+
+do not invent write operations.
+
+---
+
+# 41. VISIBILITY
+
+If events contain audience/visibility fields:
+
+enforce them server-side.
+
+Do not return all events and rely on frontend hiding.
+
+---
+
+# 42. AUDIENCE
+
+Where source-backed, audience may relate to:
+
+- institution
+- cohort
+- offering
+- program
+- role
+
+Use actual model.
+
+Do not build a new audience engine.
+
+---
+
+# 43. PRIVATE EVENTS
+
+If private/user-specific events exist:
+
+ensure ownership rules are enforced.
+
+If not source-backed:
+
+do not invent personal calendar features.
+
+---
+
+# 44. QUERY PAGINATION VS RANGE
+
+Calendar APIs are often date-range based rather than traditional pagination.
+
+Use the correct model.
+
+Do not force page/pageSize if range-bounded projection is already naturally safe.
+
+---
+
+# 45. RESULT LIMITS
+
+Even range queries should have protection against pathological result counts.
+
+Use existing backend limits where appropriate.
+
+Do not silently truncate without metadata/error behavior.
+
+---
+
+# 46. SORTING
+
+Calendar results should normally have deterministic ordering.
+
+For example:
+
+- event start time
+- secondary stable identifier
+
+Use actual domain requirements.
+
+Do not let arbitrary client sorting cause unsafe dynamic SQL.
+
+---
+
+# 47. OVERLAPPING EVENTS
+
+Do not automatically reject overlapping sessions/events unless current domain already requires it.
+
+If conflict detection already exists:
+
+preserve and test it.
+
+---
+
+# 48. SESSION CONFLICTS
+
+Inspect any existing scheduling rules for:
+
+- teacher conflict
+- room conflict
+- cohort conflict
+
+Do not expand them in Phase 5 unless current code is incomplete and source-backed.
+
+If database support is missing:
+
+defer appropriately.
+
+---
+
+# 49. ASSIGNMENTS / ASSESSMENTS ON CALENDAR
+
+Do not automatically merge due dates/exam dates into Calendar merely because visually useful.
+
+Only include them if the current product/backend already defines Calendar projection for them.
+
+Otherwise record:
+
+`PRODUCT EXPANSION OPPORTUNITY`
+
+and leave them out.
+
+---
+
+# 50. ANNOUNCEMENTS
+
+Do not treat announcements as calendar events unless current domain explicitly supports an event date.
+
+---
+
+# 51. HOLIDAY CACHE
+
+If no cache currently exists:
+
+do not create one.
+
+If Calendar service has caching:
+
+ensure tenant/date keys are safe.
+
+---
+
+# 52. API RESPONSE CONTRACT
+
+Follow the Phase 1 canonical API contract.
+
+Do not create a Calendar-specific envelope style.
+
+---
+
+# 53. ERRORS
+
+Use established Phase 1 error architecture.
+
+Typical cases:
+
+- invalid range
+- unauthorized
+- forbidden
+- not found
+- conflict
+
+Do not expose SQL/internal details.
+
+---
+
+# 54. INPUT VALIDATION
+
+Use shared/canonical Zod schemas where appropriate.
+
+Validate:
+
+- IDs
+- dates
+- enum fields
+- optional filters
+- mutation bodies
+
+---
+
+# 55. OUTPUT VALIDATION
+
+Where the current API architecture validates important response DTOs:
+
+apply the same standard to Calendar/Holiday routes.
+
+---
+
+# 56. OPENAPI
+
+Register accurate OpenAPI metadata for newly registered/completed routes.
+
+Include:
+
+- request params/query
+- request bodies
+- responses
+- auth requirements
+
+Do not document unsupported behavior.
+
+---
+
+# 57. API VERSIONING
+
+Use existing API version conventions.
+
+Do not create `/api/v3`.
+
+---
+
+# 58. LEGACY CALENDAR CODE
+
+If obsolete/unreachable Calendar modules exist:
+
+classify them.
+
+Do not delete them unless they are clearly dead and deletion is safe.
+
+Prefer minimizing unnecessary cleanup.
+
+---
+
+# 59. TEST STRATEGY
+
+Add meaningful tests for:
+
+- route registration
+- date-range validation
+- tenant isolation
+- role/capability authorization
+- holiday operations
+- calendar projection
+- recurrence
+- cross-tenant denial
+- frontend contract expectations
+
+Use safe local test DB.
+
+---
+
+# 60. ROUTE REGISTRATION TEST
+
+Add a regression test proving the previously unregistered Calendar routes are actually reachable through the normal app composition.
+
+This is important.
+
+Do not test only the isolated plugin.
+
+---
+
+# 61. AUTH TEST
+
+Verify unauthenticated protected Calendar routes are rejected.
+
+---
+
+# 62. TENANT TEST
+
+Verify Tenant A cannot request Tenant B Calendar/Holiday data.
+
+---
+
+# 63. STUDENT SCOPE TEST
+
+Where applicable:
+
+Student receives only their authorized Calendar projection.
+
+Do not assume broad institution visibility.
+
+---
+
+# 64. TEACHER SCOPE TEST
+
+Where applicable:
+
+Teacher visibility follows actual teaching scope.
+
+---
+
+# 65. ADMIN MUTATION TEST
+
+Verify only appropriately authorized administrative roles can create/update/delete holidays or standalone events.
+
+---
+
+# 66. PLATFORM ADMIN TEST
+
+Verify Platform Admin does not bypass tenant academic Calendar authorization automatically.
+
+---
+
+# 67. RANGE TESTS
+
+Test:
+
+- valid range
+- start > end
+- malformed date
+- excessive range if a limit exists
+
+---
+
+# 68. RECURRENCE TESTS
+
+Test representative:
+
+- recurring session expands inside requested window
+- events outside window are absent
+- recurrence does not expand indefinitely
+
+Use deterministic dates.
+
+---
+
+# 69. HOLIDAY TESTS
+
+Test:
+
+- create if supported
+- read
+- update if supported
+- remove/archive if supported
+- authorization
+- tenant isolation
+- invalid dates
+
+---
+
+# 70. HOLIDAY CALENDAR PROJECTION
+
+If holidays are part of Calendar projection:
+
+test that a created/source holiday appears in the expected date range.
+
+Do not duplicate persistence.
+
+---
+
+# 71. TIMETABLE PROJECTION TEST
+
+If timetable sessions feed Calendar:
+
+test one canonical session appears once in Calendar output.
+
+Avoid duplicate projection.
+
+---
+
+# 72. DUPLICATE TEST
+
+Ensure combining different Calendar sources does not accidentally duplicate the same canonical event.
+
+Only where architecture makes duplication possible.
+
+---
+
+# 73. TIMEZONE TESTS
+
+If institution timezone affects output:
+
+add focused tests around boundary cases.
+
+Do not build a huge timezone test matrix unnecessarily.
+
+---
+
+# 74. DST
+
+If current platform supports regions with daylight saving changes and timezone-aware sessions:
+
+test only if current implementation handles them.
+
+Do not redesign time architecture merely for theoretical completeness.
+
+---
+
+# 75. PERFORMANCE TESTING
+
+Do not perform load testing.
+
+Review source for:
+
+- unbounded recurrence
+- N+1 query patterns
+- huge result sets
+
+Optimize safe code-level issues if straightforward.
+
+Database indexes belong to Database Phase.
+
+---
+
+# 76. DATABASE INDEX DEPENDENCIES
+
+If Calendar range queries clearly require missing indexes for realistic operation:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Do not add indexes here.
+
+---
+
+# 77. SOFT DELETE / ARCHIVE
+
+Respect existing lifecycle semantics.
+
+Do not return archived/deleted events if canonical queries exclude them.
+
+---
+
+# 78. HISTORICAL DATA
+
+Calendar should preserve historical academic sessions according to current domain semantics.
+
+Do not silently hide prior-year data if valid date queries request it and authorization permits it.
+
+---
+
+# 79. CURRENT ACADEMIC YEAR
+
+Do not automatically force Calendar to current year if caller explicitly requests another authorized date range.
+
+Use product semantics.
+
+---
+
+# 80. DEFAULT RANGE
+
+If frontend calls Calendar without explicit range and current API expects a default:
+
+ensure the default is sensible and bounded.
+
+If explicit range is canonical:
+
+require it.
+
+Do not invent behavior arbitrarily.
+
+---
+
+# 81. HEALTH
+
+Do not add Calendar checks to health endpoints unnecessarily.
+
+---
+
+# 82. BACKGROUND JOBS
+
+Do not introduce Phase 3 worker dependencies for Calendar unless the existing scheduling model truly needs them.
+
+Holiday/calendar reads should normally not require background jobs.
+
+---
+
+# 83. NOTIFICATION PROVIDERS
+
+Do not send emails when Calendar/Holiday changes unless existing product already defines such notifications.
+
+Phase 5 must not invent notification behavior.
+
+---
+
+# 84. DATABASE CHANGES PROHIBITED
+
+Reiterate:
+
+No schema/migration change in Phase 5.
+
+Applying existing migrations to isolated test DB is allowed through canonical test preparation only.
+
+---
+
+# 85. PRODUCTION PROVIDERS
+
+No live provider contact.
+
+No Supabase production modifications.
+
+No deployment.
+
+---
+
+# 86. TARGETED TESTS FIRST
+
+During implementation run focused Calendar/Holiday tests.
+
+Do not repeatedly run the entire repository suite after every small edit.
+
+---
+
+# 87. FULL TEST SUITE
+
+After the final Phase 5 code change:
+
+run the full canonical repository test workflow against the safe local isolated test DB.
+
+Do not reuse earlier results.
+
+---
+
+# 88. TYPECHECK
+
+Run canonical typecheck.
+
+Must PASS.
+
+---
+
+# 89. LINT
+
+Run canonical lint.
+
+Must PASS.
+
+---
+
+# 90. BUILD
+
+Run canonical supported local/development build.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 91. DB CHECK
+
+Run canonical:
+
+`db:check`
+
+Known migration-order warnings may remain.
+
+Do not fix them here.
+
+---
+
+# 92. OPENAPI CHECK
+
+Run existing OpenAPI contract tests after route registration.
+
+Calendar/Holiday routes must be represented accurately.
+
+---
+
+# 93. FRONTEND CONTRACT TESTS
+
+If shared Calendar schemas/types used by web change:
+
+run relevant web tests.
+
+The final root suite must remain green.
+
+---
+
+# 94. GIT SAFETY
+
+Unless explicitly authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Source edits may remain as working-tree changes.
+
+---
+
+# 95. PHASE 6 BOUNDARY
+
+Do not begin deep Academic Core hardening during Phase 5.
+
+The next phase owns:
+
+- Academic Years
+- Terms
+- Programs
+- Levels
+- Cohorts
+- Subjects
+- Offerings
+- Enrollments
+- Teaching Assignments
+- Rollover
+
+Calendar should consume those concepts correctly, not redesign them.
+
+---
+
+# 96. PHASE 5 SUCCESS CRITERIA
+
+Phase 5 may be marked COMPLETE only if:
+
+1. Existing Calendar architecture was inspected.
+2. Valid source-backed Calendar routes are registered and reachable.
+3. Calendar reads are tenant-authorized.
+4. Date ranges are validated and bounded appropriately.
+5. Timetable vs Calendar source-of-truth is preserved.
+6. Recurrence is safely bounded.
+7. Holiday backend functionality has an appropriate API if supported by existing service/model.
+8. Holiday mutations are correctly authorized.
+9. Calendar/Holiday responses follow Phase 1 API contracts.
+10. Platform Admin boundary remains intact.
+11. Frontend compatibility remains intact.
+12. OpenAPI reflects active routes.
+13. Regression tests cover actual app registration.
+14. Cross-tenant tests pass.
+15. No unsupported event types/features were invented.
+16. No database schema/migration changes occurred.
+17. Typecheck passes.
+18. Lint passes.
+19. Full tests pass after final changes.
+20. Build passes.
+21. No Critical/High Phase 5 defect remains.
+
+---
+
+# 97. REQUIRED FINAL RESPONSE — FIRST LINE
+
+First line exactly:
+
+`PHASE 5 — COMPLETE`
+
+or:
+
+`PHASE 5 — NOT COMPLETE`
+
+---
+
+# 98. REQUIRED FINAL RESPONSE — STARTING STATE
+
+Report:
+
+### Starting state
+- Phase 4 readiness consumed
+- branch
+- starting HEAD
+- working-tree state
+- safe local test DB strategy
+
+---
+
+# 99. REQUIRED FINAL RESPONSE — PREVIOUS STATE
+
+Report:
+
+### Previous Calendar State
+- route modules found
+- registered routes
+- unregistered routes
+- holiday service state
+- recurrence state
+- frontend consumers
+
+---
+
+# 100. REQUIRED FINAL RESPONSE — FINAL ARCHITECTURE
+
+Report:
+
+### Calendar Architecture
+- canonical sources
+- route prefixes
+- read model
+- date range
+- recurrence
+- authorization
+
+### Holiday Architecture
+- service
+- routes
+- supported operations
+- permissions
+- Calendar integration
+
+---
+
+# 101. REQUIRED FINAL RESPONSE — IMPLEMENTED CHANGES
+
+For each meaningful change:
+
+- file/module
+- previous issue
+- implementation
+- compatibility impact
+
+---
+
+# 102. REQUIRED FINAL RESPONSE — ROUTE INVENTORY
+
+List the final active Calendar/Holiday route set concisely.
+
+For each:
+
+- method
+- path
+- purpose
+- authorization requirement
+
+Do not paste implementation code.
+
+---
+
+# 103. REQUIRED FINAL RESPONSE — AUTHORIZATION
+
+Report final verified scope for:
+
+- Student
+- Teacher
+- Tenant Admin
+- Platform Admin
+
+Only claim what tests/source prove.
+
+---
+
+# 104. REQUIRED FINAL RESPONSE — RECURRENCE
+
+Report:
+
+- supported recurrence model
+- expansion bounds
+- cancellation/override support if real
+- timezone assumptions
+- known limitations
+
+---
+
+# 105. REQUIRED FINAL RESPONSE — TESTS
+
+Report fresh:
+
+### Targeted Calendar/Holiday tests
+- files
+- tests
+- PASS/FAIL
+
+### Typecheck
+- PASS/FAIL
+
+### Lint
+- PASS/FAIL
+
+### Full repository tests
+- files
+- tests
+- passed
+- failed
+- skipped
+
+### Build
+- PASS/FAIL
+
+### OpenAPI
+- PASS/FAIL
+
+### db:check
+- PASS/FAIL + known warnings
+
+---
+
+# 106. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Confirm:
+
+- loopback-local isolated test DB used
+- remote database contacted? YES/NO
+- production data touched? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+
+---
+
+# 107. REQUIRED FINAL RESPONSE — DATABASE PHASE HANDOFF
+
+List any Calendar-related:
+
+- missing index
+- constraint issue
+- RLS requirement
+- schema limitation
+
+that requires Database Phase work.
+
+Do not solve it.
+
+---
+
+# 108. REQUIRED FINAL RESPONSE — PRODUCT GAPS
+
+List Calendar-adjacent features deliberately not built because they are not source-backed.
+
+Examples only if relevant:
+
+- personal calendar
+- calendar sync
+- Google Calendar integration
+- exam-calendar projection
+- assignment due-date projection
+- automatic holiday rescheduling
+
+Do not treat them as bugs.
+
+---
+
+# 109. REQUIRED FINAL RESPONSE — DEFERRED ITEMS
+
+Explicitly hand off:
+
+- Academic domain issues → Phase 6
+- Academic workflow issues → Phase 7
+- operational/performance issues → Phase 11
+- schema/index/RLS issues → Database Phase
+
+---
+
+# 110. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree status
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 111. PHASE 6 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 6 — ACADEMIC CORE HARDENING`
+
+or:
+
+`NOT READY FOR PHASE 6`
+
+If NOT READY:
+
+list only exact Phase 5 blockers.
+
+DO NOT begin Phase 6 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 5 now.
+
+Read the ACTUAL Phase 4 result first.
+
+Inspect the existing Calendar, Timetable, recurrence, and Holiday implementation before modifying code.
+
+Register and complete only source-backed functionality.
+
+Preserve the timetable/calendar source-of-truth boundary.
+
+Use Phase 2 authorization and Phase 1 API contracts.
+
+Use only the safe local isolated PostgreSQL test environment.
+
+Do not modify schema or migrations.
+
+Do not invent automatic holiday rescheduling or unsupported Calendar features.
+
+Run fresh targeted tests and the complete quality pipeline after the final source change.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Return the required Phase 5 report and stop at the Phase 6 readiness decision.
+
+DO NOT BEGIN PHASE 6.

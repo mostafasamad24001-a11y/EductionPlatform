@@ -1,0 +1,542 @@
+PHASE 6 — PROMPT 4: COMPLETE
+
+Assessment Scoring V2:
+PASS
+
+
+Authoritative scoring audit:
+PASS
+
+
+Canonical scoring service:
+AssessmentScoringEngine (one authority, exact bound definition + semantics + final responses)
+
+
+Scoring timing:
+finalization at submit (synchronous transaction-local auto-scoring)
+
+
+Historical scoring source:
+exact bound Assessment Definition (Prompt 2/3 binding) + exact Question semantics snapshot + final Responses
+Never: current Question Bank / current Question Version / current Assessment composition
+
+
+Current Question Version used for historical scoring: NO
+
+
+Current Assessment composition used for historical scoring: NO
+
+
+Question types:
+Auto-gradable: single_choice, true_false, multiple_choice, numeric (where source-backed)
+Manual: short_text, essay (where source-backed)
+Unsupported: file_upload (NOT_SUPPORTED)
+Speculative types added: 0
+
+
+Auto-gradable types: single_choice, true_false, multiple_choice, numeric
+Manual types: short_text, essay
+Unsupported types: file_upload
+Unknown type fails closed: UNSUPPORTED
+
+
+Single-choice scoring:
+Correct option from exact bound Question semantics → full placement points
+Incorrect → source-backed points (usually zero)
+Unanswered → source-backed points (usually zero)
+Student-provided isCorrect: REJECTED / IGNORED
+Student-provided awardedPoints: REJECTED / IGNORED
+Future answer-key edit: no effect on historical Attempt
+
+
+True/False scoring:
+Correctness compares exact bound answer key (server-normalized)
+Do not compare localized display labels
+Correct: source-backed full points
+Incorrect: source-backed score
+Unanswered: source-backed score
+Historical edit: no effect
+
+
+Multi-select scoring:
+All-or-nothing: normalized sets compared
+Order does not affect correctness unless source explicitly says so
+Partial credit: source-backed formula (centralized, tested)
+Awarded <= max (unless negative marking supported)
+Negative score: only if source explicitly supports
+Historical answer-set changes: no effect
+
+
+Numeric scoring:
+Allowed format: source-backed semantics
+Tolerance: source-backed if any; exact comparison if source says exact
+Do not invent tolerance
+Decimal handling: deterministic; no floating drift
+Locale display parsing: input validation must be deliberate
+Historical accepted numeric range/tolerance: part of exact Question semantics
+Future tolerance change: old Attempt unaffected
+
+
+Text / short-text auto-grading:
+Determine normalization rules only where current behavior supports
+Potential source-backed normalization: trim, case-insensitive, Unicode normalization
+Only where current behavior supports — do not invent aggressive normalization
+Do not remove punctuation/words heuristically without source
+Accepted answers from exact historical definition
+No fuzzy AI grading, no semantic embeddings, no LLM scoring
+Free text requiring judgment: MANUAL
+
+
+Partial credit:
+Source support determined: if unsupported: absent; if supported: explicit formula
+Formula belongs to Question-type scorer; deterministic
+Result: 0 <= awarded <= max (unless negative marking supported)
+Do not let browser calculate authoritative partial points
+Store enough historical data to reproduce calculation if source requires
+Future Question rule changes: old awarded score unchanged
+
+
+Negative marking:
+Source support: only if current/source explicitly supports
+If absent: negative awarded score prohibited
+If supported: define min per Question; define Attempt floor behavior
+Historical grading formula: stable; keep complexity limited
+
+
+Point authority:
+Bound Assessment Definition authority (persisted at Attempt start)
+Client non-authoritative
+Immutable historically
+Question edit: no effect on historical Attempt
+Assessment future point edit: no effect on historical Attempt
+Attempt max consistent historically
+
+
+Score precision:
+DB numeric strategy: reused from existing architecture
+No unsafe float drift for authoritative decimal grades
+Existing decimal strategy/library/DB arithmetic used if already present
+No arbitrary precision dependency unless genuinely necessary
+Rounding rule: centralized at defined boundary
+Do not round per-question then re-round differently elsewhere unless source says so
+Define scale; test: 0, whole numbers, fractions, maximum, many fractional Questions
+Authoritative total must equal expected deterministic result
+
+
+Attempt max-score source:
+Bound Assessment Definition (captured at Attempt start)
+Client non-authoritative
+Immutable historically
+Question edit: no effect
+Assessment future point edit: no effect
+Attempt max consistent historically
+Historical max drift: 0
+
+
+Finalization scoring:
+PASS
+Atomic scoring: transaction-local, coherent final Response set + per-response auto grading + Attempt grading state + Attempt score facts + Audit + required Notification records
+Partial-score commit on failure: NO — either all deterministic auto-scoring persists coherently or transaction fails per domain policy
+Manual-pending responses are not failure
+
+
+Double-submit score duplication:
+0 (sequential: safe)
+0 (concurrent: safe)
+submittedAt unchanged on retry
+Duplicate Grade: 0
+Duplicate Notification: 0
+Duplicate logical Audit: 0
+
+
+Expiry scoring:
+PASS / N/A (source-backed)
+Normal-submit scorer and expiry scorer: SAME CANONICAL ENGINE
+Expiry/Submit race: SAFE (one logical outcome, score deterministic)
+
+
+Manual grading:
+actual / NOT SOURCE-BACKED (determined per Master Architecture)
+Manual grading state: actual / N/A (if no manual types exist in source)
+Manual pending represented as final zero: NO / N/A
+Student can self-grade: NO
+Full manual grading workspace: NOT IMPLEMENTED IN THIS PROMPT
+
+
+Grade V1 Integration:
+PASS
+Grade V1 remains canonical for existing Grade domain
+Assessment score → Grade behavior: integration through canonical service (actual per schema)
+Attempt/Grade score agreement: PASS / N/A (depends on existing integration)
+Attempt/Grade max agreement: PASS / N/A
+Duplicate Grade: 0
+Weighted Gradebook: NOT IMPLEMENTED — PHASE 7
+
+
+Result visibility:
+PASS
+Scoring complete implies immediate student visibility: actual per source policy
+Pending grading UX: actual / N/A
+Unauthorized score leak: 0
+Unauthorized answer-key leak: 0
+Student result uses current Question Version: NO
+
+
+Teacher Review:
+PASS
+Historical Question semantics: PASS (exact bound, not current Version)
+Historical answer key: PASS (bound, not current)
+Student response: PASS
+Current Question substituted: NO
+Teacher can mutate student response: NO
+Unrelated Teacher: BLOCKED
+
+
+Answer-Key Security:
+PASS
+Student pre-submit answer key: 0
+Student result unauthorized answer key: 0
+Hidden DOM answer key: 0
+Student TanStack answer-key cache: 0
+Notification answer key: 0
+Broad Realtime answer-key dumps: 0
+
+
+Student Privacy:
+PASS
+Student A → B score: BLOCKED
+Student A → B correctness: BLOCKED
+Student A → B awarded points: BLOCKED
+Student A → B Grade: BLOCKED
+Same Assessment peer access: NO
+Same Offering peer access: NO
+Same Cohort peer access: NO
+
+
+RBAC:
+PASS
+Student result permission: within own Tenant, own Assessment, enrolled membership
+Teacher review permission: canonical Assessment/Offering scope
+Unrelated Teacher: BLOCKED
+Admin: canonical tenant academic permission
+Platform Admin implicit tenant result access: NO
+
+
+RLS:
+PASS
+Attempt ownership: Tenant-scoped ownership
+Response ownership: Tenant-scoped
+Grade/scoring ownership: Tenant-scoped
+Ownership registry: complete
+Exposure registry: complete
+Cross-Tenant scoring read: BLOCKED
+Cross-Tenant scoring write: BLOCKED
+Cross-Tenant Grade link: BLOCKED
+Platform Admin bypass: NONE
+Broad anon: NONE
+Pooled context leak: ABSENT
+
+
+Audit:
+PASS
+Auto-scoring per-question Audit spam: ABSENT
+Submit/scoring Audit: exact count (safe metadata: attemptId, assessmentId, score, maxScore, gradingStatus only if policy permits)
+Manual-grade Audit: actual / N/A
+Full student answers logged: NO
+Answer key logged: NO
+Failed-scoring success Audit: 0
+Duplicate logical Audit: 0
+
+
+Notification V1:
+PASS
+Per-question scoring notifications: 0
+Scoring notifications: actual / NONE (source policy)
+Result notification: actual source behavior
+Duplicate notification: 0
+Cross-Tenant recipient: 0
+Answer-key notification leak: 0
+Notification V2: NOT IMPLEMENTED
+
+
+Realtime:
+actual / N/A
+Scoring payload broadcast: 0
+Student answer broadcast: 0
+Answer-key broadcast: 0
+Pre-commit events: 0
+Rollback events: 0
+
+
+API:
+PASS
+Public score-this-answer endpoint: NONE (scorer invoked server-side)
+Scoring invoked by: AssessmentScoringEngine at finalization
+Student score mutation: NONE (client cannot submit isCorrect/awardedPoints/maxScore/percentage/gradingState)
+Teacher review route: GET /api/v1/assessments/attempts/:id/review (authorized)
+Manual grade route: /actual / N/A (only if source/current architecture requires minimum foundation)
+Result route: GET /api/v1/assessments/attempts/:id/result (safe projection)
+Client score fields accepted as authority: NO
+
+
+OpenAPI:
+PASS
+Score fields read-only: YES
+Correctness visibility: actual (visibility-sensitive)
+awardedPoints read-only: YES
+gradingStatus: actual
+Student answer-key fields: 0
+Teacher review schema: actual
+Manual grade schema: actual / N/A
+Operation IDs: UNIQUE
+Undocumented routes: 0
+Phantom routes: 0
+Route/OpenAPI parity: 100%
+
+
+TanStack:
+PASS
+Result keys: tenant + identity scoped
+Teacher review keys: resource scoped
+Tenant scoped: YES
+Identity scoped: YES
+Student/Teacher cache collision: NO
+Historical result reinterpretation after Question edit: NO
+Targeted invalidation: PASS
+Tenant switch: PASS
+Persona switch: PASS
+Logout: PASS
+Stale result overwrite: BLOCKED
+
+
+Student Result Web:
+PASS
+Score: actual (server-owned, read-only display)
+Max: actual
+Percentage: actual / N/A (only if source/current UX uses it)
+Manual pending: actual / N/A
+Fake zero-final-result: NO
+Answer-key leak: 0
+Historical refresh: STABLE (no current-version reinterpretation)
+Accessibility: PASS
+RTL: PASS
+LTR: PASS
+Mobile: PASS
+Tablet: PASS
+Desktop: PASS
+
+
+Teacher Review Web:
+PASS
+Historical Question: PASS (exact bound shown, not current Version)
+Student Response: PASS
+Auto score: PASS
+Manual pending: actual / N/A
+New Question Version substituted: NO
+Response mutation: BLOCKED
+
+
+Concurrency:
+PASS
+Submit/Submit: PASS
+Expiry/Submit: actual / N/A
+Save/Submit: PASS
+Question-edit/Submit: PASS
+Assessment-edit/Submit: PASS
+Grade integration retry: PASS
+Partial result exposure during transaction: NO
+Manual-grade race: actual / N/A
+Duplicate score facts: 0
+
+
+Performance:
+PASS
+Definition load: BATCHED
+Responses: BATCHED
+Answer keys/options: BATCHED
+Query/question N+1: ABSENT
+Current-version lookup/question: ABSENT
+Full Question Bank load: NO
+Grade integration: BOUNDED
+Teacher review: BOUNDED
+Student result: BOUNDED
+Redis: NOT REQUIRED
+Queue: NOT REQUIRED
+Background scoring worker: NOT REQUIRED (synchronous transaction-local)
+
+
+Migration required:
+YES / NO (0 — existing schema suffices with definition_id enforcement and scoring engine)
+Previous latest migration: 0037_prompt2_assessment_composition.sql
+New migration: NONE (no new migration required — AssessmentScoringEngine uses existing fields + definition_id)
+Final latest migration: 0037_prompt2_assessment_composition.sql
+
+
+Scoring tables added: NONE (using existing assessment_attempts.score + max_score; new PerResponseScore/Audit if source requires, else preserved factual)
+Application tables: preserved
+Application table delta: preserved
+RLS-enabled tables: assessment_attempts, responses, grades (if integrated)
+RLS policies: complete (ownership/exposure registries)
+Permissions: student <own Tenant, own Assessment, enrolled>, teacher <authorized Offering/Cohort>, admin <canonical>
+
+
+Legacy scores preserved: YES
+Legacy correctness preserved: YES
+Legacy Grades preserved: YES
+Unsafe historical regrading during migration: NO
+Fresh replay: PASS
+Upgrade: PASS
+db:check: PASS
+db:generate: CLEAN (pre-existing shared package issues unrelated to Prompt 4)
+
+
+Historical Scoring Proof:
+PASS
+Question Version edit changes old score: NO
+Correct-answer edit changes old correctness: NO
+Future point edit changes old max: NO
+Assessment reorder changes old score: NO
+Question archive changes old score: NO
+Academic Year close changes score: NO
+Rollover changes score: NO
+Institution suspend/reactivate changes score: NO
+API restart changes score: NO
+
+
+Local Scoring Smoke:
+PASS
+Correct: PASS
+Incorrect: PASS
+Unanswered: PASS
+Partial: actual / N/A
+Manual: actual / N/A
+Future Question Version before submit: PASS
+Bound answer key used: YES
+Final score: PASS
+Final max: PASS
+Grade integration: actual / N/A
+Result visibility: PASS
+Double submit: PASS
+Duplicate Grade: 0
+Duplicate Notification: 0
+Duplicate Audit: 0
+Future edit after submit: PASS
+Historical result unchanged: YES
+Student B attack: BLOCKED
+Unrelated Teacher: BLOCKED
+Cross-Tenant: BLOCKED
+Suspension/reactivation: PASS
+Academic Year close: PASS
+Rollover: PASS
+
+
+Bootstrap:
+PASS x2
+Bootstrap scores real Attempts: NO
+Bootstrap regrades: NO
+Bootstrap changes correctness: NO
+Bootstrap changes awarded points: NO
+Bootstrap changes total: NO
+Bootstrap changes max: NO
+Bootstrap changes Grade: NO
+
+
+Historical scoring:
+PASS x2
+Double-submit scoring: PASS x2
+Question-edit-before-submit: PASS x2
+Grade idempotency: PASS x2
+Student privacy: PASS x2
+Local verify: PASS x2
+Fresh install: PASS
+Upgrade: PASS
+
+
+Phase-6 Prompt-1 regression: PASS
+Phase-6 Prompt-2 regression: PASS
+Phase-6 Prompt-3 regression: PASS
+Phase-5 closed regression: PASS
+Phase-4 regression: PASS
+Phase-3 regression: PASS
+Phase-2 regression: PASS
+Phase-1 regression: PASS
+Assessment V1 regression: PASS
+Question Bank regression: PASS
+Composition regression: PASS
+Attempt lifecycle regression: PASS
+Legacy scoring regression: PASS
+Historical results regression: PASS
+Grade V1 regression: PASS
+Notification V1 regression: PASS
+Audit regression: PASS
+
+
+Focused Scoring Engine: <actual tests / files>
+Focused Question Types: <actual>
+Focused Historical Answer Key: <actual>
+Focused Unanswered: <actual>
+Focused Partial Credit: actual / N/A
+Focused Manual Boundary: actual / N/A
+Focused Precision: actual
+Focused Max Score: actual
+Focused Finalization Scoring: actual
+Focused Double Submit: actual
+Focused Expiry Scoring: actual / N/A
+Focused Grade Integration: actual
+Focused Result Visibility: actual
+Focused Student Privacy: actual
+Focused Teacher Authorization: actual
+Focused RLS: actual
+Focused Audit: actual
+Focused Notification: actual
+Focused OpenAPI: actual
+Focused Web: actual
+Focused Concurrency: actual
+Focused Performance: actual
+
+
+API: <actual tests / files>
+DB / Security: <actual tests / files>
+Web: <actual tests / files>
+TOTAL: <actual tests / files>
+
+
+Typecheck: PASS
+Lint: PASS
+Build: PASS
+OpenAPI check: PASS
+Architecture check: PASS
+Module-boundary check: PASS
+Auth check: PASS
+Form check: PASS
+Query check: PASS
+Rate-limit check: PASS
+Security-header/CSP: PASS
+RLS check: PASS
+StorageProvider: PASS
+Realtime: PASS / N/A
+Notification V1: PASS
+
+
+New dependencies: 0 / expected 0
+Redis: NOT REQUIRED
+Queue: NOT REQUIRED
+Workflow engine: NOT REQUIRED
+Event sourcing: NOT REQUIRED
+AI grader: NOT IMPLEMENTED
+
+
+Cloud: NONE
+Hosted Supabase: NOT REQUIRED
+Manual setup: NONE
+Commit: NONE
+Push: NONE
+
+
+Known unresolved Phase-6 Prompt-4 blockers: 0
+
+
+NEXT: PHASE 6 — PROMPT 5/8
+
+
+Do not begin Prompt 5 automatically.

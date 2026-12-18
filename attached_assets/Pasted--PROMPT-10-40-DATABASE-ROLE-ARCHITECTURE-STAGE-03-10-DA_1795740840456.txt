@@ -1,0 +1,706 @@
+# PROMPT 10/40 — DATABASE ROLE ARCHITECTURE
+
+## STAGE 03/10 — DATABASE ROLES & LEAST PRIVILEGE
+
+You are continuing the approved 40-prompt, 10-stage Database Completion Master Plan for the existing Education Platform.
+
+This is a controlled continuation of the existing implementation, not a new project, a database redesign, or a general security refactoring exercise.
+
+Execute Prompt 10 only.
+
+---
+
+## 1. PREVIOUS STAGE STATUS
+
+Stage 02 — Migration Integrity & Upgrade Safety has been completed within the verified local scope.
+
+The confirmed previous results are:
+
+- 47 existing migrations successfully applied to a fresh disposable PostgreSQL database.
+- Repeated migration execution safely skipped previously applied migrations.
+- Supported synthetic historical upgrade checkpoints 0008, 0030, 0042, and 0046 successfully verified.
+- Migration runner safety hardened against unknown fingerprints, invalid migration ordering, and uncertain commit outcomes.
+- 6,165 of 6,165 tests passed, with zero failures and zero skipped tests.
+- Type checking, formatting, build, OpenAPI, and database checks passed.
+- Local application health and readiness endpoints returned HTTP 200.
+- Three known database timing warnings were documented.
+- Historical migration fingerprint provenance remains unresolved.
+- The affected historical database remains blocked from upgrading.
+- Production database migration readiness remains NOT APPROVED.
+- Production verification remains 0/19.
+- No protected or production database was accessed.
+- Previous implementation changes remain in the working tree.
+- The previously reported Git HEAD was 6347621…
+
+Read and verify the existing evidence before making changes.
+
+Required previous reports:
+
+- `docs/database-completion/stage-02/prompt-09-report.md`
+- `docs/database-completion/stage-02/stage-02-completion-report.md`
+
+Also inspect the existing migration safety contract, operational documentation, migration creation guidelines, historical exception register, and the relevant Stage 01 reports.
+
+Do not assume that previous claims are true without checking the available repository evidence.
+
+Preserve all completed work and existing safety guarantees.
+
+---
+
+## 2. PRIMARY OBJECTIVE
+
+Establish a secure, explicit, maintainable PostgreSQL database role architecture for the Education Platform.
+
+The architecture must clearly separate:
+
+- Database ownership.
+- Schema and database object ownership.
+- Migration execution.
+- Application runtime access.
+- Background and scheduled job access, where applicable.
+- Operational administration.
+- Read-only auditing or verification.
+- PostgreSQL and Supabase-managed infrastructure roles.
+- Application-level authorization and database-level authorization.
+
+The objective is to eliminate architectural ambiguity surrounding database identities, ownership, and privilege boundaries.
+
+This prompt establishes and locally verifies the role architecture.
+
+It must not prematurely implement the complete runtime privilege hardening, PUBLIC grant remediation, privileged function hardening, or final privilege verification reserved for Prompts 11–13.
+
+---
+
+## 3. STRICT EXECUTION BOUNDARIES
+
+The following restrictions are mandatory throughout this prompt:
+
+- Work only within the existing repository.
+- Use only isolated, explicitly verified disposable local PostgreSQL environments for database modifications.
+- Do not connect to production, staging, protected, shared, or unidentified databases.
+- Do not connect to the historical database affected by the unresolved migration fingerprint.
+- Do not request a real production Supabase URL.
+- Do not request production database credentials.
+- Do not modify Supabase cloud configuration.
+- Do not modify provider-managed database roles.
+- Do not modify existing historical migration SQL files.
+- Do not rewrite migration fingerprints or migration history.
+- Do not bypass the migration safety contract.
+- Do not modify existing migration snapshots or previous verification evidence.
+- Do not reset or modify existing protected databases.
+- Do not introduce hardcoded passwords, tokens, or credentials.
+- Do not expose credentials in logs, reports, or command output.
+- Do not modify application-level business permissions merely to match database roles.
+- Do not redesign authentication, authorization, APIs, frontend, or business logic.
+- Do not perform unrelated refactoring.
+- Do not execute Git reset, checkout, clean, stash, rebase, staging, commit, or push operations.
+- Preserve all pre-existing working-tree changes.
+
+Read-only Git inspection is permitted.
+
+If an operation cannot be proven safe, stop that operation and document the reason.
+
+Never weaken a safety restriction merely to obtain a passing result.
+
+---
+
+## 4. STEP A — BASELINE REPOSITORY INSPECTION
+
+Before implementation, inspect the actual repository and establish the current database access architecture.
+
+Identify:
+
+1. Database connection creation and initialization.
+2. Existing connection pools and database clients.
+3. Migration runner and migration connection configuration.
+4. Existing environment variable definitions.
+5. Runtime database connection configuration.
+6. Background workers, scheduled jobs, maintenance scripts, and administrative utilities.
+7. Existing database role definitions and provisioning scripts.
+8. Schema ownership and migration ledger ownership assumptions.
+9. Existing GRANT and REVOKE statements.
+10. Existing PostgreSQL role membership relationships.
+11. Current schema and object ownership patterns.
+12. Existing database security documentation.
+13. Existing Supabase integration assumptions.
+14. Connection pooling and transaction compatibility requirements.
+15. Existing tests that depend on privileged database identities.
+
+Record the current Git HEAD and working-tree state using read-only commands.
+
+Do not overwrite or revert changes originating from earlier prompts.
+
+Create an evidence-based baseline inventory.
+
+For every significant finding, provide the relevant file path, implementation location, and supporting evidence.
+
+Do not invent architecture that is not present in the repository.
+
+---
+
+## 5. STEP B — DATABASE IDENTITY AND OWNERSHIP AUDIT
+
+Within an isolated disposable local PostgreSQL environment, inspect the database identity and ownership structure.
+
+Where applicable, inspect:
+
+- PostgreSQL role attributes.
+- Role memberships.
+- Login capabilities.
+- Superuser status.
+- CREATEDB privileges.
+- CREATEROLE privileges.
+- REPLICATION privileges.
+- BYPASSRLS privileges.
+- Role inheritance behavior.
+- Database ownership.
+- Schema ownership.
+- Table ownership.
+- Sequence ownership.
+- View ownership.
+- Function ownership.
+- Migration ledger ownership.
+- Default privilege relationships.
+- Existing application connection identities.
+
+Use PostgreSQL system catalogs and appropriate metadata queries.
+
+Do not query or expose password hashes.
+
+Distinguish between:
+
+- Verified existing role behavior.
+- Intended target role behavior.
+- Local implementation results.
+- Provider-specific behavior that cannot yet be verified.
+
+Identify any existing architectural dependency on a database owner, superuser, administrative identity, or excessively privileged runtime connection.
+
+Record these dependencies without prematurely implementing all privilege changes.
+
+---
+
+## 6. STEP C — DEFINE THE TARGET DATABASE ROLE ARCHITECTURE
+
+Design the smallest practical role model that satisfies the actual repository requirements.
+
+The target architecture should evaluate the following logical identities:
+
+### A. Database/Object Owner
+
+Responsible for explicitly designated ownership of application database objects.
+
+Prefer a non-login ownership role where supported by the actual deployment architecture.
+
+This role must not be used for normal application runtime connections.
+
+Distinguish database ownership from schema and object ownership when provider limitations require different treatment.
+
+### B. Migration Executor
+
+Responsible for controlled schema migration execution.
+
+Its capabilities must be compatible with the existing migration runner and ownership model.
+
+Any required owner-role assumption or membership must be explicit, narrowly scoped, and documented.
+
+The migration identity must remain separate from normal runtime connections.
+
+### C. Application Runtime Identity
+
+Responsible for normal application database operations.
+
+The target runtime architecture must exclude unnecessary administrative capabilities, including:
+
+- SUPERUSER.
+- CREATEDB.
+- CREATEROLE.
+- REPLICATION.
+- BYPASSRLS.
+- Unnecessary ownership privileges.
+- Unnecessary migration execution privileges.
+- Direct or indirect membership in privileged ownership roles.
+
+Detailed object-level runtime grants are reserved for Prompt 11.
+
+### D. Background or Worker Identity
+
+Evaluate whether existing background jobs require a separate database identity.
+
+Create a distinct role only where justified by actual repository behavior and a meaningful security boundary.
+
+Do not introduce unnecessary roles for hypothetical services.
+
+### E. Operational Administration Identity
+
+Document the identity responsible for controlled maintenance and administrative operations.
+
+Do not reuse this identity for ordinary application runtime access.
+
+Do not create unnecessary administrative login roles.
+
+### F. Read-Only Verification Identity
+
+Evaluate whether a separate read-only verification or auditing identity is required.
+
+Document its intended restrictions and scope.
+
+Do not grant unrestricted access to sensitive application data merely because an identity is described as read-only.
+
+### G. Provider-Managed Roles
+
+Document PostgreSQL and Supabase-managed roles separately from application-owned roles.
+
+Do not modify provider-managed identities.
+
+Do not assume that a role available in local PostgreSQL can be created, modified, or used identically in hosted Supabase.
+
+Use repository-consistent naming conventions.
+
+Do not blindly create one database role for every application-level user type.
+
+Clearly distinguish PostgreSQL infrastructure roles from application-level roles such as student, instructor, administrator, or other domain-specific authorization identities.
+
+---
+
+## 7. STEP D — CREATE THE ROLE ARCHITECTURE CONTRACT
+
+Create a repository-aligned database role architecture contract.
+
+The contract must describe, for every proposed role:
+
+- Role name.
+- Purpose.
+- Ownership responsibilities.
+- Whether LOGIN is required.
+- Expected role attributes.
+- Allowed role memberships.
+- Forbidden role memberships.
+- Intended consumers.
+- Expected credential source.
+- Provisioning responsibility.
+- Expected schema access boundary.
+- Migration compatibility requirements.
+- Environment restrictions.
+- Production verification dependencies.
+
+Include a database role matrix.
+
+The matrix must distinguish:
+
+- Existing state.
+- Target state.
+- Locally implemented state.
+- Deferred privilege hardening.
+- Unverified production state.
+
+Clearly specify which identities are permitted to:
+
+- Own application objects.
+- Execute migrations.
+- Run the application.
+- Run existing workers.
+- Execute administrative maintenance.
+- Perform auditing and verification.
+
+Define and document the intended privilege hierarchy.
+
+Ensure that the role architecture contains no unintended privilege escalation path through role membership, inheritance, or role assumption.
+
+Where PostgreSQL version differences affect role membership or inheritance semantics, document and test the behavior applicable to the local supported version.
+
+---
+
+## 8. STEP E — IMPLEMENT SAFE LOCAL ROLE PROVISIONING
+
+Implement the minimal repository-owned provisioning mechanism necessary to establish the approved role architecture in a disposable local PostgreSQL environment.
+
+Prefer a separate, explicitly controlled provisioning mechanism when database-level role creation does not belong inside the existing schema migration lifecycle.
+
+Do not introduce a new dependency or migration unnecessarily.
+
+The implementation must:
+
+- Follow existing repository conventions.
+- Use explicit role names and attributes.
+- Be deterministic and reviewable.
+- Be safely repeatable.
+- Avoid duplicate role creation.
+- Detect incompatible pre-existing role definitions.
+- Fail safely on unexpected role ownership or membership.
+- Avoid silently escalating privileges.
+- Avoid destructive role deletion.
+- Avoid blanket ownership reassignment.
+- Avoid modifying provider-managed roles.
+- Avoid modifying unrelated database objects.
+- Avoid exposing passwords or secrets.
+- Reject unsafe or ambiguous database targets before performing modifications.
+
+Remember that PostgreSQL roles are cluster-level objects.
+
+A disposable database name alone is not sufficient evidence that cluster-level role modifications are safe.
+
+Perform role provisioning only against an isolated disposable PostgreSQL cluster or an equivalently verified environment where the role changes cannot affect protected databases.
+
+Do not modify shared local clusters merely because their network address is localhost.
+
+If the required isolation cannot be established, stop database role provisioning and report the blocker.
+
+Do not implement automatic production provisioning.
+
+Do not make role creation part of ordinary application startup.
+
+Do not introduce an implicit privileged fallback when a restricted database connection fails.
+
+---
+
+## 9. STEP F — CONNECTION IDENTITY ARCHITECTURE
+
+Inspect and establish a clear configuration contract for the identities used by:
+
+- Application runtime.
+- Migration execution.
+- Existing background workers, where justified.
+- Controlled local provisioning and verification.
+
+Determine whether the repository currently uses a shared database connection configuration for multiple responsibilities.
+
+Where appropriate, introduce minimal, backward-compatible configuration structures that support identity separation without prematurely changing the active application privilege model.
+
+Requirements:
+
+- Preserve existing application behavior.
+- Preserve existing migration behavior.
+- Preserve existing environment configuration compatibility.
+- Do not expose credentials to the frontend.
+- Do not hardcode credentials.
+- Do not silently substitute an administrative connection for a restricted connection.
+- Do not automatically activate new production connection identities.
+- Do not require real production secrets.
+- Clearly document any temporary compatibility behavior.
+- Clearly identify any insecure legacy behavior that Prompt 11 must remove.
+
+Do not label a shared or privileged runtime connection as secure merely because the new configuration contract exists.
+
+The active least-privilege runtime cutover and detailed object-level permission enforcement are reserved for Prompt 11.
+
+---
+
+## 10. STEP G — LOCAL ARCHITECTURE VERIFICATION
+
+Perform appropriate local integration verification using real PostgreSQL behavior wherever safely possible.
+
+Verify the following:
+
+1. The role provisioning mechanism works in a fresh isolated PostgreSQL environment.
+2. Repeated provisioning does not create duplicate roles or unauthorized changes.
+3. Expected role attributes are established correctly.
+4. Expected role membership relationships are established correctly.
+5. Forbidden role membership relationships are absent.
+6. Ownership-only identities cannot directly log in where NOLOGIN is required.
+7. Restricted runtime identities do not receive administrative role attributes.
+8. Restricted runtime identities cannot assume privileged ownership roles.
+9. Unexpected existing role definitions are detected safely.
+10. Unsafe database targets are rejected before role modifications.
+11. Unrelated roles and objects are preserved.
+12. No provider-managed roles are modified.
+13. Configuration handling does not expose credentials.
+14. The migration identity architecture is compatible with the existing migration runner.
+15. The existing 47-migration fresh installation remains functional.
+16. Repeated migration execution remains safe.
+17. Existing migration fingerprint and ordering protections remain functional.
+18. Uncertain migration commit outcomes remain safely handled.
+19. Existing application behavior remains unchanged under its supported local configuration.
+20. Previously completed Stage 01 and Stage 02 guarantees are not weakened.
+
+Include positive and negative tests.
+
+Where a particular verification belongs to Prompt 11, 12, or 13, explicitly classify it as deferred rather than falsely reporting it as passed.
+
+Do not report complete runtime least-privilege enforcement as verified during Prompt 10.
+
+Do not reuse or modify the preserved historical synthetic databases from Prompt 08.
+
+Create separate disposable fixtures where required.
+
+Safely remove only the temporary resources created by this prompt, after preserving sufficient verification evidence.
+
+---
+
+## 11. STEP H — REGRESSION AND QUALITY GATES
+
+Run the repository's established validation commands.
+
+At minimum, verify the applicable:
+
+- Full automated test suite.
+- New database role architecture tests.
+- Real PostgreSQL integration tests.
+- Migration safety tests.
+- Database configuration tests.
+- Type checking.
+- Formatting checks.
+- Linting, where configured.
+- Production build.
+- OpenAPI verification.
+- Database verification checks.
+- Local application startup.
+- Local health endpoint.
+- Local readiness endpoint.
+- Graceful application shutdown.
+
+The previously reported baseline was 6,165 passing tests.
+
+Report the actual current test count, including newly added tests.
+
+Do not assume that the count must remain exactly 6,165.
+
+Do not delete, weaken, skip, or alter existing assertions to make validation pass.
+
+Do not manipulate test results or suppress security failures.
+
+If any regression occurs:
+
+- Investigate the root cause.
+- Repair it within the authorized scope where safe.
+- Rerun the affected checks.
+- Report any unresolved failure explicitly.
+
+Document the three previously known database timing warnings separately from new warnings or regressions.
+
+A successful local test suite must not be represented as production verification.
+
+---
+
+## 12. STEP I — DOCUMENTATION AND EVIDENCE
+
+Create the Stage 03 documentation directory if it does not already exist:
+
+`docs/database-completion/stage-03/`
+
+Create the following documents, or use equivalent existing repository-standard paths if required:
+
+### A. Database Role Architecture
+
+`docs/database-completion/stage-03/database-role-architecture.md`
+
+Include:
+
+- Current architecture.
+- Target architecture.
+- Role hierarchy.
+- Ownership model.
+- Role membership model.
+- Connection identity model.
+- Environment-specific behavior.
+- PostgreSQL and Supabase compatibility considerations.
+- Security invariants.
+- Implementation boundaries.
+- Deferred work.
+
+### B. Database Role Matrix
+
+`docs/database-completion/stage-03/database-role-matrix.md`
+
+Include:
+
+- Every relevant role.
+- Role purpose.
+- Login status.
+- Administrative attributes.
+- Ownership responsibilities.
+- Allowed memberships.
+- Forbidden memberships.
+- Intended consumers.
+- Implementation status.
+- Verification status.
+
+### C. Local Role Provisioning Runbook
+
+`docs/database-completion/stage-03/local-role-provisioning-runbook.md`
+
+Include:
+
+- Safe prerequisites.
+- Isolation requirements.
+- Provisioning commands.
+- Verification commands.
+- Expected results.
+- Failure handling.
+- Cleanup boundaries.
+- Prohibited environments.
+- Credential handling requirements.
+
+Do not provide an unverified production execution procedure.
+
+### D. Prompt 10 Completion Report
+
+`docs/database-completion/stage-03/prompt-10-report.md`
+
+Include complete implementation and verification evidence.
+
+If an equivalent existing document must be extended instead of duplicated, explain that decision and provide its exact path.
+
+Do not modify previous completion reports to conceal unresolved issues.
+
+---
+
+## 13. MANDATORY PROMPT 11 HANDOFF
+
+Prepare a precise handoff for:
+
+PROMPT 11/40 — RUNTIME LEAST-PRIVILEGE HARDENING
+
+The handoff must identify:
+
+- The established role architecture.
+- Locally verified role definitions.
+- Runtime connection identities.
+- Existing runtime privileges.
+- Excessive runtime capabilities discovered.
+- Required runtime object-level grants.
+- Runtime operations that require database access.
+- Ownership-related dependencies.
+- Migration and runtime separation dependencies.
+- Background worker requirements.
+- Compatibility behavior that must be removed or tightened.
+- Required runtime positive and negative authorization tests.
+- Any outstanding architectural blockers.
+
+Do not execute Prompt 11.
+
+Also preserve the boundaries of:
+
+- Prompt 12 — PUBLIC Grants & Privileged Functions.
+- Prompt 13 — Database Privilege Verification.
+- Stage 04 — RLS & API Integration.
+
+Do not perform their implementation prematurely.
+
+---
+
+## 14. MANDATORY COMPLETION REPORT
+
+At the end of the work, provide a comprehensive, evidence-based report with the following sections:
+
+1. Executive summary.
+2. Initial repository and working-tree state.
+3. Previous-stage evidence reviewed.
+4. Database identity and ownership findings.
+5. Existing role architecture.
+6. Target role architecture.
+7. Final locally implemented role matrix.
+8. Role membership and privilege hierarchy.
+9. Local role provisioning implementation.
+10. Connection identity architecture.
+11. Security guarantees established.
+12. Positive verification results.
+13. Negative verification results.
+14. Migration compatibility verification.
+15. Full regression test results.
+16. Exact commands executed and their outcomes.
+17. Files created.
+18. Files modified.
+19. Database environments used and isolation evidence.
+20. Temporary resources created and removed.
+21. Unresolved issues and limitations.
+22. Deferred work for Prompts 11–13.
+23. Production verification status.
+24. Final Git and working-tree status.
+25. Prompt 11 readiness decision.
+
+For every material result, distinguish between:
+
+- IMPLEMENTED.
+- LOCALLY VERIFIED.
+- DOCUMENTED.
+- DEFERRED.
+- BLOCKED.
+- NOT VERIFIED.
+- NOT APPLICABLE, with justification.
+
+Do not invent evidence or claim that an unexecuted check passed.
+
+---
+
+## 15. COMPLETION ACCEPTANCE CRITERIA
+
+Prompt 10 may be marked COMPLETE WITHIN VERIFIED LOCAL SCOPE only if:
+
+- Existing repository architecture has been inspected.
+- Relevant database identities and ownership responsibilities are documented.
+- A repository-consistent target role architecture has been established.
+- The required local provisioning implementation is complete.
+- Cluster-level role modifications have been performed only in a verified isolated environment.
+- Required role architecture tests have passed.
+- Role membership escalation paths covered by this prompt are rejected.
+- Migration compatibility has been verified.
+- Existing migration safety guarantees remain intact.
+- Required regression and quality gates have passed.
+- Documentation and the completion report are complete.
+- Protected and production databases remain untouched.
+- Production credentials have not been required.
+- The historical fingerprint exception remains preserved.
+- No out-of-scope stage implementation has been performed.
+- A precise Prompt 11 handoff has been prepared.
+
+If any mandatory acceptance criterion fails or remains unverified, do not mark Prompt 10 complete.
+
+Report the exact blocker and remaining work.
+
+---
+
+## 16. REQUIRED FINAL STATUS
+
+If every mandatory local acceptance criterion has passed, end the report with:
+
+PROMPT 10/40 — COMPLETE WITHIN VERIFIED LOCAL SCOPE
+
+STAGE 03/10 — DATABASE ROLES & LEAST PRIVILEGE — IN PROGRESS
+
+DATABASE ROLE ARCHITECTURE — ESTABLISHED
+
+LOCAL ROLE PROVISIONING — VERIFIED
+
+DATABASE ROLE MEMBERSHIP BOUNDARIES — VERIFIED WITHIN PROMPT 10 SCOPE
+
+MIGRATION COMPATIBILITY — VERIFIED LOCALLY
+
+RUNTIME LEAST-PRIVILEGE HARDENING — PENDING PROMPT 11
+
+PUBLIC GRANTS & PRIVILEGED FUNCTIONS — PENDING PROMPT 12
+
+FINAL DATABASE PRIVILEGE VERIFICATION — PENDING PROMPT 13
+
+HISTORICAL MIGRATION FINGERPRINT — PROVENANCE UNRESOLVED
+
+AFFECTED HISTORICAL DATABASE UPGRADE — NOT APPROVED
+
+PRODUCTION DATABASE READINESS — NOT APPROVED
+
+PRODUCTION VERIFICATION — 0/19
+
+READY FOR PROMPT 11/40 — RUNTIME LEAST-PRIVILEGE HARDENING
+
+Otherwise, end with:
+
+PROMPT 10/40 — NOT COMPLETE
+
+List the exact failed acceptance criteria and the actions required to resolve them.
+
+Do not declare Stage 03 complete.
+
+Do not begin Prompt 11.
+
+Do not begin Stage 04.
+
+Finally, provide a concise Arabic summary explaining:
+
+- What was implemented.
+- What was actually verified.
+- What remains unresolved.
+- Whether Prompt 10 is complete.
+- Whether Prompt 11 is ready.
+- Whether any manual user intervention is required.
+
+Begin Prompt 10 now.

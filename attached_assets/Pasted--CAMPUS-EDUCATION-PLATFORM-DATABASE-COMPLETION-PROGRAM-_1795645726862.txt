@@ -1,0 +1,2268 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM — MASTER PLAN V1
+
+# STAGE 01/10 — DATABASE FOUNDATION & BASELINE
+# PROMPT 04/40 — ARCHITECTURE & ENVIRONMENT CONTRACT
+
+**Target cumulative progress after successful completion: 10%.**
+
+**This is the final prompt of Stage 01.**
+
+---
+
+# SECTION A — AUTHORIZATION & OBJECTIVES
+
+## 1. ENTRY REQUIREMENT
+
+Before beginning, read the actual persistent completion reports for:
+
+- Prompt 01 — Database Evidence & Repository Baseline.
+- Prompt 02 — Isolated Database Environment.
+- Prompt 03 — Database Test Baseline.
+
+The previous prompt must have concluded with:
+
+`PROMPT 03/40 — COMPLETE`
+
+`READY FOR PROMPT 04/40 — ARCHITECTURE & ENVIRONMENT CONTRACT`
+
+Expected documentation location:
+
+`docs/database-completion/stage-01/`
+
+Use the actual canonical documentation structure.
+
+Verify the current baseline, isolated environment, and fresh test evidence established during the previous prompts.
+
+Do not treat instructions or planning documents as implementation evidence.
+
+If mandatory prerequisites remain unresolved, STOP and report the exact blockers.
+
+---
+
+## 2. AUTHORIZATION
+
+You are now authorized to inspect and formally document the current database architecture and establish the architectural and environment contracts required by subsequent Database Completion stages.
+
+This prompt authorizes:
+
+- Repository inspection.
+- Database architecture inspection.
+- Configuration contract inspection.
+- Connection architecture inspection.
+- Schema ownership inspection.
+- Security architecture inspection.
+- Migration architecture inspection.
+- Read-only local database metadata verification.
+- Architecture documentation.
+- Environment documentation.
+- Stage 01 final quality verification.
+- Persistent completion reporting.
+
+This prompt does not authorize implementation of future database security or migration improvements.
+
+---
+
+## 3. PRIMARY OBJECTIVE
+
+Establish one canonical, evidence-based understanding of the Campus database architecture before modifying its security, migrations, constraints, or performance.
+
+The final architecture contract must define:
+
+1. Database technologies.
+2. Schema ownership.
+3. Migration ownership.
+4. Database connection architecture.
+5. Environment separation.
+6. Runtime and migration connection requirements.
+7. Existing role architecture.
+8. Existing application authorization.
+9. Existing RLS architecture.
+10. Trusted identity and tenant context requirements.
+11. Background worker database requirements.
+12. Storage metadata boundaries.
+13. Transaction requirements.
+14. Local test architecture.
+15. Production verification requirements.
+16. Ownership of future implementation changes.
+
+This contract will serve as the architectural reference for Stages 02–10.
+
+---
+
+## 4. NO PREMATURE IMPLEMENTATION
+
+Do not implement:
+
+- Migration history repair.
+- New migration runner behavior.
+- New database roles.
+- Least-privilege grants.
+- RLS policy changes.
+- Claim Bridge integration.
+- Request-scoped database transactions.
+- New constraints.
+- New indexes.
+- Backup automation.
+- Retention automation.
+- Production connectivity.
+
+These changes belong to their individually authorized future prompts.
+
+The purpose of Prompt 04 is to establish the contract, not execute its future implementation.
+
+---
+
+# SECTION B — CURRENT REPOSITORY AND ARCHITECTURE
+
+## 5. STARTING STATE
+
+Capture:
+
+- Current branch.
+- Current HEAD.
+- Working-tree status.
+- Staged changes.
+- Unstaged changes.
+- Relevant untracked files.
+- Previous Stage 01 documentation changes.
+- Previous authorized environment tooling changes.
+
+Preserve all previous work.
+
+Do not revert anything.
+
+---
+
+## 6. CANONICAL WORKSPACE ARCHITECTURE
+
+Inspect the actual current monorepo.
+
+Identify relevant responsibilities of:
+
+- `apps/api`
+- `apps/web`
+- `packages/database`
+- `packages/shared`
+- `infra/supabase`
+
+Use actual repository paths.
+
+Determine which modules own:
+
+- Database schema.
+- Migration execution.
+- Database connection initialization.
+- Authentication.
+- Authorization.
+- Shared contracts.
+- Background persistence.
+- Storage integration.
+- Database testing.
+- Database operational tooling.
+
+Do not invent additional architecture layers.
+
+---
+
+## 7. TECHNOLOGY CONTRACT
+
+Document actual:
+
+- PostgreSQL version.
+- Drizzle ORM version.
+- Drizzle Kit version.
+- PostgreSQL client library.
+- Fastify version.
+- Node.js version.
+- pnpm version.
+- Database test framework.
+- Migration tooling.
+- Supabase integration architecture.
+
+Distinguish:
+
+- Repository-declared versions.
+- Installed versions.
+- Local runtime versions.
+- Unknown production versions.
+
+Do not upgrade technologies during this prompt.
+
+---
+
+## 8. CURRENT DATABASE INVENTORY
+
+The discovery report historically observed:
+
+- 62 application tables.
+- 596 columns.
+- 62 primary keys.
+- 157 foreign keys.
+- 9 unique constraints.
+- 165 CHECK constraints.
+- 246 indexes.
+- 176 unique indexes.
+- 59 RLS-enabled tables.
+- 225 RLS policies.
+- 16 functions.
+- 2 triggers.
+- 47 migration files.
+- 47 migration journal entries.
+- 35 migration snapshots.
+
+Preserve these historical observations.
+
+Where current source or safe local metadata provides updated counts, report them separately.
+
+Do not treat historical counts as mandatory fixed targets.
+
+---
+
+# SECTION C — SCHEMA OWNERSHIP CONTRACT
+
+## 9. CANONICAL SCHEMA SOURCE
+
+Identify the actual source of truth for:
+
+- Drizzle table definitions.
+- SQL-owned database objects.
+- Migration SQL.
+- Migration metadata.
+- Database constraints.
+- Index definitions.
+- RLS policies.
+- Security functions.
+- Database triggers.
+- PostgreSQL roles.
+
+Determine which objects are represented by Drizzle and which require SQL ownership.
+
+Do not assume that Drizzle contains the complete database architecture.
+
+---
+
+## 10. SQL-OWNED TABLE EXCEPTIONS
+
+The discovery audit identified two intentional SQL-owned application tables:
+
+- `attendance_alerts`
+- `attendance_risk_policies`
+
+The remaining 60 application tables were represented in Drizzle.
+
+Verify the current ownership arrangement.
+
+Document:
+
+- Source locations.
+- Reason for separate SQL ownership.
+- Migration dependencies.
+- Existing ownership tests.
+- Required future compatibility verification.
+
+Do not automatically convert SQL-owned tables into Drizzle definitions.
+
+Do not classify documented exceptions as accidental schema drift.
+
+---
+
+## 11. SCHEMA OWNERSHIP MATRIX
+
+Create a canonical ownership matrix containing:
+
+| Object Category | Canonical Source | Implementation Owner | Verification Method |
+|---|---|---|---|
+| Drizzle Tables | | | |
+| SQL-Owned Tables | | | |
+| Foreign Keys | | | |
+| Unique Constraints | | | |
+| CHECK Constraints | | | |
+| Indexes | | | |
+| RLS Policies | | | |
+| Database Roles | | | |
+| Security Functions | | | |
+| Triggers | | | |
+| Migration Journal | | | |
+| Migration Snapshots | | | |
+
+Use actual source evidence.
+
+---
+
+## 12. SCHEMA CHANGE CONTRACT
+
+Establish future rules for modifying database objects.
+
+Every future authorized change must identify:
+
+- Canonical source.
+- Required migration.
+- Affected tables.
+- Affected constraints.
+- Security implications.
+- Existing-data compatibility.
+- Fresh-installation compatibility.
+- Upgrade compatibility.
+- Required regression tests.
+
+A future database object change must not exist only in a manually modified local database.
+
+All approved persistent schema changes must remain reproducible from version-controlled sources.
+
+Do not implement any schema change during Prompt 04.
+
+---
+
+## 13. SCHEMA DRIFT CONTRACT
+
+Document how future verification must distinguish:
+
+- Intended Drizzle schema.
+- Intended SQL-owned objects.
+- Migration-generated schema.
+- Current local database schema.
+- Unknown production database schema.
+
+Define the evidence required to classify a difference as:
+
+- Intentional exception.
+- Historical compatibility.
+- Confirmed schema drift.
+- Unverified discrepancy.
+
+Do not run destructive schema synchronization.
+
+---
+
+# SECTION D — MIGRATION ARCHITECTURE CONTRACT
+
+## 14. MIGRATION SYSTEM INVENTORY
+
+Inspect the current migration architecture at a structural level.
+
+Identify:
+
+- Migration directory.
+- SQL migration files.
+- Journal.
+- Metadata snapshots.
+- Custom migration runner.
+- Database migration ledger.
+- Migration connection configuration.
+- Migration locking mechanism.
+- Transaction behavior.
+
+Detailed migration-chain investigation belongs to Stage 02.
+
+---
+
+## 15. MIGRATION SOURCE OF TRUTH
+
+Document how the current migration runner determines:
+
+- Execution order.
+- Migration identity.
+- Applied migration state.
+- Pending migrations.
+- Historical migration aliases.
+- Migration hashes.
+- Duplicate execution protection.
+
+Use current source evidence.
+
+The discovery report identified a custom journal-order and SHA-256-based migration runner.
+
+Verify its actual architecture without changing its implementation.
+
+---
+
+## 16. KNOWN MIGRATION LIMITATIONS
+
+Preserve the known findings:
+
+- Timestamp warnings involving `0030_academic_year_rollover`.
+- Timestamp warnings involving `0043_soft_quicksilver`.
+- Timestamp warnings involving `0045_default_year_trigger_repair`.
+- Numbering gap between 0033 and 0035.
+- One unidentified migration fingerprint in the historical development database.
+
+These belong to Stage 02.
+
+Do not attempt to repair them during Prompt 04.
+
+Do not assume that the unidentified fingerprint corresponds to migration 0034.
+
+---
+
+## 17. FUTURE MIGRATION EXECUTION CONTRACT
+
+Document required future separation between:
+
+### Migration execution
+
+A controlled operation using explicitly authorized migration privileges.
+
+### Normal application runtime
+
+Routine database access using a restricted runtime identity.
+
+### Test preparation
+
+An isolated process allowed to create and prepare disposable test resources.
+
+### Recovery and restoration
+
+A separately controlled maintenance operation.
+
+Do not permit normal API startup to require unrestricted migration privileges merely for convenience.
+
+---
+
+## 18. MIGRATION SAFETY PRINCIPLES
+
+Document mandatory future principles:
+
+- Preserve applied migration history.
+- Prefer safe forward migrations.
+- Verify fresh installations.
+- Verify representative existing-database upgrades.
+- Verify existing-data compatibility.
+- Avoid uncontrolled destructive changes.
+- Identify transaction and locking requirements.
+- Preserve rollback and recovery evidence.
+- Require explicit authorization before production migration execution.
+
+Do not execute Stage 02 work early.
+
+---
+
+# SECTION E — DATABASE CONNECTION ARCHITECTURE
+
+## 19. CURRENT CONNECTION INVENTORY
+
+Inspect the current database connection implementation.
+
+Pay special attention to:
+
+`apps/api/src/lib/db/database.ts`
+
+and actual usages of:
+
+`getDb()`
+
+Identify:
+
+- Database client initialization.
+- Connection pool initialization.
+- Global database access.
+- Transaction creation.
+- Query execution.
+- Database connection lifecycle.
+- Worker database access.
+- Test database access.
+- Migration database access.
+
+Document the actual current architecture.
+
+---
+
+## 20. CONNECTION OWNERSHIP
+
+Determine which modules currently own:
+
+- Normal API database connections.
+- Background processing connections.
+- Migration connections.
+- Test connections.
+- Administrative maintenance connections.
+
+Identify whether separate pools or connection configurations already exist.
+
+Do not create unnecessary pools or new database clients.
+
+---
+
+## 21. CURRENT VS TARGET ARCHITECTURE
+
+Produce two separate architecture descriptions.
+
+### Current observed architecture
+
+Describe what the existing source actually implements.
+
+### Future target architecture
+
+Describe the intended separation between:
+
+- Application runtime.
+- Trusted request database context.
+- Restricted tenant execution.
+- Identity bootstrap.
+- Platform administration.
+- Background workers.
+- Migration authority.
+
+Clearly label the future target as proposed or planned.
+
+Do not represent the target architecture as already implemented.
+
+---
+
+## 22. NORMAL RUNTIME CONNECTION CONTRACT
+
+The future normal application runtime must not depend on unnecessary:
+
+- SUPERUSER.
+- BYPASSRLS.
+- Table ownership.
+- Schema creation.
+- Database creation.
+- Role administration.
+- Unrestricted migration privileges.
+
+Document these as target requirements.
+
+Actual implementation belongs to Stage 03.
+
+---
+
+## 23. MIGRATION CONNECTION CONTRACT
+
+Inspect the source-backed migration connection requirements.
+
+The previous audit identified:
+
+`DATABASE_MIGRATION_URL`
+
+Determine its actual:
+
+- Purpose.
+- Validation.
+- Precedence.
+- TLS requirements.
+- Session requirements.
+- Locking compatibility.
+- Separation from normal runtime connections.
+
+Do not assume the same production connection string is suitable for every operation.
+
+Do not connect to a hosted database.
+
+---
+
+## 24. CONNECTION POOL CONTRACT
+
+Inspect current connection pooling behavior.
+
+Document:
+
+- Pool ownership.
+- Pool lifecycle.
+- Maximum connection configuration.
+- Connection timeout configuration.
+- Idle timeout configuration.
+- Transaction connection handling.
+- Resource release.
+- Shutdown behavior.
+
+Do not invent configuration variables not supported by current source.
+
+Do not change connection pool settings during this prompt.
+
+---
+
+## 25. HOSTED POOLER COMPATIBILITY
+
+Identify architectural requirements for future compatibility with:
+
+- Direct PostgreSQL connections.
+- Session-mode pooling.
+- Transaction-mode pooling.
+
+Inspect existing use of:
+
+- Session-level settings.
+- Transaction-local settings.
+- Prepared statements.
+- Advisory locks.
+- Role changes.
+- Migration transactions.
+
+Do not claim compatibility with an unverified hosted configuration.
+
+Record the verification required during later implementation and production stages.
+
+---
+
+# SECTION F — SECURITY ARCHITECTURE CONTRACT
+
+## 26. CURRENT SECURITY MODEL
+
+Document the actual relationship between:
+
+- Authentication.
+- Application identity.
+- Active membership.
+- Institution context.
+- Capability authorization.
+- Resource-level authorization.
+- PostgreSQL roles.
+- RLS policies.
+- Database constraints.
+
+Distinguish application-level protection from database-level enforcement.
+
+---
+
+## 27. EXISTING DATABASE ROLE INVENTORY
+
+Inspect actual role definitions and documentation.
+
+The discovery report identified roles including:
+
+- `education_platform_anon`
+- `education_platform_authenticated`
+- `education_platform_restricted`
+- `education_platform_rls_probe_role`
+
+Verify their current source-backed purposes.
+
+Where permitted by the safe local environment, inspect read-only role metadata.
+
+Do not create or modify roles.
+
+Do not grant additional memberships.
+
+---
+
+## 28. ELEVATED LOCAL ROLE LIMITATION
+
+The historical local development connection used `runner`.
+
+It possessed:
+
+- SUPERUSER.
+- BYPASSRLS.
+- Ownership of application tables.
+
+Document why this role is suitable only for authorized administrative preparation or specific test infrastructure activities.
+
+It is not the intended proof of effective runtime database isolation.
+
+Do not configure the API to use an elevated role as a security workaround.
+
+---
+
+## 29. FUTURE ROLE RESPONSIBILITY MATRIX
+
+Prepare a proposed responsibility matrix for later Stage 03 implementation.
+
+Potential categories:
+
+| Responsibility | Required Access | Prohibited Access | Future Verification |
+|---|---|---|---|
+| Migration Authority | | | |
+| API Runtime | | | |
+| Restricted Tenant Execution | | | |
+| Identity Bootstrap | | | |
+| Platform Administration | | | |
+| Background Worker | | | |
+| Maintenance | | | |
+| Test Preparation | | | |
+| Restricted Security Testing | | | |
+
+These categories are architectural responsibilities, not authorization to create nine new PostgreSQL roles.
+
+Reuse the existing role architecture where appropriate.
+
+The final role design will be determined during Prompt 10.
+
+---
+
+## 30. EXISTING CLAIM BRIDGE
+
+Inspect:
+
+`packages/database/src/security/claim-bridge.ts`
+
+Document actual:
+
+- Inputs.
+- Trusted identity requirements.
+- Membership validation.
+- Institution validation.
+- Transaction usage.
+- Claim propagation.
+- Role selection.
+- Failure behavior.
+- Existing tests.
+
+Do not implement integration during this prompt.
+
+---
+
+## 31. CLAIM BRIDGE INTEGRATION GAP
+
+Preserve finding:
+
+`DB-SEC-001`
+
+The discovery audit did not establish invocation of the existing security bridge in ordinary API request execution.
+
+Identify the current source-level relationship between the bridge and the API database abstraction.
+
+Do not claim that effective runtime RLS is already established.
+
+Record the exact architectural gap for Stage 04.
+
+Do not implement the bridge now.
+
+---
+
+## 32. TRUSTED DATABASE CONTEXT CONTRACT
+
+Document the future target relationship:
+
+Verified authentication
+
+→ Server-controlled identity
+
+→ Active membership verification
+
+→ Authorized institution
+
+→ Restricted database transaction
+
+→ Transaction-local trusted context
+
+→ RLS enforcement
+
+→ Authorized database operations.
+
+Client-supplied identifiers must not become trusted database claims without server-side validation.
+
+Preserve application-level authorization checks.
+
+RLS is defense in depth, not a replacement for all resource-level authorization.
+
+---
+
+## 33. CONNECTION CONTEXT ISOLATION
+
+Document future mandatory requirements:
+
+- No context leakage between requests.
+- No institution leakage between pooled connections.
+- No persistent claim state after transaction completion.
+- No context leakage after rollback.
+- No unsafe fallback to a privileged client.
+- No protected query escaping its intended transaction.
+- No unauthorized context inherited by background jobs.
+
+Actual implementation and verification belong to Prompts 15–20.
+
+---
+
+## 34. RLS ARCHITECTURE CLASSIFICATION
+
+The historical discovery report observed:
+
+- 56 directly or indirectly institution-scoped tables with RLS.
+- One identity-scoped `application_users` table.
+- Two platform-related tables with RLS enabled and no ordinary policies.
+- Three system reference tables without RLS.
+- 225 total policies.
+
+Verify current source-level classification.
+
+Document relevant table categories.
+
+Do not modify RLS policies.
+
+Do not require identical RLS behavior for all tables.
+
+Detailed policy audit belongs to Prompt 14.
+
+---
+
+## 35. DATABASE SECURITY VS APPLICATION SECURITY
+
+Document which protections are expected at:
+
+### Database level
+
+Examples:
+
+- Tenant boundaries.
+- Referential integrity.
+- Restricted database roles.
+- Trusted context.
+- Historical record protection.
+
+### Application level
+
+Examples:
+
+- Student resource ownership.
+- Teacher offering scope.
+- Grade release rules.
+- Assessment answer visibility.
+- Support internal-note privacy.
+- File access rules.
+- Platform authorization.
+
+Some protections may exist at both levels.
+
+Do not assume every application rule must become a separate RLS policy.
+
+Do not remove existing application-level checks.
+
+---
+
+## 36. PLATFORM ADMIN SECURITY CONTRACT
+
+Preserve:
+
+`Platform Admin does not automatically receive unrestricted tenant academic access.`
+
+Document the future need for distinct, narrowly authorized execution paths for legitimate platform-level operations.
+
+Do not grant platform operations blanket access to all tenant academic data.
+
+Detailed implementation belongs to Prompt 18.
+
+---
+
+## 37. IDENTITY BOOTSTRAP CONTRACT
+
+Some legitimate operations occur before a complete tenant context is established.
+
+Inspect current requirements for:
+
+- Authentication identity mapping.
+- Account discovery.
+- Membership discovery.
+- Institution selection.
+- Invitation acceptance.
+- Platform administration.
+
+Document why these flows may need distinct restricted database access paths.
+
+Do not implement a universal privileged fallback.
+
+Do not modify the existing identity workflows.
+
+---
+
+## 38. PRIVILEGED FUNCTION CONTRACT
+
+The discovery audit identified existing SECURITY DEFINER functions.
+
+Document architectural requirements for future verification of:
+
+- Function ownership.
+- Execution privileges.
+- Trusted input.
+- Tenant validation.
+- Safe search_path.
+- PUBLIC execution privileges.
+- Privilege escalation risks.
+
+Preserve finding DB-SEC-002 concerning effective TEMP privileges inherited through PUBLIC.
+
+Detailed implementation belongs to Prompt 12.
+
+---
+
+# SECTION G — TRANSACTIONS AND BACKGROUND PERSISTENCE
+
+## 39. TRANSACTION ARCHITECTURE
+
+Inspect actual transaction usage in important application domains.
+
+Identify representative transaction boundaries for:
+
+- Academic enrollment.
+- Academic year rollover.
+- Attendance.
+- Assignment submission.
+- Assessment attempts.
+- Grade changes.
+- Notification persistence.
+- File finalization.
+
+Document existing patterns.
+
+Do not rewrite business transactions.
+
+---
+
+## 40. FUTURE TRANSACTION CONTRACT
+
+Future database hardening must preserve:
+
+- Business atomicity.
+- Trusted request context.
+- Transaction ownership.
+- Rollback behavior.
+- Locking requirements.
+- Error propagation.
+- Concurrent operation safety.
+- Safe handling of nested service calls.
+
+Avoid blindly wrapping every HTTP request in a long database transaction.
+
+Document where transaction-scoped database context is required and where external operations must remain outside unnecessary database locks.
+
+Detailed implementation belongs to Stages 04 and 06.
+
+---
+
+## 41. BACKGROUND WORKER ARCHITECTURE
+
+Inspect the existing database-backed worker architecture.
+
+Identify:
+
+- Persistent notifications.
+- Notification recipients.
+- Delivery intents.
+- Delivery attempts.
+- Lease fields.
+- Retry scheduling.
+- Reminder scheduling.
+- Existing worker database access.
+- Transaction and locking requirements.
+
+Use actual source-backed functionality.
+
+Do not create new background systems.
+
+---
+
+## 42. BACKGROUND WORKER SECURITY CONTRACT
+
+Document the future security requirements for operations without an active HTTP user request.
+
+Distinguish:
+
+- Job discovery.
+- Job claiming.
+- Tenant-scoped job execution.
+- Retry handling.
+- Delivery status updates.
+- Legitimate scheduler coordination.
+
+Do not assume workers require unrestricted access to every academic table.
+
+Do not assign normal tenant-user claims to system processes without a legitimate source-backed identity model.
+
+Actual security integration belongs to Prompt 19.
+
+---
+
+## 43. STORAGE AND DATABASE BOUNDARY
+
+Document the distinction between:
+
+### PostgreSQL
+
+Stores application metadata, ownership, attachment references and lifecycle state.
+
+### Object storage
+
+Stores actual file objects.
+
+Inspect relevant content, assignment and support attachment models.
+
+Document:
+
+- Metadata ownership.
+- Object key relationships.
+- Upload lifecycle.
+- File reference integrity.
+- External storage failure implications.
+- Orphan reconciliation requirements.
+
+Do not represent a PostgreSQL transaction as an atomic transaction covering an external object storage provider.
+
+Detailed implementation belongs to Prompts 28 and 36.
+
+---
+
+# SECTION H — ENVIRONMENT CONTRACT
+
+## 44. ENVIRONMENT INVENTORY
+
+Establish the canonical environment matrix.
+
+Include:
+
+- Local development.
+- Isolated integration testing.
+- Fresh migration testing.
+- Historical upgrade rehearsal.
+- Restricted security testing.
+- Concurrency/performance testing.
+- Restore rehearsal.
+- Future staging.
+- Future production.
+
+For each identify:
+
+- Purpose.
+- Connection category.
+- Allowed mutations.
+- Role requirements.
+- Provider configuration.
+- Data classification.
+- Safety requirements.
+- Current verification status.
+
+Use the environment established during Prompt 02.
+
+---
+
+## 45. DATABASE CONFIGURATION VARIABLES
+
+Inspect actual source-supported configuration.
+
+Potential variables include:
+
+- `DATABASE_URL`
+- `DATABASE_MIGRATION_URL`
+- `TEST_DATABASE_URL`
+- `DB_TEST_CONFIRMATION`
+
+Use the actual repository variable names.
+
+For each variable report:
+
+- Purpose.
+- Applicable environment.
+- Required or optional.
+- Actual validation.
+- Precedence.
+- Secret classification.
+- Local verification status.
+- Future production requirements.
+
+Do not print actual secret values.
+
+---
+
+## 46. AUTHENTICATION CONFIGURATION
+
+Inspect actual authentication environment requirements.
+
+Document relevant categories for:
+
+- Local development authentication.
+- Test authentication.
+- Hosted Supabase authentication.
+- JWT verification.
+- Allowed authentication modes.
+- Production configuration validation.
+
+Use actual source-backed configuration names.
+
+Do not create or activate a Supabase project.
+
+Do not change the authentication architecture.
+
+---
+
+## 47. SUPABASE CONFIGURATION
+
+Inspect existing Supabase integration definitions.
+
+Where applicable, document the purpose of:
+
+- Supabase project URL.
+- Public client configuration.
+- Server-side credentials.
+- Hosted authentication.
+- Hosted storage.
+- Hosted database connection.
+- Migration connection.
+
+Do not assume that all Supabase-related configuration is currently active.
+
+Distinguish:
+
+- Implemented source support.
+- Local/mock verification.
+- Actual live configuration.
+- Actual live verification.
+
+The latter two remain unverified unless existing authorized evidence establishes them.
+
+---
+
+## 48. SUPABASE IS NOT REQUIRED FOR LOCAL COMPLETION
+
+The current 40-prompt Database Completion Program uses local PostgreSQL and local/mock providers.
+
+Do not request:
+
+- A new Supabase project.
+- Production database credentials.
+- Supabase service-role keys.
+- Production storage access.
+- Paid hosting.
+- Real external provider credentials.
+
+Hosted production verification will occur later under separate authorization.
+
+---
+
+## 49. CONFIGURATION PRECEDENCE
+
+Document actual precedence between:
+
+- Process-level environment variables.
+- Default `.env`.
+- Test-specific configuration.
+- Workspace-specific configuration.
+- Migration configuration.
+- Build configuration.
+
+The default `.env` historically contained a remote database target.
+
+Future local verification must never rely on that unverified target.
+
+Document the actual safe override contract established in Prompt 02.
+
+---
+
+## 50. ENVIRONMENT SAFETY CONTRACT
+
+All database-mutating verification must verify:
+
+- Effective database target.
+- Actual server locality.
+- Authorized database identity.
+- Disposable resource provenance.
+- Separation from development.
+- Separation from production.
+- Required confirmation guards.
+- Safe provider configuration.
+
+Database names alone are insufficient proof of safety.
+
+Do not bypass existing guards.
+
+---
+
+## 51. SECRET MANAGEMENT CONTRACT
+
+Document which values:
+
+- May be exposed to the frontend.
+- Must remain server-side.
+- Must remain confined to migration tooling.
+- Must remain confined to local testing.
+- Require separate production authorization.
+
+Never persist actual:
+
+- Database passwords.
+- Connection strings.
+- JWT secrets.
+- Supabase service credentials.
+- Provider API keys.
+
+Use placeholders and configuration categories.
+
+---
+
+## 52. LOCAL DATABASE ADMINISTRATION
+
+Document the local administrative operations permitted during future implementation.
+
+Distinguish:
+
+- Creating disposable test databases.
+- Preparing synthetic fixtures.
+- Applying approved migrations to isolated targets.
+- Creating isolated test roles where authorized.
+- Running security tests.
+- Executing restore rehearsals.
+
+Protect the existing development database.
+
+Remember that PostgreSQL roles are cluster-wide.
+
+Database-name isolation does not automatically isolate role and membership changes.
+
+---
+
+# SECTION I — PRODUCTION DEPENDENCIES
+
+## 53. PRODUCTION DATABASE VERIFICATION
+
+Preserve all unresolved production requirements.
+
+At minimum:
+
+- Actual hosted PostgreSQL version.
+- Actual production migration ledger.
+- Actual production runtime role.
+- Actual migration role.
+- Table ownership.
+- Effective grants.
+- PUBLIC privileges.
+- RLS enablement and enforcement.
+- Trusted context propagation.
+- Connection pooler compatibility.
+- Actual schema compatibility.
+- Production workload measurements.
+- Backup configuration.
+- Restore capability.
+
+Do not contact production to resolve them.
+
+---
+
+## 54. DATABASE AND HOSTING BOUNDARIES
+
+Document what the database implementation can establish locally versus what requires actual hosted infrastructure.
+
+### Local verification can establish
+
+- Reproducible schema.
+- Representative migration compatibility.
+- Restricted PostgreSQL roles.
+- Effective local RLS.
+- API database-context integration.
+- Constraint behavior.
+- Concurrency behavior.
+- Synthetic performance measurements.
+- Isolated restore behavior.
+
+### Hosted verification must establish
+
+- Actual production configuration.
+- Actual provider behavior.
+- Real runtime database privileges.
+- Hosted connection behavior.
+- Production workload characteristics.
+- Production backup availability.
+- Provider-specific recovery.
+
+Do not merge these into a single misleading readiness status.
+
+---
+
+## 55. BACKUP AND RECOVERY ARCHITECTURE
+
+Inspect the current documented backup/restore structure.
+
+Document:
+
+- Existing tools.
+- Existing local rehearsal evidence.
+- Database backup coverage.
+- Object storage recovery considerations.
+- Recovery prerequisites.
+- Unapproved RPO/RTO requirements.
+- Production backup verification gaps.
+
+Do not implement backup automation.
+
+Do not perform a new restore rehearsal.
+
+Detailed work belongs to Stage 08.
+
+---
+
+# SECTION J — ARCHITECTURE DOCUMENTATION
+
+## 56. CANONICAL ARCHITECTURE DOCUMENT
+
+Create:
+
+`docs/database-completion/baseline/database-architecture-contract.md`
+
+Include:
+
+- Current workspace architecture.
+- Current database technology inventory.
+- Schema ownership.
+- Migration architecture.
+- Current connection architecture.
+- Current security architecture.
+- Existing Claim Bridge.
+- Current transaction patterns.
+- Background worker persistence.
+- Storage metadata boundary.
+- Proposed future architecture.
+- Remaining verification requirements.
+- Stage responsibilities.
+
+Separate current implementation from future target requirements.
+
+---
+
+## 57. CANONICAL ENVIRONMENT CONTRACT
+
+Create:
+
+`docs/database-completion/baseline/database-environment-contract.md`
+
+Include:
+
+- Environment matrix.
+- Actual supported configuration variables.
+- Configuration precedence.
+- Local database allocation strategy.
+- Administrative preparation requirements.
+- Normal runtime requirements.
+- Migration connection requirements.
+- Provider isolation.
+- Secret-handling requirements.
+- Future hosted configuration requirements.
+- Production verification boundary.
+
+Do not duplicate contradictory information across documents.
+
+---
+
+## 58. ARCHITECTURE DECISION REGISTER
+
+Create or update an appropriate architecture decision register.
+
+Record decisions such as:
+
+- Preserve PostgreSQL and Drizzle.
+- Preserve documented SQL-owned tables.
+- Use safe local PostgreSQL verification.
+- Separate migration and runtime authority.
+- Establish actual least-privilege roles.
+- Preserve application-level authorization.
+- Use transaction-scoped trusted database context.
+- Keep production activation separate.
+- Prefer evidence-based migrations and indexes.
+- Preserve academic history.
+
+For each decision distinguish:
+
+- Existing accepted architecture.
+- Approved program requirement.
+- Proposed implementation direction.
+- Decision requiring later verification.
+- Decision requiring user approval.
+
+Do not prematurely approve detailed technical choices that belong to later prompts.
+
+---
+
+## 59. ARCHITECTURE DIAGRAMS
+
+Create readable documentation diagrams using the repository's existing documentation conventions.
+
+At minimum include:
+
+### Diagram A — Current database architecture
+
+Show actual relationships between:
+
+- API.
+- Database client.
+- PostgreSQL.
+- Existing authorization.
+- Existing Claim Bridge.
+- Background worker.
+- Storage.
+
+### Diagram B — Target secure runtime architecture
+
+Show the intended relationship between:
+
+- Verified identity.
+- Authorized membership.
+- Tenant context.
+- Transaction-scoped database access.
+- Restricted role.
+- RLS.
+- Protected data.
+
+### Diagram C — Environment separation
+
+Show:
+
+- Development.
+- Disposable testing.
+- Migration rehearsals.
+- Security verification.
+- Restore rehearsals.
+- Future production.
+
+Clearly label proposed architecture as proposed.
+
+Use Mermaid where appropriate.
+
+---
+
+## 60. CROSS-STAGE RESPONSIBILITY MATRIX
+
+Document:
+
+| Future Stage | Architectural Responsibility | Required Foundation |
+|---|---|---|
+| Stage 02 | Migration integrity | Schema and migration contract |
+| Stage 03 | Roles and least privilege | Role responsibility contract |
+| Stage 04 | RLS and API integration | Trusted database context contract |
+| Stage 05 | Relational integrity | Schema ownership and historical integrity |
+| Stage 06 | Concurrency and persistence | Transaction and worker architecture |
+| Stage 07 | Performance | Query and connection architecture |
+| Stage 08 | Recovery and retention | Backup and storage boundary |
+| Stage 09 | Integration and quality | Complete environment and security contracts |
+| Stage 10 | Independent audit | Persistent evidence from all stages |
+
+Do not execute the future responsibilities.
+
+---
+
+## 61. ARCHITECTURE CONSISTENCY VERIFICATION
+
+Verify that the newly documented contracts do not contradict:
+
+- Actual repository source.
+- Existing database architecture.
+- Previous Stage 01 reports.
+- Approved Master Plan.
+- Existing schema ownership.
+- Existing API contracts.
+- Current environment capabilities.
+- Database safety boundaries.
+
+Correct documentation inconsistencies only.
+
+Do not modify product code to make it match an inaccurate architectural document.
+
+---
+
+# SECTION K — STAGE 01 FINAL VERIFICATION
+
+## 62. REVIEW ALL STAGE 01 PROMPTS
+
+Independently review the actual reports for:
+
+### Prompt 01
+
+Evidence and repository baseline.
+
+### Prompt 02
+
+Isolated database environment.
+
+### Prompt 03
+
+Fresh test baseline.
+
+### Prompt 04
+
+Architecture and environment contract.
+
+Verify their mandatory completion evidence.
+
+Do not infer completion from their numbering alone.
+
+---
+
+## 63. STAGE 01 QUALITY GATES
+
+Because Prompt 04 closes Stage 01, execute the fresh canonical stage-completion quality pipeline using the verified isolated environment.
+
+Before executing any database-mutating verification, reconfirm all safety requirements.
+
+Run actual canonical equivalents of:
+
+- `corepack pnpm run typecheck`
+- `corepack pnpm run lint`
+- `corepack pnpm run test`
+- Canonical local/development build.
+- OpenAPI verification.
+- `corepack pnpm run db:check`
+
+The complete test workflow must include all configured API, database unit, database integration, web and other required suites.
+
+Use only local/mock providers.
+
+Do not access production.
+
+---
+
+## 64. COMPARE AGAINST PROMPT 03
+
+Compare Stage 01 final verification with the actual fresh Prompt 03 baseline.
+
+Identify:
+
+- Test count differences.
+- Test-file differences.
+- Failures.
+- Skipped tests.
+- Build differences.
+- OpenAPI differences.
+- Database-check differences.
+- Toolchain differences.
+- New warnings.
+
+Prompt 04 should primarily introduce documentation.
+
+Unexpected behavioral changes must be investigated and reported.
+
+---
+
+## 65. KNOWN HISTORICAL TEST BASELINE
+
+The previous Final Backend Audit reported:
+
+- API: 188 files, 3,481 tests.
+- Database unit: 5 files, 92 tests.
+- Database integration: 32 files, 489 tests.
+- Web: 183 files, 2,085 tests.
+- Total: 408 files, 6,147 tests.
+- Failed: 0.
+- Skipped: 0.
+
+Use these values for historical comparison only.
+
+The actual Prompt 03 and Prompt 04 results take priority.
+
+---
+
+## 66. FAILURE HANDLING
+
+If a required Stage 01 verification fails:
+
+- Preserve the failure.
+- Identify the exact failing command or test.
+- Record sanitized evidence.
+- Determine whether it is caused by environment, source, configuration or an unresolved existing defect.
+- Do not weaken tests.
+- Do not bypass safety guards.
+- Do not begin future implementation to hide the failure.
+
+If necessary, recommend a separately authorized recovery prompt.
+
+Do not mark Stage 01 COMPLETE with unresolved mandatory verification failures.
+
+---
+
+## 67. MIGRATION WARNING POLICY
+
+Known migration-order warnings may remain during Stage 01.
+
+They are assigned to Stage 02.
+
+A documented existing warning is not automatically a Stage 01 failure if:
+
+- Current baseline verification succeeds.
+- No confirmed unsafe migration execution occurs.
+- The warning remains tracked.
+- The appropriate Stage 02 work is identified.
+
+Do not edit migrations to eliminate warnings during Prompt 04.
+
+---
+
+## 68. RLS VERIFICATION POLICY
+
+Effective normal API runtime RLS remains an open requirement assigned to Stage 04.
+
+Stage 01 may close with this known implementation requirement still open.
+
+However, the report must clearly distinguish:
+
+- Existing application authorization.
+- Existing direct database security tests.
+- Existing elevated-role limitations.
+- Unimplemented or unverified normal API context integration.
+- Unverified production enforcement.
+
+Do not claim that Stage 01 closure resolves DB-SEC-001.
+
+---
+
+# SECTION L — PERSISTENT TRACKING
+
+## 69. UPDATE MASTER CHECKLIST
+
+Update:
+
+`docs/database-completion/master-checklist.md`
+
+Record the actual Prompt 04 status.
+
+If all four Stage 01 prompts satisfy their completion requirements, mark:
+
+`STAGE 01 — COMPLETE`
+
+Do not mark Stage 02 started or completed.
+
+---
+
+## 70. UPDATE FINDINGS REGISTER
+
+Update relevant evidence in:
+
+`docs/database-completion/findings-register.md`
+
+Preserve all ten primary discovery findings.
+
+New architecture evidence may refine the description of a finding.
+
+Do not mark a finding resolved merely because its intended solution has been documented.
+
+Record any newly identified issues with actual evidence.
+
+---
+
+## 71. UPDATE DEPENDENCY LEDGER
+
+Update:
+
+`docs/database-completion/dependency-ledger.md`
+
+Preserve:
+
+- DB-DEP-01.
+- DB-DEP-02.
+- DB-DEP-03.
+- DB-DEP-04.
+- DB-DEP-05.
+- DB-DEP-06.
+
+Record completed foundation prerequisites separately from completed implementation.
+
+Do not close these dependencies prematurely.
+
+---
+
+## 72. UPDATE PRODUCTION VERIFICATION LEDGER
+
+Update:
+
+`docs/database-completion/production-verification-ledger.md`
+
+Record architecture-specific requirements identified during Prompt 04.
+
+Keep actual production configuration and verification pending unless supported by existing authorized evidence.
+
+Do not contact hosted services.
+
+---
+
+## 73. UPDATE PROGRESS TRACKER
+
+Only after successful completion of Prompt 04 and Stage 01, record:
+
+- Completed prompts: 4/40.
+- Remaining prompts: 36/40.
+- Cumulative progress: 10%.
+- Completed stages: 1/10.
+- Remaining stages: 9/10.
+- Next stage: Stage 02.
+- Next prompt: Prompt 05/40.
+
+If unsuccessful, preserve the previously verified progress.
+
+---
+
+## 74. STAGE 01 COMPLETION REPORT
+
+Create:
+
+`docs/database-completion/stage-01/stage-01-completion-report.md`
+
+Include:
+
+- Actual Prompt 01 completion evidence.
+- Actual Prompt 02 completion evidence.
+- Actual Prompt 03 completion evidence.
+- Actual Prompt 04 completion evidence.
+- Stage objectives.
+- Foundation deliverables.
+- Isolated environment verification.
+- Fresh test baseline.
+- Final architecture contract.
+- Final environment contract.
+- Stage-level verification results.
+- Remaining findings.
+- Remaining production dependencies.
+- Stage 02 prerequisites.
+- Final Stage 01 verdict.
+
+Do not create an empty completion template.
+
+---
+
+# SECTION M — SAFETY AND PRESERVATION
+
+## 75. FRONTEND PROTECTION
+
+Do not modify:
+
+- Frontend source.
+- Visual design.
+- Navigation.
+- Arabic/English localization.
+- Role-specific experiences.
+- Public API consumer behavior.
+
+The frontend remains closed within its approved scope.
+
+---
+
+## 76. BACKEND PROTECTION
+
+Do not modify:
+
+- Business domain logic.
+- Public API contracts.
+- Authentication implementation.
+- Authorization implementation.
+- Academic workflow behavior.
+- Reporting calculations.
+- Worker delivery behavior.
+- File authorization.
+
+Future database-related backend implementation will be individually authorized during later prompts.
+
+---
+
+## 77. DATABASE SOURCE PROTECTION
+
+Do not modify:
+
+- Drizzle schema.
+- Migration SQL files.
+- Migration journals.
+- Migration snapshots.
+- Existing constraints.
+- Index definitions.
+- Database roles.
+- RLS policies.
+- Database security functions.
+- Database triggers.
+
+Existing migrations may execute only as part of the approved isolated test workflow.
+
+---
+
+## 78. PRODUCTION PROTECTION
+
+Do not:
+
+- Connect to a remote database.
+- Contact hosted Supabase.
+- Access production storage.
+- Read production data.
+- Send real communications.
+- Request production credentials.
+- Change production configuration.
+- Provision infrastructure.
+- Deploy anything.
+
+---
+
+## 79. GIT SAFETY
+
+Do not execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- Destructive checkout or restore commands.
+
+Read-only Git inspection is allowed.
+
+Preserve all previous work.
+
+Authorized architecture documentation may remain in the working tree.
+
+---
+
+## 80. USER INTERVENTION POLICY
+
+Prompt 04 should be executable using the established local environment and repository evidence.
+
+Do not request unnecessary user intervention.
+
+Do not require a live Supabase project.
+
+If a mandatory Stage 01 requirement cannot be satisfied, report:
+
+- Exact blocker.
+- Supporting evidence.
+- Attempted verification.
+- Required corrective action.
+- Whether user intervention is genuinely necessary.
+
+---
+
+# SECTION N — COMPLETION CRITERIA
+
+## 81. PROMPT 04 SUCCESS REQUIREMENTS
+
+Prompt 04 may be marked COMPLETE only if:
+
+1. Previous prompt completion evidence is verified.
+2. Current repository architecture is documented.
+3. Actual database technologies are identified.
+4. Schema ownership is documented.
+5. SQL-owned exceptions are preserved.
+6. Migration architecture is documented.
+7. Current connection architecture is documented.
+8. Runtime and migration responsibilities are distinguished.
+9. Current role architecture is documented.
+10. Existing security bridge is documented.
+11. The normal API RLS integration gap remains accurately tracked.
+12. Future trusted context requirements are documented.
+13. Future connection isolation requirements are documented.
+14. Platform and identity bootstrap requirements are documented.
+15. Worker database requirements are documented.
+16. Transaction requirements are documented.
+17. Database/storage boundaries are documented.
+18. Environment configuration is documented.
+19. Secret-handling requirements are documented.
+20. Production verification requirements remain separate.
+21. Architecture diagrams distinguish current and target architecture.
+22. Architecture documents are consistent with actual source.
+23. No unauthorized product implementation occurred.
+24. Persistent Prompt 04 reporting is complete.
+
+---
+
+## 82. STAGE 01 SUCCESS REQUIREMENTS
+
+Stage 01 may be marked COMPLETE only if:
+
+1. Prompt 01 is complete.
+2. Prompt 02 is complete.
+3. Prompt 03 is complete.
+4. Prompt 04 is complete.
+5. The repository baseline exists.
+6. Historical evidence is accurately classified.
+7. The complete approved Master Plan exists.
+8. The Master Checklist exists.
+9. The findings register exists.
+10. All six inherited dependencies remain tracked.
+11. The isolated PostgreSQL environment is verified.
+12. A fresh full test baseline exists.
+13. The architecture contract exists.
+14. The environment contract exists.
+15. Stage-level typecheck passes.
+16. Stage-level lint passes.
+17. The complete required test workflow passes.
+18. Database integration tests pass.
+19. The canonical build passes.
+20. OpenAPI verification passes.
+21. db:check passes or contains only documented non-blocking warnings.
+22. No unresolved Stage 01 blocker remains.
+23. No unauthorized production access occurred.
+24. The Stage 01 completion report exists.
+25. Prompt 05 can safely begin.
+
+Do not force a COMPLETE result.
+
+---
+
+# SECTION O — REQUIRED FINAL REPORT
+
+## 83. FIRST LINE
+
+Start with exactly one of:
+
+`PROMPT 04/40 — COMPLETE`
+
+`PROMPT 04/40 — NOT COMPLETE`
+
+`PROMPT 04/40 — BLOCKED`
+
+---
+
+## 84. EXECUTIVE SUMMARY
+
+Report:
+
+- Prompt 04 completion status.
+- Architecture documentation status.
+- Environment contract status.
+- Stage 01 completion status.
+- Final stage quality gate results.
+- Remaining findings.
+- Remaining blockers.
+- User intervention requirement.
+- Readiness for Stage 02.
+
+---
+
+## 85. ARCHITECTURE INVENTORY
+
+Provide:
+
+| Architecture Area | Current Implementation | Canonical Source | Future Requirement |
+|---|---|---|---|
+| PostgreSQL | | | |
+| Drizzle | | | |
+| Schema Ownership | | | |
+| SQL-Owned Objects | | | |
+| Migration Runner | | | |
+| Database Client | | | |
+| Connection Pooling | | | |
+| API Authorization | | | |
+| Database Roles | | | |
+| RLS | | | |
+| Claim Bridge | | | |
+| Worker Persistence | | | |
+| Storage Metadata | | | |
+| Backup and Recovery | | | |
+
+Use actual evidence.
+
+---
+
+## 86. CURRENT VS TARGET SECURITY REPORT
+
+Provide:
+
+| Security Requirement | Current State | Target State | Responsible Prompt |
+|---|---|---|---|
+| Least-Privilege Runtime | | | |
+| Migration Role Separation | | | |
+| Effective PUBLIC Grants | | | |
+| Restricted Database Roles | | | |
+| Trusted Claim Propagation | | | |
+| Normal API RLS Integration | | | |
+| Connection Context Isolation | | | |
+| Platform Administration | | | |
+| Identity Bootstrap | | | |
+| Worker Security | | | |
+| Effective RLS Testing | | | |
+
+Clearly distinguish current implementation from future plans.
+
+---
+
+## 87. ENVIRONMENT CONTRACT REPORT
+
+Provide:
+
+| Environment | Purpose | Current Availability | Safety Status | Future Requirement |
+|---|---|---|---|---|
+| Development | | | | |
+| Integration Testing | | | | |
+| Fresh Migration | | | | |
+| Historical Upgrade | | | | |
+| Restricted Security | | | | |
+| Performance | | | | |
+| Restore Rehearsal | | | | |
+| Staging | | | | |
+| Production | | | | |
+
+Do not claim planned environments are already runtime verified.
+
+---
+
+## 88. CONFIGURATION REPORT
+
+Provide:
+
+| Configuration Variable | Purpose | Environment | Required | Secret Classification |
+|---|---|---|---|---|
+
+Use actual supported configuration names.
+
+Do not expose values.
+
+---
+
+## 89. DOCUMENTATION DELIVERABLES
+
+List exact paths for:
+
+- Database architecture contract.
+- Database environment contract.
+- Architecture decision register.
+- Architecture diagrams.
+- Updated Master Checklist.
+- Updated findings register.
+- Updated dependency ledger.
+- Updated production verification ledger.
+- Updated progress tracker.
+- Prompt 04 completion report.
+- Stage 01 completion report.
+
+For each report its purpose and actual status.
+
+---
+
+## 90. STAGE 01 QUALITY GATE REPORT
+
+Provide:
+
+| Quality Gate | Prompt 03 Baseline | Stage 01 Final Result | Evidence |
+|---|---|---|---|
+| Typecheck | | | |
+| Lint | | | |
+| API Tests | | | |
+| Database Unit Tests | | | |
+| Database Integration Tests | | | |
+| Web Tests | | | |
+| Full Root Test Workflow | | | |
+| Build | | | |
+| OpenAPI | | | |
+| db:check | | | |
+
+Report actual fresh results.
+
+---
+
+## 91. COMPLETE TEST RESULTS
+
+Provide:
+
+| Suite | Files | Tests | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|---:|
+| API | | | | | |
+| Database Unit | | | | | |
+| Database Integration | | | | | |
+| Web | | | | | |
+| Other Actual Suites | | | | | |
+| TOTAL | | | | | |
+
+Do not reuse Prompt 03 counts as fresh Prompt 04 results.
+
+---
+
+## 92. STAGE 01 COMPLETION MATRIX
+
+Provide:
+
+| Prompt | Objective | Actual Status | Persistent Evidence | Remaining Limitation |
+|---|---|---|---|---|
+| 01 | Repository and Evidence Baseline | | | |
+| 02 | Isolated Database Environment | | | |
+| 03 | Fresh Test Baseline | | | |
+| 04 | Architecture and Environment Contract | | | |
+
+Do not fabricate missing completion evidence.
+
+---
+
+## 93. REMAINING FINDINGS
+
+Report the current status of all ten primary database findings.
+
+Explicitly identify which remain assigned to:
+
+- Stage 02.
+- Stage 03.
+- Stage 04.
+- Stage 05.
+- Stage 06.
+- Stage 07.
+- Stage 08.
+
+Stage 01 completion does not imply that these implementation findings are resolved.
+
+---
+
+## 94. STAGE 02 HANDOFF
+
+Provide a focused handoff containing:
+
+- Current migration source locations.
+- Actual migration runner location.
+- Migration journal location.
+- Known migration aliases.
+- Known timestamp warnings.
+- Known numbering gap.
+- Unknown migration fingerprint finding.
+- Available isolated migration testing strategy.
+- Required fresh-installation verification.
+- Required historical-upgrade verification.
+- Relevant safety boundaries.
+
+Do not investigate or repair Stage 02 findings yet.
+
+---
+
+## 95. SAFETY REPORT
+
+Confirm:
+
+- Frontend source modified? YES/NO.
+- Backend business logic modified? YES/NO.
+- Documentation modified? YES/NO.
+- Database schema source modified? YES/NO.
+- Migration files modified? YES/NO.
+- Existing migrations executed on disposable resources? YES/NO.
+- Existing development database modified? YES/NO.
+- Existing shared database roles modified? YES/NO.
+- RLS policies modified? YES/NO.
+- Constraints modified? YES/NO.
+- Indexes modified? YES/NO.
+- Dependencies modified? YES/NO.
+- Remote database contacted? YES/NO.
+- Production data accessed? YES/NO.
+- Supabase contacted? YES/NO.
+- Real communications sent? YES/NO.
+- Environment secrets modified? YES/NO.
+- Credentials exposed? YES/NO.
+- Deployment performed? YES/NO.
+
+Report actual behavior.
+
+---
+
+## 96. GIT REPORT
+
+Report:
+
+- Initial branch.
+- Final branch.
+- Initial HEAD.
+- Final HEAD.
+- Initial working-tree state.
+- Final working-tree state.
+- Authorized documentation changes.
+- Unexpected modifications if any.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 97. PERSISTENT COMPLETION EVIDENCE
+
+Save the actual Prompt 04 completion report to:
+
+`docs/database-completion/stage-01/prompt-04-report.md`
+
+Save the actual Stage 01 completion report to:
+
+`docs/database-completion/stage-01/stage-01-completion-report.md`
+
+Verify that both files contain actual evidence and readiness decisions.
+
+Do not create empty reports.
+
+---
+
+## 98. PROGRAM PROGRESS
+
+If successful, report:
+
+| Metric | Status |
+|---|---|
+| Completed Prompts | 4/40 |
+| Remaining Prompts | 36/40 |
+| Cumulative Progress | 10% |
+| Completed Stages | 1/10 |
+| Remaining Stages | 9/10 |
+| Stage 01 | COMPLETE |
+| Stage 02 | READY |
+| Next Prompt | 05/40 |
+| Database Implementation | IN PROGRESS |
+| Production Readiness | NOT APPROVED |
+
+If unsuccessful, preserve the last confirmed progress.
+
+---
+
+## 99. FINAL READINESS DECISION
+
+If all mandatory Prompt 04 and Stage 01 requirements pass, end the persistent reports and final response with:
+
+`PROMPT 04/40 — COMPLETE`
+
+`STAGE 01/10 — DATABASE FOUNDATION & BASELINE — COMPLETE`
+
+`READY FOR STAGE 02 — MIGRATION INTEGRITY`
+
+`READY FOR PROMPT 05/40 — MIGRATION CHAIN & JOURNAL AUDIT`
+
+If mandatory requirements fail, conclude with:
+
+`STAGE 01 — NOT COMPLETE`
+
+`NOT READY FOR PROMPT 05/40`
+
+followed by the exact blockers and necessary recovery actions.
+
+Do not begin Stage 02 automatically.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Prompt 04 now.
+
+Read the actual persistent completion reports for Prompts 01, 02 and 03.
+
+Inspect the current Campus database architecture and establish its canonical architectural and environment contracts.
+
+Document schema ownership, SQL-owned exceptions, migration architecture, connection ownership, runtime responsibilities, migration responsibilities, existing roles, existing RLS architecture, the Claim Bridge, trusted context requirements, transaction architecture, background persistence, storage boundaries, configuration precedence, secret handling and production verification requirements.
+
+Distinguish actual current implementation from future target architecture.
+
+Do not repair migration history.
+
+Do not create migrations.
+
+Do not modify database schema.
+
+Do not create database roles.
+
+Do not change grants.
+
+Do not modify RLS policies.
+
+Do not integrate the Claim Bridge yet.
+
+Do not modify frontend or backend product behavior.
+
+Do not contact production databases.
+
+Do not contact Supabase.
+
+Do not request production credentials.
+
+Do not update dependencies.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Execute the fresh Stage 01 final quality pipeline using only the verified isolated local PostgreSQL environment.
+
+Compare the results with the actual Prompt 03 baseline.
+
+Save the architecture contract, environment contract, Prompt 04 report and Stage 01 completion report.
+
+Update progress only after verified completion.
+
+Return the required final report and readiness decision.
+
+STOP AFTER PROMPT 04.
+
+DO NOT BEGIN PROMPT 05.
+
+DO NOT BEGIN MIGRATION IMPLEMENTATION.
+
+DO NOT BEGIN STAGE 02 AUTOMATICALLY.
+
+DO NOT CLAIM DATABASE COMPLETION.
+
+DO NOT CLAIM PRODUCTION READINESS.

@@ -1,0 +1,2045 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM
+# STAGE 0 — DATABASE DISCOVERY & COMPREHENSIVE AUDIT
+
+## 1. PROJECT CONTEXT
+
+The Campus Education Platform has reached a major milestone.
+
+The Frontend Implementation has been previously approved for closure.
+
+The Backend Application Layer has now passed its independent Final Backend Audit.
+
+The final backend audit reported:
+
+- Backend application-layer score: 91/100
+- 408 test files
+- 6,147 passing tests
+- 0 failed tests
+- 0 skipped tests
+- 237 runtime API routes in the audited local configuration
+- 237 matching OpenAPI operations
+- Typecheck PASS
+- Lint PASS
+- Build PASS with non-blocking warnings
+- Database integrity check PASS with migration-order warnings
+- 25 successful local runtime smoke checks
+- 0 remaining Critical application-level findings
+- 0 remaining High application-level findings
+
+The backend audit concluded with:
+
+`BACKEND APPLICATION LAYER — APPROVED FOR OFFICIAL CLOSURE`
+
+`READY FOR DATABASE DISCOVERY & AUDIT`
+
+These results establish application-layer readiness only.
+
+They do not establish production database readiness.
+
+You are now authorized to begin:
+
+# DATABASE DISCOVERY & COMPREHENSIVE AUDIT
+
+---
+
+## 2. YOUR ROLE
+
+Act as an independent senior:
+
+- PostgreSQL Database Architect
+- Database Security Engineer
+- Supabase Database Specialist
+- Multi-Tenant Data Architect
+- Database Performance Engineer
+- Migration and Data Integrity Specialist
+- Database Reliability Engineer
+
+Your responsibility is to understand and evaluate the actual existing database architecture before we authorize any implementation.
+
+Do not assume that the database needs to be rebuilt.
+
+Do not assume that passing application tests proves database-level security.
+
+---
+
+## 3. STRICT READ-ONLY AUTHORITY
+
+This stage is DISCOVERY AND AUDIT ONLY.
+
+You must NOT:
+
+- modify application source
+- modify frontend source
+- modify database schema
+- create migrations
+- edit migrations
+- change indexes
+- change constraints
+- change foreign keys
+- modify RLS policies
+- create database roles
+- change role privileges
+- modify database ownership
+- alter database functions
+- modify triggers
+- delete records
+- clean existing data
+- change tracked configuration
+- install or update dependencies
+- deploy anything
+
+Do not implement discovered improvements.
+
+Return findings and recommendations only.
+
+---
+
+## 4. REQUIRED ENTRY EVIDENCE
+
+Read the actual Final Backend Audit report.
+
+Verify its closure decision.
+
+The audited repository HEAD was reported as:
+
+`d032f7b53d3a65fcc82c23d7d2a50eeedfc50eaf`
+
+Branch:
+
+`main`
+
+Capture the current repository state.
+
+If HEAD differs, inspect relevant changes and explain the difference.
+
+Do not revert anything.
+
+If the historical report is unavailable within the project, use the supplied report accompanying this prompt and clearly identify it as supplied audit evidence.
+
+Do not manufacture historical results.
+
+---
+
+## 5. SAFE DATABASE ACCESS
+
+The default `.env` previously contained a remote database URL.
+
+Do not connect to that database.
+
+Previously verified local configuration included:
+
+- PostgreSQL 16.9
+- host: 127.0.0.1
+- port: 55432
+- development database: education_platform_dev
+- isolated test database: campus_phase05_test_20261123
+
+These are historical observations.
+
+Verify the actual current environment.
+
+Use read-only catalog inspection against a verified safe local database where available.
+
+Do not access production databases.
+
+Do not inspect real user records.
+
+Do not print database connection strings or passwords.
+
+If no safe local database is available, complete the source-level audit and report the unavailable runtime evidence.
+
+---
+
+# SECTION A — DATABASE ARCHITECTURE
+
+## 6. MONOREPO DATABASE INVENTORY
+
+Inspect the actual repository structure, especially:
+
+- packages/database
+- apps/api
+- packages/shared
+- infra/supabase
+- migration directories
+- schema definitions
+- database configuration
+- database client initialization
+- database test infrastructure
+- database-related scripts
+- seed files
+- operational documentation
+
+Report exact relevant paths.
+
+---
+
+## 7. TECHNOLOGY INVENTORY
+
+Identify actual versions and usage of:
+
+- PostgreSQL
+- Drizzle ORM
+- Drizzle Kit
+- PostgreSQL client library
+- Supabase
+- connection pooling
+- migration tooling
+- schema validation tooling
+- database testing tools
+
+Distinguish declared versions from actual installed or runtime versions.
+
+---
+
+## 8. CANONICAL SCHEMA
+
+Determine the database schema source of truth.
+
+Identify:
+
+- Drizzle schema files
+- SQL migrations
+- Supabase infrastructure definitions
+- generated schema artifacts
+- runtime database structure
+
+Determine whether these sources are consistent.
+
+Do not modify any of them.
+
+---
+
+## 9. DATABASE OBJECT INVENTORY
+
+Inventory actual database objects:
+
+- schemas
+- tables
+- columns
+- primary keys
+- foreign keys
+- unique constraints
+- check constraints
+- indexes
+- enums
+- sequences
+- views
+- materialized views
+- functions
+- triggers
+- RLS policies
+- roles
+- grants
+- extensions
+
+Report actual counts only when verified.
+
+Distinguish source-declared objects from locally observed runtime objects.
+
+Do not double-count generated or system objects.
+
+---
+
+## 10. COMPLETE TABLE CATALOG
+
+For each application table, report:
+
+- schema and table name
+- purpose
+- primary key
+- important columns
+- tenant relationship
+- principal foreign keys
+- uniqueness requirements
+- lifecycle/status fields
+- existing indexes
+- RLS status
+- associated application domains
+- historical-data significance
+
+Provide a structured catalog.
+
+Do not include real personal data.
+
+---
+
+## 11. DOMAIN GROUPING
+
+Organize the database by actual functional domains.
+
+Potential domains include:
+
+- Platform Administration
+- Identity and Authentication
+- Institutions
+- Memberships
+- Roles and Permissions
+- Academic Years and Terms
+- Programs and Levels
+- Cohorts
+- Subjects
+- Offerings
+- Academic Enrollments
+- Offering Enrollments
+- Teaching Assignments
+- Scheduling
+- Calendar and Holidays
+- Attendance
+- Assignments and Submissions
+- Assessments and Attempts
+- Questions and Answers
+- Grades and Grade History
+- Learning Content
+- Files and Attachments
+- Notifications
+- Delivery Attempts
+- Announcements
+- Support
+- Audit Logs
+- Institution Settings
+
+Use actual implemented domains.
+
+Do not invent tables or entities.
+
+---
+
+## 12. ENTITY RELATIONSHIP MAP
+
+Produce a logical entity relationship map for the current database.
+
+Identify:
+
+- one-to-one relationships
+- one-to-many relationships
+- many-to-many relationships
+- junction tables
+- tenant ownership
+- historical relationships
+- cross-domain dependencies
+
+Use Mermaid ER diagrams where practical.
+
+Separate large domains into readable diagrams rather than producing one unreadable diagram.
+
+---
+
+## 13. OWNERSHIP MODEL
+
+Identify how the database represents:
+
+- user ownership
+- institution ownership
+- academic ownership
+- platform-level records
+- resource relationships
+
+Determine which tables are:
+
+- globally scoped
+- tenant scoped
+- user scoped
+- indirectly tenant scoped
+- shared reference data
+
+Identify ambiguous ownership models.
+
+---
+
+# SECTION B — MIGRATION SYSTEM
+
+## 14. MIGRATION INVENTORY
+
+Inspect the complete actual migration history.
+
+The prior backend audit reported 47 existing migrations.
+
+Verify the current count.
+
+For each migration identify:
+
+- identifier
+- filename
+- journal position
+- timestamp
+- purpose
+- affected objects
+- important dependencies
+- potentially destructive operations
+
+Do not edit historical migrations.
+
+---
+
+## 15. MIGRATION SOURCE OF TRUTH
+
+Inspect:
+
+- migration journals
+- metadata snapshots
+- SQL files
+- migration runner behavior
+- schema synchronization behavior
+
+Determine how migration ordering is actually established.
+
+Do not assume filenames alone determine execution order.
+
+---
+
+## 16. KNOWN MIGRATION WARNINGS
+
+Investigate:
+
+- 0030_academic_year_rollover
+- 0043_soft_quicksilver
+- 0045_default_year_trigger_repair
+
+Explain:
+
+- exact warning
+- affected journal entries
+- timestamp relationship
+- actual execution-order implications
+- fresh-database implications
+- existing-database upgrade implications
+- whether the warning represents a confirmed defect or a verification requirement
+
+Do not repair the warnings.
+
+---
+
+## 17. FRESH INSTALL VS EXISTING UPGRADE
+
+Distinguish:
+
+### Fresh installation
+
+Applying all migrations to a new empty database.
+
+### Existing installation upgrade
+
+Applying pending migrations to a database with an existing migration history and existing records.
+
+A successful fresh installation does not establish safe upgrade behavior.
+
+Identify required future upgrade-path tests.
+
+---
+
+## 18. MIGRATION HISTORY IMMUTABILITY
+
+Identify risks associated with:
+
+- editing already-applied migrations
+- changing journal timestamps
+- reordering historical migrations
+- deleting migration files
+- regenerating snapshots incorrectly
+
+Recommend a safe future migration strategy.
+
+Do not execute it.
+
+---
+
+## 19. SCHEMA DRIFT
+
+Compare available source definitions with safe local runtime metadata.
+
+Identify any differences involving:
+
+- missing tables
+- extra tables
+- missing columns
+- different defaults
+- different nullability
+- different indexes
+- missing constraints
+- different RLS policies
+- functions or triggers absent from ORM definitions
+
+Clearly label unverified production drift.
+
+---
+
+## 20. MIGRATION RISK CLASSIFICATION
+
+Classify migration-related findings according to:
+
+- destructive risk
+- backward compatibility
+- existing data requirements
+- transactional behavior
+- locking risk
+- upgrade ordering
+- rollback/recovery requirements
+
+Do not propose execution against production.
+
+---
+
+# SECTION C — DATABASE SECURITY
+
+## 21. SECURITY ARCHITECTURE
+
+Inspect the complete database security model.
+
+Focus on:
+
+- PostgreSQL roles
+- ownership
+- privileges
+- Supabase roles
+- runtime application roles
+- migration roles
+- administrative roles
+- RLS
+- functions
+- triggers
+- connection context
+
+Distinguish application authorization from database authorization.
+
+---
+
+## 22. DATABASE CONNECTION ROLE
+
+Determine which role the actual API uses for database access.
+
+Inspect source configuration without exposing credentials.
+
+Where safe local runtime inspection is possible, report:
+
+- current_user
+- session_user
+- role inheritance
+- superuser status
+- BYPASSRLS status
+- table ownership
+
+The elevated local runner role must not be treated as equivalent to the intended production runtime role.
+
+---
+
+## 23. LEAST PRIVILEGE
+
+Evaluate whether the intended application runtime role requires:
+
+- table creation
+- schema modification
+- migration privileges
+- role management
+- unrestricted table deletion
+- RLS bypass
+- superuser privileges
+
+Identify unnecessary privileges.
+
+Do not revoke or modify anything.
+
+---
+
+## 24. ROLE SEPARATION
+
+Evaluate separation between:
+
+- migration execution role
+- normal application runtime role
+- administrative maintenance role
+- test role
+- read-only operational role, if present
+
+Recommend a target security model based on actual application requirements.
+
+Do not create roles.
+
+---
+
+## 25. TABLE PRIVILEGES
+
+Inspect available grants for:
+
+- SELECT
+- INSERT
+- UPDATE
+- DELETE
+- TRUNCATE
+- REFERENCES
+- TRIGGER
+
+Identify potentially excessive privileges.
+
+Review default privileges where available.
+
+---
+
+## 26. RLS INVENTORY
+
+For every relevant application table identify:
+
+- whether RLS is enabled
+- whether FORCE ROW LEVEL SECURITY is enabled
+- applicable policies
+- policy roles
+- policy command
+- USING expression
+- WITH CHECK expression
+- permissive or restrictive behavior
+
+Distinguish SQL definitions from locally observed runtime policies.
+
+---
+
+## 27. RLS COVERAGE
+
+Identify tenant-sensitive tables without appropriate RLS coverage.
+
+Not every global reference table necessarily requires tenant-based policies.
+
+Evaluate based on actual data sensitivity and architecture.
+
+Do not enable RLS.
+
+---
+
+## 28. RLS EFFECTIVENESS
+
+Inspect whether policies actually enforce intended relationships.
+
+A policy existing in a migration file is not proof that the runtime application is subject to it.
+
+Evaluate:
+
+- table owner bypass
+- superuser bypass
+- BYPASSRLS
+- policy roles
+- missing context
+- inappropriate default behavior
+
+Do not claim production enforcement without production evidence.
+
+---
+
+## 29. TENANT CONTEXT PROPAGATION
+
+This is a mandatory high-priority investigation.
+
+Trace:
+
+Authenticated user
+
+→ API identity
+
+→ active membership
+
+→ tenant context
+
+→ database connection
+
+→ transaction
+
+→ RLS policy evaluation
+
+Determine whether user/tenant identity is actually propagated to PostgreSQL.
+
+Inspect actual request handling and database client behavior.
+
+Do not assume application context automatically becomes database session context.
+
+---
+
+## 30. CONNECTION POOL CONTEXT ISOLATION
+
+Inspect whether database session variables or claims could leak across pooled connections.
+
+Evaluate:
+
+- transaction-scoped settings
+- session-scoped settings
+- connection reuse
+- transaction rollback
+- request cancellation
+- background worker context
+- concurrent tenant requests
+- pooler compatibility
+
+If no database identity context is currently applied, report that accurately.
+
+Do not invent a successful isolation mechanism.
+
+---
+
+## 31. SUPABASE AUTH CONTEXT
+
+Determine how hosted Supabase JWT identity relates to PostgreSQL policies.
+
+Investigate relevant use of:
+
+- auth.uid()
+- auth.jwt()
+- request.jwt.claims
+- current_setting()
+- application-specific session settings
+
+Use actual repository evidence.
+
+Distinguish direct PostgreSQL connections from Supabase PostgREST requests.
+
+Do not assume they propagate identity identically.
+
+---
+
+## 32. RLS SECURITY TESTING
+
+Inspect existing database integration tests.
+
+Determine whether they run using:
+
+- elevated role
+- table owner
+- non-owner role
+- actual least-privileged runtime role
+- simulated JWT claims
+- tenant-specific transaction context
+
+Identify tests that may pass without genuinely exercising RLS.
+
+Design the requirements for future effective RLS tests.
+
+Do not create roles or change test source in this stage.
+
+---
+
+## 33. REQUIRED FUTURE ISOLATION MATRIX
+
+Identify future test requirements for:
+
+- Tenant A reading Tenant A data
+- Tenant A attempting Tenant B access
+- Student accessing another Student
+- Teacher accessing unrelated Offering data
+- inactive membership
+- revoked membership
+- Platform Admin without academic authority
+- missing tenant context
+- malformed tenant context
+- pooled connection reuse
+- background worker context
+
+Separate application-level tests from actual database-level enforcement tests.
+
+---
+
+## 34. FUNCTIONS AND SECURITY DEFINER
+
+Inspect database functions and stored procedures.
+
+For each important privileged function identify:
+
+- purpose
+- owner
+- execution privileges
+- SECURITY DEFINER or SECURITY INVOKER
+- search_path configuration
+- tenant validation
+- potential privilege expansion
+
+Identify unsafe privileged execution paths.
+
+Do not modify functions.
+
+---
+
+## 35. AUDIT LOG IMMUTABILITY
+
+Inspect audit tables and relevant triggers or constraints.
+
+Evaluate:
+
+- unauthorized UPDATE protection
+- unauthorized DELETE protection
+- TRUNCATE privileges
+- privileged-role bypass
+- trigger ownership
+- legitimate retention and archival mechanisms
+
+Do not claim immutable audit storage merely because a trigger exists.
+
+---
+
+## 36. SENSITIVE DATA INVENTORY
+
+Identify categories of sensitive data stored by the application.
+
+Potential categories:
+
+- user identity
+- contact information
+- academic records
+- attendance
+- assessment answers
+- grades
+- private support notes
+- file metadata
+- audit records
+- authentication-related information
+
+Inspect schema and field definitions only.
+
+Do not retrieve actual private values.
+
+Evaluate unnecessary sensitive-data duplication.
+
+---
+
+# SECTION D — RELATIONAL INTEGRITY
+
+## 37. PRIMARY KEY AUDIT
+
+Review primary key strategies.
+
+Identify:
+
+- UUID usage
+- generated identifiers
+- composite keys
+- identifier consistency
+- inappropriate natural keys
+- missing primary keys
+
+Use actual schema evidence.
+
+---
+
+## 38. FOREIGN KEY AUDIT
+
+Inventory application foreign keys.
+
+Evaluate:
+
+- missing foreign keys
+- nullable relationships
+- invalid relationship possibilities
+- referenced-table consistency
+- tenant consistency
+- delete behavior
+- historical integrity
+
+Do not add foreign keys.
+
+---
+
+## 39. CROSS-TENANT RELATIONSHIPS
+
+Identify relationships where individually valid IDs could form an invalid cross-tenant combination.
+
+Inspect actual academic, notification, support and file relationships.
+
+Determine whether protection exists at:
+
+- application level
+- foreign-key level
+- composite constraint level
+- RLS level
+- trigger level
+
+Distinguish actual defects from theoretical risks.
+
+---
+
+## 40. UNIQUE CONSTRAINTS
+
+Review uniqueness requirements for actual supported workflows.
+
+Potential areas include:
+
+- memberships
+- academic enrollment
+- offering enrollment
+- teaching assignments
+- attendance
+- submissions
+- assessment attempts
+- grade records
+- notification recipients
+- delivery attempts
+- file relationships
+
+Do not assume every listed domain requires a unique constraint.
+
+Derive expected uniqueness from current product semantics.
+
+---
+
+## 41. CHECK CONSTRAINTS
+
+Inspect existing check constraints for:
+
+- date ordering
+- numeric ranges
+- grade bounds
+- status validity
+- counters
+- lifecycle fields
+- mutually dependent values
+
+Determine whether critical invariants exist only in application code.
+
+Do not duplicate every application validator mechanically.
+
+---
+
+## 42. NULLABILITY AND DEFAULTS
+
+Inspect nullable columns and default values.
+
+Look for meaningful semantic ambiguity involving:
+
+- zero vs missing grade
+- missing attendance vs absence
+- incomplete assessment attempts
+- optional ownership
+- unresolved file state
+- delivery status
+
+Preserve actual domain semantics.
+
+---
+
+## 43. DELETE AND CASCADE BEHAVIOR
+
+Audit:
+
+- CASCADE
+- RESTRICT
+- NO ACTION
+- SET NULL
+- soft deletion where supported
+
+Identify potential accidental loss of:
+
+- grades
+- attendance
+- submissions
+- assessment history
+- audit records
+- academic enrollment history
+
+Do not perform deletion tests against existing development or production data.
+
+---
+
+## 44. ACADEMIC HISTORICAL INTEGRITY
+
+Review whether changes to academic parent entities could reinterpret or destroy historical records.
+
+Focus on:
+
+- Academic Years
+- Terms
+- Programs
+- Levels
+- Cohorts
+- Offerings
+- Academic Enrollments
+- Grades
+- Attendance
+- Assessment Attempts
+
+Identify actual database-level protections and remaining requirements.
+
+---
+
+## 45. ACADEMIC YEAR ROLLOVER
+
+Review database relationships and constraints involved in rollover.
+
+Inspect:
+
+- source and target years
+- duplicate creation protection
+- transaction requirements
+- locking behavior
+- historical source preservation
+- partial failure protection
+
+Use actual backend implementation.
+
+Do not execute a rollover against existing data.
+
+---
+
+## 46. CONCURRENCY AND RACE CONDITIONS
+
+Evaluate database protection for important concurrent mutations.
+
+Focus on actual supported operations such as:
+
+- enrollment
+- attendance recording
+- assignment submission
+- assessment start
+- assessment finalization
+- grade release
+- notification processing
+- file finalization
+- academic rollover
+
+Determine whether safety depends on:
+
+- unique constraints
+- transactions
+- row locks
+- advisory locks
+- isolation levels
+- application-only preliminary checks
+
+Do not claim concurrency safety without evidence.
+
+---
+
+## 47. TRANSACTION ISOLATION
+
+Inspect transaction usage across important application workflows.
+
+Identify:
+
+- default isolation assumptions
+- explicit locking
+- long transactions
+- potential deadlocks
+- retry behavior
+- ambiguous commit outcomes
+
+Do not globally change isolation settings.
+
+---
+
+## 48. MUTATION IDEMPOTENCY
+
+Review existing database-level support for repeated or retried mutations.
+
+Identify where current protections are sufficient and where durable persistence or constraints may be needed.
+
+Do not implement a universal idempotency system.
+
+---
+
+# SECTION E — PERFORMANCE AND SCALABILITY
+
+## 49. INDEX INVENTORY
+
+Produce a complete application index catalog.
+
+For each index report:
+
+- table
+- columns
+- column order
+- uniqueness
+- index type
+- partial predicate if present
+- purpose
+- source definition
+- locally observed runtime status where available
+
+---
+
+## 50. FOREIGN KEY INDEX COVERAGE
+
+Evaluate whether frequently joined or filtered foreign-key columns have appropriate index coverage.
+
+Do not automatically recommend an index for every foreign key.
+
+Use actual query patterns.
+
+---
+
+## 51. COMPOSITE INDEX REVIEW
+
+Inspect tenant-scoped and academic query patterns.
+
+Determine where composite indexes may support:
+
+- tenant filters
+- academic year filters
+- offering filters
+- user-specific lists
+- status filters
+- chronological ordering
+- worker claim operations
+- report generation
+
+Consider existing index ordering and selectivity.
+
+---
+
+## 52. DUPLICATE AND REDUNDANT INDEXES
+
+Identify potential:
+
+- duplicate indexes
+- redundant prefix indexes
+- overlapping indexes
+- unnecessary write overhead
+
+Distinguish confirmed redundancy from candidates requiring workload evidence.
+
+Do not drop indexes.
+
+---
+
+## 53. HIGH-FREQUENCY QUERY INVENTORY
+
+Inspect database queries behind:
+
+- authentication
+- membership lookup
+- academic lists
+- Student dashboards
+- Teacher dashboards
+- attendance
+- assessment attempts
+- grades
+- notification lists
+- unread counts
+- support
+- audit
+- reports
+- CSV exports
+- worker polling
+
+Identify relevant filters, joins and ordering.
+
+---
+
+## 54. EXPENSIVE QUERY CANDIDATES
+
+Identify likely expensive queries involving:
+
+- repeated joins
+- large historical datasets
+- unbounded aggregation
+- unnecessary full scans
+- high-frequency polling
+- expensive sorting
+- nested queries
+- broad projections
+
+Distinguish source-level concerns from measured problems.
+
+---
+
+## 55. LOCAL QUERY PLAN INSPECTION
+
+If a safe local database is available, inspect representative read-only query plans using EXPLAIN.
+
+Use bounded read-only diagnostics.
+
+Do not execute mutations through EXPLAIN ANALYZE.
+
+Do not run uncontrolled load tests.
+
+Do not represent small local fixture measurements as production benchmarks.
+
+---
+
+## 56. PRODUCTION PERFORMANCE LIMITATIONS
+
+Explicitly report unavailable information such as:
+
+- production query latency
+- production table sizes
+- index usage statistics
+- real data distributions
+- production connection pressure
+- concurrency capacity
+- actual workload characteristics
+
+Do not estimate unsupported production capacity.
+
+---
+
+## 57. CONNECTION POOLING
+
+Inspect the database connection architecture.
+
+Evaluate:
+
+- pool creation
+- pool sizing configuration
+- connection timeout
+- idle timeout
+- transaction handling
+- connection release
+- hosted PostgreSQL connection limits
+- compatibility with intended Supabase pooler modes
+
+Do not configure production connection limits.
+
+---
+
+## 58. DATABASE GROWTH
+
+Identify tables likely to grow significantly over time.
+
+Potential examples:
+
+- attendance records
+- assessment attempts and answers
+- grade history
+- notifications
+- delivery attempts
+- audit logs
+- support replies
+- file metadata
+
+Evaluate existing query bounds and potential retention requirements.
+
+Do not invent fixed growth figures.
+
+---
+
+## 59. ADVANCED DATABASE FEATURES
+
+Evaluate whether there is actual evidence supporting future use of:
+
+- partial indexes
+- covering indexes
+- partitioning
+- materialized views
+- archival tables
+- read replicas
+- database caching
+
+Do not recommend complexity merely because the features exist.
+
+Do not implement any of them.
+
+---
+
+# SECTION F — FILE METADATA, JOBS AND PERSISTENCE
+
+## 60. FILE METADATA
+
+Inspect file metadata and attachment relationships.
+
+Evaluate:
+
+- ownership
+- tenant consistency
+- object key uniqueness
+- upload state
+- attachment references
+- incomplete uploads
+- deletion dependencies
+
+Distinguish database records from physical storage objects.
+
+---
+
+## 61. ORPHAN MANAGEMENT
+
+Inspect the possibility of:
+
+- file metadata without an existing object
+- storage objects without metadata
+- attachments pointing to invalid records
+- partially finalized uploads
+- files still referenced after removal requests
+
+Do not access live storage.
+
+Do not delete anything.
+
+Identify requirements for safe future cleanup and reconciliation.
+
+---
+
+## 62. NOTIFICATION PERSISTENCE
+
+Review:
+
+- canonical notifications
+- recipient relationships
+- read state
+- deduplication
+- delivery attempts
+- retry state
+- terminal failures
+
+Identify existing persistence and constraint guarantees.
+
+---
+
+## 63. WORKER LEASING
+
+Inspect database support for background worker claims.
+
+Evaluate:
+
+- claim queries
+- lease timestamps
+- locking
+- stale lease recovery
+- retry scheduling
+- multiple workers
+- indexes supporting job selection
+
+Do not start new workers during discovery.
+
+Do not claim exactly-once external delivery.
+
+---
+
+## 64. RETENTION REQUIREMENTS
+
+Identify actual current retention behavior for:
+
+- audit events
+- notifications
+- delivery attempts
+- support records
+- incomplete uploads
+- orphan metadata
+- assessment history
+- grade history
+- academic history
+
+Distinguish existing retention implementation from proposed policies.
+
+Do not introduce automatic deletion.
+
+---
+
+# SECTION G — BACKUP AND DISASTER RECOVERY
+
+## 65. BACKUP INVENTORY
+
+Inspect existing source-backed backup documentation and scripts.
+
+Determine whether the project has verified:
+
+- logical backups
+- managed provider backups
+- point-in-time recovery
+- backup encryption
+- retention configuration
+- access restrictions
+- backup monitoring
+
+Do not assume hosted Supabase automatically provides every required capability under the project's actual plan.
+
+Do not access the hosted account.
+
+---
+
+## 66. RESTORE VERIFICATION
+
+Identify whether a successful isolated restore has ever been documented.
+
+Distinguish:
+
+- backup configured
+- backup created
+- backup integrity verified
+- restore successfully executed
+- restored application compatibility verified
+
+These are different states.
+
+Do not perform a restore during discovery.
+
+---
+
+## 67. RECOVERY OBJECTIVES
+
+Identify existing recovery requirements, if documented:
+
+- Recovery Point Objective — RPO
+- Recovery Time Objective — RTO
+
+If these are not defined, report that a decision is required.
+
+Do not invent business recovery guarantees.
+
+---
+
+## 68. DISASTER RECOVERY PLAN
+
+Evaluate current recovery preparedness for:
+
+- accidental deletion
+- failed migration
+- database corruption
+- application deployment failure
+- loss of database access
+- provider outage
+- data integrity incidents
+
+Recommend future verification and recovery requirements.
+
+Do not execute recovery operations.
+
+---
+
+# SECTION H — TESTING AND DATABASE QUALITY
+
+## 69. DATABASE TEST INVENTORY
+
+Inspect actual database tests.
+
+The final backend audit reported:
+
+- Database unit tests: 5 files, 92 tests
+- Database integration tests: 32 files, 489 tests
+
+Use these as historical verified counts.
+
+Identify actual current tests and their coverage.
+
+Do not automatically claim every historical test still passes.
+
+---
+
+## 70. TEST COVERAGE CLASSIFICATION
+
+Classify coverage for:
+
+- migrations
+- schema integrity
+- constraints
+- relational integrity
+- foreign keys
+- RLS
+- least-privilege roles
+- cross-tenant protection
+- context isolation
+- concurrency
+- academic history
+- audit immutability
+- file integrity
+- backup and recovery
+
+Identify missing or weak coverage.
+
+---
+
+## 71. TEST ROLE LIMITATIONS
+
+Investigate whether elevated test roles weaken the value of database security tests.
+
+Identify specific tests requiring future verification with a non-owner, non-superuser, non-BYPASSRLS role.
+
+Do not change roles during this audit.
+
+---
+
+## 72. DATABASE INTEGRITY CHECK
+
+If the canonical db:check command is verified to be safe and read-only with the current configuration, execute it.
+
+Report:
+
+- command
+- exit status
+- warnings
+- errors
+- scope
+
+If execution cannot be proven safe, do not execute it.
+
+Mark it as not executed and explain why.
+
+---
+
+## 73. NO AUTOMATIC FULL TEST PREPARATION
+
+Do not automatically run a root test workflow that:
+
+- creates databases
+- applies migrations
+- seeds data
+- truncates tables
+- mutates fixtures
+
+This discovery stage does not require another full application test suite.
+
+Use the recent final backend test results as historical context only.
+
+Record fresh database integration requirements for later implementation phases.
+
+---
+
+# SECTION I — CONSOLIDATED BACKEND DEPENDENCIES
+
+## 74. MANDATORY DATABASE LEDGER
+
+Consume the six database dependencies from the Final Backend Audit:
+
+### DB-DEP-01
+
+Migration ordering and existing-database upgrade verification.
+
+### DB-DEP-02
+
+Production runtime role, least privilege and effective RLS.
+
+### DB-DEP-03
+
+Identity and tenant context propagation through database connections and pools.
+
+### DB-DEP-04
+
+Relational constraints, concurrency and historical academic integrity.
+
+### DB-DEP-05
+
+Query performance, index coverage and workload verification.
+
+### DB-DEP-06
+
+Retention, orphan handling, backup and recovery.
+
+For each dependency report:
+
+- original finding
+- current source evidence
+- current local runtime evidence
+- current protection
+- confirmed defects
+- remaining verification requirements
+- recommended implementation direction
+- severity
+- priority
+- production-blocking status
+
+Do not resolve any dependency.
+
+---
+
+## 75. ADDITIONAL DATABASE FINDINGS
+
+Do not limit the audit to the six existing dependencies.
+
+Identify additional actual database problems if present.
+
+Examples may include:
+
+- inconsistent schema definitions
+- excessive database permissions
+- missing constraints
+- unsafe functions
+- problematic migration history
+- data lifecycle ambiguity
+- security test limitations
+- unsupported integrity assumptions
+
+Use evidence.
+
+Do not manufacture findings to increase the audit size.
+
+---
+
+## 76. APPLICATION-LAYER CHANGE DEPENDENCIES
+
+The Backend Application Layer is formally closed.
+
+Some database hardening requirements may require narrowly coordinated application changes, especially:
+
+- request-to-database tenant context
+- transaction scoping
+- connection role configuration
+- worker execution context
+- constraint conflict handling
+
+Identify these requirements explicitly.
+
+Do not modify the backend now.
+
+Recommend controlled backend compatibility changes during the future approved Database Implementation stage if necessary.
+
+Do not reopen unrelated backend development.
+
+---
+
+# SECTION J — AUDIT CLASSIFICATION AND ROADMAP
+
+## 77. FINDING SEVERITY
+
+Classify findings as:
+
+- CRITICAL
+- HIGH
+- MEDIUM
+- LOW
+- INFORMATIONAL
+
+Distinguish:
+
+- confirmed defects
+- unverified security requirements
+- performance candidates
+- operational requirements
+- documentation gaps
+- optional future enhancements
+
+A missing production verification result is not automatically proof of a vulnerability.
+
+However, it may still block production approval.
+
+---
+
+## 78. FINDING IDENTIFIERS
+
+Use identifiers such as:
+
+- DB-SEC-001
+- DB-RLS-001
+- DB-MIG-001
+- DB-INT-001
+- DB-PERF-001
+- DB-OPS-001
+- DB-TEST-001
+- DB-REC-001
+
+For each finding provide:
+
+- severity
+- affected database objects
+- source file and line reference where available
+- runtime evidence if available
+- actual or potential impact
+- recommended correction
+- dependencies
+- verification requirements
+- production-blocking status
+
+---
+
+## 79. CURRENT DATABASE ASSESSMENT
+
+Provide a provisional evidence-based assessment using this weighted rubric:
+
+| Category | Maximum |
+|---|---:|
+| Schema Architecture | 10 |
+| Migration Integrity | 10 |
+| Database Security and Roles | 15 |
+| RLS and Tenant Isolation | 20 |
+| Relational and Historical Integrity | 15 |
+| Performance and Indexing | 10 |
+| Concurrency and Job Persistence | 5 |
+| Backup, Recovery and Retention | 10 |
+| Database Testing and Documentation | 5 |
+| TOTAL | 100 |
+
+Distinguish observed implementation quality from verification completeness.
+
+Do not award full points for unverified security or recovery guarantees.
+
+Do not create a misleading precise score if the evidence is insufficient.
+
+Report the scoring limitations clearly.
+
+This is a discovery assessment, not a closure verdict.
+
+---
+
+## 80. RECOMMENDED IMPLEMENTATION ROADMAP
+
+Based on actual findings, propose a logical future Database Completion sequence.
+
+Possible categories may include:
+
+- safe verification environment
+- schema and migration integrity
+- role and privilege hardening
+- RLS and tenant context
+- relational constraints
+- concurrency
+- performance and indexes
+- storage metadata integrity
+- retention
+- backup and recovery
+- database testing
+- final database audit
+
+Do not assume these must each become separate implementation phases.
+
+Determine the appropriate dependencies and ordering from evidence.
+
+The roadmap is a recommendation only.
+
+The final Database Master Plan will be reviewed and approved separately.
+
+Do not begin implementation.
+
+---
+
+# REQUIRED FINAL AUDIT REPORT
+
+## 81. FIRST LINE
+
+Start with exactly one of:
+
+`DATABASE DISCOVERY & AUDIT — COMPLETE`
+
+or:
+
+`DATABASE DISCOVERY & AUDIT — PARTIAL`
+
+or:
+
+`DATABASE DISCOVERY & AUDIT — BLOCKED`
+
+COMPLETE means the discovery work was completed.
+
+It does not mean database implementation is complete.
+
+---
+
+## 82. EXECUTIVE SUMMARY
+
+Report:
+
+- current database architecture
+- provisional database assessment
+- major strengths
+- major weaknesses
+- confirmed Critical findings
+- confirmed High findings
+- important unverified security requirements
+- production-blocking requirements
+- recommended next stage
+
+---
+
+## 83. DATABASE STATISTICS
+
+Provide actual verified counts.
+
+| Object | Source Count | Local Runtime Count | Verification Status |
+|---|---:|---:|---|
+| Schemas | | | |
+| Application Tables | | | |
+| Columns | | | |
+| Primary Keys | | | |
+| Foreign Keys | | | |
+| Unique Constraints | | | |
+| Check Constraints | | | |
+| Indexes | | | |
+| Enums | | | |
+| Views | | | |
+| Functions | | | |
+| Triggers | | | |
+| RLS Policies | | | |
+| Migrations | | | |
+
+Mark unavailable counts explicitly.
+
+---
+
+## 84. DATABASE DOMAIN CATALOG
+
+Provide:
+
+| Domain | Actual Tables | Tenant Scope | Relationships | Security | Main Findings |
+|---|---|---|---|---|---|
+
+Include the complete application database scope.
+
+---
+
+## 85. MIGRATION REPORT
+
+Provide:
+
+- actual migration count
+- migration history structure
+- journal integrity
+- known warnings
+- schema drift findings
+- fresh-install evidence
+- existing-upgrade evidence
+- required future verification
+
+---
+
+## 86. SECURITY REPORT
+
+Provide:
+
+- observed roles
+- ownership
+- privileges
+- runtime role assumptions
+- least-privilege assessment
+- RLS coverage
+- policy effectiveness
+- tenant context propagation
+- connection-pool isolation
+- privileged functions
+- audit immutability
+- remaining production limitations
+
+---
+
+## 87. RLS COVERAGE MATRIX
+
+Provide:
+
+| Table | Tenant Sensitive | RLS Enabled | FORCE RLS | Policy Coverage | Runtime Enforcement Evidence | Finding |
+|---|---|---|---|---|---|---|
+
+Do not classify unverified production behavior as PASS.
+
+---
+
+## 88. RELATIONAL INTEGRITY REPORT
+
+Provide findings for:
+
+- primary keys
+- foreign keys
+- unique constraints
+- check constraints
+- nullability
+- defaults
+- cascade behavior
+- tenant relationships
+- academic history
+- concurrency
+- mutation idempotency
+
+---
+
+## 89. PERFORMANCE REPORT
+
+Provide:
+
+- index inventory
+- important query patterns
+- missing index candidates
+- redundant index candidates
+- query-plan evidence
+- connection pooling
+- scaling considerations
+- production measurement limitations
+
+Do not invent performance statistics.
+
+---
+
+## 90. BACKUP AND RECOVERY REPORT
+
+Report:
+
+- backup implementation evidence
+- restore evidence
+- retention status
+- RPO/RTO status
+- disaster recovery preparedness
+- required future verification
+
+---
+
+## 91. DATABASE TEST COVERAGE REPORT
+
+Provide:
+
+| Area | Existing Coverage | Evidence Quality | Missing Verification | Priority |
+|---|---|---|---|---|
+
+Identify whether security tests exercise effective database-level enforcement.
+
+---
+
+## 92. COMPLETE FINDINGS REGISTER
+
+Group findings by severity.
+
+Report separately:
+
+- confirmed Critical defects
+- confirmed High defects
+- Medium defects
+- Low defects
+- unverified security requirements
+- performance candidates
+- operational requirements
+
+Identify every production blocker.
+
+Do not inflate findings or hide uncertainty.
+
+---
+
+## 93. BACKEND DEPENDENCY RESOLUTION MATRIX
+
+Provide:
+
+| Dependency | Current State | Confirmed Finding | Future Work | Priority | Production Blocker |
+|---|---|---|---|---|---|
+| DB-DEP-01 | | | | | |
+| DB-DEP-02 | | | | | |
+| DB-DEP-03 | | | | | |
+| DB-DEP-04 | | | | | |
+| DB-DEP-05 | | | | | |
+| DB-DEP-06 | | | | | |
+
+No dependency may be silently omitted.
+
+---
+
+## 94. PROVISIONAL DATABASE SCORE
+
+Provide the weighted assessment out of 100 where supported.
+
+Explain:
+
+- evidence
+- deductions
+- unavailable verification
+- distinction between source quality and runtime assurance
+
+Do not use the score as a production-readiness declaration.
+
+---
+
+## 95. PROPOSED DATABASE COMPLETION ROADMAP
+
+Recommend an ordered roadmap based on the actual findings.
+
+For each proposed phase include:
+
+- phase name
+- objective
+- affected database domains
+- finding IDs addressed
+- prerequisites
+- expected implementation scope
+- required verification
+- completion criteria
+
+Do not execute the proposed phases.
+
+---
+
+## 96. SAFETY REPORT
+
+Confirm:
+
+- application source modified? YES/NO
+- frontend source modified? YES/NO
+- schema modified? YES/NO
+- migrations modified? YES/NO
+- indexes modified? YES/NO
+- constraints modified? YES/NO
+- RLS modified? YES/NO
+- database roles modified? YES/NO
+- database records modified? YES/NO
+- production database contacted? YES/NO
+- production data accessed? YES/NO
+- production storage contacted? YES/NO
+- secrets exposed? YES/NO
+- deployment performed? YES/NO
+
+Expected answer for all mutations and prohibited external accesses is NO.
+
+Report any unexpected side effect honestly.
+
+---
+
+## 97. GIT AND SOURCE INTEGRITY
+
+Report:
+
+- initial branch
+- final branch
+- initial HEAD
+- final HEAD
+- initial working-tree state
+- final working-tree state
+- source differences
+
+Do not perform Git mutations.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 98. FINAL READINESS DECISION
+
+If discovery produced sufficient evidence to design the implementation plan, end with:
+
+`DATABASE DISCOVERY & AUDIT — COMPLETE`
+
+`READY FOR DATABASE MASTER PLAN V1`
+
+If important discovery evidence remains unavailable, end with:
+
+`DATABASE DISCOVERY & AUDIT — PARTIAL`
+
+followed by the exact missing evidence and whether planning can safely proceed.
+
+If discovery cannot proceed, end with:
+
+`DATABASE DISCOVERY & AUDIT — BLOCKED`
+
+followed by the exact blockers.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Database Discovery & Comprehensive Audit now.
+
+Inspect the actual Campus database architecture in depth.
+
+Use the Final Backend Audit and its six database dependencies as mandatory inputs.
+
+Audit the schema, migrations, roles, grants, ownership, RLS, tenant context, connection pooling, constraints, historical integrity, concurrency, indexes, query patterns, file metadata, notification persistence, backup, recovery, retention and database test coverage.
+
+Distinguish source evidence from local runtime evidence and unverified production requirements.
+
+Give special attention to effective database-level tenant isolation and least-privileged runtime access.
+
+Do not assume passing application tests prove production RLS enforcement.
+
+Do not modify source code.
+
+Do not modify the database.
+
+Do not create migrations.
+
+Do not edit migration history.
+
+Do not connect to production databases.
+
+Do not access production data.
+
+Do not expose credentials.
+
+Do not perform Git mutation.
+
+Do not deploy.
+
+Return the complete evidence-based discovery report, findings register, dependency matrix, provisional database assessment and recommended implementation roadmap.
+
+Stop after delivering the report.
+
+DO NOT IMPLEMENT ANY DATABASE FIX.
+
+DO NOT BEGIN THE DATABASE MASTER PLAN AUTOMATICALLY.
+
+DO NOT DECLARE DATABASE CLOSED.
+
+DO NOT CLAIM PRODUCTION READINESS.
+
+DO NOT APPROVE RELEASE.

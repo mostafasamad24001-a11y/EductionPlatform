@@ -1,0 +1,168 @@
+.batch3-notifications {
+  --notice-line: color-mix(in srgb, var(--institution-brand-primary) 13%, var(--app-line));
+  --notice-wash: color-mix(in srgb, var(--institution-brand-primary) 4%, var(--app-paper));
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  gap: 1.35rem;
+  color: var(--app-ink);
+}
+
+.batch3-notifications .notifications-heading {
+  position: relative;
+  min-height: 8.25rem;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--notice-line);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--institution-brand-accent) 16%, transparent), transparent 42%),
+    linear-gradient(115deg, color-mix(in srgb, var(--institution-brand-primary) 7%, var(--app-paper)), var(--app-paper) 72%);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  box-shadow: 0 10px 30px rgb(24 68 58 / 5%), inset 0 1px rgb(255 255 255 / 78%);
+}
+
+.batch3-notifications .notifications-heading::after {
+  position: absolute;
+  inset-inline-end: -2.5rem;
+  inset-block-end: -5.5rem;
+  width: 14rem;
+  height: 14rem;
+  border: 1px solid color-mix(in srgb, var(--institution-brand-primary) 13%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.6rem color-mix(in srgb, var(--institution-brand-primary) 3%, transparent), 0 0 0 3.2rem color-mix(in srgb, var(--institution-brand-accent) 4%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.batch3-notifications .notifications-heading > div,
+.batch3-notifications .notifications-heading > button { position: relative; z-index: 1; }
+.batch3-notifications .notifications-heading h1 { color: var(--app-ink); font-size: clamp(1.8rem, 3vw, 2.35rem); }
+.batch3-notifications .notifications-heading p { max-width: 38rem; color: var(--app-muted); }
+.batch3-notifications .page-kicker { letter-spacing: .1em; }
+.batch3-notifications .button-secondary {
+  min-height: 2.9rem;
+  border-color: var(--notice-line);
+  background: color-mix(in srgb, var(--app-paper) 88%, transparent);
+  color: var(--institution-brand-primary);
+}
+.batch3-notifications .button-secondary:hover:not(:disabled) { transform: translateY(-1px); }
+.batch3-notifications .notifications-layout { grid-template-columns: minmax(12rem, .24fr) minmax(0, 1fr); gap: 1rem; }
+.batch3-notifications .notification-summary,
+.batch3-notifications .notification-inbox {
+  border-color: var(--notice-line);
+  border-radius: 1.2rem;
+  background: color-mix(in srgb, var(--surface-glass) 94%, var(--app-paper));
+  box-shadow: 0 8px 24px rgb(24 68 58 / 4%), inset 0 1px rgb(255 255 255 / 72%);
+}
+.batch3-notifications .notification-summary {
+  position: static;
+  min-height: 11.25rem;
+  align-content: center;
+  justify-items: start;
+  padding: 1.2rem;
+  text-align: start;
+}
+.batch3-notifications .notification-summary-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-color: color-mix(in srgb, var(--institution-brand-primary) 15%, var(--notice-line));
+  border-radius: .9rem;
+  background: color-mix(in srgb, var(--institution-brand-primary) 8%, var(--app-paper));
+  color: var(--institution-brand-primary);
+}
+.batch3-notifications .notification-summary-value { margin: 1rem 0 .2rem; color: var(--institution-brand-primary); font-size: 2.7rem; }
+.batch3-notifications .notification-summary-label { font-size: .78rem; }
+.batch3-notifications .notification-toolbar { min-height: 4.15rem; padding: .65rem 1rem; }
+.batch3-notifications .notification-tabs {
+  border-color: var(--notice-line);
+  border-radius: .82rem;
+  background: color-mix(in srgb, var(--app-canvas) 66%, var(--app-paper));
+}
+.batch3-notifications .notification-tabs button { min-height: 2.5rem; border-radius: .62rem; }
+.batch3-notifications .notification-tabs button.is-selected {
+  background: var(--institution-brand-primary);
+  color: var(--institution-brand-primary-foreground);
+  box-shadow: 0 2px 8px rgb(25 67 57 / 13%);
+}
+.batch3-notifications .notification-list-note { font-size: .74rem; }
+.batch3-notifications .notification-row {
+  position: relative;
+  gap: .95rem;
+  padding: 1.15rem 1.1rem;
+  transition: background-color 160ms ease;
+}
+.batch3-notifications .notification-row::before {
+  position: absolute;
+  inset-block: .85rem;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+  content: "";
+}
+.batch3-notifications .notification-row.is-unread { background: color-mix(in srgb, var(--institution-brand-primary) 4%, var(--app-paper)); }
+.batch3-notifications .notification-row.is-unread::before { background: var(--institution-brand-primary); }
+.batch3-notifications .notification-row:hover { background-color: color-mix(in srgb, var(--institution-brand-primary) 6%, var(--app-paper)); }
+.batch3-notifications .notification-row-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-color: color-mix(in srgb, var(--institution-brand-primary) 14%, var(--notice-line));
+  border-radius: .88rem;
+  background: color-mix(in srgb, var(--institution-brand-primary) 7%, var(--app-paper));
+  color: var(--institution-brand-primary);
+}
+.batch3-notifications .notification-title { font-size: .92rem; }
+.batch3-notifications .notification-body { max-width: 58rem; font-size: .84rem; line-height: 1.7; }
+.batch3-notifications .notification-row-meta { min-height: 2rem; margin-block-start: .55rem; }
+.batch3-notifications .notification-row-meta time { font-variant-numeric: tabular-nums; }
+.batch3-notifications .notification-mark-read { min-height: 2.5rem !important; padding-inline: .65rem; }
+.batch3-notifications .notification-empty {
+  min-height: 17rem;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--institution-brand-primary) 4%, var(--app-paper)), var(--app-paper) 68%);
+}
+.batch3-notifications .notification-error { border-radius: 1.1rem; }
+.batch3-notifications :is(button, a):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--institution-brand-primary) 62%, var(--app-paper));
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .batch3-notifications { gap: .85rem; }
+  .batch3-notifications .notifications-heading {
+    min-height: auto;
+    align-items: stretch;
+    gap: 1rem;
+    border-radius: 1.1rem;
+    padding: 1.15rem;
+  }
+  .batch3-notifications .notifications-heading::after { width: 9rem; height: 9rem; inset-inline-end: -3rem; inset-block-end: -4rem; }
+  .batch3-notifications .notifications-heading .button-secondary { align-self: stretch; }
+  .batch3-notifications .notifications-layout { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .batch3-notifications .notification-summary {
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .75rem .9rem;
+  }
+  .batch3-notifications .notification-summary-icon { width: 2.35rem; height: 2.35rem; }
+  .batch3-notifications .notification-summary-value { margin: 0; font-size: 1.55rem; }
+  .batch3-notifications .notification-summary-label { margin: 0; }
+  .batch3-notifications .notification-toolbar { min-height: 3.75rem; padding: .55rem .65rem; }
+  .batch3-notifications .notification-tabs { max-width: 100%; }
+  .batch3-notifications .notification-tabs button { min-height: 2.45rem; padding-inline: .7rem; }
+  .batch3-notifications .notification-list-note { display: none; }
+  .batch3-notifications .notification-row { gap: .7rem; padding: .9rem .75rem; }
+  .batch3-notifications .notification-row-icon { width: 2.4rem; height: 2.4rem; }
+  .batch3-notifications .notification-row-heading { flex-wrap: wrap; }
+  .batch3-notifications .notification-row-meta { align-items: flex-start; }
+  .batch3-notifications .notification-error { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .batch3-notifications *, .batch3-notifications *::before, .batch3-notifications *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

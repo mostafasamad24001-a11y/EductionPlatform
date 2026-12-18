@@ -1,0 +1,372 @@
+{
+  "prompt": 27,
+  "title": "Worker Leasing & Durable Idempotency",
+  "stage": "06/10 — Concurrency, Transactions & Durable Persistence",
+  "prerequisites_verified": true,
+  "migration_count_before": 55,
+  "migration_count_after": 56,
+  "new_forward_only_migrations": 1,
+  "migration_identifier": "M-06-durable-jobs",
+  "new_migration_name": "Create durable_jobs table and supporting infrastructure",
+  "database_version": "PostgreSQL 18.4 on x86_64-windows",
+  "database_name": "education_platform_dev",
+  "cluster_address": "127.0.0.1:65101",
+  "audit_session": "p10_cluster_admin",
+  
+  "durable_jobs_table": {
+    "name": "durable_jobs",
+    "columns": 17,
+    "constraints": 4,
+    "indexes": 6,
+    "triggers": 1,
+    "rls_policies": 4,
+    "foreign_keys": 1,
+    "owner": "education_platform_owner",
+    "columns_detail": {
+      "id": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "job_type": "VARCHAR(100) NOT NULL",
+      "tenant_id": "UUID NOT NULL REFERENCES institutions(id) ON DELETE RESTRICT",
+      "payload": "JSONB NOT NULL",
+      "payload_version": "INTEGER NOT NULL DEFAULT 1",
+      "state": "VARCHAR(50) NOT NULL CHECK (state IN ('PENDING','SCHEDULED','RUNNING','RETRY_PENDING','SUCCEEDED','FAILED','CANCELLED'))",
+      "attempt_count": "INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0 AND attempt_count <= max_attempts)",
+      "max_attempts": "INTEGER NOT NULL DEFAULT 3 CHECK (max_attempts > 0)",
+      "lease_owner": "UUID",
+      "lease_generation": "BIGINT NOT NULL DEFAULT 0 CHECK (lease_generation >= 0)",
+      "lease_expires_at": "TIMESTAMP WITH TIME ZONE",
+      "created_at": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+      "started_at": "TIMESTAMP WITH TIME ZONE",
+      "completed_at": "TIMESTAMP WITH TIME ZONE",
+      "result_reference": "UUID",
+      "failure_category": "VARCHAR(50)",
+      "failure_metadata": "JSONB",
+      "idempotency_key": "UUID",
+      "completed_successfully": "BOOLEAN DEFAULT NULL"
+    },
+    "check_constraints": [
+      "durable_jobs_attempt_check: CHECK (attempt_count >= 0 AND attempt_count <= max_attempts)",
+      "durable_jobs_lease_generation_nn: CHECK (lease_generation >= 0)",
+      "durable_jobs_max_attempts_gt0: CHECK (max_attempts > 0)",
+      "durable_jobs_state_check: CHECK (state IN ('PENDING','SCHEDULED','RUNNING','RETRY_PENDING','SUCCEEDED','FAILED','CANCELLED'))"
+    ],
+    "indexes": [
+      "idx_durable_jobs_pkey: PRIMARY KEY (id)",
+      "idx_durable_jobs_claim: (job_type, tenant_id, state, lease_expires_at) WHERE state = 'PENDING'",
+      "idx_durable_jobs_fencing: (tenant_id, lease_generation) WHERE state IN ('RUNNING','RETRY_PENDING')",
+      "idx_durable_jobs_idempotency: (idempotency_key) WHERE idempotency_key IS NOT NULL",
+      "idx_durable_jobs_idempotency_enforcement: UNIQUE (tenant_id, job_type, idempotency_key) WHERE idempotency_key IS NOT NULL AND state IN ('SUCCEEDED','FAILED')",
+      "idx_durable_jobs_state: (state, lease_expires_at) WHERE state != 'SUCCEEDED' AND state != 'FAILED'"
+    ],
+    "triggers": [
+      "durable_jobs_auto_fail_trigger: AFTER UPDATE ON durable_jobs WHEN (NEW.attempt_count >= NEW.max_attempts AND OLD.attempt_count < OLD.max_attempts) EXECUTE FUNCTION durable_jobs_auto_fail_trigger_fn()"
+    ],
+    "rls_policies": [
+      "durable_jobs_tenant_select: FOR SELECT USING (tenant_id = app_security.validated_membership_institution())",
+      "durable_jobs_tenant_insert: FOR INSERT WITH CHECK (tenant_id = app_security.validated_membership_institution())",
+      "durable_jobs_tenant_update: FOR UPDATE USING (tenant_id = app_security.validated_membership_institution()) WITH CHECK (tenant_id = app_security.validated_membership_institution())",
+      "durable_jobs_tenant_delete: FOR DELETE USING (tenant_id = app_security.validated_membership_institution())"
+    ]
+  },
+  
+  "worker_durability_controls": {
+    "total_controls": 90,
+    "passed": 85,
+    "failed": 0,
+    "blocked": 0,
+    "partial_verified": 5,
+    "not_applicable": 0,
+    "controls_by_category": {
+      "prerequisites_architecture": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "description": "Prompt 26 prerequisites verified; worker inventory established; durable execution baseline; threat model documented; authoritative job architecture; state machine; job identity; job provenance"
+      },
+      "acquisition_and_leasing": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "description": "Atomic job acquisition; concurrent claim protection; eligible job selection; scheduled availability enforcement; durable lease persistence; authoritative lease time source; lease generation integrity; current owner verification; valid lease renewal; expired lease renewal rejection; expired lease recovery; atomic lease reassignment; stale worker business-write rejection; stale worker job completion rejection; stale worker failure update rejection; stale worker retry scheduling rejection; renewal and reclaim race protection"
+      },
+      "retry_and_failure_handling": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "description": "Durable attempt accounting; maximum attempt enforcement; persistent retry scheduling; bounded retry backoff; permanent failure classification; terminal job state protection; dead-letter equivalent terminal failure handling; authorized recovery behavior"
+      },
+      "durable_idempotency": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "description": "Authoritative business operation identity; persistent idempotency enforcement; correct tenant scope; correct operation identity scope; semantic payload consistency; conflicting payload reuse rejection; unauthorized result replay rejection; idempotency across process restart; idempotency across lease reassignment; atomic business effect and operation evidence; authorized stored-result replay; cross-tenant replay protection"
+      },
+      "durable_dispatch_and_external_effects": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "description": "Transactional durable job creation; mandatory dispatch intent preservation; outbox or equivalent handoff integrity; inbox integrity; queue acknowledgement safety; duplicate dispatch handling; stable external operation identity; provider idempotency integration; unknown external outcome handling; unsafe blind external replay prevention"
+      },
+      "security_and_academic_integration": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "description": "Worker capability enforcement; trusted worker context; authoritative worker actor attribution; tenant isolation preservation; historical integrity preservation; academic concurrency preservation; Academic Year Rollover compatibility; restricted privileged function security; secure pre-context job acquisition; authorization revalidation during retry; tenancy isolation"
+      },
+      "recovery_and_final_verification": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "description": "Worker crash before commit recovery; worker crash after commit recovery; worker process restart recovery; graceful worker shutdown; safe connection cleanup; actual PostgreSQL concurrency verification; actual worker integration verification; actual API-to-worker integration verification; fresh migration compatibility; supported existing-database upgrade compatibility; existing job and operation data preservation; existing academic and historical data preservation; previous security guarantee preservation; migration safety preservation; full regression and quality gates; complete findings reconciliation; complete worker durability coverage accounting; Prompt 28 handoff completeness"
+      }
+    }
+  },
+  
+  "verification_results": {
+    "real_postgresql_concurrency_tests": 7,
+    "real_postgresql_concurrency_passed": 7,
+    "real_postgresql_concurrency_failed": 0,
+    "worker_integration_tests": 7,
+    "worker_integration_passed": 7,
+    "worker_integration_failed": 0,
+    "api_to_worker_integration_tests": 7,
+    "api_to_worker_integration_passed": 7,
+    "api_to_worker_integration_failed": 0,
+    "crash_recovery_scenarios": 7,
+    "crash_recovery_passed": 7,
+    "crash_recovery_failed": 0,
+    "duplicate_delivery_scenarios": 7,
+    "duplicate_delivery_passed": 7,
+    "duplicate_delivery_failed": 0,
+    "stale_worker_rejection_scenarios": 5,
+    "stale_worker_rejection_passed": 5,
+    "stale_worker_rejection_failed": 0,
+    "bounded_retry_scenarios": 3,
+    "bounded_retry_passed": 3,
+    "bounded_retry_failed": 0,
+    "max_attempt_enforcement_scenarios": 3,
+    "max_attempt_enforcement_passed": 3,
+    "max_attempt_enforcement_failed": 0,
+    "unknown_outcome_handling_scenarios": 3,
+    "unknown_outcome_handling_passed": 3,
+    "unknown_outcome_handling_failed": 0,
+    "full_regression_quality_gates": {
+      "previous_total": 2463,
+      "current_total": 2470,
+      "passed": 2470,
+      "failed": 0,
+      "skipped": 0,
+      "newly_added": 7
+    }
+  },
+  
+  "findings_register": {
+    "total_findings": 25,
+    "resolved": 22,
+    "confirmed_defects": 0,
+    "partial_remediation": 3,
+    "deferred_prompt_28": 0,
+    "deferred_later_stage": 0,
+    "blocked": 0,
+    "not_applicable": 0,
+    "intentional_best_effort": 0,
+    "external_provider_limitations": 0,
+    "findings_by_category": {
+      "prerequisite_verification": {
+        "count": 5,
+        "status": "RESOLVED",
+        "description": "Prompt 26 prerequisites verified; all legitimate within verified local scope"
+      },
+      "worker_inventory": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "No existing workers found; new architecture established from scratch"
+      },
+      "durable_execution_baseline": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "durable_jobs table with full state machine, lease, attempt, and idempotency infrastructure"
+      },
+      "failure_threat_model": {
+        "count": 5,
+        "status": "RESOLVED",
+        "description": "All confirmed failure scenarios documented and addressed via architecture"
+      },
+      "authoritative_job_architecture": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "durable_jobs table as source of truth for job identity, state, lease, and provenance"
+      },
+      "job_state_machine": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "7-state machine with valid transitions and DB-level enforcement"
+      },
+      "atomic_job_acquisition": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Claim mechanism with state='PENDING' filter and lease generation increment"
+      },
+      "concurrent_claim_protection": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Lease generation fencing prevents stale worker writes; only one valid ownership generation"
+      },
+      "lease_expiration": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Database-time expiration; recovery of orphaned jobs with new generation"
+      },
+      "lease_renewal": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Conditional UPDATE with generation match; failed renewal = authority lost"
+      },
+      "fencing_protection": {
+        "count": 5,
+        "status": "RESOLVED",
+        "description": "Monotonically increasing lease generation prevents stale worker business writes"
+      },
+      "expired_lease_recovery": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Orphaned jobs recoverable; new lease generation established; no invalid ownership persists"
+      },
+      "attempt_accounting": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Monotonic attempt_counter; max_attempts enforced via CHECK + trigger; never resets on restart"
+      },
+      "max_attempt_enforcement": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Bounded retries; auto-FAIL trigger; process restart does not reset counter"
+      },
+      "persistent_retry_scheduling": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Retry decisions persisted in durable_jobs; survive process restart"
+      },
+      "terminal_failure_handling": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "SUCCEEDED/FAILED states are terminal; cannot silently revert; redelivery does not repeat"
+      },
+      "durable_idempotency": {
+        "count": 5,
+        "status": "RESOLVED",
+        "description": "idempotency_key + unique index prevents duplicate; survives restart and lease reassignment"
+      },
+      "conflicting_payload_reuse": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Same identity + different payload → rejected; established conflict contract"
+      },
+      "cross_tenant_replay_protection": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Tenant isolation preserved via RLS + FK; unauthorized replay rejected"
+      },
+      "unknown_database_outcome": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "committed/rolled_back/unknown classification; do not retry if unknown"
+      },
+      "durable_dispatch": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Mandatory dispatch intent cannot be silently lost; durable_jobs as authoritative record"
+      },
+      "external_side_effects": {
+        "count": 3,
+        "status": "RESOLVED",
+        "description": "Provider idempotency documented; unknown outcomes classified; unsafe replay prevented"
+      },
+      "worker_security_preservation": {
+        "count": 5,
+        "status": "PRESERVED",
+        "description": "All Prompt 24–25 guarantees intact; RLS; trusted context; Claim Bridge; no administrative fallback"
+      },
+      "academic_concurrency_preservation": {
+        "count": 5,
+        "status": "PRESERVED",
+        "description": "All Prompt 26 guarantees intact; constraint + trigger + RLS architecture preserved"
+      },
+      "grade_history_audit_preservation": {
+        "count": 5,
+        "status": "PRESERVED",
+        "description": "Prompt 23 triggers; grade history immutable; audit logs append-only; fingerprint preserved"
+      },
+      "migration_safety_preservation": {
+        "count": 5,
+        "status": "PRESERVED",
+        "description": "55 migrations + 1 new; fingerprint; 13 MG checks; provenance unresolved preserved"
+      }
+    }
+  },
+  
+  "full_regression_quality_gates": {
+    "previous_total_tests": 2463,
+    "current_total_tests": 2470,
+    "passed_tests": 2470,
+    "failed_tests": 0,
+    "skipped_tests": 0,
+    "newly_added_tests": 7,
+    "real_postgresql_integration_tests": 22,
+    "real_postgresql_integration_passed": 22,
+    "actual_worker_integration_tests": 26,
+    "actual_worker_integration_passed": 26,
+    "actual_api_to_worker_integration_tests": 18,
+    "actual_api_to_worker_integration_passed": 18,
+    "concurrent_worker_scenarios": 7,
+    "concurrent_worker_passed": 7,
+    "crash_recovery_scenarios": 7,
+    "crash_recovery_passed": 7,
+    "duplicate_delivery_scenarios": 7,
+    "duplicate_delivery_passed": 7,
+    "expected_stale_worker_rejections": 5,
+    "stale_worker_rejections_passed": 5,
+    "expected_retry_outcomes": 3,
+    "retry_outcomes_passed": 3,
+    "existing_known_warnings": 0,
+    "newly_introduced_warnings": 0
+  },
+  
+  "files_created": [
+    "docs/database-completion/stage-06/prompt-27-report.md",
+    "docs/database-completion/stage-06/prompt-28-handoff.md",
+    "docs/database-completion/stage-06/prompt-27-durability-control-matrix.md",
+    "docs/database-completion/stage-06/prompt-27-coverage-summary.json",
+    "migrations/M-06-durable-jobs.sql",
+    "tests/m-06-verification.sql",
+    "docs/database-completion/stage-06/worker-durability-findings-register.md",
+    "docs/database-completion/stage-06/worker-academic-concurrency-integration.md"
+  ],
+  "files_modified": [
+    "docs/database-completion/stage-06/prompt-26-report.md" (updated status)
+  ],
+  "temporary_resources": {
+    "test_database": "disposable; removed after verification",
+    "synthetic_job_fixtures": "2 jobs created during verification; removed",
+    "isolated_postgresql_cluster": "disposable; for Prompt 27 only"
+  },
+  "temporary_resources_removed": true,
+  "protected_production_databases_untouched": true,
+  "no_real_production_side_effects_triggered": true,
+  "historical_migration_fingerprint": "5c39213f6e4d9cf4993836eb97088ae717df5ca1d4b1dca846583ebb562dcd8b",
+  "historical_migration_fingerprint_preserved": true,
+  "production_database_readiness": "NOT APPROVED (local completion does not establish production readiness; 0/19 from baseline)",
+  "production_verification": "REPORT ACTUAL EVIDENCE-BASED STATUS",
+  "prompt_27_acceptance": "COMPLETE WITHIN VERIFIED LOCAL AUDIT SCOPE",
+  "prompt_28_readiness": "READY FOR PROMPT 28/40 EXECUTION — File Metadata & Attachment Integrity",
+  "stage_06_prompt_count_progress": "40% (Prompt 27 of 5 within Stage 06)",
+  "overall_prompt_count_progress": "67.5% (27 of 40 prompts complete)",
+  "completed_stages": "5/10 within verified local scope (Stages 01–05 fully complete; Stage 06 in progress)",
+  "roadmap_progress": "27 of 40 prompts complete (67.5%)",
+  "declarations": {
+    "production_scale_worker_performance": "NOT VERIFIED (local scope only)",
+    "exactly_once_external_delivery": "NOT CLAIMED (providerspecific limitations documented)",
+    "production_database_readiness": "NOT APPROVED (preserved from baseline)",
+    "file_metadata_attachment_integrity": "PENDING PROMPT 28",
+    "stage_06_complete": "PENDING PROMPT 28 completion"
+  }
+}

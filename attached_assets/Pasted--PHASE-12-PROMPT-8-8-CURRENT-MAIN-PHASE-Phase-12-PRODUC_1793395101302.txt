@@ -1,0 +1,4537 @@
+ننتقل الآن مباشرة إلى:
+
+PHASE 12 — PROMPT 8/~8
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+COMPLETED:
+Prompt 1/~8 — Production Infrastructure Inventory + Master Architecture Reconciliation + Local→Production Gap Analysis
+Prompt 2/~8 — Production Database + Supabase PostgreSQL + Pooling + SSL + RLS + Backup / Restore
+Prompt 3/~8 — Production Storage + Private Supabase Storage + Signed URLs + Upload / Download + Retention + Security
+Prompt 4/~8 — Production Auth + Supabase Auth Provider + Google / Apple / Email + JWT/JWKS + Identity Mapping + Cookie / CSRF + Native Callbacks
+Prompt 5/~8 — Production Realtime + Notifications + Push only if source-backed + Semantic Invalidation + Multi-Instance + Delivery Security
+Prompt 6/~8 — Production Deployment + Web/API Hosting + Domains + TLS + CORS + CSP + Cookies + Secrets + Health + Observability + Well-Known Links + Migration/Cutover/Rollback
+Prompt 7/~8 — Production Security + Operations Hardening + Backup/Restore + Disaster Recovery + Secret Rotation + Load/Performance + Failure Injection + Cost + Runbooks
+
+CURRENT:
+Prompt 8/~8 — FINAL PHASE-12 INTEGRATED CLOSURE
+
+هذا هو آخر Prompt داخل Phase 12.
+
+بعده، إذا تم إغلاق Phase 12 رسميًا بنجاح، ننتقل إلى:
+
+PHASE 13 — FINAL 100% INTEGRATED VERIFICATION + RELEASE
+
+وهو تقريبًا ~5 Prompts نهائية تشمل:
+
+Prompt 1/~5
+FINAL MASTER-ARCHITECTURE RECONCILIATION
++
+ALL PHASES 0–12 INVENTORY
++
+RELEASE BLOCKER LEDGER
++
+CURRENT REPOSITORY FREEZE
+
+Prompt 2/~5
+FINAL FULL-STACK VERIFICATION
++
+ALL DOMAIN REGRESSIONS
++
+ALL SECURITY MATRICES
++
+WEB/PWA/NATIVE
++
+FRESH INSTALL / UPGRADE / RESTORE
+
+Prompt 3/~5
+RELEASE-CANDIDATE HARDENING
++
+PRODUCTION CONFIG
++
+NATIVE RELEASE CONFIG
++
+STORE / SIGNING READINESS
++
+VERSION / BUILD METADATA
++
+FINAL MANUAL QA HANDOFF
+
+Prompt 4/~5
+RELEASE CANDIDATE EXECUTION
++
+ACTUAL ENVIRONMENT-SUPPORTED BUILDS / DEPLOYS
++
+STORE-PACKAGE READINESS
++
+FINAL SMOKE
++
+ROLLBACK READINESS
+
+Prompt 5/~5
+FINAL PROJECT CLOSURE
++
+100% INTEGRATED VERIFICATION
++
+RELEASE / NOT RELEASE
++
+FINAL BLOCKERS
++
+FORMAL PROGRAM COMPLETION
+
+
+IMPORTANT:
+
+Continue ONLY if Phase 12 Prompt 7 returned:
+
+READY FOR PHASE 12 PROMPT 8
+
+If Prompt 7 returned:
+
+NOT READY FOR PHASE 12 PROMPT 8
+
+then STOP.
+
+Do NOT close Phase 12.
+
+Resolve the exact Prompt-7 blockers first.
+
+This Prompt is a CLOSURE GATE.
+
+It is NOT:
+
+- a new feature prompt,
+- a redesign prompt,
+- a refactor-for-style prompt,
+- a place to add new vendors,
+- a place to invent production infrastructure,
+- a place to weaken gates just to reach CLOSED,
+- a place to mark external dependencies PASS without evidence.
+
+The repository, Master Architecture, and ACTUAL outputs from Prompts 1–7 are authoritative.
+
+
+أهم قاعدة:
+
+PHASE 12 — CLOSED
+
+لا تُكتب إلا إذا كانت فعلًا صحيحة.
+
+
+إذا يوجد blocker حقيقي واحد فقط من المتطلبات الإلزامية:
+
+PHASE 12 — NOT CLOSED
+
+
+ولا يجوز تحويل:
+
+DEFERRED-EXTERNAL
+
+إلى:
+
+PASS
+
+إلا إذا الـMaster Architecture يسمح أصلًا بهذا الـdefer للـPhase 12.
+
+
+وأيضًا:
+
+REPOSITORY READY
+≠
+LIVE PRODUCTION VERIFIED
+
+
+يجب التفريق بوضوح بين:
+
+REPOSITORY-VERIFIED
+PRODUCTION-LIKE VERIFIED
+EXTERNAL PROVIDER VERIFIED
+LIVE PRODUCTION VERIFIED
+MANUAL / DEVICE VALIDATION PENDING
+
+
+وأيضًا:
+
+ONE GREEN TEST RUN
+≠
+CLOSURE
+
+لازم نغلق:
+
+Database
+Storage
+Auth
+Realtime/Notifications
+Push decision
+Deployment
+Security
+Operations
+Backup/Restore
+Native production config
+Authorization
+RLS
+Builds
+Regression
+External dependency ledger
+Repeatability
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 8 OF 8
+
+FINAL PHASE-12 INTEGRATED CLOSURE
++
+MASTER ARCHITECTURE PRODUCTION-INFRASTRUCTURE RECONCILIATION
++
+PROMPTS 1–7 FULL AUDIT
++
+CURRENT REPOSITORY STATE
++
+PRODUCTION TOPOLOGY
++
+DATABASE
++
+SUPABASE POSTGRESQL
++
+POOLING
++
+SSL
++
+MIGRATIONS
++
+RLS
++
+TRANSACTION-LOCAL TENANT CONTEXT
++
+BACKUP
++
+RESTORE
++
+STORAGE
++
+PRIVATE SUPABASE STORAGE
++
+SIGNED URLS
++
+UPLOADS / DOWNLOADS
++
+AUTH
++
+SUPABASE AUTH
++
+GOOGLE
++
+APPLE
++
+EMAIL / PASSWORD
++
+JWT / JWKS
++
+IDENTITY MAPPING
++
+SESSION
++
+COOKIE
++
+CSRF
++
+REALTIME
++
+NOTIFICATIONS
++
+PUSH ONLY IF SOURCE-BACKED
++
+WEB DEPLOYMENT
++
+API DEPLOYMENT
++
+DOMAINS
++
+DNS
++
+TLS
++
+CORS
++
+CSP
++
+TRUST PROXY
++
+SECRETS
++
+HEALTH
++
+READINESS
++
+GRACEFUL SHUTDOWN
++
+LOGGING
++
+OBSERVABILITY
++
+SECURITY
++
+RATE LIMITING
++
+ABUSE
++
+LOAD
++
+PERFORMANCE
++
+FAILURE INJECTION
++
+PROVIDER OUTAGES
++
+DISASTER RECOVERY
++
+SECRET ROTATION
++
+ROLLBACK
++
+FORWARD FIX
++
+COST
++
+RETENTION
++
+CLEANUP
++
+RUNBOOKS
++
+PWA
++
+IOS
++
+ANDROID
++
+NATIVE PRODUCTION CONFIG
++
+AASA
++
+ASSETLINKS
++
+UNIVERSAL LINKS
++
+APP LINKS
++
+FULL AUTHORIZATION MATRIX
++
+FULL RLS MATRIX
++
+FULL DOMAIN REGRESSION
++
+FRESH INSTALL
++
+FRESH DATABASE
++
+UPGRADE DATABASE
++
+BACKUP → RESTORE
++
+PRODUCTION-LIKE DEPLOY
++
+EXTERNAL-DEPENDENCY LEDGER
++
+REPEATABILITY
++
+FORMAL PHASE 12 CLOSED / NOT CLOSED
++
+NO NEW FEATURES
++
+NO GIT MUTATION
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+PHASE 12:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+Prompt 5 — COMPLETE
+Prompt 6 — COMPLETE
+Prompt 7 — COMPLETE
+
+CURRENT:
+Prompt 8 — FINAL CLOSURE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+8 of 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+7 / 8
+
+AFTER SUCCESS:
+PHASE 12 — CLOSED
+
+NEXT MAIN PHASE:
+PHASE 13 — Final 100% Integrated Verification + Release
+
+Do NOT begin Phase 13 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Perform the final integrated closure audit for every production-infrastructure requirement introduced or deferred across Phase 12 Prompts 1–7 and determine whether Phase 12 can truthfully be declared CLOSED.
+
+By the end of this Prompt:
+
+1. every Phase-12 prompt result must be re-read.
+2. every Phase-12 blocker list must be rechecked.
+3. every deferred external item must be classified.
+4. every source-required production provider decision must be reconciled.
+5. every production environment contract must be verified.
+6. database production architecture must be verified.
+7. storage production architecture must be verified.
+8. auth production architecture must be verified.
+9. realtime decision must be verified.
+10. Push decision must be verified.
+11. deployment architecture must be verified.
+12. production security hardening must be verified.
+13. backup/restore must be verified.
+14. disaster recovery must be verified.
+15. secret rotation must be verified.
+16. rate limiting/abuse protections must be verified.
+17. load/resource boundaries must be verified.
+18. production-safe failure behavior must be verified.
+19. authorization must pass end-to-end.
+20. RLS must pass end-to-end.
+21. native production configuration must pass.
+22. PWA production configuration must pass.
+23. fresh install must pass.
+24. fresh DB migration must pass.
+25. supported upgrade migration must pass.
+26. backup→restore→current-app validation must pass.
+27. local development must still pass.
+28. Web production build must pass.
+29. API production build must pass.
+30. Native environment-supported validation must pass honestly.
+31. no client secret leakage may exist.
+32. no destructive production command regression may exist.
+33. no known critical/high-severity source-required blocker may remain.
+34. all required tests must use actual current repository counts/results.
+35. flaky required tests must be zero.
+36. Phase 12 must be declared CLOSED only if all required gates pass.
+
+
+================================================================
+ABSOLUTE RULE 1 — CLOSURE IS EVIDENCE-BASED
+================================================================
+
+Do not infer completion from previous prompt labels alone.
+
+Re-run/re-check critical gates.
+
+
+================================================================
+ABSOLUTE RULE 2 — NO AUTOMATIC CLOSED
+================================================================
+
+The final answer is one of:
+
+PHASE 12 — CLOSED
+
+or
+
+PHASE 12 — NOT CLOSED
+
+
+Nothing in between.
+
+
+================================================================
+ABSOLUTE RULE 3 — DEFERRED EXTERNAL MUST BE CLASSIFIED
+================================================================
+
+Every deferred item must be one of:
+
+ALLOWED DEFERRED — Phase 12 may close.
+
+BLOCKING DEFERRED — Phase 12 cannot close.
+
+NOT APPLICABLE.
+
+Do not leave ambiguous.
+
+
+================================================================
+ABSOLUTE RULE 4 — NO NEW PRODUCT SCOPE
+================================================================
+
+Fix closure blockers only.
+
+Do not redesign/refactor unrelated areas.
+
+
+================================================================
+ABSOLUTE RULE 5 — NO SECURITY GATE WAIVER
+================================================================
+
+Do not mark a failing:
+
+authorization
+RLS
+CSRF
+CORS
+secret leak
+backup/restore
+tenant isolation
+
+as "acceptable for now."
+
+
+================================================================
+ABSOLUTE RULE 6 — ENVIRONMENT LIMITATION IS NOT PASS
+================================================================
+
+Use:
+
+NOT EXECUTABLE IN CURRENT ENVIRONMENT
+
+when appropriate.
+
+Then determine from source whether that is:
+
+allowed deferred
+or blocker.
+
+
+================================================================
+ABSOLUTE RULE 7 — LIVE PRODUCTION CLAIMS REQUIRE LIVE EVIDENCE
+================================================================
+
+Do not claim:
+
+DNS verified
+TLS verified
+OAuth callback verified
+Supabase connectivity verified
+Push verified
+AASA verified
+assetlinks verified
+
+without actual test.
+
+
+================================================================
+ABSOLUTE RULE 8 — NO GIT MUTATION
+================================================================
+
+Do not:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd.
+
+
+================================================================
+PART A — RE-READ ALL PHASE-12 OUTPUTS
+================================================================
+
+1. Prompt 1 final summary.
+2. Prompt 2 final summary.
+3. Prompt 3 final summary.
+4. Prompt 4 final summary.
+5. Prompt 5 final summary.
+6. Prompt 6 final summary.
+7. Prompt 7 final summary.
+
+Extract every:
+
+blocker
+warning
+deferred external
+N/A
+environment limitation
+manual validation requirement.
+
+
+================================================================
+PART B — BUILD MASTER CLOSURE LEDGER
+================================================================
+
+For each requirement, classify:
+
+PASS
+N/A
+ALLOWED DEFERRED
+BLOCKER
+NOT EXECUTABLE — ALLOWED
+NOT EXECUTABLE — BLOCKER.
+
+
+================================================================
+PART C — RE-READ MASTER ARCHITECTURE
+================================================================
+
+Search production-related requirements again.
+
+Ensure no Master Architecture item was omitted from Prompts 1–7.
+
+
+================================================================
+PART D — REPOSITORY STATE AUDIT
+================================================================
+
+Inspect current worktree.
+
+Identify:
+
+intentional Phase-12 changes.
+pre-existing unrelated changes.
+generated artifacts.
+temporary files.
+test backups.
+secret files.
+debug artifacts.
+
+
+================================================================
+PART E — NO TEMP ARTIFACT LEAK
+================================================================
+
+Remove only Prompt-created disposable test artifacts if safe.
+
+Do NOT use `git clean`.
+
+Do NOT delete unrelated user work.
+
+
+================================================================
+PART F — SECRET FILE AUDIT
+================================================================
+
+Search for:
+
+.env.production actual values.
+private keys.
+service account JSON.
+APNs keys.
+Apple private keys.
+DB passwords.
+service role keys.
+JWT secrets.
+
+No real secrets committed/saved in source.
+
+
+================================================================
+PART G — CLIENT SECRET AUDIT
+================================================================
+
+Scan:
+
+apps/web source.
+Web build output.
+Native bundled assets/config.
+Capacitor config.
+manifest/plist/xml.
+source maps actual.
+
+Server-only secrets count:
+0.
+
+
+================================================================
+PART H — ENV CONTRACT
+================================================================
+
+Verify typed production environment contract from Prompts 1–6.
+
+No duplicate/conflicting variable names.
+
+
+================================================================
+PART I — ENV PUBLIC/PRIVATE SPLIT
+================================================================
+
+Every variable classified correctly.
+
+
+================================================================
+PART J — PRODUCTION FAIL-CLOSED
+================================================================
+
+Missing mandatory production config:
+safe failure.
+
+No local fallback.
+
+
+================================================================
+PART K — LOCAL MODE
+================================================================
+
+No production credentials required.
+
+
+================================================================
+PART L — TEST MODE
+================================================================
+
+No accidental production provider access.
+
+
+================================================================
+PART M — DATABASE FINAL AUDIT
+================================================================
+
+Verify:
+
+PostgreSQL target.
+Drizzle.
+runtime connection.
+migration connection.
+SSL.
+pooling.
+role privileges.
+RLS.
+tenant context.
+migrations.
+backup.
+restore.
+
+
+================================================================
+PART N — DATABASE RUNTIME VS MIGRATION
+================================================================
+
+Runtime must not use elevated migration/admin path improperly.
+
+
+================================================================
+PART O — POOLING
+================================================================
+
+Final production mode compatible with transaction-local context.
+
+
+================================================================
+PART P — TENANT CONTEXT
+================================================================
+
+Re-run:
+
+Tenant A.
+Tenant B.
+no context.
+wrong context.
+rollback.
+exception.
+pool reuse.
+concurrency.
+
+
+================================================================
+PART Q — RLS OWNER / BYPASS
+================================================================
+
+Ensure runtime test is meaningful.
+
+No hidden owner/BYPASSRLS invalidating defense-in-depth.
+
+
+================================================================
+PART R — FRESH DB
+================================================================
+
+Create clean isolated DB.
+
+Apply all migrations from zero.
+
+
+================================================================
+PART S — FRESH DB REPEAT
+================================================================
+
+Run again.
+
+
+================================================================
+PART T — UPGRADE DB
+================================================================
+
+Test actual supported prior/current migration path.
+
+
+================================================================
+PART U — MIGRATION DRIFT
+================================================================
+
+0 unintended.
+
+
+================================================================
+PART V — DATABASE BACKUP
+================================================================
+
+Create safe synthetic/current test backup.
+
+
+================================================================
+PART W — DATABASE RESTORE
+================================================================
+
+Restore to separate clean DB.
+
+
+================================================================
+PART X — POST-RESTORE TESTS
+================================================================
+
+Verify:
+
+RLS.
+tenant isolation.
+identity mapping actual.
+Grades.
+Attendance.
+Assignments.
+Assessments.
+Notifications.
+Support.
+Audit.
+Reports.
+file metadata.
+
+
+================================================================
+PART Y — STORAGE FINAL AUDIT
+================================================================
+
+Verify:
+
+provider abstraction.
+local provider.
+production provider.
+private bucket architecture.
+metadata canonicality.
+object keys.
+signed URLs.
+uploads.
+downloads.
+retention.
+cleanup.
+recovery.
+
+
+================================================================
+PART Z — STORAGE AUTHORIZATION
+================================================================
+
+Re-run:
+
+Student own.
+Student peer.
+Teacher Offering.
+cross-Offering.
+Tenant Admin.
+cross-Tenant.
+Platform Admin.
+
+
+================================================================
+PART AA — STORAGE SECRET
+================================================================
+
+Service-role:
+server-only.
+
+
+================================================================
+PART AB — SIGNED URL
+================================================================
+
+If actual:
+
+short-lived.
+after authorization.
+not persisted.
+not logged.
+not Push payload.
+
+
+================================================================
+PART AC — STORAGE PARTIAL FAILURE
+================================================================
+
+object success / DB fail.
+DB state / object fail.
+delete failure.
+missing object.
+
+
+================================================================
+PART AD — STORAGE RECOVERY
+================================================================
+
+Final classification:
+
+VERIFIED.
+ALLOWED DEFERRED.
+BLOCKER.
+
+
+================================================================
+PART AE — AUTH FINAL AUDIT
+================================================================
+
+Verify:
+
+AuthProvider abstraction.
+local.
+production.
+identity mapping.
+JWT/JWKS.
+Google actual.
+Apple actual.
+email/password actual.
+cookies.
+CSRF.
+OAuth callbacks.
+Native session.
+
+
+================================================================
+PART AF — AUTH SUBJECT
+================================================================
+
+Not app user ID assumption.
+
+
+================================================================
+PART AG — SAME-EMAIL TAKEOVER
+================================================================
+
+Blocked.
+
+
+================================================================
+PART AH — JWT
+================================================================
+
+Re-run:
+
+valid.
+expired.
+bad signature.
+wrong issuer.
+wrong audience actual.
+alg none.
+unknown kid.
+rotation actual.
+
+
+================================================================
+PART AI — SESSION
+================================================================
+
+Re-run:
+
+cold bootstrap.
+concurrent 401.
+refresh replay.
+logout during refresh.
+403.
+429.
+User A→B.
+
+
+================================================================
+PART AJ — TOKEN STORAGE
+================================================================
+
+No access/refresh token in:
+
+localStorage.
+sessionStorage.
+IndexedDB.
+Preferences.
+Filesystem.
+
+
+================================================================
+PART AK — COOKIE / CSRF
+================================================================
+
+Production attributes/config.
+
+No Native bypass.
+
+
+================================================================
+PART AL — OAUTH
+================================================================
+
+state.
+PKCE.
+nonce actual.
+callback replay.
+provider confusion.
+returnTo.
+
+
+================================================================
+PART AM — REALTIME FINAL AUDIT
+================================================================
+
+Determine final source-backed state.
+
+If N/A:
+confirm no accidental infrastructure.
+
+If actual:
+verify semantic invalidation.
+
+
+================================================================
+PART AN — REALTIME PRIVACY
+================================================================
+
+No full protected DTO trust.
+
+
+================================================================
+PART AO — REALTIME CONTEXT
+================================================================
+
+User/Tenant/persona/Year/Offering isolation.
+
+
+================================================================
+PART AP — REALTIME LIFECYCLE
+================================================================
+
+No listener duplication/reconnect storm.
+
+
+================================================================
+PART AQ — PUSH FINAL DECISION
+================================================================
+
+Re-read Phase 11 + Prompt 5 result.
+
+Final:
+
+SOURCE-BACKED
+or
+N/A.
+
+
+================================================================
+PART AR — PUSH N/A
+================================================================
+
+If N/A:
+no accidental Push infrastructure.
+
+
+================================================================
+PART AS — PUSH ACTUAL
+================================================================
+
+If actual:
+verify token registration, A→B, payload privacy, deep link, provider secret.
+
+
+================================================================
+PART AT — NOTIFICATION CANONICALITY
+================================================================
+
+DB Notification remains canonical.
+
+No duplicate delivery-domain truth.
+
+
+================================================================
+PART AU — DEPLOYMENT FINAL AUDIT
+================================================================
+
+Verify:
+
+Web host.
+API host.
+domains.
+TLS.
+proxy.
+CORS.
+CSP.
+cookies.
+health.
+shutdown.
+logging.
+deployment order.
+rollback.
+
+
+================================================================
+PART AV — HOST STATUS
+================================================================
+
+Classify actual vs deferred.
+
+No invented provider.
+
+
+================================================================
+PART AW — DNS
+================================================================
+
+Actual verification only.
+
+
+================================================================
+PART AX — TLS
+================================================================
+
+Actual verification only.
+
+
+================================================================
+PART AY — HTTPS
+================================================================
+
+No production HTTP fallback.
+
+
+================================================================
+PART AZ — TRUST PROXY
+================================================================
+
+Re-run spoof tests.
+
+
+================================================================
+PART BA — CORS
+================================================================
+
+Re-run:
+
+trusted.
+attacker.
+suffix.
+protocol.
+port.
+localhost production.
+
+
+================================================================
+PART BB — CSP
+================================================================
+
+Re-run source-backed policy.
+
+No broad wildcard added during Prompt 7.
+
+
+================================================================
+PART BC — COOKIES
+================================================================
+
+Secure.
+HttpOnly.
+SameSite.
+Domain.
+Path.
+
+
+================================================================
+PART BD — PRIVATE CACHE
+================================================================
+
+No public/shared caching of protected API/file/report response.
+
+
+================================================================
+PART BE — PWA
+================================================================
+
+Verify:
+
+manifest.
+service worker.
+private API exclusion.
+auth route exclusion.
+stale-shell behavior.
+nested route.
+
+
+================================================================
+PART BF — WELL-KNOWN
+================================================================
+
+AASA / assetlinks must not hit SPA fallback.
+
+
+================================================================
+PART BG — AASA
+================================================================
+
+If source-backed:
+actual IDs only.
+
+Hosted validation actual/deferred.
+
+
+================================================================
+PART BH — ASSETLINKS
+================================================================
+
+Actual package/fingerprint only.
+
+
+================================================================
+PART BI — NATIVE RELEASE CONFIG
+================================================================
+
+No:
+
+localhost.
+LAN IP.
+temporary preview.
+HTTP API.
+broad ATS.
+global cleartext.
+
+
+================================================================
+PART BJ — IOS
+================================================================
+
+Verify release configuration statically.
+
+Build only if environment supports.
+
+
+================================================================
+PART BK — ANDROID
+================================================================
+
+Same.
+
+
+================================================================
+PART BL — HEALTH
+================================================================
+
+Re-run:
+
+live.
+ready.
+DB down.
+optional provider outage.
+
+No secrets.
+
+
+================================================================
+PART BM — GRACEFUL SHUTDOWN
+================================================================
+
+Re-run representative termination.
+
+
+================================================================
+PART BN — LOGGING
+================================================================
+
+Re-run redaction checks.
+
+
+================================================================
+PART BO — DEBUG ROUTES
+================================================================
+
+Production exposure count:
+0.
+
+
+================================================================
+PART BP — MIGRATION DEPLOYMENT
+================================================================
+
+One controlled runner.
+
+No replica race.
+
+
+================================================================
+PART BQ — ROLLBACK
+================================================================
+
+Web.
+API.
+config.
+DB forward-fix.
+
+
+================================================================
+PART BR — SECURITY HARDENING FINAL AUDIT
+================================================================
+
+Re-run Prompt 7 critical controls.
+
+
+================================================================
+PART BS — RATE LIMITS
+================================================================
+
+Login.
+refresh.
+reset.
+upload.
+report.
+export.
+Support.
+Push token actual.
+
+
+================================================================
+PART BT — FORWARDED IP
+================================================================
+
+No trivial bypass.
+
+
+================================================================
+PART BU — BODY LIMITS
+================================================================
+
+JSON.
+multipart.
+file.
+
+
+================================================================
+PART BV — PAGINATION
+================================================================
+
+Bounded server-side.
+
+
+================================================================
+PART BW — EXPENSIVE ENDPOINTS
+================================================================
+
+No unbounded source-required blocker.
+
+
+================================================================
+PART BX — SQL INJECTION
+================================================================
+
+Dynamic filters/sorts safe.
+
+
+================================================================
+PART BY — IDOR
+================================================================
+
+Representative IDs cross-user/tenant blocked.
+
+
+================================================================
+PART BZ — XSS
+================================================================
+
+User content safe.
+
+
+================================================================
+PART CA — OPEN REDIRECT
+================================================================
+
+Blocked.
+
+
+================================================================
+PART CB — HOST HEADER
+================================================================
+
+No security URL generation.
+
+
+================================================================
+PART CC — PATH TRAVERSAL
+================================================================
+
+Blocked.
+
+
+================================================================
+PART CD — MASS ASSIGNMENT
+================================================================
+
+Blocked.
+
+
+================================================================
+PART CE — SSRF
+================================================================
+
+Actual/N/A.
+
+
+================================================================
+PART CF — CSV/XLSX INJECTION
+================================================================
+
+Final export safety.
+
+
+================================================================
+PART CG — LOAD CLOSURE
+================================================================
+
+Run bounded production-like representative load.
+
+Do not attack real production.
+
+
+================================================================
+PART CH — DB POOL LOAD
+================================================================
+
+No leak.
+
+Recovery after saturation.
+
+
+================================================================
+PART CI — TENANT ISOLATION UNDER LOAD
+================================================================
+
+Critical.
+
+
+================================================================
+PART CJ — REPORT LOAD
+================================================================
+
+Supported upper bound.
+
+
+================================================================
+PART CK — EXPORT LOAD
+================================================================
+
+Supported upper bound.
+
+
+================================================================
+PART CL — FILE LOAD
+================================================================
+
+Supported upload/download behavior.
+
+
+================================================================
+PART CM — AUTH LOAD
+================================================================
+
+Local/fake provider.
+
+
+================================================================
+PART CN — REALTIME LOAD
+================================================================
+
+Actual/N/A.
+
+
+================================================================
+PART CO — PUSH LOAD
+================================================================
+
+Fake provider actual/N/A.
+
+
+================================================================
+PART CP — MEMORY
+================================================================
+
+No obvious unbounded growth.
+
+
+================================================================
+PART CQ — CONNECTIONS
+================================================================
+
+Bounded.
+
+
+================================================================
+PART CR — OUTAGE CLOSURE
+================================================================
+
+Re-run synthetic/local failures:
+
+DB.
+Storage.
+Auth.
+Realtime actual.
+Push actual.
+
+
+================================================================
+PART CS — DB OUTAGE
+================================================================
+
+No false success.
+
+Readiness down.
+
+
+================================================================
+PART CT — STORAGE OUTAGE
+================================================================
+
+No false-ready file.
+
+
+================================================================
+PART CU — AUTH OUTAGE
+================================================================
+
+No fake login.
+
+
+================================================================
+PART CV — REALTIME OUTAGE
+================================================================
+
+API survives.
+
+
+================================================================
+PART CW — PUSH OUTAGE
+================================================================
+
+In-app Notification survives.
+
+
+================================================================
+PART CX — PROCESS RESTART
+================================================================
+
+Canonical state survives.
+
+
+================================================================
+PART CY — BACKUP / RESTORE CLOSURE
+================================================================
+
+No closure if source requires recovery and restore is not verified.
+
+
+================================================================
+PART CZ — DISASTER RECOVERY LEDGER
+================================================================
+
+Classify:
+
+DB.
+Storage.
+API bad deploy.
+Web bad deploy.
+credential leak.
+DNS.
+TLS.
+Auth provider.
+Realtime.
+Push.
+
+
+================================================================
+PART DA — SECRET ROTATION CLOSURE
+================================================================
+
+Verify procedures exist and no code edit required for normal rotation.
+
+
+================================================================
+PART DB — ROTATION CATEGORIES
+================================================================
+
+DB.
+Storage.
+Auth service.
+JWT actual.
+Google.
+Apple.
+APNs actual.
+FCM actual.
+deployment token actual.
+
+
+================================================================
+PART DC — RTO / RPO
+================================================================
+
+If source undefined:
+explicitly UNDEFINED.
+
+Do not invent.
+
+
+================================================================
+PART DD — RUNBOOKS
+================================================================
+
+Required minimal ops docs present.
+
+
+================================================================
+PART DE — COST / RETENTION
+================================================================
+
+Review Prompt-7 findings.
+
+No unresolved unbounded production-cost path.
+
+
+================================================================
+PART DF — CLEANUP
+================================================================
+
+Temp exports.
+local temp.
+auth transactions.
+sessions.
+orphan storage.
+device tokens actual.
+
+
+================================================================
+PART DG — DESTRUCTIVE SAFETY
+================================================================
+
+Re-run production guards.
+
+
+================================================================
+PART DH — PACKAGE SECURITY
+================================================================
+
+Re-run current dependency audit mechanism.
+
+Triage actual current results.
+
+
+================================================================
+PART DI — CRITICAL VULNERABILITIES
+================================================================
+
+Source-reachable critical unresolved:
+0 required.
+
+
+================================================================
+PART DJ — HIGH VULNERABILITIES
+================================================================
+
+Classify actual.
+
+Any source-required blocking high severity prevents closure.
+
+
+================================================================
+PART DK — NO FORCE UPGRADE
+================================================================
+
+Do not broadly upgrade unrelated stack.
+
+
+================================================================
+PART DL — FULL AUTHORIZATION MATRIX
+================================================================
+
+Run the complete representative matrix:
+
+STUDENT:
+own profile.
+own grades.
+own attendance.
+own submissions.
+own reports.
+own files.
+own notifications.
+
+STUDENT PEER:
+peer profile private fields.
+peer grades.
+peer attendance.
+peer submissions.
+peer files.
+peer reports.
+peer Support data.
+
+Blocked according to source.
+
+
+================================================================
+PART DM — TEACHER MATRIX
+================================================================
+
+Teacher:
+managed Offering allowed.
+
+Cross-Offering:
+blocked.
+
+
+================================================================
+PART DN — TENANT ADMIN MATRIX
+================================================================
+
+Own Tenant allowed according to exact policy.
+
+Cross-Tenant:
+blocked.
+
+
+================================================================
+PART DO — PLATFORM ADMIN MATRIX
+================================================================
+
+Global operational actions allowed.
+
+Tenant academic access:
+NOT implicit.
+
+
+================================================================
+PART DP — PERSONA DOWNGRADE
+================================================================
+
+Admin/Teacher → Student.
+
+No stale privileged response/cache/listener.
+
+
+================================================================
+PART DQ — USER A→B
+================================================================
+
+Full integrated:
+
+auth.
+queries.
+files.
+reports.
+notifications.
+Support.
+realtime.
+Push.
+route.
+toasts.
+
+
+================================================================
+PART DR — TENANT A→B
+================================================================
+
+Same.
+
+
+================================================================
+PART DS — ACADEMIC YEAR
+================================================================
+
+Historical/current separation.
+
+
+================================================================
+PART DT — OFFERING
+================================================================
+
+Cross-Offering separation.
+
+
+================================================================
+PART DU — FULL RLS MATRIX
+================================================================
+
+Run with representative runtime role/context:
+
+correct tenant.
+wrong tenant.
+no context.
+rollback.
+exception.
+pool reuse.
+concurrency.
+
+No owner bypass invalidating result.
+
+
+================================================================
+PART DV — DOMAIN REGRESSION — PHASE 4
+================================================================
+
+Academic lifecycle/calendar.
+
+
+================================================================
+PART DW — DOMAIN REGRESSION — PHASE 5
+================================================================
+
+Assignments V2 + files/storage.
+
+
+================================================================
+PART DX — DOMAIN REGRESSION — PHASE 6
+================================================================
+
+Assessments V2 + Question Bank.
+
+
+================================================================
+PART DY — ASSESSMENT PRIVACY
+================================================================
+
+Answer key.
+release.
+Attempt ownership.
+timer canonicality.
+
+
+================================================================
+PART DZ — DOMAIN REGRESSION — PHASE 7
+================================================================
+
+Weighted Gradebook.
+
+
+================================================================
+PART EA — GRADE PRIVACY
+================================================================
+
+current.
+finalized.
+released.
+zero vs missing.
+
+
+================================================================
+PART EB — DOMAIN REGRESSION — PHASE 8
+================================================================
+
+Attendance.
+Notifications.
+Support.
+
+
+================================================================
+PART EC — ATTENDANCE SEMANTICS
+================================================================
+
+missing != absent unless canonical source.
+
+
+================================================================
+PART ED — SUPPORT PRIVACY
+================================================================
+
+requester/internal separation.
+
+
+================================================================
+PART EE — DOMAIN REGRESSION — PHASE 9
+================================================================
+
+Reports/Exports.
+
+
+================================================================
+PART EF — REPORT AUTHORIZATION
+================================================================
+
+Filter != authorization.
+
+
+================================================================
+PART EG — EXPORT AUTHORIZATION
+================================================================
+
+Format/file != elevation.
+
+
+================================================================
+PART EH — DOMAIN REGRESSION — PHASE 10
+================================================================
+
+Localization.
+RTL.
+responsive.
+accessibility.
+loading/error states.
+
+
+================================================================
+PART EI — DOMAIN REGRESSION — PHASE 11
+================================================================
+
+Capacitor.
+auth.
+deep links.
+files.
+lifecycle.
+network.
+push decision.
+accessibility.
+Native hardening.
+
+
+================================================================
+PART EJ — PHASE-12 PROMPT 2 REGRESSION
+================================================================
+
+DB.
+
+
+================================================================
+PART EK — PROMPT 3
+================================================================
+
+Storage.
+
+
+================================================================
+PART EL — PROMPT 4
+================================================================
+
+Auth.
+
+
+================================================================
+PART EM — PROMPT 5
+================================================================
+
+Realtime/Notifications/Push.
+
+
+================================================================
+PART EN — PROMPT 6
+================================================================
+
+Deployment.
+
+
+================================================================
+PART EO — PROMPT 7
+================================================================
+
+Operations hardening.
+
+
+================================================================
+PART EP — FULL TEST SUITE
+================================================================
+
+Run canonical full repository suite.
+
+Use ACTUAL current counts.
+
+No historical count substitution.
+
+
+================================================================
+PART EQ — FOCUSED SECURITY SUITE
+================================================================
+
+Run actual.
+
+
+================================================================
+PART ER — DATABASE SUITE
+================================================================
+
+Run actual.
+
+
+================================================================
+PART ES — AUTH SUITE
+================================================================
+
+Run actual.
+
+
+================================================================
+PART ET — STORAGE SUITE
+================================================================
+
+Run actual.
+
+
+================================================================
+PART EU — REALTIME/PUSH SUITE
+================================================================
+
+Actual/N/A.
+
+
+================================================================
+PART EV — WEB/PWA SUITE
+================================================================
+
+Run actual.
+
+
+================================================================
+PART EW — NATIVE SUITE
+================================================================
+
+Run environment-supported/static tests.
+
+
+================================================================
+PART EX — TYPECHECK
+================================================================
+
+Full workspace.
+
+
+================================================================
+PART EY — LINT
+================================================================
+
+Full workspace.
+
+
+================================================================
+PART EZ — WEB PRODUCTION BUILD
+================================================================
+
+PASS required.
+
+
+================================================================
+PART FA — API BUILD
+================================================================
+
+PASS required.
+
+
+================================================================
+PART FB — SHARED BUILD
+================================================================
+
+PASS/N/A.
+
+
+================================================================
+PART FC — OPENAPI
+================================================================
+
+Verify no drift/source issues.
+
+
+================================================================
+PART FD — DB CHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART FE — DB GENERATE
+================================================================
+
+CLEAN.
+
+
+================================================================
+PART FF — FRESH INSTALL
+================================================================
+
+From lockfile with current package manager.
+
+No relying on stale node_modules.
+
+
+================================================================
+PART FG — FRESH INSTALL BUILD
+================================================================
+
+Run:
+
+typecheck.
+lint.
+tests source-backed.
+builds.
+
+
+================================================================
+PART FH — PRODUCTION-LIKE START
+================================================================
+
+Safe local/isolated production-like configuration.
+
+Verify:
+
+env.
+migration.
+API.
+Web.
+health.
+
+
+================================================================
+PART FI — PRODUCTION-LIKE WEB/API INTEGRATION
+================================================================
+
+Web→API.
+cookie.
+CSRF.
+CORS.
+auth.
+representative domain.
+
+
+================================================================
+PART FJ — PRODUCTION-LIKE SECRET SCAN
+================================================================
+
+Again after build.
+
+
+================================================================
+PART FK — PRODUCTION-LIKE RESTART
+================================================================
+
+State remains.
+
+
+================================================================
+PART FL — PRODUCTION-LIKE ROLLBACK DRILL
+================================================================
+
+Prompt-7 actual/source-backed.
+
+
+================================================================
+PART FM — REDEPLOY SAME VERSION
+================================================================
+
+No destructive side effects.
+
+
+================================================================
+PART FN — EXTERNAL DEPENDENCY LEDGER
+================================================================
+
+Create final concise ledger of every external item:
+
+Production DB project/connectivity.
+Storage bucket/provider.
+Auth provider.
+Google.
+Apple.
+Realtime.
+Push.
+Web host.
+API host.
+DNS.
+TLS.
+AASA.
+assetlinks.
+physical Native verification.
+production signing.
+provider backups.
+PITR.
+alerting actual.
+
+
+================================================================
+PART FO — EXTERNAL ITEM CLASSIFICATION
+================================================================
+
+For each:
+
+VERIFIED
+ALLOWED DEFERRED TO PHASE 13 / RELEASE
+NOT APPLICABLE
+BLOCKING PHASE 12.
+
+
+================================================================
+PART FP — NO AMBIGUOUS EXTERNAL STATUS
+================================================================
+
+Do not write:
+
+"probably configured"
+"should work"
+"likely okay."
+
+Use exact classification.
+
+
+================================================================
+PART FQ — LIVE DEPLOYMENT DISTINCTION
+================================================================
+
+If repository is ready but live infrastructure is not provisioned:
+
+state clearly.
+
+Do not call deployment live.
+
+
+================================================================
+PART FR — MANUAL DEVICE VALIDATION
+================================================================
+
+If actual iOS/Android physical-device tests remain:
+classify source requirement.
+
+Likely release-phase/manual gate unless Master Architecture says Phase 12 requires it.
+
+Do not fake.
+
+
+================================================================
+PART FS — IOS BUILD ENVIRONMENT
+================================================================
+
+If no macOS/Xcode:
+
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+Do not call FAIL solely for Linux/Replit limitation unless source requires immediate build.
+
+
+================================================================
+PART FT — ANDROID ENVIRONMENT
+================================================================
+
+Actual toolchain status.
+
+
+================================================================
+PART FU — SIGNING
+================================================================
+
+Production signing is still not performed unless source specifically required Phase 12.
+
+No signing keys in repo.
+
+
+================================================================
+PART FV — STORE
+================================================================
+
+No store submission.
+
+
+================================================================
+PART FW — VERSIONING
+================================================================
+
+Do not start Phase 13 release version bump unless needed to fix closure blocker.
+
+Release versioning belongs next phase.
+
+
+================================================================
+PART FX — CLOSURE BLOCKER SWEEP
+================================================================
+
+Search all Prompt-1–7 outputs/docs for:
+
+TODO
+FIXME
+BLOCKER
+NOT READY
+NOT COMPLETE
+DEFERRED
+MANUAL
+UNKNOWN
+TEMP
+WORKAROUND
+
+Classify each.
+
+Do not treat unrelated historical TODO automatically as Phase-12 blocker.
+
+
+================================================================
+PART FY — SOURCE CODE TODO SWEEP
+================================================================
+
+Only relevant production infrastructure/security TODOs.
+
+
+================================================================
+PART FZ — MOCK/FALLBACK SWEEP
+================================================================
+
+Search production paths for:
+
+mock provider.
+fake provider.
+local provider fallback.
+test-only bypass.
+hardcoded localhost.
+preview URL.
+debug auth.
+insecure TLS.
+wildcard CORS.
+
+
+================================================================
+PART GA — ENVIRONMENT CONDITIONAL SWEEP
+================================================================
+
+Production mode must not accidentally select dev behavior.
+
+
+================================================================
+PART GB — SECURITY BYPASS SWEEP
+================================================================
+
+Search for:
+
+skipAuth
+disableCsrf
+allowAll
+bypassRls
+serviceRole client
+trustProxy true
+rejectUnauthorized false
+cleartext
+NSAllowsArbitraryLoads
+wildcard origin.
+
+
+================================================================
+PART GC — CLIENT TOKEN STORAGE SWEEP
+================================================================
+
+Search:
+
+localStorage
+sessionStorage
+IndexedDB
+Preferences
+Filesystem
+
+for auth token persistence.
+
+
+================================================================
+PART GD — PRIVATE DATA CACHE SWEEP
+================================================================
+
+PWA/service worker/browser storage.
+
+
+================================================================
+PART GE — SIGNED URL SWEEP
+================================================================
+
+No permanent storage/log.
+
+
+================================================================
+PART GF — DEVICE TOKEN SWEEP
+================================================================
+
+No logs/client authority actual.
+
+
+================================================================
+PART GG — DATABASE CREDENTIAL SWEEP
+================================================================
+
+No migration URL in runtime/client.
+
+
+================================================================
+PART GH — DESTRUCTIVE SCRIPT SWEEP
+================================================================
+
+Reset/drop/purge commands.
+
+
+================================================================
+PART GI — UNBOUNDED QUERY SWEEP
+================================================================
+
+Lists/reports/exports.
+
+
+================================================================
+PART GJ — EXTERNAL PROVIDER CALL IN TRANSACTION SWEEP
+================================================================
+
+No critical issues.
+
+
+================================================================
+PART GK — LISTENER SWEEP
+================================================================
+
+No duplicate realtime/native lifecycle listeners.
+
+
+================================================================
+PART GL — AUTH REFRESH SWEEP
+================================================================
+
+No multiple competing refresh systems.
+
+
+================================================================
+PART GM — ROUTER / DEEP-LINK SWEEP
+================================================================
+
+One canonical secure parser.
+
+
+================================================================
+PART GN — PROVIDER-SPECIFIC DOMAIN COUPLING SWEEP
+================================================================
+
+Domain code should not become tightly coupled to Supabase implementation unnecessarily.
+
+
+================================================================
+PART GO — DEPENDENCY AUDIT
+================================================================
+
+Inventory Phase-12 dependency deltas.
+
+Every new runtime dependency must have a current source-backed reason.
+
+
+================================================================
+PART GP — REMOVE UNUSED PHASE-12 DEPENDENCY
+================================================================
+
+Only if obviously unused and removal safe.
+
+Do not churn lockfile unnecessarily.
+
+
+================================================================
+PART GQ — MIGRATION AUDIT
+================================================================
+
+Inventory actual new Phase-12 migrations.
+
+Every one source-backed.
+
+
+================================================================
+PART GR — MIGRATION HISTORY
+================================================================
+
+No historical migration rewriting.
+
+
+================================================================
+PART GS — BUILD ARTIFACT AUDIT
+================================================================
+
+No accidental secrets/backups/temp DB dumps.
+
+
+================================================================
+PART GT — DOCS CONSISTENCY
+================================================================
+
+Production readiness docs must reflect actual implementation.
+
+No stale references to provider decisions superseded by later prompts.
+
+
+================================================================
+PART GU — CODE/DOC CONFLICT
+================================================================
+
+Code wins only if it satisfies source.
+
+Otherwise fix docs/code to source-backed truth.
+
+
+================================================================
+PART GV — EXTERNAL DOC CLAIMS
+================================================================
+
+Do not claim external provider state without verification.
+
+
+================================================================
+PART GW — REPEATABILITY — CORE
+================================================================
+
+Repeat critical security/closure checks twice.
+
+
+================================================================
+PART GX — REPEATABILITY — AUTH
+================================================================
+
+User A→B.
+same-email takeover.
+JWT failure.
+CSRF.
+
+
+================================================================
+PART GY — REPEATABILITY — RLS
+================================================================
+
+Tenant A→B.
+no-context.
+pool reuse.
+
+
+================================================================
+PART GZ — REPEATABILITY — FILES
+================================================================
+
+peer.
+cross-Tenant.
+partial failure.
+
+
+================================================================
+PART HA — REPEATABILITY — DEPLOYMENT
+================================================================
+
+env validation.
+CORS.
+CSP.
+health.
+shutdown.
+
+
+================================================================
+PART HB — REPEATABILITY — RESTORE
+================================================================
+
+Backup/restore twice where practical.
+
+
+================================================================
+PART HC — REPEATABILITY — LOAD
+================================================================
+
+Supported representative load twice.
+
+No severe nondeterministic failures.
+
+
+================================================================
+PART HD — FLAKY TEST POLICY
+================================================================
+
+Required flaky test count must be:
+
+0.
+
+Do not hide flaky required tests by rerunning until green.
+
+
+================================================================
+PART HE — QUARANTINE
+================================================================
+
+Do not quarantine/skip required Phase-12 test just to close.
+
+If truly environment-only:
+classify explicitly.
+
+
+================================================================
+PART HF — SKIPPED TESTS
+================================================================
+
+Review each relevant skip.
+
+No security-critical skip without justified external/environment classification.
+
+
+================================================================
+PART HG — KNOWN WARNINGS
+================================================================
+
+Classify build/runtime warnings.
+
+Security/infrastructure warnings may block if meaningful.
+
+
+================================================================
+PART HH — DEPRECATIONS
+================================================================
+
+Do not refactor all deprecations.
+
+Block only if production correctness/security risk.
+
+
+================================================================
+PART HI — FINAL SEVERITY CLASSIFICATION
+================================================================
+
+Every unresolved item:
+
+CRITICAL
+HIGH
+MEDIUM
+LOW
+INFO
+
+based on actual impact.
+
+
+================================================================
+PART HJ — CLOSURE RULE
+================================================================
+
+Phase 12 cannot close with unresolved source-required:
+
+CRITICAL
+or
+HIGH
+
+production/security/data-integrity blockers.
+
+
+================================================================
+PART HK — MEDIUM/LOW
+================================================================
+
+May be allowed only if:
+
+not violating Master Architecture.
+not breaking required functionality/security.
+documented for Phase 13/future.
+
+Do not use severity to waive explicit acceptance gate.
+
+
+================================================================
+PART HL — PHASE-13 HANDOFF
+================================================================
+
+Prepare concise handoff only if Phase 12 CLOSED.
+
+Include:
+
+current production topology.
+allowed deferred external release items.
+manual validation gates.
+release blockers currently zero.
+Native environment limitations.
+actual provider provisioning statuses.
+
+
+================================================================
+PART HM — NO PHASE-13 IMPLEMENTATION
+================================================================
+
+Do not:
+
+version bump.
+store submit.
+release sign.
+production publish.
+final marketing metadata.
+release notes.
+
+unless needed solely for Phase-12 closure and source says so.
+
+
+================================================================
+PART HN — GIT BOUNDARY
+================================================================
+
+DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+No exceptions.
+
+
+================================================================
+PART HO — FAILURE POLICY
+================================================================
+
+Do NOT get Phase 12 CLOSED by:
+
+1. trusting previous prompt labels without rerunning gates.
+2. converting DEFERRED-EXTERNAL to PASS.
+3. hiding unknown provider status.
+4. disabling failing tests.
+5. skipping security tests.
+6. loosening RLS.
+7. loosening authorization.
+8. wildcard CORS.
+9. broad CSP.
+10. disabling CSRF.
+11. publicizing private storage.
+12. using service-role in client.
+13. persisting access token.
+14. allowing insecure TLS.
+15. using local providers in production.
+16. ignoring migration race.
+17. ignoring backup restore failure.
+18. ignoring storage recovery requirement.
+19. claiming PITR without evidence.
+20. claiming real Push without device/provider test.
+21. claiming AASA/assetlinks live without hosted verification.
+22. fabricating DNS/TLS.
+23. fabricating test counts.
+24. accepting tenant leak under load.
+25. accepting Platform Admin academic bypass.
+26. ignoring stale User A data after User B login.
+27. ignoring old Native client compatibility.
+28. deleting user data to make tests pass.
+29. adding random infrastructure.
+30. committing/pushing.
+
+
+================================================================
+PART HP — PHASE-12 CLOSURE BLOCKERS
+================================================================
+
+Phase 12 is NOT CLOSED if any source-required gate has:
+
+1. client secret leak.
+2. access/refresh token persistent storage.
+3. DB/RLS tenant leak.
+4. Student peer data leak.
+5. Teacher cross-Offering leak.
+6. cross-Tenant leak.
+7. Platform Admin implicit academic access.
+8. unreleased Grade leak.
+9. Assessment answer-key leak.
+10. Support internal-note leak.
+11. private-file authorization bypass.
+12. public protected storage.
+13. signed URL persistence/log leak.
+14. same-email account takeover.
+15. invalid JWT acceptance.
+16. CSRF bypass.
+17. unsafe CORS.
+18. production local-provider fallback.
+19. insecure TLS fallback.
+20. migration race.
+21. backup restore failure.
+22. production destructive-command safety failure.
+23. false-ready file metadata.
+24. auth fail-open behavior.
+25. required realtime/push privacy failure.
+26. production release Native dev URL.
+27. broad release ATS/global cleartext.
+28. unbounded critical report/export/upload path.
+29. DB pool/tenant-context leak under load.
+30. unresolved critical runtime dependency vulnerability.
+31. production topology contradiction.
+32. source-required live external infrastructure not verified where deferral is forbidden.
+33. failing required typecheck/build/test.
+34. flaky required security/infrastructure test.
+35. any Prompt-1–7 explicit blocker still unresolved.
+
+
+================================================================
+PART HQ — PHASE-12 ALLOWED EXTERNAL DEFERRED EXAMPLES
+================================================================
+
+ONLY if Master Architecture permits release-phase completion, examples may include:
+
+- final production DNS cutover.
+- final hosted AASA verification.
+- final hosted assetlinks verification.
+- real Apple/Google callback console verification.
+- physical iOS device Push receipt.
+- iOS Xcode archive on macOS.
+- Android production signing.
+- App Store / Play Store submission.
+- production provider credentials not yet provisioned when repository integration is complete.
+
+But DO NOT assume these are allowed.
+
+Check source.
+
+
+================================================================
+PART HR — PHASE-12 FINAL QUALITY GATES
+================================================================
+
+The following must be explicitly classified:
+
+1. Master Architecture Phase-12 parity.
+2. Prompt 1 parity.
+3. Prompt 2 DB.
+4. Prompt 3 Storage.
+5. Prompt 4 Auth.
+6. Prompt 5 Realtime/Notifications/Push.
+7. Prompt 6 Deployment.
+8. Prompt 7 Security/Ops.
+9. Production env.
+10. secrets.
+11. DB fresh.
+12. DB upgrade.
+13. DB restore.
+14. RLS.
+15. authorization.
+16. Storage.
+17. Auth/JWT/OAuth.
+18. Realtime.
+19. Notifications.
+20. Push actual/N/A.
+21. CORS.
+22. CSP.
+23. cookies.
+24. CSRF.
+25. trusted proxy.
+26. PWA.
+27. Native release config.
+28. AASA.
+29. assetlinks.
+30. health.
+31. shutdown.
+32. logging.
+33. rate limiting.
+34. load.
+35. provider failure.
+36. disaster recovery.
+37. secret rotation.
+38. rollback.
+39. cost/retention.
+40. destructive safety.
+41. dependency security.
+42. Web build.
+43. API build.
+44. full tests.
+45. repeatability.
+46. external ledger.
+47. blockers = 0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+MASTER ARCHITECTURE
+[ ] Phase-12 production requirements re-read
+[ ] no omitted source requirement
+[ ] no invented requirement used as blocker
+[ ] no source-required blocker waived
+
+PROMPTS 1–7
+[ ] Prompt 1 audited
+[ ] Prompt 2 audited
+[ ] Prompt 3 audited
+[ ] Prompt 4 audited
+[ ] Prompt 5 audited
+[ ] Prompt 6 audited
+[ ] Prompt 7 audited
+[ ] every blocker rechecked
+[ ] every deferred item classified
+
+REPOSITORY
+[ ] intentional Phase-12 changes known
+[ ] temp artifacts cleaned safely
+[ ] unrelated work preserved
+[ ] no secret file
+[ ] no backup artifact
+[ ] no production credential in source
+
+ENV
+[ ] development
+[ ] test
+[ ] production
+[ ] production fails closed
+[ ] no local provider fallback
+[ ] public/private variables separated
+[ ] no env dump
+
+DATABASE
+[ ] production target
+[ ] runtime connection
+[ ] migration connection
+[ ] TLS
+[ ] pooling
+[ ] runtime role
+[ ] migration role
+[ ] transaction-local context
+[ ] no context leak
+[ ] RLS
+[ ] fresh migration
+[ ] fresh migration x2
+[ ] supported upgrade
+[ ] db:check
+[ ] db:generate clean
+[ ] no schema drift
+
+DATABASE RESTORE
+[ ] backup generated
+[ ] restore isolated
+[ ] latest schema
+[ ] RLS
+[ ] auth identity
+[ ] Grades
+[ ] Attendance
+[ ] Assignments
+[ ] Assessments
+[ ] Notifications
+[ ] Support
+[ ] Audit
+[ ] Reports
+[ ] file metadata
+[ ] current API after restore
+
+STORAGE
+[ ] provider-neutral
+[ ] local dev
+[ ] production private provider
+[ ] DB metadata canonical
+[ ] object key not authority
+[ ] filename safe
+[ ] upload
+[ ] download
+[ ] delete
+[ ] partial failure
+[ ] Student peer blocked
+[ ] cross-Tenant blocked
+[ ] Platform Admin boundary
+[ ] signed URLs safe actual/N/A
+[ ] retention
+[ ] orphan cleanup
+[ ] recovery classified
+
+AUTH
+[ ] provider abstraction
+[ ] local
+[ ] production
+[ ] app user != provider subject
+[ ] identity mapping
+[ ] same-email takeover blocked
+[ ] Google actual/N/A
+[ ] Apple actual/N/A
+[ ] email/password actual/N/A
+[ ] JWT
+[ ] JWKS
+[ ] issuer
+[ ] audience actual
+[ ] session
+[ ] access token memory-only
+[ ] refresh HttpOnly
+[ ] CSRF
+[ ] OAuth replay blocked
+[ ] returnTo
+[ ] User A→B
+[ ] no persistent tokens
+
+REALTIME
+[ ] source-backed/N/A
+[ ] semantic invalidation
+[ ] no protected DTO trust
+[ ] bounded invalidation
+[ ] context isolation
+[ ] no listener leak
+[ ] reconnect safe
+[ ] outage safe
+
+NOTIFICATIONS
+[ ] canonical DB domain
+[ ] read/unread
+[ ] audience
+[ ] no duplicate rows
+[ ] route reauthorization
+[ ] Grade privacy
+[ ] answer-key privacy
+[ ] Support privacy
+[ ] no signed file URL
+
+PUSH
+[ ] source-backed/N/A
+[ ] if N/A: no accidental infra
+OR
+[ ] token auth
+[ ] token rotation
+[ ] User A→B
+[ ] privacy-minimal payload
+[ ] no answer key
+[ ] no signed URL
+[ ] no auth token
+[ ] cold/warm/background tap
+[ ] current authorization
+[ ] provider status honest
+
+DEPLOYMENT
+[ ] topology
+[ ] Web host actual/deferred
+[ ] API host actual/deferred
+[ ] canonical origins
+[ ] fail-closed production config
+[ ] controlled migration
+[ ] deploy order
+[ ] rollback
+[ ] no live claim without evidence
+
+DNS
+[ ] actual/deferred classified
+[ ] no fake propagation
+
+TLS
+[ ] actual/deferred classified
+[ ] no HTTP downgrade
+[ ] no self-signed production
+
+TRUST PROXY
+[ ] actual topology
+[ ] spoof blocked
+[ ] secure-cookie behavior
+[ ] rate-limit IP safe
+
+CORS
+[ ] exact
+[ ] credentials safe
+[ ] no wildcard
+[ ] localhost dev-only
+[ ] attacker suffix blocked
+
+CSP
+[ ] restrictive
+[ ] API
+[ ] Storage actual
+[ ] Realtime actual
+[ ] no broad wildcard
+[ ] unsafe-eval exact/none
+[ ] frame protection
+
+COOKIES
+[ ] Secure
+[ ] HttpOnly
+[ ] SameSite
+[ ] Domain
+[ ] Path
+[ ] logout
+[ ] proxy-aware
+
+CSRF
+[ ] state-changing API
+[ ] Native no bypass
+[ ] OAuth no broad bypass
+
+PWA
+[ ] manifest
+[ ] service worker
+[ ] auth not cached
+[ ] private API not cached
+[ ] hashed assets
+[ ] nested routes
+[ ] stale update safe
+
+AASA
+[ ] source-backed/N/A
+[ ] app-side config
+[ ] real Team ID only
+[ ] Bundle ID
+[ ] hosted actual/deferred
+[ ] no SPA fallback
+[ ] no fake PASS
+
+ASSETLINKS
+[ ] source-backed/N/A
+[ ] package
+[ ] real release fingerprint only
+[ ] app-side config
+[ ] hosted actual/deferred
+[ ] no SPA fallback
+[ ] no fake PASS
+
+NATIVE
+[ ] production API config
+[ ] no dev URL
+[ ] HTTPS
+[ ] auth
+[ ] deep links
+[ ] files
+[ ] lifecycle
+[ ] network
+[ ] Arabic/RTL
+[ ] accessibility
+
+IOS
+[ ] no broad ATS
+[ ] associated domain actual/N/A
+[ ] Push entitlement actual/N/A
+[ ] Xcode build actual/env-limited
+[ ] no signing key in repo
+
+ANDROID
+[ ] no global cleartext
+[ ] App Links actual/N/A
+[ ] Push permission actual/N/A
+[ ] build actual/env-limited
+[ ] no signing key in repo
+
+HEALTH
+[ ] liveness
+[ ] readiness
+[ ] DB down
+[ ] optional providers
+[ ] no secrets
+[ ] cheap probes
+
+SHUTDOWN
+[ ] SIGTERM
+[ ] SIGINT
+[ ] HTTP drain
+[ ] DB close
+[ ] realtime close actual
+[ ] bounded timeout
+[ ] no duplicate shutdown
+
+LOGGING
+[ ] structured/current
+[ ] request ID actual
+[ ] Authorization redacted
+[ ] Cookie redacted
+[ ] DB URL redacted
+[ ] OAuth code redacted
+[ ] PKCE redacted
+[ ] signed URL redacted
+[ ] Push token redacted
+[ ] private content minimized
+
+RATE LIMITING
+[ ] login
+[ ] refresh
+[ ] reset
+[ ] verification
+[ ] uploads
+[ ] reports
+[ ] exports
+[ ] Support
+[ ] Push token actual
+[ ] proxy-safe
+[ ] no critical bypass
+
+LOAD
+[ ] DB pool
+[ ] report
+[ ] export
+[ ] upload
+[ ] download
+[ ] auth local/fake
+[ ] realtime actual
+[ ] Push fake actual
+[ ] no tenant leak
+[ ] no connection leak
+[ ] no memory leak
+
+FAILURE
+[ ] DB outage
+[ ] Storage outage
+[ ] Auth outage
+[ ] Realtime outage actual
+[ ] Push outage actual
+[ ] process restart
+[ ] DNS failure
+[ ] TLS failure
+[ ] safe degradation
+[ ] no authorization fail-open
+
+BACKUP
+[ ] actual strategy
+[ ] production provider status honest
+[ ] no backup secret leak
+
+RESTORE
+[ ] verified
+[ ] repeatable
+[ ] RLS
+[ ] domain integrity
+[ ] current API works
+
+DISASTER RECOVERY
+[ ] DB
+[ ] Storage
+[ ] API
+[ ] Web
+[ ] auth secret
+[ ] service-role secret
+[ ] DNS/TLS
+[ ] Realtime
+[ ] Push
+[ ] limitations documented
+
+RTO/RPO
+[ ] source-defined or explicitly undefined
+[ ] no invented SLA
+
+SECRET ROTATION
+[ ] DB
+[ ] Storage
+[ ] Auth
+[ ] JWT actual
+[ ] Google actual
+[ ] Apple actual
+[ ] APNs actual
+[ ] FCM actual
+[ ] normal rotation no code change
+
+ROLLBACK
+[ ] Web
+[ ] API
+[ ] config
+[ ] DB forward-fix
+[ ] no destructive automatic down migration
+
+COST
+[ ] DB
+[ ] Storage
+[ ] reports
+[ ] exports
+[ ] polling
+[ ] realtime
+[ ] Push
+[ ] email
+[ ] no unbounded blocker
+
+RETENTION
+[ ] Audit
+[ ] Notifications
+[ ] Support
+[ ] academic files
+[ ] exports
+[ ] sessions
+[ ] OAuth state
+[ ] Push tokens actual
+[ ] logs
+[ ] no invented legal retention
+
+CLEANUP
+[ ] temp files
+[ ] exports
+[ ] auth transactions
+[ ] sessions
+[ ] orphan storage
+[ ] Push tokens actual
+[ ] no blind destructive sweep
+
+DESTRUCTIVE SAFETY
+[ ] DB reset guard
+[ ] storage purge guard
+[ ] production env guard
+[ ] no startup wipe
+[ ] no raw bucket wipe
+[ ] no generic production DATABASE_URL reset
+
+DEPENDENCY SECURITY
+[ ] audit run
+[ ] findings triaged
+[ ] critical runtime unresolved 0
+[ ] high blocking unresolved 0
+[ ] no force-major auto-fix
+
+AUTHORIZATION — STUDENT
+[ ] own Grade
+[ ] own Attendance
+[ ] own Submission
+[ ] own Files
+[ ] own Reports
+[ ] own Notifications
+
+AUTHORIZATION — PEER
+[ ] peer Grade blocked
+[ ] peer Attendance blocked
+[ ] peer Submission blocked
+[ ] peer File blocked
+[ ] peer Report blocked
+[ ] peer Support blocked
+
+AUTHORIZATION — TEACHER
+[ ] managed Offering allowed
+[ ] cross-Offering blocked
+
+AUTHORIZATION — TENANT ADMIN
+[ ] own Tenant allowed
+[ ] cross-Tenant blocked
+
+AUTHORIZATION — PLATFORM ADMIN
+[ ] operational plane allowed
+[ ] implicit academic access blocked
+
+USER A→B
+[ ] auth
+[ ] query cache
+[ ] files
+[ ] report
+[ ] Notifications
+[ ] Support
+[ ] realtime
+[ ] Push
+[ ] route
+[ ] toast
+[ ] no leak
+
+TENANT A→B
+[ ] no leak
+
+PERSONA DOWNGRADE
+[ ] no privileged stale state
+
+RLS
+[ ] correct context
+[ ] wrong context
+[ ] no context
+[ ] rollback
+[ ] exception
+[ ] pool reuse
+[ ] concurrency
+[ ] runtime role meaningful
+
+ACADEMIC YEAR
+[ ] historical/current stable
+
+GRADES
+[ ] weighted
+[ ] zero != missing
+[ ] finalized
+[ ] released
+[ ] privacy
+
+ATTENDANCE
+[ ] missing != absent unless canonical
+[ ] privacy
+
+ASSESSMENTS
+[ ] Attempt
+[ ] timer
+[ ] submission
+[ ] release
+[ ] answer key
+
+ASSIGNMENTS
+[ ] submission history
+[ ] files
+
+NOTIFICATIONS
+[ ] canonicality
+[ ] read/unread
+[ ] privacy
+
+SUPPORT
+[ ] requester/internal privacy
+
+REPORTS
+[ ] authorization
+[ ] historical Year
+[ ] bounded data
+
+EXPORTS
+[ ] authorization
+[ ] private files
+[ ] bounded
+[ ] CSV/XLSX safety
+
+LOCALIZATION
+[ ] English
+[ ] Arabic
+[ ] RTL/LTR
+[ ] bidi
+[ ] no infrastructure regression
+
+ACCESSIBILITY
+[ ] Phase-10/11 representative regression
+
+RESPONSIVE
+[ ] Web/mobile/tablet representative
+
+FRESH INSTALL
+[ ] package install
+[ ] lockfile
+[ ] typecheck
+[ ] lint
+[ ] tests
+[ ] builds
+
+FRESH DB
+[ ] migrate from zero x2
+
+UPGRADE DB
+[ ] supported path
+
+PRODUCTION-LIKE START
+[ ] env
+[ ] migration
+[ ] API
+[ ] Web
+[ ] health
+[ ] auth
+[ ] representative domain
+
+BUILD
+[ ] Web production
+[ ] API
+[ ] shared actual/N/A
+
+OPENAPI
+[ ] PASS
+
+TESTS
+[ ] canonical full suite
+[ ] DB
+[ ] Storage
+[ ] Auth
+[ ] Realtime actual
+[ ] Push actual
+[ ] security
+[ ] deployment
+[ ] operations
+[ ] Native
+[ ] actual current counts only
+
+REPEATABILITY
+[ ] auth x2
+[ ] RLS x2
+[ ] storage x2
+[ ] CORS x2
+[ ] CSRF x2
+[ ] health x2
+[ ] shutdown x2
+[ ] restore x2
+[ ] supported load x2
+[ ] authorization x2
+[ ] secret scans x2
+[ ] required flaky tests 0
+
+EXTERNAL LEDGER
+[ ] every item classified
+[ ] verified
+[ ] allowed deferred
+[ ] N/A
+[ ] blocker
+[ ] no ambiguous unknown
+
+PHASE-12 BLOCKERS
+[ ] critical = 0
+[ ] source-required high = 0
+[ ] explicit acceptance-gate blockers = 0
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FORMAL CLOSURE DECISION
+================================================================
+
+ONLY if all required Phase-12 gates pass:
+
+PHASE 12 — CLOSED
+
+Otherwise:
+
+PHASE 12 — NOT CLOSED
+
+
+If NOT CLOSED:
+
+Do not advance.
+
+Return the exact blocker list grouped by:
+
+CRITICAL
+HIGH
+REQUIRED EXTERNAL
+ENVIRONMENT
+TEST / BUILD
+SECURITY
+DATA / RECOVERY
+DEPLOYMENT
+
+
+================================================================
+FINAL PHASE-12 TARGET ARCHITECTURE
+================================================================
+
+WEB / PWA / IOS / ANDROID
+          │
+          ▼
+        HTTPS
+          │
+          ▼
+        FASTIFY
+          │
+          ├── AUTH
+          │    ├── external identity provider
+          │    ├── identity mapping
+          │    ├── memory-only access token
+          │    ├── HttpOnly refresh/session
+          │    └── CSRF
+          │
+          ├── RBAC
+          ├── RESOURCE AUTHORIZATION
+          ├── DOMAIN LOGIC
+          │
+          ├── DATABASE
+          │    ├── PostgreSQL
+          │    ├── Drizzle
+          │    ├── runtime connection
+          │    ├── controlled migration connection
+          │    ├── transaction-local tenant context
+          │    └── RLS defense-in-depth
+          │
+          ├── STORAGE
+          │    ├── private provider
+          │    ├── canonical DB metadata
+          │    └── signed URL only after authorization
+          │
+          ├── REALTIME
+          │    └── semantic invalidation only
+          │
+          ├── NOTIFICATIONS
+          │    └── canonical DB domain
+          │
+          └── PUSH
+               └── delivery-only if source-backed
+
+
+================================================================
+PRODUCTION SECURITY TARGET
+================================================================
+
+IDENTITY
+   │
+   ▼
+APPLICATION USER
+   │
+   ▼
+TENANT / PERSONA
+   │
+   ▼
+RBAC + RESOURCE POLICY
+   │
+   ▼
+AUTHORIZED QUERY
+   │
+   ▼
+RLS BACKSTOP
+
+
+Never:
+
+Provider role claim
+→ academic authority.
+
+
+================================================================
+DATABASE CLOSURE TARGET
+================================================================
+
+CONTROLLED MIGRATION
+      │
+      ▼
+RUNTIME APP ROLE
+      │
+      ▼
+BEGIN
+      │
+      ▼
+SET TRANSACTION-LOCAL TENANT CONTEXT
+      │
+      ▼
+QUERY
+      │
+      ▼
+COMMIT / ROLLBACK
+      │
+      ▼
+CONTEXT GONE
+
+
+No pooled context bleed.
+
+
+================================================================
+RECOVERY CLOSURE TARGET
+================================================================
+
+BACKUP
+   │
+   ▼
+RESTORE TO ISOLATED TARGET
+   │
+   ▼
+MIGRATE IF REQUIRED
+   │
+   ▼
+RLS VALIDATION
+   │
+   ▼
+AUTHORIZATION VALIDATION
+   │
+   ▼
+DOMAIN VALIDATION
+   │
+   ▼
+CURRENT API START
+
+
+Backup without this restore path is not closure.
+
+
+================================================================
+DEPLOYMENT CLOSURE TARGET
+================================================================
+
+VERIFY
+  │
+  ▼
+MIGRATE ONCE
+  │
+  ▼
+DEPLOY API
+  │
+  ▼
+READINESS
+  │
+  ▼
+DEPLOY WEB
+  │
+  ▼
+SMOKE
+  │
+  ▼
+EXTERNAL DOMAIN / TLS / PROVIDER VALIDATION
+  │
+  ▼
+OPERATIONS READY
+
+
+================================================================
+FAILURE CLOSURE TARGET
+================================================================
+
+DB DOWN
+→ NOT READY
+→ NO FALSE SUCCESS
+
+STORAGE DOWN
+→ FILE ACTION FAILS SAFELY
+→ NO FALSE-READY METADATA
+
+AUTH PROVIDER DOWN
+→ NO FAKE LOGIN
+
+REALTIME DOWN
+→ CANONICAL API STILL WORKS
+
+PUSH DOWN
+→ CANONICAL IN-APP NOTIFICATION STILL EXISTS
+
+TLS FAILURE
+→ NO HTTP DOWNGRADE
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Phase-12 closure report.
+
+Return ONLY a concise terminal summary using ACTUAL current repository/source/environment/test results.
+
+Do NOT fabricate:
+
+- test totals,
+- migration totals,
+- deployment provider,
+- domains,
+- DNS,
+- TLS,
+- Supabase connectivity,
+- backup provider state,
+- PITR,
+- OAuth callbacks,
+- AASA,
+- assetlinks,
+- Push,
+- physical device results,
+- performance numbers,
+- RTO,
+- RPO,
+- PASS states.
+
+
+THE FIRST LINE MUST BE EXACTLY ONE OF:
+
+PHASE 12 — CLOSED
+
+or
+
+PHASE 12 — NOT CLOSED
+
+
+Use approximately this format:
+
+
+PHASE 12 — CLOSED
+or
+PHASE 12 — NOT CLOSED
+
+
+Phase-12 Prompts:
+1: <PASS / FAIL>
+2: <PASS / FAIL>
+3: <PASS / FAIL>
+4: <PASS / FAIL>
+5: <PASS / FAIL>
+6: <PASS / FAIL>
+7: <PASS / FAIL>
+8: <PASS / FAIL>
+
+
+Master Architecture Phase-12 Parity:
+<PASS / FAIL>
+
+
+Production Infrastructure:
+<PASS / FAIL>
+
+
+Repository State:
+<PASS / FAIL>
+
+
+Production Environment Contract:
+<PASS / FAIL>
+
+
+Database:
+<PASS / FAIL>
+
+Fresh Migration:
+<PASS x2 / FAIL>
+
+Supported Upgrade:
+<PASS / N/A / FAIL>
+
+Runtime vs Migration Connection:
+<PASS / FAIL>
+
+SSL:
+<PASS / FAIL>
+
+Pooling:
+<PASS / FAIL>
+
+Transaction-Local Tenant Context:
+<PASS / FAIL>
+
+Tenant Context Leak:
+0
+
+RLS:
+<PASS / FAIL>
+
+Runtime RLS Effective:
+<YES / FAIL>
+
+Database Backup:
+<PASS / FAIL>
+
+Database Restore:
+<PASS x2 / actual>
+
+Restored RLS:
+<PASS / FAIL>
+
+Restored Domain Integrity:
+<PASS / FAIL>
+
+
+Storage:
+<PASS / FAIL>
+
+Private Storage:
+<PASS / FAIL>
+
+Public Protected Objects:
+0
+
+Canonical DB Metadata:
+<PASS / FAIL>
+
+Signed URLs:
+<PASS / N/A / FAIL>
+
+Permanent Signed URLs:
+0
+
+Storage Partial Failure:
+<PASS / FAIL>
+
+Storage Recovery:
+<PASS / ALLOWED DEFERRED / BLOCKER>
+
+
+Authentication:
+<PASS / FAIL>
+
+Production Auth Provider:
+<actual>
+
+Identity Mapping:
+<PASS / FAIL>
+
+Auth Subject Equals App User Assumption:
+NO
+
+Same-Email Takeover:
+BLOCKED
+
+JWT/JWKS:
+<PASS / N/A / FAIL>
+
+Access Token:
+MEMORY-ONLY
+
+Persistent Client Token:
+0
+
+HttpOnly Refresh:
+<PASS / FAIL>
+
+CSRF:
+<PASS / FAIL>
+
+Google:
+<PASS / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Apple:
+<PASS / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Email/Password:
+<PASS / N/A / FAIL>
+
+User A→B:
+<PASS / FAIL>
+
+
+Realtime:
+<PASS / N/A / FAIL>
+
+Realtime Source Of Truth:
+NO
+
+Protected DTO Trust:
+0
+
+Listener Leak:
+0
+
+Realtime Outage:
+<SAFE / N/A / FAIL>
+
+
+Notifications:
+<PASS / FAIL>
+
+Canonical DB Notification:
+YES
+
+Read/Unread:
+<PASS / FAIL>
+
+Duplicate Notification Domain:
+NO
+
+
+Push:
+<PASS / N/A / FAIL>
+
+Push Requirement:
+<SOURCE-BACKED / NOT SOURCE-BACKED>
+
+Push Payload Sensitive Leaks:
+0 / N/A
+
+Push Provider Real Verification:
+<PASS / ALLOWED DEFERRED / N/A / BLOCKER>
+
+
+Deployment:
+<PASS / FAIL>
+
+Web Host:
+<actual / ALLOWED DEFERRED / BLOCKER>
+
+API Host:
+<actual / ALLOWED DEFERRED / BLOCKER>
+
+Production Web Origin:
+<actual / ALLOWED DEFERRED / BLOCKER>
+
+Production API Origin:
+<actual / ALLOWED DEFERRED / BLOCKER>
+
+Actual Live Deployment:
+<VERIFIED / NOT PERFORMED / PARTIAL>
+
+
+DNS:
+<PASS / ALLOWED DEFERRED / N/A / BLOCKER>
+
+TLS:
+<PASS / ALLOWED DEFERRED / BLOCKER>
+
+HTTPS Only:
+<PASS / FAIL>
+
+HTTP Downgrade:
+0
+
+
+Trusted Proxy:
+<PASS / N/A / FAIL>
+
+Forwarded-Header Spoof:
+BLOCKED / N/A
+
+
+CORS:
+<PASS / FAIL>
+
+Wildcard Credentialed CORS:
+0
+
+
+CSP:
+<PASS / FAIL>
+
+Broad Wildcard:
+0
+
+
+Cookies:
+<PASS / FAIL>
+
+Secure:
+<YES / FAIL>
+
+HttpOnly:
+<YES / FAIL>
+
+SameSite:
+<actual>
+
+CSRF:
+<PASS / FAIL>
+
+
+PWA:
+<PASS / N/A / FAIL>
+
+Private API Cached:
+NO
+
+Auth Route Cached:
+NO
+
+
+AASA:
+<PASS / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Fabricated Team ID:
+NO
+
+
+Assetlinks:
+<PASS / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Fabricated Fingerprint:
+NO
+
+
+Native Production Config:
+<PASS / FAIL>
+
+Release Dev URL:
+0
+
+Release HTTP API:
+0
+
+Broad iOS ATS:
+0
+
+Android Global Cleartext:
+0
+
+
+iOS Build:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+Android Build:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Health:
+<PASS / FAIL>
+
+Liveness:
+<PASS / FAIL>
+
+Readiness:
+<PASS / FAIL>
+
+Health Secret Leak:
+0
+
+
+Graceful Shutdown:
+<PASS / FAIL>
+
+
+Logging / Redaction:
+<PASS / FAIL>
+
+Auth Secret Logs:
+0
+
+DB URL Logs:
+0
+
+Signed URL Logs:
+0
+
+Push Token Logs:
+0
+
+
+Rate Limiting / Abuse:
+<PASS / FAIL>
+
+Critical Rate-Limit Bypass:
+0
+
+
+Load / Resource Bounds:
+<PASS / FAIL>
+
+DB Pool Recovery:
+<PASS / FAIL>
+
+Connection Leak:
+0
+
+Transaction Leak:
+0
+
+Tenant Leak Under Load:
+0
+
+Unbounded Critical Report:
+0
+
+Unbounded Critical Export:
+0
+
+Unbounded Critical Upload:
+0
+
+
+Provider Failure Safety:
+<PASS / FAIL>
+
+DB:
+<SAFE / FAIL>
+
+Storage:
+<SAFE / FAIL>
+
+Auth:
+<SAFE / FAIL>
+
+Realtime:
+<SAFE / N/A / FAIL>
+
+Push:
+<SAFE / N/A / FAIL>
+
+
+Disaster Recovery:
+<PASS / ALLOWED LIMITATION / FAIL>
+
+
+Secret Rotation:
+<PASS / FAIL>
+
+Normal Secret Rotation Requires Code Change:
+NO
+
+
+Rollback:
+<PASS / FAIL>
+
+Automatic Destructive DB Down-Migration:
+NO
+
+Forward-Fix Strategy:
+<PASS / FAIL>
+
+
+RTO:
+<actual / UNDEFINED BY SOURCE>
+
+RPO:
+<actual / UNDEFINED BY SOURCE>
+
+Invented SLA:
+NO
+
+
+Retention / Cleanup:
+<PASS / FAIL>
+
+Blind Destructive Cleanup:
+0
+
+
+Destructive Production Guardrails:
+<PASS / FAIL>
+
+
+Dependency Security Audit:
+<PASS / FAIL>
+
+Critical Runtime Vulnerabilities:
+<0 OR exact>
+
+Blocking High Runtime Vulnerabilities:
+<0 OR exact>
+
+
+Authorization Matrix:
+<PASS / FAIL>
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+RLS Matrix:
+<PASS / FAIL>
+
+
+User A→B Integrated:
+<PASS / FAIL>
+
+Tenant A→B Integrated:
+<PASS / FAIL>
+
+Persona Downgrade:
+<PASS / FAIL>
+
+
+Academic Year:
+<PASS / FAIL>
+
+Grades:
+<PASS / FAIL>
+
+Attendance:
+<PASS / FAIL>
+
+Assignments:
+<PASS / FAIL>
+
+Assessments:
+<PASS / FAIL>
+
+Question Bank:
+<PASS / FAIL>
+
+Notifications:
+<PASS / FAIL>
+
+Support:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / FAIL>
+
+
+Phase-11 Native Regression:
+<PASS / FAIL>
+
+Phase-10 Localization/UX Regression:
+<PASS / FAIL>
+
+Phase-9 Reports Regression:
+<PASS / FAIL>
+
+Phase-8 Regression:
+<PASS / FAIL>
+
+Phase-7 Regression:
+<PASS / FAIL>
+
+Phase-6 Regression:
+<PASS / FAIL>
+
+Phase-5 Regression:
+<PASS / FAIL>
+
+Phase-4 Regression:
+<PASS / FAIL>
+
+Phase-3 Regression:
+<PASS / FAIL>
+
+Phase-2 Regression:
+<PASS / FAIL>
+
+Phase-1 Security Regression:
+<PASS / FAIL>
+
+
+Fresh Install:
+<PASS / FAIL>
+
+Production-Like Start:
+<PASS / FAIL>
+
+Production-Like Restart:
+<PASS / FAIL>
+
+
+OpenAPI:
+<PASS / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+Schema Drift:
+<0 / exact>
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Production Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Full Test Suite:
+<actual command + actual current test count/results>
+
+Database Tests:
+<actual>
+
+Storage Tests:
+<actual>
+
+Auth Tests:
+<actual>
+
+Realtime/Push Tests:
+<actual / N/A>
+
+Security Tests:
+<actual>
+
+Deployment/Ops Tests:
+<actual>
+
+Native Tests:
+<actual>
+
+
+Required Flaky Tests:
+<0 / exact>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Auth Critical:
+<PASS x2 / FAIL>
+
+RLS Critical:
+<PASS x2 / FAIL>
+
+Storage Critical:
+<PASS x2 / FAIL>
+
+CORS/CSRF:
+<PASS x2 / FAIL>
+
+Health/Shutdown:
+<PASS x2 / FAIL>
+
+Backup/Restore:
+<PASS x2 / actual>
+
+Load Representative:
+<PASS x2 / FAIL>
+
+Authorization:
+<PASS x2 / FAIL>
+
+Secret Scan:
+<PASS x2 / FAIL>
+
+
+External Dependency Ledger:
+
+Production Database:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+Production Storage:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+Production Auth:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+Google:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Apple:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Realtime:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Push:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Web Hosting:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+API Hosting:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+DNS:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+TLS:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+AASA:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Assetlinks:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+iOS Physical Device:
+<VERIFIED / ALLOWED DEFERRED / N/A / BLOCKER>
+
+Android Physical Device:
+<VERIFIED / ALLOWED DEFERRED / N/A / BLOCKER>
+
+Production Signing:
+<VERIFIED / ALLOWED DEFERRED TO PHASE 13 / N/A / BLOCKER>
+
+App Store:
+<NOT STARTED — PHASE 13>
+
+Play Store:
+<NOT STARTED — PHASE 13>
+
+Provider Backups:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+PITR:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Alerting:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+
+Allowed Deferred Items:
+<exact list / NONE>
+
+
+Blocking Deferred Items:
+<exact list / NONE>
+
+
+Critical Blockers:
+<0 OR exact>
+
+High Blockers:
+<0 OR exact>
+
+Required External Blockers:
+<0 OR exact>
+
+Environment Blockers:
+<0 OR exact>
+
+Security Blockers:
+<0 OR exact>
+
+Data / Recovery Blockers:
+<0 OR exact>
+
+Deployment Blockers:
+<0 OR exact>
+
+Test / Build Blockers:
+<0 OR exact>
+
+
+New Phase-12 Prompt-8 Migrations:
+<actual / NONE>
+
+Unexpected Migrations:
+0
+
+
+Runtime Dependency Changes:
+<actual / NONE>
+
+Unnecessary New Infrastructure:
+NONE
+
+
+Production Store Submission:
+NONE
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+If and ONLY if every required Phase-12 gate passes:
+
+FINAL PHASE-12 STATUS:
+CLOSED
+
+READY FOR PHASE 13 PROMPT 1
+
+
+Otherwise:
+
+FINAL PHASE-12 STATUS:
+NOT CLOSED
+
+NOT READY FOR PHASE 13
+
+REMAINING BLOCKERS:
+<exact blockers>
+
+
+Then stop.
+
+
+================================================================
+NEXT MAIN PHASE — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 13 — FINAL 100% INTEGRATED VERIFICATION + RELEASE
+
+PROMPT 1/~5
+
+FINAL MASTER-ARCHITECTURE RECONCILIATION
++
+FULL PHASE 0–12 AUDIT
++
+CURRENT REPOSITORY FREEZE
++
+FINAL RELEASE BLOCKER LEDGER
++
+VERSION / BUILD BASELINE
++
+PRODUCTION PROVIDER STATUS
++
+WEB/PWA/NATIVE RELEASE TARGETS
++
+IOS/ANDROID RELEASE ENVIRONMENT
++
+SIGNING / STORE READINESS INVENTORY
++
+NO RELEASE ACTION YET
+
+
+Phase 13 is the final release phase.
+
+It will not reopen completed architecture unless a real regression/blocker is found.
+
+Do not begin Phase 13 Prompt 1 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

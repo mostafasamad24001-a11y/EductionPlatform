@@ -1,0 +1,6807 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 11 — PROMPT 7/~10
+
+CURRENT MAIN PHASE:
+Phase 11 — CAPACITOR NATIVE COMPLETION
+
+COMPLETED:
+Prompt 1/~10 — Native Architecture Re-Audit + Capacitor Baseline + Web/Native Boundary + iOS/Android Project Health
+Prompt 2/~10 — Native App Shell + Safe Areas + Status Bar + Splash + Viewport + Keyboard Shell Integration
+Prompt 3/~10 — Native Auth + WebView Session + OAuth Callbacks + Deep Links + Session Restoration
+Prompt 4/~10 — Native Navigation + System/Hardware Back + External Links + General Deep-Link Routing
+Prompt 5/~10 — Native Files + Uploads + Downloads + Pickers + Share + Permissions
+Prompt 6/~10 — Native Network + App Lifecycle + Background/Foreground + Resume Reconciliation + State Preservation
+
+CURRENT:
+Prompt 7/~10 — PUSH NOTIFICATIONS + DEVICE TOKEN LIFECYCLE + NATIVE NOTIFICATION DEEP LINKS — ONLY IF SOURCE-BACKED
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+3 Prompts داخل Phase 11.
+
+المتبقي:
+
+Prompt 8/~10
+NATIVE ACCESSIBILITY
++
+PHONE / TABLET
++
+TEXT SCALE
++
+ROTATION
++
+KEYBOARD
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+NATIVE INTERACTION HARDENING
+
+Prompt 9/~10
+PHASE-11 ADVERSARIAL NATIVE HARDENING
++
+AUTH / DEEP LINKS / FILES / LIFECYCLE / PUSH / RACES / PRIVACY
+
+Prompt 10/~10
+FINAL PHASE-11 CLOSURE
++
+IOS / ANDROID / WEB INTEGRATED VERIFICATION
++
+CLOSED / NOT CLOSED
+
+
+IMPORTANT:
+
+This Prompt is CONDITIONAL.
+
+Before implementing ANY push infrastructure, first prove from:
+
+1. the authoritative Master Architecture,
+2. the actual current repository,
+3. the existing Notifications domain,
+
+whether NATIVE PUSH NOTIFICATIONS are truly required.
+
+Do NOT infer that:
+
+"the application has Notifications"
+therefore
+"the application must have APNs / FCM push."
+
+These are separate concerns.
+
+
+If Native Push Notifications are NOT source-backed:
+
+DO NOT:
+
+install PushNotifications plugin
+install Firebase
+configure APNs
+configure FCM
+create device token tables
+request notification permission
+add Android notification channels
+add iOS push entitlements
+create push workers
+add OneSignal
+create production provider secrets
+
+Instead:
+
+1. formally prove Push = N/A for Phase 11,
+2. verify existing in-app Notifications remain correct,
+3. verify Prompt-4 secure notification-target routing foundation remains correct,
+4. verify lifecycle/auth/privacy regressions,
+5. mark Prompt 7 COMPLETE as N/A,
+6. stop.
+
+Do NOT invent push solely to make Native feel "complete."
+
+
+If Native Push IS source-backed:
+
+implement the minimum architecture required by the actual source.
+
+Even then:
+
+NO production cloud provider setup yet.
+
+This Prompt is repository/local architecture and deterministic test work.
+
+Production provider credentials/infrastructure belong later Phase 12/13.
+
+
+أهم قاعدة:
+
+PUSH NOTIFICATION
+≠
+AUTHORIZATION
+
+
+إذا وصل payload يقول:
+
+{
+  "role": "admin",
+  "tenantId": "...",
+  "route": "/grades/..."
+}
+
+لا يجوز أن نثق بأي صلاحية داخله.
+
+الـPush فقط:
+
+DELIVERY HINT
++
+ROUTING HINT
+
+ثم:
+
+APP
+→ AUTH
+→ TENANT/PERSONA
+→ RESOURCE AUTHORIZATION
+→ API / RLS
+
+
+وأيضًا:
+
+DEVICE TOKEN
+≠
+USER IDENTITY
+
+
+الـdevice token هو:
+
+DELIVERY ADDRESS
+
+وليس:
+
+authentication token
+session token
+role
+membership.
+
+
+وكذلك:
+
+USER A LOGOUT
+→ USER B LOGIN
+على نفس الجهاز
+
+يجب ألا يجعل User B يستلم Push خاص بـUser A بسبب token association قديمة.
+
+
+وكذلك:
+
+PUSH PAYLOAD
+
+يجب ألا يحتوي بشكل افتراضي على بيانات حساسة مثل:
+
+full grades
+medical-like private data
+full support messages
+private comments
+answer keys
+student names + detailed results
+
+إذا notification can say:
+
+"New grade available"
+
+فهذا أفضل أمنيًا من إرسال grade value itself في payload،
+إلا إذا المصدر يطلب غير ذلك وبشكل آمن.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 11 — CAPACITOR NATIVE COMPLETION
+
+PROMPT 7 OF APPROXIMATELY 10
+
+PUSH NOTIFICATIONS
++
+SOURCE-BACKED REQUIREMENT RECONFIRMATION
++
+FORMAL N/A PATH IF PUSH NOT REQUIRED
++
+EXISTING IN-APP NOTIFICATIONS REUSE
++
+NO SECOND NOTIFICATION DOMAIN
++
+DEVICE TOKEN LIFECYCLE
++
+INSTALLATION / DEVICE REGISTRATION
++
+TOKEN ROTATION
++
+TOKEN INVALIDATION
++
+USER ASSOCIATION
++
+MULTIPLE DEVICES
++
+MULTIPLE USERS ON SAME DEVICE
++
+LOGOUT
++
+USER A → USER B
++
+TENANT / PERSONA SAFETY
++
+NO DEVICE TOKEN AS AUTH
++
+NO ROLE IN PUSH AUTHORITY
++
+NO TENANT AUTHORITY IN PAYLOAD
++
+NO RESOURCE AUTHORITY IN PAYLOAD
++
+APNS / FCM PROVIDER ABSTRACTION ONLY IF SOURCE-BACKED
++
+NO ONESIGNAL UNLESS SOURCE-BACKED
++
+IOS PUSH ENTITLEMENT
++
+IOS NOTIFICATION PERMISSION
++
+ANDROID 13+ POST_NOTIFICATIONS
++
+ANDROID CHANNELS WHERE SOURCE-BACKED
++
+FOREGROUND NOTIFICATIONS
++
+BACKGROUND NOTIFICATIONS
++
+TERMINATED-LAUNCH NOTIFICATIONS
++
+PERMISSION STATES
++
+DENIED
++
+PROVISIONAL WHERE ACTUAL
++
+AUTHORIZED
++
+NOT DETERMINED
++
+NO PERMISSION PROMPT AT APP LAUNCH WITHOUT SOURCE UX
++
+TOKEN REGISTRATION ONLY AFTER AUTH / SOURCE POLICY
++
+AUTH SESSION INDEPENDENCE
++
+PROMPT-3 AUTH REUSE
++
+PROMPT-4 SECURE ROUTING REUSE
++
+PROMPT-6 LIFECYCLE REUSE
++
+DEEP LINK FROM NOTIFICATION
++
+COLD START
++
+WARM APP
++
+BACKGROUND APP
++
+DUPLICATE TAP
++
+STALE NOTIFICATION
++
+DELETED RESOURCE
++
+CROSS-TENANT RESOURCE
++
+PEER RESOURCE
++
+UNRELEASED RESOURCE
++
+PLATFORM ADMIN BOUNDARY
++
+PAYLOAD MINIMIZATION
++
+NO PRIVATE DATA LEAK
++
+NO ANSWER KEYS
++
+NO FULL GRADE PAYLOAD
++
+NO SUPPORT MESSAGE BODY UNLESS SOURCE-BACKED
++
+LOCALIZATION
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+ACCESSIBILITY
++
+BADGES WHERE SOURCE-BACKED
++
+CHANNELS / CATEGORIES WHERE SOURCE-BACKED
++
+NO BACKGROUND MUTATION
++
+NO PUSH-TRIGGERED WRITE
++
+NO CLOUD PRODUCTION PROVIDER SETUP
++
+NO PRODUCTION APNS CERTIFICATE
++
+NO PRODUCTION FCM CREDENTIAL
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+
+PHASE 11:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+Prompt 5 — COMPLETE
+Prompt 6 — COMPLETE
+
+CURRENT:
+Prompt 7 — PUSH NOTIFICATIONS, CONDITIONAL
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 11 — Capacitor Native Completion
+
+CURRENT PROMPT:
+7 of approximately 10
+
+PHASE 11 COMPLETED BEFORE THIS PROMPT:
+6 / ~10
+
+PHASE 11 REMAINING AFTER SUCCESS:
+~3 / ~10
+
+Do not begin Prompt 8 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Determine whether Native Push Notifications are part of the authoritative Education Platform architecture.
+
+Then:
+
+A. If NOT required:
+formally close Prompt 7 as N/A without adding infrastructure.
+
+B. If required:
+implement the secure native push client/device-registration architecture and backend delivery abstraction needed for future production provider wiring, while preserving the existing Notifications domain and all authorization/privacy boundaries.
+
+
+By the end of this Prompt, if Push is required:
+
+1. push requirement must be source-proven.
+2. existing Notifications domain must remain canonical.
+3. push must be a delivery channel, not a second notification database/domain.
+4. device token must be treated as delivery metadata.
+5. token ownership must be associated safely with authenticated user.
+6. logout must detach/disable association appropriately.
+7. User A→B on same device must not leak A pushes to B.
+8. token rotation must be handled.
+9. invalid/unregistered tokens must be handled.
+10. multiple devices per user must be supported if source architecture allows.
+11. same device used by different users must be safe.
+12. notification permission must be contextual.
+13. iOS permission behavior must be correct.
+14. Android 13+ permission behavior must be correct.
+15. no permission request should occur at startup unless source explicitly requires.
+16. push payload must be minimal.
+17. push payload must not contain authorization truth.
+18. sensitive fields must not be embedded unnecessarily.
+19. tapping notification must use Prompt-4 secure route pipeline.
+20. cold-start notification tap must wait for Prompt-3 auth bootstrap.
+21. warm-app tap must navigate once.
+22. duplicate tap/event delivery must be safe.
+23. stale/deleted resource must resolve safely.
+24. cross-Tenant notification must not leak data.
+25. Student peer data must remain blocked.
+26. Platform Admin gets no implicit tenant academic access.
+27. foreground delivery must not duplicate in-app notification state.
+28. push receipt must not automatically mark notification as read unless source says.
+29. notification tap must not trigger domain mutation.
+30. badge behavior must be source-backed.
+31. channels/categories/actions must be source-backed.
+32. no cloud production credential required now.
+33. Web/PWA in-app Notifications must not regress.
+
+
+================================================================
+ABSOLUTE RULE 1 — PUSH MUST BE SOURCE-BACKED
+================================================================
+
+Do not install anything until source/repository confirms Native Push is required.
+
+
+================================================================
+ABSOLUTE RULE 2 — PUSH IS A DELIVERY CHANNEL
+================================================================
+
+Canonical concept:
+
+NOTIFICATION DOMAIN EVENT
+      │
+      ▼
+CANONICAL NOTIFICATION RECORD / AUDIENCE
+      │
+      ├── IN-APP DELIVERY
+      └── PUSH DELIVERY IF ENABLED
+
+
+Do not create:
+
+NativeNotificationRecord
+separate native inbox
+push-only notification truth.
+
+
+================================================================
+ABSOLUTE RULE 3 — DEVICE TOKEN IS NOT AUTH
+================================================================
+
+A device token cannot grant:
+
+User
+Tenant
+Role
+Persona
+Resource access.
+
+
+================================================================
+ABSOLUTE RULE 4 — PUSH PAYLOAD IS UNTRUSTED
+================================================================
+
+Treat all payload fields as routing hints.
+
+After tap:
+
+AUTH
+→ NORMAL ROUTE GUARD
+→ API
+→ RESOURCE AUTH
+→ RLS
+
+
+================================================================
+ABSOLUTE RULE 5 — MINIMIZE PAYLOAD DATA
+================================================================
+
+Default payload should contain only what is required for:
+
+display
+notification identity
+safe routing hint
+
+not full protected resource data.
+
+
+================================================================
+ABSOLUTE RULE 6 — NO CLIENT-SIDE PUSH SECRET
+================================================================
+
+Never embed:
+
+APNs auth key
+Firebase service-account key
+FCM server key
+provider private secret
+
+in Web/native bundle.
+
+
+================================================================
+ABSOLUTE RULE 7 — LOGOUT MUST BREAK USER ASSOCIATION
+================================================================
+
+If User A logs out:
+the app must not continue presenting A-targeted pushes as if current User B owns them.
+
+
+================================================================
+ABSOLUTE RULE 8 — RECEIPT DOES NOT EQUAL READ
+================================================================
+
+Do not mark Notification read just because:
+
+OS received it
+foreground listener received it
+token delivery succeeded.
+
+Read semantics remain source-defined.
+
+
+================================================================
+ABSOLUTE RULE 9 — PUSH MUST NOT EXECUTE WRITES
+================================================================
+
+Push arrival/tap must not automatically:
+
+submit Assessment
+save Attendance
+release Grade
+send Support reply
+create export
+upload file.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO PRODUCTION PROVIDER SETUP NOW
+================================================================
+
+Repository architecture/tests now.
+
+Production APNs/FCM credentials and hosted production infrastructure later.
+
+
+================================================================
+PART A — SOURCE-BACKED REQUIREMENT AUDIT
+================================================================
+
+1. Re-read Master Architecture for:
+
+push.
+
+2. native notifications.
+
+3. APNs.
+
+4. Firebase.
+
+5. FCM.
+
+6. device token.
+
+7. notification permission.
+
+8. notification tap.
+
+9. badge.
+
+10. channels.
+
+11. categories.
+
+12. native mobile alerts.
+
+13. reminder notifications.
+
+14. announcement delivery.
+
+15. assignment notifications.
+
+16. assessment notifications.
+
+17. grades notifications.
+
+18. attendance notifications.
+
+19. support notifications.
+
+Do not infer requirement from generic "Notifications."
+
+
+================================================================
+PART B — REPOSITORY PUSH INVENTORY
+================================================================
+
+Search actual repository for:
+
+20. `@capacitor/push-notifications`.
+
+21. PushNotifications.
+
+22. Firebase config.
+
+23. `google-services.json`.
+
+24. `GoogleService-Info.plist`.
+
+25. APNs entitlements.
+
+26. notification service extension.
+
+27. device token model.
+
+28. installation model.
+
+29. push provider abstraction.
+
+30. notification token API.
+
+31. FCM/APNs services.
+
+32. environment variables.
+
+33. notification channels.
+
+34. notification action categories.
+
+35. token registration endpoints.
+
+
+================================================================
+PART C — FORMAL REQUIREMENT DECISION
+================================================================
+
+Decide explicitly:
+
+PUSH_REQUIRED = YES
+or
+PUSH_REQUIRED = NO
+
+
+Do not use:
+"maybe."
+
+Use authoritative source.
+
+If source is genuinely ambiguous:
+
+use repository + Master Architecture scope conservatively.
+
+Do not invent infrastructure.
+
+
+================================================================
+PART D — NO-PUSH PATH
+================================================================
+
+If PUSH_REQUIRED = NO:
+
+36. do not install Push plugin.
+
+37. do not alter iOS entitlements.
+
+38. do not alter Android POST_NOTIFICATIONS.
+
+39. do not create device token schema.
+
+40. do not create push APIs.
+
+41. do not choose APNs/FCM provider.
+
+42. do not add secrets/env vars.
+
+43. do not add background handlers.
+
+44. verify existing in-app Notifications.
+
+45. verify notification target routing foundation.
+
+46. verify lifecycle.
+
+47. verify auth.
+
+48. verify Web/PWA.
+
+49. report Push as NOT SOURCE-BACKED / N/A.
+
+50. mark Prompt 7 COMPLETE if all N/A validation gates pass.
+
+Then stop.
+
+DO NOT continue into implementation sections intended for PUSH_REQUIRED = YES.
+
+
+================================================================
+PART E — PUSH-REQUIRED PATH
+================================================================
+
+Only execute Parts F onward if source-backed Push is explicitly required.
+
+
+================================================================
+PART F — EXISTING NOTIFICATIONS DOMAIN
+================================================================
+
+Inspect actual Phase-8 Notifications implementation:
+
+51. notification record.
+
+52. recipient/audience.
+
+53. unread/read state.
+
+54. notification types.
+
+55. entity/resource references.
+
+56. delivery timing.
+
+57. staff/admin creation.
+
+58. system generation.
+
+59. security policies.
+
+60. in-app list.
+
+61. target/deep-link semantics.
+
+
+================================================================
+PART G — CANONICAL DOMAIN REUSE
+================================================================
+
+Push should reference canonical Notification identity/event.
+
+Do not duplicate business rules determining:
+
+who receives what.
+
+
+================================================================
+PART H — PUSH ELIGIBILITY
+================================================================
+
+Determine actual conditions:
+
+62. user has source-backed push capability enabled.
+
+63. valid registered device token.
+
+64. user/notification audience authorized.
+
+65. notification type supports push if source says.
+
+66. preference opt-in/out if source has notification preferences.
+
+Do not invent preferences without source.
+
+
+================================================================
+PART I — NOTIFICATION PREFERENCES
+================================================================
+
+If existing per-channel preferences exist:
+reuse.
+
+If absent:
+do not create complex preference matrix unless source requires.
+
+OS permission itself is separate from application preferences.
+
+
+================================================================
+PART J — DEVICE REGISTRATION MODEL
+================================================================
+
+Before adding schema, inspect whether existing:
+
+67. devices.
+
+68. sessions.
+
+69. push_tokens.
+
+70. installations.
+
+71. notification_endpoints
+
+already exist.
+
+Reuse source-backed model if present.
+
+
+================================================================
+PART K — DB MIGRATION DECISION
+================================================================
+
+Unlike previous Phase-11 prompts:
+
+Push MAY require a DB migration if and only if:
+
+72. push is source-required, AND
+73. no canonical device-token storage exists, AND
+74. server delivery requires durable token association.
+
+Do not force migration if existing architecture already has it.
+
+
+================================================================
+PART L — DEVICE TOKEN DATA MODEL
+================================================================
+
+If a new model is truly needed, keep minimal.
+
+Potential fields derived from actual architecture:
+
+75. id.
+
+76. userId / app user association.
+
+77. token hash or token storage according to provider need.
+
+78. platform.
+
+79. provider.
+
+80. active status.
+
+81. createdAt.
+
+82. updatedAt.
+
+83. lastSeenAt / only if required.
+
+84. invalidatedAt / only if useful.
+
+85. installation identifier only if source-approved.
+
+Do not add:
+
+location
+device contacts
+device fingerprint
+IMEI
+advertising ID.
+
+
+================================================================
+PART M — TOKEN STORAGE
+================================================================
+
+Provider delivery often needs raw token server-side.
+
+If raw token must be stored:
+
+86. database access tightly scoped.
+
+87. never expose to ordinary client DTO.
+
+88. never log.
+
+89. no user-facing display.
+
+90. no route parameter.
+
+91. no analytics.
+
+
+================================================================
+PART N — TOKEN UNIQUE CONSTRAINT
+================================================================
+
+Prevent duplicate active registration semantics.
+
+Actual rule may be:
+
+provider + token unique.
+
+Do not assume token globally unique across arbitrary providers without model context.
+
+
+================================================================
+PART O — TOKEN USER ASSOCIATION
+================================================================
+
+Registration endpoint derives current user from auth session.
+
+Do NOT accept arbitrary:
+
+`userId`
+
+as authority from client.
+
+
+================================================================
+PART P — TENANT ASSOCIATION
+================================================================
+
+Do not bind token permanently to one tenant unless source architecture explicitly requires.
+
+Token belongs primarily to authenticated user/device delivery endpoint.
+
+Actual notification audience determines Tenant/resource authorization.
+
+
+================================================================
+PART Q — PERSONA
+================================================================
+
+Do not bind token to Admin persona as authority.
+
+Persona may influence current app presentation, not notification authorization unless source says.
+
+
+================================================================
+PART R — TOKEN REGISTRATION ENDPOINT
+================================================================
+
+If required:
+
+92. authenticated.
+
+93. CSRF according to canonical mutation rules.
+
+94. strict schema.
+
+95. provider/platform allowlist.
+
+96. token length/format bounds.
+
+97. user derived server-side.
+
+98. idempotent/upsert semantics.
+
+99. no cross-user takeover without safe reassociation policy.
+
+
+================================================================
+PART S — TOKEN REGISTRATION IDEMPOTENCY
+================================================================
+
+Repeated registration of same token/user/device should not create duplicate rows.
+
+Handle app startup/resume/token refresh safely.
+
+
+================================================================
+PART T — TOKEN ROTATION
+================================================================
+
+Push tokens can rotate.
+
+Flow:
+
+OLD TOKEN
+   │
+   ▼
+NEW TOKEN EVENT
+   │
+   ▼
+AUTHENTICATED UPSERT
+   │
+   ▼
+OLD ASSOCIATION INVALIDATED / REPLACED SAFELY
+
+
+No duplicate permanent records.
+
+
+================================================================
+PART U — TOKEN ROTATION WHILE LOGGED OUT
+================================================================
+
+If OS produces token while signed out:
+
+100. do not associate with old user.
+
+101. hold minimal client state if required or register after next valid login.
+
+102. do not persist user authority inside token state.
+
+
+================================================================
+PART V — USER A → USER B SAME DEVICE
+================================================================
+
+Critical:
+
+103. A logs in and registers token.
+
+104. A logs out.
+
+105. B logs in same app.
+
+Expected:
+
+106. A association disabled/detached according to canonical policy.
+
+107. B association registered.
+
+108. no A-targeted notification presented as B's valid notification.
+
+109. tap on stale A notification still reauthorizes current B and fails safely if unauthorized.
+
+
+================================================================
+PART W — LOGOUT
+================================================================
+
+On logout:
+
+110. canonical server session invalidation occurs.
+
+111. push-token user association should be detached/deactivated if architecture requires.
+
+112. local displayed Notification state clears according to auth cache policy.
+
+113. OS-level already-delivered historical notifications cannot always be recalled; app tap must reauthorize.
+
+
+================================================================
+PART X — LOGOUT NETWORK FAILURE
+================================================================
+
+If backend push-detach call fails:
+do not claim token detached.
+
+Local app must still clear sensitive state.
+
+Design retry/next-login correction safely without persistent background mutation queue.
+
+
+================================================================
+PART Y — TOKEN ASSOCIATION RECONCILIATION
+================================================================
+
+At next valid login/foreground where source requires:
+registration can safely upsert current user association.
+
+This is an idempotent configuration mutation only if designed that way.
+
+Do not replay arbitrary domain writes.
+
+
+================================================================
+PART Z — MULTIPLE DEVICES
+================================================================
+
+If source permits:
+same user may have multiple active device tokens.
+
+Delivery fanout should send to each valid endpoint.
+
+Do not arbitrarily allow only latest device unless source says.
+
+
+================================================================
+PART AA — SAME DEVICE MULTIPLE ACCOUNTS
+================================================================
+
+Current token should not remain actively associated with multiple unrelated users unless product explicitly supports shared-device multi-account push.
+
+Default safer model:
+one active user association per app installation/token at a time.
+
+
+================================================================
+PART AB — TOKEN INVALIDATION
+================================================================
+
+Provider may report:
+
+114. unregistered.
+
+115. invalid token.
+
+116. not registered.
+
+117. expired endpoint.
+
+Backend should deactivate/delete safely.
+
+Do not retry invalid endpoint forever.
+
+
+================================================================
+PART AC — TRANSIENT DELIVERY FAILURE
+================================================================
+
+Differentiate invalid token from temporary provider failure.
+
+No immediate deletion on every transient 5xx.
+
+
+================================================================
+PART AD — PROVIDER ABSTRACTION
+================================================================
+
+If push required, create/reuse provider-neutral interface conceptually:
+
+PushProvider
+  ├── send(...)
+  ├── sendBatch(...) if actual
+  └── normalizeResult(...)
+
+Implement only what source/repository requires.
+
+Do not choose production provider secrets now.
+
+
+================================================================
+PART AE — IOS PROVIDER
+================================================================
+
+APNs or FCM-to-APNs strategy must be source-backed.
+
+Do not implement two competing push providers.
+
+
+================================================================
+PART AF — ANDROID PROVIDER
+================================================================
+
+Likely FCM if source requires, but do NOT assume.
+
+Verify Master Architecture/repository first.
+
+
+================================================================
+PART AG — FIREBASE SDK POLICY
+================================================================
+
+Do not install Firebase client SDK merely because Android push commonly uses FCM.
+
+Capacitor PushNotifications may integrate with native platform setup depending version.
+
+Use actual supported architecture.
+
+
+================================================================
+PART AH — ONESIGNAL
+================================================================
+
+Do not add unless explicitly source-backed.
+
+
+================================================================
+PART AI — PUSH PLUGIN
+================================================================
+
+If required and absent:
+use official Capacitor Push Notifications plugin compatible with current Capacitor major unless source specifies another maintained integration.
+
+No mixed major versions.
+
+
+================================================================
+PART AJ — IOS ENTITLEMENT
+================================================================
+
+If Push required:
+
+118. add/reconcile push capability/aps-environment only as appropriate for project/config.
+
+119. do not create production signing credential.
+
+120. no fake APNs certificate.
+
+
+================================================================
+PART AK — IOS PERMISSION
+================================================================
+
+Notification authorization request must be deliberate.
+
+Potential states according to actual APIs:
+
+121. prompt/not determined.
+
+122. denied.
+
+123. granted.
+
+124. provisional / if supported and source uses.
+
+Do not fabricate unsupported states.
+
+
+================================================================
+PART AL — ANDROID PERMISSION
+================================================================
+
+For Android versions requiring runtime POST_NOTIFICATIONS:
+
+125. request contextually.
+
+126. handle denied.
+
+127. older Android versions follow platform behavior.
+
+Do not request unnecessary permission on versions where not required.
+
+
+================================================================
+PART AM — PERMISSION REQUEST TIMING
+================================================================
+
+Do not request immediately on app first launch unless source explicitly requires.
+
+Preferred source-backed pattern:
+
+user sees notification feature/value
+→ user opts to enable
+→ request OS permission.
+
+Do not invent onboarding if current design has another policy.
+
+
+================================================================
+PART AN — PERMISSION DENIED
+================================================================
+
+128. in-app Notifications still work.
+
+129. app remains functional.
+
+130. no repeated prompt loop.
+
+131. localized guidance.
+
+132. optionally settings guidance only on explicit user action/source UX.
+
+
+================================================================
+PART AO — PERMISSION PERMANENTLY DENIED
+================================================================
+
+Do not repeatedly call requestPermissions.
+
+Show safe settings guidance if product includes it.
+
+
+================================================================
+PART AP — PERMISSION STATE STORAGE
+================================================================
+
+OS is authority.
+
+Do not store "granted=true" in DB as sole truth.
+
+Application preference may store user's push preference separately if source has it.
+
+
+================================================================
+PART AQ — TOKEN REQUEST
+================================================================
+
+Do not register/request provider token before permission/platform policy requires.
+
+Use actual Capacitor behavior.
+
+
+================================================================
+PART AR — REGISTRATION EVENT
+================================================================
+
+Handle actual token registration callback once.
+
+No duplicate backend upserts from duplicate listeners.
+
+
+================================================================
+PART AS — REGISTRATION ERROR
+================================================================
+
+Normalize safely.
+
+Do not show raw provider token/error object.
+
+
+================================================================
+PART AT — LISTENER OWNERSHIP
+================================================================
+
+Register push listeners once at platform/native integration layer.
+
+Not per page.
+
+
+================================================================
+PART AU — LISTENER CLEANUP
+================================================================
+
+No listener accumulation after:
+
+133. route changes.
+
+134. locale changes.
+
+135. tenant switch.
+
+136. persona switch.
+
+137. auth refresh.
+
+138. HMR/test remount.
+
+
+================================================================
+PART AV — FOREGROUND NOTIFICATION
+================================================================
+
+When app is active:
+
+139. Push receipt should not create duplicate canonical Notification record.
+
+140. canonical Notification list remains server-backed.
+
+141. receipt may trigger narrow notification-list/unread-count reconciliation.
+
+142. do not duplicate toast if realtime/in-app event already handles same notification unless source intentionally wants it.
+
+
+================================================================
+PART AW — FOREGROUND BANNER
+================================================================
+
+If source product wants in-app banner/toast:
+reuse existing Notifications UX.
+
+Do not automatically show native system alert + in-app toast + realtime toast simultaneously.
+
+
+================================================================
+PART AX — RECEIPT DEDUPE
+================================================================
+
+Use canonical notification ID/event ID where available.
+
+Avoid duplicate foreground presentation from:
+
+push
+realtime
+query refetch.
+
+
+================================================================
+PART AY — RECEIPT DOES NOT MARK READ
+================================================================
+
+Read state changes only according to actual user behavior/source policy.
+
+
+================================================================
+PART AZ — BACKGROUND RECEIPT
+================================================================
+
+OS handles display according to provider/platform payload.
+
+Do not depend on JS background execution for business logic.
+
+
+================================================================
+PART BA — TERMINATED RECEIPT
+================================================================
+
+App may not execute JS at receipt time.
+
+Design must not require it.
+
+
+================================================================
+PART BB — NOTIFICATION TAP
+================================================================
+
+Tap is navigation intent only.
+
+Pipeline:
+
+OS TAP
+  │
+  ▼
+NORMALIZE NOTIFICATION TARGET
+  │
+  ▼
+APP START / RESUME
+  │
+  ▼
+AUTH READY
+  │
+  ▼
+TENANT / PERSONA CONTEXT
+  │
+  ▼
+PROMPT-4 SECURE ROUTE HANDLER
+  │
+  ▼
+API / RESOURCE AUTHORIZATION
+
+
+================================================================
+PART BC — COLD START TAP
+================================================================
+
+139. app terminated.
+
+140. user taps notification.
+
+141. capture normalized target safely.
+
+142. bootstrap auth.
+
+143. revalidate current user/context.
+
+144. route only after ready.
+
+145. no private page flash.
+
+
+================================================================
+PART BD — BACKGROUND TAP
+================================================================
+
+146. app resumes.
+
+147. lifecycle Prompt-6 coordinates once.
+
+148. notification route processed once.
+
+149. no duplicate auth refresh.
+
+
+================================================================
+PART BE — FOREGROUND TAP
+================================================================
+
+If in-app presentation provides action:
+same route handler.
+
+
+================================================================
+PART BF — DUPLICATE TAP EVENT
+================================================================
+
+OS/plugin may report action more than once in edge cases.
+
+Deduplicate event delivery without permanently blocking legitimate future tap of same Notification.
+
+
+================================================================
+PART BG — STALE NOTIFICATION
+================================================================
+
+Notification may point to:
+
+150. deleted Assignment.
+
+151. deleted Support case.
+
+152. expired Assessment.
+
+153. archived resource.
+
+154. released/changed Grade.
+
+Normal API determines current state.
+
+No stale payload rendered as truth.
+
+
+================================================================
+PART BH — CROSS-TENANT NOTIFICATION
+================================================================
+
+If current user no longer belongs to target Tenant:
+blocked/safe not available.
+
+Do not auto-switch tenant without membership validation.
+
+
+================================================================
+PART BI — USER A NOTIFICATION TAPPED BY USER B
+================================================================
+
+Critical:
+
+OS still has old A notification.
+
+B is current app user.
+
+Tap:
+
+155. target parsed.
+
+156. B's auth used.
+
+157. normal authorization.
+
+158. no A data.
+
+159. no automatic account switch.
+
+
+================================================================
+PART BJ — SIGNED-OUT TAP
+================================================================
+
+160. safe pending target.
+
+161. login.
+
+162. after login reauthorize route for current authenticated user.
+
+163. no assumption that login user is original recipient.
+
+
+================================================================
+PART BK — PEER STUDENT RESOURCE
+================================================================
+
+Student cannot open another Student's Grade/submission because push payload says so.
+
+Blocked normally.
+
+
+================================================================
+PART BL — TEACHER CROSS-OFFERING
+================================================================
+
+Blocked if no resource scope.
+
+
+================================================================
+PART BM — PLATFORM ADMIN
+================================================================
+
+No implicit tenant academic access from push.
+
+
+================================================================
+PART BN — UNRELEASED GRADE
+================================================================
+
+Push must not expose unreleased Grade.
+
+If stale/erroneous push exists:
+resource API blocks/hides.
+
+
+================================================================
+PART BO — ASSESSMENT ANSWER KEY
+================================================================
+
+Never place answer key/correct answers in Push payload.
+
+Tap goes to authorized page.
+
+
+================================================================
+PART BP — ASSESSMENT NOTIFICATION
+================================================================
+
+Notification must not start Attempt automatically.
+
+Tap navigates to Assessment details/start flow.
+
+Existing Attempt rules remain.
+
+
+================================================================
+PART BQ — ACTIVE ATTEMPT
+================================================================
+
+Incoming notification while active Attempt:
+
+164. do not auto-navigate away contrary to Prompt-4 Assessment leave policy.
+
+165. receipt may show unobtrusive indicator according to source.
+
+166. tap navigation follows normal guard.
+
+
+================================================================
+PART BR — ATTENDANCE NOTIFICATION
+================================================================
+
+Payload should not include detailed private attendance record if unnecessary.
+
+Use generic message + resource target where source permits.
+
+
+================================================================
+PART BS — GRADE NOTIFICATION
+================================================================
+
+Prefer:
+"New grade available"
+
+rather than:
+"Your score is 63/100"
+
+unless source explicitly supports sensitive preview and privacy policy.
+
+Use source first.
+
+
+================================================================
+PART BT — SUPPORT NOTIFICATION
+================================================================
+
+Avoid full Support message body by default if messages may contain sensitive information.
+
+Use generic:
+"New reply to your support request"
+
+unless source says otherwise.
+
+
+================================================================
+PART BU — ANNOUNCEMENT NOTIFICATION
+================================================================
+
+Public/tenant announcement preview can contain source-approved text within payload-size/privacy constraints.
+
+Still canonical details from API.
+
+
+================================================================
+PART BV — ASSIGNMENT NOTIFICATION
+================================================================
+
+Minimal title/message/target.
+
+Do not include full Assignment content/files.
+
+
+================================================================
+PART BW — PAYLOAD SCHEMA
+================================================================
+
+Keep strict, versionable if necessary.
+
+Potential minimal fields derived from actual source:
+
+167. notificationId.
+
+168. type.
+
+169. target descriptor / route kind.
+
+170. resourceId where safe.
+
+171. tenant/resource hint only if needed, not authority.
+
+172. display title/body.
+
+Do not include arbitrary nested domain DTO.
+
+
+================================================================
+PART BX — PAYLOAD VERSIONING
+================================================================
+
+If current notification architecture may evolve:
+support safe unknown fields/type handling.
+
+Do not overengineer versioning if source doesn't need.
+
+
+================================================================
+PART BY — PAYLOAD SIZE
+================================================================
+
+Keep below provider limits.
+
+Do not put full rich data.
+
+
+================================================================
+PART BZ — PAYLOAD VALIDATION
+================================================================
+
+On client receive/tap:
+
+173. schema validate.
+
+174. known notification type.
+
+175. bounded string lengths.
+
+176. valid IDs.
+
+177. safe route target.
+
+178. unknown/malformed payload safely ignored/fallback.
+
+
+================================================================
+PART CA — NO TRUSTED ROUTE STRING
+================================================================
+
+Do not accept arbitrary:
+
+`route: "javascript:..."`
+
+or raw external URL.
+
+Use Prompt-4 route descriptors/allowlist.
+
+
+================================================================
+PART CB — AUTH CALLBACK SEPARATION
+================================================================
+
+Push target cannot masquerade as OAuth callback.
+
+
+================================================================
+PART CC — EXTERNAL URL PUSH
+================================================================
+
+Do not allow push payload to open arbitrary external URL unless source has a dedicated safe notification type and strict host allowlist.
+
+Default:
+internal app routes only.
+
+
+================================================================
+PART CD — NOTIFICATION ID
+================================================================
+
+Canonical Notification ID should map to existing domain record where applicable.
+
+Do not use provider message ID as domain truth.
+
+
+================================================================
+PART CE — READ STATE
+================================================================
+
+Potential actions:
+
+receipt:
+NO read.
+
+tap:
+source-defined; maybe page opening does not necessarily mark read.
+
+in-app explicit mark:
+canonical existing behavior.
+
+Do not invent.
+
+
+================================================================
+PART CF — UNREAD BADGE
+================================================================
+
+If app currently has unread count:
+push receipt can invalidate/refetch count.
+
+Do not increment local count blindly because:
+
+duplicate delivery
+already-read server state
+multi-device race.
+
+
+================================================================
+PART CG — APP ICON BADGE
+================================================================
+
+Only if source requires.
+
+If required:
+derive from canonical server count where architecture supports.
+
+Do not maintain local arithmetic as sole truth.
+
+
+================================================================
+PART CH — IOS BADGE
+================================================================
+
+If source-backed:
+set/clear using supported API.
+
+No stale count across User A→B.
+
+
+================================================================
+PART CI — ANDROID BADGE
+================================================================
+
+Launcher badge behavior varies.
+
+Do not claim guaranteed cross-launcher behavior without evidence.
+
+Source-backed only.
+
+
+================================================================
+PART CJ — NOTIFICATION CHANNELS
+================================================================
+
+Android channels only if push required.
+
+Use source-backed categories such as actual:
+
+Assignments
+Assessments
+Announcements
+Support
+
+only if architecture calls for distinct behavior.
+
+Do not create 20 channels without need.
+
+
+================================================================
+PART CK — CHANNEL IMPORTANCE
+================================================================
+
+Do not mark everything HIGH.
+
+Use actual urgency/source semantics.
+
+
+================================================================
+PART CL — CHANNEL IDs
+================================================================
+
+Stable canonical IDs.
+
+Not localized IDs.
+
+Display names/descriptions localized if platform resources require.
+
+
+================================================================
+PART CM — CHANNEL MIGRATION
+================================================================
+
+Android channel importance cannot always be freely changed after creation.
+
+Do not add unstable versioned channel churn without need.
+
+
+================================================================
+PART CN — IOS CATEGORIES
+================================================================
+
+Only if interactive notification actions are source-backed.
+
+Do not add actions like:
+
+"Submit"
+"Mark Present"
+"Release Grade"
+
+from push.
+
+High-risk writes must remain in app.
+
+
+================================================================
+PART CO — INTERACTIVE ACTIONS
+================================================================
+
+Default:
+none beyond opening app.
+
+If source explicitly requires safe read-only action:
+audit separately.
+
+No stateful academic mutation from OS notification action in this prompt.
+
+
+================================================================
+PART CP — LOCAL NOTIFICATIONS
+================================================================
+
+Do not add Local Notifications just because Push exists.
+
+Separate capability.
+
+
+================================================================
+PART CQ — SCHEDULED REMINDERS
+================================================================
+
+Only if source explicitly requires local reminders.
+
+Not automatically part of Push.
+
+
+================================================================
+PART CR — PUSH DELIVERY SERVICE
+================================================================
+
+Backend provider abstraction must receive already-authorized/audience-resolved recipients from canonical Notifications domain.
+
+Provider must not decide who is authorized.
+
+
+================================================================
+PART CS — AUDIENCE RESOLUTION
+================================================================
+
+Reuse existing notification recipient logic.
+
+Do not send to all Tenant users then let clients filter.
+
+
+================================================================
+PART CT — CROSS-TENANT DELIVERY
+================================================================
+
+Push job/service must scope tokens to actual recipient user(s).
+
+No `tenantId`-only broad token query unless canonical notification audience is exactly all authorized tenant users.
+
+
+================================================================
+PART CU — ROLE DELIVERY
+================================================================
+
+If notification targets Teachers:
+derive canonical membership/permissions.
+
+Do not trust token row persona field.
+
+
+================================================================
+PART CV — MULTIPLE DEVICES FANOUT
+================================================================
+
+Deduplicate tokens before send.
+
+One user with two devices may receive two pushes intentionally.
+
+
+================================================================
+PART CW — INVALID TOKEN CLEANUP
+================================================================
+
+Provider result indicating permanent invalidation:
+mark inactive/remove.
+
+No repeated future sends.
+
+
+================================================================
+PART CX — PARTIAL FANOUT FAILURE
+================================================================
+
+One invalid device should not fail delivery to all valid devices.
+
+Handle results per endpoint.
+
+
+================================================================
+PART CY — DELIVERY RETRY
+================================================================
+
+Do not build giant queue/worker architecture unless source already has it.
+
+Local deterministic provider abstraction can define retryable vs permanent errors.
+
+Production async delivery infrastructure belongs Phase 12 if needed.
+
+
+================================================================
+PART CZ — INLINE DELIVERY
+================================================================
+
+Do not block high-impact domain transaction on external push provider network call if architecture can decouple.
+
+But do not invent full cloud queue now.
+
+Use current notification/event architecture.
+
+If production needs async dispatch and no source-backed local queue exists:
+document as Phase-12 infrastructure requirement.
+
+
+================================================================
+PART DA — DOMAIN TRANSACTION
+================================================================
+
+Creating canonical Notification should not fail/rollback critical academic mutation solely because push provider unavailable unless source explicitly defines that coupling.
+
+Push is secondary delivery.
+
+
+================================================================
+PART DB — DELIVERY STATUS
+================================================================
+
+Do not invent per-message delivery receipts unless source requires.
+
+Provider acceptance ≠ user read.
+
+
+================================================================
+PART DC — PUSH ANALYTICS
+================================================================
+
+No opens/delivery analytics unless source requires.
+
+Do not add tracking.
+
+
+================================================================
+PART DD — DEVICE IDENTIFIERS
+================================================================
+
+Do not collect:
+
+179. IMEI.
+
+180. serial number.
+
+181. ad ID.
+
+182. hardware fingerprint.
+
+Token itself is sufficient delivery endpoint.
+
+
+================================================================
+PART DE — INSTALLATION ID
+================================================================
+
+Only if needed to distinguish same app installation safely.
+
+Use random app-generated identifier if source architecture requires.
+
+Do not use hardware identifiers.
+
+
+================================================================
+PART DF — INSTALLATION ID STORAGE
+================================================================
+
+If needed:
+non-secret local app preference.
+
+It must not authenticate user.
+
+
+================================================================
+PART DG — INSTALLATION ID RESET
+================================================================
+
+App reinstall may generate new one.
+
+No security assumption.
+
+
+================================================================
+PART DH — TOKEN OWNERSHIP RACE
+================================================================
+
+Scenario:
+
+183. A logged in.
+
+184. token registration request pending.
+
+185. A logs out.
+
+186. B logs in.
+
+187. A registration response completes.
+
+Must not cause client to consider token associated with A/B incorrectly.
+
+Server endpoint auth at request time + client identity generation should handle stale result.
+
+
+================================================================
+PART DI — TOKEN ROTATION RACE
+================================================================
+
+Old/new token events rapidly:
+final canonical active token set deterministic.
+
+
+================================================================
+PART DJ — LOGOUT RACE
+================================================================
+
+Detach token request pending while B login/register occurs.
+
+Backend upsert/detach semantics must avoid deleting B's new association accidentally.
+
+Use user/token/version conditions as needed.
+
+
+================================================================
+PART DK — MULTI-TAB WEB
+================================================================
+
+Push is Native-only unless source has Web Push requirement.
+
+Do not add Web Push/PWA service-worker push unless source explicitly requires.
+
+
+================================================================
+PART DL — WEB PUSH
+================================================================
+
+If source does NOT explicitly mention Web Push:
+N/A.
+
+Do not expand scope.
+
+
+================================================================
+PART DM — PWA
+================================================================
+
+Existing in-app Notifications remain.
+
+Do not require notification permission on Web.
+
+
+================================================================
+PART DN — SERVICE WORKER
+================================================================
+
+Do not add Firebase messaging service worker unless Web Push is explicitly source-backed.
+
+
+================================================================
+PART DO — NATIVE-ONLY GUARD
+================================================================
+
+Push plugin code executes only Native platform.
+
+Web tests/build remain safe.
+
+
+================================================================
+PART DP — PERMISSION UI
+================================================================
+
+Use existing settings/notifications UI if actual.
+
+Do not add disconnected settings page solely for Prompt 7 unless source requires.
+
+
+================================================================
+PART DQ — NOTIFICATION SETTINGS
+================================================================
+
+If existing Settings has Notification preference controls:
+integrate OS permission status carefully.
+
+Distinguish:
+
+App preference enabled
+vs
+OS permission granted.
+
+
+================================================================
+PART DR — APP ENABLED / OS DENIED
+================================================================
+
+Show correct state.
+
+Do not claim notifications active.
+
+
+================================================================
+PART DS — APP DISABLED / OS GRANTED
+================================================================
+
+If source has app-level preference:
+server should respect app preference.
+
+Do not necessarily revoke OS permission; app cannot always do so.
+
+
+================================================================
+PART DT — PERMISSION REQUEST BUTTON
+================================================================
+
+Accessible.
+
+Localized.
+
+One user action.
+
+
+================================================================
+PART DU — SETTINGS LINK
+================================================================
+
+Only if permanently denied/current OS flow requires.
+
+Do not auto-open device Settings.
+
+
+================================================================
+PART DV — PERMISSION STATUS REFRESH
+================================================================
+
+User may change in system Settings.
+
+On relevant settings screen/resume:
+refresh permission status narrowly.
+
+Do not full-domain refresh.
+
+
+================================================================
+PART DW — PROMPT-6 LIFECYCLE COORDINATION
+================================================================
+
+Push permission/settings return uses existing lifecycle coordinator.
+
+Do not add another App listener.
+
+
+================================================================
+PART DX — TOKEN REFRESH EVENT
+================================================================
+
+If plugin/provider emits token refresh:
+handle through same registration service.
+
+No separate route/page handler.
+
+
+================================================================
+PART DY — AUTH NOT READY TOKEN EVENT
+================================================================
+
+If token arrives before auth bootstrap:
+
+188. retain minimal pending token in memory/local non-user-authority state if needed.
+
+189. register only after valid authenticated identity.
+
+190. no old user association.
+
+
+================================================================
+PART DZ — LOGGED-OUT RECEIPT
+================================================================
+
+If OS displays push sent before logout and app receives foreground event after logout edge case:
+do not hydrate private data.
+
+Current auth state wins.
+
+
+================================================================
+PART EA — PRIVATE DATA IN NOTIFICATION CENTER
+================================================================
+
+Remember OS lock-screen/notification-center can expose body text.
+
+Therefore privacy-minimize body.
+
+Do not put sensitive scores/messages unless source explicitly permits.
+
+
+================================================================
+PART EB — IOS PREVIEW PRIVACY
+================================================================
+
+OS user controls previews.
+
+App still minimizes payload.
+
+Do not depend solely on OS hiding previews.
+
+
+================================================================
+PART EC — ANDROID LOCK-SCREEN PRIVACY
+================================================================
+
+Same.
+
+
+================================================================
+PART ED — NOTIFICATION TITLE
+================================================================
+
+Do not unnecessarily include full Student name if recipient already knows context.
+
+Use source copy.
+
+
+================================================================
+PART EE — SUPPORT MESSAGE PRIVACY
+================================================================
+
+No full internal/private Support body by default.
+
+
+================================================================
+PART EF — GRADE PRIVACY
+================================================================
+
+No numeric grade payload by default unless source says.
+
+No class ranking.
+
+
+================================================================
+PART EG — ATTENDANCE PRIVACY
+================================================================
+
+No detailed attendance history payload.
+
+Generic status notification if source-backed.
+
+
+================================================================
+PART EH — ASSESSMENT PRIVACY
+================================================================
+
+No answer key.
+
+No correct answer.
+
+No peer information.
+
+
+================================================================
+PART EI — NOTIFICATION COPY LOCALIZATION
+================================================================
+
+Determine where localization occurs:
+
+191. server knows preferred locale / source-backed.
+
+or
+192. generic app localization/local notification strategy.
+
+Do not invent complex localization if canonical Notifications already store translated text or semantic type.
+
+
+================================================================
+PART EJ — SERVER-SIDE LOCALIZED PUSH
+================================================================
+
+If canonical user locale is stored server-side:
+push service may render message in recipient locale using shared translation/domain templates if architecture supports.
+
+Do not translate user-generated content.
+
+
+================================================================
+PART EK — USER-GENERATED CONTENT
+================================================================
+
+Do not auto-translate.
+
+Privacy-minimize previews.
+
+
+================================================================
+PART EL — ENGLISH / ARABIC
+================================================================
+
+All source-backed system Push types must have en/ar parity.
+
+No missing template.
+
+
+================================================================
+PART EM — RTL PAYLOAD TEXT
+================================================================
+
+Text is plain Unicode.
+
+Do not inject manual bidi control characters unless absolutely required.
+
+Client/system handles locale direction.
+
+
+================================================================
+PART EN — NUMBER FORMATTING
+================================================================
+
+If notification copy includes dates/counts:
+use canonical locale formatter/template.
+
+Avoid putting sensitive grade number.
+
+
+================================================================
+PART EO — DATE / TIME
+================================================================
+
+Deadline reminder copy uses canonical timezone/date semantics.
+
+Do not calculate different deadline client-side in notification handler.
+
+
+================================================================
+PART EP — ACCESSIBILITY
+================================================================
+
+Permission UI controls:
+
+193. accessible names.
+
+194. states.
+
+195. error text.
+
+196. no icon-only ambiguity.
+
+System notification accessibility mostly OS-controlled.
+
+
+================================================================
+PART EQ — FOREGROUND ANNOUNCEMENT
+================================================================
+
+If in-app banner shown:
+avoid duplicate screen-reader announcement with existing Notifications realtime/update.
+
+
+================================================================
+PART ER — TAP FOCUS
+================================================================
+
+After notification navigation:
+Prompt-10 route focus applies.
+
+No focus to hidden notification object.
+
+
+================================================================
+PART ES — ACTIVE ASSESSMENT INTERRUPTION
+================================================================
+
+Foreground receipt must not force focus/navigation away from active Attempt.
+
+
+================================================================
+PART ET — PUSH + NETWORK OFFLINE
+================================================================
+
+Notification may arrive while app later cannot reach API.
+
+Tap:
+normal offline/error UX.
+
+Do not display protected resource from payload.
+
+
+================================================================
+PART EU — PUSH + EXPIRED SESSION
+================================================================
+
+Tap:
+Prompt-3 auth bootstrap/login.
+
+After auth:
+reauthorize target.
+
+
+================================================================
+PART EV — PUSH + INVALID USER
+================================================================
+
+If account disabled/removed:
+no resource access.
+
+
+================================================================
+PART EW — PUSH + MEMBERSHIP REVOKED
+================================================================
+
+Target blocked.
+
+
+================================================================
+PART EX — PUSH + FEATURE DISABLED
+================================================================
+
+If target feature later disabled:
+route handles canonical feature availability.
+
+Push payload does not override.
+
+
+================================================================
+PART EY — PUSH + RESOURCE DELETED
+================================================================
+
+404/appropriate safe state.
+
+
+================================================================
+PART EZ — PUSH + RESOURCE MOVED/ARCHIVED
+================================================================
+
+Canonical route/API behavior.
+
+
+================================================================
+PART FA — NOTIFICATION ACTION BUTTONS
+================================================================
+
+If source does not explicitly require:
+do not add.
+
+Simple tap-to-open is enough.
+
+
+================================================================
+PART FB — DESTRUCTIVE ACTIONS
+================================================================
+
+Never from Push:
+
+197. delete.
+
+198. approve.
+
+199. release.
+
+200. finalize.
+
+201. submit.
+
+202. mark attendance.
+
+203. change grade.
+
+
+================================================================
+PART FC — MARK AS READ ACTION
+================================================================
+
+Only if source explicitly wants and secure interaction architecture supports.
+
+Otherwise no.
+
+
+================================================================
+PART FD — BADGE COUNT SOURCE
+================================================================
+
+If app icon badge source-backed:
+canonical unread count.
+
+Do not `badge++` on every receipt.
+
+
+================================================================
+PART FE — BADGE CLEAR
+================================================================
+
+Logout/User A→B must not show A unread badge to B.
+
+Refresh from current canonical user.
+
+
+================================================================
+PART FF — MULTI-DEVICE READ
+================================================================
+
+Read on one device may update server.
+
+Other device receives canonical count on next sync/realtime.
+
+No local-only read authority.
+
+
+================================================================
+PART FG — NOTIFICATION LIST
+================================================================
+
+Push arrival does not insert synthetic fake row if canonical Notification record is server-side.
+
+Refetch/invalidate narrow query.
+
+
+================================================================
+PART FH — DUPLICATE DOMAIN RECORD
+================================================================
+
+Do not create Notification DB record again from device receipt.
+
+
+================================================================
+PART FI — BACKEND PUSH DISPATCH TEST DOUBLE
+================================================================
+
+Local test provider should capture outgoing messages deterministically.
+
+No real provider network required.
+
+
+================================================================
+PART FJ — FAKE PROVIDER
+================================================================
+
+Use test adapter for:
+
+204. success.
+
+205. invalid token.
+
+206. transient error.
+
+207. partial batch failure.
+
+208. malformed provider response.
+
+Do not require real APNs/FCM credentials.
+
+
+================================================================
+PART FK — PROVIDER SECRET INTERFACE
+================================================================
+
+Production config references future secret env vars only if source/provider choice established.
+
+Do not populate actual secret.
+
+
+================================================================
+PART FL — ENV EXAMPLE
+================================================================
+
+If config keys must exist:
+safe placeholders only.
+
+Do not block local app from running when push production provider is intentionally disabled.
+
+
+================================================================
+PART FM — LOCAL DEVELOPMENT MODE
+================================================================
+
+Push provider may be disabled/fake locally.
+
+In-app Notifications remain testable.
+
+
+================================================================
+PART FN — PUSH PROVIDER DISABLED
+================================================================
+
+Canonical Notification creation should still work.
+
+Push delivery can no-op/record disabled status according to architecture.
+
+Do not throw user-facing 500 for unrelated domain action because external push unavailable.
+
+
+================================================================
+PART FO — DELIVERY FAILURE
+================================================================
+
+Push provider failure should not corrupt notification record/read state.
+
+
+================================================================
+PART FP — RATE LIMITING
+================================================================
+
+If token registration endpoint added:
+reasonable authenticated rate limit/reuse existing API rate limiting.
+
+No anonymous token flood.
+
+
+================================================================
+PART FQ — TOKEN ENUMERATION
+================================================================
+
+API must never return token list to ordinary users.
+
+No GET `/my-push-token` exposing raw token unless absolutely required.
+
+Client already receives its OS token locally.
+
+
+================================================================
+PART FR — ADMIN TOKEN ACCESS
+================================================================
+
+Tenant Admin should not browse raw device tokens.
+
+Platform Admin operational tooling should not expose raw tokens unless explicit source/security need.
+
+Default no UI.
+
+
+================================================================
+PART FS — TOKEN DELETE API
+================================================================
+
+If explicit deregistration endpoint exists:
+derive current user and token safely.
+
+Cannot delete arbitrary other user's token using ID alone.
+
+
+================================================================
+PART FT — TOKEN TAKEOVER
+================================================================
+
+If same raw token was previously associated with A and is now registered by B on same installation:
+
+209. canonical policy should move/detach association safely.
+
+210. no simultaneous active A+B association unless source explicitly allows shared device account model.
+
+
+================================================================
+PART FU — TOKEN HASH LOOKUP
+================================================================
+
+If storing hash + encrypted/raw provider token split is overengineering for current local architecture:
+do not invent unnecessarily.
+
+Use secure DB access and no exposure.
+
+Source first.
+
+
+================================================================
+PART FV — ENCRYPTION AT REST
+================================================================
+
+Do not add custom crypto scheme casually.
+
+Production secret management later.
+
+If Master Architecture requires encryption:
+implement source-backed design.
+
+
+================================================================
+PART FW — TOKEN LOGGING SCAN
+================================================================
+
+Ensure no logs from:
+
+211. native registration callback.
+
+212. API request body.
+
+213. server debug.
+
+214. provider response.
+
+Raw token logs = 0.
+
+
+================================================================
+PART FX — PUSH PAYLOAD LOGGING
+================================================================
+
+Avoid logging sensitive body/resource metadata.
+
+Safe notification ID/type only if needed.
+
+
+================================================================
+PART FY — ERROR NORMALIZATION
+================================================================
+
+Permission/token/provider errors should become safe internal/user-facing categories.
+
+Do not show:
+
+APNSError
+Firebase raw exception
+Java stack
+Swift error.
+
+
+================================================================
+PART FZ — FOREGROUND ERROR UX
+================================================================
+
+Push registration failing should not block normal app use.
+
+In-app Notifications still available.
+
+
+================================================================
+PART GA — PERMISSION DECLINED UX
+================================================================
+
+No alarming modal loop.
+
+Respect user choice.
+
+
+================================================================
+PART GB — FIRST RUN
+================================================================
+
+Do not request permission automatically unless source says.
+
+App can operate without Push.
+
+
+================================================================
+PART GC — SETTINGS SCREEN
+================================================================
+
+If source has notification settings:
+show actual OS/application state accurately.
+
+Do not claim enabled based solely on saved preference.
+
+
+================================================================
+PART GD — IOS PROVISIONAL AUTH
+================================================================
+
+Only if actual source/API supports and intentionally used.
+
+Do not add simply because iOS supports it.
+
+
+================================================================
+PART GE — CRITICAL ALERTS
+================================================================
+
+OUT OF SCOPE unless explicitly source-required and entitlement available.
+
+Do not add.
+
+
+================================================================
+PART GF — TIME-SENSITIVE IOS
+================================================================
+
+Do not request special entitlement/behavior unless source requires.
+
+
+================================================================
+PART GG — BACKGROUND MODES
+================================================================
+
+Do not add broad iOS background modes just for regular remote notification display.
+
+Only source/provider-required exact capability.
+
+
+================================================================
+PART GH — CONTENT-AVAILABLE
+================================================================
+
+Do not depend on silent pushes for academic synchronization unless source explicitly requires.
+
+Prompt-6 safe lifecycle/query reconciliation remains primary.
+
+
+================================================================
+PART GI — SILENT PUSH
+================================================================
+
+Default:
+not required.
+
+Do not build hidden background sync through push.
+
+
+================================================================
+PART GJ — ANDROID DATA-ONLY MESSAGE
+================================================================
+
+Do not depend on JS background execution for domain updates unless source explicitly requires/provider supports safely.
+
+Use notification tap + foreground reconciliation.
+
+
+================================================================
+PART GK — BACKGROUND DOMAIN SYNC
+================================================================
+
+No.
+
+
+================================================================
+PART GL — NOTIFICATION SCHEDULING
+================================================================
+
+Backend scheduled reminders only if source already defines.
+
+Do not implement scheduler just because push exists.
+
+
+================================================================
+PART GM — DEADLINE REMINDER
+================================================================
+
+If source requires reminder:
+audit existing scheduling infrastructure.
+
+Do not create cron infrastructure in Phase 11 unless already local/source-backed.
+
+Production scheduling can be Phase 12.
+
+
+================================================================
+PART GN — EVENT-DRIVEN PUSH
+================================================================
+
+If Notification is created synchronously from domain event:
+push adapter can be triggered through existing event/service boundary.
+
+No duplicate domain logic.
+
+
+================================================================
+PART GO — DB TRANSACTION BOUNDARY
+================================================================
+
+Do not call external provider while holding long DB transaction if architecture can avoid.
+
+Canonical Notification commit first where appropriate.
+
+
+================================================================
+PART GP — OUTBOX
+================================================================
+
+Do not add outbox table unless Master Architecture explicitly calls for reliable async delivery.
+
+If production reliable delivery needs it:
+document Phase-12 hardening requirement.
+
+Do not silently invent infrastructure.
+
+
+================================================================
+PART GQ — RETRY QUEUE
+================================================================
+
+Same.
+
+
+================================================================
+PART GR — DELIVERY WORKER
+================================================================
+
+Same.
+
+
+================================================================
+PART GS — TOKEN CLEANUP JOB
+================================================================
+
+Can be deferred to production infra if needed.
+
+Permanent invalid token may be deactivated immediately from delivery result.
+
+
+================================================================
+PART GT — DATABASE RLS
+================================================================
+
+If token table added:
+
+215. ordinary end-user SQL/RLS must not expose tokens.
+
+216. server authorization is primary.
+
+217. tenant boundary.
+
+218. user can register/deregister own endpoint only through API.
+
+219. no broad public/anon policies.
+
+
+================================================================
+PART GU — TOKEN TABLE TENANCY
+================================================================
+
+If token belongs to global user identity across tenants:
+do not incorrectly force token row to one tenant.
+
+Use architecture actual.
+
+Notification recipient resolution remains tenant-scoped where needed.
+
+
+================================================================
+PART GV — DB SEARCH PATH
+================================================================
+
+Any migration follows existing safe schema/search_path conventions.
+
+
+================================================================
+PART GW — MIGRATION REPEATABILITY
+================================================================
+
+Fresh install + upgrade if migration added.
+
+
+================================================================
+PART GX — NO FORCE RLS DEFAULT
+================================================================
+
+Preserve architecture policy.
+
+
+================================================================
+PART GY — AUTH SUBJECT VS APP USER ID
+================================================================
+
+Token association uses canonical app user mapping.
+
+Do not use provider auth subject directly unless current architecture does.
+
+
+================================================================
+PART GZ — TOKEN DTO
+================================================================
+
+Client mutation response should not unnecessarily echo raw token.
+
+Return status/registration metadata only.
+
+
+================================================================
+PART HA — DEVICE DISPLAY NAME
+================================================================
+
+Do not collect device name unless source needs UI device management.
+
+Not required by default.
+
+
+================================================================
+PART HB — DEVICE MANAGEMENT UI
+================================================================
+
+Do not build "My Devices" screen unless source requires.
+
+
+================================================================
+PART HC — LAST SEEN
+================================================================
+
+Do not add simply for push.
+
+
+================================================================
+PART HD — OS VERSION
+================================================================
+
+Do not collect unless needed for support/compatibility.
+
+Avoid fingerprinting.
+
+
+================================================================
+PART HE — APP VERSION
+================================================================
+
+Could be useful for delivery compatibility, but do not persist unless source/provider needs.
+
+No analytics.
+
+
+================================================================
+PART HF — PUSH PAYLOAD ROUTE TYPE
+================================================================
+
+Prefer semantic canonical target:
+
+assignment
+assessment
+supportCase
+notification
+
+not raw arbitrary path where current route-descriptor architecture supports.
+
+
+================================================================
+PART HG — RESOURCE ID VALIDATION
+================================================================
+
+Strict shared schema.
+
+Malformed IDs ignored safely.
+
+
+================================================================
+PART HH — TARGET QUERY PARAMS
+================================================================
+
+Do not allow arbitrary filter/query injection.
+
+Use Prompt-4 allowlist.
+
+
+================================================================
+PART HI — EXTERNAL TARGET
+================================================================
+
+Blocked by default.
+
+
+================================================================
+PART HJ — JAVASCRIPT / DATA
+================================================================
+
+Always blocked.
+
+
+================================================================
+PART HK — IOS DEEP-LINK FROM NOTIFICATION
+================================================================
+
+Use same canonical internal route handler.
+
+No native UIViewController route.
+
+
+================================================================
+PART HL — ANDROID DEEP-LINK FROM NOTIFICATION
+================================================================
+
+Same.
+
+
+================================================================
+PART HM — TAP WHILE MODAL OPEN
+================================================================
+
+Prompt-4 navigation coordinator handles transient overlay safely.
+
+Do not leave stale modal over new route.
+
+
+================================================================
+PART HN — TAP WHILE DIRTY FORM
+================================================================
+
+Use canonical navigation/unsaved policy.
+
+Do not silently discard just because Notification tapped.
+
+
+================================================================
+PART HO — TAP WHILE ASSESSMENT ACTIVE
+================================================================
+
+Use Assessment leave guard.
+
+Do not auto-navigate.
+
+
+================================================================
+PART HP — TAP SAME CURRENT ROUTE
+================================================================
+
+Avoid duplicate route push.
+
+May refetch canonical data if needed.
+
+
+================================================================
+PART HQ — TAP SAME NOTIFICATION MULTIPLE TIMES
+================================================================
+
+No duplicate mutation/read state changes.
+
+
+================================================================
+PART HR — TAP AFTER NOTIFICATION READ
+================================================================
+
+Still may navigate if target valid.
+
+Read state remains server canonical.
+
+
+================================================================
+PART HS — TAP AFTER LOGOUT
+================================================================
+
+Login then reauthorize.
+
+Do not preserve prior A authority.
+
+
+================================================================
+PART HT — TAP AFTER TENANT SWITCH
+================================================================
+
+Reauthorize current user membership.
+
+
+================================================================
+PART HU — TAP AFTER PERSONA SWITCH
+================================================================
+
+Current persona/capability rules apply.
+
+URL/payload cannot elevate.
+
+
+================================================================
+PART HV — PUSH RECEIPT + LOCALE SWITCH
+================================================================
+
+In-app notification list re-render current locale according to canonical domain.
+
+Push OS-displayed message remains whatever locale was sent; no duplicate resend solely because locale changed.
+
+
+================================================================
+PART HW — TOKEN REGISTRATION + LOCALE
+================================================================
+
+If server uses locale for future push templates:
+update user locale through existing profile/preferences source, not token mutation unless architecture stores locale per installation.
+
+Do not duplicate locale source unnecessarily.
+
+
+================================================================
+PART HX — MULTI-DEVICE DIFFERENT LOCALES
+================================================================
+
+Only if source supports per-device locale.
+
+Otherwise user profile locale is canonical.
+
+Do not invent complexity.
+
+
+================================================================
+PART HY — PUSH READ STATE MULTI-DEVICE
+================================================================
+
+Server canonical.
+
+
+================================================================
+PART HZ — BADGE MULTI-DEVICE
+================================================================
+
+Server count.
+
+
+================================================================
+PART IA — NOTIFICATION DELIVERY DEDUPLICATION
+================================================================
+
+If canonical Notification has ID:
+provider dispatch for same delivery event should avoid duplicate accidental sends during retry if architecture supports delivery idempotency.
+
+Do not build giant event store without source.
+
+
+================================================================
+PART IB — PROVIDER MESSAGE ID
+================================================================
+
+Operational only.
+
+Not domain notification ID.
+
+
+================================================================
+PART IC — PUSH-TRIGGERED QUERY INVALIDATION
+================================================================
+
+Foreground receipt:
+invalidate/refetch only relevant Notifications/unread target query.
+
+Do not invalidate all app queries.
+
+
+================================================================
+PART ID — PUSH + PROMPT-6 NETWORK
+================================================================
+
+If offline:
+receipt/tap route may show safe offline state.
+
+No local protected payload fallback.
+
+
+================================================================
+PART IE — PUSH + PROMPT-6 LIFECYCLE
+================================================================
+
+Background tap may generate app active event.
+
+Coordinate once.
+
+No duplicate navigation.
+
+
+================================================================
+PART IF — PUSH + PROMPT-3 AUTH
+================================================================
+
+No push-specific auth refresh implementation.
+
+Use canonical session bootstrap/single-flight.
+
+
+================================================================
+PART IG — PUSH + PROMPT-5 FILES
+================================================================
+
+Do not put signed file URL in Push payload.
+
+Tap to authorized resource/file page.
+
+
+================================================================
+PART IH — PUSH + PHASE-9 REPORTS
+================================================================
+
+If report/export completion notifications source-backed:
+push may say export ready.
+
+Tap opens authorized export/report page.
+
+Do not include private signed download URL in payload.
+
+
+================================================================
+PART II — PUSH + SUPPORT
+================================================================
+
+No internal note leak.
+
+
+================================================================
+PART IJ — PUSH + GRADES
+================================================================
+
+Released state canonical.
+
+
+================================================================
+PART IK — PUSH + ASSESSMENT
+================================================================
+
+No answer key/auto start.
+
+
+================================================================
+PART IL — PUSH + ATTENDANCE
+================================================================
+
+No unauthorized student/peer data.
+
+
+================================================================
+PART IM — PUSH + ASSIGNMENTS
+================================================================
+
+Draft/published visibility canonical.
+
+
+================================================================
+PART IN — APP ICON BADGE RESET ON LOGOUT
+================================================================
+
+If badges source-backed:
+clear/recompute to avoid A→B leak.
+
+
+================================================================
+PART IO — DELIVERED OS NOTIFICATIONS ON LOGOUT
+================================================================
+
+If plugin/platform supports removing delivered notifications and source/privacy policy calls for it:
+consider clearing current user's delivered notifications on logout.
+
+Do NOT rely on this for security.
+
+Tap must still reauthorize.
+
+If unsupported/not source-backed:
+document that OS may retain historical notification UI.
+
+
+================================================================
+PART IP — CLEARING DELIVERED NOTIFICATIONS
+================================================================
+
+Do not indiscriminately delete unrelated system notifications.
+
+Only app's own if supported.
+
+
+================================================================
+PART IQ — PRIVACY ON SHARED DEVICE
+================================================================
+
+Payload minimization is especially important because delivered notifications may remain after logout.
+
+
+================================================================
+PART IR — TOKEN REGISTRATION FREQUENCY
+================================================================
+
+Do not POST registration every render/resume.
+
+Register when:
+
+220. token newly obtained.
+
+221. token changed.
+
+222. valid user association changed.
+
+223. server state requires reconciliation.
+
+Use idempotent endpoint.
+
+
+================================================================
+PART IS — RESUME TOKEN REGISTRATION
+================================================================
+
+Do not re-register every short resume unless necessary.
+
+
+================================================================
+PART IT — TOKEN CACHE
+================================================================
+
+Client may hold current token in memory/platform API.
+
+Do not put in logs.
+
+Persistent storage only if plugin/provider naturally handles; no need to duplicate raw token in Preferences unless architecture requires.
+
+
+================================================================
+PART IU — TOKEN AS SECRET
+================================================================
+
+Push tokens are not equivalent to auth secrets, but still privacy-sensitive routing identifiers.
+
+Treat as sensitive operational data.
+
+
+================================================================
+PART IV — CSRF
+================================================================
+
+Registration/deregistration mutation uses canonical CSRF architecture where applicable.
+
+Do not exempt Native.
+
+
+================================================================
+PART IW — CORS
+================================================================
+
+Use Prompt-3 native origin rules.
+
+No wildcard.
+
+
+================================================================
+PART IX — RATE LIMIT
+================================================================
+
+Registration endpoint bounded.
+
+Push test endpoint should not be publicly exposed.
+
+
+================================================================
+PART IY — TEST PUSH ENDPOINT
+================================================================
+
+Do NOT create unrestricted `/send-test-push` production endpoint.
+
+If local test helper exists:
+test-only/dev-only, inaccessible in production build/runtime.
+
+
+================================================================
+PART IZ — ADMIN SEND PUSH
+================================================================
+
+Do not add direct "send arbitrary push" UI.
+
+Canonical Notification creation/audience should drive delivery.
+
+
+================================================================
+PART JA — ANNOUNCEMENT DELIVERY
+================================================================
+
+If admin announcement creates canonical Notification:
+push follows same audience.
+
+No separate recipient selection bypass.
+
+
+================================================================
+PART JB — NOTIFICATION AUDIENCE SECURITY
+================================================================
+
+Test:
+Tenant Admin cannot target another Tenant by manipulating recipient query.
+
+
+================================================================
+PART JC — STUDENT PUSH SUBSCRIPTION
+================================================================
+
+Student cannot register token for another user.
+
+
+================================================================
+PART JD — TEACHER PUSH SUBSCRIPTION
+================================================================
+
+Same.
+
+
+================================================================
+PART JE — PLATFORM ADMIN
+================================================================
+
+No raw cross-user token management without source requirement.
+
+
+================================================================
+PART JF — TOKEN REGISTRATION BODY
+================================================================
+
+Allowed fields minimal:
+
+224. token.
+
+225. platform/provider.
+
+226. optional installationId if source-backed.
+
+Do not allow:
+
+userId
+role
+tenantPermissions
+isAdmin.
+
+
+================================================================
+PART JG — SERVER-DERIVED FIELDS
+================================================================
+
+Server derives:
+
+227. current user.
+
+228. created timestamps.
+
+229. active state.
+
+230. ownership.
+
+
+================================================================
+PART JH — TOKEN FORMAT BOUNDS
+================================================================
+
+Provider tokens can be long.
+
+Use reasonable max, not tiny arbitrary 64-char unless provider actual.
+
+Reject absurd huge payload.
+
+
+================================================================
+PART JI — TOKEN WHITESPACE
+================================================================
+
+Normalize only according to provider format.
+
+Do not alter token case/value arbitrarily.
+
+
+================================================================
+PART JJ — TOKEN REUSE ATTACK
+================================================================
+
+A user submitting another known token should not make that token receive both users' private push.
+
+Association policy must prevent unsafe multi-owner use.
+
+
+================================================================
+PART JK — PROVIDER SERVER AUTH
+================================================================
+
+Production provider credentials server-side only.
+
+
+================================================================
+PART JL — FCM SERVICE ACCOUNT
+================================================================
+
+If FCM chosen:
+do not commit JSON credentials.
+
+
+================================================================
+PART JM — APNS KEY
+================================================================
+
+Do not commit `.p8`.
+
+No Team ID/key secret in client beyond public config where applicable.
+
+
+================================================================
+PART JN — GOOGLE-SERVICES FILES
+================================================================
+
+If platform build needs public Firebase app config file, distinguish it from server private service account.
+
+Do not fabricate production files now.
+
+Use source/repository policy.
+
+
+================================================================
+PART JO — IOS GOOGLE SERVICE INFO
+================================================================
+
+Same.
+
+Do not confuse public app config with server secret.
+
+
+================================================================
+PART JP — LOCAL TEST PROVIDER
+================================================================
+
+Preferred for deterministic testing:
+
+FakePushProvider
+records:
+notification ID/type
+target user
+target token IDs
+sanitized payload
+
+No sensitive logs.
+
+
+================================================================
+PART JQ — TEST PROVIDER CROSS-TENANT
+================================================================
+
+Prove recipients only actual audience.
+
+
+================================================================
+PART JR — TEST PROVIDER PARTIAL FAILURE
+================================================================
+
+One invalid token deactivated without dropping other valid recipients.
+
+
+================================================================
+PART JS — PROVIDER TIMEOUT
+================================================================
+
+Canonical Notification remains.
+
+No user-facing domain failure.
+
+
+================================================================
+PART JT — DELIVERY RETRY CLASSIFICATION
+================================================================
+
+Temporary vs permanent.
+
+Document future Phase-12 worker/queue requirement if source demands reliable retries.
+
+
+================================================================
+PART JU — NO FAKE RELIABILITY
+================================================================
+
+Do not claim "guaranteed delivery."
+
+APNs/FCM delivery is best-effort.
+
+
+================================================================
+PART JV — NO READ RECEIPT FROM PROVIDER
+================================================================
+
+Provider acceptance is not read.
+
+
+================================================================
+PART JW — PUSH PERMISSION TESTS
+================================================================
+
+If required:
+
+231. not determined.
+
+232. authorized.
+
+233. denied.
+
+234. provisional / if actual.
+
+235. Android older version.
+
+236. Android 13+.
+
+237. no startup prompt.
+
+238. explicit enable action.
+
+239. permanently denied/settings path.
+
+
+================================================================
+PART JX — TOKEN TESTS
+================================================================
+
+240. registration success.
+
+241. duplicate registration.
+
+242. token rotation.
+
+243. invalid token format.
+
+244. logout.
+
+245. User A→B.
+
+246. same token user reassociation.
+
+247. multiple devices.
+
+248. stale client response.
+
+
+================================================================
+PART JY — DELIVERY TESTS
+================================================================
+
+249. one recipient one device.
+
+250. one recipient multiple devices.
+
+251. multiple recipients.
+
+252. invalid token.
+
+253. transient provider error.
+
+254. partial failure.
+
+255. duplicate dispatch protection where architecture supports.
+
+
+================================================================
+PART JZ — PAYLOAD TESTS
+================================================================
+
+256. valid Assignment target.
+
+257. valid Support target.
+
+258. malformed target.
+
+259. arbitrary URL.
+
+260. cross-Tenant ID.
+
+261. raw role field ignored.
+
+262. raw tenant field not trusted.
+
+263. large body rejected/truncated according to template policy.
+
+264. sensitive fields absent.
+
+
+================================================================
+PART KA — PRIVACY PAYLOAD TESTS
+================================================================
+
+Assert no:
+
+265. full Grade payload.
+
+266. answer key.
+
+267. Support internal note body.
+
+268. signed file URL.
+
+269. access token.
+
+270. refresh token.
+
+271. raw device token returned in content.
+
+
+================================================================
+PART KB — FOREGROUND RECEIPT TESTS
+================================================================
+
+272. canonical notification already exists.
+
+273. receipt arrives.
+
+274. narrow invalidate.
+
+275. no duplicate record.
+
+276. read state unchanged.
+
+277. unread count canonical.
+
+
+================================================================
+PART KC — DUPLICATE RECEIPT TEST
+================================================================
+
+Same notification twice:
+no duplicate in-app row/toast storm.
+
+
+================================================================
+PART KD — BACKGROUND TAP TEST
+================================================================
+
+278. app backgrounded.
+
+279. tap.
+
+280. resume coordinator.
+
+281. route exactly once.
+
+
+================================================================
+PART KE — COLD START TAP TEST
+================================================================
+
+282. app terminated.
+
+283. tap.
+
+284. auth bootstrap.
+
+285. route.
+
+286. no private flash.
+
+
+================================================================
+PART KF — SIGNED-OUT TAP TEST
+================================================================
+
+287. safe pending target.
+
+288. login.
+
+289. reauthorize.
+
+
+================================================================
+PART KG — USER A NOTIFICATION / USER B SESSION TEST
+================================================================
+
+290. stale A notification.
+
+291. B logged in.
+
+292. tap.
+
+293. B authorization used.
+
+294. A data = 0.
+
+
+================================================================
+PART KH — TENANT REVOKED TEST
+================================================================
+
+Notification target from old Tenant:
+blocked.
+
+
+================================================================
+PART KI — PERSONA DOWNGRADE TEST
+================================================================
+
+Admin notification target tapped in Student persona:
+no automatic elevation.
+
+
+================================================================
+PART KJ — DELETED RESOURCE TEST
+================================================================
+
+Safe not-found.
+
+
+================================================================
+PART KK — UNRELEASED GRADE TEST
+================================================================
+
+Blocked/hidden canonically.
+
+
+================================================================
+PART KL — ASSESSMENT TEST
+================================================================
+
+Tap does not auto-start Attempt.
+
+
+================================================================
+PART KM — ACTIVE ATTEMPT INTERRUPTION TEST
+================================================================
+
+Foreground receipt:
+does not navigate.
+
+Tap:
+uses leave guard.
+
+
+================================================================
+PART KN — FILE LINK TEST
+================================================================
+
+No signed download URL in payload.
+
+Authorized file page only.
+
+
+================================================================
+PART KO — BADGE TESTS
+================================================================
+
+Only if source-backed:
+
+295. canonical unread count.
+
+296. read elsewhere.
+
+297. logout.
+
+298. User B login.
+
+299. no A badge.
+
+
+================================================================
+PART KP — CHANNEL TESTS
+================================================================
+
+If Android channels source-backed:
+
+300. stable IDs.
+
+301. localized names.
+
+302. sensible importance.
+
+303. no duplicate channel churn.
+
+
+================================================================
+PART KQ — CATEGORY TESTS
+================================================================
+
+If iOS categories source-backed:
+no destructive/write action.
+
+
+================================================================
+PART KR — LISTENER LEAK TEST
+================================================================
+
+Repeated:
+
+304. login/logout.
+
+305. locale switch.
+
+306. route change.
+
+307. background/resume.
+
+Listener count stable.
+
+
+================================================================
+PART KS — TOKEN LOG TEST
+================================================================
+
+Search logs/test snapshots:
+raw token occurrences = 0 except deliberately redacted fixtures.
+
+
+================================================================
+PART KT — PROVIDER SECRET SCAN
+================================================================
+
+No:
+
+308. service account private key.
+
+309. APNs private key.
+
+310. server API key.
+
+311. secret JSON committed.
+
+
+================================================================
+PART KU — IOS STATIC VALIDATION
+================================================================
+
+If Push required:
+
+312. plugin registration.
+
+313. push capability/entitlement actual.
+
+314. notification permission code.
+
+315. no unrelated background mode.
+
+316. no extra privacy strings.
+
+317. bundle ID alignment.
+
+
+================================================================
+PART KV — ANDROID STATIC VALIDATION
+================================================================
+
+If Push required:
+
+318. plugin integration.
+
+319. POST_NOTIFICATIONS only where relevant.
+
+320. manifest clean.
+
+321. channels actual.
+
+322. no dangerous unrelated permission.
+
+
+================================================================
+PART KW — IOS BUILD
+================================================================
+
+If Xcode available:
+debug compile.
+
+If unavailable:
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+Do not fabricate APNs end-to-end delivery.
+
+
+================================================================
+PART KX — ANDROID BUILD
+================================================================
+
+If toolchain available:
+debug compile.
+
+Otherwise:
+environment limitation.
+
+
+================================================================
+PART KY — REAL DEVICE LIMITATION
+================================================================
+
+Do not claim:
+
+323. real APNs token.
+
+324. real FCM token.
+
+325. lock-screen display.
+
+326. notification tap from killed app.
+
+327. Android launcher badge.
+
+unless actually tested on compatible device/provider.
+
+
+================================================================
+PART KZ — PROVIDER END-TO-END LIMITATION
+================================================================
+
+Without real provider credentials:
+local/fake provider tests only.
+
+Report honestly.
+
+
+================================================================
+PART LA — CAPACITOR SYNC
+================================================================
+
+If Push plugin/native config changes:
+
+328. fresh Web build.
+
+329. sync.
+
+330. inspect native diff.
+
+331. no unexpected permissions.
+
+
+================================================================
+PART LB — WEB BUILD
+================================================================
+
+Push Native code must tree/guard safely.
+
+Web build PASS.
+
+
+================================================================
+PART LC — PWA REGRESSION
+================================================================
+
+No Web Push unless source-backed.
+
+In-app Notifications PASS.
+
+
+================================================================
+PART LD — PROMPT-2 REGRESSION
+================================================================
+
+332. shell.
+
+333. status bar.
+
+334. safe area.
+
+335. permission UI.
+
+
+================================================================
+PART LE — PROMPT-3 REGRESSION
+================================================================
+
+336. auth.
+
+337. logout.
+
+338. User A→B.
+
+339. session bootstrap.
+
+
+================================================================
+PART LF — PROMPT-4 REGRESSION
+================================================================
+
+340. secure route handler.
+
+341. notification target.
+
+342. cross-Tenant block.
+
+343. Assessment navigation guard.
+
+
+================================================================
+PART LG — PROMPT-6 REGRESSION
+================================================================
+
+344. lifecycle.
+
+345. background tap.
+
+346. resume coordination.
+
+347. no refresh storm.
+
+348. no mutation replay.
+
+
+================================================================
+PART LH — PHASE-10 REGRESSION
+================================================================
+
+349. localization.
+
+350. RTL.
+
+351. navigation.
+
+352. errors.
+
+353. responsive.
+
+354. accessibility.
+
+
+================================================================
+PART LI — PHASE-8 NOTIFICATIONS REGRESSION
+================================================================
+
+Re-run actual canonical Notifications tests:
+
+355. create.
+
+356. audience.
+
+357. read/unread.
+
+358. recipient privacy.
+
+359. cross-Tenant.
+
+360. in-app list.
+
+361. target routing.
+
+
+================================================================
+PART LJ — PHASE-9 REGRESSION
+================================================================
+
+If export-ready notifications actual:
+no private signed URL leak.
+
+General representative reports/privacy tests.
+
+
+================================================================
+PART LK — AUTHORIZATION REGRESSION
+================================================================
+
+362. Student peer blocked.
+
+363. Teacher cross-Offering blocked.
+
+364. Tenant Admin cross-Tenant blocked.
+
+365. Platform Admin implicit academic blocked.
+
+
+================================================================
+PART LL — RLS
+================================================================
+
+If token table migration added:
+RLS/security tests as actual.
+
+Notification/resource tables remain unchanged semantically.
+
+
+================================================================
+PART LM — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART LN — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART LO — BUILD
+================================================================
+
+Web/API/shared PASS.
+
+
+================================================================
+PART LP — OPENAPI
+================================================================
+
+If token registration/deregistration APIs added:
+update OpenAPI.
+
+Schemas must match runtime.
+
+If Push=N/A:
+NOT AFFECTED.
+
+
+================================================================
+PART LQ — DB CHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART LR — DB GENERATE
+================================================================
+
+If migration added:
+expected generated migration must be exactly source-backed.
+
+If no migration:
+CLEAN.
+
+
+================================================================
+PART LS — FRESH INSTALL
+================================================================
+
+If migration added:
+fresh DB install/bootstrap must pass.
+
+
+================================================================
+PART LT — UPGRADE
+================================================================
+
+If migration added:
+actual previous schema → current upgrade passes.
+
+
+================================================================
+PART LU — MIGRATION REPEATABILITY
+================================================================
+
+If migration exists:
+bootstrap/upgrade x2.
+
+No drift.
+
+
+================================================================
+PART LV — ARCHITECTURE
+================================================================
+
+Verify:
+
+366. push plugin only Web/native layer.
+
+367. provider service server-side.
+
+368. canonical notification audience in domain/backend.
+
+369. client does not choose recipients.
+
+370. device token not auth.
+
+371. payload not domain source of truth.
+
+
+================================================================
+PART LW — MODULE BOUNDARIES
+================================================================
+
+No API server importing Capacitor.
+
+No domain package importing native Push plugin.
+
+
+================================================================
+PART LX — NO SECOND NOTIFICATION DOMAIN
+================================================================
+
+No:
+
+native_notifications
+push_notifications duplicate business table
+
+unless actual source architecture explicitly defines delivery-attempt records.
+
+Default token table only if needed.
+
+
+================================================================
+PART LY — DELIVERY ATTEMPT TABLE
+================================================================
+
+Do not add unless source explicitly requires reliable delivery audit.
+
+Production infrastructure later.
+
+
+================================================================
+PART LZ — DEPENDENCY POLICY
+================================================================
+
+Expected if Push required:
+minimal official Capacitor PushNotifications plugin and provider/server SDK only if current source/provider abstraction truly needs it.
+
+Do not add:
+
+OneSignal
+Firebase Admin
+APNs library
+
+all together.
+
+Choose source-backed minimum.
+
+
+================================================================
+PART MA — NO CLIENT FIREBASE DATABASE
+================================================================
+
+Push does not justify Firestore/Realtime DB.
+
+
+================================================================
+PART MB — NO SUPABASE CHANGE
+================================================================
+
+No production Supabase move.
+
+
+================================================================
+PART MC — NO REDIS
+================================================================
+
+No queue/Redis unless Phase 12 later requires.
+
+
+================================================================
+PART MD — NO CRON INFRA
+================================================================
+
+No scheduled push engine unless source already has scheduling.
+
+
+================================================================
+PART ME — NO CLOUD FUNCTIONS
+================================================================
+
+No.
+
+
+================================================================
+PART MF — LOCAL-FIRST
+================================================================
+
+Push architecture must be testable locally with fake/disabled provider.
+
+Canonical Notifications still work.
+
+
+================================================================
+PART MG — ERROR POLICY
+================================================================
+
+Push provider unavailable must not make app unusable.
+
+Push is secondary delivery.
+
+
+================================================================
+PART MH — USER-FACING ERROR POLICY
+================================================================
+
+Do not show backend provider errors to ordinary users.
+
+Settings may say:
+"Notifications could not be enabled"
+with safe retry.
+
+
+================================================================
+PART MI — TOKEN REGISTRATION FAILURE
+================================================================
+
+In-app Notifications still work.
+
+Retry later explicitly/idempotently according to architecture.
+
+
+================================================================
+PART MJ — PERMISSION DENIAL
+================================================================
+
+Not an error requiring repeated toast.
+
+
+================================================================
+PART MK — NOTIFICATION TAP FAILURE
+================================================================
+
+If resource unavailable:
+show canonical 404/403/error page.
+
+Do not display payload details.
+
+
+================================================================
+PART ML — APP OPEN FROM MALFORMED PUSH
+================================================================
+
+Safe default route.
+
+No crash.
+
+
+================================================================
+PART MM — UNKNOWN NOTIFICATION TYPE
+================================================================
+
+Ignore target or open Notifications list according to safe source-backed fallback.
+
+No arbitrary dynamic route.
+
+
+================================================================
+PART MN — UNSUPPORTED PAYLOAD VERSION
+================================================================
+
+Safe fallback.
+
+No crash.
+
+
+================================================================
+PART MO — PUSH PAYLOAD PROTOTYPE POLLUTION
+================================================================
+
+Strict schema parse.
+
+Do not spread arbitrary payload into config/state.
+
+
+================================================================
+PART MP — LONG STRINGS
+================================================================
+
+Bound payload fields.
+
+No memory/layout abuse.
+
+
+================================================================
+PART MQ — BIDI PAYLOAD
+================================================================
+
+Render as plain text.
+
+No HTML injection.
+
+
+================================================================
+PART MR — HTML
+================================================================
+
+Do not render notification body as HTML.
+
+
+================================================================
+PART MS — MARKDOWN
+================================================================
+
+If canonical Notifications support Markdown, Push should still send plain safe summary unless source specifically renders formatted notification.
+
+
+================================================================
+PART MT — PUSH TOKEN API CSRF TESTS
+================================================================
+
+If API added:
+
+372. valid.
+
+373. missing CSRF.
+
+374. invalid CSRF.
+
+375. hostile origin.
+
+376. Native origin.
+
+377. auth required.
+
+
+================================================================
+PART MU — PUSH TOKEN AUTH TESTS
+================================================================
+
+378. signed out blocked.
+
+379. current user register.
+
+380. arbitrary userId ignored/rejected.
+
+381. cross-user delete blocked.
+
+
+================================================================
+PART MV — TOKEN OWNERSHIP TESTS
+================================================================
+
+382. A token register.
+
+383. A logout.
+
+384. B register same token.
+
+385. A no longer active owner.
+
+386. B active owner according to policy.
+
+
+================================================================
+PART MW — MULTIPLE DEVICE TESTS
+================================================================
+
+387. A device 1.
+
+388. A device 2.
+
+389. both receive.
+
+390. device 1 invalidated.
+
+391. device 2 remains.
+
+
+================================================================
+PART MX — TOKEN ROTATION TESTS
+================================================================
+
+392. old token.
+
+393. new token.
+
+394. no duplicate active old/new if replacement semantics actual.
+
+395. old provider invalidation safe.
+
+
+================================================================
+PART MY — PROVIDER FAILURE TESTS
+================================================================
+
+396. transient.
+
+397. permanent invalid token.
+
+398. partial failure.
+
+399. timeout.
+
+400. malformed response.
+
+
+================================================================
+PART MZ — NOTIFICATION PRIVACY TESTS
+================================================================
+
+Assert push payload contains only source-approved fields.
+
+No protected DTO serialization.
+
+
+================================================================
+PART NA — SERVER TEMPLATE TESTS
+================================================================
+
+If server renders localized titles/bodies:
+
+401. English.
+
+402. Arabic.
+
+403. missing locale fallback.
+
+404. interpolation safe.
+
+405. no user-generated HTML.
+
+
+================================================================
+PART NB — CHANNEL LOCALIZATION TESTS
+================================================================
+
+If actual:
+English/Arabic resource parity.
+
+
+================================================================
+PART NC — SETTINGS ACCESSIBILITY TESTS
+================================================================
+
+If permission UI exists:
+keyboard/focus/labels.
+
+
+================================================================
+PART ND — FOREGROUND ACCESSIBILITY TESTS
+================================================================
+
+No double live-region spam.
+
+
+================================================================
+PART NE — NOTIFICATION TAP FOCUS TESTS
+================================================================
+
+Route heading gets focus per Prompt 10.
+
+
+================================================================
+PART NF — APP BADGE PRIVACY TEST
+================================================================
+
+If actual:
+A logout → badge cleared/recomputed.
+
+B login → B count.
+
+
+================================================================
+PART NG — PERSISTED TOKEN CLIENT STORAGE AUDIT
+================================================================
+
+Raw push token may be persisted by native provider internally.
+
+Do not duplicate into:
+
+localStorage
+sessionStorage
+IndexedDB
+Preferences
+
+unless source/provider integration truly requires and privacy reasoning is documented.
+
+Prefer plugin/provider ownership.
+
+
+================================================================
+PART NH — RAW TOKEN UI
+================================================================
+
+Never render.
+
+
+================================================================
+PART NI — DEBUG SCREEN
+================================================================
+
+Do not add token debug UI to production app.
+
+
+================================================================
+PART NJ — DEV LOG
+================================================================
+
+Redact token.
+
+
+================================================================
+PART NK — PRODUCTION CONFIG GATE
+================================================================
+
+No production APNs/FCM credential required for Prompt 7 completion if architecture/local deterministic tests are green.
+
+But clearly mark external provider/device verification as deferred.
+
+
+================================================================
+PART NL — SOURCE REQUIRED REAL PROVIDER?
+================================================================
+
+If Master Architecture explicitly says real provider setup must be done in Phase 11 rather than Phase 12:
+follow source.
+
+Otherwise current phase remains local-first.
+
+
+================================================================
+PART NM — NO FAKE COMPLETE CLAIM
+================================================================
+
+Distinguish:
+
+REPOSITORY PUSH ARCHITECTURE COMPLETE
+
+from
+
+PRODUCTION APNs/FCM DELIVERY VERIFIED.
+
+The latter may remain deferred.
+
+
+================================================================
+PART NN — DOCUMENTATION
+================================================================
+
+Update existing living docs minimally with ACTUAL:
+
+406. Push source decision.
+
+407. N/A proof if not required.
+
+or if required:
+
+408. canonical Notifications relationship.
+
+409. token model.
+
+410. token registration endpoint.
+
+411. logout/User A→B association.
+
+412. token rotation.
+
+413. provider abstraction.
+
+414. permission timing.
+
+415. iOS permission.
+
+416. Android permission.
+
+417. payload schema.
+
+418. privacy minimization.
+
+419. foreground behavior.
+
+420. cold/background tap flow.
+
+421. secure routing.
+
+422. badges/channels/categories actual.
+
+423. provider-production config deferred.
+
+424. real-device limitations.
+
+425. Prompt-8 handoff.
+
+Do NOT create giant standalone Push report.
+
+
+================================================================
+PART NO — GIT BOUNDARY
+================================================================
+
+426. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+427. Preserve unrelated worktree changes.
+
+
+================================================================
+PART NP — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+428. inventing Push when source says nothing.
+
+429. treating device token as user auth.
+
+430. accepting userId from client token registration.
+
+431. accepting role from Push payload.
+
+432. accepting tenant authority from payload.
+
+433. accepting arbitrary route.
+
+434. opening arbitrary external URL.
+
+435. putting full Grade in payload unnecessarily.
+
+436. putting answer key in payload.
+
+437. putting private Support body in payload unnecessarily.
+
+438. putting signed file URL in payload.
+
+439. embedding APNs private key.
+
+440. embedding Firebase service-account key.
+
+441. committing production provider files/secrets.
+
+442. requesting notification permission on first launch without source UX.
+
+443. repeated permission prompts.
+
+444. creating duplicate Notification record from push receipt.
+
+445. marking Notification read on delivery.
+
+446. automatically starting Assessment.
+
+447. executing domain mutation from notification action.
+
+448. sending to all Tenant tokens then filtering client-side.
+
+449. keeping A token associated with B unsafely.
+
+450. exposing raw tokens in API DTO.
+
+451. logging raw tokens.
+
+452. creating Web Push without source.
+
+453. creating background sync through silent push.
+
+454. adding cloud queue/Redis.
+
+455. claiming production delivery verified without provider/device.
+
+456. weakening Prompt-4 routing security.
+
+457. weakening Prompt-3 auth.
+
+458. weakening RLS.
+
+459. adding unrelated dependencies.
+
+460. committing/pushing.
+
+
+================================================================
+PART NQ — BLOCKING CONDITIONS
+================================================================
+
+If PUSH_REQUIRED = NO:
+
+Prompt 7 is NOT COMPLETE only if:
+
+461. source decision remains unresolved.
+
+462. existing in-app Notifications regress.
+
+463. notification-target secure routing regresses.
+
+464. auth/lifecycle regress.
+
+Otherwise N/A closure is valid.
+
+
+If PUSH_REQUIRED = YES:
+
+Prompt 7 is NOT COMPLETE if:
+
+465. token can register for arbitrary user.
+
+466. User A token remains active for B unsafely.
+
+467. raw token exposed/logged.
+
+468. push payload can grant role/tenant/resource authority.
+
+469. cross-Tenant notification opens data.
+
+470. peer Student data opens.
+
+471. notification tap bypasses auth.
+
+472. cold-start tap shows private page before auth.
+
+473. duplicate tap navigates twice unsafely.
+
+474. foreground receipt creates duplicate Notification record.
+
+475. delivery marks read incorrectly.
+
+476. payload leaks answer key/private Grade/Support data.
+
+477. permission prompts loop.
+
+478. Android permission handling broken.
+
+479. iOS entitlement/plugin config broken.
+
+480. required token rotation broken.
+
+481. invalid tokens retried forever.
+
+482. provider failure breaks canonical academic mutation.
+
+483. Push code breaks Web/PWA.
+
+484. Prompt-6 lifecycle regresses.
+
+485. Typecheck/build fails.
+
+
+================================================================
+PART NR — QUALITY GATES — N/A PATH
+================================================================
+
+If PUSH_REQUIRED = NO, required gates:
+
+486. Master Architecture Push Audit:
+PASS.
+
+487. Push Requirement:
+NOT SOURCE-BACKED.
+
+488. Push Plugin Added:
+NO.
+
+489. Push DB Migration:
+NONE.
+
+490. Push Permissions Added:
+NONE.
+
+491. Push Provider Added:
+NONE.
+
+492. In-App Notifications:
+PASS.
+
+493. Notification Routing Foundation:
+PASS.
+
+494. Prompt-3 Auth Regression:
+PASS.
+
+495. Prompt-4 Routing Regression:
+PASS.
+
+496. Prompt-6 Lifecycle Regression:
+PASS.
+
+497. Phase-10 Regression:
+PASS.
+
+498. Phase-8 Notifications Regression:
+PASS.
+
+499. Typecheck:
+PASS.
+
+500. Lint:
+PASS.
+
+501. Web Build:
+PASS.
+
+502. API Build:
+PASS.
+
+503. db:check:
+PASS.
+
+504. db:generate:
+CLEAN.
+
+Then Prompt 7 can be COMPLETE as N/A.
+
+
+================================================================
+PART NS — QUALITY GATES — PUSH REQUIRED PATH
+================================================================
+
+If Push is required:
+
+505. Master Architecture Push Audit:
+PASS.
+
+506. Push Requirement:
+CONFIRMED.
+
+507. Canonical Notifications Reused:
+PASS.
+
+508. Device Token Model:
+PASS.
+
+509. Token Registration:
+PASS.
+
+510. Token Rotation:
+PASS.
+
+511. Token Invalidation:
+PASS.
+
+512. Logout Association:
+PASS.
+
+513. User A→B:
+PASS.
+
+514. Multiple Devices:
+PASS / N/A.
+
+515. Push Plugin:
+PASS.
+
+516. iOS Permission:
+PASS / N/A.
+
+517. Android Permission:
+PASS / N/A.
+
+518. Permission UX:
+PASS.
+
+519. Provider Abstraction:
+PASS.
+
+520. Local/Fake Provider:
+PASS.
+
+521. Production Secret Embedded:
+0.
+
+522. Foreground Receipt:
+PASS.
+
+523. Duplicate Receipt:
+PASS.
+
+524. Read State:
+PASS.
+
+525. Cold Tap:
+PASS.
+
+526. Background Tap:
+PASS.
+
+527. Foreground Tap:
+PASS.
+
+528. Duplicate Tap:
+PASS.
+
+529. Signed-Out Tap:
+PASS.
+
+530. User A Notification Tapped By B:
+BLOCKED/SAFE.
+
+531. Cross-Tenant Tap:
+BLOCKED.
+
+532. Peer Student:
+BLOCKED.
+
+533. Teacher Cross-Offering:
+BLOCKED.
+
+534. Platform Admin Implicit Academic:
+BLOCKED.
+
+535. Assessment Auto-Start:
+0.
+
+536. Payload Privacy:
+PASS.
+
+537. Signed File URL In Payload:
+0.
+
+538. Answer Key In Payload:
+0.
+
+539. Sensitive Raw DTO In Payload:
+0.
+
+540. Raw Push Token Logs:
+0.
+
+541. Badges:
+PASS / N/A.
+
+542. Android Channels:
+PASS / N/A.
+
+543. iOS Categories:
+PASS / N/A.
+
+544. Localization:
+PASS.
+
+545. RTL:
+PASS.
+
+546. Accessibility:
+PASS.
+
+547. Prompt-2 Regression:
+PASS.
+
+548. Prompt-3 Regression:
+PASS.
+
+549. Prompt-4 Regression:
+PASS.
+
+550. Prompt-6 Regression:
+PASS.
+
+551. Phase-10 Regression:
+PASS.
+
+552. Phase-8 Notifications Regression:
+PASS.
+
+553. Authorization Regression:
+PASS.
+
+554. RLS Representative:
+PASS.
+
+555. Typecheck:
+PASS.
+
+556. Lint:
+PASS.
+
+557. Web Build:
+PASS.
+
+558. API Build:
+PASS.
+
+559. Capacitor Sync:
+PASS / N/A.
+
+560. Android Build:
+PASS / ENV-LIMITED / N/A.
+
+561. iOS Build:
+PASS / ENV-LIMITED / N/A.
+
+562. Architecture:
+PASS.
+
+563. Module Boundaries:
+PASS.
+
+564. OpenAPI:
+PASS / NOT AFFECTED.
+
+565. db:check:
+PASS.
+
+566. db:generate:
+CLEAN / EXPECTED MIGRATION APPLIED.
+
+
+================================================================
+PART NT — REPEATABILITY — N/A PATH
+================================================================
+
+If Push is not required:
+
+567. Push Requirement Audit:
+PASS x2 through source/repo verification.
+
+568. In-App Notifications:
+PASS x2.
+
+569. Secure Notification Target Routing:
+PASS x2.
+
+570. Web Regression:
+PASS x2.
+
+571. Local Verify:
+PASS x2 where canonical.
+
+572. Flaky Core Tests:
+0.
+
+
+================================================================
+PART NU — REPEATABILITY — PUSH REQUIRED PATH
+================================================================
+
+Repeat high-risk flows twice:
+
+573. Permission State:
+PASS x2.
+
+574. Token Registration:
+PASS x2.
+
+575. Duplicate Registration:
+PASS x2.
+
+576. Token Rotation:
+PASS x2.
+
+577. Logout Detach:
+PASS x2.
+
+578. User A→B Same Device:
+PASS x2.
+
+579. Multiple Devices:
+PASS x2 / N/A.
+
+580. Invalid Token Cleanup:
+PASS x2.
+
+581. Partial Provider Failure:
+PASS x2.
+
+582. Foreground Receipt:
+PASS x2.
+
+583. Duplicate Receipt:
+PASS x2.
+
+584. Cold Tap:
+PASS x2.
+
+585. Background Tap:
+PASS x2.
+
+586. Duplicate Tap:
+PASS x2.
+
+587. Signed-Out Tap:
+PASS x2.
+
+588. User-A Notification Under User-B:
+BLOCKED x2.
+
+589. Cross-Tenant Target:
+BLOCKED x2.
+
+590. Peer Student Target:
+BLOCKED x2.
+
+591. Platform Admin Academic Target:
+BLOCKED x2.
+
+592. Assessment Auto-Start:
+0 x2.
+
+593. Payload Privacy:
+PASS x2.
+
+594. Token Log Scan:
+PASS x2.
+
+595. Lifecycle Coordination:
+PASS x2.
+
+596. Web Regression:
+PASS x2.
+
+597. In-App Notifications Regression:
+PASS x2.
+
+598. Local Verify:
+PASS x2 where canonical.
+
+599. Flaky Core Tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE DECISION
+[ ] Master Architecture push sections re-read
+[ ] actual repository searched
+[ ] push requirement explicitly YES or NO
+[ ] no "maybe"
+[ ] no push invented from generic Notifications
+
+IF PUSH = NO
+[ ] PushNotifications plugin NOT added
+[ ] Firebase NOT added
+[ ] APNs config NOT added
+[ ] FCM config NOT added
+[ ] OneSignal NOT added
+[ ] device-token table NOT added
+[ ] notification permission NOT added
+[ ] in-app Notifications PASS
+[ ] secure notification-target routing PASS
+[ ] Prompt-3 auth PASS
+[ ] Prompt-4 navigation PASS
+[ ] Prompt-6 lifecycle PASS
+[ ] Web/PWA PASS
+[ ] Prompt 7 marked COMPLETE as N/A
+
+IF PUSH = YES
+[ ] canonical Notification domain reused
+[ ] push is delivery channel only
+[ ] no second notification domain
+[ ] device token not auth
+[ ] payload not authority
+[ ] provider choice source-backed
+[ ] fake/local provider available
+[ ] production credentials absent
+
+TOKEN MODEL
+[ ] existing model reused OR justified migration
+[ ] user derived server-side
+[ ] token operational/private
+[ ] no raw token DTO
+[ ] no raw token logs
+[ ] no hardware identifiers
+[ ] no advertising IDs
+[ ] no fingerprinting
+
+TOKEN REGISTRATION
+[ ] authenticated
+[ ] CSRF
+[ ] strict schema
+[ ] idempotent
+[ ] duplicate-safe
+[ ] token length bounded
+[ ] arbitrary userId rejected
+[ ] arbitrary role rejected
+[ ] arbitrary tenant authority rejected
+
+TOKEN ROTATION
+[ ] old→new
+[ ] no duplicate active stale endpoint
+[ ] logged-out rotation safe
+[ ] invalid token cleanup
+
+LOGOUT
+[ ] server association handled
+[ ] local private state cleared
+[ ] badge recomputed/cleared if actual
+[ ] stale delivered notification still reauthorized
+[ ] no A→B leakage
+
+USER A→B
+[ ] same token safe
+[ ] old association removed/deactivated according to policy
+[ ] B registration safe
+[ ] stale A notification tapped by B is blocked/re-authorized
+[ ] A data 0
+
+MULTIPLE DEVICES
+[ ] actual / N/A
+[ ] fanout
+[ ] per-device invalidation
+[ ] one invalid endpoint does not break others
+
+PERMISSIONS
+[ ] no first-launch prompt unless source-backed
+[ ] explicit user action where appropriate
+[ ] denied
+[ ] permanently denied
+[ ] authorized
+[ ] not determined
+[ ] provisional actual / N/A
+[ ] in-app Notifications work when denied
+
+IOS
+[ ] Push plugin actual
+[ ] push capability actual
+[ ] permission
+[ ] no fake production APNs certificate
+[ ] no unrelated background mode
+[ ] compile actual status
+
+ANDROID
+[ ] Push plugin actual
+[ ] Android 13+ permission
+[ ] older versions handled
+[ ] channels actual / N/A
+[ ] no dangerous unrelated permissions
+[ ] compile actual status
+
+PROVIDER
+[ ] source-backed
+[ ] one primary strategy
+[ ] no OneSignal unless source-backed
+[ ] no competing FCM/APNs abstraction confusion
+[ ] no production private key
+[ ] test fake provider
+[ ] transient vs permanent failure
+
+DELIVERY
+[ ] canonical recipient audience
+[ ] no send-to-everyone-then-client-filter
+[ ] one user multiple devices actual
+[ ] invalid token cleanup
+[ ] partial failure safe
+[ ] provider failure does not corrupt domain transaction
+
+PAYLOAD
+[ ] strict schema
+[ ] minimal
+[ ] notification ID
+[ ] type
+[ ] target descriptor
+[ ] no arbitrary URL
+[ ] no role authority
+[ ] no tenant authority
+[ ] no resource authorization authority
+[ ] no access token
+[ ] no refresh token
+[ ] no signed file URL
+[ ] no answer key
+[ ] no full private Grade DTO
+[ ] no internal Support note
+[ ] no HTML execution
+
+FOREGROUND
+[ ] no duplicate Notification row
+[ ] read state unchanged
+[ ] narrow query invalidation
+[ ] no toast duplication storm
+[ ] active Assessment not forcibly interrupted
+
+BACKGROUND
+[ ] OS handles display
+[ ] no JS background domain dependency
+[ ] no silent mutation
+[ ] no background sync invention
+
+TERMINATED
+[ ] no assumption JS receives notification
+[ ] tap cold-start path safe
+
+TAP ROUTING
+[ ] Prompt-4 handler reused
+[ ] cold start
+[ ] warm/background
+[ ] foreground action actual
+[ ] duplicate tap
+[ ] signed-out
+[ ] stale resource
+[ ] deleted resource
+[ ] cross-Tenant
+[ ] peer Student
+[ ] teacher cross-Offering
+[ ] Platform Admin boundary
+[ ] no arbitrary external link
+
+AUTH
+[ ] Prompt-3 bootstrap
+[ ] expired session
+[ ] login then reauthorize
+[ ] no push-specific auth system
+[ ] no token-based auth
+
+ASSESSMENT
+[ ] push cannot start Attempt automatically
+[ ] active Attempt leave guard
+[ ] no answer key
+[ ] no submit action from notification
+
+GRADES
+[ ] released visibility canonical
+[ ] no private value payload unless source explicitly allows
+[ ] unreleased Grade blocked
+
+ATTENDANCE
+[ ] no detailed peer/private data
+[ ] no mark-present action from OS notification
+
+SUPPORT
+[ ] body privacy
+[ ] internal notes blocked
+[ ] generic safe preview
+
+FILES
+[ ] no signed file URL
+[ ] tap to authorized resource
+[ ] Prompt-5 private file flow remains
+
+BADGES
+[ ] source-backed / N/A
+[ ] canonical unread count
+[ ] no local increment authority
+[ ] A→B safe
+
+CHANNELS
+[ ] source-backed / N/A
+[ ] stable IDs
+[ ] localized names
+[ ] sensible importance
+[ ] no duplicate channel churn
+
+IOS CATEGORIES
+[ ] source-backed / N/A
+[ ] no stateful academic actions
+
+LOCALIZATION
+[ ] English
+[ ] Arabic
+[ ] source-backed Push templates parity
+[ ] user-generated content not auto-translated
+[ ] missing keys/templates 0
+
+RTL
+[ ] in-app controls
+[ ] safe Unicode payload
+[ ] no manual direction corruption
+
+ACCESSIBILITY
+[ ] permission UI
+[ ] settings state
+[ ] foreground announcement not duplicated
+[ ] tap route focus
+
+LIFECYCLE
+[ ] Prompt-6 coordinator
+[ ] background tap
+[ ] active event
+[ ] token event
+[ ] permission-settings return
+[ ] no refresh storm
+[ ] no duplicate navigation
+
+WEB
+[ ] Web build safe
+[ ] no native Push plugin crash
+[ ] no Web Push unless source-backed
+[ ] in-app Notifications unchanged
+
+PWA
+[ ] no Firebase messaging SW unless source-backed
+[ ] in-app Notifications unchanged
+
+PHASE-8
+[ ] canonical Notifications
+[ ] read/unread
+[ ] audience
+[ ] privacy
+[ ] routing
+
+PROMPT-3
+[ ] auth
+[ ] logout
+[ ] A→B
+[ ] CSRF
+[ ] CORS
+
+PROMPT-4
+[ ] secure target routing
+[ ] no arbitrary path
+[ ] cross-Tenant
+[ ] Assessment leave guard
+
+PROMPT-6
+[ ] lifecycle
+[ ] resume
+[ ] no duplicate work
+[ ] network
+[ ] no mutation replay
+
+PHASE-10
+[ ] localization
+[ ] RTL
+[ ] responsive
+[ ] errors
+[ ] accessibility
+
+AUTHORIZATION
+[ ] Student own
+[ ] Student peer blocked
+[ ] Teacher scope
+[ ] cross-Offering blocked
+[ ] Tenant Admin own
+[ ] cross-Tenant blocked
+[ ] Platform Admin academic boundary
+
+RLS
+[ ] actual token table security if added
+[ ] no notification/resource bypass
+
+SECURITY
+[ ] push token not auth
+[ ] raw push token logs 0
+[ ] APNs private key 0
+[ ] FCM server secret 0
+[ ] service account private key 0
+[ ] arbitrary route 0
+[ ] external URL injection 0
+[ ] role escalation 0
+[ ] tenant escalation 0
+[ ] domain mutation from push 0
+
+PRIVACY
+[ ] payload minimization
+[ ] no answer key
+[ ] no signed file URL
+[ ] no private Support note
+[ ] no unnecessary Grade value
+[ ] shared-device A→B safe
+[ ] notification-center persistence considered
+
+API
+[ ] token registration actual / N/A
+[ ] token deregistration actual / N/A
+[ ] OpenAPI updated if changed
+[ ] no raw token exposure
+
+DB
+[ ] migration only if Push required + no existing model
+[ ] no second Notifications business table
+[ ] fresh install if migration
+[ ] upgrade if migration
+[ ] db:check PASS
+[ ] db:generate expected/CLEAN
+
+DEPENDENCIES
+[ ] minimal
+[ ] official Capacitor Push plugin only if required
+[ ] provider SDK only if source-backed
+[ ] no OneSignal unless source-backed
+[ ] no Web Push packages unless source-backed
+[ ] no queue framework
+[ ] no unrelated upgrades
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS
+[ ] Android actual status
+[ ] iOS actual status
+
+CAPACITOR
+[ ] sync if plugin added
+[ ] no unrelated native churn
+[ ] plugin version aligned
+
+REPEATABILITY
+[ ] source decision stable
+[ ] token register PASS x2 / N/A
+[ ] duplicate register PASS x2 / N/A
+[ ] rotation PASS x2 / N/A
+[ ] logout detach PASS x2 / N/A
+[ ] A→B PASS x2 / N/A
+[ ] invalid token cleanup PASS x2 / N/A
+[ ] foreground receipt PASS x2 / N/A
+[ ] duplicate receipt PASS x2 / N/A
+[ ] cold tap PASS x2 / N/A
+[ ] background tap PASS x2 / N/A
+[ ] duplicate tap PASS x2 / N/A
+[ ] signed-out tap PASS x2 / N/A
+[ ] unauthorized target BLOCKED x2 / N/A
+[ ] cross-Tenant BLOCKED x2 / N/A
+[ ] privacy payload PASS x2 / N/A
+[ ] token logs 0 x2 / N/A
+[ ] lifecycle PASS x2
+[ ] Web regression PASS x2
+[ ] in-app Notifications PASS x2
+[ ] Local Verify PASS x2 / actual
+[ ] flaky core tests 0
+
+EXTERNAL
+[ ] production APNs credentials NONE
+[ ] production FCM service credential NONE
+[ ] production push cloud provider NOT CONFIGURED
+[ ] real-provider delivery honestly deferred if not available
+[ ] real-device push honestly deferred if not available
+[ ] production signing NONE
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE — IF PUSH REQUIRED
+================================================================
+
+CANONICAL NOTIFICATION:
+
+
+DOMAIN EVENT
+    │
+    ▼
+CANONICAL NOTIFICATION SERVICE
+    │
+    ▼
+AUTHORIZED RECIPIENTS
+    │
+    ├───────────────┐
+    ▼               ▼
+IN-APP RECORD    PUSH DELIVERY
+                    │
+                    ▼
+              VALID DEVICE TOKENS
+                    │
+              ┌─────┴─────┐
+              ▼           ▼
+             IOS       ANDROID
+
+
+Push is not a second Notification domain.
+
+
+================================================================
+DEVICE TOKEN TARGET
+================================================================
+
+OS / PUSH PROVIDER
+       │
+       ▼
+DEVICE TOKEN
+       │
+       ▼
+AUTHENTICATED REGISTRATION
+       │
+       ▼
+CURRENT APP USER
+       │
+       ▼
+SERVER-SIDE DELIVERY ENDPOINT
+
+
+Token never means:
+"this user is Admin."
+
+
+================================================================
+USER A → USER B TARGET
+================================================================
+
+DEVICE TOKEN T
+
+USER A
+   │
+   ▼
+T associated with A
+
+A LOGOUT
+   │
+   ▼
+A association disabled/detached
+
+USER B LOGIN
+   │
+   ▼
+T safely associated with B
+
+
+If old A notification remains in OS tray:
+
+B TAPS IT
+   │
+   ▼
+B AUTHORIZATION USED
+   │
+   ▼
+A RESOURCE BLOCKED
+
+
+================================================================
+PUSH RECEIPT TARGET
+================================================================
+
+PUSH ARRIVES
+    │
+    ▼
+MINIMAL PAYLOAD
+    │
+    ▼
+NO BUSINESS MUTATION
+    │
+    ▼
+IF APP ACTIVE:
+NARROW NOTIFICATION INVALIDATION / PRESENTATION
+
+IF APP BACKGROUND:
+OS PRESENTS
+
+
+No duplicate canonical Notification record.
+
+
+================================================================
+NOTIFICATION TAP TARGET
+================================================================
+
+USER TAPS
+   │
+   ▼
+STRICT PAYLOAD PARSER
+   │
+   ▼
+SAFE ROUTE DESCRIPTOR
+   │
+   ▼
+APP AUTH READY?
+   │
+   ├── NO → LOGIN / SESSION BOOTSTRAP
+   │
+   └── YES
+          │
+          ▼
+TENANT / PERSONA / RESOURCE AUTH
+          │
+          ▼
+PROMPT-4 ROUTER
+          │
+          ▼
+API / RLS
+
+
+================================================================
+PRIVACY TARGET
+================================================================
+
+BAD:
+
+{
+  "student": "Full Name",
+  "grade": 63,
+  "classRank": 97,
+  "answerKey": "...",
+  "signedFileUrl": "...",
+  "supportMessage": "full private body"
+}
+
+
+Preferred minimal concept:
+
+{
+  "notificationId": "...",
+  "type": "grade_released",
+  "target": {
+    "kind": "grade"
+  },
+  "title": "New grade available",
+  "body": "Open the app to view the details."
+}
+
+
+Exact copy/types must come from actual source.
+
+
+================================================================
+PERMISSION TARGET
+================================================================
+
+APP WORKS NORMALLY
+      │
+      ▼
+USER REACHES SOURCE-BACKED NOTIFICATION ENABLE UX
+      │
+      ▼
+REQUEST OS PERMISSION
+      │
+   ┌──┴────┐
+   ▼       ▼
+GRANTED   DENIED
+   │       │
+   ▼       ▼
+REGISTER  IN-APP NOTIFICATIONS
+TOKEN     STILL WORK
+
+
+================================================================
+PROVIDER TARGET
+================================================================
+
+CANONICAL PUSH SERVICE
+        │
+        ▼
+PROVIDER INTERFACE
+        │
+   ┌────┴─────┐
+   ▼          ▼
+LOCAL FAKE   PRODUCTION PROVIDER
+TEST         (PHASE 12/13 CONFIG)
+
+
+Prompt 7 does not require real production credentials.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone Push report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- push requirement
+- plugin state
+- provider
+- device-token table
+- permission states
+- APNs/FCM setup
+- build results
+- real-device delivery
+- migration counts
+- test counts
+- PASS values
+
+
+FIRST LINE MUST BE:
+
+PHASE 11 — PROMPT 7: COMPLETE
+
+or
+
+PHASE 11 — PROMPT 7: NOT COMPLETE
+
+
+Then report the source decision explicitly.
+
+
+Use approximately this format:
+
+
+PHASE 11 — PROMPT 7: COMPLETE
+or
+PHASE 11 — PROMPT 7: NOT COMPLETE
+
+
+Push Requirement:
+<CONFIRMED SOURCE-BACKED / NOT SOURCE-BACKED>
+
+
+Master Architecture Push Audit:
+<PASS / FAIL>
+
+
+If NOT SOURCE-BACKED:
+
+Native Push:
+N/A
+
+Push Plugin Added:
+NO
+
+Push Provider Added:
+NO
+
+Push Permission Added:
+NO
+
+Device Token Model Added:
+NO
+
+Migration:
+NONE
+
+In-App Notifications:
+<PASS / FAIL>
+
+Secure Notification Target Routing:
+<PASS / FAIL>
+
+Prompt-3 Auth Regression:
+<PASS / FAIL>
+
+Prompt-4 Navigation Regression:
+<PASS / FAIL>
+
+Prompt-6 Lifecycle Regression:
+<PASS / FAIL>
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Phase-8 Notifications Regression:
+<PASS / FAIL>
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+Repeatability:
+<PASS / FAIL>
+
+Cloud:
+NONE
+
+Production Push Provider:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+Known unresolved Phase-11 Prompt-7 blockers:
+<0 OR exact>
+
+READY FOR PHASE 11 PROMPT 8
+or
+NOT READY FOR PHASE 11 PROMPT 8
+
+
+If PUSH IS SOURCE-BACKED, use:
+
+PHASE 11 — PROMPT 7: COMPLETE
+or
+PHASE 11 — PROMPT 7: NOT COMPLETE
+
+
+Push Requirement:
+CONFIRMED SOURCE-BACKED
+
+
+Canonical Notifications:
+<PASS / FAIL>
+
+Second Notification Domain:
+NONE
+
+
+Push Provider Architecture:
+<PASS / FAIL>
+
+Provider:
+<actual>
+
+Local Fake Provider:
+<PASS / FAIL>
+
+Production Provider Credentials:
+NOT CONFIGURED
+
+
+Device Token Model:
+<actual>
+
+Existing Model Reused:
+<YES / NO>
+
+Migration Required:
+<YES / NO>
+
+New Migration:
+<actual / NONE>
+
+
+Token Registration:
+<PASS / FAIL>
+
+Authenticated:
+YES
+
+CSRF:
+<actual>
+
+Client-Supplied userId Authority:
+NO
+
+Duplicate Registration:
+<SAFE / FAIL>
+
+Raw Token Returned To Client API:
+<NO / actual>
+
+
+Token Rotation:
+<PASS / FAIL>
+
+Invalid Token Cleanup:
+<PASS / FAIL>
+
+
+Logout Token Handling:
+<PASS / FAIL>
+
+User A → User B Same Device:
+<PASS / FAIL>
+
+A Active Association After B Login:
+<0 / actual>
+
+
+Multiple Devices:
+<PASS / N/A / FAIL>
+
+
+Raw Token Logging:
+0
+
+Raw Token User-Facing UI:
+0
+
+
+Push Plugin:
+<actual>
+
+New Plugin:
+<actual / NONE>
+
+Capacitor Major Alignment:
+<PASS / N/A / FAIL>
+
+
+iOS Push:
+<PASS / N/A / FAIL>
+
+Permission:
+<actual>
+
+Entitlement:
+<actual>
+
+Real APNs Delivery Verified:
+<YES / NO — DEFERRED>
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Android Push:
+<PASS / N/A / FAIL>
+
+POST_NOTIFICATIONS:
+<actual / N/A>
+
+Channels:
+<actual / N/A>
+
+Real FCM Delivery Verified:
+<YES / NO — DEFERRED>
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Permission UX:
+<PASS / FAIL>
+
+Prompt At First Launch:
+<NO / source-backed actual>
+
+Denied State:
+<PASS / FAIL>
+
+Repeated Prompt Loop:
+0
+
+Settings Guidance:
+<actual / N/A>
+
+
+Foreground Notification:
+<PASS / FAIL>
+
+Duplicate Canonical Notification Record:
+0
+
+Read On Receipt:
+NO
+
+Notification Query Invalidation:
+<actual>
+
+
+Background Notification:
+<PASS / FAIL>
+
+JS Background Domain Dependency:
+NO
+
+
+Terminated Launch Tap:
+<PASS / N/A / FAIL>
+
+Auth Before Private Route:
+YES
+
+
+Notification Tap Routing:
+<PASS / FAIL>
+
+Prompt-4 Router Reused:
+YES
+
+Arbitrary Route Allowed:
+NO
+
+Auth Callback Confusion:
+0
+
+Cross-Tenant Target:
+BLOCKED
+
+Student Peer Target:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+Signed-Out Tap:
+<PASS / FAIL>
+
+Post-Login Reauthorization:
+YES
+
+
+User-A Notification Tapped By User-B:
+<PASS / FAIL>
+
+A Private Data Visible:
+0
+
+
+Duplicate Tap:
+<PASS / FAIL>
+
+Duplicate Navigation:
+0
+
+
+Active Assessment:
+<PASS / FAIL>
+
+Auto Navigation On Receipt:
+NO
+
+Auto Start Attempt:
+NO
+
+Leave Guard:
+<PASS / FAIL>
+
+
+Payload Privacy:
+<PASS / FAIL>
+
+Role Authority In Payload:
+NO
+
+Tenant Authority In Payload:
+NO
+
+Full Protected DTO:
+NO
+
+Answer Key:
+0
+
+Signed File URL:
+0
+
+Access Token:
+0
+
+Refresh Token:
+0
+
+Private Support Internal Note:
+0
+
+Sensitive Grade Payload:
+<0 / exact source-backed exception>
+
+
+Localization:
+<PASS / FAIL>
+
+English:
+<PASS / FAIL>
+
+Arabic:
+<PASS / FAIL>
+
+Missing Push Templates:
+0
+
+
+RTL:
+<PASS / FAIL>
+
+
+Badges:
+<PASS / N/A / FAIL>
+
+Canonical Count:
+<actual / N/A>
+
+User A→B Badge Leak:
+0
+
+
+Android Channels:
+<PASS / N/A / FAIL>
+
+Channel IDs:
+<actual / N/A>
+
+
+iOS Categories:
+<PASS / N/A / FAIL>
+
+Stateful Academic Actions:
+0
+
+
+Provider Delivery:
+<PASS / FAIL>
+
+One Recipient Multiple Devices:
+<actual>
+
+Invalid Token:
+<actual>
+
+Transient Error:
+<actual>
+
+Partial Failure:
+<actual>
+
+
+Canonical Domain Failure On Push Provider Outage:
+NO
+
+
+Prompt-2 Shell Regression:
+<PASS / FAIL>
+
+Prompt-3 Auth Regression:
+<PASS / FAIL>
+
+Prompt-4 Routing Regression:
+<PASS / FAIL>
+
+Prompt-6 Lifecycle Regression:
+<PASS / FAIL>
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Phase-8 Notifications Regression:
+<PASS / FAIL>
+
+Phase-9 Representative Regression:
+<PASS / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+RLS Representative:
+<PASS / FAIL>
+
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Fresh Install:
+<PASS / N/A / FAIL>
+
+Upgrade:
+<PASS / N/A / FAIL>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+OneSignal:
+NONE unless source-backed
+
+Web Push Dependencies:
+NONE unless source-backed
+
+Queue Framework:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Permission:
+<PASS x2 / N/A / FAIL>
+
+Token Registration:
+<PASS x2 / FAIL>
+
+Duplicate Registration:
+<PASS x2 / FAIL>
+
+Token Rotation:
+<PASS x2 / FAIL>
+
+Logout Token Handling:
+<PASS x2 / FAIL>
+
+User A→B:
+<PASS x2 / FAIL>
+
+Invalid Token Cleanup:
+<PASS x2 / FAIL>
+
+Foreground Receipt:
+<PASS x2 / FAIL>
+
+Duplicate Receipt:
+<PASS x2 / FAIL>
+
+Cold Tap:
+<PASS x2 / N/A / FAIL>
+
+Background Tap:
+<PASS x2 / FAIL>
+
+Duplicate Tap:
+<PASS x2 / FAIL>
+
+Signed-Out Tap:
+<PASS x2 / FAIL>
+
+Cross-Tenant:
+<BLOCKED x2 / FAIL>
+
+Peer Resource:
+<BLOCKED x2 / FAIL>
+
+Payload Privacy:
+<PASS x2 / FAIL>
+
+Raw Token Log Scan:
+<PASS x2 / FAIL>
+
+Prompt-6 Lifecycle:
+<PASS x2 / FAIL>
+
+Web Regression:
+<PASS x2 / FAIL>
+
+In-App Notifications:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / N/A / FAIL>
+
+Flaky Core Tests:
+<actual>
+
+
+Real Provider / Device Verification Deferred:
+<actual / NONE>
+
+Known Environment-Only Limitations:
+<actual / NONE>
+
+
+Known Push Architecture Blockers:
+<0 OR exact>
+
+Known Token Lifecycle Blockers:
+<0 OR exact>
+
+Known Permission Blockers:
+<0 OR exact>
+
+Known Notification Routing Blockers:
+<0 OR exact>
+
+Known Privacy Blockers:
+<0 OR exact>
+
+Known Prompt-6 Regressions:
+<0 OR exact>
+
+Known Web/PWA Regressions:
+<0 OR exact>
+
+
+Cloud Push Production Setup:
+NONE
+
+Production APNs Credentials:
+NONE
+
+Production FCM Server Credentials:
+NONE
+
+Production Signing:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-11 Prompt-7 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-7 gates pass:
+
+READY FOR PHASE 11 PROMPT 8
+
+Otherwise:
+
+NOT READY FOR PHASE 11 PROMPT 8
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 11 — PROMPT 8/~10
+
+NATIVE ACCESSIBILITY
++
+PHONE / TABLET HARDENING
++
+IOS / ANDROID REAL-DEVICE UX
++
+DYNAMIC TYPE / TEXT SCALE
++
+BROWSER ZOOM
++
+SCREEN READER
++
+VOICEOVER / TALKBACK SEMANTIC COMPATIBILITY
++
+KEYBOARD / EXTERNAL KEYBOARD
++
+FOCUS
++
+TOUCH TARGETS
++
+SAFE AREAS
++
+ROTATION
++
+PORTRAIT / LANDSCAPE
++
+SMALL PHONE
++
+LARGE PHONE
++
+TABLET
++
+SPLIT-SCREEN / RESIZABLE VIEW WHERE SUPPORTED
++
+ARABIC
++
+ENGLISH
++
+RTL / LTR
++
+BIDI
++
+NATIVE DIALOG / PERMISSION UX
++
+SYSTEM BROWSER RETURN
++
+FILE PICKER RETURN
++
+PUSH PERMISSION UI IF SOURCE-BACKED
++
+REDUCED MOTION
++
+CONTRAST
++
+ZOOM
++
+NO FIXED-TEXT-SIZE BREAKAGE
++
+NO HOVER-ONLY UX
++
+NO NATIVE-ONLY ACCESSIBILITY REGRESSION
++
+WEB/PWA REGRESSION
++
+NO DOMAIN CHANGES
++
+NO CLOUD
+
+
+Prompt 8 will harden the complete Native experience across accessibility, device classes, orientation, text scaling, touch, focus, Arabic/English, RTL/LTR, and real iOS/Android interaction constraints using the Phase-10 accessibility foundation rather than creating a second accessibility system.
+
+Do not begin Phase 11 Prompt 8 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

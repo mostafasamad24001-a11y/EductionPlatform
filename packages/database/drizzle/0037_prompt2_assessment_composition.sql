@@ -1,0 +1,84 @@
+-- 0037_prompt2_assessment_composition.sql
+-- PHASE 6 PROMPT 2: Assessment Composition V2
+-- Establishes Assessment Definition model, Question placements, and historical integrity
+
+-- ---------------------------------------------------------------------------
+-- 1. ASSESSMENT REVISIONS (Model C: Explicit Assessment Revisions)
+--    If the chosen model requires explicit revisions, create a revision entity.
+--    If the chosen model is Attempt snapshots (Model D) or immutability (Model A),
+--    this table may be unnecessary and can be omitted/commented out.
+-- ---------------------------------------------------------------------------
+
+-- CREATE TABLE "assessment_revisions" (
+--   "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+--   "assessment_id" uuid NOT NULL REFERENCES "public"."assessments"("id") ON DELETE cascade NOT NULL,
+--   "title" text,
+--   "status" text DEFAULT 'draft' NOT NULL,
+--   "published_at" timestamp with time zone,
+--   "definition_frozen_at" timestamp with time zone,
+--   "created_by_membership_id" uuid NOT NULL REFERENCES "public"."institution_memberships"("institution_id","id") ON DELETE restrict,
+--   "created_at" timestamp with time zone DEFAULT now() NOT NULL,
+--   "updated_at" timestamp with time zone DEFAULT now() NOT NULL
+-- );
+--
+-- COMMENT ON TABLE "assessment_revisions" IS 'Explicit Assessment Revision model. Each revision captures the exact Question placements, order, and points at a point in time. Attempts pin exact revision.';
+--
+-- CREATE INDEX "assessment_revisions_assessment_id_idx" ON "assessment_revisions" USING btree ("assessment_id");
+--
+-- CREATE INDEX "assessment_revisions_published_at_idx" ON "assessment_revisions" USING btree ("published_at");
+--
+-- ---------------------------------------------------------------------------
+-- 2. ASSESSMENT QUESTION PLACEMENTS (canonical placement identity)
+--    Each placement references exact Question semantic source.
+--    When question_version_id is set on assessment_questions, the placement
+--    pins that exact version. When NULL, the assessment_question's own fields
+--    are authoritative (backward compatibility).
+-- ---------------------------------------------------------------------------
+
+-- Add placement-specific columns to assessment_questions if not already present
+-- (assessment_questions already has question_version_id from Prompt 1)
+
+-- ---------------------------------------------------------------------------
+-- 3. ATTEMPT DEFINITION BINDING SUPPORT
+--    Columns/support for binding an Attempt to exactly one Assessment Definition.
+--    This enables the "Attempt snapshot" model (Model D) where each Attempt
+--    owns its exact definition identity, independent of later edits.
+-- ---------------------------------------------------------------------------
+
+-- Add definition reference to assessment_attempts if the Attempt-snapshot model is chosen
+-- (deferred: may be added in a future migration if Model D is chosen)
+--
+-- ALTER TABLE "assessment_attempts" ADD COLUMN "definition_id" uuid;
+-- COMMENT ON COLUMN "assessment_attempts"."definition_id" IS 'If set, references the exact Assessment Definition (revision or snapshot) that this Attempt is bound to. When NULL, the Attempt reads from current assessment_questions (backward compatible).';
+--
+-- CREATE INDEX "assessment_attempts_definition_id_idx" ON "assessment_attempts" USING btree ("definition_id");
+
+-- ---------------------------------------------------------------------------
+-- 4. RLS POLICY NOTES for new tables
+--    Any new table must be ownership-classified.
+--    Direct Institution ownership where possible.
+--    Transitive ownership for child tables.
+--    Tenant A cannot SELECT/INSERT/UPDATE/DELETE Tenant B rows.
+-- ---------------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------------
+-- 5. NOTES for Prompt 2
+--    - Prompt 2 will complete the Assessment composition layer on top of the
+--      Question Bank foundation established in Prompt 1.
+--    - The exact Assessment Definition model (A/E) must be decided based on
+--      source/current architecture. Do not invent a competing history mechanism.
+--    - Published Assessment freeze policy: draft → publish → freeze composition.
+--    - First Attempt establishes lock: after first Attempt starts, composition
+--      edits are blocked or follow revision model.
+--    - Question add/remove/replace rules: Draft allows; used Assessment follows
+--      lock/revision rules.
+--    - Question Version pinning: once pinned, later Question Version changes
+--      must not silently update placement.
+--    - Post-publish edit policy: field-by-field mutability matrix.
+--    - Active Attempt safety: definition bound at Attempt start; refresh must
+--      return same definition.
+--    - Historical Attempt safety: exact definition preserved; edits must not
+--      change historical scoring, order, prompts, options, or correctness.
+--    - No randomization in Prompt 2. Exact authored order must work first.
+--    - No new dependencies: 0 expected.
+-- ---------------------------------------------------------------------------

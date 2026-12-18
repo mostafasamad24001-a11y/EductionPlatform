@@ -1,0 +1,108 @@
+.batch5-own-report { --report-emerald: #0b6c5c; gap: 1rem; }
+.batch5-own-report .own-report-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--report-emerald) 16%, var(--border-subtle));
+  border-radius: 1.35rem;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--report-emerald) 9%, var(--app-paper)), color-mix(in srgb, var(--app-paper) 90%, #e5efeb));
+  padding: clamp(1.25rem, 3vw, 1.8rem);
+  box-shadow: inset 0 1px white, 0 9px 26px rgb(20 67 57 / 5%);
+}
+.batch5-own-report .own-report-hero::after {
+  position: absolute;
+  inset-inline-end: -1rem;
+  inset-block-end: -3.4rem;
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid color-mix(in srgb, var(--report-emerald) 18%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.1rem color-mix(in srgb, var(--report-emerald) 5%, transparent), 0 0 0 2.2rem color-mix(in srgb, var(--report-emerald) 4%, transparent);
+  content: "";
+}
+.batch5-own-report .own-report-hero > p:first-child { position: relative; z-index: 1; margin: 0; color: var(--report-emerald); font-size: .67rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.batch5-own-report .own-report-hero h1 { position: relative; z-index: 1; margin: .38rem 0 0; color: var(--text-primary); font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 760; letter-spacing: -.035em; }
+.batch5-own-report .own-report-hero > p:last-child { position: relative; z-index: 1; max-width: 42rem; margin: .45rem 0 0; color: var(--text-secondary); font-size: .86rem; line-height: 1.65; }
+.batch5-own-report .own-report-controls { border: 1px solid var(--border-subtle); border-radius: 1.2rem; background: color-mix(in srgb, var(--surface-glass) 95%, white); padding: clamp(.85rem, 2vw, 1.2rem); box-shadow: inset 0 1px white, 0 7px 22px rgb(22 66 57 / 4%); }
+.batch5-own-report .own-report-selected { display: flex; align-items: center; justify-content: space-between; gap: .85rem; }
+.batch5-own-report .own-report-selected > div { display: grid; min-width: 0; gap: .2rem; }
+.batch5-own-report .own-report-selected > div > span, .batch5-own-report .own-report-offering-picker > label { color: var(--text-secondary); font-size: .68rem; font-weight: 700; }
+.batch5-own-report .own-report-selected strong { overflow: hidden; color: var(--text-primary); font-size: .95rem; text-overflow: ellipsis; }
+.batch5-own-report .own-report-selected small { color: var(--text-secondary); font-size: .72rem; }
+.batch5-own-report .own-report-offering-heading { margin: 0 0 .65rem; color: var(--text-primary); font-size: .9rem; font-weight: 720; }
+.batch5-own-report .own-report-offering-picker { display: grid; gap: .55rem; margin-top: .7rem; }
+.batch5-own-report .own-report-offering-picker[hidden] { display: none; }
+.batch5-own-report .own-report-offering-picker input { min-height: 2.8rem; border: 1px solid var(--border-subtle); border-radius: .8rem; background: var(--app-paper); padding-inline: .8rem; color: var(--text-primary); }
+.batch5-own-report .own-report-offering-list { max-height: 13rem; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: .9rem; background: color-mix(in srgb, var(--app-paper) 90%, var(--app-soft)); }
+.batch5-own-report .own-report-offering-list > p, .batch5-own-report .own-report-offering-list > div { margin: 0; padding: .75rem; color: var(--text-secondary); font-size: .78rem; }
+.batch5-own-report .own-report-offering-list > button { display: grid; width: 100%; min-height: 3.2rem; gap: .15rem; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 70%, transparent); border-radius: 0; background: transparent; padding: .55rem .75rem; color: var(--text-primary); text-align: start; }
+.batch5-own-report .own-report-offering-list > button[aria-pressed="true"] { background: color-mix(in srgb, var(--report-emerald) 9%, var(--app-paper)); color: var(--report-emerald); }
+.batch5-own-report .own-report-offering-list > button > span { font-size: .8rem; font-weight: 680; }
+.batch5-own-report .own-report-offering-list > button > small { color: var(--text-secondary); font-size: .68rem; }
+.batch5-own-report .own-report-offering-pagination { display: flex; justify-content: space-between; gap: .5rem; }
+.batch5-own-report .own-report-controls button, .batch5-own-report .own-report-date-filter button, .batch5-own-report .own-report-details button { min-height: 2.55rem; border: 1px solid var(--border-subtle); border-radius: .75rem; background: color-mix(in srgb, var(--app-paper) 94%, transparent); padding: .45rem .75rem; color: var(--text-primary); font-size: .77rem; font-weight: 650; }
+.batch5-own-report .own-report-controls button:hover:not(:disabled), .batch5-own-report .own-report-date-filter button:hover:not(:disabled), .batch5-own-report .own-report-details button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--report-emerald) 35%, var(--border-subtle)); color: var(--report-emerald); }
+.batch5-own-report .own-report-date-filter { border: 1px solid var(--border-subtle); border-radius: 1rem; background: color-mix(in srgb, var(--surface-glass) 93%, white); }
+.batch5-own-report .own-report-date-filter summary { min-height: 2.8rem; padding: .75rem .95rem; color: var(--text-primary); font-size: .78rem; font-weight: 700; cursor: pointer; }
+.batch5-own-report .own-report-date-filter summary::marker { color: var(--report-emerald); }
+.batch5-own-report .own-report-date-filter[open] summary { border-bottom: 1px solid var(--border-subtle); }
+.batch5-own-report .own-report-date-filter form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: end; gap: .7rem; padding: .8rem; }
+.batch5-own-report .own-report-date-filter label { display: grid; gap: .35rem; color: var(--text-secondary); font-size: .72rem; font-weight: 650; }
+.batch5-own-report .own-report-date-filter input { min-height: 2.65rem; width: 100%; border: 1px solid var(--border-subtle); border-radius: .75rem; background: var(--app-paper); padding-inline: .65rem; color: var(--text-primary); }
+.batch5-own-report .own-report-date-filter form > p { grid-column: 1 / -1; margin: 0; color: var(--status-danger); font-size: .72rem; }
+.batch5-own-report .own-report-date-actions { display: flex; flex-wrap: wrap; gap: .45rem; grid-column: 1 / -1; }
+.batch5-own-report .own-report-date-actions button[type="submit"] { border-color: var(--report-emerald); background: var(--report-emerald); color: #f5fbf8; }
+.batch5-own-report [role="status"] { border: 1px dashed color-mix(in srgb, var(--report-emerald) 22%, var(--border-subtle)); border-radius: 1rem; background: color-mix(in srgb, var(--report-emerald) 3%, var(--app-paper)); padding: 1rem; color: var(--text-secondary); }
+.batch5-own-report .own-report-export { display: flex; justify-content: end; }
+.batch5-own-report .own-report-export button { min-height: 2.7rem; border: 1px solid color-mix(in srgb, var(--report-emerald) 23%, var(--border-subtle)); border-radius: .8rem; background: color-mix(in srgb, var(--app-paper) 94%, transparent); color: var(--report-emerald); font-weight: 700; }
+.batch5-own-report .own-report-summary { display: grid; gap: .8rem; }
+.batch5-own-report .own-report-primary-metrics { display: grid; grid-template-columns: minmax(11rem, 1.45fr) repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.batch5-own-report .own-report-metric { display: grid; min-width: 0; min-height: 5.15rem; align-content: center; gap: .45rem; border: 1px solid color-mix(in srgb, var(--border-subtle) 84%, white); border-radius: 1rem; background: linear-gradient(145deg, color-mix(in srgb, var(--app-paper) 96%, white), color-mix(in srgb, var(--report-emerald) 3%, var(--app-paper))); padding: .85rem 1rem; box-shadow: inset 0 1px white; }
+.batch5-own-report .own-report-metric p { margin: 0; color: var(--text-secondary); font-size: .68rem; font-weight: 700; line-height: 1.45; }
+.batch5-own-report .own-report-metric strong { color: var(--text-primary); font-size: 1.17rem; font-weight: 760; font-variant-numeric: tabular-nums; }
+.batch5-own-report .own-report-metric.is-prominent { border-color: color-mix(in srgb, var(--report-emerald) 25%, var(--border-subtle)); background: linear-gradient(125deg, color-mix(in srgb, var(--report-emerald) 10%, var(--app-paper)), color-mix(in srgb, var(--app-paper) 94%, #dcebe5)); }
+.batch5-own-report .own-report-metric.is-prominent strong { color: var(--report-emerald); font-size: clamp(1.65rem, 3vw, 2rem); }
+.batch5-own-report .own-report-calculation-notice { border: 1px solid color-mix(in srgb, var(--status-warning) 30%, var(--border-subtle)); border-inline-start: 3px solid var(--status-warning); border-radius: .9rem; background: color-mix(in srgb, var(--app-warning-soft) 72%, var(--app-paper)); padding: .8rem .95rem; color: var(--text-primary); font-size: .78rem; font-weight: 620; line-height: 1.55; }
+.batch5-own-report .own-report-calculation-notice[data-state="INCOMPLETE_DATA"] { border-color: color-mix(in srgb, var(--status-warning) 35%, var(--border-subtle)); }
+.batch5-own-report .own-report-calculation-notice[data-state="NO_COUNTABLE_SESSIONS"] { border-color: color-mix(in srgb, var(--status-info) 28%, var(--border-subtle)); border-inline-start-color: var(--status-info); background: color-mix(in srgb, var(--app-soft) 65%, var(--app-paper)); }
+.batch5-own-report .own-report-breakdown { overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 1rem; background: color-mix(in srgb, var(--surface-glass) 94%, white); }
+.batch5-own-report .own-report-breakdown summary { min-height: 2.9rem; padding: .8rem 1rem; color: var(--text-primary); font-size: .79rem; font-weight: 700; cursor: pointer; }
+.batch5-own-report .own-report-breakdown summary::marker { color: var(--report-emerald); }
+.batch5-own-report .own-report-breakdown[open] summary { border-bottom: 1px solid var(--border-subtle); }
+.batch5-own-report .own-report-secondary-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; padding: .7rem; }
+.batch5-own-report .own-report-secondary-metrics .own-report-metric { min-height: 4.2rem; gap: .25rem; border-radius: .8rem; background: color-mix(in srgb, var(--app-paper) 90%, var(--app-soft)); padding: .65rem .75rem; box-shadow: none; }
+.batch5-own-report .own-report-secondary-metrics .own-report-metric p { font-size: .64rem; }
+.batch5-own-report .own-report-secondary-metrics .own-report-metric strong { font-size: .9rem; }
+.batch5-own-report .own-report-details { overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 1.15rem; background: color-mix(in srgb, var(--surface-glass) 95%, white); box-shadow: 0 8px 25px rgb(22 66 57 / 4%), inset 0 1px white; }
+.batch5-own-report .own-report-details > div:first-child { border-color: var(--border-subtle); padding: 1rem 1.15rem; }
+.batch5-own-report .own-report-details h2 { margin: 0; color: var(--text-primary); font-weight: 720; }
+.batch5-own-report .own-report-table-wrap { overflow-x: auto; }
+.batch5-own-report .own-report-table { display: table; width: 100%; border-collapse: collapse; }
+.batch5-own-report .own-report-table thead { background: color-mix(in srgb, var(--report-emerald) 6%, var(--app-paper)); }
+.batch5-own-report .own-report-table th { color: var(--text-secondary); font-size: .7rem; font-weight: 720; }
+.batch5-own-report .own-report-table td { color: var(--text-primary); }
+.batch5-own-report .own-report-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--report-emerald) 2%, var(--app-paper)); }
+.batch5-own-report .own-report-details > div:last-child { border-color: var(--border-subtle); }
+.batch5-own-report .own-report-details [role="alert"] { padding: 1rem; }
+.batch5-own-report .own-report-mobile-list { display: none; }
+html[dir="rtl"] .batch5-own-report .own-report-hero::after { inset-inline-end: auto; inset-inline-start: -1rem; }
+html[dir="rtl"] .batch5-own-report .own-report-export { justify-content: start; }
+@media (max-width: 767px) {
+  .batch5-own-report .own-report-primary-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .batch5-own-report .own-report-metric { min-height: 4.7rem; padding: .7rem; }
+  .batch5-own-report .own-report-primary-metrics .own-report-metric.is-prominent { grid-column: 1 / -1; }
+  .batch5-own-report .own-report-secondary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .batch5-own-report .own-report-selected { align-items: flex-start; }
+  .batch5-own-report .own-report-date-filter form { grid-template-columns: minmax(0, 1fr); }
+  .batch5-own-report .own-report-date-filter form > p, .batch5-own-report .own-report-date-actions { grid-column: auto; }
+  .batch5-own-report .own-report-table-wrap { display: none; }
+  .batch5-own-report .own-report-mobile-list { display: grid; gap: .6rem; margin: 0; padding: .75rem; list-style: none; }
+  .batch5-own-report .own-report-session-card { border: 1px solid color-mix(in srgb, var(--border-subtle) 85%, white); border-radius: .95rem; background: color-mix(in srgb, var(--app-paper) 92%, var(--app-soft)); padding: .85rem; }
+  .batch5-own-report .own-report-session-heading { display: flex; align-items: center; justify-content: space-between; gap: .6rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: .65rem; color: var(--text-primary); font-size: .82rem; font-weight: 700; }
+  .batch5-own-report .own-report-session-attendance { border: 1px solid color-mix(in srgb, var(--report-emerald) 22%, var(--border-subtle)); border-radius: 99px; background: color-mix(in srgb, var(--report-emerald) 8%, var(--app-paper)); padding: .25rem .55rem; color: var(--report-emerald); font-size: .7rem; }
+  .batch5-own-report .own-report-session-card dl { display: grid; gap: .55rem; margin: .7rem 0 0; }
+  .batch5-own-report .own-report-session-card dl > div { display: grid; grid-template-columns: minmax(6rem, .75fr) minmax(0, 1.25fr); gap: .6rem; }
+  .batch5-own-report .own-report-session-card dt { color: var(--text-secondary); font-size: .69rem; }
+  .batch5-own-report .own-report-session-card dd { min-width: 0; margin: 0; color: var(--text-primary); font-size: .75rem; font-weight: 620; overflow-wrap: anywhere; }
+  .batch5-own-report .own-report-details > div:last-child { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .batch5-own-report * { scroll-behavior: auto !important; } }

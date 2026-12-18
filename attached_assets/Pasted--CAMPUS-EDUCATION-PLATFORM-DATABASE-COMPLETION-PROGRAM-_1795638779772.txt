@@ -1,0 +1,2153 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM — MASTER PLAN V1
+
+# STAGE 01/10 — DATABASE FOUNDATION & BASELINE
+# PROMPT 03/40 — DATABASE TEST BASELINE
+
+**Target cumulative progress after successful completion: 7.5%.**
+
+---
+
+# SECTION A — AUTHORIZATION & OBJECTIVES
+
+## 1. ENTRY REQUIREMENT
+
+Before beginning, read the actual persistent completion reports for:
+
+- Prompt 01 — Database Evidence & Repository Baseline.
+- Prompt 02 — Isolated Database Environment.
+
+The previous prompt must have concluded with:
+
+`PROMPT 02/40 — COMPLETE`
+
+`READY FOR PROMPT 03/40 — DATABASE TEST BASELINE`
+
+Expected report location:
+
+`docs/database-completion/stage-01/prompt-02-report.md`
+
+Use the canonical equivalent if the documentation structure differs.
+
+Verify the actual environment and safety evidence established during Prompt 02.
+
+Do not treat a prompt, plan, or empty report template as completion evidence.
+
+If mandatory prerequisites remain unresolved, STOP and report the exact blockers.
+
+---
+
+## 2. AUTHORIZATION
+
+You are now authorized to execute the complete current repository verification pipeline using the verified isolated local PostgreSQL environment.
+
+This prompt authorizes:
+
+- Repository inspection.
+- Test infrastructure inspection.
+- Safe isolated test database preparation.
+- Execution of existing migrations on authorized disposable test databases.
+- Execution of existing system seeds and synthetic fixtures.
+- API tests.
+- Database unit tests.
+- Database integration tests.
+- Web tests.
+- Typecheck.
+- Lint.
+- Build.
+- OpenAPI verification.
+- Database integrity checks.
+- Safe local runtime smoke verification.
+- Baseline documentation.
+- Persistent completion reporting.
+
+This is primarily a baseline verification prompt.
+
+It is not authorization to begin database security, migration, schema, or performance implementation.
+
+---
+
+## 3. PRIMARY OBJECTIVE
+
+Establish a fresh, trustworthy, reproducible pre-implementation verification baseline for the Database Completion Program.
+
+The baseline must establish:
+
+1. Current repository health.
+2. Current automated test status.
+3. Current database integration status.
+4. Current migration preparation behavior.
+5. Current API contract compatibility.
+6. Current frontend regression status.
+7. Current build status.
+8. Current local runtime behavior.
+9. Known warnings and limitations.
+10. Existing database security test coverage.
+11. Existing elevated-role limitations.
+12. Reproducibility of the verification environment.
+
+Future implementation prompts must use this baseline to identify regressions.
+
+---
+
+## 4. HISTORICAL VERIFIED BASELINE
+
+The Final Backend Audit reported:
+
+| Suite | Files | Tests | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|---:|
+| API | 188 | 3,481 | 3,481 | 0 | 0 |
+| Database Unit | 5 | 92 | 92 | 0 | 0 |
+| Database Integration | 32 | 489 | 489 | 0 | 0 |
+| Web | 183 | 2,085 | 2,085 | 0 | 0 |
+| TOTAL | 408 | 6,147 | 6,147 | 0 | 0 |
+
+Other historical results:
+
+- Typecheck: PASS.
+- Lint: PASS.
+- Build: PASS with non-blocking warnings.
+- OpenAPI: PASS.
+- Runtime API routes: 237.
+- OpenAPI operations: 237.
+- db:check: PASS with migration-order warnings.
+- Local runtime smoke checks: 25 successful.
+- Critical application-level findings: 0.
+- High application-level findings: 0.
+
+These results are historical reference values.
+
+They must NOT be reused as fresh Prompt 03 verification evidence.
+
+---
+
+## 5. DATABASE DISCOVERY LIMITATION
+
+The subsequent Database Discovery & Audit was read-only.
+
+It did not execute the complete automated test suite.
+
+Therefore, Prompt 03 is responsible for establishing the first fresh full verification baseline of the Database Completion Program.
+
+Do not claim that the Database Discovery Audit independently repeated the 6,147 tests.
+
+---
+
+## 6. SCOPE BOUNDARY
+
+Do NOT:
+
+- Modify application business logic.
+- Modify frontend source.
+- Modify public API contracts.
+- Modify database schema definitions.
+- Create new migrations.
+- Edit existing migrations.
+- Repair historical migration fingerprints.
+- Change database indexes.
+- Change foreign keys.
+- Change constraints.
+- Change RLS policies.
+- Implement the Claim Bridge integration.
+- Implement final restricted database roles.
+- Update dependencies.
+- Change production configuration.
+- Deploy services.
+
+If a genuine existing application or database defect is discovered, record it.
+
+Do not silently repair it during baseline verification.
+
+Narrowly necessary local test-environment corrections may be performed only when they do not change product behavior, weaken safety guards, or conceal an actual defect.
+
+Explain and verify every such correction.
+
+---
+
+# SECTION B — STARTING STATE
+
+## 7. REPOSITORY BASELINE
+
+Capture the actual starting state:
+
+- Repository root.
+- Current branch.
+- Current HEAD.
+- Working-tree status.
+- Staged changes.
+- Unstaged changes.
+- Relevant untracked files.
+- Previous documentation changes.
+- Previous test-environment tooling changes, if any.
+
+The historical audited HEAD was:
+
+`d032f7b53d3a65fcc82c23d7d2a50eeedfc50eaf`
+
+Do not assume the current HEAD is identical.
+
+If differences exist, identify whether they affect baseline comparability.
+
+Do not revert previous work.
+
+---
+
+## 8. VERIFY PERSISTENT DOCUMENTATION
+
+Inspect the existing Database Completion documentation.
+
+Expected files include:
+
+- `master-plan.md`
+- `master-checklist.md`
+- `progress-tracker.md`
+- `findings-register.md`
+- `dependency-ledger.md`
+- `production-verification-ledger.md`
+- `baseline/repository-baseline.md`
+- `baseline/isolated-database-environment.md`
+- `stage-01/prompt-01-report.md`
+- `stage-01/prompt-02-report.md`
+
+Use actual canonical paths.
+
+Confirm that the planned program still contains:
+
+- 10 stages.
+- 40 numbered prompts.
+- 10 primary database findings.
+- Six inherited database dependencies.
+
+Do not change the approved Master Plan.
+
+---
+
+## 9. TOOLCHAIN INVENTORY
+
+Record actual installed and repository-declared versions of:
+
+- Node.js.
+- pnpm.
+- Corepack, where applicable.
+- TypeScript.
+- Fastify.
+- Drizzle ORM.
+- Drizzle Kit.
+- PostgreSQL client library.
+- PostgreSQL server.
+- Vitest or actual test framework.
+
+Previously observed toolchain differences included:
+
+- Installed Node.js: 24.22.3.
+- Repository-declared Node.js: 24.16.0.
+
+Verify current values.
+
+Do not automatically install or upgrade packages.
+
+Document any actual compatibility problems.
+
+---
+
+## 10. WORKSPACE INVENTORY
+
+Inspect the actual current workspace structure.
+
+Identify all packages participating in:
+
+- Typecheck.
+- Lint.
+- Unit testing.
+- Integration testing.
+- Build.
+- OpenAPI verification.
+- Database integrity verification.
+
+Potential workspaces include:
+
+- `apps/api`
+- `apps/web`
+- `packages/database`
+- `packages/shared`
+
+Do not assume that historical suite names or package counts remain unchanged.
+
+---
+
+# SECTION C — DATABASE SAFETY
+
+## 11. VERIFY THE ISOLATED ENVIRONMENT AGAIN
+
+Before executing any database-related command, consume the environment evidence from Prompt 02.
+
+Confirm:
+
+- PostgreSQL is available.
+- The connection target is local.
+- The integration database is disposable.
+- Its provenance is established.
+- It contains no production data.
+- It is distinct from the existing development database.
+- Test confirmation guards remain active.
+- Migration and seed commands target only authorized disposable resources.
+
+Do not rely solely on previously reported environment status.
+
+Verify the current effective configuration.
+
+---
+
+## 12. HISTORICAL ENVIRONMENT REFERENCE
+
+Previous reports observed:
+
+- PostgreSQL 16.9.
+- Host: `127.0.0.1`.
+- Port: `55432`.
+- Development database: `education_platform_dev`.
+- Historical integration database: `campus_phase05_test_20261123`.
+
+Use the actual environment established by Prompt 02.
+
+Do not hardcode historical database names if a newer isolated database was created.
+
+---
+
+## 13. REMOTE DATABASE PROHIBITION
+
+The default `.env` was previously reported to contain a remote database target.
+
+Do not use that remote database for verification.
+
+Explicitly verify the effective targets selected by:
+
+- `DATABASE_URL`
+- `TEST_DATABASE_URL`
+- `DATABASE_MIGRATION_URL`
+- migration preparation scripts
+- database seed scripts
+- API integration tests
+- database integration tests
+- test cleanup scripts
+- runtime smoke verification
+
+Use actual source-backed environment variable names.
+
+Do not assume that setting one environment variable automatically overrides all other connection paths.
+
+---
+
+## 14. DEVELOPMENT DATABASE PROTECTION
+
+Do not modify the existing development database.
+
+In particular, do not:
+
+- Drop it.
+- Reset it.
+- Truncate tables.
+- Apply new migrations.
+- Seed it.
+- Repair its migration ledger.
+- Overwrite its contents.
+- Modify its existing role configuration.
+
+The unresolved historical migration fingerprint must remain untouched.
+
+Its investigation belongs to Stage 02.
+
+---
+
+## 15. CONNECTION TARGET VERIFICATION
+
+Before running the test preparation workflow, establish actual local database identity using safe metadata checks.
+
+Verify relevant:
+
+- Current database.
+- Current role.
+- PostgreSQL server version.
+- Server address.
+- Server port.
+- Expected disposable target identity.
+
+Do not print full connection URLs.
+
+Do not inspect real user records.
+
+---
+
+## 16. TEST CONFIRMATION
+
+Verify the current repository's confirmation requirements.
+
+Previously observed configuration included:
+
+`DB_TEST_CONFIRMATION=development`
+
+Use the actual canonical confirmation contract.
+
+Do not bypass safety guards.
+
+If the existing test workflow rejects the isolated target, investigate the cause rather than weakening its protection.
+
+---
+
+## 17. CLUSTER-WIDE ROLE SAFETY
+
+Remember that PostgreSQL roles are cluster-wide.
+
+Before executing test preparation:
+
+- inspect role-creation scripts;
+- inspect role-alteration scripts;
+- inspect role membership changes;
+- inspect cleanup behavior.
+
+Do not allow test preparation to modify shared existing roles in ways that affect non-disposable databases.
+
+Use the isolation strategy established during Prompt 02.
+
+If the necessary safety boundary cannot be proven, report a blocker.
+
+---
+
+## 18. PROVIDER ISOLATION
+
+All tests and smoke verification must use:
+
+- Local or test authentication.
+- Test JWT keys.
+- Mocked hosted authentication where applicable.
+- Local or mocked storage.
+- Fake notification providers.
+- Synthetic test fixtures.
+
+Do not contact:
+
+- Hosted Supabase Auth.
+- Hosted Supabase Storage.
+- Real email providers.
+- Real SMS providers.
+- Production push services.
+
+Do not send real communications.
+
+---
+
+## 19. SECRET PROTECTION
+
+Do not print or persist:
+
+- Full database URLs.
+- Database passwords.
+- JWT signing secrets.
+- Supabase keys.
+- API tokens.
+- Provider credentials.
+- Private environment values.
+
+Sanitize command output and verification logs.
+
+Documentation must contain only non-secret configuration details or placeholders.
+
+---
+
+# SECTION D — TEST INFRASTRUCTURE AUDIT
+
+## 20. CANONICAL SCRIPT INVENTORY
+
+Inspect the current root and workspace package scripts.
+
+Identify the actual commands responsible for:
+
+- Database test preparation.
+- Full repository testing.
+- API testing.
+- Database unit testing.
+- Database integration testing.
+- Web testing.
+- Typecheck.
+- Lint.
+- Build.
+- OpenAPI verification.
+- Database checks.
+
+Previously used commands included:
+
+`corepack pnpm run test:prepare`
+
+`corepack pnpm run test`
+
+`corepack pnpm run typecheck`
+
+`corepack pnpm run lint`
+
+`corepack pnpm run db:check`
+
+Use their current canonical equivalents where necessary.
+
+Do not invent scripts that do not exist.
+
+---
+
+## 21. TEST EXECUTION GRAPH
+
+Determine the complete execution sequence of the root test workflow.
+
+Identify whether it invokes:
+
+- Database creation.
+- Migrations.
+- System seed preparation.
+- API unit tests.
+- API integration tests.
+- Database unit tests.
+- Database integration tests.
+- Web tests.
+- Shared package tests.
+- Cleanup operations.
+
+Verify that no expected suite is silently omitted.
+
+---
+
+## 22. TEST INCLUSION AND EXCLUSION
+
+Inspect relevant test configuration.
+
+Identify:
+
+- Test file patterns.
+- Excluded directories.
+- Environment-dependent suites.
+- Integration test requirements.
+- Skipped tests.
+- Conditional skips.
+- Test timeouts.
+- Concurrency settings.
+- Required setup files.
+
+Do not change test inclusion rules merely to obtain successful execution.
+
+---
+
+## 23. TEST ROLE CLASSIFICATION
+
+Identify which existing test suites use:
+
+- Elevated administrative connections.
+- Table-owner connections.
+- Normal application connections.
+- Restricted database roles.
+- SET ROLE or SET LOCAL ROLE.
+- Simulated JWT claims.
+- Actual transaction-scoped claims.
+- Mocked database dependencies.
+
+This classification is essential for interpreting database security evidence.
+
+Passing tests under an elevated role must not be represented as proof that normal API execution is protected by RLS.
+
+---
+
+# SECTION E — SAFE TEST PREPARATION
+
+## 24. PREPARE THE ISOLATED TEST DATABASE
+
+Execute the current canonical test preparation workflow using the verified isolated target.
+
+Historically:
+
+`corepack pnpm run test:prepare`
+
+Before execution:
+
+- verify all effective database targets;
+- verify environment precedence;
+- verify permitted seed behavior;
+- verify cleanup boundaries;
+- verify provider isolation.
+
+Only use authorized existing migration and seed tooling.
+
+Do not modify historical migration files.
+
+---
+
+## 25. MIGRATION PREPARATION RESULTS
+
+Record:
+
+- Number of migration files discovered.
+- Number of recognized journal entries.
+- Number of existing applied migrations.
+- Number of pending migrations.
+- Number of migrations applied during preparation.
+- Recognized historical aliases where applicable.
+- Actual migration execution result.
+- Warnings.
+- Errors.
+
+If the test database was already migrated, state that accurately.
+
+Do not claim that all migrations were freshly executed unless they actually were.
+
+Full fresh-installation and historical-upgrade verification belong to Prompts 07 and 08.
+
+---
+
+## 26. SYSTEM SEED VERIFICATION
+
+If the canonical test preparation includes seeds, identify actual seeded categories.
+
+Distinguish:
+
+- System roles.
+- System permissions.
+- Reference data.
+- Synthetic academic fixtures.
+- Demo records.
+- Real user records.
+
+Only approved system and synthetic test data may be written.
+
+Do not import production records.
+
+---
+
+## 27. POST-PREPARATION SAFETY CHECK
+
+After preparation, reconfirm:
+
+- The target database is the intended isolated database.
+- No remote database was accessed.
+- No existing development data was modified.
+- No unauthorized shared role changes occurred.
+- No production provider was contacted.
+
+Report actual authorized database mutations honestly.
+
+Test database preparation is not a read-only operation.
+
+---
+
+# SECTION F — FULL QUALITY PIPELINE
+
+## 28. EXECUTE TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or the actual canonical equivalent.
+
+Report:
+
+- Command.
+- Participating packages.
+- Exit status.
+- Errors.
+- Warnings where applicable.
+- Final result.
+
+Do not suppress TypeScript errors.
+
+Do not modify product source to conceal a baseline failure.
+
+---
+
+## 29. EXECUTE LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+or the actual canonical equivalent.
+
+Report:
+
+- Command.
+- Participating packages.
+- Exit status.
+- Errors.
+- Warnings.
+- Final result.
+
+Do not add broad lint-disable directives.
+
+Do not modify lint rules to hide failures.
+
+---
+
+## 30. EXECUTE THE COMPLETE ROOT TEST WORKFLOW
+
+Run:
+
+`corepack pnpm run test`
+
+or the current canonical equivalent.
+
+Use the verified local test environment established above.
+
+The complete run must include every expected configured workspace and integration suite.
+
+Do not substitute:
+
+- Unit-only testing.
+- A targeted API suite.
+- A database-only suite.
+- Previously reported historical results.
+
+A partial green result is not equivalent to a complete passing baseline.
+
+---
+
+## 31. API TEST RESULTS
+
+Report actual:
+
+- API test files executed.
+- Tests executed.
+- Tests passed.
+- Tests failed.
+- Tests skipped.
+- Suites blocked or excluded.
+- Duration if available.
+- Exit status.
+
+Historical reference:
+
+188 files and 3,481 tests.
+
+The actual current count may differ.
+
+Explain meaningful differences.
+
+---
+
+## 32. DATABASE UNIT TEST RESULTS
+
+Report actual:
+
+- Test files.
+- Tests.
+- Passed.
+- Failed.
+- Skipped.
+- Excluded tests.
+- Duration if available.
+- Exit status.
+
+Historical reference:
+
+5 files and 92 tests.
+
+Do not assume the count is unchanged.
+
+---
+
+## 33. DATABASE INTEGRATION TEST RESULTS
+
+Report actual:
+
+- Integration test files.
+- Tests.
+- Passed.
+- Failed.
+- Skipped.
+- Blocked or excluded suites.
+- Database connection category.
+- Relevant database role category.
+- Duration if available.
+- Exit status.
+
+Historical reference:
+
+32 files and 489 tests.
+
+Database integration verification is mandatory for Prompt 03 completion.
+
+If the integration suite cannot execute safely, report the baseline as BLOCKED.
+
+Do not substitute unit tests for integration tests.
+
+---
+
+## 34. WEB TEST RESULTS
+
+Report actual:
+
+- Web test files.
+- Tests.
+- Passed.
+- Failed.
+- Skipped.
+- Excluded suites.
+- Duration if available.
+- Exit status.
+
+Historical reference:
+
+183 files and 2,085 tests.
+
+Preserve the previously closed frontend.
+
+Do not modify frontend tests merely to obtain a successful baseline.
+
+---
+
+## 35. OTHER CONFIGURED TEST SUITES
+
+If additional suites currently exist, report them separately.
+
+Examples may include:
+
+- Shared package tests.
+- Contract tests.
+- Security tests.
+- Script tests.
+- Operational tests.
+
+Do not invent suites that are not configured.
+
+Do not double-count tests already included in another reported suite.
+
+---
+
+## 36. FULL TEST ACCOUNTING
+
+Provide accurate totals.
+
+Distinguish:
+
+- Test files discovered.
+- Test files executed.
+- Tests reported.
+- Tests passed.
+- Tests failed.
+- Tests skipped.
+- Suites excluded.
+- Suites not executed.
+
+Do not add targeted reruns to the full-suite total.
+
+Do not count an individual test multiple times because it was rerun.
+
+---
+
+## 37. TEST FAILURE HANDLING
+
+If any test fails:
+
+1. Preserve the original failure.
+2. Identify the exact test.
+3. Capture a sanitized error summary.
+4. Determine whether the failure is reproducible.
+5. Classify its likely origin.
+6. Perform a focused diagnostic rerun only when useful.
+7. Report the original and rerun outcomes separately.
+
+Possible categories:
+
+- Environment configuration.
+- Database availability.
+- Existing test infrastructure.
+- Migration preparation.
+- Existing application defect.
+- Existing database defect.
+- Test nondeterminism.
+- Unresolved cause.
+
+Do not label a test as flaky without evidence.
+
+Do not remove, skip, or weaken a failing test.
+
+---
+
+## 38. BASELINE FAILURE POLICY
+
+A failed full verification pipeline must remain visible.
+
+If a narrowly scoped environment issue can safely be corrected within Prompt 03 authority, correct it and rerun the relevant verification.
+
+After the final environment correction, rerun the full required pipeline to establish a consistent baseline.
+
+If a genuine application or database implementation defect requires work outside this prompt:
+
+- document the defect;
+- preserve the existing source;
+- recommend a specific recovery prompt;
+- do not mark the baseline COMPLETE.
+
+---
+
+## 39. EXECUTE THE CANONICAL BUILD
+
+Run the actual supported repository build.
+
+Previous successful local build configuration included:
+
+`VITE_AUTH_MODE=local`
+
+`VITE_BUILD_TARGET=development`
+
+`VITE_API_BASE_URL=/api/v1`
+
+Verify the current build configuration contract before using these values.
+
+Use only safe development/local settings.
+
+Report:
+
+- Actual command.
+- Build configuration category.
+- Packages built.
+- Exit status.
+- Warnings.
+- Final result.
+
+Do not deploy the generated output.
+
+Do not describe a local development build as a verified production deployment.
+
+---
+
+## 40. HISTORICAL BUILD WARNINGS
+
+Previous reports identified:
+
+- A frontend JavaScript chunk of approximately 819 KB.
+- Zod-related annotations ignored by Rollup.
+
+Verify whether these warnings remain.
+
+Do not reopen frontend optimization or dependency-upgrade work during this prompt.
+
+Classify each warning according to actual impact.
+
+---
+
+# SECTION G — OPENAPI AND DATABASE INTEGRITY
+
+## 41. OPENAPI VERIFICATION
+
+Execute the existing canonical OpenAPI verification workflow.
+
+Determine actual:
+
+- Registered runtime API operations where supported.
+- Documented OpenAPI operations.
+- API version distribution.
+- Missing documented operations.
+- Undocumented active operations.
+- Duplicate operation IDs.
+- Contract verification failures.
+
+The historical backend audit identified:
+
+- 237 runtime routes.
+- 237 OpenAPI operations.
+- 227 v1 operations.
+- 10 v2 operations.
+
+Use the same counting methodology where practical.
+
+Distinguish automatically generated HEAD/OPTIONS routes and documentation endpoints from application API operations.
+
+Do not fabricate exact counts when runtime enumeration is unavailable.
+
+---
+
+## 42. API CONTRACT PRESERVATION
+
+Verify that the database preparation and baseline environment have not introduced contract regressions.
+
+Do not modify:
+
+- Public routes.
+- Request schemas.
+- Response schemas.
+- Error envelopes.
+- Existing V1/V2 compatibility.
+- Frontend API expectations.
+
+This prompt establishes baseline behavior only.
+
+---
+
+## 43. DATABASE INTEGRITY CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or the actual current canonical equivalent.
+
+Inspect its safety and effective targets before execution.
+
+Report:
+
+- Command.
+- Scope.
+- Exit status.
+- Errors.
+- Warnings.
+- Final result.
+
+---
+
+## 44. KNOWN MIGRATION WARNINGS
+
+Previous audits identified:
+
+1. Identical timestamps involving `0029_kindly_aurora` and `0030_academic_year_rollover`.
+2. `0043_soft_quicksilver` having an earlier timestamp than `0042_support_requests`.
+3. `0045_default_year_trigger_repair` having an earlier timestamp than `0044_audit_check_phase8`.
+4. The numbering gap between 0033 and 0035.
+
+Verify which warnings are actually emitted by the current tooling.
+
+Distinguish warnings emitted during execution from findings documented in earlier source audits.
+
+Do not modify migration timestamps.
+
+Do not invent migration 0034.
+
+---
+
+## 45. UNKNOWN MIGRATION FINGERPRINT
+
+The historical development database contained:
+
+- 47 recognized migrations.
+- One additional unidentified migration ledger record.
+
+This finding remains assigned to Prompt 06.
+
+Do not investigate it by modifying the development database.
+
+Do not assume the clean disposable integration database must reproduce the unidentified historical entry.
+
+Do not mark DB-MIG-002 resolved merely because test preparation succeeds.
+
+---
+
+# SECTION H — DATABASE SECURITY BASELINE
+
+## 46. SECURITY TEST COVERAGE INVENTORY
+
+Identify current existing tests covering:
+
+- Database role privileges.
+- RLS policy enforcement.
+- Direct tenant-scoped policies.
+- Indirect tenant-scoped policies.
+- Identity-level policies.
+- Trusted membership validation.
+- Claim Bridge behavior.
+- Transaction-local context.
+- Connection context isolation.
+- Audit immutability.
+- Cross-tenant relationships.
+- Database constraints.
+- Concurrent operations.
+
+Record actual relevant test files.
+
+Do not write new security implementations during this prompt.
+
+---
+
+## 47. RLS ENFORCEMENT LIMITATION
+
+The discovery audit found that the existing Claim Bridge:
+
+`packages/database/src/security/claim-bridge.ts`
+
+was not shown to be invoked in ordinary API request execution.
+
+It also found that the local administrative role possessed:
+
+- SUPERUSER.
+- BYPASSRLS.
+- Table ownership.
+
+Therefore, explicitly preserve the distinction between:
+
+### Application authorization verified
+
+Application-level tenant filters and resource authorization passed relevant tests.
+
+### Database RLS independently verified
+
+Specific tests actually exercised policies under a non-owner, non-superuser, non-BYPASSRLS role.
+
+### Normal API runtime RLS verified
+
+The real application request path used the intended restricted role and trusted database context.
+
+Do not mark the third category verified merely because the first two categories have successful tests.
+
+---
+
+## 48. RESTRICTED-ROLE EVIDENCE
+
+Where existing tests already exercise restricted roles, identify:
+
+- Role used.
+- Whether it owns tables.
+- Whether it is a superuser.
+- Whether it has BYPASSRLS.
+- How the role is selected.
+- How identity is propagated.
+- Whether the test executes direct SQL or normal API requests.
+- Whether the test verifies actual negative access cases.
+
+Use actual evidence.
+
+Do not create the final role architecture during this prompt.
+
+---
+
+## 49. APPLICATION SECURITY REGRESSION
+
+Verify that the full test workflow retains coverage for the previously approved backend security boundaries:
+
+- Authentication.
+- Active membership.
+- Tenant isolation.
+- Student ownership.
+- Teacher resource scope.
+- Tenant Admin boundaries.
+- Platform Admin boundaries.
+- Assessment answer-key privacy.
+- Grade-release privacy.
+- Private file authorization.
+- Internal support note privacy.
+- Report and export authorization.
+
+Record the existing coverage.
+
+Do not treat a successful aggregate test count as proof of every individual security requirement without checking the relevant test coverage.
+
+---
+
+## 50. SECURITY IMPLEMENTATION DEFERRED
+
+Do not resolve:
+
+- DB-SEC-001.
+- DB-SEC-002.
+- DB-DEP-02.
+- DB-DEP-03.
+
+These are assigned to Stages 03 and 04.
+
+A successful Prompt 03 baseline does not establish that effective runtime RLS integration is complete.
+
+---
+
+# SECTION I — LOCAL RUNTIME VERIFICATION
+
+## 51. SAFE LOCAL API SMOKE CHECK
+
+Where the current repository provides a safe local smoke workflow, execute it using the verified isolated environment.
+
+Inspect its full command behavior first.
+
+Do not use an existing smoke script if it targets the normal development database or any remote service.
+
+Verify representative:
+
+- API startup.
+- Liveness.
+- Readiness.
+- Unauthenticated protected-request denial.
+- Local authentication using synthetic identities.
+- Authorized user identity access.
+- Authorized tenant context access.
+- Representative academic reads.
+- Representative unauthorized resource access denial.
+
+Use only disposable synthetic fixtures.
+
+Do not modify existing development records.
+
+---
+
+## 52. HEALTH VERIFICATION
+
+Inspect actual current endpoints.
+
+Previously observed endpoints included:
+
+`GET /api/v1/health`
+
+`GET /api/v1/health/ready`
+
+Verify actual:
+
+- HTTP status.
+- Safe response structure.
+- Database readiness behavior where applicable.
+- Correct local connection target.
+- Absence of secret values.
+
+Do not perform production health checks.
+
+---
+
+## 53. ROLE-SPECIFIC SMOKE COVERAGE
+
+Where existing safe fixtures support it, verify representative access for:
+
+- Student.
+- Teacher.
+- Tenant Admin.
+- Platform Admin.
+
+Do not invent test credentials or real user identities.
+
+Do not create additional production-style accounts.
+
+Clearly distinguish:
+
+- Login verified.
+- Authorized reads verified.
+- Mutations verified.
+- Negative authorization verified.
+- Complete end-to-end workflow verified.
+
+A successful login does not prove the entire role-specific workflow works.
+
+---
+
+## 54. WORKER VERIFICATION BOUNDARY
+
+If the canonical full tests already verify worker behavior, report their actual coverage.
+
+Do not start uncontrolled background processes merely to increase smoke-test counts.
+
+If a bounded local worker smoke check is necessary and supported, use isolated synthetic jobs and fake providers.
+
+Stop all processes started solely for verification when finished.
+
+Do not send real notifications.
+
+---
+
+## 55. PERFORMANCE BOUNDARY
+
+Prompt 03 is not a database performance benchmark.
+
+You may record:
+
+- Test duration.
+- Build duration.
+- Local smoke-check duration.
+- Environment-related execution delays.
+
+Do not claim:
+
+- Production query latency.
+- Maximum concurrent users.
+- Production database capacity.
+- Production throughput.
+- Index optimization results.
+
+Performance measurement belongs to Stage 07.
+
+---
+
+# SECTION J — BASELINE COMPARISON
+
+## 56. HISTORICAL VERSUS CURRENT RESULTS
+
+Compare actual current results against:
+
+### Phase 0.5 baseline
+
+- 398 test files.
+- 5,977 tests.
+- Zero failures.
+- Zero skipped tests.
+
+### Final Backend Audit baseline
+
+- 408 test files.
+- 6,147 tests.
+- Zero failures.
+- Zero skipped tests.
+
+### Current Prompt 03 baseline
+
+Use actual fresh results only.
+
+Explain meaningful changes in:
+
+- Test files.
+- Test counts.
+- Test exclusions.
+- Test failures.
+- Test durations where comparable.
+- API operation counts.
+- Build warnings.
+- Database preparation behavior.
+
+Do not assume an increased test count automatically means improved coverage.
+
+---
+
+## 57. REGRESSION CLASSIFICATION
+
+Classify any observed difference as:
+
+- Expected evolution.
+- Documentation-only difference.
+- Toolchain difference.
+- Test environment difference.
+- Non-blocking warning.
+- Confirmed regression.
+- Unexplained difference.
+- Verification gap.
+
+Explain every material discrepancy.
+
+Do not conceal differences to preserve the historical closure score.
+
+---
+
+## 58. KNOWN BASELINE LIMITATIONS
+
+Preserve all applicable known limitations:
+
+- Production runtime database role remains unverified.
+- Production RLS enforcement remains unverified.
+- Claim Bridge integration in normal API execution remains an open finding.
+- Production migration history remains unverified.
+- Development migration ledger contains an unidentified historical fingerprint.
+- Production workload remains unmeasured.
+- Production backup configuration remains unverified.
+- Production recovery objectives remain unapproved.
+- Live Supabase Auth remains unverified.
+- Live Supabase Storage remains unverified.
+
+Do not mark these resolved through baseline testing alone.
+
+---
+
+# SECTION K — PERSISTENT BASELINE DOCUMENTATION
+
+## 59. CREATE THE CURRENT TEST BASELINE DOCUMENT
+
+Create:
+
+`docs/database-completion/baseline/database-test-baseline.md`
+
+or the canonical equivalent.
+
+Include:
+
+- Verification date.
+- Repository branch.
+- HEAD.
+- Working-tree state.
+- Toolchain versions.
+- Safe local environment identity.
+- Database role categories.
+- Test preparation details.
+- Actual executed commands.
+- Full test results.
+- Typecheck results.
+- Lint results.
+- Build results.
+- OpenAPI results.
+- db:check results.
+- Runtime smoke results.
+- Historical baseline comparison.
+- Known warnings.
+- Existing limitations.
+- Outstanding findings.
+- Evidence classification.
+
+Do not include credentials or actual private data.
+
+---
+
+## 60. QUALITY GATE MATRIX
+
+Persist a matrix containing:
+
+| Quality Gate | Historical Status | Current Status | Evidence | Limitation |
+|---|---|---|---|---|
+| Typecheck | | | | |
+| Lint | | | | |
+| Test Preparation | | | | |
+| API Tests | | | | |
+| Database Unit Tests | | | | |
+| Database Integration Tests | | | | |
+| Web Tests | | | | |
+| Other Configured Suites | | | | |
+| Full Root Test Workflow | | | | |
+| Build | | | | |
+| OpenAPI | | | | |
+| db:check | | | | |
+| Local API Smoke | | | | |
+| Existing Restricted-Role Tests | | | | |
+| Normal API Runtime RLS | | | | |
+
+Use actual statuses:
+
+- PASS.
+- PASS WITH WARNINGS.
+- FAIL.
+- BLOCKED.
+- NOT EXECUTED.
+- NOT VERIFIED.
+- NOT APPLICABLE.
+
+Do not convert unavailable evidence into PASS.
+
+---
+
+## 61. DATABASE SECURITY EVIDENCE MATRIX
+
+Persist a separate matrix:
+
+| Requirement | Existing Source Evidence | Automated Test Evidence | Runtime Evidence | Remaining Work |
+|---|---|---|---|---|
+| Application Tenant Isolation | | | | |
+| Direct Database RLS | | | | |
+| Indirect Database RLS | | | | |
+| Restricted Role Privileges | | | | |
+| Trusted Claim Bridge | | | | |
+| Normal API Claim Bridge Integration | | | | |
+| Connection Context Isolation | | | | |
+| Production Runtime Role | | | | |
+| Production RLS | | | | |
+
+This matrix must prevent future confusion between elevated test execution and actual restricted-role enforcement.
+
+---
+
+## 62. EVIDENCE REPRODUCIBILITY
+
+Document enough information for later prompts to reproduce the baseline safely.
+
+Include:
+
+- Actual canonical commands.
+- Required environment variable names.
+- Safe local override strategy.
+- Test database allocation method.
+- Required confirmation guards.
+- Provider isolation settings.
+- Required preparation order.
+- Relevant toolchain versions.
+
+Use secret-free placeholders.
+
+Do not save passwords or complete connection strings.
+
+---
+
+## 63. FINDINGS REGISTER UPDATE
+
+Update:
+
+`docs/database-completion/findings-register.md`
+
+Record any new evidence or newly discovered findings.
+
+For each new finding provide:
+
+- Identifier.
+- Severity.
+- Evidence.
+- Impact.
+- Affected domain.
+- Reproduction conditions.
+- Proposed responsible prompt or stage.
+- Whether it blocks the current baseline.
+
+Do not mark the ten primary findings resolved merely because the full test pipeline passes.
+
+---
+
+## 64. DEPENDENCY LEDGER UPDATE
+
+Update relevant evidence in:
+
+`docs/database-completion/dependency-ledger.md`
+
+Preserve all six inherited dependencies.
+
+Distinguish:
+
+- Baseline verified.
+- Environment prepared.
+- Existing behavior verified.
+- Implementation completed.
+- Production verification pending.
+
+Baseline verification does not automatically resolve database dependencies.
+
+---
+
+## 65. MASTER CHECKLIST UPDATE
+
+Update:
+
+`docs/database-completion/master-checklist.md`
+
+Record the actual status of Prompt 03.
+
+Do not mark Prompt 04 complete.
+
+Do not mark Stage 01 complete.
+
+Do not modify the numbering or scope of later prompts.
+
+---
+
+## 66. PROGRESS TRACKER UPDATE
+
+Only if mandatory Prompt 03 requirements pass, update:
+
+`docs/database-completion/progress-tracker.md`
+
+Record:
+
+- Completed prompts: 3/40.
+- Remaining prompts: 37/40.
+- Cumulative progress: 7.5%.
+- Current stage: 01/10.
+- Completed stages: 0/10.
+- Next prompt: 04/40.
+
+If unsuccessful, retain the previously confirmed progress.
+
+---
+
+# SECTION L — SAFETY AND PRESERVATION
+
+## 67. PRESERVE EXISTING PRODUCT IMPLEMENTATION
+
+Do not modify:
+
+- Frontend screens.
+- Frontend navigation.
+- Backend domain behavior.
+- API contracts.
+- Authentication architecture.
+- Authorization policies.
+- Academic workflow semantics.
+- Notification delivery behavior.
+- File authorization.
+- Report calculations.
+
+A baseline failure is evidence requiring investigation, not permission to redesign the affected system.
+
+---
+
+## 68. DATABASE SOURCE PRESERVATION
+
+Confirm that this prompt does not modify:
+
+- Drizzle schema definitions.
+- Migration SQL files.
+- Migration journal timestamps.
+- Migration snapshots.
+- Database constraints.
+- Index definitions.
+- RLS policies.
+- Security functions.
+- Historical immutability triggers.
+
+Existing migrations may only execute within the approved disposable test-preparation process.
+
+---
+
+## 69. NO DEPENDENCY UPDATES
+
+Do not update:
+
+- Node.js.
+- pnpm.
+- Drizzle.
+- Fastify.
+- TypeScript.
+- Vitest.
+- Capacitor.
+- Other project dependencies.
+
+Record any toolchain or dependency issues for an appropriate future remediation decision.
+
+---
+
+## 70. GIT SAFETY
+
+Do not execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- Destructive checkout or restore commands.
+
+Read-only Git inspection is allowed.
+
+Preserve all previous work.
+
+Authorized baseline documentation and narrowly necessary local test-environment corrections may remain in the working tree.
+
+---
+
+## 71. NO PRODUCTION ACCESS
+
+Do not:
+
+- Connect to a hosted database.
+- Contact Supabase.
+- Access actual user data.
+- Access production storage.
+- Send real communications.
+- Request production credentials.
+- Change production secrets.
+- Deploy the application.
+- Provision cloud infrastructure.
+
+The entire Prompt 03 baseline must use authorized local and mocked resources.
+
+---
+
+## 72. USER INTERVENTION POLICY
+
+Attempt to complete the baseline using the environment established by Prompt 02.
+
+Do not request unnecessary user actions.
+
+If a genuine environment limitation requires user intervention, report:
+
+- Exact blocker.
+- Evidence.
+- Commands attempted.
+- Why the local environment cannot proceed.
+- Smallest required user action.
+
+Do not require a live Supabase project merely to run local database tests.
+
+---
+
+# SECTION M — COMPLETION CRITERIA
+
+## 73. MANDATORY SUCCESS REQUIREMENTS
+
+Prompt 03 may be marked COMPLETE only when:
+
+1. Prompt 02 completion evidence is verified.
+2. Current repository state is captured.
+3. Local PostgreSQL availability is confirmed.
+4. Effective database targets are verified.
+5. Development and test databases remain separate.
+6. Remote database access is prevented.
+7. Canonical isolated test preparation succeeds.
+8. Existing migration preparation behavior is recorded accurately.
+9. Typecheck passes.
+10. Lint passes.
+11. Full API tests pass.
+12. Database unit tests pass.
+13. Database integration tests pass.
+14. Web tests pass.
+15. Other required configured suites pass.
+16. The complete root test workflow passes.
+17. No required suite is silently excluded.
+18. No new unexplained skipped tests are introduced.
+19. The canonical build passes.
+20. OpenAPI verification passes.
+21. db:check completes successfully or with documented non-blocking warnings.
+22. Representative local runtime behavior is verified through safe smoke checks or equivalent fresh runtime integration evidence.
+23. Current database security evidence is classified accurately.
+24. Elevated-role limitations are preserved.
+25. Historical and current results are compared.
+26. No unresolved baseline-blocking regression remains.
+27. No unauthorized product source changes occurred.
+28. No unauthorized database schema changes occurred.
+29. No existing development data was modified.
+30. No production access occurred.
+31. No credentials were exposed.
+32. The persistent baseline document exists.
+33. The actual Prompt 03 completion report exists.
+34. Progress tracking is accurate.
+
+Do not force completion.
+
+A full test count identical to the historical baseline is not required.
+
+Accurate and successful current verification is required.
+
+---
+
+# SECTION N — REQUIRED FINAL REPORT
+
+## 74. FIRST LINE
+
+Start with exactly one of:
+
+`PROMPT 03/40 — COMPLETE`
+
+`PROMPT 03/40 — NOT COMPLETE`
+
+`PROMPT 03/40 — BLOCKED`
+
+---
+
+## 75. EXECUTIVE SUMMARY
+
+Report:
+
+- Actual verification outcome.
+- Total executed test files.
+- Total executed tests.
+- Passing tests.
+- Failed tests.
+- Skipped tests.
+- Quality gate status.
+- Remaining blockers.
+- Remaining known limitations.
+- User intervention requirement.
+- Readiness for Prompt 04.
+
+---
+
+## 76. ENVIRONMENT AND TOOLCHAIN REPORT
+
+Provide:
+
+| Component | Historical State | Actual Current State | Status |
+|---|---|---|---|
+| PostgreSQL | 16.9 | | |
+| Local Host | 127.0.0.1 | | |
+| Local Port | 55432 | | |
+| Integration Database | Historical target | | |
+| Administrative Preparation Role | Historical runner role | | |
+| Node.js | | | |
+| pnpm | | | |
+| Drizzle ORM | | | |
+| Drizzle Kit | | | |
+| Test Framework | | | |
+
+Use actual values.
+
+Do not expose credentials.
+
+---
+
+## 77. TEST PREPARATION REPORT
+
+Report:
+
+- Canonical preparation command.
+- Effective isolated target.
+- Existing migration count.
+- Recognized applied migrations.
+- Pending migrations.
+- Newly applied migrations.
+- System seed behavior.
+- Relevant role preparation behavior.
+- Exit status.
+- Warnings.
+- Errors.
+- Safety verification.
+
+Do not claim fresh application of migrations that were already present.
+
+---
+
+## 78. COMPLETE TEST RESULTS
+
+Provide:
+
+| Suite | Files | Tests | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|---:|
+| API | | | | | |
+| Database Unit | | | | | |
+| Database Integration | | | | | |
+| Web | | | | | |
+| Other Actual Suites | | | | | |
+| TOTAL | | | | | |
+
+Report excluded or unexecuted suites separately.
+
+Use fresh actual results only.
+
+---
+
+## 79. HISTORICAL BASELINE COMPARISON
+
+Provide:
+
+| Metric | Phase 0.5 | Final Backend Audit | Prompt 03 |
+|---|---|---|---|
+| Test Files | 398 | 408 | Actual |
+| Tests | 5,977 | 6,147 | Actual |
+| Failed Tests | 0 | 0 | Actual |
+| Skipped Tests | 0 | 0 | Actual |
+| Typecheck | PASS | PASS | Actual |
+| Lint | PASS | PASS | Actual |
+| Build | PASS | PASS with warnings | Actual |
+| db:check | PASS with warnings | PASS with warnings | Actual |
+
+Explain significant differences.
+
+---
+
+## 80. QUALITY GATE REPORT
+
+Provide:
+
+| Quality Gate | Result | Evidence |
+|---|---|---|
+| Local Environment Safety | | |
+| Test Preparation | | |
+| Typecheck | | |
+| Lint | | |
+| Full API Tests | | |
+| Database Unit Tests | | |
+| Database Integration Tests | | |
+| Web Tests | | |
+| Full Root Test Workflow | | |
+| Build | | |
+| OpenAPI | | |
+| db:check | | |
+| Runtime Smoke Verification | | |
+| Source Preservation | | |
+
+Do not mark unexecuted checks PASS.
+
+---
+
+## 81. DATABASE SECURITY BASELINE REPORT
+
+Report separately:
+
+### Application-level authorization
+
+Actual existing verification results.
+
+### Direct database RLS testing
+
+Actual existing verification results.
+
+### Restricted-role tests
+
+Actual role and enforcement evidence.
+
+### Normal API runtime RLS
+
+Current actual implementation and verification status.
+
+### Production role and RLS
+
+Unverified unless explicitly established through previously authorized evidence.
+
+State clearly:
+
+`Passing baseline tests do not independently prove effective RLS enforcement in normal API runtime execution.`
+
+---
+
+## 82. OPENAPI REPORT
+
+Report:
+
+- Actual runtime route count if obtained.
+- Actual OpenAPI operation count.
+- API version distribution.
+- Contract test results.
+- Identified mismatches.
+- Counting methodology.
+- Remaining limitations.
+
+Compare against the historical 237-operation baseline without assuming an identical result.
+
+---
+
+## 83. BUILD AND WARNING REPORT
+
+List actual:
+
+- Build outcome.
+- Build warnings.
+- Migration-order warnings.
+- Toolchain discrepancies.
+- Non-blocking technical observations.
+- Previously known warnings that remain.
+- Newly discovered warnings.
+
+For each meaningful warning explain:
+
+- Impact.
+- Whether it blocks Prompt 03.
+- Responsible future stage if applicable.
+
+---
+
+## 84. FAILURE AND REGRESSION REGISTER
+
+For every actual failure or regression provide:
+
+- Finding ID.
+- Affected test or command.
+- Severity.
+- Original evidence.
+- Diagnostic rerun result.
+- Cause if established.
+- Current status.
+- Recommended correction.
+- Responsible future prompt.
+- Closure-blocking status.
+
+If no failures occurred, report that accurately.
+
+Do not invent findings.
+
+---
+
+## 85. COMMAND EXECUTION REPORT
+
+List actual commands executed.
+
+For each include:
+
+- Purpose.
+- Exit status.
+- Execution scope.
+- Relevant database target category.
+- Whether it performed local test mutations.
+- Result.
+
+Sanitize all secret values.
+
+Do not list planned commands as executed commands.
+
+---
+
+## 86. CHANGED FILES REPORT
+
+List every file changed during Prompt 03.
+
+Separate:
+
+- Baseline documentation.
+- Progress documentation.
+- Findings and dependency updates.
+- Narrowly necessary local test-environment corrections, if any.
+- Unexpected modifications.
+
+Explain each change.
+
+Confirm whether application product source remained unchanged.
+
+---
+
+## 87. SAFETY REPORT
+
+Confirm:
+
+- Frontend source modified? YES/NO.
+- Backend business logic modified? YES/NO.
+- Tests modified? YES/NO.
+- Test-environment tooling modified? YES/NO.
+- Documentation modified? YES/NO.
+- Database schema source modified? YES/NO.
+- Migration files modified? YES/NO.
+- Existing migrations executed on disposable databases? YES/NO.
+- Disposable test fixtures created? YES/NO.
+- Existing development database modified? YES/NO.
+- Existing shared database roles modified? YES/NO.
+- RLS policies modified? YES/NO.
+- Dependencies modified? YES/NO.
+- Remote database contacted? YES/NO.
+- Production data accessed? YES/NO.
+- Supabase contacted? YES/NO.
+- Production storage contacted? YES/NO.
+- Real communications sent? YES/NO.
+- Live environment files modified? YES/NO.
+- Credentials exposed? YES/NO.
+- Deployment performed? YES/NO.
+
+Report actual behavior.
+
+---
+
+## 88. DATABASE FINDINGS STATUS
+
+Confirm the current status of all ten primary database findings.
+
+Do not mark them resolved solely because the baseline is successful.
+
+Especially preserve:
+
+- DB-SEC-001 — Runtime RLS integration.
+- DB-SEC-002 — Effective TEMP privileges.
+- DB-MIG-001 — Migration ordering.
+- DB-MIG-002 — Unknown migration fingerprint.
+- DB-INT-001 — Cross-tenant membership references.
+- DB-INT-002 — Grade history immutability.
+- DB-PERF-001 — Index investigation.
+- DB-OPS-001 — Backup and recovery.
+- DB-OPS-002 — Retention and orphan reconciliation.
+- DB-SCHEMA-001 — SQL-owned schema exceptions.
+
+---
+
+## 89. PERSISTENT COMPLETION REPORT
+
+Save the actual complete Prompt 03 report to:
+
+`docs/database-completion/stage-01/prompt-03-report.md`
+
+Also save the baseline document to:
+
+`docs/database-completion/baseline/database-test-baseline.md`
+
+Use canonical equivalent paths if the established documentation structure differs.
+
+Verify that both documents exist and contain actual execution evidence.
+
+Do not save empty templates or fabricated results.
+
+---
+
+## 90. GIT REPORT
+
+Report:
+
+- Initial branch.
+- Final branch.
+- Initial HEAD.
+- Final HEAD.
+- Initial working-tree state.
+- Final working-tree state.
+- Authorized documentation changes.
+- Authorized environment tooling changes, if any.
+- Unexpected differences.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 91. PROGRAM PROGRESS
+
+If successful, report:
+
+| Metric | Status |
+|---|---|
+| Completed Prompts | 3/40 |
+| Remaining Prompts | 37/40 |
+| Cumulative Progress | 7.5% |
+| Current Stage | 01/10 |
+| Completed Stages | 0/10 |
+| Next Prompt | 04/40 |
+| Database Implementation | IN PROGRESS |
+| Production Readiness | NOT APPROVED |
+
+If unsuccessful, preserve the previously verified progress.
+
+---
+
+## 92. FINAL READINESS DECISION
+
+If all mandatory Prompt 03 requirements pass, end the persistent report and final response with:
+
+`PROMPT 03/40 — COMPLETE`
+
+`READY FOR PROMPT 04/40 — ARCHITECTURE & ENVIRONMENT CONTRACT`
+
+If mandatory requirements fail, conclude with:
+
+`NOT READY FOR PROMPT 04/40`
+
+Follow this with the exact blockers, required remediation, and whether user intervention is necessary.
+
+Do not begin Prompt 04 automatically.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Prompt 03 now.
+
+Verify the actual Prompt 01 and Prompt 02 completion reports.
+
+Reconfirm the isolated local PostgreSQL environment and all effective database connection targets.
+
+Inspect the actual test infrastructure before executing any database-mutating preparation command.
+
+Establish a fresh, complete, reproducible verification baseline.
+
+Execute the current canonical isolated test preparation workflow, Typecheck, Lint, full repository test suite, Database Integration tests, Web tests, Build, OpenAPI verification, db:check, and safe representative local runtime verification.
+
+Report actual test counts, exit statuses, warnings, failures, skipped tests, and evidence limitations.
+
+Compare current results against the historical 5,977-test baseline and the Final Backend Audit baseline of 6,147 tests.
+
+Do not reuse historical results as fresh evidence.
+
+Distinguish application-level authorization, existing restricted-role RLS tests, normal API runtime database context, and unverified production RLS.
+
+Do not use elevated-role test success as proof of effective production RLS enforcement.
+
+Do not repair migration history.
+
+Do not modify database schema.
+
+Do not create migrations.
+
+Do not modify RLS policies.
+
+Do not implement the Claim Bridge.
+
+Do not implement final database roles.
+
+Do not modify frontend or backend product behavior.
+
+Do not update dependencies.
+
+Do not weaken tests or safety guards.
+
+Do not access production databases.
+
+Do not contact Supabase.
+
+Do not expose credentials.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Preserve all previous work.
+
+Save the fresh database test baseline and persistent Prompt 03 completion report.
+
+Update the Master Checklist, evidence ledgers, and progress tracker accurately.
+
+Return the required final report and readiness decision.
+
+STOP AFTER PROMPT 03.
+
+DO NOT BEGIN PROMPT 04.
+
+DO NOT BEGIN STAGE 02.
+
+DO NOT CLAIM DATABASE COMPLETION.
+
+DO NOT CLAIM PRODUCTION READINESS.

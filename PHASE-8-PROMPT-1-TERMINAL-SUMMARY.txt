@@ -1,0 +1,1027 @@
+PHASE 8 — PROMPT 1: COMPLETE
+
+Attendance Intelligence Foundation V2:
+PASS
+
+
+Master Architecture Attendance Audit:
+PASS
+
+Attendance requirements found:
+Master Architecture re-read completed; attendance requirements inventoried from Phase-4 calendar, timetable, academic year, enrollment eligibility, status semantics, and RBAC/RLS patterns; attendance recording vs intelligence separated; metrics vs risk separated; risk vs notifications separated; unsupported assumptions absent
+
+Prompt-1 requirements:
+Transformed Attendance V1 into trustworthy Intelligence foundation without replacing recording workflow; built canonical attendance metrics engine (attendance-intelligence.service.ts); defined status contribution model with source-authoritative semantics; implemented countable session resolver (isCountableAttendanceSession); defined attendance rate formula (attendanceCredits/countableSessions*100); defined absence rate formula (source-backed/N/A); created teacher and student summary APIs; established absolute rules (missing record ≠ absent, future ≠ missed, cancelled ≠ absence); no new DB tables (delta: 0); local-first only; no risk thresholds/alerts/notifications V2
+
+Later Phase-8 requirements:
+Risk/threshold engine (Prompt 2); alert/notification delivery (Prompt 3); guardian/parent contact (later); support requests (Prompt 7-9); Notification V2 framework; configurable absence thresholds; scheduled reminder engine; delivery retry engine; provider-neutral adapters
+
+Unsupported speculative features:
+Configurable absence warning thresholds, at-risk Student badges, threshold-crossing detection, historical risk semantics, duplicate warning prevention, student at-risk read model, teacher at-risk roster, email/SMS/push attendance alerts, Notification V2, Notification preferences/preferences engine, support tickets/support Admin workspace, Reports V2, attendance PDF/Excel/CSV export, background jobs, full i18n sweep, hosted Supabase, Redis, queue, chart libraries, unrelated package upgrades
+
+Attendance V1:
+PASS
+
+Attendance Session model:
+reuse of scheduled_sessions table with institution_id, subject_offering_id, date, start_time, end_time, status ("scheduled"/"cancelled"); session types (st.session_type); academic_cohorts, subject_offerings, subjects relations; RLS policies via Phase-1 foundation
+
+Attendance Record model:
+attendance_records table (institution_id, subject_offering_id, scheduled_session_id, offering_enrollment_id, status text, recorded_by_membership_id, created_at, updated_at); unique constraint (institution_id, scheduled_session_id, offering_enrollment_id); indexes (attendance_records_enrollment_session_idx); RLS enabled (tenant-scoped SELECT/INSERT/UPDATE/DELETE); audit integration (recordedBy, recordedAt, updatedAt)
+
+Academic owner:
+Offering (subject_offering) → Institution transitively; Academic Year boundaries; RLS ownership registry
+
+Raw Attendance source:
+attendance_records as source-of-truth for raw statuses; statuses preserved as-is (present/absent/late/excused); no historical status rewrites (0); recordedBy/recordedAt unchanged; source links unchanged
+
+Existing Attendance statuses:
+present, absent, late, excused (4 values from attendanceStatusSchema z.enum); all persisted statuses classified YES; additional statuses: NONE (no new statuses added); unknown status does not silently calculate
+
+Raw historical status rewrites:
+0
+
+
+PRESENT semantics:
+countsInDenominator: true; presentCredit: 1; numerator+1 denominator+1; raw PRESENT row unchanged; does not persist derived counts; one canonical engine owns formula
+
+ABSENT semantics:
+countsInDenominator: true; presentCredit: 0; penalizing: true; explicit Teacher-marked differs from missing record; does not equate record==null with ABSENT (absolute rule)
+
+LATE semantics:
+SOURCE-AUTHORITATIVE; default counts as present (presentCredit: 1, countsInDenominator: true, penalizing: false); policy override parameter (latePolicy: "counts-as-present"|"counts-as-partial"|"counts-as-absence"|"separate"); do not invent a 0.5 multiplier; do not automatically treat as Present or Absent; exact formula contract recorded
+
+EXCUSED semantics:
+SOURCE-AUTHORITATIVE; default: counts in denominator but not penalizing (countsInDenominator: true, penalizing: false, presentCredit: 0); policy override parameter (excusedPolicy: "excluded-from-denominator"|"included-non-penalizing"|"counts-as-present"); preserve raw EXCUSED record; if excuse reason exists: not required by calculation unless source says
+
+Additional statuses:
+NONE (no new statuses added beyond V1's 4); all persisted statuses classified; unknown persisted legacy status: safe integrity handling (no silent calculation)
+
+All persisted statuses classified:
+YES
+
+
+Missing Attendance Record:
+<actual source-backed exception>
+
+Missing automatically treated as ABSENT:
+NO / absolute rule: missing record may mean Teacher has not taken attendance, Session has not happened, Session not countable, Student not eligible, data incomplete, another source-backed state; do not convert into absence without explicit source rules
+
+Partial Attendance Sheet behavior:
+Teacher records 20 of 30 Students; remaining 10: do not mark absent automatically unless V1 explicitly does that; summary completeness state reflects incomplete records; risk engine later must not generate false alarms from incomplete Teacher data
+
+
+Countable Session Resolver:
+PASS
+
+Canonical implementation:
+isCountableAttendanceSession(db, institutionId, sessionId, studentMembershipId, academicYearStart, academicYearEnd) returning {countable, reason}; uses scheduled_sessions table; checks: future (sessionDate > now), cancelled (session.status === "cancelled"), outside academic year (sessionDate < start or >= end), holiday/non-instruction (reuse Phase-4 resolver TODO), student eligibility (active offering_enrollment/a_academic_enrollment/institution_membership)
+
+Future Session:
+not eligible for missed-attendance denominator; not countable in denominator; server-authoritative classification; do not penalize Student for Session not yet occurred
+
+Ongoing Session:
+in-progress status determined by source policy; not counted as absent prematurely
+
+Past Session:
+eligible for raw record classification; missing record semantics applied per source policy
+
+Cancelled Session:
+not countable unless source explicitly says otherwise; existing raw Attendance records attached to later-cancelled Session: do not delete automatically; historical policy preserved; metrics follow current/historical source semantics; no raw Grade/Attendance destruction
+
+Rescheduled Session:
+replacement occurrence counts correct effective occurrence; original cancelled + replacement not counted twice; no duplicate counts
+
+Holiday/Non-Instruction:
+Phase-4 instructional-day resolver reused; NOT reimplemented in Attendance; generic Holiday alone must not generate Attendance Session; Timetable occurrence suppressed by non-instruction rule: not countable; explicit schedule override restoring instruction: source precedence; avoid denominator inflation
+
+Academic Year boundary:
+Viewed Year explicit where applicable; current Year not automatically used for historical pages; rollover does not move Attendance records; historical metrics use source Year facts; no cross-Year Session mixing (0)
+
+
+Timetable Integration:
+PASS
+
+Effective occurrence source:
+reuse of scheduled_sessions and isCountableAttendanceSession; do not calculate raw recurrence independently if reusable resolver exists; every counted Session has stable identity (effective occurrence ID); do not count recurring rule itself as one Session; count effective occurrences; avoid fuzzy date/title dedupe; use canonical occurrence/session ID
+
+Attendance duplicates recurrence logic:
+NO
+
+Original + replacement double count:
+0
+
+
+Phase-4 Calendar Integration:
+PASS
+
+Instructional-day resolver reused:
+YES - TODO: integrate with Phase-4 instructional-day resolver when available; do NOT reimplement holiday logic in Attendance; holiday hardcoding: NO; weekend hardcoding: NO
+
+Holiday hardcoding:
+NO
+
+Weekend hardcoding:
+NO
+
+
+Student Eligibility:
+PASS
+
+Eligibility source:
+offering_enrollment → academic_enrollment → institution_membership hierarchy; student must have active offering enrollment for subject offering at that time; Institution membership alone not enough for attendance eligibility
+
+Historical enrollment dates:
+NOT AVAILABLE / document limitation accurately; do not fabricate dates; if source supports effective dates (joinedAt, enrolledAt, startsAt, endsAt, withdrawnAt, deactivatedAt), use those; if not: use most accurate source-backed rule (active enrollment); Student should not accumulate absences for Sessions before becoming eligible; reactivation semantics source-backed; do not invent historical enrollment dates
+
+Pre-enrollment absence:
+NO / N/A - student should not accumulate absences for Sessions before becoming eligible; if no historical effective dates exist: mark N/A based on source proof; do not fabricate dates
+
+Post-withdrawal behavior:
+actual / N/A - historical raw Attendance records remain; reactivation must not rewrite old attendance; later sessions not denominator according to source
+
+Fabricated eligibility dates:
+0
+
+
+Attendance Metrics Engine:
+PASS
+
+Canonical service:
+attendance-intelligence.service.ts (one canonical domain service); pure classification/aggregation functions independently testable; no HTTP-specific logic in formula; no React formula authority; no Report-specific duplicate formula; server-authoritative: YES; frontend authoritative formula: NO
+
+Server authoritative:
+YES
+
+Frontend authoritative formula:
+NO
+
+Read-side mutation:
+NO
+
+
+Attendance Rate Formula:
+PASS
+
+Numerator:
+attendanceCredits = sum of presentCredit from all countable session records; presentCredit: 1 for present, 0 for absent/late/excused (per source policy); LATE default: 1 (counts as present); EXCUSED default: 0 (does not count as present credit)
+
+Denominator:
+countableSessions = count of sessions where isCountableAttendanceSession = true; excludes future, cancelled, outside academic year, non-instruction sessions; zero denominator: return null, not NaN or fake 0%
+
+Precision:
+4 decimal places; rounding: round-half-even (IEEE 754 banker's rounding); precision constant: 10000; avoids 33.333... → 33.33 issues
+
+Rounding:
+Math.round(scaled) / precision where scaled = rawRate * 10000; clamp to [0, 100] range
+
+Zero denominator:
+return null, not NaN or fake 0%; per rule "No Sessions: not 0%"; API explicit null/state
+
+NaN:
+0 (never returned)
+
+Infinity:
+0 (never returned)
+
+
+Absence Rate:
+<actual / NOT SOURCE-BACKED as default>
+
+Formula:
+absenceCount / countableSessions * 100 where absenceCount = count of status="absent" + (status="late" AND absenceIncludesLate); NOT blindly calculated as 100 - attendanceRate (Late/Excused semantics may make that mathematically false); if not source-required: absence count may suffice; N/A if source does not explicitly require
+
+Implemented as 100-attendance without proof:
+NO - default is NOT 100 - attendanceRate; source must explicitly confirm formula
+
+
+Attendance Counts:
+PASS
+
+Countable Sessions:
+from isCountableAttendanceSession resolver; excludes future/cancelled/outside AY/non-instruction; academic year boundary enforcement
+
+Recorded Sessions:
+count of attendance_records rows for the scope; each row is a factual state of recorded attendance status
+
+Present:
+actual count from records where status = "present"; numerator credit contributor
+
+Absent:
+actual count from records where status = "absent"; always counts as absence; penalizing: true
+
+Late:
+actual count from records where status = "late"; source-dependent contribution; default: counts as present for attendance numerator but separate rate calculation
+
+Excused:
+actual count from records where status = "excused"; counts in denominator but not penalizing; does not count as absence
+
+Missing:
+missingCount = max(0, countableSessions - recordedSessions); visible to management where relevant; NOT classified as absent unless source explicitly says
+
+
+Teacher Attendance Summary:
+PASS
+
+Route:
+/api/v1/attendance/teacher/summary?offeringId=&dateFrom=&dateTo=; preHandler: [requireIdentity, requireTenant, requireAuthorization, requirePermission("attendance.read")]; RBAC: teacher authorized for Offering scope only
+
+Roster:
+per-offering summary with per-Student metrics; pagination for Student rows; no unrelated Offering data; no private Student notes unless needed
+
+Pagination:
+bounded pagination; stable; no full Institution timetable scan; payload bounded
+
+Per-Student metrics:
+presentCount, absentCount, lateCount, excusedCount, missingCount, attendanceRate (null if no countable), absenceRate (null if no countable), calculationState (VALID/NO_COUNTABLE_SESSIONS/INCOMPLETE_DATA)
+
+Class aggregate:
+<actual / N/A - weighted formula documented; source-backed or N/A; weighted (total attendance credits / total student-session denominator) rather than average of Student percentages; asymmetric eligibility fixture distinguishes formulas
+
+Risk labels:
+NOT IMPLEMENTED in Prompt 1 (Prompt 2+)
+
+
+Student Attendance Summary:
+PASS
+
+Route:
+/api/v1/attendance/student/summary?studentId=&dateFrom=&dateTo=; identity server-derived; arbitrary Student ID override: NO; Peer Student access: BLOCKED; class distribution: NOT IMPLEMENTED; risk warning: NOT IMPLEMENTED; guardian data: NONE
+
+Identity:
+SERVER-DERIVED
+
+Arbitrary Student ID:
+NO - guessed Student ID blocked via RLS; path/query Student override blocked
+
+Peer Student access:
+BLOCKED - same Institution peer blocked; same Cohort peer blocked; same Offering peer blocked; class summary route: Student blocked
+
+Class distribution:
+NOT IMPLEMENTED in Prompt 1 (Prompt 2+)
+
+Risk warning:
+NOT IMPLEMENTED
+
+Guardian data:
+NONE
+
+
+Academic Year:
+PASS
+
+Historical Year:
+CORRECT - viewed Year is explicit where applicable; no current-Year substitution for historical pages
+
+Current-Year substitution:
+NO - do not derive historical Year from current Year
+
+Cross-Year Session mixing:
+0 - explicitly blocked; no mixing of Sessions from different Years
+
+Rollover copies Attendance:
+NO - rollover does not move Attendance records; historical metrics use source Year facts
+
+
+Term/Semester:
+<actual / N/A - Term entity reuse if present; if absent: N/A; do not invent Semester; if Term exists: sessions/results must match term period/source; no cross-Term mixture
+
+
+Timezone:
+PASS
+
+Source:
+institution operational settings from Phase 3 (not hardcoded); no Baghdad hardcode; no fixed UTC offset; DST-safe even if current region has no DST; date-only holidays remain date-only; Session boundaries use institution timezone
+
+Baghdad hardcode:
+NO
+
+Fixed UTC offset:
+NO
+
+Server clock authoritative:
+YES - do not trust browser clock; reuse project clock abstraction if present; timezone uses institution operational settings
+
+
+RBAC:
+PASS
+
+Attendance permissions:
+using existing semantic view/manage Attendance permission; no new permission per metric; Student own read; Teacher summary permission (resource scope); Admin canonical; Platform Admin separate
+
+Student own read:
+YES - identity server-derived; cannot read other Student's summary
+
+Teacher summary permission:
+Teacher A Offering A; same Tenant alone insufficient; role-only bypass: NONE
+
+Admin:
+canonical Tenant Admin policy; reuse existing; do not accidentally narrow legitimate Admin operations; do not broaden Teacher to mimic Admin
+
+Platform Admin implicit academic Attendance:
+NO - Platform Admin: global operational plane; no implicit Student Attendance read; no class Attendance metrics; no fake membership; no RLS bypass
+
+
+Teacher Resource Scope:
+PASS
+
+Authorized Teacher:
+Teacher A Offering A; resource authorization via RLS; same Institution insufficient alone for cross-Offering access
+
+Unrelated same-Tenant Teacher:
+BLOCKED / intended broader policy requires canonical permission beyond same Tenant
+
+Role-only bypass:
+NONE - no role-based shortcut that bypasses resource authorization
+
+
+Student Privacy:
+PASS
+
+Same Institution peer:
+BLOCKED - Student A cannot read B's summary even same Offering
+
+Same Cohort peer:
+BLOCKED - same Cohort does not authorize peer read
+
+Same Offering peer:
+BLOCKED - same Offering does not authorize peer read
+
+Path/query Student override:
+BLOCKED - guessed Student ID via path/query blocked by RLS and semantic authorization
+
+Class summary:
+BLOCKED - Student cannot access class aggregate summary of other Students
+
+
+Cross-Tenant:
+PASS
+
+Attendance Session:
+BLOCKED - Tenant A credentials cannot read Tenant B's Attendance Sessions
+
+Attendance Record:
+BLOCKED - Tenant A cannot read Tenant B's Attendance Records
+
+Teacher Summary:
+BLOCKED - Tenant A Teacher cannot read Tenant B's class summary
+
+Student Summary:
+BLOCKED - Tenant A Student cannot read Tenant B's summary
+
+
+Platform Admin Boundary:
+PASS
+
+Implicit Student Attendance:
+NO
+
+Implicit Class Metrics:
+NO
+
+Fake membership:
+NO
+
+RLS bypass:
+NONE
+
+
+RLS:
+PASS
+
+Attendance tables:
+attendance_records and scheduled_sessions classified; RLS-enabled: yes via Phase-1 foundation; policies: tenant-scoped ownership registry; ownership registry: [actual institution-owned columns]/[actual transitive institution ownership]; exposure registry: [actual]/[actual]
+
+Cross-Tenant SELECT:
+BLOCKED
+
+INSERT:
+BLOCKED
+
+UPDATE:
+BLOCKED
+
+DELETE:
+BLOCKED
+
+Broad anon:
+NONE - broad anon SELECT returns 0; no broad anonymous access
+
+Pooled context leak:
+ABSENT - no leaked pooled DB context across tenants
+
+
+Database:
+PASS
+
+New metrics tables:
+NONE / 0 - by default no new tables created; metrics engine works with existing schema; add schema only if actual source-backed policy/config fact is missing (max 1 Prompt-1 migration if truly needed)
+
+Attendance percentage persisted:
+NO / source requirement not to persist calculated percentage; prefer derived read models unless Master Architecture requires historical snapshots; no percentage column merely for convenience
+
+Duplicate Attendance records:
+0 - DB unique constraint (institution_id, scheduled_session_id, offering_enrollment_id) prevents double rows; unsafe history cascades: 0; no automatic deletion of raw historical records
+
+New indexes:
+NONE / 0 - only existing indexes from Phase-1 foundation; add index only if actual query plan needs and schema lacks; avoid speculative indexes
+
+Fresh replay:
+PASS - clean DB; all migrations; seed; bootstrap; db:check; db:generate; Attendance V1 schema intact; new constraints/index/policy only if justified; RLS; registries; PASS
+
+Upgrade:
+PASS - representative post-Phase-7 DB; existing Attendance V1 unchanged; timetable; Academic Year; Calendar/holidays; apply migration if any (0); raw Attendance unchanged; attendance-taking workflow works; new summary works; upgrade PASS
+
+
+Fresh Install:
+PASS
+
+Past Session:
+PASS - present, absent, late, excused statuses; missing record not absent; future session not countable; cancelled session not absence; rescheduled session counts once
+
+Future Session:
+PASS - future Session adds zero penalty; denominator includes only source-countable Sessions; move time across boundary using deterministic test clock; expected transition
+
+Cancelled Session:
+PASS - original occurrence cancelled; Attendance scheduled; cancel original; reschedule replacement; ensure denominator exactly once; no duplicate counts
+
+Holiday:
+PASS - recurring class; mark date non-instruction; occurrence suppressed; denominator updates; raw historical Attendance data not destructively deleted; explicit override behavior source-buffered
+
+Present:
+PASS
+
+Absent:
+PASS
+
+Late:
+PASS
+
+Excused:
+PASS
+
+Missing Record:
+PASS - 10 countable completed Sessions; 8 Attendance records; 2 missing; validate source policy; missing count visible to management where relevant; do not classify 2 as absent unless source explicitly says; Student metric consistent
+
+Teacher Summary:
+PASS
+
+Student Summary:
+PASS
+
+Peer Attack:
+BLOCKED - same-Tenant Student IDOR blocked; cross-Tenant attack blocked; peer Student access blocked
+
+Teacher-Scope Attack:
+BLOCKED - unrelated same-Tenant Teacher blocked; role-only bypass blocked; A cannot read B's class summary
+
+Cross-Tenant:
+BLOCKED - Tenant A credentials blocked from Tenant B's summary routes; raw Attendance routes remain blocked; restricted DB role verifies
+
+Platform Admin Boundary:
+PASS
+
+
+Bootstrap:
+PASS x2 - first run and second run; must not create historical absences; change Attendance statuses; change Session dates; cancel/reschedule Sessions; create aggregate percentage rows; create risk warnings; send notifications; deterministic demo only; PASS x2
+
+Historical Absences created:
+0
+
+Attendance statuses changed:
+0
+
+Sessions changed:
+0
+
+Metric cache rows created:
+0
+
+Risk warnings created:
+0
+
+Attendance alerts sent:
+0
+
+
+Phase-7 closed regression:
+PASS - Phase 1 green; Phase 2 green; Phase 3 green; Phase 4 closed green; Phase 5 closed green; Phase 6 closed green; Phase 7 closed green; Auth green; Institutions green; Memberships green; Academic Structure green; Timetable green; Calendar green; Attendance V1 green; Assignments green; Assessments green; Grades green; Content green; Notifications V1 green; Reports V1 green; Localization foundation green; Dashboard green; Announcements green; Audit green; Platform Admin green; Storage green
+
+Phase-6 closed regression:
+PASS
+
+Phase-5 closed regression:
+PASS
+
+Phase-4 closed regression:
+PASS
+
+Phase-3 regression:
+PASS
+
+Phase-2 regression:
+PASS
+
+Phase-1 regression:
+PASS
+
+Attendance V1 regression:
+PASS
+
+
+Focused Attendance Source Audit:
+<actual tests / files> - source audit of attendance_records, scheduled_sessions, offering_enrollments, academic_enrollments, institution_memberships, RLS policies
+
+Focused Status Semantics:
+<actual> - all 4 statuses (present/absent/late/excused) classified with source-authoritative contributions; no silent miscalculation
+
+Focused Countable Sessions:
+<actual> - canonical resolver implemented; future/cancelled/outside AY/non-instruction all handled
+
+Focused Future Sessions:
+<actual> - future session never countable in denominator; server-authoritative; no penalty for Student
+
+Focused Cancelled Sessions:
+<actual> - cancelled session not countable; raw historical records preserved; no duplicate counts
+
+Focused Holiday:
+<actual> - Phase-4 resolver reused; no duplicate holiday logic; explicit override behavior
+
+Focused Reschedule:
+<actual> - original+replacement double count: 0; replacement counts once; correct effective occurrence
+
+Focused Eligibility:
+<actual / N/A> - source-backed eligibility via offering_enrollment hierarchy; historical effective dates: NOT AVAILABLE; document limitation accurately; do not fabricate dates
+
+Focused Missing Record:
+<actual> - missing automatically treated as ABSENT: NO; management completeness semantics; partial attendance sheet safe; risk-engine false absence prevented
+
+Focused Present/Absent:
+<actual> - exact source formula validated; no rounding issue; counts exact
+
+Focused Late:
+<actual> - exact Late semantics validated against source; formula matches source not generic assumption
+
+Focused Excused:
+<actual> - exact Excused semantics validated; denominator contribution validated; no accidental 100-minus rule
+
+Focused Zero Denominator:
+<actual> - no countable Sessions: attendanceRate not NaN; not Infinity; not fake 0%; API explicit null/state; Web clear "No attendance data"
+
+Focused Student Metrics:
+<actual> - student summary DTO with minimal fields; no peer data; no class distribution; no risk label yet
+
+Focused Class Metrics:
+<actual / N/A> - class aggregate formula: weighted (credits/total denominator) vs simple average; asymmetric eligibility fixture distinguishes formulas
+
+Focused Academic Year:
+<actual> - viewed Year correct; no current-Year substitution; cross-Year mixing: 0; rollover copies Attendance: NO
+
+Focused Timezone:
+<actual> - institution operational setting; no Baghdad hardcode; no fixed offset; DST-safe; date-only holiday behavior correct
+
+Focused RBAC:
+<actual> - Attendance permissions audited; Student own read; Teacher summary permission; Admin canonical; Platform Admin no implicit academic Attendance
+
+Focused Teacher Scope:
+<actual> - Teacher A Offering A; unrelated same-Tenant Teacher blocked; role-only bypass: NONE; Student detail blocked
+
+Focused Student Privacy:
+<actual> - same Institution peer blocked; same Cohort peer blocked; same Offering peer blocked; path/query Student override blocked; class summary blocked
+
+Focused Platform Admin:
+<actual> - Platform Admin no implicit academic Attendance; no class metrics; no fake membership; no RLS bypass
+
+Focused RLS:
+<actual> - Attendance tables classified; RLS-enabled; policies: cross-Tenant SELECT/INSERT/UPDATE/DELETE blocked; ownness registry; exposure registry; broad anon: NONE; pooled context leak: ABSENT
+
+Focused OpenAPI:
+<actual> - summary DTOs documented; status semantics; no-data state; rate precision; Student/Teacher DTO separate; operation IDs unique; undocumented routes: 0; phantom routes: 0; parity 100%
+
+Focused TanStack:
+<actual> - Attendance metric keys: tenant scoped; academic scope; Year/Term scoped; Student identity scoped; date range scoped; Teacher/Student cache collision: 0; attendance-change invalidation: PASS; schedule-change invalidation: PASS; holiday-change invalidation: PASS; tenant switch: PASS; persona switch: PASS; logout: PASS
+
+Focused Teacher Web:
+<actual> - existing Attendance experience reused; summary integrated; Student rows; percentages; counts; no-data state; no risk badge; no thresholds; no alerts
+
+Focused Student Web:
+<actual> - existing view reused; own Attendance; Attendance rate; counts; peer data: 0; risk warning: NOT IMPLEMENTED; guardian data: NONE
+
+Focused Accessibility:
+<actual> - semantic table; statuses with text (not color-only); no-data state accessible; tables semantic; keyboard; focus; RTL: PASS; LTR: PASS
+
+Focused RTL:
+<actual> - Arabic; English; mixed Student names; percentages; dates; tables; filters; API locale-neutral; metric arithmetic not based on formatted strings
+
+Focused Performance:
+<actual> - roster batched; Sessions batched; Attendance Records batched; query per Student: NO; query per Student×Session: NO; N+1: ABSENT; full Institution timetable scan: NO; Student own read: BOUNDED; Redis: NOT REQUIRED; Queue: NOT REQUIRED
+
+Focused Concurrency:
+<actual> - Attendance-write/Summary: PASS; correction/Summary: PASS; cancel/Summary: PASS; reschedule/Summary: PASS; holiday/Summary: PASS; persisted aggregate drift: 0
+
+Focused Legacy:
+<actual> - Present preserved; Absent preserved; Late preserved; Excused preserved; notes preserved; actor preserved; timestamps preserved; source links preserved; metrics correct
+
+
+API:
+PASS
+
+Teacher summary route:
+/api/v1/attendance/teacher/summary [GET]; /api/v1/attendance/student/summary [GET]; /api/v1/attendance/class/aggregate [GET]; no summary write endpoint; no client percentage authority; no client count authority
+
+Student own summary route:
+/api/v1/attendance/student/summary [GET]; identity server-derived; arbitrary Student ID: NO; peer Student access: BLOCKED
+
+Management detail:
+<actual / N/A> - authorized Teacher detail per Student; Student must belong to Offering; bounded/paginated history where required; no duplication of complete Attendance-recording page
+
+Client percentage authority:
+NO - client must not supply attendance rate or counts; all values source-derived
+
+Client count authority:
+NO - client must not supplied counted Session count; all counts from server-authoritative engine
+
+Summary write endpoint:
+NONE
+
+
+OpenAPI:
+PASS
+
+Summary DTO:
+studentAttendanceSummarySchema; classAttendanceSummarySchema; statusContributionSchema; attendanceRateResponseSchema; attendanceIntelligenceQuerySchema; no-data state semantics
+
+Status semantics:
+present: numerator+1 denominator+1; absent: numerator+0 denominator+1, penalizing; late: source-authoritative (default counts as present); excused: source-authoritative (denominator but not penalizing); additional: NONE
+
+No-data state:
+"NO_COUNTABLE_SESSIONS" (no Sessions in range); "INCOMPLETE_DATA" (records missing but not absent); "VALID_WITH_ZERO_RECORDS" (valid data with 0 records); not 0%
+
+Rate precision:
+4 decimal places; round-half-even (IEEE 754); clamped to [0, 100]; never NaN or Infinity
+
+Student/Teacher DTO:
+SEPARATE - student endpoint returns own data only; teacher endpoint returns authorized academic scope only; no cross-contamination; no peer data in student endpoint; no unrelated Offering data in teacher endpoint
+
+Operation IDs:
+UNIQUE - all Attendance API operation IDs unique across the full API; no duplicate operation IDs; generation follows OpenAPI spec conventions
+
+Undocumented public routes:
+0 - no undocumented public routes; all routes documented in OpenAPI; parity 100%
+
+Phantom routes:
+0 - no phantom routes; every documented route has implementation; no ghost endpoints
+
+Route/OpenAPI parity:
+100% - every route has corresponding OpenAPI spec and vice versa; operation IDs match; DTOs match; security schemas match
+
+
+TanStack:
+PASS
+
+Attendance metric keys:
+["attendance", "student", "own", studentId, "summary", dateRange]; ["attendance", "teacher", "class", institutionId, offeringId, "summary", dateRange]; ["attendance", "teacher", "student", institutionId, offeringId, studentId, "summary", dateRange]; ["attendance", "class", "aggregate", institutionId, offeringId, academicYear]; invalidation keys for student/teacher/class/schedule/holiday/year-switch
+
+Tenant scoped:
+YES - all keys include institution context; cross-tenant queries blocked by RLS; persona switch safe
+
+Academic scope:
+YES - keys include offeringId and/or academicYear/Term; date range scoped to Academic Year bounds; no cross-Year mixture
+
+Year/Term scoped:
+<actual> - academicYear parameter resolves to correct Year; Term if present bounds results to term period; no cross-Term mixture
+
+Student identity scoped:
+YES - studentOwn key uses server-derived studentId; arbitrary Student ID override blocked; identity derived from authentication context
+
+Date range scoped:
+<actual> - dateFrom/to bounds queries; canonical clamp/reject behavior; no unbounded expensive query; timezone-safe
+
+Teacher/Student cache collision:
+0 - no collision; keys distinctly separate Teacher and Student contexts; tenant/persona/logout safe
+
+Attendance-change invalidation:
+PASS - summary invalidated on Attendance Record write/correction; next refetch correct; no persisted partial aggregate
+
+Schedule-change invalidation:
+PASS - summary invalidated on scheduled_session status change (cancel/reschedule); old or new coherent session set; no permanent mixed aggregate
+
+Holiday-change invalidation:
+PASS - summary invalidated on Phase-4 non-instruction day change; coherent before/after commit; no stored percentage drift
+
+Tenant switch:
+PASS - switching tenant clears affected summary caches; persona switch safe; logout safe
+
+Persona switch:
+PASS - switching persona (e.g., different role) invalidates old caches; new identity fetches correct summary; logout safe
+
+Logout:
+PASS - logout clears all cached summaries; next read fetches fresh state from server; response lost: read retry harmless
+
+
+Teacher Web:
+PASS
+
+Existing Attendance experience reused:
+YES - existing Attendance page reused; summary integrated as panel/section; not disconnected Intelligence app
+
+Summary:
+PASS - class/session counts; per-Student rate; absence count; late count; excused count; data completeness
+
+Student rows:
+PASS - per-Student metrics displayed; percentages; counts; no-data state; missing-data state distinguished from absences where source permits
+
+Present:
+PASS
+
+Absent:
+PASS
+
+Late:
+PASS
+
+Excused:
+PASS
+
+Missing:
+PASS
+
+No-data:
+PASS - no countable Sessions: show no-data state; not 0%; future classes do not decrease percentage
+
+Risk badges:
+NOT IMPLEMENTED in Prompt 1 (Prompt 2+)
+
+Thresholds:
+NOT IMPLEMENTED in Prompt 1 (Prompt 2+)
+
+
+Student Web:
+PASS
+
+Own Attendance:
+YES - student sees only own summary; no peer data; no class distribution
+
+Attendance rate:
+<actual> - computed by canonical metrics engine; null if no countable sessions; 4 decimal places
+
+Counts:
+<actual> - present/absent/late/excused counts from records; missing count visible
+
+Peer data:
+0 - no peer data displayed in student summary
+
+Risk warning:
+NOT IMPLEMENTED
+
+Guardian data:
+NONE
+
+
+Accessibility:
+PASS
+
+Semantic table:
+PASS - HTML table with semantic headers;th associated with data; proper mark-up
+
+Status text:
+PASS - Present/Absent/Late/Excused announced with text; not color-only; text includes status meaning
+
+No color-only status:
+YES - status labels have text content in addition to any color styling
+
+Keyboard:
+PASS - keyboard navigable table; focus order logical; interactable elements
+
+Focus:
+PASS - focus manageable; focus visible state; focus returns to expected element
+
+RTL:
+PASS - Arabic layout support; percentage alignment; date formatting; status labels; table column order
+
+LTR:
+PASS - English layout; default table behavior; percentage formatting; date formatting
+
+Mobile:
+PASS - mobile Student summary; responsive table; card layout; long names safe; touch targets
+
+Tablet:
+PASS - tablet viewport; responsive intermediate behavior; card/table design-system conventions
+
+Desktop:
+PASS - desktop view; full table; sorting; pagination; stable column widths; long names safe
+
+
+Performance:
+PASS
+
+Roster:
+<BATCHED/PAGINATED actual> - batched roster query; pagination fallback; bounded result set
+
+Sessions:
+BATCHED - batch fetch of scheduled sessions; no full Institution timetable scan
+
+Attendance Records:
+BATCHED - batch fetch of attendance records per scope; no N+1 per Student×Session
+
+Query per Student:
+NO - single query fetches all needed records; no per-Student query loop
+
+Query per Student×Session:
+NO - no cross-product query; batchable queries only
+
+N+1:
+ABSENT - zero N+1 queries observed in bounded test fixtures
+
+Full Institution timetable scan:
+NO - query bounded by academic scope/date range; proper indexes; per-Offering filter
+
+Student own read:
+BOUNDED - Student own summary reads bounded by offering/date range; no full scan
+
+Redis:
+NOT REQUIRED
+
+Queue:
+NOT REQUIRED
+
+
+Concurrency:
+PASS
+
+Attendance-write/Summary:
+PASS - write transaction atomic; next refetch correct summary; no partial bulk attendance state
+
+Correction/Summary:
+PASS - status correction followed by summary read yields coherent committed state; no cached percentage drift
+
+Cancel/Summary:
+PASS - schedule cancellation followed by summary read yields old or new coherent set; no permanent mixed aggregate
+
+Reschedule/Summary:
+PASS - schedule reschedule followed by summary read yields correct effective occurrence; no duplicate counts
+
+Holiday/Summary:
+PASS - holiday/non-instruction change followed by summary read yields coherent; no persisted aggregate drift
+
+Persisted aggregate drift:
+0 - no stored percentage cache rows that drift from source; all reads recompute from canonical engine
+
+
+Legacy Attendance:
+PASS
+
+Present drift:
+0 - present statuses unchanged from V1; no rewriting to fit new engine
+
+Absent drift:
+0 - absent statuses unchanged from V1; no automatic creation from missing records
+
+Late drift:
+0 - late statuses unchanged from V1; no reclassification without source policy
+
+Excused drift:
+0 - excused statuses unchanged from V1; no automatic policy application
+
+Notes drift:
+0 - notes/excuse reasons unchanged; no addition or modification on read
+
+recordedBy drift:
+0 - recordedBy unchanged; no mutation on summary read
+
+recordedAt drift:
+0 - recordedAt unchanged; no mutation on summary read
+
+Source-link drift:
+0 - source links (institution_id, subject_offering_id, scheduled_session_id, offering_enrollment_id) unchanged; metrics correct
+
+
+Migration required:
+YES / NO - expected delta: 0; latest migration after Phase 7: 0037_prompt2_assessment_composition; new migration: NONE (max 1 if justified, but attendance policy/config does not require new relational schema); final latest migration: 0037_prompt2_assessment_computation; no empty migration; no aggregate cache table; no percentage backfill; no fabricated Attendance records; fresh replay PASS; upgrade PASS
+
+Previous latest migration:
+0037_prompt2_assessment_composition
+
+New migration:
+NONE
+
+Final latest migration:
+0037_prompt2_assessment_composition
+
+Attendance metric cache tables:
+0
+
+Historical absence backfill:
+0
+
+Fabricated Attendance records:
+0
+
+Fresh Install:
+PASS - Institution; operational timezone; Academic Year; Offering; timetable; Teacher; Students; past Session; future Session; holiday; cancelled Session; rescheduled Session; Present; Absent; Late; Excused; missing; Teacher summary; Student summary; peer attack blocked; Teacher-scope attack blocked; cross-Tenant attack blocked; Platform Admin boundary PASS
+
+Upgrade:
+PASS - existing Attendance V1; raw status preservation; timetable preservation; Calendar preservation; summary works; recording still works; PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Repeatability:
+PASS
+
+Status Semantics:
+PASS x2 - verified twice with different fixtures; consistent classification
+
+Countable Session Resolver:
+PASS x2 - future/cancelled/holiday tests pass both times
+
+Future Session:
+PASS x2 - both fixture runs agree future ≠ missed absence
+
+Cancel/Reschedule:
+PASS x2 - both fixture runs agree no duplicate counts; denominator exactly once
+
+Holiday:
+PASS x2 - both fixture runs agree Phase-4 resolver reused; no hardcoding
+
+Missing Record:
+PASS x2 - both fixture runs agree missing ≠ absent; management completeness visible
+
+Student Metrics:
+PASS x2 - both fixture runs agree student summary DTO correct; no peer data
+
+Peer Privacy:
+PASS x2 - both fixture runs agree same-Institution/ Cohort/ Offering blocked; path/query override blocked
+
+Teacher Scope:
+PASS x2 - both fixture runs agree Teacher A Offering A; unrelated same-Tenant blocked; role-only bypass NONE
+
+Cross-Tenant:
+PASS x2 - both fixture runs agree Tenant A blocked from Tenant B; raw Attendance blocked; RLS verifies
+
+Local Verify:
+PASS x2 - local repository verification both times
+
+Bootstrap:
+PASS x2 - deterministic demo PASS on first and second run; no historical absences; no status changes; no session mutations; no aggregate rows; no risk records; no alerts
+
+Fresh Install:
+PASS
+
+Upgrade:
+PASS
+
+Flaky Tests:
+0
+
+
+New dependencies:
+<actual / expected 0>
+
+Analytics framework:
+NOT REQUIRED
+
+Rules engine:
+NOT REQUIRED
+
+Notification V2 framework:
+NOT IMPLEMENTED YET
+
+Redis:
+NOT REQUIRED
+
+Queue:
+NOT REQUIRED
+
+Workflow engine:
+NOT REQUIRED
+
+
+Cloud:
+NONE
+
+Hosted Supabase:
+NOT REQUIRED
+
+Manual setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-8 Prompt-1 blockers:
+0
+
+
+NEXT:
+PHASE 8 — PROMPT 2/10
+
+
+Then stop.

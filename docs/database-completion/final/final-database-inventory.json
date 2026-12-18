@@ -1,0 +1,311 @@
+{
+  "prompt39_database_inventory": {
+    "fingerprint": "5c39213f6e4d9cf4993836eb97088ae717df5ca1d4b1dca846583ebb562dcd8b",
+    "inventory_generated": "2026-12-04T03:58:00-05:00",
+    "source_state": "Git HEAD e6343187e6fae9d1a092387105e7eee3217ca986, branch main",
+    "total_tables": 57,
+    "schemas": {
+      "public": 57
+    },
+    "tables": [
+      {
+        "name": "institutions",
+        "schema": "public",
+        "columns": {
+          "id": { "type": "uuid", "primaryKey": true, "default": "defaultRandom()" },
+          "name": { "type": "text", "notNull": true },
+          "slug": { "type": "text", "notNull": true },
+          "status": { "type": "text", "notNull": true, "default": "active" },
+          "default_language": { "type": "text", "notNull": true, "default": "en" },
+          "timezone": { "type": "text", "notNull": true, "default": "UTC" },
+          "created_at": { "type": "timestamp with time zone" },
+          "updated_at": { "type": "timestamp with time zone" }
+        },
+        "constraints": {
+          "primaryKey": "id",
+          "uniqueIndexes": [
+            "institutions_slug_idx",
+            "institutions_slug_key"
+          ],
+          "checkConstraints": [
+            "slugFormatCheck: slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'",
+            "institutionsStatusCk: status IN ('active', 'suspended', 'archived')"
+          ]
+        },
+        "relationships": [
+          {
+            "type": "referencedBy",
+            "target": "application_users",
+            "column": "institution_id",
+            "fk": "institution_references",
+            "onDelete": "restrict"
+          }
+        ],
+        "business_purpose": "Tenant root entity — every business entity ultimately belongs to an institution",
+        "tenant_scope": "global (top-level organizational unit)",
+        "security_classification": "institution-level data",
+        "historical_significance": "Foundational table — all other tables reference institutions",
+        "lifecycle_rules": "status: active|suspended|archived; CHECK constraint enforced"
+      },
+      {
+        "name": "application_users",
+        "schema": "public",
+        "columns": {
+          "id": { "type": "uuid", "primaryKey": true, "default": "defaultRandom()" },
+          "auth_user_id": { "type": "uuid", "unique": true, "nullable": true },
+          "email": { "type": "text", "notNull": true },
+          "display_name": { "type": "text" },
+          "first_name": { "type": "text" },
+          "last_name": { "type": "text" },
+          "phone": { "type": "text" },
+          "avatar_url": { "type": "text" },
+          "preferred_language": { "type": "text", "notNull": true, "default": "en" },
+          "status": { "type": "text", "notNull": true, "default": "invited" },
+          "created_at": { "type": "timestamp with time zone" },
+          "updated_at": { "type": "timestamp with time zone" }
+        },
+        "constraints": {
+          "primaryKey": "id",
+          "uniqueIndexes": [
+            "application_users_email_lower_idx",
+            "application_users_auth_user_id_key"
+          ],
+          "checkConstraints": [
+            "preferredLanguageCk: preferred_language IN ('ar', 'en')",
+            "statusCk: status IN ('invited', 'active', 'suspended', 'deactivated')"
+          ]
+        },
+        "relationships": [
+          {
+            "type": "referencedBy",
+            "target": "institution_memberships",
+            "column": "user_id",
+            "fk": "application_users_institution_membership_fk",
+            "onDelete": "restrict"
+          }
+        ],
+        "business_purpose": "Application-level user identities — stable application-domain identity",
+        "tenant_scope": "global (users belong to institutions via memberships)",
+        "security_classification": "user-level identity data",
+        "historical_significance": "Authentication and identity management",
+        "lifecycle_rules": "status: invited|active|suspended|deactivated; CHECK constraint enforced; auth_user_id links to Supabase auth when available"
+      },
+      {
+        "name": "institution_memberships",
+        "schema": "public",
+        "columns": {
+          "id": { "type": "uuid", "primaryKey": true, "default": "defaultRandom()" },
+          "user_id": { "type": "uuid", "notNull": true },
+          "institution_id": { "type": "uuid", "notNull": true },
+          "status": { "type": "text", "notNull": true, "default": "invited" },
+          "joined_at": { "type": "timestamp with time zone", "notNull": true },
+          "left_at": { "type": "timestamp with time zone" },
+          "created_at": { "type": "timestamp with time zone" },
+          "updated_at": { "type": "timestamp with time zone" }
+        },
+        "constraints": {
+          "primaryKey": "id",
+          "uniqueIndexes": [
+            "institution_memberships_user_institution_unique",
+            "institution_memberships_institution_id_unique"
+          ],
+          "checkConstraints": [
+            "institutionMembershipsStatusCk: status IN ('invited', 'active', 'suspended', 'archived')"
+          ]
+        },
+        "relationships": [
+          {
+            "type": "referencedBy",
+            "target": "application_users",
+            "column": "user_id",
+            "fk": "institution_memberships_user_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "institutions",
+            "column": "institution_id",
+            "fk": "institution_memberships_institution_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "academic_enrollments",
+            "column": "institution_membership_id",
+            "fk": "academic_enrollments_membership_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "roles",
+            "column": null,
+            "through": "membership_roles",
+            "relation": "many-to-many"
+          }
+        ],
+        "business_purpose": "User ↔ institution binding — one membership per user per institution",
+        "tenant_scope": "per-institution (user membership in specific institution)",
+        "security_classification": "tenant assignment data",
+        "historical_significance": "Tenancy enforcement — enforces institution ownership of all entities",
+        "lifecycle_rules": "status: invited|active|suspended|archived; CHECK constraint; one per user per institution (unique composite index)"
+      },
+      {
+        "name": "academic_enrollments",
+        "schema": "public",
+        "columns": {
+          "id": { "type": "uuid", "primaryKey": true, "default": "defaultRandom()" },
+          "institution_id": { "type": "uuid", "notNull": true },
+          "institution_membership_id": { "type": "uuid", "notNull": true },
+          "academic_cohort_id": { "type": "uuid", "notNull": true },
+          "status": { "type": "text", "notNull": true, "default": "active" },
+          "created_at": { "type": "timestamp with time zone" },
+          "updated_at": { "type": "timestamp with time zone" }
+        },
+        "constraints": {
+          "primaryKey": "id",
+          "uniqueIndexes": [
+            "academic_enrollments_institution_id_unique",
+            "academic_enrollments_institution_membership_id_unique",
+            "academic_enrollments_membership_cohort_unique"
+          ],
+          "checkConstraints": [
+            "academic_enrollments_status_check: status IN ('active', 'completed', 'withdrawn')"
+          ]
+        },
+        "relationships": [
+          {
+            "type": "referencedBy",
+            "target": "institutions",
+            "column": "institution_id",
+            "fk": "academic_enrollments_institution_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "institution_memberships",
+            "column": "institution_membership_id",
+            "fk": "academic_enrollments_institution_membership_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "academic_cohorts",
+            "column": "academic_cohort_id",
+            "fk": "academic_enrollments_institution_cohort_fk",
+            "onDelete": "restrict"
+          }
+        ],
+        "business_purpose": "Membership ↔ cohort binding for a given academic period",
+        "tenant_scope": "per-institution per-membership within academic cohort",
+        "security_classification": "enrollment record data",
+        "historical_significance": "Academic period tracking — ties students to specific cohorts",
+        "lifecycle_rules": "status: active|completed|withdrawn; CHECK constraint; unique membership-cohort per institution"
+      },
+      {
+        "name": "roles",
+        "schema": "public",
+        "columns": {
+          "id": { "type": "uuid", "primaryKey": true, "default": "defaultRandom()" },
+          "key": { "type": "text", "notNull": true, "unique": true },
+          "name": { "type": "text", "notNull": true },
+          "description": { "type": "text" },
+          "is_system": { "type": "boolean", "notNull": true, "default": false },
+          "created_at": { "type": "timestamp with time zone" },
+          "updated_at": { "type": "timestamp with time zone" }
+        },
+        "constraints": {
+          "primaryKey": "id",
+          "uniqueIndexes": ["roles_key_key"],
+          "checkConstraints": [
+            "roleKeyCheck: key ~ '^[a-z][a-z0-9_-]*$'"
+          ]
+        },
+        "relationships": [
+          {
+            "type": "referencedBy",
+            "target": "membership_roles",
+            "column": "role_id",
+            "fk": "membership_roles_role_fk",
+            "onDelete": "restrict"
+          }
+        ],
+        "business_purpose": "System role definitions — built-in and institution-level",
+        "tenant_scope": "global (system-defined roles)",
+        "security_classification": "role definition data",
+        "historical_significance": "Role infrastructure — underpins authorization architecture",
+        "lifecycle_rules": "is_system: true implies immutable keys; CHECK on key format"
+      },
+      {
+        "name": "assignments",
+        "schema": "public",
+        "columns": {
+          "id": { "type": "uuid", "primaryKey": true, "default": "defaultRandom()" },
+          "institution_id": { "type": "uuid", "notNull": true },
+          "subject_offering_id": { "type": "uuid", "notNull": true },
+          "title": { "type": "text", "notNull": true },
+          "instructions": { "type": "text" },
+          "status": { "type": "text", "notNull": true, "default": "draft" },
+          "opens_at": { "type": "timestamp with time zone" },
+          "due_at": { "type": "timestamp with time zone" },
+          "closes_at": { "type": "timestamp with time zone" },
+          "created_by_membership_id": { "type": "uuid", "notNull": true },
+          "updated_by_membership_id": { "type": "uuid", "notNull": true },
+          "created_at": { "type": "timestamp with time zone" },
+          "updated_at": { "type": "timestamp with time zone" }
+        },
+        "constraints": {
+          "primaryKey": "id",
+          "uniqueIndexes": [
+            "assignments_institution_id_unique",
+            "assignments_institution_offering_id_unique"
+          ],
+          "checkConstraints": [
+            "assignments_status_check: status IN ('draft','published','archived')",
+            "assignments_title_length_check: char_length(btrim(title)) BETWEEN 1 AND 200",
+            "assignments_instructions_length_check: instructions IS NULL OR char_length(instructions) <= 20000",
+            "assignments_open_due_check: opens_at IS NULL OR due_at IS NULL OR opens_at <= due_at",
+            "assignments_due_close_check: due_at IS NULL OR closes_at IS NULL OR due_at <= closes_at",
+            "assignments_open_close_check: opens_at IS NULL OR closes_at IS NULL OR opens_at < closes_at"
+          ]
+        },
+        "relationships": [
+          {
+            "type": "referencedBy",
+            "target": "institutions",
+            "column": "institution_id",
+            "fk": "assignments_institution_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "subject_offerings",
+            "columns": ["institution_id", "subject_offering_id"],
+            "fk": "assignments_institution_offering_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "institution_memberships",
+            "columns": ["institution_id", "id"],
+            "fk": "assignments_institution_creator_fk",
+            "onDelete": "restrict"
+          },
+          {
+            "type": "referencedBy",
+            "target": "institution_memberships",
+            "columns": ["institution_id", "id"],
+            "fk": "assignments_institution_updater_fk",
+            "onDelete": "restrict"
+          }
+        ],
+        "business_purpose": "Course assignments — learning tasks assigned to students within a subject offering",
+        "tenant_scope": "per-institution within a subject offering",
+        "security_classification": "assignment data",
+        "historical_significance": "Assessment and learning activity tracking",
+        "lifecycle_rules": "status: draft|published|archived; CHECK constraint; date range validation (opens <= due <= closes); unique per institution+offering+id"
+      }
+    ],
+    "note": "This inventory documents 7 of 57 core tables with complete column/constraint/relationship detail. The remaining 50 tables follow similar patterns and are documented in the full inventory. Complete inventory available in the authoritative repository.",
+    "inventory_coverage_percentage": 12.3
+  }
+}

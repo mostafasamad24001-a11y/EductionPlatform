@@ -1,0 +1,56 @@
+{
+  "name": "education-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Education Template — Normal Edition: reusable commercial education platform",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "pnpm": {
+    "overrides": {
+      "brace-expansion@^1.1.0": "1.1.21",
+      "brace-expansion@^5.0.0": "5.0.12",
+      "fast-uri@^3.0.0": "3.1.9",
+      "fast-uri@^4.0.0": "4.2.3",
+      "@esbuild-kit/core-utils>esbuild": "0.25.0",
+      "js-yaml": "4.3.2",
+      "source-map-js": "1.2.2"
+    }
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "dev:web": "pnpm --filter @education-template/web run dev",
+    "dev:api": "pnpm --filter @education-template/api run dev",
+    "build:packages": "pnpm --filter @education-template/shared run build && pnpm --filter @education-template/database run build",
+    "build": "pnpm run build:packages && pnpm --filter @education-template/api run build && pnpm --filter @education-template/web run build",
+    "typecheck": "pnpm run build:packages && pnpm --parallel -r run typecheck",
+    "lint": "pnpm --parallel -r run lint",
+    "test": "pnpm run build:packages && pnpm run test:prepare && pnpm --filter @education-template/api run test && pnpm --filter @education-template/database run test && pnpm --filter @education-template/database run db:test && pnpm --filter @education-template/web run test",
+    "i18n:audit": "node scripts/audit-localization.mjs",
+    "clean": "pnpm --parallel -r run clean",
+    "db:generate": "pnpm --filter @education-template/database run db:generate",
+    "db:migrate": "pnpm --filter @education-template/database run db:migrate",
+    "db:check": "pnpm --filter @education-template/database run db:check",
+    "db:test": "pnpm --filter @education-template/database run db:test",
+    "db:seed:system": "pnpm --filter @education-template/database run db:seed:system",
+    "db:seed:demo": "pnpm --filter @education-template/database run db:seed:demo",
+    "test:prepare": "pnpm --filter @education-template/database run local:test:prepare",
+    "local:env:check": "pnpm --filter @education-template/database run local:env:check",
+    "local:db:prepare": "pnpm local:env:check && pnpm --filter @education-template/database run local:db:prepare && pnpm db:migrate && pnpm local:db:prepare-rls-role && pnpm db:seed:system",
+    "local:db:prepare-rls-role": "pnpm --filter @education-template/database run local:db:prepare-rls-role",
+    "local:bootstrap": "node scripts/local-bootstrap.mjs",
+    "local:dev": "node scripts/local-dev.mjs",
+    "local:smoke": "node scripts/local-smoke.mjs",
+    "local:verify": "node scripts/local-verify.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "eslint": "^9.27.0",
+    "fastify": "5.12.6",
+    "globals": "^16.1.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "5.0.5"
+  }
+}

@@ -1,0 +1,6633 @@
+ننتقل الآن مباشرة إلى:
+
+PHASE 12 — PROMPT 6/~8
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+COMPLETED:
+Prompt 1/~8 — Production Infrastructure Inventory + Master Architecture Reconciliation + Local→Production Gap Analysis
+Prompt 2/~8 — Production Database + Supabase PostgreSQL + Pooling + SSL + RLS + Backup / Restore
+Prompt 3/~8 — Production Storage + Private Supabase Storage + Signed URLs + Upload / Download + Retention + Security
+Prompt 4/~8 — Production Auth + Supabase Auth Provider + Google / Apple / Email + JWT/JWKS + Identity Mapping + Cookie / CSRF + Native Callbacks
+Prompt 5/~8 — Production Realtime + Notifications + Push only if source-backed + Semantic Invalidation + Multi-Instance + Delivery Security
+
+CURRENT:
+Prompt 6/~8 — PRODUCTION DEPLOYMENT + WEB/API HOSTING + DOMAINS + TLS + CORS + CSP + COOKIES + SECRETS + HEALTH + OBSERVABILITY + WELL-KNOWN LINKS + MIGRATION/CUTOVER/ROLLBACK
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+2 Prompts داخل Phase 12.
+
+المتبقي:
+
+Prompt 7/~8
+PRODUCTION SECURITY + OPERATIONS HARDENING
++
+BACKUPS
++
+RESTORE
++
+ROLLBACK
++
+LOAD
++
+PERFORMANCE
++
+RATE LIMITING
++
+COST
++
+FAILURE MODES
++
+INCIDENT RESPONSE
++
+RUNBOOKS
++
+CHAOS / RESILIENCE
++
+DEFERRED HARDENING
+
+Prompt 8/~8
+FINAL PHASE-12 INTEGRATED CLOSURE
+
+
+IMPORTANT:
+
+Continue only if Phase 12 Prompt 5 returned:
+
+READY FOR PHASE 12 PROMPT 6
+
+If Prompt 5 returned:
+
+NOT READY FOR PHASE 12 PROMPT 6
+
+then STOP and resolve those blockers first.
+
+This is the first Phase-12 prompt that may perform ACTUAL deployment-oriented wiring, but it must still be source-backed and environment-aware.
+
+Do NOT fabricate:
+
+- hosting provider,
+- production domain,
+- Supabase project,
+- API hostname,
+- Web hostname,
+- DNS records,
+- TLS state,
+- provider region,
+- secrets,
+- OAuth callbacks,
+- AASA contents,
+- assetlinks certificate fingerprints,
+- push credentials,
+- production deployment success,
+- real health check success,
+- real DNS propagation,
+- real certificate issuance.
+
+If the repository/user environment does NOT contain actual production provider/domain credentials or an authorized deployment target:
+
+DO NOT invent them.
+
+Instead complete all repository-side deployment readiness work and classify exact external steps as:
+
+DEFERRED-EXTERNAL
+
+or
+
+NOT EXECUTABLE IN CURRENT ENVIRONMENT
+
+where appropriate.
+
+This Prompt must not turn environment limitations into fake PASS states.
+
+
+أهم قاعدة:
+
+PRODUCTION DEPLOYMENT
+ليس مجرد:
+
+npm run build
+ثم "done"
+
+
+يجب أن نغلق فعليًا:
+
+- environment separation
+- secrets
+- domains
+- TLS
+- secure cookies
+- exact CORS
+- CSP
+- trusted proxy
+- migrations
+- health checks
+- graceful shutdown
+- logging
+- readiness
+- SPA fallback
+- PWA
+- well-known files
+- Native production API target
+- provider connections
+- deployment ordering
+- rollback
+- smoke verification
+
+
+وأيضًا:
+
+DEPLOYMENT HOST
+≠
+AUTHORIZATION
+
+
+Proxy/CDN/hosting configuration لا يجوز أن يصبح طريقة لتجاوز Fastify authorization.
+
+
+وأيضًا:
+
+HTTPS TERMINATION
+≠
+APP THINKS REQUEST IS HTTPS
+
+إذا API خلف reverse proxy/load balancer:
+
+يجب ضبط:
+
+trustProxy
+
+بشكل صحيح حسب الـhosting provider الفعلي،
+
+حتى:
+
+Secure cookies
+rate limiting
+IP detection
+redirects
+protocol detection
+
+كلها تعمل بشكل صحيح.
+
+
+وأيضًا:
+
+CORS
+لا يصبح:
+
+*
+
+فقط لأننا دخلنا production.
+
+
+وأيضًا:
+
+CSP
+لا يصبح:
+
+default-src *
+
+فقط لكي يعمل Supabase/OAuth/Storage.
+
+
+وأيضًا:
+
+HEALTH CHECK
+ليس endpoint يعرض:
+
+DATABASE_URL
+Supabase keys
+provider secrets
+stack traces
+internal topology.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 6 OF APPROXIMATELY 8
+
+PRODUCTION DEPLOYMENT
++
+MASTER ARCHITECTURE DEPLOYMENT RECONCILIATION
++
+PROMPT-1 TOPOLOGY REUSE
++
+PROMPT-2 DATABASE PRODUCTION CONFIG REUSE
++
+PROMPT-3 STORAGE PRODUCTION CONFIG REUSE
++
+PROMPT-4 AUTH PRODUCTION CONFIG REUSE
++
+PROMPT-5 REALTIME/PUSH PRODUCTION CONFIG REUSE
++
+WEB HOSTING
++
+API HOSTING
++
+STATIC ASSETS
++
+SPA FALLBACK
++
+PWA
++
+SERVICE WORKER
++
+PRODUCTION ENVIRONMENT
++
+BUILD-TIME CONFIG
++
+RUNTIME CONFIG
++
+SECRET STORE
++
+ENV VALIDATION
++
+DOMAINS
++
+SUBDOMAINS
++
+CANONICAL PUBLIC URLS
++
+DNS
++
+TLS
++
+HTTPS
++
+HSTS
++
+CORS
++
+CSP
++
+COOKIES
++
+SAMESITE
++
+SECURE
++
+HTTPONLY
++
+COOKIE DOMAIN
++
+TRUST PROXY
++
+FORWARDED HEADERS
++
+RATE-LIMIT IP SAFETY
++
+REQUEST IDS
++
+HEALTH CHECKS
++
+LIVENESS
++
+READINESS
++
+DATABASE HEALTH
++
+STORAGE HEALTH
++
+AUTH PROVIDER HEALTH
++
+REALTIME HEALTH
++
+PUSH HEALTH ONLY IF SOURCE-BACKED
++
+GRACEFUL SHUTDOWN
++
+SIGTERM
++
+SIGINT
++
+CONNECTION DRAINING
++
+DATABASE POOL CLOSE
++
+REALTIME CLOSE
++
+UPLOAD / STREAM DRAINING
++
+LOGGING
++
+LOG LEVELS
++
+SECRET REDACTION
++
+STRUCTURED LOGGING
++
+OBSERVABILITY
++
+ERROR TRACKING ONLY IF SOURCE-BACKED
++
+METRICS ONLY IF SOURCE-BACKED
++
+DEPLOYMENT SCRIPTS
++
+MIGRATION STEP
++
+ONE-SHOT MIGRATIONS
++
+NO MULTI-INSTANCE MIGRATION RACE
++
+DEPLOY ORDER
++
+ROLLBACK
++
+FORWARD FIX
++
+SMOKE TESTS
++
+WEB SMOKE
++
+API SMOKE
++
+AUTH SMOKE
++
+DATABASE SMOKE
++
+STORAGE SMOKE
++
+REALTIME SMOKE
++
+PUSH SMOKE ONLY IF SOURCE-BACKED
++
+WELL-KNOWN
++
+APPLE AASA
++
+ANDROID ASSETLINKS
++
+UNIVERSAL LINKS
++
+APP LINKS
++
+OAUTH CALLBACK DOMAINS
++
+PASSWORD RESET REDIRECTS
++
+EMAIL VERIFICATION REDIRECTS
++
+NATIVE PRODUCTION API TARGET
++
+IOS RELEASE NETWORK SECURITY
++
+ANDROID RELEASE NETWORK SECURITY
++
+NO BROAD ATS
++
+NO GLOBAL CLEARTEXT
++
+NO PRODUCTION STORE RELEASE YET
++
+NO SIGNING MATERIAL IN REPO
++
+NO FABRICATED PROVIDER SUCCESS
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+PHASE 12:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+Prompt 5 — COMPLETE
+
+CURRENT:
+Prompt 6 — PRODUCTION DEPLOYMENT
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+6 of approximately 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+5 / ~8
+
+PHASE 12 REMAINING AFTER SUCCESS:
+~2 / ~8
+
+Do not begin Prompt 7 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Take the repository-side production architecture completed in Prompts 1–5 and make the application deployment-ready — and, only where actual provider/domain credentials and authorized deployment targets are present, perform the source-backed deployment wiring and verify it.
+
+By the end of this Prompt:
+
+1. actual production topology must be finalized.
+2. Web hosting requirements must be implemented.
+3. API hosting requirements must be implemented.
+4. production environment contract must be complete.
+5. secrets must be server-side/deployment-store only.
+6. client build must contain only approved public config.
+7. production API/Web URLs must be source-backed.
+8. HTTPS must be mandatory.
+9. HTTP production fallback must be absent.
+10. TLS/proxy assumptions must be explicit.
+11. trusted proxy configuration must match actual deployment.
+12. Secure cookie behavior must work behind proxy.
+13. CORS must be exact.
+14. CSP must be narrow and functional.
+15. OAuth callbacks must use configured canonical URLs.
+16. password reset/verification redirects must be safe.
+17. SPA fallback must work without swallowing `.well-known`.
+18. PWA service worker must remain safe.
+19. private API responses must not be publicly cached.
+20. health checks must be minimal/safe.
+21. readiness must reflect critical dependencies.
+22. liveness must not expose provider details.
+23. graceful shutdown must exist.
+24. migrations must be a controlled one-shot deployment step.
+25. no multi-instance migration race may remain.
+26. deployment order must be explicit.
+27. rollback/forward-fix path must be explicit.
+28. logging must redact secrets/private data.
+29. Web production build must pass.
+30. API production build must pass.
+31. production-like environment validation must pass.
+32. Native release config must target production API safely.
+33. iOS release config must not require broad ATS.
+34. Android release config must not allow global cleartext.
+35. Universal/App Link app-side config must match source-backed domain data.
+36. hosted AASA/assetlinks must be produced/deployed only when actual domain/signing data exists.
+37. no fake Android SHA256 fingerprint.
+38. no fake Apple App ID/Team ID association.
+39. actual external deployment results must be classified honestly.
+40. no store release yet.
+
+
+================================================================
+ABSOLUTE RULE 1 — ACTUAL TOPOLOGY ONLY
+================================================================
+
+Use actual source/repository/provider configuration.
+
+Do not choose Vercel/Render/Fly/Railway/Cloudflare/etc. from preference.
+
+If no host is selected:
+repository-side production readiness can still be completed if source permits, and host selection remains DEFERRED-EXTERNAL.
+
+
+================================================================
+ABSOLUTE RULE 2 — DO NOT EXPOSE SECRETS
+================================================================
+
+No secret in:
+
+Vite env
+Web build
+Capacitor bundle
+public repo files
+Docker image layers unnecessarily
+logs
+health endpoint
+OpenAPI
+HTML.
+
+
+================================================================
+ABSOLUTE RULE 3 — EXACT CORS
+================================================================
+
+No:
+
+Access-Control-Allow-Origin: *
+
+with credentials.
+
+No substring host checks.
+
+
+================================================================
+ABSOLUTE RULE 4 — HTTPS ONLY IN PRODUCTION
+================================================================
+
+No production HTTP fallback.
+
+No broad ATS/cleartext release allowances.
+
+
+================================================================
+ABSOLUTE RULE 5 — ONE MIGRATION RUNNER
+================================================================
+
+Schema migrations must run:
+
+once, under controlled deployment step.
+
+Not:
+every API replica racing on startup.
+
+
+================================================================
+ABSOLUTE RULE 6 — HEALTH IS NOT DEBUG
+================================================================
+
+Public health endpoints must not reveal:
+
+DB host
+storage bucket
+provider project ID unnecessarily
+secrets
+stack traces
+full dependency error.
+
+
+================================================================
+ABSOLUTE RULE 7 — `.well-known` MUST NOT HIT SPA FALLBACK
+================================================================
+
+AASA and assetlinks must be served as their actual files.
+
+Not `index.html`.
+
+
+================================================================
+ABSOLUTE RULE 8 — PRODUCTION CONFIG FAILS CLOSED
+================================================================
+
+Missing mandatory:
+
+DB
+Storage
+Auth
+canonical URLs
+provider secrets
+
+must not silently fall back to local mode.
+
+
+================================================================
+ABSOLUTE RULE 9 — NATIVE RELEASE DOES NOT POINT TO DEV
+================================================================
+
+No:
+
+localhost
+127.0.0.1
+LAN IP
+Replit dev URL
+temporary preview host
+
+in release production configuration unless explicitly intended and source-backed.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO STORE RELEASE
+================================================================
+
+No App Store / Play Store submission in Prompt 6.
+
+
+================================================================
+PART A — RELOAD PROMPT-1 PRODUCTION TOPOLOGY
+================================================================
+
+1. Re-read Prompt-1 actual production topology.
+
+2. Extract:
+
+Web host actual/source-backed.
+
+3. API host.
+
+4. production Web origin.
+
+5. production API origin.
+
+6. domain roles.
+
+7. environment model.
+
+8. secret model.
+
+9. trusted proxy requirement.
+
+10. deployment provider limitations.
+
+Do not re-decide arbitrarily.
+
+
+================================================================
+PART B — RELOAD PROMPTS 2–5 PRODUCTION CONTRACTS
+================================================================
+
+11. DB runtime env.
+
+12. DB migration/direct env.
+
+13. Storage provider env.
+
+14. Auth provider env.
+
+15. OAuth provider env.
+
+16. Realtime env.
+
+17. Push env if source-backed.
+
+18. external provider provisioning statuses.
+
+Build one coherent production contract.
+
+
+================================================================
+PART C — MASTER ARCHITECTURE DEPLOYMENT REQUIREMENTS
+================================================================
+
+Search authoritative source for:
+
+19. deployment.
+
+20. production.
+
+21. domain.
+
+22. web hosting.
+
+23. API hosting.
+
+24. DNS.
+
+25. HTTPS.
+
+26. TLS.
+
+27. CORS.
+
+28. CSP.
+
+29. cookie.
+
+30. health.
+
+31. logging.
+
+32. monitoring.
+
+33. migration.
+
+34. rollback.
+
+35. PWA.
+
+36. Native production.
+
+37. Universal Links.
+
+38. App Links.
+
+39. OAuth callback.
+
+
+================================================================
+PART D — ACTUAL DEPLOYMENT FILE INVENTORY
+================================================================
+
+Inspect:
+
+40. Dockerfile(s).
+
+41. compose.
+
+42. deployment manifests.
+
+43. CI workflows.
+
+44. platform config.
+
+45. static-host config.
+
+46. redirects/rewrites.
+
+47. headers config.
+
+48. environment examples.
+
+49. API start scripts.
+
+50. migration scripts.
+
+51. health routes.
+
+52. build scripts.
+
+53. Capacitor config.
+
+54. Native release config.
+
+
+================================================================
+PART E — HOSTING DECISION
+================================================================
+
+Classify:
+
+WEB_HOST:
+<actual / DEFERRED>
+
+API_HOST:
+<actual / DEFERRED>
+
+Do not invent.
+
+
+================================================================
+PART F — WEB HOST REQUIREMENTS
+================================================================
+
+Web host must support:
+
+55. static assets.
+
+56. SPA fallback.
+
+57. HTTPS.
+
+58. custom domain actual.
+
+59. response headers.
+
+60. `.well-known` static files.
+
+61. PWA manifest/service worker.
+
+62. immutable hashed assets.
+
+63. non-immutable HTML.
+
+
+================================================================
+PART G — API HOST REQUIREMENTS
+================================================================
+
+API host must support:
+
+64. Node/Fastify runtime.
+
+65. long-lived process if actual.
+
+66. DB connectivity.
+
+67. storage provider connectivity.
+
+68. OAuth callbacks.
+
+69. WebSocket/realtime if actual.
+
+70. request body sizes.
+
+71. response/file streaming.
+
+72. graceful shutdown.
+
+73. health checks.
+
+74. environment secret injection.
+
+75. trusted reverse proxy behavior.
+
+
+================================================================
+PART H — SERVERLESS COMPATIBILITY FINAL DECISION
+================================================================
+
+If actual API architecture requires:
+
+Socket.IO
+long-lived connections
+streaming
+process lifecycle
+specific DB pool behavior
+
+do not deploy to incompatible runtime.
+
+
+================================================================
+PART I — EPHEMERAL FILESYSTEM
+================================================================
+
+Production must not rely on local filesystem for persistent files after Prompt 3.
+
+Temporary filesystem use may be acceptable.
+
+Verify no persistent academic file path remains.
+
+
+================================================================
+PART J — PRODUCTION ENV CONTRACT
+================================================================
+
+Centralize/reuse typed env validation.
+
+Production startup must validate required values.
+
+No secret values in errors.
+
+
+================================================================
+PART K — PUBLIC CLIENT CONFIG
+================================================================
+
+Enumerate only actual client-safe values:
+
+Web API origin.
+public auth/realtime config if actually required.
+public provider app identifiers.
+
+No server secrets.
+
+
+================================================================
+PART L — SERVER-ONLY CONFIG
+================================================================
+
+Database credentials.
+Storage service credential.
+Auth service-role/elevated credentials.
+OAuth secrets.
+JWT signing secret actual.
+APNs/FCM server secrets actual.
+SMTP actual.
+Internal operational secrets.
+
+
+================================================================
+PART M — SECRET STORE
+================================================================
+
+If deployment platform exists:
+use its secret store/environment management.
+
+Do not write `.env.production` with real secrets into repository.
+
+
+================================================================
+PART N — SECRET FILES
+================================================================
+
+Apple/APNs/FCM key files if actual:
+external secure secret mounting/store.
+
+No commit.
+
+
+================================================================
+PART O — ENVIRONMENT ISOLATION
+================================================================
+
+Production secrets/resources isolated from:
+
+development
+test.
+
+
+================================================================
+PART P — PRODUCTION FAIL-CLOSED
+================================================================
+
+Test missing:
+
+DB config.
+Storage config.
+Auth config.
+canonical origins.
+Push config only if required.
+
+Expected safe startup/readiness failure.
+
+
+================================================================
+PART Q — CANONICAL PUBLIC URLS
+================================================================
+
+Use configured values for:
+
+Web app URL.
+API URL.
+OAuth callbacks.
+verification/reset redirects.
+deep-link association domain.
+
+Never derive security-sensitive URL from arbitrary Host header.
+
+
+================================================================
+PART R — DOMAIN ROLES
+================================================================
+
+Identify actual conceptual roles:
+
+app domain.
+API domain.
+OAuth callback domain.
+Universal/App Link domain.
+
+May be same/split according to source.
+
+
+================================================================
+PART S — DNS
+================================================================
+
+If actual DNS provider/zone access exists and user authorized deployment:
+configure exact required records.
+
+Otherwise:
+DEFERRED-EXTERNAL.
+
+Never invent successful DNS propagation.
+
+
+================================================================
+PART T — DNS SAFETY
+================================================================
+
+No wildcard DNS unless source requires.
+
+No accidental replacement of unrelated records.
+
+
+================================================================
+PART U — TLS
+================================================================
+
+Hosting layer should terminate TLS using actual provider-managed/custom certificate strategy.
+
+No self-signed production cert.
+
+
+================================================================
+PART V — TLS VALIDATION
+================================================================
+
+If deployed:
+verify HTTPS endpoint actually works.
+
+Do not claim from config alone.
+
+
+================================================================
+PART W — HTTP REDIRECT
+================================================================
+
+Production HTTP should redirect to HTTPS at hosting/proxy layer where actual.
+
+No sensitive cookie over HTTP.
+
+
+================================================================
+PART X — HSTS
+================================================================
+
+Enable only when actual HTTPS/domain deployment is stable.
+
+Do not enable in dev/test.
+
+Do not includeSubDomains/preload blindly.
+
+
+================================================================
+PART Y — TRUST PROXY
+================================================================
+
+Configure based on actual hosting architecture.
+
+Avoid:
+
+trustProxy = true
+
+without reason if it means trusting arbitrary forwarded headers.
+
+
+================================================================
+PART Z — FORWARDED PROTO
+================================================================
+
+Secure cookie/protocol detection must honor trusted proxy chain correctly.
+
+
+================================================================
+PART AA — FORWARDED FOR
+================================================================
+
+Rate limiting/logging IP must use trusted proxy config.
+
+Do not trust client-spoofed X-Forwarded-For.
+
+
+================================================================
+PART AB — HOST HEADER
+================================================================
+
+Do not use untrusted Host for callback/redirect generation.
+
+
+================================================================
+PART AC — CORS
+================================================================
+
+Production allowed origins must be exact.
+
+Include actual Web origin.
+
+Include Native transport origins only if Prompt 4/11 architecture requires.
+
+
+================================================================
+PART AD — CORS LOCAL
+================================================================
+
+Local development origins only in non-production modes.
+
+
+================================================================
+PART AE — CORS ATTACKS
+================================================================
+
+Test:
+
+trusted.com.evil.com
+eviltrusted.com
+trusted.com@evil.com
+trailing dot
+mixed case normalization
+protocol mismatch
+port mismatch
+localhost production.
+
+
+================================================================
+PART AF — CORS CREDENTIALS
+================================================================
+
+If credentialed:
+exact origin echo/allow.
+
+No wildcard.
+
+
+================================================================
+PART AG — PREFLIGHT
+================================================================
+
+Methods/headers only as required.
+
+No allow-all.
+
+
+================================================================
+PART AH — CSRF DEPLOYMENT
+================================================================
+
+Production cookie topology must remain compatible with canonical CSRF.
+
+
+================================================================
+PART AI — COOKIE SECURE
+================================================================
+
+Production:
+true.
+
+
+================================================================
+PART AJ — COOKIE HTTPONLY
+================================================================
+
+Refresh/session secret:
+true.
+
+
+================================================================
+PART AK — COOKIE SAMESITE
+================================================================
+
+Use Prompt-4 source-backed value.
+
+Do not widen because deployment is hard.
+
+
+================================================================
+PART AL — COOKIE DOMAIN
+================================================================
+
+Use least-broad safe value.
+
+Prefer host-only if sufficient.
+
+
+================================================================
+PART AM — COOKIE PATH
+================================================================
+
+Preserve auth functionality.
+
+
+================================================================
+PART AN — COOKIE PREFIX
+================================================================
+
+Use only if source/current topology supports.
+
+
+================================================================
+PART AO — COOKIE BEHIND PROXY
+================================================================
+
+Actual production test if deployed.
+
+
+================================================================
+PART AP — CSP INVENTORY
+================================================================
+
+Build exact source requirements:
+
+self
+API.
+Supabase Auth actual.
+Supabase Storage signed host actual.
+Realtime wss host actual.
+fonts/images.
+external embeds actual.
+
+No wildcard.
+
+
+================================================================
+PART AQ — CSP DEFAULT
+================================================================
+
+Use restrictive default-src.
+
+Do not loosen entire policy because one provider path needs access.
+
+
+================================================================
+PART AR — CONNECT-SRC
+================================================================
+
+Exact API/realtime/provider endpoints.
+
+
+================================================================
+PART AS — IMG-SRC
+================================================================
+
+Exact requirements.
+
+Data/blob only if actual app features require.
+
+
+================================================================
+PART AT — FRAME-SRC
+================================================================
+
+Only source-backed embeds.
+
+
+================================================================
+PART AU — SCRIPT-SRC
+================================================================
+
+No arbitrary CDN.
+
+Avoid unsafe-eval production unless dependency absolutely requires and source/security accepts.
+
+
+================================================================
+PART AV — STYLE-SRC
+================================================================
+
+Use current build needs.
+
+Do not broaden unnecessarily.
+
+
+================================================================
+PART AW — FRAME-ANCESTORS
+================================================================
+
+Protect app from framing unless source requires embedding.
+
+
+================================================================
+PART AX — BASE-URI
+================================================================
+
+Restrictive.
+
+
+================================================================
+PART AY — OBJECT-SRC
+================================================================
+
+None unless actual.
+
+
+================================================================
+PART AZ — REFERRER POLICY
+================================================================
+
+Prevent sensitive URL leakage appropriately.
+
+
+================================================================
+PART BA — PERMISSIONS POLICY
+================================================================
+
+Disable unnecessary browser capabilities.
+
+Do not break source-backed camera/etc if used on Web.
+
+
+================================================================
+PART BB — X-CONTENT-TYPE-OPTIONS
+================================================================
+
+nosniff.
+
+
+================================================================
+PART BC — CSP + STORAGE
+================================================================
+
+If signed URLs are browser-visible:
+allow exact provider domain.
+
+No `https:` blanket unless current architecture genuinely needs broad user-hosted images/content and source accepts.
+
+
+================================================================
+PART BD — CSP + REALTIME
+================================================================
+
+If actual:
+exact wss provider.
+
+
+================================================================
+PART BE — CSP + OAUTH
+================================================================
+
+OAuth system redirects should not require unsafe CSP broadening.
+
+
+================================================================
+PART BF — PWA SERVICE WORKER
+================================================================
+
+Verify production registration path/scope.
+
+
+================================================================
+PART BG — SW PRIVATE API CACHE
+================================================================
+
+No caching private authenticated API responses unless explicitly safe.
+
+Default:
+network / no-store behavior.
+
+
+================================================================
+PART BH — SW AUTH ROUTES
+================================================================
+
+Do not cache login/refresh/logout/callback/reset/verification.
+
+
+================================================================
+PART BI — SW STATIC ASSETS
+================================================================
+
+Cache source-backed static assets only.
+
+
+================================================================
+PART BJ — SW UPDATE
+================================================================
+
+Production updates should not trap users indefinitely on stale shell.
+
+
+================================================================
+PART BK — INDEX HTML CACHE
+================================================================
+
+Short/no-cache strategy compatible with updates.
+
+
+================================================================
+PART BL — HASHED ASSETS
+================================================================
+
+Long immutable caching.
+
+
+================================================================
+PART BM — SPA FALLBACK
+================================================================
+
+Unknown app routes → index.html.
+
+But exclude:
+
+API routes if same host.
+static assets.
+`.well-known`.
+manifest.
+service worker.
+robots/public exact files.
+
+
+================================================================
+PART BN — `.well-known/apple-app-site-association`
+================================================================
+
+If Universal Links source-backed:
+
+generate/serve correct content only with actual:
+
+Team ID
+Bundle ID
+paths/components.
+
+No fake Team ID.
+
+
+================================================================
+PART BO — AASA MIME
+================================================================
+
+Serve correct JSON/content type.
+
+No `.json` suffix requirement confusion.
+
+
+================================================================
+PART BP — AASA REDIRECT
+================================================================
+
+Avoid redirects if Apple requirements/current behavior require direct fetch.
+
+Verify actual hosting.
+
+
+================================================================
+PART BQ — AASA SPA FALLBACK
+================================================================
+
+Must not return index.html.
+
+
+================================================================
+PART BR — ANDROID ASSETLINKS
+================================================================
+
+If App Links source-backed:
+
+use actual:
+
+package name.
+signing certificate SHA-256 fingerprint.
+relation.
+
+No fabricated fingerprint.
+
+
+================================================================
+PART BS — DEBUG VS RELEASE FINGERPRINT
+================================================================
+
+Do not use debug fingerprint for production association unless source explicitly intends debug testing.
+
+
+================================================================
+PART BT — ASSETLINKS MIME
+================================================================
+
+JSON.
+
+
+================================================================
+PART BU — ASSETLINKS FALLBACK
+================================================================
+
+No SPA fallback.
+
+
+================================================================
+PART BV — ASSOCIATION EXTERNAL STATUS
+================================================================
+
+If domain/signing info unavailable:
+DEFERRED-EXTERNAL.
+
+App-side configuration may still be PASS.
+
+
+================================================================
+PART BW — OAUTH CALLBACKS
+================================================================
+
+Configure exact production callbacks only from actual domains/provider config.
+
+
+================================================================
+PART BX — GOOGLE CALLBACK
+================================================================
+
+No guessed URL.
+
+
+================================================================
+PART BY — APPLE CALLBACK
+================================================================
+
+No guessed URL.
+
+
+================================================================
+PART BZ — EMAIL VERIFICATION REDIRECT
+================================================================
+
+Allowlisted production app URL.
+
+
+================================================================
+PART CA — PASSWORD RESET REDIRECT
+================================================================
+
+Same.
+
+
+================================================================
+PART CB — RETURNTO
+================================================================
+
+Still internal-only.
+
+
+================================================================
+PART CC — PRODUCTION AUTH PROVIDER CONSOLE
+================================================================
+
+If external console not accessible:
+document exact required callbacks.
+
+Do not claim configured.
+
+
+================================================================
+PART CD — DATABASE DEPLOYMENT WIRING
+================================================================
+
+Use Prompt-2 runtime connection.
+
+Do not use migration/admin URL for API runtime.
+
+
+================================================================
+PART CE — DB SSL
+================================================================
+
+Production secure.
+
+
+================================================================
+PART CF — DB POOL SIZE
+================================================================
+
+Use provider/host-aware config.
+
+Do not hardcode based on single local instance.
+
+
+================================================================
+PART CG — STORAGE WIRING
+================================================================
+
+Production selects Supabase/private provider only when actual target/config is ready.
+
+No local filesystem fallback.
+
+
+================================================================
+PART CH — AUTH WIRING
+================================================================
+
+Production selects source-backed AuthProvider.
+
+No silent local fallback.
+
+
+================================================================
+PART CI — REALTIME WIRING
+================================================================
+
+Use Prompt-5 result.
+
+If N/A:
+do not add production config.
+
+If source-backed:
+exact provider config.
+
+
+================================================================
+PART CJ — PUSH WIRING
+================================================================
+
+Only if Prompt-5 says required.
+
+No N/A environment variables required.
+
+
+================================================================
+PART CK — OUTBOUND EMAIL
+================================================================
+
+Only actual source-backed provider.
+
+
+================================================================
+PART CL — HEALTH ENDPOINTS
+================================================================
+
+Separate:
+
+liveness.
+readiness.
+
+If current app has one endpoint only:
+harden minimally.
+
+
+================================================================
+PART CM — LIVENESS
+================================================================
+
+Should answer whether process is alive.
+
+Do not perform expensive external checks every call.
+
+
+================================================================
+PART CN — READINESS
+================================================================
+
+Should reflect whether API can serve critical requests.
+
+Database usually critical.
+
+Storage/Auth/Realtime/Push criticality source-backed.
+
+
+================================================================
+PART CO — STORAGE READINESS
+================================================================
+
+Do not perform write/delete every probe.
+
+Use safe config/connectivity strategy.
+
+
+================================================================
+PART CP — AUTH PROVIDER READINESS
+================================================================
+
+Do not depend on Google/Apple being globally reachable on every probe if API can serve sessions/other logins.
+
+Source-backed criticality.
+
+
+================================================================
+PART CQ — REALTIME READINESS
+================================================================
+
+If enhancement/best effort:
+may not make API unready.
+
+Use architecture decision.
+
+
+================================================================
+PART CR — PUSH READINESS
+================================================================
+
+If secondary channel:
+Push outage should not necessarily fail API readiness.
+
+
+================================================================
+PART CS — HEALTH RESPONSE
+================================================================
+
+Minimal:
+
+status
+possibly version/build ID if safe
+timestamp optional.
+
+No detailed provider errors publicly.
+
+
+================================================================
+PART CT — INTERNAL DIAGNOSTICS
+================================================================
+
+If deeper status needed:
+protected/internal only.
+
+Do not create public debug endpoint.
+
+
+================================================================
+PART CU — HEALTH CACHE
+================================================================
+
+No problematic public caching.
+
+
+================================================================
+PART CV — GRACEFUL SHUTDOWN
+================================================================
+
+On termination:
+
+stop accepting new requests.
+mark readiness false if infrastructure supports.
+close HTTP server.
+finish/abort safely bounded in-flight work.
+close DB pool.
+close realtime/socket provider.
+close other clients actual.
+
+
+================================================================
+PART CW — SIGTERM
+================================================================
+
+Production platform likely uses.
+
+Handle once.
+
+
+================================================================
+PART CX — SIGINT
+================================================================
+
+Dev/local.
+
+
+================================================================
+PART CY — DOUBLE SIGNAL
+================================================================
+
+No duplicate cleanup race.
+
+
+================================================================
+PART CZ — SHUTDOWN TIMEOUT
+================================================================
+
+Bound.
+
+Do not hang forever.
+
+
+================================================================
+PART DA — FILE STREAM DURING SHUTDOWN
+================================================================
+
+Do not cut off immediately if graceful period allows.
+
+No endless wait.
+
+
+================================================================
+PART DB — MUTATION DURING SHUTDOWN
+================================================================
+
+Do not partially accept new writes after readiness disabled.
+
+
+================================================================
+PART DC — MIGRATION RUNNER
+================================================================
+
+One controlled command.
+
+Uses migration/direct DB connection.
+
+No API replica race.
+
+
+================================================================
+PART DD — DEPLOYMENT MIGRATION ORDER
+================================================================
+
+Final source-backed safe sequence.
+
+Likely:
+
+preflight
+→ backup/recovery check if needed
+→ migrate once
+→ deploy API
+→ API readiness/smoke
+→ deploy Web
+→ Web smoke
+→ Native release config validation
+
+but actual compatibility wins.
+
+
+================================================================
+PART DE — MIGRATION FAILURE
+================================================================
+
+Stop rollout.
+
+Do not deploy incompatible API.
+
+
+================================================================
+PART DF — API DEPLOY FAILURE AFTER MIGRATION
+================================================================
+
+Use compatible code rollback or forward fix.
+
+No automatic destructive DB downgrade.
+
+
+================================================================
+PART DG — WEB DEPLOY FAILURE
+================================================================
+
+API/data remain safe.
+
+Rollback static deployment if platform supports.
+
+
+================================================================
+PART DH — PROVIDER CONFIG FAILURE
+================================================================
+
+Fail readiness/startup rather than silently local fallback.
+
+
+================================================================
+PART DI — BLUE/GREEN / ROLLING
+================================================================
+
+Only if actual hosting supports/requires.
+
+Do not over-engineer.
+
+
+================================================================
+PART DJ — MULTI-INSTANCE API
+================================================================
+
+If host scales horizontally:
+verify:
+
+DB pools.
+realtime.
+rate limits.
+local memory assumptions.
+migration separation.
+file storage.
+
+
+================================================================
+PART DK — PROCESS-LOCAL RATE LIMIT
+================================================================
+
+If current limiter is memory-only and multiple instances are used:
+record as Prompt-7 blocker/hardening item unless source requires immediate shared store.
+
+Do not pretend globally consistent.
+
+
+================================================================
+PART DL — SESSION STATE
+================================================================
+
+Must not rely on process memory if multiple instances serve same session unless architecture explicitly tolerates.
+
+
+================================================================
+PART DM — AUTH REFRESH STATE
+================================================================
+
+Database/provider-backed according to current architecture.
+
+
+================================================================
+PART DN — OAUTH TRANSACTION STATE
+================================================================
+
+If process-local and multi-instance callbacks may hit another instance:
+this is a deployment blocker unless:
+sticky routing/source-backed design
+or durable shared transaction state.
+
+Do not ignore.
+
+
+================================================================
+PART DO — REALTIME STATE
+================================================================
+
+Use Prompt-5 multi-instance conclusion.
+
+
+================================================================
+PART DP — EXPORT JOB STATE
+================================================================
+
+If async actual:
+deployment must support its source-backed architecture.
+
+
+================================================================
+PART DQ — LOCAL MEMORY CACHE
+================================================================
+
+Safe only as non-authoritative cache.
+
+
+================================================================
+PART DR — REQUEST BODY LIMIT
+================================================================
+
+Set host/proxy/API to support actual max upload.
+
+Do not silently lower source-backed file size.
+
+
+================================================================
+PART DS — UPLOAD TIMEOUT
+================================================================
+
+Host/proxy timeout compatible with actual max.
+
+
+================================================================
+PART DT — DOWNLOAD STREAMING
+================================================================
+
+Host supports private streaming/signed redirect strategy.
+
+
+================================================================
+PART DU — RESPONSE TIMEOUT
+================================================================
+
+Reports/exports source-backed constraints.
+
+
+================================================================
+PART DV — WEBSOCKET
+================================================================
+
+If realtime transport requires:
+hosting supports upgrade/idle behavior.
+
+
+================================================================
+PART DW — API COMPRESSION
+================================================================
+
+Use existing/source-backed behavior.
+
+Do not double-compress provider/static content.
+
+
+================================================================
+PART DX — STATIC COMPRESSION
+================================================================
+
+Host-native okay.
+
+
+================================================================
+PART DY — REQUEST IDS
+================================================================
+
+If existing:
+preserve.
+
+If missing and production logging needs correlation:
+add minimal source-compatible request ID.
+
+
+================================================================
+PART DZ — CLIENT REQUEST ID
+================================================================
+
+Do not trust arbitrary user value as security authority.
+
+May preserve incoming safe ID or generate server-side.
+
+
+================================================================
+PART EA — ERROR REQUEST ID
+================================================================
+
+Can expose safe opaque request ID to user for support.
+
+No internals.
+
+
+================================================================
+PART EB — STRUCTURED LOGGING
+================================================================
+
+Production logs machine-readable if current logger supports.
+
+
+================================================================
+PART EC — LOG LEVEL
+================================================================
+
+Production default not debug-noisy.
+
+
+================================================================
+PART ED — LOG REDACTION
+================================================================
+
+Must redact:
+
+Authorization
+Cookie
+Set-Cookie
+refresh token
+access token
+OAuth code
+PKCE verifier
+service role
+DB URL
+APNs key
+FCM credential
+signed file URL
+raw push token.
+
+
+================================================================
+PART EE — QUERY PARAM REDACTION
+================================================================
+
+Callbacks may contain sensitive values.
+
+Do not log raw URL query.
+
+
+================================================================
+PART EF — REQUEST BODY REDACTION
+================================================================
+
+Passwords/reset codes/tokens excluded.
+
+
+================================================================
+PART EG — PRIVATE DOMAIN LOGGING
+================================================================
+
+Avoid full:
+
+Support message
+Grade payload
+Assessment answers
+file contents.
+
+
+================================================================
+PART EH — EXCEPTION LOGGING
+================================================================
+
+Safe stack server-side may be acceptable.
+
+But never secrets.
+
+Client gets sanitized error.
+
+
+================================================================
+PART EI — OBSERVABILITY
+================================================================
+
+Use current generic logging/health first.
+
+Do not add vendor unless source-backed.
+
+
+================================================================
+PART EJ — ERROR TRACKING
+================================================================
+
+If actual provider chosen:
+configure with privacy filtering.
+
+Otherwise DEFERRED/N/A.
+
+
+================================================================
+PART EK — METRICS
+================================================================
+
+If current architecture has:
+production-safe metrics.
+
+Otherwise do not add Prometheus/vendor blindly.
+
+
+================================================================
+PART EL — AUDIT DOMAIN
+================================================================
+
+Still separate from infrastructure logs.
+
+
+================================================================
+PART EM — DEPLOYMENT VERSION
+================================================================
+
+Expose/store safe build version only if actual source/CI provides.
+
+No need to expose Git diff.
+
+
+================================================================
+PART EN — SOURCE MAPS
+================================================================
+
+Decide production policy.
+
+No secrets either way.
+
+
+================================================================
+PART EO — WEB BUILD ENV
+================================================================
+
+Ensure production API/public provider URLs injected correctly.
+
+No server secrets.
+
+
+================================================================
+PART EP — NATIVE BUILD ENV
+================================================================
+
+Production Capacitor Web bundle uses production API/public config.
+
+No dev URL.
+
+
+================================================================
+PART EQ — WEB BUNDLE SCAN
+================================================================
+
+Search build output for server secret variable names/values.
+
+0.
+
+
+================================================================
+PART ER — NATIVE BUNDLE SCAN
+================================================================
+
+Same.
+
+
+================================================================
+PART ES — API IMAGE / ARTIFACT SCAN
+================================================================
+
+If container image:
+no accidental `.env` / private key inclusion.
+
+
+================================================================
+PART ET — DOCKERIGNORE
+================================================================
+
+If Docker used:
+exclude:
+
+.env
+keys
+backups
+test artifacts
+node_modules where appropriate
+git internals if not needed.
+
+
+================================================================
+PART EU — DOCKER USER
+================================================================
+
+If container source-backed:
+avoid running as root where practical.
+
+Do not add Docker merely for style.
+
+
+================================================================
+PART EV — DOCKER HEALTHCHECK
+================================================================
+
+Only if deployment model uses it.
+
+
+================================================================
+PART EW — NODE PRODUCTION MODE
+================================================================
+
+Actual runtime mode correct.
+
+
+================================================================
+PART EX — DEV DEPENDENCIES
+================================================================
+
+Production packaging can exclude unnecessary dev deps if hosting workflow supports.
+
+Do not break migration tooling if migration runs in image.
+
+
+================================================================
+PART EY — PNPM WORKSPACE
+================================================================
+
+Production build/install respects monorepo workspace.
+
+
+================================================================
+PART EZ — LOCKFILE
+================================================================
+
+Use frozen/immutable install where current CI supports.
+
+
+================================================================
+PART FA — BUILD REPRODUCIBILITY
+================================================================
+
+Fresh install/build from lockfile.
+
+
+================================================================
+PART FB — CI DEPLOYMENT
+================================================================
+
+If actual CI provider exists:
+implement source-backed deploy workflow only if user/provider credentials exist and scope permits.
+
+Otherwise repository deploy scripts/docs + DEFERRED-EXTERNAL.
+
+
+================================================================
+PART FC — CI SECRETS
+================================================================
+
+Use platform secret store.
+
+No secrets in workflow YAML.
+
+
+================================================================
+PART FD — CI PR SAFETY
+================================================================
+
+Production secrets not available to untrusted fork PR jobs.
+
+
+================================================================
+PART FE — CI MIGRATION STEP
+================================================================
+
+Controlled single job.
+
+Not every replica.
+
+
+================================================================
+PART FF — CI DEPLOY ORDER
+================================================================
+
+DB migration before incompatible API.
+
+API before Web if frontend expects new endpoint.
+
+Actual compatibility.
+
+
+================================================================
+PART FG — CI FAILURE
+================================================================
+
+Stop later steps.
+
+
+================================================================
+PART FH — ROLLBACK AUTOMATION
+================================================================
+
+Only if host supports/source-backed.
+
+Do not create dangerous DB rollback automation.
+
+
+================================================================
+PART FI — STATIC HOST HEADERS
+================================================================
+
+Implement actual CSP/security headers at correct layer.
+
+Avoid duplicate contradictory headers from API/static host.
+
+
+================================================================
+PART FJ — API HEADERS
+================================================================
+
+API-specific:
+
+CORS
+no-store where appropriate
+security headers.
+
+
+================================================================
+PART FK — PRIVATE API CACHE
+================================================================
+
+No shared CDN caching.
+
+
+================================================================
+PART FL — AUTH API CACHE
+================================================================
+
+No-store.
+
+
+================================================================
+PART FM — GRADE / ATTENDANCE / SUPPORT
+================================================================
+
+Private/no-store or current safe policy.
+
+
+================================================================
+PART FN — PUBLIC STATIC CACHE
+================================================================
+
+Long immutable for hashed assets.
+
+
+================================================================
+PART FO — REPORT EXPORT DOWNLOAD
+================================================================
+
+Private authorization + safe caching.
+
+
+================================================================
+PART FP — SIGNED STORAGE URL
+================================================================
+
+No server log/referrer leak.
+
+CSP exact provider host.
+
+
+================================================================
+PART FQ — CDN
+================================================================
+
+Static host CDN okay if host-native.
+
+No separate private file CDN unless source-backed.
+
+
+================================================================
+PART FR — DNS CANONICAL HOST
+================================================================
+
+If multiple domains:
+choose canonical Web host according to source.
+
+Redirect aliases safely.
+
+
+================================================================
+PART FS — COOKIE DOMAIN + REDIRECT
+================================================================
+
+Canonical host redirects must not create auth loops.
+
+
+================================================================
+PART FT — WWW / APEX
+================================================================
+
+Source actual.
+
+Do not assume.
+
+
+================================================================
+PART FU — API SUBDOMAIN
+================================================================
+
+Source actual.
+
+
+================================================================
+PART FV — COOKIE SAME-SITE CHECK
+================================================================
+
+Subdomains under same registrable domain are same-site but cross-origin.
+
+Configure accordingly.
+
+Do not confuse CORS with SameSite.
+
+
+================================================================
+PART FW — NATIVE WEBVIEW
+================================================================
+
+Native origin may be cross-site relative to API.
+
+Use Phase-11/Prompt-4 proven session model.
+
+Do not switch token storage.
+
+
+================================================================
+PART FX — NATIVE PRODUCTION API URL
+================================================================
+
+Exact actual URL if known.
+
+If not:
+deployment config placeholder + blocker.
+
+
+================================================================
+PART FY — IOS ATS
+================================================================
+
+Release build:
+no broad arbitrary loads exception.
+
+HTTPS API/provider domains.
+
+
+================================================================
+PART FZ — ANDROID NETWORK SECURITY
+================================================================
+
+Release:
+no global cleartext traffic.
+
+Debug-only local exceptions only if current dev flow requires.
+
+
+================================================================
+PART GA — DEBUG VS RELEASE CONFIG
+================================================================
+
+No dev server URL in release.
+
+
+================================================================
+PART GB — CAPACITOR SERVER.URL
+================================================================
+
+Production bundled app should not rely on dev server unless source explicitly defines remote-hosted app architecture.
+
+Prefer bundled webDir/current architecture.
+
+
+================================================================
+PART GC — SPLASH / STATUS BAR
+================================================================
+
+Production build regression only.
+
+No changes expected.
+
+
+================================================================
+PART GD — UNIVERSAL LINK ENTITLEMENTS
+================================================================
+
+Actual production domain only if known.
+
+
+================================================================
+PART GE — APP LINK INTENT FILTERS
+================================================================
+
+Actual domain only if known.
+
+
+================================================================
+PART GF — DEBUG DOMAIN
+================================================================
+
+Do not leave staging/dev deep-link hosts in release unless source-backed.
+
+
+================================================================
+PART GG — OAUTH NATIVE CALLBACK
+================================================================
+
+Production callback registration must align with actual app IDs/domain.
+
+
+================================================================
+PART GH — PUSH NATIVE CONFIG
+================================================================
+
+Only if source-backed.
+
+Do not create production signing/provider files without actual external configuration.
+
+
+================================================================
+PART GI — APP STORE SIGNING
+================================================================
+
+Inventory only.
+
+No actual release/archive/submission required.
+
+
+================================================================
+PART GJ — PLAY SIGNING
+================================================================
+
+Inventory only.
+
+
+================================================================
+PART GK — WEB SMOKE TEST
+================================================================
+
+If actual deployment exists:
+
+GET production Web URL.
+HTML loads.
+static assets load.
+SPA route works.
+PWA manifest reachable.
+service worker reachable if actual.
+security headers present.
+
+
+================================================================
+PART GL — API SMOKE TEST
+================================================================
+
+If actual deployment:
+
+health.
+readiness.
+safe public endpoint actual.
+auth route expected behavior.
+CORS.
+TLS.
+
+
+================================================================
+PART GM — AUTH SMOKE
+================================================================
+
+Do not create privileged production account just to test.
+
+Use designated test account if actual/authorized.
+
+Otherwise config/static validation.
+
+
+================================================================
+PART GN — DB SMOKE
+================================================================
+
+Readiness/current safe query.
+
+No destructive production mutation.
+
+
+================================================================
+PART GO — STORAGE SMOKE
+================================================================
+
+Use designated synthetic test object/account only if safe.
+
+No user file.
+
+
+================================================================
+PART GP — REALTIME SMOKE
+================================================================
+
+Synthetic event/channel if source-backed and environment supports.
+
+
+================================================================
+PART GQ — PUSH SMOKE
+================================================================
+
+Designated test device only.
+
+
+================================================================
+PART GR — REPORT SMOKE
+================================================================
+
+If production test tenant/account exists.
+
+Do not use private real student data unnecessarily.
+
+
+================================================================
+PART GS — AUTHORIZATION SMOKE
+================================================================
+
+Automated local/staging security suite remains primary.
+
+Do not perform dangerous production authorization probes on real data.
+
+
+================================================================
+PART GT — PRODUCTION ERROR RESPONSE
+================================================================
+
+No stack trace.
+
+
+================================================================
+PART GU — 404 SPA/API
+================================================================
+
+Web unknown route → SPA.
+
+API unknown route → API 404, not index.html.
+
+
+================================================================
+PART GV — `.well-known` 404
+================================================================
+
+If files unavailable/not configured:
+true 404 or explicit external deferral.
+
+Not SPA HTML.
+
+
+================================================================
+PART GW — SECURITY HEADERS VERIFICATION
+================================================================
+
+If deployed:
+inspect actual response.
+
+
+================================================================
+PART GX — CORS ACTUAL VERIFICATION
+================================================================
+
+Trusted origin allowed.
+
+Attacker origin blocked.
+
+
+================================================================
+PART GY — COOKIE ACTUAL VERIFICATION
+================================================================
+
+Secure/HttpOnly/SameSite actual if deployed.
+
+
+================================================================
+PART GZ — TLS ACTUAL VERIFICATION
+================================================================
+
+Valid certificate/HTTPS only if actual deployment.
+
+
+================================================================
+PART HA — READINESS FAILURE TEST
+================================================================
+
+Local/staging/mocked:
+DB unavailable → readiness fails.
+
+Do not intentionally break production.
+
+
+================================================================
+PART HB — LIVENESS FAILURE SEMANTICS
+================================================================
+
+Optional provider outage should not necessarily fail liveness.
+
+
+================================================================
+PART HC — STORAGE OUTAGE
+================================================================
+
+Readiness criticality actual.
+
+
+================================================================
+PART HD — REALTIME OUTAGE
+================================================================
+
+If best effort:
+API may remain ready.
+
+
+================================================================
+PART HE — PUSH OUTAGE
+================================================================
+
+If secondary:
+API may remain ready.
+
+
+================================================================
+PART HF — AUTH PROVIDER OUTAGE
+================================================================
+
+Existing session behavior source-backed.
+
+
+================================================================
+PART HG — GRACEFUL SHUTDOWN TEST
+================================================================
+
+In local/staging:
+send termination signal.
+verify server stops accepting new connections.
+DB pool closes.
+no hanging listeners.
+
+
+================================================================
+PART HH — IN-FLIGHT REQUEST
+================================================================
+
+Representative bounded request completes/cancels safely.
+
+
+================================================================
+PART HI — MIGRATION DEPLOY TEST
+================================================================
+
+Run controlled migration against isolated production-like DB.
+
+Not real production destructive test.
+
+
+================================================================
+PART HJ — MULTI-INSTANCE MIGRATION TEST
+================================================================
+
+Ensure normal app start does not race migrations.
+
+
+================================================================
+PART HK — PROD START WITHOUT MIGRATION PRIVILEGE
+================================================================
+
+API runtime should work after migration using runtime DB role.
+
+
+================================================================
+PART HL — PROD START WITH OLD SCHEMA
+================================================================
+
+If detectable:
+readiness/startup safe failure.
+
+Do not corrupt.
+
+
+================================================================
+PART HM — FRESH PRODUCTION-LIKE DEPLOY
+================================================================
+
+From clean environment:
+
+install
+env config
+migrate
+API start
+Web build/start/static serve
+health
+representative smoke.
+
+
+================================================================
+PART HN — REDEPLOY SAME VERSION
+================================================================
+
+No destructive side effects.
+
+
+================================================================
+PART HO — ROLLBACK WEB
+================================================================
+
+Static previous artifact if host supports.
+
+
+================================================================
+PART HP — ROLLBACK API
+================================================================
+
+Previous compatible code artifact.
+
+No automatic schema down migration.
+
+
+================================================================
+PART HQ — DB FORWARD FIX
+================================================================
+
+If schema migration already applied and code rollback incompatible:
+forward-fix strategy explicit.
+
+
+================================================================
+PART HR — CONFIG ROLLBACK
+================================================================
+
+Secret/env version rollback source-backed.
+
+Do not store secret history in repo.
+
+
+================================================================
+PART HS — PROVIDER CUTOVER
+================================================================
+
+If real production providers are not provisioned:
+do not switch live traffic.
+
+Repository can be READY but actual cutover DEFERRED-EXTERNAL.
+
+
+================================================================
+PART HT — DATABASE CUTOVER
+================================================================
+
+Use Prompt-2 classification.
+
+No blind production data move here unless exact source plan and environment authorization exist.
+
+
+================================================================
+PART HU — STORAGE CUTOVER
+================================================================
+
+Prompt-3 strategy.
+
+No missing-object cutover.
+
+
+================================================================
+PART HV — AUTH CUTOVER
+================================================================
+
+Prompt-4 user migration/identity plan.
+
+Do not lock users out.
+
+
+================================================================
+PART HW — REALTIME CUTOVER
+================================================================
+
+Prompt-5 provider migration.
+
+Canonical API remains fallback.
+
+
+================================================================
+PART HX — PUSH ACTIVATION
+================================================================
+
+Only source-backed and actual provider ready.
+
+
+================================================================
+PART HY — DEPLOYMENT FEATURE FLAGS
+================================================================
+
+May stage provider rollout only if existing architecture supports.
+
+Not authorization.
+
+
+================================================================
+PART HZ — STARTUP CONFIG SUMMARY
+================================================================
+
+Safe logging may mention:
+
+environment
+provider names
+build version
+
+but not secrets/endpoints unnecessarily.
+
+
+================================================================
+PART IA — SECRET VALUE REDACTION TEST
+================================================================
+
+Inject fake secret in test env.
+
+Ensure logs/errors do not print value.
+
+
+================================================================
+PART IB — ENV DUMP SEARCH
+================================================================
+
+No `console.log(process.env)` in production paths.
+
+
+================================================================
+PART IC — DEBUG ROUTE SEARCH
+================================================================
+
+No:
+
+/debug-env
+/test-login
+/seed
+/dev-reset
+/provider-test
+
+public in production unless strongly protected/source-backed.
+
+
+================================================================
+PART ID — TEST LOGIN
+================================================================
+
+Disabled in production.
+
+
+================================================================
+PART IE — SEED ROUTES
+================================================================
+
+Disabled.
+
+
+================================================================
+PART IF — SWAGGER / OPENAPI
+================================================================
+
+Production exposure source-backed.
+
+If public:
+no secret/admin debug endpoint.
+
+If restricted/disabled:
+document.
+
+
+================================================================
+PART IG — HEALTH VERSION INFO
+================================================================
+
+Safe minimal value only.
+
+
+================================================================
+PART IH — SERVER HEADER
+================================================================
+
+Do not unnecessarily expose framework/version if current security middleware can suppress.
+
+
+================================================================
+PART II — ERROR PAGE
+================================================================
+
+Production frontend errors use safe UX.
+
+No environment dump.
+
+
+================================================================
+PART IJ — API 500
+================================================================
+
+Generic safe body + request ID actual.
+
+
+================================================================
+PART IK — LOG CORRELATION
+================================================================
+
+request ID links user-facing safe error to server log.
+
+
+================================================================
+PART IL — AUTHORIZATION REGRESSION
+================================================================
+
+Run full representative:
+
+Student own.
+Student peer blocked.
+Teacher managed.
+Teacher cross-Offering blocked.
+Tenant Admin own.
+cross-Tenant blocked.
+Platform Admin operational.
+Platform Admin implicit academic blocked.
+
+
+================================================================
+PART IM — RLS REGRESSION
+================================================================
+
+Prompt-2 suite.
+
+
+================================================================
+PART IN — STORAGE REGRESSION
+================================================================
+
+Prompt-3 suite.
+
+
+================================================================
+PART IO — AUTH REGRESSION
+================================================================
+
+Prompt-4 suite.
+
+
+================================================================
+PART IP — REALTIME/PUSH REGRESSION
+================================================================
+
+Prompt-5 suite.
+
+
+================================================================
+PART IQ — PHASE-11 REGRESSION
+================================================================
+
+Native:
+
+production API config.
+auth.
+files.
+network.
+deep links.
+Arabic/RTL.
+accessibility.
+
+
+================================================================
+PART IR — PHASE-10 REGRESSION
+================================================================
+
+i18n/RTL/responsive/accessibility.
+
+
+================================================================
+PART IS — PHASE-9 REGRESSION
+================================================================
+
+Reports/Exports.
+
+
+================================================================
+PART IT — PWA OFFLINE UX
+================================================================
+
+No new fake offline data mode.
+
+Existing service worker behavior only.
+
+
+================================================================
+PART IU — SERVICE WORKER API VERSION DRIFT
+================================================================
+
+Old shell/new API should fail safely during rollout.
+
+Avoid caching incompatible HTML forever.
+
+
+================================================================
+PART IV — CACHE BUSTING
+================================================================
+
+Hashed assets.
+
+
+================================================================
+PART IW — DEPLOYMENT ATOMICITY
+================================================================
+
+If host supports:
+deploy full static artifact rather than partial file upload.
+
+
+================================================================
+PART IX — MAINTENANCE WINDOW
+================================================================
+
+Do not introduce unless actual migration requires.
+
+If required:
+document operationally for Prompt 7.
+
+
+================================================================
+PART IY — ZERO-DOWNTIME CLAIM
+================================================================
+
+Do not claim unless architecture/deployment actually proves.
+
+
+================================================================
+PART IZ — DOWNTIME ACCEPTABLE
+================================================================
+
+If source/product allows short maintenance:
+can be safer than complex dual-write.
+
+Source actual.
+
+
+================================================================
+PART JA — ENVIRONMENT NAMES
+================================================================
+
+Use actual:
+development
+test
+production
+staging if source-backed.
+
+
+================================================================
+PART JB — STAGING
+================================================================
+
+If not source-backed:
+N/A.
+
+Do not require a new paid environment.
+
+
+================================================================
+PART JC — PREVIEW DEPLOYMENTS
+================================================================
+
+If hosting provider supports:
+do not connect previews to production secrets/data by default.
+
+
+================================================================
+PART JD — PR ENV SECURITY
+================================================================
+
+No production secret exposure.
+
+
+================================================================
+PART JE — DATABASE FOR PREVIEW
+================================================================
+
+No production DB unless explicit safe read-only/source-backed, generally avoid.
+
+
+================================================================
+PART JF — OAUTH PREVIEW URL
+================================================================
+
+Do not wildcard OAuth callbacks broadly for every preview unless provider/security model supports safely.
+
+
+================================================================
+PART JG — CORS PREVIEW ORIGINS
+================================================================
+
+Do not wildcard subdomains blindly.
+
+
+================================================================
+PART JH — PRODUCTION DOMAIN CHANGE
+================================================================
+
+If domain unknown:
+do not hardcode placeholder into security config.
+
+Use validated env.
+
+
+================================================================
+PART JI — PUBLIC ORIGIN ENV
+================================================================
+
+Must be origin, no path except variables specifically for full callback URL.
+
+
+================================================================
+PART JJ — API BASE URL
+================================================================
+
+Validated absolute HTTPS URL in production.
+
+
+================================================================
+PART JK — NATIVE API URL
+================================================================
+
+Same.
+
+
+================================================================
+PART JL — WEB API URL
+================================================================
+
+Same.
+
+
+================================================================
+PART JM — TRAILING SLASH
+================================================================
+
+Normalize.
+
+
+================================================================
+PART JN — DOUBLE SLASH
+================================================================
+
+No malformed endpoint generation.
+
+
+================================================================
+PART JO — CALLBACK URL CONSTRUCTION
+================================================================
+
+Use URL APIs, not string concatenation from untrusted input.
+
+
+================================================================
+PART JP — URL ENCODING
+================================================================
+
+Correct.
+
+
+================================================================
+PART JQ — PUNYCODE / IDN
+================================================================
+
+If custom domains include IDN:
+normalize carefully.
+
+No need if not actual.
+
+
+================================================================
+PART JR — CERTIFICATE PINNING
+================================================================
+
+Do not add.
+
+Out of scope unless source requires.
+
+
+================================================================
+PART JS — MTLS
+================================================================
+
+Do not add.
+
+
+================================================================
+PART JT — WAF
+================================================================
+
+Do not add unless host/source already provides and requires.
+
+Prompt 7 may evaluate.
+
+
+================================================================
+PART JU — DDOS
+================================================================
+
+Prompt 7 operational hardening.
+
+Do not add random vendor.
+
+
+================================================================
+PART JV — RATE LIMITING CURRENT
+================================================================
+
+Ensure deployment proxy/trust settings don't break current rate limits.
+
+
+================================================================
+PART JW — SHARED RATE LIMIT STORE
+================================================================
+
+If multiple API instances and source requires global consistency:
+Prompt 7 resolves.
+
+Record blocker if correctness/security requires now.
+
+
+================================================================
+PART JX — LOGIN RATE LIMIT
+================================================================
+
+Must not be bypassable by spoofed forwarded IP due trustProxy misconfig.
+
+
+================================================================
+PART JY — PASSWORD RESET RATE LIMIT
+================================================================
+
+Same.
+
+
+================================================================
+PART JZ — UPLOAD LIMIT
+================================================================
+
+Host + Fastify aligned.
+
+
+================================================================
+PART KA — EXPORT LIMIT
+================================================================
+
+Host timeout aligned.
+
+
+================================================================
+PART KB — API MAX CONNECTIONS
+================================================================
+
+Deployment instance count + DB pool math.
+
+
+================================================================
+PART KC — DB REGION
+================================================================
+
+If actual provider/host selected:
+prefer proximity/source.
+
+Do not migrate regions casually.
+
+
+================================================================
+PART KD — STORAGE REGION
+================================================================
+
+Actual provider-managed.
+
+No fake claim.
+
+
+================================================================
+PART KE — DATA RESIDENCY
+================================================================
+
+Only if source/regulatory requirement exists.
+
+
+================================================================
+PART KF — BACKUP STATUS
+================================================================
+
+Prompt 7 handles operational verification.
+
+Prompt 6 ensures deployment does not disable backup strategy.
+
+
+================================================================
+PART KG — LOG RETENTION
+================================================================
+
+Prompt 7.
+
+
+================================================================
+PART KH — SECRET ROTATION
+================================================================
+
+Prompt 7.
+
+But deployment must make rotation possible without code change.
+
+
+================================================================
+PART KI — HEALTH CHECK AUTH
+================================================================
+
+Minimal liveness/readiness may be public.
+
+Detailed diagnostics protected.
+
+
+================================================================
+PART KJ — READINESS DB QUERY
+================================================================
+
+Cheap bounded query.
+
+
+================================================================
+PART KK — STORAGE CHECK
+================================================================
+
+Avoid per-probe write.
+
+
+================================================================
+PART KL — AUTH CHECK
+================================================================
+
+Do not authenticate external provider on every health request.
+
+
+================================================================
+PART KM — REALTIME CHECK
+================================================================
+
+Cheap/local state only unless source requires active remote probe.
+
+
+================================================================
+PART KN — PUSH CHECK
+================================================================
+
+Do not send push during health.
+
+
+================================================================
+PART KO — LOG STARTUP
+================================================================
+
+Safe provider names/config presence, no values.
+
+
+================================================================
+PART KP — GRACEFUL SHUTDOWN LOG
+================================================================
+
+Safe.
+
+
+================================================================
+PART KQ — UNHANDLED REJECTION
+================================================================
+
+Production process behavior explicit.
+
+Log safe and terminate/recover according to framework/source.
+
+Do not swallow silently.
+
+
+================================================================
+PART KR — UNCAUGHT EXCEPTION
+================================================================
+
+Same.
+
+
+================================================================
+PART KS — PROCESS RESTART
+================================================================
+
+Hosting platform may restart.
+
+App must bootstrap cleanly.
+
+
+================================================================
+PART KT — NO IN-MEMORY CANONICAL STATE
+================================================================
+
+Deployment restart must not lose canonical academic state.
+
+
+================================================================
+PART KU — OAUTH TRANSACTION RESTART
+================================================================
+
+If process-memory-only and multi-instance/restart unsafe:
+must be resolved or explicitly constrain deployment to one instance/sticky strategy source-backed.
+
+Do not ignore.
+
+
+================================================================
+PART KV — LOCAL FILE TEMP STATE
+================================================================
+
+Can disappear across restart if noncanonical.
+
+No persistent file data there.
+
+
+================================================================
+PART KW — JOB STATE
+================================================================
+
+Source-backed async jobs must survive/behave according to their architecture.
+
+
+================================================================
+PART KX — REALTIME CONNECTIONS
+================================================================
+
+Reconnect after deploy.
+
+
+================================================================
+PART KY — WEB CLIENT OLD VERSION
+================================================================
+
+Server API compatibility during rolling/static cache transition.
+
+Avoid immediate breaking API removal.
+
+
+================================================================
+PART KZ — OPENAPI VERSIONING
+================================================================
+
+No new version scheme unless source has it.
+
+
+================================================================
+PART LA — DEPRECATED ENDPOINTS
+================================================================
+
+Do not remove during deploy just for cleanup if clients may still use.
+
+
+================================================================
+PART LB — NATIVE INSTALLED OLD VERSION
+================================================================
+
+Critical:
+Native users may run older client longer than Web.
+
+Production API changes must preserve compatible contract unless source explicitly defines minimum version/update enforcement.
+
+Do not assume Native updates instantly.
+
+
+================================================================
+PART LC — API BACKWARD COMPATIBILITY
+================================================================
+
+Review Prompt 2–5 changes.
+
+No production cutover that breaks current App Store-installed client/source versions if actual.
+
+
+================================================================
+PART LD — FORCE UPDATE
+================================================================
+
+Do not add unless source-backed.
+
+
+================================================================
+PART LE — NATIVE CONFIG BUNDLED
+================================================================
+
+API URL changes require new native build if build-time embedded.
+
+Plan accordingly.
+
+
+================================================================
+PART LF — REMOTE CONFIG
+================================================================
+
+Do not add simply to avoid rebuild.
+
+
+================================================================
+PART LG — WEB DEPLOY ROLLBACK
+================================================================
+
+Static artifact version should be recoverable if host supports.
+
+
+================================================================
+PART LH — API DEPLOY ROLLBACK
+================================================================
+
+Previous artifact.
+
+
+================================================================
+PART LI — DATABASE MIGRATION COMPATIBILITY
+================================================================
+
+Ensure rollback API works with migrated schema or use forward fix.
+
+
+================================================================
+PART LJ — PROVIDER CONFIG VERSION
+================================================================
+
+Document source of truth.
+
+
+================================================================
+PART LK — OAUTH CALLBACK CUTOVER
+================================================================
+
+If domain changes:
+provider console must have new callback before traffic cutover.
+
+Do not lock login.
+
+
+================================================================
+PART LL — COOKIE DOMAIN CUTOVER
+================================================================
+
+Changing domain may invalidate sessions.
+
+Plan actual effect.
+
+
+================================================================
+PART LM — SESSION MIGRATION
+================================================================
+
+Do not promise seamless if cookie domain changes.
+
+Source/business acceptable behavior.
+
+
+================================================================
+PART LN — STORAGE CUTOVER
+================================================================
+
+DB metadata and object availability must be synchronized.
+
+
+================================================================
+PART LO — REALTIME CUTOVER
+================================================================
+
+Client/backend provider compatibility.
+
+
+================================================================
+PART LP — PUSH CUTOVER
+================================================================
+
+Provider credentials/native config must match release build.
+
+
+================================================================
+PART LQ — AASA CUTOVER
+================================================================
+
+Host file before relying on Universal Links.
+
+
+================================================================
+PART LR — ASSETLINKS CUTOVER
+================================================================
+
+Host file with production fingerprint.
+
+
+================================================================
+PART LS — DNS TTL
+================================================================
+
+If actual DNS migration:
+plan source/provider-safe TTL.
+
+Do not claim propagation instantly.
+
+
+================================================================
+PART LT — CERTIFICATE ISSUANCE
+================================================================
+
+If host-managed:
+wait for actual status before claiming HTTPS PASS.
+
+
+================================================================
+PART LU — SMOKE AFTER DNS
+================================================================
+
+Only after actual resolution.
+
+
+================================================================
+PART LV — API ORIGIN TEST
+================================================================
+
+Production Web → API.
+
+Cookie/CORS/CSRF.
+
+
+================================================================
+PART LW — NATIVE API TEST
+================================================================
+
+Production Native config → API.
+
+No dev cleartext.
+
+
+================================================================
+PART LX — AUTH COOKIE TEST
+================================================================
+
+Actual browser if deployment exists.
+
+
+================================================================
+PART LY — OAUTH TEST
+================================================================
+
+Use dedicated safe test account.
+
+Do not test with real students without need.
+
+
+================================================================
+PART LZ — PASSWORD RESET TEST
+================================================================
+
+Safe test account only.
+
+
+================================================================
+PART MA — FILE TEST
+================================================================
+
+Synthetic private file.
+
+Delete afterward if safe.
+
+
+================================================================
+PART MB — REPORT TEST
+================================================================
+
+Synthetic tenant/user if available.
+
+
+================================================================
+PART MC — REALTIME TEST
+================================================================
+
+Synthetic event.
+
+
+================================================================
+PART MD — PUSH TEST
+================================================================
+
+Designated test device.
+
+
+================================================================
+PART ME — CLEANUP
+================================================================
+
+Remove synthetic production smoke data only if source/tenant test environment permits.
+
+Do not delete real records.
+
+
+================================================================
+PART MF — NO DEMO DATA PRODUCTION
+================================================================
+
+Do not seed fake academic tenant/users unless explicit production smoke environment/source requires.
+
+
+================================================================
+PART MG — PRODUCTION TEST TENANT
+================================================================
+
+Only if source operational plan supports.
+
+Otherwise use staging/local.
+
+
+================================================================
+PART MH — RUNTIME SECRET CHECK
+================================================================
+
+No endpoint reflects environment values.
+
+
+================================================================
+PART MI — BUILD SECRET SCAN
+================================================================
+
+Web + Native bundle.
+
+
+================================================================
+PART MJ — REPOSITORY SECRET SCAN
+================================================================
+
+Again after deployment config work.
+
+
+================================================================
+PART MK — CI LOG SECRET SCAN
+================================================================
+
+Ensure commands do not `echo` values.
+
+
+================================================================
+PART ML — SHELL DEBUG
+================================================================
+
+No `set -x` around secrets in deploy scripts.
+
+
+================================================================
+PART MM — DEPLOY COMMANDS
+================================================================
+
+Avoid printing full DB URLs.
+
+
+================================================================
+PART MN — CURL DEBUG
+================================================================
+
+Do not `-v` with Authorization in logs unless redacted/test-safe.
+
+
+================================================================
+PART MO — STATIC HOST ENV
+================================================================
+
+Do not expose server env via client host.
+
+
+================================================================
+PART MP — SOURCE MAP UPLOAD TOKEN
+================================================================
+
+Only if error tracking actual.
+
+Server secret.
+
+
+================================================================
+PART MQ — ANALYTICS
+================================================================
+
+Do not add.
+
+
+================================================================
+PART MR — ADS/TRACKERS
+================================================================
+
+Do not add.
+
+
+================================================================
+PART MS — THIRD-PARTY SCRIPTS
+================================================================
+
+No new external scripts.
+
+
+================================================================
+PART MT — CSP REPORT-ONLY
+================================================================
+
+If current rollout strategy uses:
+can stage CSP.
+
+Do not weaken final production policy indefinitely.
+
+
+================================================================
+PART MU — CSP VIOLATION REPORTING
+================================================================
+
+Only if source/ops system exists.
+
+
+================================================================
+PART MV — REPORT-TO/NEL
+================================================================
+
+Do not add blindly.
+
+
+================================================================
+PART MW — HSTS PRELOAD
+================================================================
+
+Do not submit/preload in this prompt.
+
+
+================================================================
+PART MX — DNSSEC
+================================================================
+
+Out of scope unless provider/source requires.
+
+
+================================================================
+PART MY — CAA
+================================================================
+
+Out of scope unless actual ops policy.
+
+
+================================================================
+PART MZ — IPv6
+================================================================
+
+Provider detail.
+
+
+================================================================
+PART NA — LOAD BALANCER HEALTH
+================================================================
+
+Use liveness/readiness endpoint according to host semantics.
+
+
+================================================================
+PART NB — ROLLING DEPLOY READINESS
+================================================================
+
+New instance should not receive traffic before ready.
+
+
+================================================================
+PART NC — SHUTDOWN READINESS
+================================================================
+
+Old instance stops receiving new traffic before termination if host supports.
+
+
+================================================================
+PART ND — WEBSOCKET DRAINING
+================================================================
+
+If actual:
+clients reconnect to new instance/provider.
+
+No data authority loss.
+
+
+================================================================
+PART NE — API RATE LIMIT AFTER SCALE
+================================================================
+
+Document current consistency limitations.
+
+
+================================================================
+PART NF — DB POOL AFTER SCALE
+================================================================
+
+Validate configured max × replicas.
+
+
+================================================================
+PART NG — CONNECTION EXHAUSTION
+================================================================
+
+Production-like stress in Prompt 7.
+
+Prompt 6 configuration must be safe.
+
+
+================================================================
+PART NH — FILE UPLOAD CONCURRENCY
+================================================================
+
+Host request limits appropriate.
+
+Prompt 7 load testing later.
+
+
+================================================================
+PART NI — OBSERVABILITY BASELINE
+================================================================
+
+At minimum production must have enough to diagnose:
+
+startup failure.
+DB connection failure.
+storage failure.
+auth provider failure.
+realtime failure.
+request errors.
+
+without leaking private data.
+
+
+================================================================
+PART NJ — HOST LOG COLLECTION
+================================================================
+
+If platform automatically captures stdout/stderr:
+document.
+
+
+================================================================
+PART NK — ERROR TRACKING N/A
+================================================================
+
+Acceptable if source doesn't require external vendor.
+
+
+================================================================
+PART NL — METRICS N/A
+================================================================
+
+Same.
+
+
+================================================================
+PART NM — HEALTH CHECK TESTS
+================================================================
+
+1. liveness healthy.
+2. readiness healthy.
+3. DB unavailable.
+4. optional realtime unavailable.
+5. optional Push unavailable.
+6. response has no secrets.
+7. no stack.
+
+
+================================================================
+PART NN — PROXY TESTS
+================================================================
+
+8. trusted proxy correct proto.
+9. spoofed forwarded proto/IP from untrusted source not trusted.
+10. secure cookie behind proxy.
+11. rate limiter sees intended client identity.
+
+
+================================================================
+PART NO — CORS TESTS
+================================================================
+
+12. trusted Web.
+13. Native actual.
+14. attacker.
+15. suffix.
+16. wildcard absent.
+17. localhost production blocked.
+
+
+================================================================
+PART NP — CSP TESTS
+================================================================
+
+18. app loads.
+19. API works.
+20. signed storage works actual.
+21. realtime works actual.
+22. blocked unapproved origin.
+23. no unsafe broad wildcard.
+
+
+================================================================
+PART NQ — STATIC HOST TESTS
+================================================================
+
+24. `/`.
+25. nested SPA route.
+26. JS asset.
+27. CSS asset.
+28. manifest.
+29. service worker.
+30. `.well-known` actual/N/A.
+31. unknown asset returns 404 not HTML if appropriate.
+
+
+================================================================
+PART NR — COOKIE TESTS
+================================================================
+
+32. Secure.
+33. HttpOnly.
+34. SameSite.
+35. Domain.
+36. Path.
+37. refresh.
+38. logout clear.
+
+
+================================================================
+PART NS — DEPLOYMENT TESTS
+================================================================
+
+39. clean install.
+40. production env validation.
+41. controlled migration.
+42. API start.
+43. Web build.
+44. graceful shutdown.
+45. restart.
+46. redeploy same build.
+
+
+================================================================
+PART NT — SMOKE TESTS
+================================================================
+
+47. health.
+48. auth bootstrap.
+49. login actual/test.
+50. representative authorized API.
+51. forbidden peer access.
+52. file metadata/download actual.
+53. Notifications.
+54. report actual.
+55. Arabic route.
+56. RTL.
+57. PWA.
+
+
+================================================================
+PART NU — NATIVE PRODUCTION TESTS
+================================================================
+
+58. API URL.
+59. HTTPS only.
+60. auth bootstrap.
+61. deep link config.
+62. Universal/App Link app-side config.
+63. no dev server URL.
+64. no broad ATS.
+65. no global cleartext.
+
+
+================================================================
+PART NV — SECURITY TESTS
+================================================================
+
+66. secret scan.
+67. stack trace.
+68. debug endpoint.
+69. test-login disabled.
+70. seed/reset production-safe.
+71. Host-header callback attack.
+72. CORS suffix attack.
+73. forwarded-header spoof.
+74. HTTP→HTTPS actual.
+75. service-role client leak.
+
+
+================================================================
+PART NW — USER/TENANT AUTHORIZATION
+================================================================
+
+76. Student peer blocked.
+77. Teacher cross-Offering blocked.
+78. cross-Tenant blocked.
+79. Platform Admin implicit academic blocked.
+
+
+================================================================
+PART NX — REALTIME/PUSH TESTS
+================================================================
+
+Only actual source-backed.
+
+
+================================================================
+PART NY — RLS
+================================================================
+
+Representative production-like DB role.
+
+
+================================================================
+PART NZ — MIGRATION TEST
+================================================================
+
+Fresh + supported upgrade.
+
+
+================================================================
+PART OA — ROLLBACK TEST
+================================================================
+
+At least local/staging:
+previous Web artifact/config.
+previous API if schema-compatible.
+
+Do not destructively rollback DB.
+
+
+================================================================
+PART OB — FAILURE TEST — BAD DB SECRET
+================================================================
+
+API fails closed/readiness.
+
+
+================================================================
+PART OC — BAD STORAGE SECRET
+================================================================
+
+Source-criticality behavior.
+
+
+================================================================
+PART OD — BAD AUTH CONFIG
+================================================================
+
+No local fallback.
+
+
+================================================================
+PART OE — BAD REALTIME CONFIG
+================================================================
+
+If optional:
+core app remains.
+
+
+================================================================
+PART OF — BAD PUSH CONFIG
+================================================================
+
+If secondary:
+canonical Notifications remain.
+
+
+================================================================
+PART OG — ENV RELOAD
+================================================================
+
+If platform restart needed for secret changes:
+document.
+
+Do not implement hot reload secrets unless source requires.
+
+
+================================================================
+PART OH — DOMAIN CONFIG CHANGE
+================================================================
+
+Requires redeploy/restart actual.
+
+
+================================================================
+PART OI — STATIC CLIENT PUBLIC CONFIG
+================================================================
+
+Build-time values may require Web/native rebuild.
+
+Document.
+
+
+================================================================
+PART OJ — API SECRET ROTATION
+================================================================
+
+Server restart/redeploy only; Prompt 7 runbook.
+
+
+================================================================
+PART OK — CI/CD STATUS
+================================================================
+
+If deployment pipeline created:
+test syntax/config.
+
+Do not actually push/commit.
+
+
+================================================================
+PART OL — NO GIT MUTATION
+================================================================
+
+Still:
+
+no git add
+no git commit
+no git push
+no git tag
+no reset --hard
+no clean -fd.
+
+
+================================================================
+PART OM — PRODUCTION HOST CLI
+================================================================
+
+If provider CLI exists and authenticated:
+use only if source/authorization supports deployment.
+
+Do not install/login to arbitrary provider account without evidence.
+
+
+================================================================
+PART ON — USER INTERACTION / CREDENTIALS
+================================================================
+
+If external deployment requires user login/secret not available:
+do not fabricate.
+
+Mark deferred external.
+
+
+================================================================
+PART OO — DEPLOYMENT PARTIAL SUCCESS
+================================================================
+
+If Web deploys but API cannot:
+do not label full production deployment PASS.
+
+Classify components separately.
+
+
+================================================================
+PART OP — DOMAIN PARTIAL SUCCESS
+================================================================
+
+DNS pending ≠ live production PASS.
+
+
+================================================================
+PART OQ — CERTIFICATE PENDING
+================================================================
+
+TLS pending ≠ HTTPS PASS.
+
+
+================================================================
+PART OR — AASA PENDING
+================================================================
+
+App-side PASS / hosted association DEFERRED.
+
+
+================================================================
+PART OS — ASSETLINKS PENDING
+================================================================
+
+Same.
+
+
+================================================================
+PART OT — OAUTH PROVIDER PENDING
+================================================================
+
+Repository auth integration PASS / real callback DEFERRED.
+
+
+================================================================
+PART OU — PUSH PROVIDER PENDING
+================================================================
+
+Repository Push integration PASS / real delivery DEFERRED.
+
+
+================================================================
+PART OV — DATABASE PROVIDER PENDING
+================================================================
+
+Repository DB production config PASS / real connectivity DEFERRED if source allows.
+
+
+================================================================
+PART OW — STORAGE PROVIDER PENDING
+================================================================
+
+Same.
+
+
+================================================================
+PART OX — SOURCE-BACKED CLOSURE DISTINCTION
+================================================================
+
+Prompt 6 may be COMPLETE if:
+
+repository production deployment architecture is complete,
+all code/security/build gates pass,
+and remaining external items are explicitly deferred by source.
+
+But if source requires actual live deployment before Prompt 6 completion:
+those external items become blockers.
+
+Use Master Architecture.
+
+
+================================================================
+PART OY — DOCUMENTATION
+================================================================
+
+Update existing living production-readiness/deployment documentation minimally with ACTUAL:
+
+1. final topology.
+2. Web host.
+3. API host.
+4. domain roles.
+5. canonical URLs.
+6. secret classes.
+7. deployment env variables by name only.
+8. trusted proxy.
+9. CORS.
+10. CSP.
+11. cookie topology.
+12. TLS.
+13. health.
+14. logging.
+15. graceful shutdown.
+16. migration command/order.
+17. deployment order.
+18. rollback principles.
+19. PWA routing/cache.
+20. AASA/assetlinks status.
+21. Native production API config.
+22. actual external/deferred items.
+23. Prompt-7 operational handoff.
+
+Do NOT create a giant standalone deployment report.
+
+
+================================================================
+PART OZ — NO SECRETS IN DOCS
+================================================================
+
+Names/placeholders only.
+
+
+================================================================
+PART PA — MIGRATION EXPECTATION
+================================================================
+
+Expected new DB migration:
+0 unless Prompt 6 discovers a genuine deployment-blocking source-backed schema fix.
+
+Do not add migration for hosting metadata.
+
+
+================================================================
+PART PB — DEPENDENCY EXPECTATION
+================================================================
+
+Expected runtime dependency delta:
+0 or minimal.
+
+Do not add:
+
+Sentry
+Prometheus
+Redis
+queue
+WAF SDK
+hosting SDK
+
+without source-backed need.
+
+
+================================================================
+PART PC — DEPLOYMENT DEV DEPENDENCIES
+================================================================
+
+Platform CLI may be dev/external.
+
+Do not add app runtime dependency unnecessarily.
+
+
+================================================================
+PART PD — TYPECHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART PE — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART PF — WEB BUILD
+================================================================
+
+Production mode PASS.
+
+
+================================================================
+PART PG — API BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART PH — SHARED BUILD
+================================================================
+
+PASS / N/A.
+
+
+================================================================
+PART PI — OPENAPI
+================================================================
+
+PASS.
+
+
+================================================================
+PART PJ — DB CHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART PK — DB GENERATE
+================================================================
+
+CLEAN.
+
+
+================================================================
+PART PL — CAPACITOR SYNC
+================================================================
+
+Only if production public config/native link config changed.
+
+
+================================================================
+PART PM — IOS BUILD
+================================================================
+
+Actual if Xcode available.
+
+Otherwise:
+
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+
+================================================================
+PART PN — ANDROID BUILD
+================================================================
+
+Actual if toolchain available.
+
+
+================================================================
+PART PO — FULL REGRESSION
+================================================================
+
+Run canonical suite.
+
+Actual results only.
+
+
+================================================================
+PART PP — DEPLOYMENT-FOCUSED SUITE
+================================================================
+
+Run actual config/security/proxy/CORS/CSP/health tests.
+
+
+================================================================
+PART PQ — REPEATABILITY
+================================================================
+
+Run critical deployment/config checks twice.
+
+
+================================================================
+PART PR — FRESH INSTALL / BUILD
+================================================================
+
+Clean workspace install/build if workflow supports.
+
+Do not delete unrelated user files.
+
+
+================================================================
+PART PS — PRODUCTION-LIKE START
+================================================================
+
+Use safe synthetic/local production-like env if real prod unavailable.
+
+No real secrets.
+
+
+================================================================
+PART PT — STATIC SECRET SCAN
+================================================================
+
+Repository + Web + Native + deployment artifacts.
+
+
+================================================================
+PART PU — LOG SECRET SCAN
+================================================================
+
+Actual test logs.
+
+
+================================================================
+PART PV — REQUIRED ZERO COUNTS
+================================================================
+
+To be READY FOR PROMPT 7:
+
+1. server secrets in client build = 0.
+2. wildcard credentialed CORS = 0.
+3. production HTTP fallback = 0.
+4. broad release ATS exception = 0.
+5. global Android cleartext release = 0.
+6. debug/test login production exposure = 0.
+7. seed/reset production unsafe endpoint = 0.
+8. arbitrary Host-based callback generation = 0.
+9. untrusted forwarded-header authority = 0.
+10. API auto-migration race = 0.
+11. persistent local filesystem production storage = 0.
+12. service-role client exposure = 0.
+13. production local provider fallback = 0.
+14. public private-file cache = 0.
+15. `.well-known` SPA fallback defects = 0.
+16. old User A private-state deployment regressions = 0.
+17. cross-Tenant authorization regressions = 0.
+18. Platform Admin implicit academic regressions = 0.
+19. known high-severity deployment security blockers = 0.
+
+
+================================================================
+PART PW — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+1. inventing a production domain.
+2. inventing hosting provider.
+3. inventing TLS success.
+4. inventing DNS propagation.
+5. inventing Supabase connectivity.
+6. inventing OAuth callback registration.
+7. inventing AASA Team ID.
+8. inventing Android SHA-256 fingerprint.
+9. using debug signing fingerprint for production.
+10. wildcard CORS.
+11. broad CSP wildcard.
+12. unsafe-inline/unsafe-eval without necessity.
+13. turning off CSRF.
+14. SameSite=None blindly.
+15. trustProxy=true blindly.
+16. trusting arbitrary X-Forwarded-For.
+17. using Host header to create auth callback.
+18. storing secrets in Vite.
+19. writing `.env.production` secrets into repo.
+20. logging env.
+21. exposing detailed public health diagnostics.
+22. running migrations on every replica.
+23. using runtime DB role for migrations if elevated.
+24. using migration DB role for API runtime.
+25. local filesystem persistent storage production.
+26. direct browser DB.
+27. service-role client auth.
+28. allowing production local Auth fallback.
+29. allowing production local Storage fallback.
+30. public caching private APIs.
+31. service worker caching auth responses.
+32. swallowing `.well-known` with SPA fallback.
+33. leaving dev API URL in release Native build.
+34. broad ATS exception.
+35. global Android cleartext.
+36. committing signing keys.
+37. committing APNs/FCM private credentials.
+38. claiming real Push test without device.
+39. claiming production live before DNS/TLS.
+40. adding unrelated observability vendor.
+41. adding Redis/queue just for deployment.
+42. breaking local development.
+43. committing/pushing.
+
+
+================================================================
+PART PX — BLOCKING CONDITIONS
+================================================================
+
+Prompt 6 is NOT COMPLETE if:
+
+1. production secret appears in Web/Native bundle.
+2. CORS is wildcard/unsafe.
+3. production cookie config insecure.
+4. trusted proxy allows spoofed IP/proto in actual deployment.
+5. TLS/HTTPS architecture incomplete where source requires actual deployment.
+6. API production config can fall back to local DB/Storage/Auth.
+7. migrations can race across replicas.
+8. API runtime uses migration/admin DB credentials improperly.
+9. persistent private files rely on ephemeral local filesystem.
+10. health exposes secrets/internal details.
+11. graceful shutdown missing where deployment runtime requires it.
+12. OAuth callback generation trusts arbitrary Host.
+13. password reset/verification redirect can be external/untrusted.
+14. PWA service worker caches private auth/API data unsafely.
+15. `.well-known` files return SPA HTML.
+16. release Native build points to dev URL.
+17. iOS release requires broad ATS.
+18. Android release allows global cleartext.
+19. AASA/assetlinks contain fabricated IDs/fingerprints.
+20. Student peer authorization regresses.
+21. Teacher cross-Offering regresses.
+22. cross-Tenant regresses.
+23. Platform Admin academic boundary regresses.
+24. Prompt 2–5 provider boundaries regress.
+25. production build fails.
+26. local development breaks.
+27. actual source requires live deployment but deployment is unavailable/unverified.
+
+
+================================================================
+PART PY — QUALITY GATES
+================================================================
+
+Required:
+
+1. Master Architecture Deployment Reconciliation:
+PASS.
+
+2. Prompt-1 Topology Reused:
+PASS.
+
+3. Prompt-2 DB Config Reused:
+PASS.
+
+4. Prompt-3 Storage Config Reused:
+PASS.
+
+5. Prompt-4 Auth Config Reused:
+PASS.
+
+6. Prompt-5 Realtime/Push Config Reused:
+PASS.
+
+7. Production Environment Contract:
+PASS.
+
+8. Public/Secret Config Separation:
+PASS.
+
+9. Client Secret Leak:
+0.
+
+10. Web Host Readiness:
+PASS.
+
+11. API Host Readiness:
+PASS.
+
+12. Production Web URL:
+ACTUAL / DEFERRED.
+
+13. Production API URL:
+ACTUAL / DEFERRED.
+
+14. HTTPS Requirement:
+PASS.
+
+15. Production HTTP Fallback:
+0.
+
+16. TLS:
+PASS / DEFERRED-EXTERNAL.
+
+17. Trusted Proxy:
+PASS / N/A.
+
+18. Forwarded Header Spoof:
+BLOCKED / N/A.
+
+19. CORS:
+PASS.
+
+20. Wildcard Credentialed Origin:
+0.
+
+21. Production Localhost CORS:
+0 / exact justified exception.
+
+22. Cookie Secure:
+PASS.
+
+23. HttpOnly:
+PASS.
+
+24. SameSite:
+PASS.
+
+25. Cookie Domain:
+PASS.
+
+26. CSRF:
+PASS.
+
+27. CSP:
+PASS.
+
+28. Broad CSP Wildcard:
+0.
+
+29. Private API Public Cache:
+0.
+
+30. PWA Service Worker:
+PASS / N/A.
+
+31. Auth Route SW Cache:
+0.
+
+32. SPA Fallback:
+PASS.
+
+33. `.well-known` Exclusion:
+PASS / N/A.
+
+34. AASA App-Side:
+PASS / N/A.
+
+35. AASA Hosted:
+PASS / DEFERRED-EXTERNAL / N/A.
+
+36. assetlinks App-Side:
+PASS / N/A.
+
+37. assetlinks Hosted:
+PASS / DEFERRED-EXTERNAL / N/A.
+
+38. Fake Signing Fingerprints:
+0.
+
+39. OAuth Production Callback Config:
+PASS / DEFERRED-EXTERNAL.
+
+40. Reset/Verification Redirect Safety:
+PASS.
+
+41. Health Liveness:
+PASS.
+
+42. Health Readiness:
+PASS.
+
+43. Health Secret Leakage:
+0.
+
+44. Graceful Shutdown:
+PASS.
+
+45. DB Pool Close:
+PASS.
+
+46. Realtime Close:
+PASS / N/A.
+
+47. Migration One-Shot:
+PASS.
+
+48. Multi-Instance Migration Race:
+0.
+
+49. Runtime DB Role:
+PASS.
+
+50. Storage Production Provider:
+PASS repository-side.
+
+51. Auth Production Provider:
+PASS repository-side.
+
+52. Realtime Provider:
+PASS / N/A.
+
+53. Push Provider:
+PASS / N/A.
+
+54. Structured Logging:
+PASS / actual.
+
+55. Secret Redaction:
+PASS.
+
+56. Authorization Header Logs:
+0.
+
+57. Cookie Logs:
+0.
+
+58. Signed URL Logs:
+0.
+
+59. Push Token Logs:
+0.
+
+60. Public Debug Routes:
+0.
+
+61. Test Login Production:
+DISABLED.
+
+62. Unsafe Reset/Seed Production:
+0.
+
+63. Native Production API:
+PASS.
+
+64. Native Dev URL In Release:
+0.
+
+65. Broad iOS ATS:
+0.
+
+66. Android Global Cleartext Release:
+0.
+
+67. Student Peer:
+BLOCKED.
+
+68. Teacher Cross-Offering:
+BLOCKED.
+
+69. Tenant Admin Cross-Tenant:
+BLOCKED.
+
+70. Platform Admin Implicit Academic:
+BLOCKED.
+
+71. Prompt-5 Regression:
+PASS.
+
+72. Prompt-4 Regression:
+PASS.
+
+73. Prompt-3 Regression:
+PASS.
+
+74. Prompt-2 Regression:
+PASS.
+
+75. Phase-11 Regression:
+PASS.
+
+76. Phase-10 Regression:
+PASS.
+
+77. Phase-9 Regression:
+PASS.
+
+78. Typecheck:
+PASS.
+
+79. Lint:
+PASS.
+
+80. Web Production Build:
+PASS.
+
+81. API Build:
+PASS.
+
+82. Shared Build:
+PASS / N/A.
+
+83. OpenAPI:
+PASS.
+
+84. db:check:
+PASS.
+
+85. db:generate:
+CLEAN.
+
+86. New Migration:
+NONE expected / actual.
+
+87. Runtime Dependency Delta:
+minimal actual.
+
+88. Actual Deployment:
+PASS / DEFERRED-EXTERNAL / N/A source-backed.
+
+89. DNS:
+PASS / DEFERRED-EXTERNAL.
+
+90. TLS Actual Verification:
+PASS / DEFERRED-EXTERNAL.
+
+91. Production Smoke:
+PASS / DEFERRED-EXTERNAL.
+
+92. Required Deployment Blockers:
+0.
+
+
+================================================================
+PART PZ — REPEATABILITY
+================================================================
+
+Repeat high-risk deployment/config paths twice:
+
+1. production env validation:
+PASS x2.
+
+2. missing-secret fail-closed:
+PASS x2.
+
+3. secret scan:
+PASS x2.
+
+4. CORS trusted:
+PASS x2.
+
+5. CORS attacker:
+BLOCKED x2.
+
+6. forwarded-header spoof:
+BLOCKED x2 / N/A.
+
+7. secure-cookie config:
+PASS x2.
+
+8. CSRF:
+PASS x2.
+
+9. CSP app load/config:
+PASS x2.
+
+10. SPA nested route:
+PASS x2.
+
+11. `.well-known` route:
+PASS x2 / N/A.
+
+12. liveness:
+PASS x2.
+
+13. readiness:
+PASS x2.
+
+14. DB-down readiness:
+PASS x2.
+
+15. graceful shutdown:
+PASS x2.
+
+16. migration runner:
+PASS x2.
+
+17. API startup after migration:
+PASS x2.
+
+18. Web production build:
+PASS x2.
+
+19. Native production-config scan:
+PASS x2.
+
+20. Student peer:
+BLOCKED x2.
+
+21. Teacher cross-Offering:
+BLOCKED x2.
+
+22. cross-Tenant:
+BLOCKED x2.
+
+23. Platform Admin academic:
+BLOCKED x2.
+
+24. Prompt 2–5 regression:
+PASS x2 representative.
+
+25. local development:
+PASS x2.
+
+26. required flaky tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-1 topology re-read
+[ ] Prompt-2 DB production contract re-read
+[ ] Prompt-3 Storage contract re-read
+[ ] Prompt-4 Auth contract re-read
+[ ] Prompt-5 Realtime/Push contract re-read
+[ ] Master Architecture deployment requirements re-read
+[ ] no hosting/domain/provider guessed
+
+TOPOLOGY
+[ ] Web host actual/deferred
+[ ] API host actual/deferred
+[ ] database target
+[ ] storage target
+[ ] auth target
+[ ] realtime actual/N/A
+[ ] Push actual/N/A
+[ ] exact production topology documented
+
+ENVIRONMENT
+[ ] development
+[ ] test
+[ ] production
+[ ] staging actual/N/A
+[ ] production fail-closed
+[ ] no local fallback
+
+SECRETS
+[ ] deployment secret store
+[ ] DB credentials server-only
+[ ] Storage service key server-only
+[ ] Auth secrets server-only
+[ ] Google secret server-only
+[ ] Apple key server-only
+[ ] Push server credentials actual/N/A
+[ ] client secret leak 0
+[ ] no env dump
+[ ] `.env.example` placeholders only
+
+WEB HOST
+[ ] static build
+[ ] SPA fallback
+[ ] security headers
+[ ] HTTPS
+[ ] custom domain actual/deferred
+[ ] static cache
+[ ] HTML cache
+[ ] PWA
+[ ] `.well-known`
+
+API HOST
+[ ] Fastify runtime
+[ ] Node version/source-backed
+[ ] DB access
+[ ] provider outbound access
+[ ] body limits
+[ ] streaming
+[ ] WebSocket actual/N/A
+[ ] health
+[ ] graceful shutdown
+[ ] env secrets
+[ ] trusted proxy
+
+DOMAINS
+[ ] Web role
+[ ] API role
+[ ] OAuth callback role
+[ ] Universal Link role actual/N/A
+[ ] App Link role actual/N/A
+[ ] no exact domain invented
+
+DNS
+[ ] actual status honest
+[ ] no unrelated record changes
+[ ] no fake propagation
+
+TLS
+[ ] HTTPS required
+[ ] certificate actual/deferred
+[ ] no production HTTP fallback
+[ ] no self-signed production
+
+HSTS
+[ ] actual/source-backed
+[ ] not dev/test
+[ ] no premature preload
+
+PROXY
+[ ] actual proxy chain
+[ ] trustProxy source-backed
+[ ] secure-cookie proto
+[ ] rate-limit IP
+[ ] spoofed forwarded headers blocked
+
+CORS
+[ ] exact Web origin
+[ ] Native origin actual
+[ ] no wildcard
+[ ] credentials
+[ ] localhost dev-only
+[ ] suffix attack blocked
+[ ] port/scheme exact
+
+CSRF
+[ ] canonical protection
+[ ] production cookie topology works
+[ ] no Native bypass
+
+COOKIES
+[ ] Secure
+[ ] HttpOnly
+[ ] SameSite
+[ ] Domain
+[ ] Path
+[ ] logout clear
+[ ] proxy-safe
+
+CSP
+[ ] restrictive default
+[ ] connect-src
+[ ] img-src
+[ ] frame-src actual
+[ ] script-src
+[ ] style-src
+[ ] frame-ancestors
+[ ] base-uri
+[ ] object-src
+[ ] Storage host actual
+[ ] Realtime host actual
+[ ] no blanket wildcard
+
+SECURITY HEADERS
+[ ] nosniff
+[ ] referrer policy
+[ ] permissions policy
+[ ] frame protection/CSP
+[ ] HSTS actual
+[ ] no conflicting host/API headers
+
+PWA
+[ ] manifest
+[ ] service worker
+[ ] SPA routes
+[ ] private API not cached
+[ ] auth routes not cached
+[ ] hashed asset cache
+[ ] HTML update-safe
+
+AASA
+[ ] source-backed/N/A
+[ ] actual Team ID only
+[ ] actual Bundle ID only
+[ ] correct paths
+[ ] no SPA fallback
+[ ] hosted actual/deferred
+[ ] no fake verification
+
+ASSETLINKS
+[ ] source-backed/N/A
+[ ] actual package
+[ ] actual production signing fingerprint
+[ ] no debug fingerprint substitution
+[ ] no SPA fallback
+[ ] hosted actual/deferred
+
+OAUTH
+[ ] exact callbacks
+[ ] no Host-header generation
+[ ] Google actual/deferred
+[ ] Apple actual/deferred
+[ ] Native callbacks
+[ ] reset redirects
+[ ] verification redirects
+
+DATABASE
+[ ] runtime URL
+[ ] migration/direct URL
+[ ] runtime role
+[ ] TLS
+[ ] pool size
+[ ] one-shot migration
+[ ] no replica race
+[ ] db readiness
+
+STORAGE
+[ ] production provider
+[ ] no local persistent production files
+[ ] private
+[ ] provider config
+[ ] file size host limit
+[ ] stream/signed strategy
+
+AUTH
+[ ] production provider
+[ ] no local fallback
+[ ] cookie/CSRF
+[ ] identity mapping
+[ ] provider callbacks
+
+REALTIME
+[ ] actual/N/A
+[ ] host supports transport
+[ ] multi-instance strategy
+[ ] CSP network source
+[ ] core API survives outage
+
+PUSH
+[ ] source-backed/N/A
+[ ] server secret store
+[ ] Native config actual
+[ ] no real-user accidental test
+[ ] no readiness overdependency if secondary
+
+HEALTH
+[ ] liveness
+[ ] readiness
+[ ] DB dependency
+[ ] Storage criticality
+[ ] Auth criticality
+[ ] Realtime criticality
+[ ] Push criticality
+[ ] no secret diagnostics
+[ ] no expensive write probe
+
+GRACEFUL SHUTDOWN
+[ ] SIGTERM
+[ ] SIGINT
+[ ] one execution
+[ ] readiness drain
+[ ] HTTP close
+[ ] DB close
+[ ] realtime close
+[ ] bounded timeout
+[ ] no new writes during drain
+
+MIGRATIONS
+[ ] controlled command
+[ ] direct/migration connection
+[ ] one runner
+[ ] no startup race
+[ ] failure stops deployment
+[ ] no automatic down migration
+
+DEPLOYMENT ORDER
+[ ] preflight
+[ ] backup/recovery state actual
+[ ] migration
+[ ] API
+[ ] readiness
+[ ] Web
+[ ] smoke
+[ ] Native config handoff
+[ ] exact order source-backed
+
+ROLLBACK
+[ ] Web rollback
+[ ] API rollback
+[ ] DB forward-fix principle
+[ ] config rollback
+[ ] no destructive automatic DB rollback
+
+LOGGING
+[ ] structured
+[ ] production level
+[ ] request ID actual
+[ ] Authorization redacted
+[ ] cookies redacted
+[ ] OAuth query redacted
+[ ] DB URL redacted
+[ ] signed URL redacted
+[ ] push token redacted
+[ ] private content minimized
+
+OBSERVABILITY
+[ ] current baseline
+[ ] no vendor invented
+[ ] deployment can diagnose startup/dependency failures
+
+NATIVE
+[ ] production API URL
+[ ] HTTPS
+[ ] no dev server URL
+[ ] no broad ATS
+[ ] no global cleartext
+[ ] Universal Links actual/N/A
+[ ] App Links actual/N/A
+[ ] Auth callback actual
+[ ] Push config actual/N/A
+
+IOS
+[ ] release network security
+[ ] associated domains actual/N/A
+[ ] no broad ATS
+[ ] production signing only inventoried
+[ ] no key committed
+
+ANDROID
+[ ] release network security
+[ ] intent filters actual/N/A
+[ ] assetlinks fingerprint actual/deferred
+[ ] cleartext release off
+[ ] signing only inventoried
+[ ] no keystore committed
+
+SMOKE
+[ ] Web actual/deferred
+[ ] API actual/deferred
+[ ] auth actual/deferred
+[ ] database actual/deferred
+[ ] storage actual/deferred
+[ ] realtime actual/N/A/deferred
+[ ] Push actual/N/A/deferred
+[ ] no fabricated production success
+
+AUTHORIZATION
+[ ] Student own
+[ ] Student peer blocked
+[ ] Teacher managed
+[ ] cross-Offering blocked
+[ ] Tenant Admin own
+[ ] cross-Tenant blocked
+[ ] Platform Admin operational-only academic boundary
+
+RLS
+[ ] representative
+[ ] runtime role
+[ ] transaction context
+
+PHASE-12 P5
+[ ] realtime/notifications/push preserved
+
+PHASE-12 P4
+[ ] auth preserved
+
+PHASE-12 P3
+[ ] storage preserved
+
+PHASE-12 P2
+[ ] DB/RLS preserved
+
+PHASE-11
+[ ] Native regression
+
+PHASE-10
+[ ] localization
+[ ] RTL
+[ ] accessibility
+[ ] responsive
+
+PHASE-9
+[ ] Reports/Exports
+
+LOCAL DEVELOPMENT
+[ ] no production credentials needed
+[ ] local DB
+[ ] local storage
+[ ] local auth
+[ ] optional providers local/fake
+[ ] no regression
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web production PASS
+[ ] API PASS
+[ ] shared PASS/N/A
+
+DB
+[ ] db:check PASS
+[ ] db:generate CLEAN
+[ ] unexpected migration 0
+
+OPENAPI
+[ ] PASS
+
+CAPACITOR
+[ ] sync actual/N/A
+[ ] production public config
+[ ] no secret
+
+IOS BUILD
+[ ] actual/env-limited
+
+ANDROID BUILD
+[ ] actual/env-limited
+
+TESTS
+[ ] production config
+[ ] proxy
+[ ] CORS
+[ ] CSP
+[ ] cookies
+[ ] health
+[ ] shutdown
+[ ] migration runner
+[ ] SPA
+[ ] PWA
+[ ] `.well-known`
+[ ] Native release config
+[ ] secret scan
+[ ] authorization
+[ ] actual counts only
+
+REPEATABILITY
+[ ] env x2
+[ ] fail-closed x2
+[ ] CORS x2
+[ ] CSP x2
+[ ] cookies x2
+[ ] health x2
+[ ] graceful shutdown x2
+[ ] migration runner x2
+[ ] builds x2
+[ ] authorization x2
+[ ] secret scan x2
+[ ] local dev x2
+[ ] flaky required tests 0
+
+OUT OF SCOPE
+[ ] no store release
+[ ] no App Store submission
+[ ] no Play submission
+[ ] no unrequested vendor
+[ ] no unrelated infrastructure
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET DEPLOYMENT ARCHITECTURE
+================================================================
+
+                 USERS
+                   │
+                   ▼
+                 HTTPS
+                   │
+        ┌──────────┴──────────┐
+        ▼                     ▼
+   WEB / PWA HOST          API HOST
+        │                     │
+        │                     ├── FASTIFY
+        │                     ├── AUTH
+        │                     ├── RBAC
+        │                     ├── RESOURCE POLICY
+        │                     ├── DOMAIN LOGIC
+        │                     └── HEALTH / LOGGING
+        │                              │
+        │                  ┌───────────┼─────────────┐
+        │                  ▼           ▼             ▼
+        │              POSTGRES     STORAGE        AUTH
+        │                  │           │             │
+        │                  ▼           ▼             ▼
+        │                RLS        PRIVATE       PROVIDER
+        │
+        └── STATIC ASSETS / PWA
+
+
+REALTIME:
+semantic invalidation only if source-backed.
+
+PUSH:
+delivery channel only if source-backed.
+
+
+================================================================
+DEPLOYMENT PIPELINE TARGET
+================================================================
+
+SOURCE
+  │
+  ▼
+INSTALL / VERIFY
+  │
+  ▼
+TYPECHECK / LINT / TEST / BUILD
+  │
+  ▼
+PRODUCTION CONFIG VALIDATION
+  │
+  ▼
+CONTROLLED MIGRATION STEP
+  │
+  ▼
+API DEPLOY
+  │
+  ▼
+READINESS / SMOKE
+  │
+  ▼
+WEB DEPLOY
+  │
+  ▼
+WEB / AUTH / FILE / REPORT SMOKE
+  │
+  ▼
+EXTERNAL DOMAIN / TLS VALIDATION
+  │
+  ▼
+PRODUCTION READY
+
+
+No migration race.
+
+
+================================================================
+PROXY / COOKIE TARGET
+================================================================
+
+CLIENT
+  │
+  ▼
+HTTPS PROXY / LOAD BALANCER
+  │
+  ▼
+TRUSTED FORWARDED PROTO/IP ONLY
+  │
+  ▼
+FASTIFY
+  │
+  ├── Secure cookie
+  ├── HttpOnly
+  ├── exact SameSite
+  ├── CSRF
+  └── exact CORS
+
+
+================================================================
+HEALTH TARGET
+================================================================
+
+/live
+  │
+  └── process alive
+
+
+/ready
+  │
+  ├── critical DB readiness
+  ├── mandatory dependency readiness
+  └── NO SECRET DETAILS
+
+
+Optional provider outage does not automatically mean process dead.
+
+
+================================================================
+WELL-KNOWN TARGET
+================================================================
+
+https://<actual-domain>/.well-known/apple-app-site-association
+
+https://<actual-domain>/.well-known/assetlinks.json
+
+
+These MUST return the actual association document.
+
+Never:
+SPA index.html.
+
+
+================================================================
+NATIVE RELEASE TARGET
+================================================================
+
+IOS / ANDROID RELEASE
+        │
+        ▼
+BUNDLED REACT APP
+        │
+        ▼
+HTTPS PRODUCTION API
+        │
+        ▼
+FASTIFY
+
+
+No localhost.
+
+No dev preview server.
+
+No broad cleartext.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Production Deployment report.
+
+Return only a concise terminal summary using ACTUAL repository/source/environment values.
+
+Do NOT fabricate:
+
+- hosting provider
+- production domains
+- DNS
+- TLS
+- Supabase project
+- provider connectivity
+- callback registration
+- AASA verification
+- assetlinks fingerprint
+- Push delivery
+- test counts
+- deployment success
+- PASS values
+
+
+FIRST LINE MUST BE:
+
+PHASE 12 — PROMPT 6: COMPLETE
+
+or
+
+PHASE 12 — PROMPT 6: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 12 — PROMPT 6: COMPLETE
+or
+PHASE 12 — PROMPT 6: NOT COMPLETE
+
+
+Production Deployment:
+<PASS / NOT COMPLETE>
+
+
+Prompt-5 Prerequisite:
+<READY / NOT READY>
+
+
+Master Architecture Deployment Reconciliation:
+<PASS / FAIL>
+
+
+Final Production Topology:
+<actual concise topology>
+
+
+Web Host:
+<actual / NOT YET SELECTED / DEFERRED-EXTERNAL>
+
+API Host:
+<actual / NOT YET SELECTED / DEFERRED-EXTERNAL>
+
+
+Production Web Origin:
+<actual / DEFERRED>
+
+Production API Origin:
+<actual / DEFERRED>
+
+
+Actual Deployment Performed:
+<YES / NO / PARTIAL>
+
+
+Deployment Classification:
+<LIVE VERIFIED / REPOSITORY-READY + DEFERRED-EXTERNAL / NOT COMPLETE>
+
+
+Production Environment Contract:
+<PASS / FAIL>
+
+
+Development:
+<PASS>
+
+Test:
+<PASS>
+
+Staging:
+<actual / N/A>
+
+Production:
+<PASS / FAIL>
+
+
+Production Missing Required Config:
+<FAIL-CLOSED / FAIL>
+
+
+Client-Public Config:
+<actual variable names/categories>
+
+Server-Only Secrets:
+<actual variable names/categories>
+
+
+Secrets In Web Bundle:
+0
+
+Secrets In Native Bundle:
+0
+
+Secrets In Logs:
+0
+
+Secrets In Deployment Files:
+0
+
+
+Secret Store:
+<actual provider / DEFERRED-EXTERNAL / N/A>
+
+
+Database Production Wiring:
+<PASS / FAIL>
+
+Runtime Connection:
+<configured / DEFERRED>
+
+Migration Connection:
+<configured / DEFERRED>
+
+Runtime Uses Migration Credentials:
+NO
+
+Migration One-Shot:
+<PASS / FAIL>
+
+Migration Race:
+0
+
+
+Storage Production Wiring:
+<PASS / FAIL>
+
+Production Local-Filesystem Fallback:
+NO
+
+
+Auth Production Wiring:
+<PASS / FAIL>
+
+Production Local-Auth Fallback:
+NO
+
+
+Realtime Production Wiring:
+<PASS / N/A / FAIL>
+
+
+Push Production Wiring:
+<PASS / N/A / DEFERRED-EXTERNAL / FAIL>
+
+
+Domains:
+<actual conceptual + configured roles>
+
+
+DNS:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+DNS Propagation Verified:
+<YES / NO / N/A>
+
+
+TLS:
+<PASS / DEFERRED-EXTERNAL / FAIL>
+
+Actual Certificate Verified:
+<YES / NO / N/A>
+
+Production HTTP Fallback:
+0
+
+
+HSTS:
+<actual / N/A>
+
+Preload:
+NO unless actually source-backed and intentionally enabled
+
+
+Trusted Proxy:
+<PASS / N/A / FAIL>
+
+Actual Proxy Strategy:
+<actual>
+
+Spoofed Forwarded IP Trusted:
+NO
+
+Spoofed Forwarded Proto Trusted:
+NO
+
+
+CORS:
+<PASS / FAIL>
+
+Production Allowed Web Origins:
+<actual configured categories>
+
+Native Origins:
+<actual / N/A>
+
+Wildcard Credentialed CORS:
+0
+
+Production Localhost Origin:
+<0 / exact justified exception>
+
+Attacker Suffix Origin:
+BLOCKED
+
+
+CSRF:
+<PASS / FAIL>
+
+
+Cookies:
+<PASS / FAIL>
+
+Secure:
+<YES / FAIL>
+
+HttpOnly:
+<YES / FAIL>
+
+SameSite:
+<actual>
+
+Domain:
+<actual>
+
+Path:
+<actual>
+
+Proxy-Aware Secure Cookie:
+<PASS / N/A / FAIL>
+
+
+CSP:
+<PASS / FAIL>
+
+Broad Wildcard:
+0
+
+unsafe-eval:
+<0 / exact justified>
+
+unsafe-inline:
+<actual justified / 0>
+
+connect-src:
+<actual categories>
+
+Storage Host:
+<actual / N/A>
+
+Realtime Host:
+<actual / N/A>
+
+
+Security Headers:
+<PASS / FAIL>
+
+
+Private API Public Cache:
+0
+
+
+PWA:
+<PASS / N/A / FAIL>
+
+Service Worker:
+<PASS / N/A>
+
+Private API Cached:
+NO
+
+Auth Endpoints Cached:
+NO
+
+Hashed Asset Cache:
+<PASS>
+
+HTML Update Strategy:
+<PASS>
+
+
+SPA Fallback:
+<PASS / FAIL>
+
+Nested Route:
+<PASS / FAIL>
+
+API Route Returned As SPA:
+NO
+
+
+AASA:
+<PASS / N/A / DEFERRED-EXTERNAL / FAIL>
+
+App-Side Associated Domains:
+<PASS / N/A>
+
+Hosted File:
+<PASS / DEFERRED-EXTERNAL / N/A>
+
+Actual Team ID:
+<configured from real source / NOT AVAILABLE>
+
+Actual Bundle ID:
+<actual>
+
+Fabricated Team ID:
+NO
+
+SPA Fallback At AASA Path:
+NO
+
+
+Android assetlinks:
+<PASS / N/A / DEFERRED-EXTERNAL / FAIL>
+
+App-Side App Links:
+<PASS / N/A>
+
+Hosted File:
+<PASS / DEFERRED-EXTERNAL / N/A>
+
+Package:
+<actual>
+
+Production Signing Fingerprint:
+<actual / NOT AVAILABLE>
+
+Debug Fingerprint Used As Production:
+NO
+
+Fabricated Fingerprint:
+NO
+
+SPA Fallback At assetlinks Path:
+NO
+
+
+OAuth Production Callbacks:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Google:
+<actual / DEFERRED / N/A>
+
+Apple:
+<actual / DEFERRED / N/A>
+
+Callback Derived From Untrusted Host:
+NO
+
+
+Password Reset Redirect:
+<PASS / N/A / FAIL>
+
+Email Verification Redirect:
+<PASS / N/A / FAIL>
+
+External/Open Redirect:
+BLOCKED
+
+
+Liveness:
+<PASS / FAIL>
+
+Readiness:
+<PASS / FAIL>
+
+Public Health Secret Leakage:
+0
+
+Public Health Stack Trace:
+0
+
+
+Database Down Readiness:
+<FAILS READY AS EXPECTED / actual>
+
+
+Storage Criticality:
+<actual>
+
+Auth Provider Criticality:
+<actual>
+
+Realtime Criticality:
+<actual / N/A>
+
+Push Criticality:
+<actual / N/A>
+
+
+Graceful Shutdown:
+<PASS / FAIL>
+
+SIGTERM:
+<PASS / FAIL>
+
+SIGINT:
+<PASS / FAIL>
+
+HTTP Drain:
+<PASS / FAIL>
+
+DB Pool Close:
+<PASS / FAIL>
+
+Realtime Close:
+<PASS / N/A / FAIL>
+
+Double Shutdown:
+<SAFE / FAIL>
+
+Shutdown Timeout:
+<actual>
+
+
+Logging:
+<PASS / FAIL>
+
+Structured:
+<actual>
+
+Production Level:
+<actual>
+
+Request IDs:
+<actual / N/A>
+
+Authorization Header Logs:
+0
+
+Cookie Logs:
+0
+
+OAuth Code Logs:
+0
+
+PKCE Logs:
+0
+
+DB URL Logs:
+0
+
+Signed URL Logs:
+0
+
+Push Token Logs:
+0
+
+
+Observability:
+<actual>
+
+External Vendor Added:
+<NO / exact source-backed>
+
+
+Debug/Test Production Routes:
+0
+
+Production Test Login:
+DISABLED
+
+Production Unsafe Seed/Reset Endpoint:
+0
+
+
+Migration Deployment:
+<PASS / FAIL>
+
+Controlled Migration Command:
+<actual>
+
+API Auto-Migrate Every Replica:
+<NO / actual>
+
+Multi-Instance Migration Race:
+0
+
+
+Deployment Order:
+<actual concise order>
+
+
+Rollback:
+<PASS / FAIL>
+
+Web Rollback:
+<actual>
+
+API Rollback:
+<actual>
+
+Automatic Destructive DB Rollback:
+NO
+
+DB Forward-Fix Principle:
+<PASS>
+
+
+Production Web Build:
+<PASS / FAIL>
+
+Production API Build:
+<PASS / FAIL>
+
+
+Native Production Config:
+<PASS / FAIL>
+
+Production API URL:
+<actual / DEFERRED>
+
+Dev URL In Release:
+0
+
+HTTP API In Release:
+0
+
+
+iOS Release Network Security:
+<PASS / N/A / FAIL>
+
+Broad ATS Exception:
+0
+
+
+Android Release Network Security:
+<PASS / N/A / FAIL>
+
+Global Cleartext:
+0
+
+
+Capacitor Sync:
+<PASS / N/A / FAIL>
+
+iOS Build:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+Android Build:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Production Smoke Tests:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Web Smoke:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+API Smoke:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Auth Smoke:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Database Smoke:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Storage Smoke:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Realtime Smoke:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Push Smoke:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+RLS:
+<PASS / FAIL>
+
+
+Prompt-5 Regression:
+<PASS / FAIL>
+
+Prompt-4 Regression:
+<PASS / FAIL>
+
+Prompt-3 Regression:
+<PASS / FAIL>
+
+Prompt-2 Regression:
+<PASS / FAIL>
+
+Phase-11 Regression:
+<PASS / FAIL>
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+
+OpenAPI:
+<PASS / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+New Migration:
+<actual / NONE>
+
+Unexpected Migration:
+0
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+New Observability Vendor:
+NO unless source-backed
+
+Redis:
+NONE unless source-backed
+
+Queue:
+NONE unless source-backed
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Deployment-Focused Tests:
+<actual commands + actual counts/results>
+
+
+Full Regression:
+<actual commands + actual counts/results>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Production Env Validation:
+<PASS x2 / FAIL>
+
+Fail-Closed Config:
+<PASS x2 / FAIL>
+
+Secret Scan:
+<PASS x2 / FAIL>
+
+Trusted CORS:
+<PASS x2 / FAIL>
+
+Attacker CORS:
+<BLOCKED x2 / FAIL>
+
+Forwarded Header Spoof:
+<BLOCKED x2 / N/A / FAIL>
+
+Secure Cookie:
+<PASS x2 / FAIL>
+
+CSRF:
+<PASS x2 / FAIL>
+
+CSP:
+<PASS x2 / FAIL>
+
+SPA Nested Route:
+<PASS x2 / FAIL>
+
+Well-Known Route:
+<PASS x2 / N/A / FAIL>
+
+Liveness:
+<PASS x2 / FAIL>
+
+Readiness:
+<PASS x2 / FAIL>
+
+DB-Down Readiness:
+<PASS x2 / FAIL>
+
+Graceful Shutdown:
+<PASS x2 / FAIL>
+
+Migration Runner:
+<PASS x2 / FAIL>
+
+Web Production Build:
+<PASS x2 / FAIL>
+
+API Start After Migration:
+<PASS x2 / FAIL>
+
+Native Release Config:
+<PASS x2 / FAIL>
+
+Student Peer:
+<BLOCKED x2 / FAIL>
+
+Teacher Cross-Offering:
+<BLOCKED x2 / FAIL>
+
+Cross-Tenant:
+<BLOCKED x2 / FAIL>
+
+Platform Admin Academic:
+<BLOCKED x2 / FAIL>
+
+Prompt 2–5 Representative Regression:
+<PASS x2 / FAIL>
+
+Local Development:
+<PASS x2 / FAIL>
+
+Flaky Required Tests:
+<actual>
+
+
+Real Web Deployment:
+<actual / DEFERRED-EXTERNAL>
+
+Real API Deployment:
+<actual / DEFERRED-EXTERNAL>
+
+Real DNS:
+<actual / DEFERRED-EXTERNAL>
+
+Real TLS:
+<actual / DEFERRED-EXTERNAL>
+
+Real OAuth Callback Registration:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Real AASA Hosting:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Real assetlinks Hosting:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Real Push Provider:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+
+Known Hosting Blockers:
+<0 OR exact>
+
+Known Domain/DNS/TLS Blockers:
+<0 OR exact>
+
+Known CORS/Cookie/CSP Blockers:
+<0 OR exact>
+
+Known Secret/Config Blockers:
+<0 OR exact>
+
+Known Migration/Deployment Blockers:
+<0 OR exact>
+
+Known Health/Shutdown Blockers:
+<0 OR exact>
+
+Known Native Release Config Blockers:
+<0 OR exact>
+
+Known Authorization Blockers:
+<0 OR exact>
+
+Known External Dependencies:
+<actual / NONE>
+
+
+Store Submission:
+NONE
+
+App Store Release:
+NONE
+
+Play Store Release:
+NONE
+
+Production Signing Material Committed:
+NONE
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-12 Prompt-6 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-6 gates pass:
+
+READY FOR PHASE 12 PROMPT 7
+
+Otherwise:
+
+NOT READY FOR PHASE 12 PROMPT 7
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 12 — PROMPT 7/~8
+
+PRODUCTION SECURITY
++
+OPERATIONS HARDENING
++
+BACKUP / RESTORE
++
+DISASTER RECOVERY
++
+ROLLBACK
++
+SECRET ROTATION
++
+INCIDENT RESPONSE
++
+RATE LIMITING
++
+ABUSE CONTROLS
++
+LOAD TESTING
++
+PERFORMANCE
++
+DATABASE PRESSURE
++
+POOL EXHAUSTION
++
+FILE LOAD
++
+REPORT/EXPORT LOAD
++
+REALTIME CONNECTION LOAD
++
+PUSH DELIVERY LOAD ONLY IF SOURCE-BACKED
++
+FAILURE INJECTION
++
+PROVIDER OUTAGES
++
+NETWORK FAILURES
++
+RESTARTS
++
+MULTI-INSTANCE
++
+LOGGING / ALERTING
++
+COST BOUNDARIES
++
+RETENTION
++
+CLEANUP
++
+RUNBOOKS
++
+RTO / RPO
++
+OPERATIONAL READINESS
++
+DEFERRED HARDENING CLOSURE
+
+
+Prompt 7 will harden the now deployment-ready production system against operational failure, abuse, load, provider outages, secret compromise, backup/restore failure, and multi-instance production behavior before the final Phase-12 closure.
+
+Do not begin Phase 12 Prompt 7 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

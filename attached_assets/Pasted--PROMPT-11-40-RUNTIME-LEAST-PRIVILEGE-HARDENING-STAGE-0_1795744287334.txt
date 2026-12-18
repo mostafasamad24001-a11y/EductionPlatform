@@ -1,0 +1,921 @@
+# PROMPT 11/40 — RUNTIME LEAST-PRIVILEGE HARDENING
+
+## STAGE 03/10 — DATABASE ROLES & LEAST PRIVILEGE
+
+You are continuing the approved 40-prompt, 10-stage Database Completion Master Plan for the existing Education Platform.
+
+This is a controlled continuation of the existing repository and database architecture.
+
+Execute Prompt 11 only.
+
+Do not redesign the database, application architecture, authentication system, authorization model, or existing business workflows.
+
+---
+
+## 1. MANDATORY PREVIOUS PROMPT VERIFICATION
+
+Before modifying anything, read and verify the completion evidence for Prompt 10.
+
+Inspect:
+
+- `docs/database-completion/stage-03/prompt-10-report.md`
+- `docs/database-completion/stage-03/database-role-architecture.md`
+- `docs/database-completion/stage-03/database-role-matrix.md`
+- `docs/database-completion/stage-03/local-role-provisioning-runbook.md`
+- `docs/database-completion/stage-02/stage-02-completion-report.md`
+
+Also inspect the actual implementation, tests, configuration contracts, provisioning mechanisms, and Prompt 11 handoff created during Prompt 10.
+
+Use equivalent repository paths if the previous prompt documented a different location.
+
+Confirm that:
+
+- Prompt 10 was completed within its verified local scope.
+- The database role architecture has been established.
+- Local role provisioning has been verified.
+- Role membership boundaries have been verified.
+- Migration compatibility remains intact.
+- No unresolved architectural blocker prevents runtime least-privilege hardening.
+- Previous migration safety guarantees remain intact.
+- Production verification has not been falsely approved.
+
+If Prompt 10 is incomplete, missing mandatory evidence, or contains a blocking issue, stop before implementation.
+
+Report the exact blocker.
+
+Do not silently repair or complete Prompt 10 under Prompt 11.
+
+Use the actual Prompt 10 results as the current baseline rather than assuming its test count, role names, implementation details, or Git state.
+
+---
+
+## 2. PRIMARY OBJECTIVE
+
+Implement and locally verify a genuinely restricted PostgreSQL application runtime identity.
+
+The runtime identity must have only the database permissions necessary for legitimate application operations.
+
+The completed implementation must establish a meaningful separation between:
+
+- Database ownership.
+- Application object ownership.
+- Migration execution.
+- Normal application runtime operations.
+- Background and scheduled jobs.
+- Operational administration.
+- Read-only verification.
+
+The runtime identity must not depend on administrative privileges, object ownership, unrestricted role membership, or implicit privileged connection fallbacks.
+
+The final locally verified application must operate using its restricted runtime identity.
+
+Do not consider this prompt complete merely because a restricted role exists in PostgreSQL while the actual application continues to use an administrative connection.
+
+---
+
+## 3. STRICT EXECUTION BOUNDARIES
+
+The following restrictions are mandatory:
+
+- Work only within the existing repository.
+- Preserve all previous implementation changes.
+- Preserve the approved Prompt 10 database role architecture.
+- Use only explicitly verified isolated disposable PostgreSQL environments.
+- Do not connect to production, staging, protected, shared, or unidentified databases.
+- Do not connect to the historical database affected by the unresolved migration fingerprint.
+- Do not request a real Supabase URL.
+- Do not request production credentials.
+- Do not modify Supabase cloud configuration.
+- Do not modify provider-managed roles.
+- Do not modify historical migration SQL files.
+- Do not rewrite migration history, checksums, fingerprints, or snapshots.
+- Do not modify preserved Prompt 08 synthetic historical databases.
+- Do not bypass existing migration safety restrictions.
+- Do not introduce hardcoded secrets.
+- Do not expose credentials in logs or reports.
+- Do not change application-level business permissions to compensate for database permission failures.
+- Do not weaken existing authorization or data isolation controls.
+- Do not introduce unrelated schema changes.
+- Do not disable Row-Level Security to make an operation succeed.
+- Do not perform unrelated frontend, API, or business logic refactoring.
+- Do not automatically provision roles during application startup.
+- Do not introduce automatic privileged connection fallback.
+- Do not perform Git staging, commit, push, reset, checkout, clean, stash, or rebase operations.
+
+Read-only Git inspection is permitted.
+
+Remember that PostgreSQL role modifications affect the entire cluster.
+
+Localhost connectivity or a disposable database name alone does not establish sufficient isolation.
+
+All cluster-level changes must occur within an isolated disposable PostgreSQL cluster or an equivalently verified isolated environment.
+
+Stop any operation whose safety cannot be established.
+
+---
+
+## 4. STEP A — BASELINE RUNTIME ACCESS AUDIT
+
+Inspect the actual database access paths used by the Education Platform.
+
+Identify all applicable:
+
+- Database clients and connection pools.
+- ORM and query-builder operations.
+- Raw SQL queries.
+- API handlers.
+- Authentication and account management operations.
+- Student-facing operations.
+- Instructor-facing operations.
+- Administrative application operations.
+- Education and content management operations.
+- Background workers.
+- Scheduled jobs.
+- Transactional operations.
+- Database functions.
+- Views and materialized views.
+- Sequence and identity-column usage.
+- Health and readiness checks.
+- Database maintenance utilities.
+- Migration execution paths.
+
+The above categories are inspection targets, not instructions to invent features absent from the repository.
+
+For every actual database access path, determine:
+
+1. The responsible component.
+2. The database identity used.
+3. The database objects accessed.
+4. The required operation types.
+5. Existing authorization boundaries.
+6. Whether administrative permissions are currently required.
+7. Whether object ownership is currently assumed.
+8. Whether privileged access is necessary or accidental.
+9. Whether a separate migration or maintenance identity should be used.
+10. The relevant file paths and supporting implementation evidence.
+
+Build the inventory using repository inspection, static analysis, existing tests, PostgreSQL catalog inspection, and controlled local execution.
+
+Do not grant permissions based solely on guessed ORM behavior.
+
+---
+
+## 5. STEP B — BUILD THE RUNTIME PRIVILEGE MATRIX
+
+Create a precise object-level privilege matrix for every relevant database identity.
+
+For each application database object, evaluate the actual requirement for:
+
+### Database-level privileges
+
+- CONNECT.
+- CREATE.
+- TEMPORARY.
+
+### Schema-level privileges
+
+- USAGE.
+- CREATE.
+
+### Table and view privileges
+
+- SELECT.
+- INSERT.
+- UPDATE.
+- DELETE.
+- TRUNCATE.
+- REFERENCES.
+- TRIGGER.
+- Other version-specific privileges, where applicable.
+
+### Sequence privileges
+
+- USAGE.
+- SELECT.
+- UPDATE.
+
+### Function and procedure privileges
+
+- EXECUTE.
+
+### Additional privileges
+
+Evaluate any other privilege category actually used by the repository.
+
+Determine separately:
+
+- Required direct grants.
+- Required inherited privileges.
+- Existing unnecessary grants.
+- Ownership-derived privileges.
+- Existing PUBLIC-derived privileges.
+- Existing default privileges.
+- Provider-managed privileges.
+- Privileges reserved exclusively for migrations or maintenance.
+
+Every granted permission must have an evidence-based justification.
+
+Do not use blanket GRANT ALL statements.
+
+Do not automatically grant unrestricted access to every table in a schema.
+
+Do not grant modification privileges to read-only objects.
+
+Do not grant sequence UPDATE when USAGE is sufficient.
+
+Do not introduce unnecessary WITH GRANT OPTION privileges.
+
+Where broad privileges are justified by the architecture, document the exact operational reason and security tradeoff.
+
+Distinguish privileges necessary for application-level administrative workflows from privileges necessary for database administration.
+
+An application administrator does not automatically require a privileged PostgreSQL identity.
+
+---
+
+## 6. STEP C — HARDEN RUNTIME ROLE ATTRIBUTES
+
+Using the database role architecture established in Prompt 10, verify and enforce appropriate runtime role attributes.
+
+The normal runtime identity must not possess:
+
+- SUPERUSER.
+- CREATEDB.
+- CREATEROLE.
+- REPLICATION.
+- BYPASSRLS.
+- Unnecessary ownership privileges.
+- Unnecessary role administration capabilities.
+- Unnecessary grant delegation capabilities.
+- Membership in privileged database ownership roles.
+- Membership in privileged migration roles.
+- Membership in unnecessary predefined PostgreSQL administrative roles.
+
+Evaluate direct and indirect role memberships.
+
+Account for PostgreSQL version-specific role membership, inheritance, SET ROLE, and ADMIN OPTION semantics.
+
+Verify effective privileges rather than checking role attributes in isolation.
+
+The runtime identity must not be able to obtain administrative privileges indirectly through role assumption or inherited role membership.
+
+Do not modify provider-managed role definitions.
+
+If an existing role conflicts with the approved role architecture, fail safely instead of silently replacing, deleting, or escalating that role.
+
+---
+
+## 7. STEP D — IMPLEMENT EXPLICIT RUNTIME OBJECT GRANTS
+
+Implement the minimum required object-level runtime privileges identified in the privilege matrix.
+
+Use the safe provisioning architecture established during Prompt 10.
+
+The implementation must be:
+
+- Deterministic.
+- Explicit.
+- Reviewable.
+- Repeatable.
+- Compatible with existing migrations.
+- Protected against unsafe targets.
+- Compatible with the existing repository conventions.
+- Free from embedded credentials.
+- Restricted to authorized application-owned objects.
+
+Remove unnecessary direct runtime grants and unnecessary application-owned role memberships within the authorized scope.
+
+Preserve legitimate application functionality.
+
+Ensure that:
+
+- The runtime identity does not own application database objects.
+- The runtime identity cannot perform migration-only operations.
+- The runtime identity cannot modify the migration ledger.
+- The runtime identity cannot create or modify application schemas unless an explicitly approved architectural requirement exists.
+- The runtime identity cannot grant its permissions to unrelated identities.
+- The runtime identity cannot acquire privileged ownership through role membership.
+- The runtime identity has access only to database objects required by actual application operations.
+
+Do not add a new schema migration unless technically necessary and consistent with the established migration safety contract.
+
+If a new migration is necessary, create a new forward-only migration using repository conventions.
+
+Never modify one of the existing 47 historical migrations.
+
+---
+
+## 8. STEP E — SEPARATE RUNTIME AND MIGRATION CONNECTION IDENTITIES
+
+Inspect the connection configuration implemented during Prompt 10.
+
+Activate the verified restricted runtime identity for controlled local application execution.
+
+Maintain explicit separation between:
+
+- Runtime database connection configuration.
+- Migration database connection configuration.
+- Local provisioning configuration.
+- Worker connection configuration, where a separate identity is justified.
+- Maintenance and operational configuration.
+
+Use the environment variable names and configuration conventions established by the actual repository.
+
+Do not invent duplicate configuration systems.
+
+Requirements:
+
+1. Normal application startup must use the intended runtime connection identity.
+2. Migration execution must use its designated migration identity.
+3. Restricted runtime connection failures must fail clearly and safely.
+4. Runtime connection failure must never trigger an administrative credential fallback.
+5. Missing configuration must produce clear, sanitized errors.
+6. Credentials must remain server-side.
+7. Connection errors must not reveal secrets.
+8. Existing deployment compatibility must be evaluated and documented.
+9. Local strict-runtime verification must not depend on privileged credentials.
+10. No new production identity may be automatically activated.
+
+Remove insecure legacy fallback behavior where authorized by the Prompt 10 handoff.
+
+If legacy production compatibility must temporarily remain, isolate and explicitly document that compatibility behavior.
+
+It must not be silently enabled or represented as verified least-privilege enforcement.
+
+Any legacy behavior that prevents a genuinely restricted local runtime must be resolved before marking Prompt 11 complete.
+
+Do not break existing supported deployments merely to simulate completion.
+
+If safe separation is impossible without user-controlled production configuration, report the exact dependency and preserve existing production behavior without accessing production.
+
+---
+
+## 9. STEP F — BACKGROUND WORKERS AND ADMINISTRATIVE OPERATIONS
+
+Inspect all actual workers, scheduled jobs, maintenance utilities, and administrative application operations.
+
+Determine whether they should:
+
+- Use the existing restricted runtime identity.
+- Use a separately restricted worker identity established by Prompt 10.
+- Use an explicitly designated migration or maintenance identity for controlled operational tasks.
+
+Do not create additional roles without an evidence-based need.
+
+Verify that background execution does not depend on unrestricted database permissions.
+
+In particular, distinguish:
+
+- Ordinary application data processing.
+- Scheduled data updates.
+- Transactional background work.
+- Operational database maintenance.
+- Database schema modification.
+
+Do not allow a normal worker process to obtain migration or ownership privileges simply because a particular operation previously used an administrative connection.
+
+If a worker requires an additional privilege, justify it and grant the minimum required capability.
+
+Preserve existing scheduling, processing, transaction, and failure-handling behavior.
+
+---
+
+## 10. STEP G — NEW OBJECT AND FUTURE MIGRATION COMPATIBILITY
+
+Determine how newly created database objects receive their runtime permissions.
+
+Inspect:
+
+- Existing default privilege configuration.
+- Migration execution identities.
+- Object ownership conventions.
+- Future migration creation guidelines.
+- Existing role provisioning lifecycle.
+- Runtime grant reconciliation mechanisms.
+
+Establish a safe, explicit mechanism ensuring that future migrations do not silently introduce excessive runtime privileges or unexpectedly break legitimate application access.
+
+Requirements:
+
+- Newly created objects must not automatically become accessible to runtime without an approved policy.
+- Required privileges must be established intentionally.
+- Existing object ownership boundaries must remain intact.
+- Migration and runtime separation must survive new object creation.
+- Existing migrations must remain repeatable and compatible.
+- Grant configuration must not depend on accidental ownership or administrative privileges.
+
+Inspect default privileges and document relevant findings.
+
+Do not prematurely execute the broader PUBLIC grant remediation or privileged function hardening reserved for Prompt 12.
+
+Where existing PUBLIC or default privilege behavior prevents a reliable runtime restriction, record the exact effective privilege and its source.
+
+Do not claim that a forbidden operation is blocked when inherited or PUBLIC privileges still permit it.
+
+---
+
+## 11. STEP H — POSITIVE RUNTIME VERIFICATION
+
+Use real PostgreSQL connections authenticated as the restricted runtime identity.
+
+Do not substitute administrative connections with mocked permissions.
+
+A SET ROLE test may supplement verification but must not be the only proof that the actual application uses restricted credentials.
+
+Perform controlled verification of every material application database access category identified in Step A.
+
+Verify applicable:
+
+- Application startup.
+- Health and readiness checks.
+- Authentication-related database operations.
+- User account operations.
+- Education-related application operations.
+- Authorized application administration.
+- Required database reads.
+- Required database inserts.
+- Required database updates.
+- Required database deletes.
+- Transaction commit.
+- Transaction rollback.
+- Required sequence and identity operations.
+- Required database function execution.
+- Required worker operations.
+- Required scheduled jobs.
+- Existing API behavior.
+- Existing application authorization controls.
+- Graceful shutdown.
+
+Use synthetic local test data only.
+
+Do not require external services or production data.
+
+For any workflow that depends on an unavailable external provider, verify the database-related behavior using an existing approved local fixture or mock and clearly state the limitation.
+
+Confirm the actual PostgreSQL session identity using safe metadata queries.
+
+Where supported by the implementation, verify both session_user and current_user.
+
+Record sanitized evidence proving that the application and its relevant background components operate using their intended restricted database identities.
+
+---
+
+## 12. STEP I — NEGATIVE PRIVILEGE VERIFICATION
+
+Implement real PostgreSQL integration tests that attempt prohibited operations using the actual restricted runtime identity.
+
+Test applicable attempts to:
+
+1. Create a database.
+2. Create or alter database roles.
+3. Assume a privileged ownership role.
+4. Assume a migration role.
+5. Obtain prohibited inherited administrative privileges.
+6. Create unauthorized schemas.
+7. Create unauthorized application objects.
+8. Alter application tables.
+9. Drop application tables.
+10. Alter application constraints.
+11. Alter application indexes.
+12. Truncate application tables without authorization.
+13. Modify the migration ledger.
+14. Execute schema migrations using runtime credentials.
+15. Change database object ownership.
+16. Grant database permissions to another identity.
+17. Access explicitly unauthorized application objects.
+18. Modify read-only objects without authorization.
+19. Perform unnecessary sequence administration.
+20. Change protected database functions.
+21. Disable or modify Row-Level Security policies.
+22. Bypass existing database-level security boundaries.
+23. Access objects outside the authorized application scope.
+
+Adapt the test list to the actual supported PostgreSQL version and established role architecture.
+
+Classify genuinely inapplicable checks with explicit justification.
+
+For every negative test:
+
+- Confirm that the target object exists where applicable.
+- Confirm that the attempted operation is syntactically valid.
+- Confirm that the operation would otherwise be possible using the appropriate authorized identity.
+- Verify that the restricted identity is rejected for the expected security reason.
+- Verify the expected SQLSTATE or equivalent structured error where applicable.
+- Verify that no unauthorized persistent change occurred.
+
+Do not count failures caused by missing objects, invalid SQL, incorrect credentials, network problems, or broken fixtures as successful privilege enforcement.
+
+Use isolated disposable fixtures and safe rollback or cleanup mechanisms.
+
+Where an unexpected PUBLIC-derived privilege allows a prohibited operation, record it accurately as a Prompt 12 dependency.
+
+Do not weaken assertions to conceal it.
+
+If the issue compromises an essential runtime security invariant, mark Prompt 11 incomplete or blocked until it is safely addressed through the approved plan.
+
+---
+
+## 13. STEP J — EFFECTIVE PRIVILEGE AND ESCALATION AUDIT
+
+Inspect the effective permissions of the restricted runtime identity using PostgreSQL catalogs and privilege inspection functions.
+
+Evaluate permissions originating from:
+
+- Direct grants.
+- Role memberships.
+- Inherited privileges.
+- Object ownership.
+- PUBLIC grants.
+- Default privileges.
+- Predefined PostgreSQL roles.
+- Executable functions.
+- SECURITY DEFINER functions.
+- Existing schema search_path configuration.
+
+Use applicable PostgreSQL privilege inspection functions and catalog queries.
+
+Do not rely exclusively on textual ACL inspection.
+
+Identify discrepancies between intended privileges and effective privileges.
+
+For each discrepancy, document:
+
+- The affected identity.
+- The affected object.
+- The effective permission.
+- The permission source.
+- The security impact.
+- Whether it belongs to Prompt 11 or Prompt 12.
+- Whether it blocks Prompt 11 completion.
+- The required corrective action.
+
+Do not execute unsafe privilege-escalation tests outside the isolated local environment.
+
+Do not prematurely implement the complete privileged-function hardening reserved for Prompt 12.
+
+---
+
+## 14. STEP K — MIGRATION COMPATIBILITY VERIFICATION
+
+Verify that runtime hardening does not break the database migration lifecycle.
+
+Using a fresh isolated disposable environment, verify:
+
+- Safe role provisioning.
+- Correct migration identity configuration.
+- Successful application of the existing 47 historical migrations.
+- Successful application of any authorized new forward-only migration, if one was genuinely required.
+- Correct resulting object ownership.
+- Correct runtime grants after migration completion.
+- Safe repeated migration execution.
+- Correct migration ledger behavior.
+- Continued rejection of unknown historical migration fingerprints.
+- Continued rejection of invalid migration ordering.
+- Continued safe handling of uncertain migration commit outcomes.
+- Rejection of migration execution under restricted runtime credentials.
+- Successful application startup after migration completion.
+
+Do not modify or overwrite historical migration evidence.
+
+The unresolved historical fingerprint must remain unresolved unless separate verified evidence already establishes its provenance.
+
+The affected historical database must remain blocked from upgrading.
+
+Do not expand this prompt into another historical migration reconstruction exercise.
+
+---
+
+## 15. STEP L — REGRESSION AND QUALITY GATES
+
+Execute all applicable repository-standard validation commands.
+
+At minimum, run:
+
+- Full automated test suite.
+- New runtime privilege tests.
+- Real PostgreSQL integration tests.
+- Existing database role architecture tests.
+- Migration integrity tests.
+- Migration safety tests.
+- Database configuration tests.
+- Authentication and authorization regression tests.
+- Worker regression tests, where applicable.
+- Type checking.
+- Formatting verification.
+- Linting, where configured.
+- Production build.
+- OpenAPI verification.
+- Database verification.
+- Local runtime startup.
+- Local health endpoint.
+- Local readiness endpoint.
+- Graceful shutdown.
+
+Use the actual verified Prompt 10 test count as the baseline.
+
+Report the exact:
+
+- Total tests.
+- Passed tests.
+- Failed tests.
+- Skipped tests.
+- Newly added tests.
+- Integration verification results.
+- Known pre-existing warnings.
+- Newly introduced warnings.
+
+Preserve existing test coverage.
+
+Do not delete, weaken, skip, or suppress tests to obtain a passing report.
+
+Investigate any regression and repair it only within the authorized scope.
+
+Clearly distinguish local verification from production verification.
+
+---
+
+## 16. STEP M — DOCUMENTATION AND VERIFICATION EVIDENCE
+
+Create or update the following Stage 03 documentation.
+
+Use equivalent existing repository-standard paths where justified.
+
+### A. Runtime Least-Privilege Contract
+
+`docs/database-completion/stage-03/runtime-least-privilege-contract.md`
+
+Include:
+
+- Runtime identity responsibilities.
+- Required role attributes.
+- Forbidden role attributes.
+- Required privileges.
+- Forbidden privileges.
+- Ownership boundaries.
+- Membership restrictions.
+- Connection identity requirements.
+- Worker identity requirements.
+- Migration separation.
+- Failure behavior.
+- Security invariants.
+- Known limitations.
+
+### B. Runtime Object Privilege Matrix
+
+`docs/database-completion/stage-03/runtime-object-privilege-matrix.md`
+
+Include:
+
+- Schema.
+- Object name.
+- Object type.
+- Responsible identity.
+- Required permissions.
+- Effective permissions.
+- Permission justification.
+- Permission source.
+- Prohibited permissions.
+- Verification evidence.
+- Remaining dependencies.
+
+### C. Runtime Connection Identity Runbook
+
+`docs/database-completion/stage-03/runtime-connection-identity-runbook.md`
+
+Include:
+
+- Local configuration requirements.
+- Existing environment variable conventions.
+- Role provisioning prerequisites.
+- Restricted application startup procedure.
+- Migration connection separation.
+- Worker connection handling.
+- Identity verification procedures.
+- Failure and recovery procedures.
+- Credential handling requirements.
+- Compatibility limitations.
+- Prohibited environments.
+
+Do not include actual credentials.
+
+Do not provide an unverified production cutover procedure.
+
+### D. Runtime Privilege Verification Evidence
+
+`docs/database-completion/stage-03/runtime-privilege-verification.md`
+
+Include:
+
+- Positive tests.
+- Negative tests.
+- Expected results.
+- Actual results.
+- Effective privilege findings.
+- PostgreSQL integration evidence.
+- Actual connection identity evidence.
+- Migration compatibility evidence.
+- Remaining privilege dependencies.
+
+### E. Prompt 11 Completion Report
+
+`docs/database-completion/stage-03/prompt-11-report.md`
+
+Include the complete implementation and verification report.
+
+Do not alter previous completion reports to conceal unresolved issues.
+
+---
+
+## 17. MANDATORY PROMPT 12 HANDOFF
+
+Prepare a precise handoff for:
+
+PROMPT 12/40 — PUBLIC GRANTS & PRIVILEGED FUNCTIONS
+
+The handoff must identify:
+
+- The verified runtime identity architecture.
+- Direct runtime privileges.
+- Effective inherited runtime privileges.
+- Remaining PUBLIC grants.
+- Database-level PUBLIC privileges.
+- Schema-level PUBLIC privileges.
+- PUBLIC table or view privileges, where present.
+- PUBLIC sequence privileges, where present.
+- PUBLIC function execution privileges.
+- Existing default privilege configuration.
+- Existing SECURITY DEFINER functions.
+- Function ownership.
+- Function execution boundaries.
+- Function search_path configuration.
+- Potential privilege escalation paths.
+- Functions requiring explicit privilege hardening.
+- Provider-managed objects that must remain untouched.
+- Required positive and negative verification scenarios.
+- Any unresolved Prompt 11 dependency or blocker.
+
+Separate confirmed findings from unverified risks.
+
+Do not execute Prompt 12.
+
+Do not perform the final Stage 03 verification reserved for Prompt 13.
+
+Do not begin Stage 04.
+
+---
+
+## 18. MANDATORY COMPLETION REPORT
+
+At the end of this prompt, provide a comprehensive report containing:
+
+1. Executive summary.
+2. Prompt 10 prerequisite verification.
+3. Initial repository and working-tree state.
+4. Database access inventory.
+5. Existing runtime privilege findings.
+6. Target runtime privilege model.
+7. Runtime role attribute changes.
+8. Direct privilege changes.
+9. Effective privilege changes.
+10. Runtime object privilege matrix.
+11. Ownership and membership boundaries.
+12. Connection identity implementation.
+13. Legacy compatibility behavior.
+14. Background worker privilege handling.
+15. Future object and migration compatibility.
+16. Positive runtime verification.
+17. Negative privilege verification.
+18. Effective privilege audit.
+19. Actual application connection identity evidence.
+20. Migration compatibility results.
+21. Full regression and quality gate results.
+22. Exact commands executed and their outcomes.
+23. Files created.
+24. Files modified.
+25. Local database environments used.
+26. Environment isolation evidence.
+27. Temporary resources created and removed.
+28. Security guarantees established.
+29. Remaining PUBLIC and privileged function findings.
+30. Unresolved issues and limitations.
+31. Production verification status.
+32. Final Git and working-tree state.
+33. Prompt 12 readiness decision.
+
+Classify every material result as:
+
+- IMPLEMENTED.
+- LOCALLY VERIFIED.
+- DOCUMENTED.
+- DEFERRED.
+- BLOCKED.
+- NOT VERIFIED.
+- NOT APPLICABLE, with justification.
+
+Do not invent evidence.
+
+Do not claim that an unexecuted test passed.
+
+Do not describe the entire database as secure merely because restricted runtime tests pass.
+
+---
+
+## 19. COMPLETION ACCEPTANCE CRITERIA
+
+Prompt 11 may be marked COMPLETE WITHIN VERIFIED LOCAL SCOPE only if:
+
+- Prompt 10 prerequisites have been verified.
+- The database access inventory is complete for the actual repository.
+- The restricted runtime privilege model is documented.
+- Runtime role attributes satisfy the approved architecture.
+- Excessive direct runtime grants within this prompt's scope have been removed.
+- Unnecessary privileged role memberships have been removed.
+- Required object-level privileges are correctly implemented.
+- Runtime and migration connection identities are separated.
+- The actual application has been locally verified using restricted runtime credentials.
+- No automatic privileged runtime fallback exists in the verified configuration.
+- Required application workflows continue to function.
+- Required worker workflows continue to function, where applicable.
+- Mandatory positive integration tests have passed.
+- Mandatory negative privilege tests have passed.
+- Effective privilege findings have been accurately classified.
+- No essential runtime security invariant remains violated.
+- Migration compatibility has been verified.
+- Existing migration safety guarantees remain intact.
+- Full regression and quality gates have passed.
+- Required documentation is complete.
+- A precise Prompt 12 handoff is available.
+- Protected and production databases remain untouched.
+- Production credentials have not been required.
+- The historical fingerprint exception remains preserved.
+
+A documented but unresolved security issue must not be treated as successfully remediated.
+
+Issues genuinely reserved for Prompt 12 may remain deferred only when they do not invalidate the mandatory security guarantees of Prompt 11.
+
+If any mandatory acceptance criterion fails, do not mark Prompt 11 complete.
+
+---
+
+## 20. REQUIRED FINAL STATUS
+
+If every mandatory local acceptance criterion passes, end the report with:
+
+PROMPT 11/40 — COMPLETE WITHIN VERIFIED LOCAL SCOPE
+
+STAGE 03/10 — DATABASE ROLES & LEAST PRIVILEGE — IN PROGRESS
+
+DATABASE ROLE ARCHITECTURE — ESTABLISHED
+
+RUNTIME ROLE ATTRIBUTES — VERIFIED LOCALLY
+
+RUNTIME OBJECT-LEVEL LEAST PRIVILEGE — VERIFIED WITHIN PROMPT 11 SCOPE
+
+RUNTIME AND MIGRATION CONNECTION SEPARATION — VERIFIED LOCALLY
+
+RESTRICTED APPLICATION RUNTIME — VERIFIED LOCALLY
+
+RUNTIME PRIVILEGE BOUNDARIES — VERIFIED WITHIN PROMPT 11 SCOPE
+
+MIGRATION COMPATIBILITY — VERIFIED LOCALLY
+
+PUBLIC GRANTS & PRIVILEGED FUNCTIONS — PENDING PROMPT 12
+
+FINAL DATABASE PRIVILEGE VERIFICATION — PENDING PROMPT 13
+
+HISTORICAL MIGRATION FINGERPRINT — PROVENANCE UNRESOLVED
+
+AFFECTED HISTORICAL DATABASE UPGRADE — NOT APPROVED
+
+PRODUCTION DATABASE READINESS — NOT APPROVED
+
+PRODUCTION VERIFICATION — 0/19
+
+READY FOR PROMPT 12/40 — PUBLIC GRANTS & PRIVILEGED FUNCTIONS
+
+Otherwise, end with:
+
+PROMPT 11/40 — NOT COMPLETE
+
+List the exact failed acceptance criteria, supporting evidence, unresolved blockers, and required corrective actions.
+
+Do not declare Stage 03 complete.
+
+Do not begin Prompt 12.
+
+Do not begin Prompt 13.
+
+Do not begin Stage 04.
+
+Finally, provide a concise Arabic summary explaining:
+
+- What was implemented.
+- Which privileges were restricted.
+- Whether the actual application successfully operated using restricted credentials.
+- What was verified through real PostgreSQL integration tests.
+- What remains unresolved.
+- Whether Prompt 11 is complete.
+- Whether Prompt 12 is ready.
+- Whether any manual user intervention is required.
+
+Begin by verifying Prompt 10 prerequisites, then execute Prompt 11 only.

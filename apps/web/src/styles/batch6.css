@@ -1,0 +1,71 @@
+/* Batch 6: source-backed student work, assessments, and academic history. */
+.batch6-subfilters {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: .35rem;
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 12%, var(--border-subtle));
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--surface-glass) 94%, white);
+  padding: .28rem;
+  scrollbar-width: none;
+}
+
+.batch6-subfilters::-webkit-scrollbar { display: none; }
+
+.batch6-subfilters button {
+  min-height: 2.45rem;
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: transparent;
+  padding: .45rem .85rem;
+  color: var(--text-secondary);
+  font-size: .74rem;
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+.batch6-subfilters button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--brand-primary), color-mix(in srgb, var(--brand-primary) 80%, #093d35));
+  color: #fff;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--brand-primary) 20%, transparent);
+}
+
+.batch6-subfilters button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand-primary) 28%, transparent);
+  outline-offset: 2px;
+}
+
+.assessment-card-priority {
+  border-inline-start: 3px solid color-mix(in srgb, var(--brand-primary) 74%, #d4a76a);
+}
+
+.assessment-card .work-card-facts > span { flex-wrap: wrap; }
+.assessment-card .work-card-facts time { color: var(--text-primary); font-weight: 650; }
+.grade-offering-period { margin: .24rem 0 0; color: var(--text-secondary); font-size: .68rem; line-height: 1.35; }
+
+.batch6-filter-empty { min-height: 9rem; }
+.batch6-filter-empty button {
+  min-height: 2.55rem;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 22%, var(--border-subtle));
+  border-radius: .8rem;
+  background: color-mix(in srgb, var(--brand-primary) 7%, var(--app-paper));
+  padding: .5rem .8rem;
+  color: var(--brand-primary);
+  font-size: .77rem;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .batch6-subfilters { width: 100%; justify-content: flex-start; border-radius: .9rem; }
+  .batch6-subfilters button { min-height: 2.65rem; padding-inline: .72rem; }
+  .assessment-card-priority { border-inline-start-width: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assessment-card,
+  .batch6-subfilters button { animation: none !important; transition: none !important; }
+}

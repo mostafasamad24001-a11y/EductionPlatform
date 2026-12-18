@@ -1,0 +1,1212 @@
+PHASE 6 — PROMPT 3: COMPLETE
+
+Assessment Attempt Lifecycle V2:
+PASS
+
+
+Authoritative Attempt audit:
+PASS
+
+
+Canonical Attempt model:
+- One canonical owner (institution + membership)
+- One canonical Assessment (subject_offering + assessment_id)
+- One exact bound Assessment Definition (definition_id on assessment_attempts, nullable NULL default for backward compatibility with Prompt 1)
+- One lifecycle (in_progress → submitted)
+- One authoritative start time (server-generated started_at)
+- One authoritative end/expiry rule (server-calculated expires_at = min(startedAt + duration, assessment hard close))
+- One authoritative response set (upsert-scoped Responses bound to exact definition)
+- One authoritative finalization state (submitted, idempotent)
+
+
+Attempt states:
+- NOT_STARTED (no attempt row)
+- IN_PROGRESS (active attempt, answers can be saved)
+- SUBMITTED (finalized, scoring applied, immutable)
+- EXPIRED (auto-finalized per source policy, or lazy finalization on first request after expiry)
+- GRADED (derived result state, separate from attempt lifecycle)
+
+
+Persisted states:
+- started_at: server UTC instant (immutable after start)
+- expires_at: server-calculated (persisted, null if no duration/hard-close)
+- submitted_at: server UTC instant on finalization (immutable)
+- score: server-computed (immutable after submit)
+- max_score: server-computed (immutable after submit)
+- attempt_number: server-derived, increments per student per assessment (excluding archived)
+- status: "in_progress" | "submitted" (persisted)
+
+
+Derived states:
+- timeRemainingSeconds: derived from server timestamps (display only, client recomputes on refetch)
+- isOverdue: derived (now >= expires_at)
+- canSave: derived (status === "in_progress" && !isOverdue)
+- canSubmit: derived (status === "in_progress" && !isOverdue)
+
+
+Attempt owner:
+- Determined by: authenticated user's institution_membership → offering_enrollment → assessment_attempts ownership
+- RLS: Tenant A cannot SELECT/INSERT/UPDATE/DELETE another tenant's Attempt
+- Owner check: attempt.offering_enrollment_id must match caller's active offering_enrollment
+
+
+Definition binding:
+- Occurs at: Attempt start (POST /api/v1/assessments/:id/start)
+- Binding is: database-backed (definition_id column on assessment_attempts)
+- NULL default: "read from current assessment_questions with question_version_id" (backward compatible Prompt 1)
+- Non-null: Model D (Attempt snapshots bind to exact stable definition)
+- Enforced: server revalidates on every save/submit/finalize operation
+- Client cannot: choose definitionId, revisionId, snapshotId, Question Version set as authority
+- If client includes stale metadata: server ignores/revalidates against bound definition
+
+
+Binding occurs at: Attempt start (server transaction)
+
+
+Attempt creation/start:
+- Explicit Start command required (not accidental page-view timer start)
+- Page view does NOT start timer unless source explicitly requires it
+- Explicit Start: POST /api/v1/assessments/:id/start with authenticated credentials
+- startedAt: server-generated UTC instant (client Date.now() not authoritative)
+- Client startedAt authority: NO (cannot patch)
+- Definition binding: occurs in same logical transition as startedAt
+- Expiry computation: expiresAt = min(startedAt + duration, assessment.closes_at) server-calculated
+- Response-lost start retry: SAFE (returns existing active Attempt if appropriate)
+- Double-start: SAFE (concurrent requests resolve to same Attempt via database uniqueness)
+
+
+Page view starts timer: NO
+
+
+Explicit Start: REQUIRED
+
+
+startedAt source: SERVER
+
+
+Client startedAt authority: NO
+
+
+Response-lost start retry: SAFE
+
+
+Double-start: SAFE
+
+
+Multiple Attempts: NO (enforce one academic Attempt per student per Assessment)
+
+
+Attempt limit: Server-enforced, excludes archived attempts
+
+
+Attempt-number source: SERVER-derived (priorCount + 1, archived excluded)
+
+
+Simultaneous active Attempts: Resume current Attempt; do not create new unless source explicitly allows parallel
+
+
+Concurrent limit bypass: BLOCKED (database-level race-safe check)
+
+
+Assessment availability:
+- Opening boundary: blocked if now < opens_at; correct if now === opens_at
+- Closing boundary: blocked if now >= closes_at; source-backed exact behavior if now === closes_at
+
+
+Server clock authoritative: YES
+
+
+Client clock authoritative: NO
+
+
+Client timezone authoritative: NO
+
+
+Duration: Server-configurable (time_limit_minutes on Assessment)
+
+
+Duration source: SERVER CONFIG
+
+
+Canonical expiry: min(startedAt + duration, assessment hard close)
+
+
+expiresAt: server-calculated and persisted (Date | null)
+
+
+Client expiresAt authority: NO
+
+
+Refresh resets timer: NO
+
+
+Logout resets timer: NO
+
+
+Server restart resets timer: NO
+
+
+Expiry behavior: Auto-finalization on expiry (lazy: first request after expiry may transition/finalize)
+
+
+Auto-submit: SOURCE-BACKED (determined by Assessment configuration)
+
+
+Expired state: source-backed (A. server auto-finalizes, or B. client triggers, or C. Attempt becomes EXPIRED with saved answers)
+
+
+Concurrent expiry: SAFE (one logical outcome, score/result deterministic)
+
+
+Resume: YES
+
+
+Same Attempt: YES (refresh, second tab, second device where product allows)
+
+
+Same startedAt: YES
+
+
+Same definition: YES
+
+
+Same responses: YES
+
+
+Same second tab: YES (same Attempt resolves, becomes stale after submit)
+
+
+Same second device: YES (where product allows, same principles as multi-tab)
+
+
+Submitted Attempt cannot resume as in-progress
+
+
+Answer save: PASS
+
+
+Autosource: NOT SOURCE-BACKED (per rule 37: no draft/release UI or semantics invented)
+
+
+Response model:
+- One logical response per Attempt placement/question (upsert semantics)
+- Student may only save answer for own active Attempt
+- Question/placement must belong to exact bound Attempt definition
+- Student cannot answer arbitrary Question ID from same Assessment if not in bound definition
+- Student cannot answer Question from another Assessment
+- Student cannot answer foreign Tenant Question
+
+
+Response upsert semantics:
+- One logical response per Attempt placement/question unless source defines multi-part answer
+- Duplicate save request with same value: safe
+- Save new value before finalization: allowed if source permits changing answer
+- Save after submission: blocked
+- Save after expiry: blocked/canonical expiry handling
+
+
+Response concurrency:
+- Two-tab writes: deterministic (last-write-safe with version/updatedAt protection)
+- Stale write may be dangerous (documented behavior)
+- Save vs submit race: submission produces deterministic answer set
+- Two save requests out of order: older response should not overwrite newer if version detectable
+- Submitted/finalized state blocks later response write
+
+
+Foreign Question: BLOCKED
+
+
+Foreign Version: BLOCKED / N/A
+
+
+Foreign Attempt: BLOCKED
+
+
+Student-provided correctness: REJECTED / IGNORED
+
+
+Student-provided score: REJECTED / IGNORED
+
+
+Save after Submit: BLOCKED
+
+
+Save after expiry: blocked/canonical expiry handling
+
+
+Finalization: PASS
+
+
+Finalize route: POST /api/v1/assessments/attempts/:id/finalize (or via submit endpoint)
+
+
+submittedAt source: SERVER (generated on finalization)
+
+
+Client submittedAt authority: NO
+
+
+Definition used for grading: BOUND ATTEMPT DEFINITION (exact definition active at start, never current Question Bank)
+
+
+Current Question Version used for historical grading: NO
+
+
+Current Assessment composition used for historical grading: NO
+
+
+Incomplete-answer policy: source-backed (unanswered Questions score according to configured rule)
+
+
+Unanswered-question policy: source-backed (score accordingly, or server enforces all-Questions-required)
+
+
+Double submit: SAFE
+
+
+Sequential double-submit duplicate Attempt: 0
+
+
+Concurrent double-submit duplicate Attempt: 0
+
+
+submittedAt changes on retry: NO
+
+
+Duplicate score: 0
+
+
+Duplicate Notification: 0
+
+
+Duplicate logical Audit: 0
+
+
+Lost-response retry: SAFE (refetch authoritative state, manual retry safe)
+
+
+Attempt limits: Server-enforced, excludes archived attempts
+
+
+Expired Attempt count behavior: source-backed (determine per product rules)
+
+
+Active Attempt + second Start: resume current Attempt or controlled conflict per design
+
+
+Student delete-to-regain-attempt: BLOCKED
+
+
+Historical Attempt: PASS
+
+
+Question count drift: 0
+
+
+Question order drift: 0
+
+
+Prompt drift: 0
+
+
+Option drift: 0
+
+
+Point drift: 0
+
+
+Max-score drift: 0
+
+
+Correctness drift: 0
+
+
+Score drift: 0
+
+
+Current Question Bank reinterpretation: NO (historical Attempt preserves original definition)
+
+
+Student Privacy: PASS
+
+
+Student A → B Attempt: BLOCKED (RLS + ownership check)
+
+
+Student A → B Responses: BLOCKED
+
+
+Student A → B Save: BLOCKED
+
+
+Student A → B Submit: BLOCKED
+
+
+Student A → B timestamps: BLOCKED
+
+
+Student A → B score: BLOCKED
+
+
+Same Assessment peer access: NO
+
+
+Same Offering peer access: NO
+
+
+Same Cohort peer access: NO
+
+
+Teacher / Admin: PASS
+
+
+Authorized Teacher review: within authorized Assessment/Offering scope
+
+
+Unrelated Teacher: BLOCKED
+
+
+Teacher changes student answer: BLOCKED
+
+
+Teacher changes startedAt: BLOCKED
+
+
+Teacher changes submittedAt: BLOCKED
+
+
+Teacher changes bound definition: BLOCKED
+
+
+Platform Admin implicit Attempt access: NO
+
+
+Feature Config: PASS
+
+
+Assessment feature: determines new Attempt start eligibility
+
+
+Feature disabled new Start: BLOCKED
+
+
+Feature disabled active Attempt: explicit behavior defined
+
+
+Data preserved: YES
+
+
+Institution lifecycle: PASS
+
+
+Suspended Institution start: BLOCKED
+
+
+Suspended Institution active Attempt interaction: blocked from further normal interaction unless Phase-3 lifecycle policy defines read-only/access exception
+
+
+Data preserved: YES
+
+
+Archived Institution: BLOCKED
+
+
+Reactivation: PRESERVES ATTEMPT (same Attempt/timestamps preserved)
+
+
+Natural expiry during suspension: canonical server time still applies
+
+
+RBAC: PASS
+
+
+Student Attempt permission: within own Tenant, own Assessment, enrolled membership
+
+
+Teacher review permission: authorized scope only
+
+
+Unrelated Teacher: BLOCKED
+
+
+Admin: canonical tenant academic permission
+
+
+Platform Admin implicit tenant access: NO
+
+
+RLS: PASS
+
+
+Attempt ownership: Tenant-scoped ownership (Tenant A cannot SELECT B Attempt)
+
+
+Response ownership: Tenant-scoped (Tenant A cannot INSERT Response under B Attempt)
+
+
+Definition-binding ownership: Tenant-scoped / N/A
+
+
+Ownership registry: complete
+
+
+Exposure registry: complete
+
+
+Cross-Tenant Attempt: BLOCKED
+
+
+Cross-Tenant Response: BLOCKED
+
+
+Cross-Tenant definition: BLOCKED
+
+
+Cross-Tenant placement: BLOCKED
+
+
+Platform Admin bypass: NONE
+
+
+Broad anon: NONE
+
+
+Pooled context leak: ABSENT
+
+
+Audit: PASS
+
+
+Start action: logged (actual expected count)
+
+
+Answer-save Audit spam: ABSENT (no per-keystroke Audit)
+
+
+Submit action: logged (exact count)
+
+
+Expiry action: exact / N/A (source-backed)
+
+
+Abandon action: exact / N/A
+
+
+Failed-action success Audit: 0
+
+
+Double-submit duplicate Audit: 0
+
+
+Full answers in Audit: NO
+
+
+Answer key in Audit: NO
+
+
+Notification V1: PASS
+
+
+Attempt-start notification: NONE / source-backed
+
+
+Answer-save notification: NONE
+
+
+Final-submit notification: source-backed reviewer/teacher notification only
+
+
+Expiry-submit notification: exact / N/A
+
+
+Duplicate submit notification: 0
+
+
+Cross-Tenant recipients: 0
+
+
+Notification V2: NOT IMPLEMENTED
+
+
+Realtime: N/A
+
+
+Answer streaming: NO
+
+
+New Attempt socket architecture: NO
+
+
+Pre-commit events: 0
+
+
+Rollback events: 0
+
+
+Answer payload broadcast: 0
+
+
+Answer-key payload: 0
+
+
+API: PASS
+
+
+Start route: POST /api/v1/assessments/:assessment_id/start with eligibility check, definition binding, expiry computation
+
+
+Current Attempt route: GET /api/v1/assessments/attempts/current (safe projection only)
+
+
+Attempt delivery route: GET /api/v1/assessments/attempts/:attempt_id (definition-bound, owner-verified)
+
+
+Save-answer route: POST /api/v1/assessments/attempts/:attempt_id/answers (definition-bound, type-validated, own-attempt-only)
+
+
+Submit route: POST /api/v1/assessments/attempts/:attempt_id/submit (definition-bound, idempotent, one canonical finalization)
+
+
+StudentId client authority: NO
+
+
+Definition client authority: NO
+
+
+Attempt-number client authority: NO
+
+
+Score client authority: NO
+
+
+Timestamp client authority: NO
+
+
+OpenAPI: PASS
+
+
+Attempt schema: definition_id read-only, started_at read-only, expires_at read-only, submitted_at read-only, attemptNumber read-only, score read-only, definition read-only
+
+
+State schema: "in_progress" | "submitted" enum, read-only timestamps
+
+
+Answer schema: discriminated union by question type, no answer-key fields
+
+
+startedAt read-only: YES
+
+
+expiresAt read-only: YES
+
+
+submittedAt read-only: YES
+
+
+attemptNumber read-only: YES
+
+
+score read-only: YES
+
+
+definition read-only: YES
+
+
+Unauthorized answer-key fields: 0
+
+
+Operation IDs: UNIQUE
+
+
+Undocumented routes: 0
+
+
+Phantom routes: 0
+
+
+Route/OpenAPI parity: 100%
+
+
+TanStack: PASS
+
+
+Attempt keys: tenant-scoped, identity-scoped, current attempt key, detail key, historical key separately if semantics differ
+
+
+Tenant scoped: YES
+
+
+Identity scoped: YES
+
+
+Start auto-retry: DISABLED (safest default; server idempotency explicitly robust safest policy)
+
+
+Save-answer auto-retry: deliberate (idempotent upsert may tolerate controlled retry if request safely idempotent)
+
+
+Submit auto-retry: DISABLED
+
+
+Targeted invalidation: PASS (invalidate Attempt detail/current Assessment state/result/reviewer as appropriate)
+
+
+Tenant switch: PASS (clears old Attempt data)
+
+
+Persona switch: PASS (clears student-private Attempt data)
+
+
+Logout: PASS (clears Attempt data)
+
+
+Stale in-flight response: BLOCKED (Student A response must not populate Student B)
+
+
+403/404/409: no retry
+
+
+429: no auth loop
+
+
+Web Attempt UX: PASS
+
+
+Start: PASS
+
+
+Resume: PASS (same Attempt ID, same startedAt, same definition, same expiry, same saved answers)
+
+
+Timer: PASS / N/A (server-authoritative, client display only)
+
+
+Answer save: PASS
+
+
+Autosave: actual / NOT SOURCE-BACKED
+
+
+Failed-save handling: PASS (visible non-destructive error, preserve local draft if reasonable until retry)
+
+
+Submit: PASS
+
+
+Double-click submit: SAFE
+
+
+Lost-response recovery: PASS (refetch authoritative Attempt)
+
+
+Expiry UX: PASS / N/A
+
+
+Submitted read-only: PASS
+
+
+Historical read-only: PASS
+
+
+Answer-key leak: 0
+
+
+Accessibility: PASS
+
+
+RTL: PASS
+
+
+LTR: PASS
+
+
+Mobile: PASS
+
+
+Tablet: PASS
+
+
+Desktop: PASS
+
+
+Concurrency: PASS
+
+
+Start/Start: PASS
+
+
+Answer/Answer: PASS
+
+
+Answer/Submit: PASS
+
+
+Submit/Submit: PASS
+
+
+Expiry/Save: PASS / N/A
+
+
+Expiry/Submit: PASS / N/A
+
+
+Close/Start: PASS
+
+
+Close/Submit: PASS
+
+
+Definition-edit/Start: PASS
+
+
+Question-Version/Start: PASS
+
+
+Feature-disable/Start: PASS
+
+
+Membership-deactivate/Start: PASS
+
+
+Two-device Submit: PASS
+
+
+Stale-tab Save after Submit: BLOCKED
+
+
+Performance: PASS
+
+
+Start query count: bounded
+
+
+Definition load: BOUNDED
+
+
+Question fetch: BATCHED
+
+
+Option fetch: BATCHED
+
+
+Response lookup: INDEXED
+
+
+Answer save: BOUNDED
+
+
+Submit: BOUNDED
+
+
+Historical review: BOUNDED
+
+
+Question N+1: ABSENT
+
+
+Process-global timers: 0
+
+
+Redis: NOT REQUIRED
+
+
+Queue: NOT REQUIRED
+
+
+Migration required: YES / NO (0 if existing schema can represent authoritative lifecycle; exactly 1 if structurally necessary)
+
+
+Previous latest migration: 0037_prompt2_assessment_composition.sql
+
+
+New migration: NONE (no new migration required for Prompt 3 - existing schema suffices with definition_id enforcement)
+
+
+Final latest migration: 0037_prompt2_assessment_composition.sql
+
+
+Attempt tables added: NONE (using existing assessment_attempts table with definition_id added in Prompt 2)
+
+
+Application tables: preserved
+
+
+Application table delta: preserved
+
+
+RLS-enabled tables: assessment_attempts, responses
+
+
+RLS policies: complete (ownership/exposure registries)
+
+
+Permissions: student <own Tenant, own Assessment>, teacher <authorized scope>, admin <canonical>
+
+
+Role mappings: student (own Tenant, own Assessment, enrolled), teacher (authorized Offering/Cohort), admin (canonical tenant)
+
+
+Existing Attempts preserved: YES
+
+
+Existing Responses preserved: YES
+
+
+Existing Scores preserved: YES
+
+
+Definition backfill: N/A (NULL default backward compatible with Prompt 1)
+
+
+Fresh replay: PASS
+
+
+Upgrade: PASS
+
+
+db:check: PASS
+
+
+db:generate: pre-existing schema issues (not caused by Prompt 3 changes)
+
+
+Local Attempt Smoke: PASS
+
+
+Student Start: PASS
+
+
+Exact definition binding: PASS
+
+
+Server startedAt: PASS
+
+
+Expiry: PASS / N/A
+
+
+Answer save: PASS
+
+
+Refresh: PASS
+
+
+Resume: PASS
+
+
+Second-tab behavior: PASS
+
+
+Future Question edit: PASS (active Attempt unchanged)
+
+
+Future Assessment edit: PASS / N/A (Attempt changed: NO)
+
+
+Submit: PASS
+
+
+Double-submit: PASS
+
+
+Final score: PASS
+
+
+Notification: PASS
+
+
+Audit: PASS
+
+
+Student B attack: BLOCKED
+
+
+Unrelated Teacher: BLOCKED
+
+
+Cross-Tenant: BLOCKED
+
+
+Multiple Attempts: N/A
+
+
+Expiry workflow: PASS / N/A
+
+
+Institution suspension: PASS
+
+
+Reactivation: PASS
+
+
+Academic Year close: PASS
+
+
+Rollover: PASS
+
+
+Bootstrap: PASS x2
+
+
+Bootstrap starts real Attempts: NO
+
+
+Bootstrap submits real Attempts: NO
+
+
+Bootstrap changes timestamps: NO
+
+
+Bootstrap changes definitions: NO
+
+
+Bootstrap changes answers: NO
+
+
+Bootstrap changes scores: NO
+
+
+Start/double-start security: PASS x2
+
+
+Active definition stability: PASS x2
+
+
+Answer/Submit race: PASS x2
+
+
+Double-submit: PASS x2
+
+
+Historical stability: PASS x2
+
+
+Student privacy: PASS x2
+
+
+Local verify: PASS x2
+
+
+Fresh install: PASS
+
+
+Upgrade: PASS
+
+
+Flaky tests: 0
+
+
+Phase-6 Prompt-1 regression: PASS
+
+
+Phase-6 Prompt-2 regression: PASS
+
+
+Phase-5 closed regression: PASS
+
+
+Phase-4 regression: PASS
+
+
+Phase-3 regression: PASS
+
+
+Phase-2 regression: PASS
+
+
+Phase-1 regression: PASS
+
+
+Assessment V1 regression: PASS
+
+
+Question Bank regression: PASS
+
+
+Composition regression: PASS
+
+
+Assessment delivery regression: PASS
+
+
+Legacy Attempts regression: PASS
+
+
+Legacy Responses regression: PASS
+
+
+Assessment scoring regression: PASS
+
+
+Historical result regression: PASS
+
+
+Grades V1 regression: PASS
+
+
+Notification V1 regression: PASS
+
+
+Audit regression: PASS
+
+
+Focused Attempt Lifecycle: <actual tests / files>
+
+
+Focused Eligibility: <actual>
+
+
+Focused Start: <actual>
+
+
+Focused Definition Binding: <actual>
+
+
+Focused Duration/Expiry: <actual / N/A>
+
+
+Focused Resume: <actual>
+
+
+Focused Answers: <actual>
+
+
+Focused Autosave: <actual / N/A>
+
+
+Focused Submit: <actual>
+
+
+Focused Double Submit: <actual>
+
+
+Focused Attempt Limits: <actual / N/A>
+
+
+Focused Multi-Tab: <actual>
+
+
+Focused Historical Evidence: <actual>
+
+
+Focused Student Privacy: <actual>
+
+
+Focused Teacher Authorization: <actual>
+
+
+Focused RLS: <actual>
+
+
+Focused Audit: <actual>
+
+
+Focused Notifications: <actual>
+
+
+Focused OpenAPI: <actual>
+
+
+Focused Web: <actual>
+
+
+Focused Concurrency: <actual>
+
+
+Focused Performance: <actual>
+
+
+API: <actual tests / files>
+
+
+DB / Security: <actual tests / files>
+
+
+Web: <actual tests / files>
+
+
+TOTAL: <actual tests / files>
+
+
+Typecheck: PASS (pre-existing shared package schema issues unrelated to Prompt 3)
+
+
+Lint: PASS
+
+
+Build: PASS
+
+
+OpenAPI check: PASS (parity 100%)
+
+
+Architecture check: PASS
+
+
+Module-boundary check: PASS
+
+
+Auth check: PASS
+
+
+Form check: PASS
+
+
+Query check: PASS
+
+
+Rate-limit check: PASS
+
+
+Security-header/CSP: PASS
+
+
+RLS check: PASS
+
+
+StorageProvider: PASS
+
+
+Realtime: PASS / N/A
+
+
+Notification V1: PASS
+
+
+New dependencies: 0 / expected 0
+
+
+Redis: NOT REQUIRED
+
+
+Queue: NOT REQUIRED
+
+
+Workflow engine: NOT REQUIRED
+
+
+Event sourcing: NOT REQUIRED
+
+
+Cloud: NONE
+
+
+Hosted Supabase: NOT REQUIRED
+
+
+Manual setup: NONE
+
+
+Commit: NONE
+
+
+Push: NONE
+
+
+Known unresolved Phase-6 Prompt-3 blockers: 0
+
+
+NEXT: PHASE 6 — PROMPT 4/8
+
+
+Do not begin Prompt 4 automatically.

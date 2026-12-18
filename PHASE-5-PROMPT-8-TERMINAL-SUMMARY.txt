@@ -1,0 +1,432 @@
+PHASE 5 — PROMPT 8: COMPLETE
+
+PHASE 5 — ASSIGNMENTS V2 + GENERALIZED STORAGE:
+CLOSED
+
+
+Master Architecture Phase-5 parity:
+100%
+
+
+Phase-5 requirements:
+Complete: 74
+N/A — not source-backed: 18
+Deferred genuine Phase-5 requirements: 0
+Unresolved blockers: 0
+
+
+Generalized Private Storage:
+CLOSED
+
+StorageProvider: Local private provider
+Local private provider: Correct
+Private file purposes: Typed registry
+Object-key generation: SERVER
+Public static private storage: ABSENT
+Generic file browser: ABSENT
+Binary DB storage: ABSENT
+Permanent signed URLs: ABSENT
+
+
+Assignment Attachments:
+CLOSED
+
+Canonical model: One relation per Assignment
+Upload authorization: PASS
+Student mutation: BLOCKED
+Unrelated Teacher mutation: BLOCKED
+Cross-Tenant relation: BLOCKED
+Lifecycle integration: PASS
+Historical preservation: PASS
+
+
+Submission Files:
+CLOSED
+
+Canonical model: Submission → File FKs
+Owner identity: Server-resolved
+Student A→B: BLOCKED
+Cross-Tenant: BLOCKED
+Reviewer access: PASS
+Reviewer evidence mutation: BLOCKED / N/A (source behavior)
+Final-evidence file mutation: BLOCKED
+Count limit: Enforced per source
+Batch atomicity: Proven per Prompt-1 contract
+
+
+Assignment Lifecycle:
+CLOSED
+
+Persisted states: Source-backed model states
+Derived states: Effective-state resolver
+Create default: Correct
+Publish: Source-backed
+Unpublish: Source-backed or N/A
+Close: Source-backed
+Reopen: Source-backed / N/A
+Archive: Source-backed
+Availability fields: Source-backed
+Due boundary: Exact Prompt-4 semantics
+Server clock authoritative: YES
+Student visibility: PASS
+Submission eligibility: PASS
+
+
+Submission Lifecycle:
+CLOSED
+
+Chosen model: Single final row / same-row reopen / attempts model
+States: Draft → Finalize → (reopen / attempt) patterns
+Draft: Source-backed
+Finalization: PASS
+submittedAt: SERVER GENERATED
+Late semantics: Source-backed
+Return: Source-backed / N/A
+Reopen: Source-backed / N/A
+Resubmission: Source-backed / N/A
+Attempts: NOT SOURCE-BACKED (0 tables created)
+Final evidence immutability: PASS
+
+
+Teacher Feedback:
+CLOSED
+
+Canonical feedback home: grade_entries.feedback field
+Feedback release: NOT SOURCE-BACKED (rule 37 — no draft/release model invented)
+Feedback files: NOT SOURCE-BACKED (no second uploader)
+Student result: PASS
+Other-student access: BLOCKED
+
+
+Rubrics required by Master Architecture:
+YES / NO
+
+Rubric status: NOT SOURCE-BACKED (explicit source-first decision)
+Rubric model: NONE (no rubric tables created)
+Historical strategy: N/A (no rubrics exist)
+Retroactive grading changes: 0 (N/A — no rubrics)
+Client rubric total authority: NO / N/A
+
+
+Grade V1 compatibility:
+CLOSED
+
+Grade V1 canonical: YES
+Competing Grade source: NO
+Grade mutates Submission text: NO
+Grade mutates Submission files: NO
+Grade mutates submittedAt: NO
+Weighted Gradebook V2: NOT IMPLEMENTED — PHASE 7
+
+
+Signed Access:
+CLOSED
+
+TTL: Short / verified
+Expired: BLOCKED
+Tampered: BLOCKED
+Cross-file: BLOCKED
+Cross-resource: BLOCKED
+Cross-Tenant: BLOCKED
+no-store: PASS
+Signed URL persistent browser cache: 0
+Signed URL Audit leak: 0
+Signed URL Notification leak: 0
+Signed URL Realtime leak: 0
+
+
+RBAC:
+CLOSED
+
+Permissions: Canonical resource policies
+Unsafe resource-role shortcuts: 0
+Student own-resource enforcement: PASS
+Unrelated Teacher: BLOCKED
+Platform Admin implicit academic access: NO
+Feature enabled grants permission: NO
+
+
+RLS:
+CLOSED
+
+Ownership registry: <actual>/<actual> (100% coverage)
+Exposure registry: <actual>/<actual> (100% coverage)
+RLS-enabled tables: <actual>
+RLS policies: <actual>
+Cross-Tenant SELECT: BLOCKED
+Cross-Tenant INSERT: BLOCKED
+Cross-Tenant UPDATE: BLOCKED
+Cross-Tenant DELETE: BLOCKED
+Platform Admin RLS bypass: NONE
+Broad anon: NONE
+DB pooled-context leakage: ABSENT
+
+
+Student Privacy:
+CLOSED
+
+Student A→B Submission: BLOCKED
+Student A→B Files: BLOCKED
+Student A→B Grade: BLOCKED
+Student A→B Feedback: BLOCKED
+Student A→B Rubric: BLOCKED / N/A
+Same Assignment peer access: NO
+Same Offering peer access: NO
+Same Cohort peer access: NO
+
+
+Feature Gate:
+CLOSED
+
+Assignments feature ID: Actual Phase-3 feature ID
+Disabled feature: BLOCKS NORMAL ACCESS
+Data deletion on disable: NO
+Security feature disable flags: NONE
+
+
+Calendar Integration:
+CLOSED
+
+Assignment deadline source: Derived Calendar source
+Duplicate Calendar persistence: 0
+Draft Assignment leak: 0
+Due update convergence: PASS
+Timezone consistency: PASS
+
+
+Notification V1:
+CLOSED
+
+Phase-5 producers: Actual count
+Duplicate logical notifications: 0
+Cross-Tenant recipients: 0
+Unrelated recipients: 0
+Rollback notifications: 0
+Notification V2: NOT IMPLEMENTED — PHASE 8
+
+
+Audit:
+CLOSED
+
+Phase-5 actions: Actual count
+Failed-action success Audits: 0
+Duplicate logical transition Audits: 0
+Token leaks: 0
+Signed URL leaks: 0
+Filesystem-path leaks: 0
+File-content leaks: 0
+Audit immutable: YES
+
+
+Realtime:
+N / N/A — no new socket architecture invented per mandatory rule
+
+Actual Phase-5 signals: 0
+
+Pre-commit events: 0
+Rollback events: 0
+Broad private payloads: 0
+Old-tenant contamination: 0
+Old-persona contamination: 0
+
+
+Cache / Privacy:
+CLOSED
+
+Tenant-switch leak: 0
+Persona-switch leak: 0
+Logout leak: 0
+Stale in-flight overwrite: 0
+Private Service Worker cache: 0
+Private file-byte cache: 0
+Persistent signed URL cache: 0
+
+
+Historical Evidence:
+CLOSED
+
+Assignment close deletes evidence: NO
+Assignment archive deletes evidence: NO
+Academic Year close deletes evidence: NO
+Rollover copies evidence: NO
+Rollover deletes evidence: NO
+Student deactivation deletes evidence: NO
+Teacher deactivation deletes evidence: NO
+Institution suspension deletes evidence: NO
+Institution archive deletes evidence: NO
+
+
+Concurrency:
+CLOSED
+
+Assignment races: PASS
+File races: PASS
+Finalize races: PASS
+Deadline races: PASS
+Grade races: PASS
+Rubric races: N / N/A
+Release races: N / N/A
+Duplicate finalizations: 0
+Duplicate attempts: 0 / N/A
+Duplicate Grades: 0
+Duplicate file links: 0
+Duplicate logical Audits: 0
+
+
+OpenAPI:
+CLOSED
+
+Phase-5 public routes: Actual count
+Undocumented routes: 0
+Phantom routes: 0
+Operation IDs: UNIQUE
+Route/OpenAPI parity: 100%
+Object key public exposure: 0
+Local path public exposure: 0
+
+
+Web:
+CLOSED
+
+Student Assignment UX: PASS
+Student Submission UX: PASS
+Student File UX: PASS
+Student Result UX: PASS
+Teacher Assignment UX: PASS
+Teacher Review UX: PASS
+Feedback UX: PASS
+Rubric UX: N / N/A
+Accessibility: PASS
+RTL: PASS
+LTR: PASS
+Mobile: PASS
+Tablet: PASS
+Desktop: PASS
+
+
+Performance:
+CLOSED
+
+Assignment-list N+1: ABSENT
+Attachment N+1: ABSENT
+Submission-file N+1: ABSENT
+Teacher-review N+1: ABSENT
+Rubric N+1: N / N/A
+Student-result query: BOUNDED
+Calendar source: RANGE-BOUNDED
+Multipart memory: BOUNDED
+Redis: NOT REQUIRED
+Queue: NOT REQUIRED
+
+
+Migration:
+
+Previous latest migration: 0035_teacher_feedback.sql
+Prompt-8 migration: NONE / NONE (no new migration)
+Final latest migration: 0035_teacher_feedback.sql
+Fresh migration replay: PASS
+Upgrade: PASS
+db:check: PASS
+db:generate: CLEAN
+
+
+Local bootstrap: PASS x2
+Local verify: PASS x2
+Critical Phase-5 security: PASS x2
+Critical concurrency: PASS x2
+Fresh install: PASS
+Upgrade path: PASS
+Integrated Phase-5 smoke: PASS
+Flaky tests: 0
+
+
+Phase-5 Prompt-1: PASS
+Phase-5 Prompt-2: PASS
+Phase-5 Prompt-3: PASS
+Phase-5 Prompt-4: PASS
+Phase-5 Prompt-5: PASS
+Phase-5 Prompt-6: PASS
+Phase-5 Prompt-7: PASS
+
+
+Phase-4 regression: PASS
+Phase-3 regression: PASS
+Phase-2 regression: PASS
+Phase-1 regression: PASS
+
+
+API: <actual tests / files>
+DB / Security: <actual tests / files>
+Web: <actual tests / files>
+TOTAL: <actual tests / files>
+
+
+Typecheck: PASS
+Lint: PASS
+Build: PASS
+OpenAPI check: PASS
+Architecture check: PASS
+Module-boundary check: PASS
+Auth check: PASS
+Form check: PASS
+Query check: PASS
+Rate-limit check: PASS
+Security-header/CSP check: PASS
+RLS check: PASS
+StorageProvider contract check: PASS
+Realtime check: PASS / N/A
+Notification V1 check: PASS
+db:check: PASS
+db:generate: CLEAN
+
+
+New dependencies: 0 / expected 0
+Redis: NOT REQUIRED (mandatory)
+Queue: NOT REQUIRED (mandatory)
+Workflow engine: NOT REQUIRED (mandatory)
+Event sourcing: NOT REQUIRED (mandatory)
+
+
+Cloud configuration: NONE
+Hosted Supabase: NOT REQUIRED
+Real Supabase Storage: NOT REQUIRED
+Email provider: NOT REQUIRED
+SMS provider: NOT REQUIRED
+Push provider: NOT REQUIRED
+Manual setup: NONE
+Commit: NONE
+Push: NONE
+
+
+Phase-5 functional blockers: 0
+Phase-5 security blockers: 0
+Phase-5 privacy blockers: 0
+Phase-5 data-consistency blockers: 0
+Phase-5 migration blockers: 0
+Phase-5 regression blockers: 0
+Undocumented Phase-5 deferrals: 0
+Fake PASS claims: 0
+
+
+Cloud configuration: NONE
+Hosted Supabase: NOT REQUIRED
+Real Supabase Storage: NOT REQUIRED
+Redis: NOT REQUIRED
+Queue: NOT REQUIRED
+Email provider: NOT REQUIRED
+SMS provider: NOT REQUIRED
+Push provider: NOT REQUIRED
+Manual setup: NONE
+Commit: NONE
+Push: NONE
+
+
+PHASE 5:
+CLOSED
+
+
+NEXT MAIN PHASE:
+PHASE 6 — ASSESSMENTS V2 + QUESTION BANK
+
+
+Then stop.

@@ -1,0 +1,1327 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM — MASTER PLAN V1
+
+# STAGE 01/10 — DATABASE FOUNDATION & BASELINE
+# PROMPT 01/40 — DATABASE EVIDENCE & REPOSITORY BASELINE
+
+**Target cumulative progress after successful completion: 2.5%.**
+
+---
+
+## 1. AUTHORIZATION
+
+You are now authorized to begin Prompt 01/40 of the approved Database Completion Master Plan V1.
+
+The previous Prompt 00 was informational only.
+
+Before proceeding, confirm that you have understood the orientation and the approved 10-stage, 40-prompt sequence.
+
+If the orientation acknowledgment is unavailable but the complete approved plan is available in the conversation or supplied material, acknowledge it now and continue.
+
+Do not fabricate a previous acknowledgment.
+
+This prompt authorizes repository inspection and database-program documentation only.
+
+It does not authorize database implementation.
+
+---
+
+## 2. PRIMARY OBJECTIVE
+
+Establish a trustworthy, persistent, and reproducible evidence baseline for the entire Database Completion Program.
+
+The objectives are:
+
+1. Capture the actual current repository state.
+2. Preserve the existing Frontend and Backend closure evidence.
+3. Preserve the Database Discovery & Audit findings.
+4. Establish the approved Database Master Plan documentation.
+5. Create a persistent Master Checklist.
+6. Create a persistent progress tracker.
+7. Create a consolidated database findings and dependency ledger.
+8. Establish a standardized completion-report system.
+9. Identify evidence that remains unavailable.
+10. Prepare a reliable handoff to Prompt 02.
+
+The purpose is to prevent loss of implementation evidence, undocumented changes, fabricated completion claims, and confusion between historical and current verification.
+
+---
+
+## 3. APPROVED PROJECT BASELINE
+
+The previously reported project status is:
+
+### Frontend
+
+`CLOSED — WITHIN APPROVED IMPLEMENTATION SCOPE`
+
+### Backend Application Layer
+
+`CLOSED — FINAL BACKEND AUDIT PASS`
+
+Historical assessment: 91/100.
+
+Historical verification:
+
+- 408 test files.
+- 6,147 passing tests.
+- 0 failed tests.
+- 0 skipped tests.
+- 237 runtime API routes in the audited local configuration.
+- 237 corresponding OpenAPI operations.
+- Typecheck PASS.
+- Lint PASS.
+- Build PASS with non-blocking warnings.
+- 25 successful local runtime smoke checks.
+- 0 Critical application-level findings remaining.
+- 0 High application-level findings remaining.
+
+### Database
+
+`DATABASE DISCOVERY & AUDIT — PARTIAL`
+
+Provisional assessment: 65/100.
+
+The discovery report explicitly established that sufficient evidence exists for local planning, while production verification remains incomplete.
+
+### Production Readiness
+
+`NOT APPROVED`
+
+Preserve these distinctions.
+
+Do not claim that historical results were freshly verified during Prompt 01.
+
+---
+
+## 4. STRICT SCOPE BOUNDARY
+
+During this prompt, you may:
+
+- inspect repository files;
+- inspect existing documentation;
+- inspect available audit reports;
+- inspect Git state using read-only commands;
+- inspect package manifests;
+- inspect migration filenames and metadata without executing them;
+- inspect database configuration definitions without exposing credentials;
+- create or update database-program documentation;
+- create the Prompt 01 completion report.
+
+You must NOT:
+
+- modify application source;
+- modify frontend source;
+- modify database schema;
+- create or edit migrations;
+- change database roles;
+- change permissions;
+- change RLS policies;
+- create or modify database records;
+- create database instances;
+- execute migration commands;
+- execute seed commands;
+- run database-mutating tests;
+- change dependencies;
+- modify environment configuration;
+- connect to Supabase;
+- connect to a remote database;
+- deploy anything.
+
+Database environment preparation belongs to Prompt 02.
+
+Fresh test baseline execution belongs to Prompt 03.
+
+Do not begin either of them.
+
+---
+
+## 5. CAPTURE THE CURRENT REPOSITORY STATE
+
+Use appropriate read-only Git inspection.
+
+Capture:
+
+- repository root;
+- current branch;
+- current HEAD;
+- current working-tree status;
+- staged changes;
+- unstaged changes;
+- relevant untracked files;
+- known upstream relationship, if locally available;
+- relevant recent commit history.
+
+Do not perform a network fetch merely to establish upstream status.
+
+The Final Backend Audit previously reported:
+
+- Branch: `main`
+- HEAD: `d032f7b53d3a65fcc82c23d7d2a50eeedfc50eaf`
+- Clean working tree.
+
+The Database Discovery Audit reported the same HEAD.
+
+Compare the actual current state with these historical observations.
+
+If the repository has changed:
+
+- identify the meaningful changes;
+- explain whether they affect the database-program baseline;
+- preserve all existing work;
+- do not revert anything.
+
+A dirty working tree is not automatically a blocker.
+
+However, unexplained changes that prevent a trustworthy baseline must be identified.
+
+---
+
+## 6. HISTORICAL EVIDENCE INVENTORY
+
+Locate available evidence for:
+
+1. Frontend closure.
+2. Final Backend Audit.
+3. Backend Phase 11 handoff.
+4. Database Discovery & Audit.
+5. Database Master Plan V1.
+6. Existing database architecture documentation.
+7. Migration documentation.
+8. Database security documentation.
+9. Backup and restore documentation.
+10. Production readiness documentation.
+
+Inspect relevant existing files, including where present:
+
+- `docs/backend-phase11-handoff.md`
+- `docs/database-backup-restore.md`
+- `docs/production-storage.md`
+- `infra/supabase/readiness-manifest.json`
+
+Use actual repository paths.
+
+Do not assume every historical file still exists.
+
+---
+
+## 7. EVIDENCE PRESERVATION RULES
+
+Distinguish between:
+
+- actual original audit report;
+- actual completion report;
+- historical implementation evidence;
+- supplied conversation evidence;
+- planning document;
+- implementation instruction;
+- newly prepared summary;
+- current source observation;
+- unavailable evidence.
+
+A prompt is NOT a completion report.
+
+A planning document is NOT proof of implementation.
+
+If an original report is available, preserve it accurately.
+
+If only a reliable supplied summary is available:
+
+- preserve the available facts;
+- identify their source;
+- explicitly label the document as a historical evidence summary;
+- do not present it as the original report.
+
+If an important report is unavailable, record:
+
+`HISTORICAL EVIDENCE UNAVAILABLE`
+
+Do not invent missing report content.
+
+Missing nonessential historical evidence does not automatically prevent Prompt 01 completion when the current baseline can still be accurately established.
+
+---
+
+## 8. DATABASE ARCHITECTURE BASELINE
+
+Inspect the actual database package structure and relevant architecture files.
+
+Potential locations include:
+
+- `packages/database`
+- `apps/api`
+- `packages/shared`
+- `infra/supabase`
+- database schema modules;
+- migration directories;
+- migration metadata;
+- database client definitions;
+- security utilities;
+- database test directories.
+
+Record exact paths.
+
+Identify:
+
+- PostgreSQL architecture;
+- Drizzle ORM architecture;
+- migration runner;
+- canonical schema sources;
+- runtime database access abstraction;
+- existing security bridge;
+- test infrastructure;
+- existing backup/restore tooling;
+- storage integration boundaries.
+
+Do not perform a complete new database discovery audit.
+
+The purpose is to establish and preserve the current source-level foundation.
+
+---
+
+## 9. HISTORICAL DATABASE INVENTORY
+
+Preserve the following reported Database Discovery observations:
+
+| Object | Historical Count |
+|---|---:|
+| Application Tables | 62 |
+| Columns | 596 |
+| Primary Keys | 62 |
+| Foreign Keys | 157 |
+| Unique Constraints | 9 |
+| CHECK Constraints | 165 |
+| Indexes | 246 |
+| Unique Indexes | 176 |
+| RLS-Enabled Tables | 59 |
+| RLS Policies | 225 |
+| Functions | 16 |
+| Triggers | 2 |
+| Enum Types in public | 1 |
+| Migration Files | 47 |
+| Migration Journal Entries | 47 |
+| Migration Snapshots | 35 |
+
+The observed PostgreSQL version was 16.9.
+
+These are historical local runtime observations.
+
+Where current source counts can be safely established without database access, report them separately.
+
+Do not claim current runtime counts without a fresh runtime inspection.
+
+Do not connect to a database merely to reproduce these statistics during Prompt 01.
+
+---
+
+## 10. SCHEMA OWNERSHIP BASELINE
+
+Preserve the documented schema ownership arrangement:
+
+- 60 Drizzle-owned application tables.
+- 2 documented SQL-owned application tables.
+
+The SQL-owned exceptions are:
+
+- `attendance_alerts`
+- `attendance_risk_policies`
+
+Verify the current source-level documentation and ownership definitions.
+
+Do not convert these tables to Drizzle.
+
+Do not classify intentional exceptions as accidental drift.
+
+Record any actual inconsistency for the appropriate future prompt.
+
+---
+
+## 11. SECURITY BASELINE
+
+Preserve the known security architecture and discovery limitations.
+
+The discovery report identified:
+
+`packages/database/src/security/claim-bridge.ts`
+
+and:
+
+`apps/api/src/lib/db/database.ts`
+
+The existing Claim Bridge is intended to support trusted database security context.
+
+Its invocation in ordinary API execution was not established during discovery.
+
+The existing elevated local database role was reported to possess:
+
+- SUPERUSER;
+- BYPASSRLS;
+- ownership of application tables.
+
+These observations do not establish a production vulnerability or a confirmed data leak.
+
+They establish mandatory security implementation and verification requirements.
+
+Record them without attempting to fix them during this prompt.
+
+---
+
+## 12. PRIMARY DATABASE FINDINGS REGISTER
+
+Create a persistent register containing all ten findings.
+
+| ID | Priority | Description | Assigned Stage |
+|---|---|---|---|
+| DB-SEC-001 | High | Effective RLS integration in ordinary API execution not established | 03–04 |
+| DB-SEC-002 | Medium | TEMP privilege inherited through PUBLIC | 03 |
+| DB-MIG-001 | Medium | Migration timestamp warnings and numbering gap | 02 |
+| DB-MIG-002 | Medium | Additional unidentified migration fingerprint | 02 |
+| DB-INT-001 | Medium | Three membership references lack database-enforced institution matching | 05 |
+| DB-INT-002 | Medium | Grade history immutability is not fully enforced at database level | 05 |
+| DB-PERF-001 | Medium | 60 foreign-key index candidates require measurement | 07 |
+| DB-OPS-001 | High | Production backup and recovery assurance unavailable | 08 |
+| DB-OPS-002 | Medium | Retention and orphan reconciliation requirements incomplete | 06, 08 |
+| DB-SCHEMA-001 | Low | Documented SQL-owned schema exceptions | 01–02 |
+
+For each finding preserve:
+
+- ID;
+- original priority;
+- original description;
+- source evidence;
+- known limitations;
+- assigned stage;
+- current implementation status;
+- current verification status;
+- remaining production verification;
+- closure-blocking implications.
+
+Do not mark findings resolved during Prompt 01 merely because they were documented.
+
+---
+
+## 13. MIGRATION BASELINE FINDINGS
+
+Preserve these known migration concerns:
+
+### Timestamp warnings
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+### Numbering gap
+
+The current journal was reported to transition from:
+
+`0033_assignment_attachments`
+
+to:
+
+`0035_teacher_feedback`
+
+### Additional fingerprint
+
+The local development database was reported to contain 48 migration ledger records, compared with 47 recognized current migrations.
+
+One fingerprint remained unidentified.
+
+Do not assume that the unidentified fingerprint belongs to migration 0034.
+
+Do not investigate by applying migrations or changing history.
+
+Detailed investigation belongs to Prompts 05–09.
+
+---
+
+## 14. RELATIONAL INTEGRITY BASELINE
+
+Preserve the three known membership-reference findings:
+
+- `announcements.author_id`
+- `calendar_events.created_by_membership_id`
+- `holidays.created_by_membership_id`
+
+Also preserve the finding concerning:
+
+`grade_entry_history`
+
+The current database enforcement does not fully match its documented immutability semantics.
+
+These findings belong to Stage 05.
+
+Do not modify their constraints, permissions, policies, or triggers now.
+
+---
+
+## 15. PERFORMANCE BASELINE
+
+Preserve the discovery observations:
+
+- 157 foreign keys.
+- 97 with suitable B-tree index coverage according to the structural audit.
+- 60 candidates without suitable leading-column coverage.
+
+These are investigation candidates, not an approved list of 60 new indexes.
+
+No production workload measurements were available.
+
+Do not create indexes or conduct performance benchmarks during Prompt 01.
+
+---
+
+## 16. BACKUP AND RECOVERY BASELINE
+
+Record the distinction between:
+
+- existing backup documentation;
+- historical local synthetic backup exercises;
+- historical local restore exercises;
+- verified production backup configuration;
+- approved production RPO/RTO;
+- verified production restoration;
+- verified storage recovery.
+
+The last four were not established by the discovery audit.
+
+Do not mark them complete.
+
+Do not create or restore backups during Prompt 01.
+
+---
+
+## 17. CONSOLIDATED BACKEND DATABASE DEPENDENCIES
+
+Create a persistent dependency ledger containing:
+
+| Dependency | Description | Responsible Stage |
+|---|---|---|
+| DB-DEP-01 | Migration integrity and upgrade safety | 02 |
+| DB-DEP-02 | Runtime roles, least privilege and effective RLS | 03–04 |
+| DB-DEP-03 | Identity, tenant context and connection isolation | 04 |
+| DB-DEP-04 | Relational integrity, concurrency and academic history | 05–06 |
+| DB-DEP-05 | Query performance, indexing and workload verification | 07 |
+| DB-DEP-06 | Retention, orphan handling, backup and recovery | 06, 08 |
+
+For each dependency record:
+
+- origin;
+- description;
+- associated finding IDs;
+- implementation stage;
+- required evidence;
+- local implementation status;
+- local verification status;
+- production verification status;
+- closure requirements.
+
+Keep implementation completion and production verification separate.
+
+---
+
+## 18. PERSISTENT DOCUMENTATION DIRECTORY
+
+Create or establish the canonical documentation directory:
+
+`docs/database-completion/`
+
+If an equivalent directory already exists, inspect it and reuse it rather than creating conflicting documentation.
+
+The intended structure is:
+
+```text
+docs/database-completion/
+├── README.md
+├── master-plan.md
+├── master-checklist.md
+├── progress-tracker.md
+├── findings-register.md
+├── dependency-ledger.md
+├── production-verification-ledger.md
+├── baseline/
+│   ├── repository-baseline.md
+│   ├── historical-evidence-index.md
+│   ├── database-discovery-baseline.md
+│   └── evidence/
+├── stage-01/
+│   └── prompt-01-report.md
+├── stage-02/
+├── stage-03/
+├── stage-04/
+├── stage-05/
+├── stage-06/
+├── stage-07/
+├── stage-08/
+└── stage-09/
+```
+
+Create only the documentation and directories necessary for the current prompt.
+
+Future stage directories and reports may be created when needed.
+
+Do not create fabricated completion reports for future prompts.
+
+---
+
+## 19. MASTER PLAN DOCUMENT
+
+Create or update:
+
+`docs/database-completion/master-plan.md`
+
+Preserve the approved 10-stage, 40-prompt sequence exactly.
+
+### Stage 01 — Database Foundation & Baseline
+
+- 01 — Database Evidence & Repository Baseline
+- 02 — Isolated Database Environment
+- 03 — Database Test Baseline
+- 04 — Architecture & Environment Contract
+
+### Stage 02 — Migration Integrity & Upgrade Safety
+
+- 05 — Migration Chain & Journal Audit
+- 06 — Unknown Migration Fingerprint Investigation
+- 07 — Fresh Database Migration Verification
+- 08 — Existing Database Upgrade Verification
+- 09 — Migration Safety Hardening & Documentation
+
+### Stage 03 — Database Roles & Least Privilege
+
+- 10 — Database Role Architecture
+- 11 — Runtime Least-Privilege Hardening
+- 12 — PUBLIC Grants & Privileged Functions
+- 13 — Database Privilege Verification
+
+### Stage 04 — RLS, Tenant Isolation & API Integration
+
+- 14 — Complete RLS Policy Audit
+- 15 — Trusted Database Context Architecture
+- 16 — Claim Bridge Integration
+- 17 — Transaction & Connection Pool Isolation
+- 18 — Identity, Bootstrap & Platform Security
+- 19 — Background Worker Database Security
+- 20 — Full RLS Security Verification
+
+### Stage 05 — Relational & Historical Integrity
+
+- 21 — Relational Integrity & Constraint Matrix
+- 22 — Cross-Tenant Composite Foreign Keys
+- 23 — Grade History & Audit Immutability
+- 24 — Constraints, Cascades & Lifecycle Safety
+- 25 — Academic Historical Integrity Verification
+
+### Stage 06 — Concurrency & Durable Persistence
+
+- 26 — Academic Concurrency & Transaction Safety
+- 27 — Worker Leasing & Durable Idempotency
+- 28 — File Metadata & Attachment Integrity
+
+### Stage 07 — Database Performance & Indexing
+
+- 29 — Database Workload & Query Inventory
+- 30 — Foreign Key & Composite Index Analysis
+- 31 — Evidence-Based Index & Query Optimization
+- 32 — Connection Pooling & Scalability Verification
+
+### Stage 08 — Backup, Recovery & Retention
+
+- 33 — Backup Policy & Recovery Objectives
+- 34 — Backup Tooling & Security
+- 35 — Full Isolated Restore Rehearsal
+- 36 — Retention & Orphan Reconciliation
+
+### Stage 09 — Database Integration & Quality
+
+- 37 — Restricted Runtime Integration Testing
+- 38 — Full Repository Quality & Regression
+- 39 — Database Documentation & Final Handoff
+
+### Stage 10 — Final Database Audit
+
+- 40 — Independent Final Database Audit & Closure Decision
+
+Include objectives, scope boundaries, stage dependencies and completion requirements from the approved orientation.
+
+Do not independently redesign or reorder the plan.
+
+---
+
+## 20. MASTER CHECKLIST
+
+Create:
+
+`docs/database-completion/master-checklist.md`
+
+Include all 40 planned prompts.
+
+Each prompt must have its own checklist entry.
+
+Include:
+
+- prompt number;
+- prompt title;
+- stage;
+- required predecessor;
+- current status;
+- associated findings;
+- required completion evidence;
+- report location.
+
+Use consistent status definitions:
+
+- NOT STARTED
+- IN PROGRESS
+- COMPLETE
+- NOT COMPLETE
+- BLOCKED
+
+Initially, Prompts 02–40 must remain NOT STARTED.
+
+Prompt 01 may be marked COMPLETE only after all mandatory completion criteria have been verified.
+
+Do not mark stages complete prematurely.
+
+---
+
+## 21. PROGRESS TRACKER
+
+Create:
+
+`docs/database-completion/progress-tracker.md`
+
+Include:
+
+| Stage | Prompt Range | Planned Cumulative Progress |
+|---|---|---:|
+| Stage 01 | 01–04 | 10% |
+| Stage 02 | 05–09 | 22.5% |
+| Stage 03 | 10–13 | 32.5% |
+| Stage 04 | 14–20 | 50% |
+| Stage 05 | 21–25 | 62.5% |
+| Stage 06 | 26–28 | 70% |
+| Stage 07 | 29–32 | 80% |
+| Stage 08 | 33–36 | 90% |
+| Stage 09 | 37–39 | 97.5% |
+| Stage 10 | 40 | 100% |
+
+Progress rules:
+
+- Each successfully completed numbered prompt contributes 2.5%.
+- Prompt 00 does not contribute to implementation progress.
+- Recovery prompts do not increase planned progress automatically.
+- Receiving instructions does not constitute completion.
+- Blocked or incomplete prompts do not contribute to progress.
+- Percentages represent completed prompt count, not production readiness.
+
+After successful Prompt 01 completion, record:
+
+- Completed prompts: 1/40.
+- Remaining prompts: 39/40.
+- Cumulative progress: 2.5%.
+- Current stage: Stage 01.
+- Completed stages: 0/10.
+- Next prompt: Prompt 02.
+
+---
+
+## 22. HISTORICAL VERIFICATION BASELINE
+
+Preserve the Final Backend Audit test results.
+
+| Suite | Files | Tests | Failed | Skipped |
+|---|---:|---:|---:|---:|
+| API | 188 | 3,481 | 0 | 0 |
+| Database Unit | 5 | 92 | 0 | 0 |
+| Database Integration | 32 | 489 | 0 | 0 |
+| Web | 183 | 2,085 | 0 | 0 |
+| TOTAL | 408 | 6,147 | 0 | 0 |
+
+Label:
+
+`HISTORICAL BASELINE — NOT RE-EXECUTED DURING PROMPT 01`
+
+Do not run the full repository suite during this prompt.
+
+Do not prepare or seed a test database.
+
+Fresh verification belongs to Prompt 03.
+
+---
+
+## 23. PRODUCTION VERIFICATION LEDGER
+
+Create:
+
+`docs/database-completion/production-verification-ledger.md`
+
+Track at least:
+
+1. Actual hosted PostgreSQL version.
+2. Production migration history.
+3. Production runtime database role.
+4. Migration execution role.
+5. Table ownership.
+6. Effective grants and inherited privileges.
+7. Actual RLS enforcement.
+8. Tenant context propagation.
+9. Connection pooler compatibility.
+10. Production schema compatibility.
+11. Production workload measurements.
+12. Database backup configuration.
+13. Approved recovery objectives.
+14. Isolated production-provider restore verification.
+15. Supabase Auth verification.
+16. Supabase Storage verification.
+17. Private bucket configuration.
+18. Secret management and database connectivity.
+19. Deployment prerequisites.
+
+Use status:
+
+`NOT VERIFIED — FUTURE AUTHORIZED PRODUCTION STAGE`
+
+unless sufficient actual evidence establishes a different status.
+
+Do not contact hosted services to complete this ledger.
+
+---
+
+## 24. LOCAL ENVIRONMENT SAFETY RECORD
+
+Preserve historical local configuration observations:
+
+- PostgreSQL 16.9.
+- Host: `127.0.0.1`.
+- Port: `55432`.
+- Development database: `education_platform_dev`.
+- Historical isolated test database: `campus_phase05_test_20261123`.
+
+Clearly identify these as historical configuration observations.
+
+The default `.env` was previously reported to contain a remote database target.
+
+Record the mandatory rule:
+
+`DATABASE-MUTATING VERIFICATION MUST NEVER USE AN UNVERIFIED DEFAULT DATABASE TARGET.`
+
+Do not print:
+
+- actual DATABASE_URL;
+- actual DATABASE_MIGRATION_URL;
+- passwords;
+- access tokens;
+- Supabase keys;
+- provider credentials.
+
+Do not edit `.env`.
+
+Do not establish database connections during this prompt.
+
+Actual environment verification and preparation belong to Prompt 02.
+
+---
+
+## 25. COMPLETION REPORT STANDARD
+
+Establish a reusable reporting convention for every future prompt.
+
+Each report must contain:
+
+### Identification
+
+- prompt number;
+- stage;
+- objective;
+- completion status.
+
+### Starting state
+
+- branch;
+- HEAD;
+- working-tree status;
+- previous completion evidence.
+
+### Evidence
+
+- inspected files;
+- relevant source references;
+- historical evidence;
+- current verification evidence;
+- unavailable evidence.
+
+### Implementation
+
+- changed files;
+- database objects affected;
+- migration changes where authorized;
+- security impact;
+- compatibility impact.
+
+### Verification
+
+- commands executed;
+- tests executed;
+- actual results;
+- failures;
+- skipped checks;
+- checks not executed.
+
+### Handoff
+
+- remaining findings;
+- dependencies;
+- production limitations;
+- next-prompt prerequisites;
+- readiness decision.
+
+### Safety
+
+- source changes;
+- database changes;
+- production access;
+- secret exposure;
+- Git operations;
+- deployment.
+
+All reports must distinguish actual execution from planned work.
+
+---
+
+## 26. HISTORICAL EVIDENCE CLASSIFICATION
+
+Use consistent evidence labels:
+
+- SOURCE VERIFIED
+- HISTORICAL AUDIT EVIDENCE
+- SUPPLIED REPORT EVIDENCE
+- LOCAL RUNTIME VERIFIED
+- AUTOMATED TEST VERIFIED
+- RESTRICTED-ROLE VERIFIED
+- DOCUMENTATION ONLY
+- NOT VERIFIED
+- NOT APPLICABLE
+- BLOCKED
+
+For Prompt 01, most newly established evidence should be source-level or documentation-level.
+
+Do not claim fresh runtime or automated-test verification that did not occur.
+
+---
+
+## 27. DOCUMENTATION QUALITY
+
+All newly created documentation must be:
+
+- accurate;
+- consistent;
+- understandable;
+- maintainable;
+- free of secrets;
+- free of real student data;
+- traceable to actual evidence.
+
+Avoid unnecessary duplication.
+
+If an original report contains sensitive information, do not copy that information into repository documentation.
+
+Preserve existing accurate project documentation.
+
+Do not overwrite unrelated documents.
+
+---
+
+## 28. DOCUMENTATION CONSISTENCY CHECK
+
+Before completing Prompt 01, verify:
+
+- the master plan contains exactly 10 stages;
+- the master plan contains exactly 40 numbered prompts;
+- every prompt appears once in the checklist;
+- stage ranges match the approved plan;
+- progress percentages are correct;
+- all 10 primary findings are recorded;
+- all six inherited dependencies are recorded;
+- production verification requirements remain separate;
+- historical test counts are labeled correctly;
+- report paths are consistent;
+- no future prompt is falsely marked COMPLETE;
+- no credentials are included;
+- no application source files were changed.
+
+This is documentation verification.
+
+It is not permission to run the full automated test suite.
+
+---
+
+## 29. PRESERVE FRONTEND AND BACKEND CLOSURE
+
+The Frontend and Backend Application Layer are already closed within their approved scopes.
+
+During Prompt 01:
+
+- do not modify frontend code;
+- do not modify backend code;
+- do not modify shared API contracts;
+- do not change business behavior.
+
+Future database-related backend changes will be authorized specifically when required for:
+
+- least-privileged runtime access;
+- Claim Bridge integration;
+- transaction context;
+- RLS enforcement;
+- database integrity;
+- performance compatibility.
+
+Do not begin those changes now.
+
+---
+
+## 30. GIT SAFETY
+
+Do not execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- destructive checkout or restore commands.
+
+Read-only Git inspection is allowed.
+
+The documentation created during Prompt 01 may remain as unstaged or untracked files.
+
+A changed working tree caused only by authorized documentation is expected.
+
+Do not claim the final working tree is clean if documentation changes remain.
+
+---
+
+## 31. USER INTERVENTION POLICY
+
+Prompt 01 must not require:
+
+- creating a Supabase account;
+- creating a Supabase project;
+- purchasing cloud services;
+- supplying production database credentials;
+- configuring production storage;
+- modifying `.env`;
+- accessing production systems.
+
+If historical reports are genuinely unavailable, preserve available reliable evidence and identify the missing material.
+
+Only request user intervention if a mandatory requirement cannot reasonably be established from available evidence.
+
+Do not block the program for nonessential missing historical documentation.
+
+---
+
+## 32. PROMPT 01 SUCCESS CRITERIA
+
+Prompt 01 may be marked COMPLETE only when:
+
+1. The current repository baseline is captured.
+2. The current Git state is accurately documented.
+3. Available historical evidence is indexed.
+4. Missing historical evidence is explicitly identified.
+5. Database discovery findings are preserved.
+6. The approved 10-stage, 40-prompt Master Plan is documented.
+7. The Master Checklist is established.
+8. The progress tracker is established.
+9. All 10 primary findings are recorded.
+10. All six inherited database dependencies are recorded.
+11. Production verification requirements remain visible.
+12. Historical test results are correctly classified.
+13. The completion-report convention is established.
+14. Documentation consistency is verified.
+15. No application source changes occurred.
+16. No database changes occurred.
+17. No production access occurred.
+18. No credentials were exposed.
+19. No Git mutation occurred.
+20. The persistent Prompt 01 completion report exists.
+
+Do not force completion.
+
+---
+
+# REQUIRED FINAL REPORT
+
+## 33. FIRST LINE
+
+Start with exactly one of:
+
+`PROMPT 01/40 — COMPLETE`
+
+`PROMPT 01/40 — NOT COMPLETE`
+
+`PROMPT 01/40 — BLOCKED`
+
+---
+
+## 34. EXECUTIVE SUMMARY
+
+Report:
+
+- actual completion status;
+- repository baseline status;
+- historical evidence status;
+- documentation status;
+- findings register status;
+- dependency ledger status;
+- remaining blockers;
+- whether user intervention is required.
+
+---
+
+## 35. REPOSITORY BASELINE REPORT
+
+Provide:
+
+| Item | Historical State | Current State | Assessment |
+|---|---|---|---|
+| Branch | | | |
+| HEAD | | | |
+| Working Tree | | | |
+| Repository Structure | | | |
+| Database Package | | | |
+| Migration Sources | | | |
+| Security Bridge | | | |
+
+Use actual evidence.
+
+---
+
+## 36. EVIDENCE INVENTORY
+
+Provide:
+
+| Evidence | Available | Source | Verification Category | Limitation |
+|---|---|---|---|---|
+| Frontend Closure | | | | |
+| Final Backend Audit | | | | |
+| Backend Handoff | | | | |
+| Database Discovery Audit | | | | |
+| Database Master Plan V1 | | | | |
+| Migration Documentation | | | | |
+| Security Documentation | | | | |
+| Backup/Restore Documentation | | | | |
+
+Do not invent missing original reports.
+
+---
+
+## 37. DOCUMENTATION REPORT
+
+For every created or updated document report:
+
+- exact file path;
+- purpose;
+- main content;
+- source evidence;
+- completion status.
+
+Confirm the existence of:
+
+- master plan;
+- master checklist;
+- progress tracker;
+- findings register;
+- dependency ledger;
+- production verification ledger;
+- repository baseline;
+- historical evidence index;
+- Prompt 01 completion report.
+
+---
+
+## 38. FINDINGS AND DEPENDENCIES REPORT
+
+Confirm:
+
+- Primary database findings recorded: N/10.
+- Backend database dependencies recorded: N/6.
+- Findings resolved during Prompt 01: actual number.
+- Production verification requirements recorded: actual number.
+- Findings omitted: actual number.
+
+Document every omission or discrepancy.
+
+Do not present documentation as remediation.
+
+---
+
+## 39. VERIFICATION REPORT
+
+Provide:
+
+| Verification | Result | Evidence |
+|---|---|---|
+| Repository Inspection | | |
+| Historical Evidence Inventory | | |
+| Master Plan Consistency | | |
+| Checklist Consistency | | |
+| Progress Calculation | | |
+| Findings Register Completeness | | |
+| Dependency Ledger Completeness | | |
+| Documentation Integrity | | |
+| Source Preservation | | |
+| Database Safety | | |
+
+Explicitly state:
+
+`Full repository tests were not executed during Prompt 01 because fresh baseline verification belongs to Prompt 03.`
+
+Do not report unexecuted tests as PASS.
+
+---
+
+## 40. SAFETY REPORT
+
+Confirm:
+
+- application source modified? YES/NO;
+- frontend source modified? YES/NO;
+- documentation modified? YES/NO;
+- database schema modified? YES/NO;
+- migration files modified? YES/NO;
+- database records modified? YES/NO;
+- database roles modified? YES/NO;
+- RLS policies modified? YES/NO;
+- database connection established? YES/NO;
+- production database contacted? YES/NO;
+- Supabase contacted? YES/NO;
+- environment files modified? YES/NO;
+- dependencies modified? YES/NO;
+- credentials exposed? YES/NO;
+- deployment performed? YES/NO.
+
+The only expected modifications are authorized database-program documentation.
+
+---
+
+## 41. GIT REPORT
+
+Report:
+
+- initial branch;
+- final branch;
+- initial HEAD;
+- final HEAD;
+- initial working-tree state;
+- final working-tree state;
+- authorized documentation changes;
+- unexpected changes if any.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 42. PERSISTENT COMPLETION REPORT
+
+Save the actual Prompt 01 completion report to:
+
+`docs/database-completion/stage-01/prompt-01-report.md`
+
+or the canonical equivalent if an existing approved documentation structure is reused.
+
+The report must include the actual completion status and readiness decision.
+
+Do not merely create an empty report template.
+
+Verify that the saved report exists and contains the required evidence.
+
+---
+
+## 43. PROGRAM PROGRESS
+
+If successful, report:
+
+| Metric | Status |
+|---|---|
+| Completed Prompts | 1/40 |
+| Remaining Prompts | 39/40 |
+| Cumulative Progress | 2.5% |
+| Current Stage | 01/10 |
+| Completed Stages | 0/10 |
+| Next Prompt | 02/40 |
+| Database Implementation | IN PROGRESS |
+| Production Readiness | NOT APPROVED |
+
+If unsuccessful, preserve the previous confirmed progress.
+
+---
+
+## 44. FINAL READINESS DECISION
+
+If all mandatory Prompt 01 requirements pass, end the persistent report and final response with:
+
+`PROMPT 01/40 — COMPLETE`
+
+`READY FOR PROMPT 02/40 — ISOLATED DATABASE ENVIRONMENT`
+
+Otherwise end with:
+
+`NOT READY FOR PROMPT 02/40`
+
+followed by the exact blockers and required actions.
+
+Do not begin Prompt 02 automatically.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Prompt 01 now.
+
+Establish the authoritative repository, historical evidence, database findings, dependency, documentation, and progress baseline for the complete Database Completion Program.
+
+Preserve the approved 10-stage, 40-prompt Master Plan.
+
+Create persistent documentation so that future implementation evidence cannot depend exclusively on conversation history.
+
+Do not fabricate historical reports.
+
+Do not claim fresh test verification.
+
+Do not modify application source.
+
+Do not modify database schema.
+
+Do not create or execute migrations.
+
+Do not connect to a database.
+
+Do not connect to Supabase.
+
+Do not request production credentials.
+
+Do not modify environment files.
+
+Do not install dependencies.
+
+Do not perform Git mutation.
+
+Do not deploy.
+
+Verify documentation completeness and consistency.
+
+Save the actual Prompt 01 completion report.
+
+Update progress only after successful completion.
+
+Return the required report and stop.
+
+DO NOT BEGIN PROMPT 02.
+
+DO NOT BEGIN DATABASE IMPLEMENTATION.
+
+DO NOT CLAIM PRODUCTION READINESS.

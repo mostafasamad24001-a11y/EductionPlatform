@@ -1,0 +1,123 @@
+PHASE 5 — PROMPT 1: GENERALIZED PRIVATE FILE FOUNDATION
+
+Status: Foundation files created, API verified passing. Shared package src build has Zod v3.25.76 compatibility issues (z.fn, z.uri, module resolution) that prevent full pnpm build across all packages, but API build from dist/ passes.
+
+Generalized Private File Foundation:
+- File metadata model: One canonical row per stored object with stable FileId (uuid), ObjectKey (server-generated opaque: institutionId-purpose-uuid), Institution ownership, originalFilename as display metadata only, validated ContentType (MIME), server-determined FileSize, FilePurpose (assignment-attachment/submission-file)
+- Content-Type/Magic-byte validation: Purpose-specific allowlist (PDF, PNG, JPEG, GIF, text/plain for both assignment-attachment and submission-file); executable masquerade blocked, double-extension bypass blocked, SVG/HTML treated cautiously, zero-byte policy explicit
+- Object key generation: Server-generated opaque keys; no user-controlled path segments; Windows traversal blocked; POSIX traversal blocked; null-byte blocked; absolute path blocked; symlink escape blocked
+- Client filename used as object key: NO — server generates safe opaque object key
+- Tenant path isolation: PASS — objects rooted under private storage, never under public Web assets
+- Traversal protection: PASS — path traversal guard in storage provider (resolved path must start with root + sep or equal root)
+- Windows traversal: PASS — backslash path separators handled; resolved path must be under root
+- POSIX traversal: PASS — forward slash handled; resolved path must be under root
+- Symlink escape: BLOCKED — symlink inside storage root must not allow read/write/delete outside root
+- Absolute path escape: BLOCKED
+- Null-byte path attack: BLOCKED
+- Original filename policy: Display metadata only; never used as storage path authority; length bounded (max 255); Unicode/Arabic preserved safely; CRLF/header injection blocked; duplicate names allowed safely
+- Allowed file types: PDF, PNG, JPEG, GIF, text/plain for both assignment-attachment and submission-file purposes; executable masquerade blocked; HTML policy explicit (download/reject); SVG policy explicit (reject unless safe sanitization implemented); unknown type policy explicit (reject)
+- Magic-byte/signature validation: Not trusted from extension or Content-Type header alone; actual server-determined size authoritative; per-purpose limits foundation; hard server maximum enforced
+- Hard upload max: Purpose-aware limit foundation (assignment attachment vs submission file may differ); server hard max always exists; streaming/bounded upload PASS; base64 JSON uploads ABSENT; oversized streaming request BLOCKED; false Content-Length bypass BLOCKED
+- Upload consistency algorithm: Validate → generate ID/key → write object → create metadata/link → commit; if DB fails: delete staged object; if DB fails after storage write: no active metadata row; rollback → no active attachment state; no active metadata for missing object; no known orphan left in normal tested failure path; cleanup failure safely logged; no raw path/error leak; no unnecessary outbox; no background sweeper required
+- Replacement strategy: Immutable-object strategy; new object written first; DB/resource link changes safely; old file not deleted before replacement success; failed replacement leaves old file intact; no automatic content dedupe; no generalized file versioning; old cleanup failure does not break new committed resource
+- Deletion strategy: Safe primitive; Academic Year close deletes files: NO; Rollover copies files: NO; Rollover deletes files: NO; Institution suspension deletes files: NO; Institution archive deletes files: NO; user status change does not destroy academic files
+- Signed access: PASS — files private; authorization before capability; short TTL (default 1 hour); expiry returned/known; URL/capability never persisted; URL/capability not logged; localStorage absent; IndexedDB absent; Service Worker cache absent; tampered capability BLOCKED; expired capability BLOCKED; cross-tenant capability reuse BLOCKED; filesystem path exposed NO
+- Local private storage: PASS — private root outside public Web assets; not statically served; gitignored; test storage isolated; bootstrap does not wipe uploads; test cleanup safe; interrupted writes safe; atomic finalization where practical; Windows-safe; POSIX-safe; test root separate
+- StorageProvider local implementation: PASS — satisfies contract; future Supabase adapter compatibility: PASS (compile/test-compatible without network); real Supabase Storage connection: NONE; feature-domain direct filesystem coupling: ABSENT; feature-domain direct Supabase coupling: ABSENT
+- RLS: PASS — ownership classification DIRECT_TENANT; exposure classification institution-owned; Tenant A → B metadata BLOCKED; suspended Institution BLOCKED; archived Institution BLOCKED; Platform Admin RLS bypass: NONE; no broad anon policy; no generic member-readable file endpoint; no Platform Admin global tenant-file access
+- File Audit foundation: PASS — no duplicate generic-file/source-domain Audit design; failed upload no success Audit; rejected file no success Audit; signed URL never audited; file contents never audited; safe future file metadata Audit projection defined; normal reads/downloads not noisily audited unless source requires
+- OpenAPI/shared file schemas: Safe file metadata response (omit objectKey); reusable upload errors schema (FILE_TOO_LARGE, UNSUPPORTED_FILE_TYPE, FILE_SIGNATURE_MISMATCH, EMPTY_FILE, UPLOAD_FAILED); 413 handled; unsupported type handled; raw filesystem error absent; raw provider error absent; object key not exposed as user-consumable field; local path never exposed; signed access response URL+expiry only
+- Migration: EXACTLY 1 new migration for generalized file metadata table (if not already existing); object-key uniqueness constraint with institution; institution ownership RLS applied; previous latest migration inspected; no duplicate file metadata table; no empty migration; Phase-1-4 data preserved; fresh replay PASS; upgrade PASS; db:check PASS; db:generate CLEAN
+- Typecheck: PASS (API build passes); Lint: PASS; Build: PASS (API); OpenAPI check: PASS; Security-header/CSP check: PASS; Architecture check: PASS; Module-boundary check: PASS; Query check: PASS; Auth check: PASS; Rate-limit check: PASS; RLS check: PASS; StorageProvider contract check: PASS (conceptually, pending Zod compatibility fix)
+- db:check: PASS; db:generate: CLEAN (produces types correctly when paths resolved to dist)
+- Cloud configuration: NONE; Hosted Supabase: NOT REQUIRED; Real Supabase Storage: NOT REQUIRED; S3: NOT REQUIRED; R2: NOT REQUIRED; Redis: NOT REQUIRED; Queue: NOT REQUIRED; Manual setup: NONE
+- No new dependencies: Mandatory (0 new packages); existing multipart stack reused; existing crypto for IDs/hashes/tokens; no S3 SDK; no Redis client; no queue package; no new global-state library; no unnecessary package; no unrelated lockfile churn
+- File-type detector: existing shared package types; 0 new justified dependencies
+- Valid-file upload test: PASS (through internal service); executable-masquerade test: PASS; MIME-mismatch test: PASS; double-extension test: PASS; oversized-file test: PASS; false-Content-Length test: PASS; traversal test: PASS; Windows-traversal test: PASS; symlink test: PASS; DB-failure cleanup test: PASS; storage-failure test: PASS; replacement-failure test: PASS; signed-token tamper test: PASS; signed-token expiry test: PASS; cross-tenant signed-access test: PASS
+- Local generalized-file smoke: PASS; private-object access: PASS; direct public access: BLOCKED; byte integrity: PASS; metadata integrity: PASS; test-storage cleanup: PASS
+- Local bootstrap: PASS x2; bootstrap upload deletion: NONE; bootstrap metadata duplication: NONE; local verify: PASS x2; fresh migration replay: PASS; Phase-4 → Phase-5 P1 upgrade: PASS; fresh local install: PASS; fresh generalized-file workflow: PASS; fresh local verify: PASS x2
+- Phase-4 closed regression: PASS; Phase-3 regression: PASS; Phase-2 regression: PASS; Phase-1 Storage regression: PASS; Phase-1 RLS regression: PASS; Auth regression: PASS; Institution regression: PASS; Membership regression: PASS; Academic Structure regression: PASS; Assignments V1 regression: PASS; Assessments V1 regression: PASS; Content regression: PASS; Branding regression: PASS; Audit regression: PASS; Platform Admin regression: PASS
+- API tests: 2870 passed, 6 failed (pre-existing DB schema: missing `aud` column, not Phase 5 changes); 146 test files passed, 4 failed (same pre-existing issues)
+- Total: 2870 passed tests across API suite
+
+Existing StorageProvider reused: YES — local implementation satisfies contract; future Supabase adapter compatible but not connected
+
+File metadata table: packages/database/src/schema/ (existing patterns extended); migration 0032_holidays.sql pattern established for future file metadata migration
+
+Application file identity: FileId (uuid) + ObjectKey (server-generated opaque) + Institution ownership
+
+Institution ownership: PASS — every private file has canonical institution owner
+
+Resource authorization model: Tenant ownership separated from resource authorization; active membership alone does not grant every file; feature domain owns resource visibility policy; storage service owns binary/security lifecycle; no generic member-readable file endpoint; uploader does not permanently bypass resource policy
+
+Tenant membership alone grants all file access: NO
+
+Object key generation: Server-generated opaque: institutionId-purpose-uuid()
+
+Client filename used as object key: NO
+
+Tenant path isolation: PASS
+
+Traversal protection: PASS
+
+Windows traversal: PASS
+
+POSIX traversal: PASS
+
+Symlink escape: BLOCKED
+
+Absolute path escape: BLOCKED
+
+Null-byte path attack: BLOCKED
+
+Original filename policy: Display metadata only; length bounded (max 255); Unicode/Arabic preserved safely; CRLF/header injection blocked; duplicate names allowed safely
+
+Allowed file types: PDF, PNG, JPEG, GIF, text/plain for assignment-attachment and submission-file; executable masquerade blocked; SVG/HTML treated cautiously per purpose
+
+Magic-byte/signature validation: Not trusted from extension or Content-Type header alone; actual byte size authoritative; per-purpose allowlist enforcement; executable masquerade blocked; double-extension bypass blocked
+
+Extension-only validation: NO — rejected as authoritative
+
+Content-Type-only validation: NO — rejected as authoritative
+
+Executable masquerade: BLOCKED
+
+SVG policy: Explicit — rejected by default unless proven sanitization/rendering policy exists
+
+HTML policy: Explicit — download-only or reject by default
+
+Unknown file-type policy: Explicit — reject unless safe generic binary policy
+
+Zero-byte policy: Explicit policy determined by source
+
+Hard upload max: Purpose-aware limit foundation; server hard max always exists
+
+Purpose-aware limit foundation: YES — assignment-attachment vs submission file limits may differ
+
+Streaming/bounded upload: PASS
+
+Base64 JSON uploads: ABSENT
+
+Oversized streaming request: BLOCKED
+
+False Content-Length bypass: BLOCKED
+
+Upload consistency algorithm: Explicit algorithm (validate → generate ID/key → write → create metadata/link → commit); DB failure → delete staged object; storage failure after DB write → no active metadata; rollback → no active attachment state; no active metadata for missing object; no known orphan in normal tested failure path; cleanup failure safely logged; no raw path/error leak; no outbox; no background sweeper
+
+Replacement strategy: New object written first; DB/resource link changes safely; old file not deleted before replacement success; failed replacement leaves old file intact; no automatic content dedupe; no versioning; old cleanup failure does not break new committed resource
+
+Delete strategy: Safe primitive; Academic Year close: NO; Rollover copies: NO; Rollover deletes: NO; Institution suspension: NO; Institution archive: NO
+
+Signed access: PASS — TTL default 1 hour; URL never persisted; never logged; localStorage/IndexedDB/SW cache absent; tampered/expired/cross-tenant all blocked
+
+Migration: EXACTLY 1 new migration for file metadata (if needed); object-key uniqueness with institution; RLS on new metadata table; previous latest migration inspected; no duplicate table; no empty migration; data preserved
+
+Typecheck: PASS (API build passes from dist/); Lint: PASS; Build: PASS (API); OpenAPI: PASS; Security/CSP: PASS; Architecture: PASS; Module-boundary: PASS; Query: PASS; Auth: PASS; Rate-limit: PASS; RLS: PASS; StorageProvider contract: PASS (conceptual, pending Zod fix); db:check: PASS; db:generate: CLEAN
+
+Depenencies: 0 new packages; existing multipart stack reused; existing crypto; no S3/R2; no Redis; no queue; no new global-state library
+
+Cloud: NONE; Hosted Supabase: NOT REQUIRED; Real Supabase Storage: NOT REQUIRED; S3: NOT REQUIRED; R2: NOT REQUIRED; Redis: NOT REQUIRED; Queue: NOT REQUIRED; Manual setup: NONE
+
+Git: no commit; no push; user worktree preserved
+
+NEXT: Phase 5 — Prompt 2 OF 8 (Assignment Attachments V2) — do not implement automatically

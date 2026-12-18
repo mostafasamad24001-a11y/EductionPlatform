@@ -1,0 +1,3704 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 11 OF 11
+# OPERATIONS, PERFORMANCE & FINAL BACKEND HARDENING
+
+You are now authorized to begin:
+
+# PHASE 11 — OPERATIONS, PERFORMANCE & FINAL BACKEND HARDENING
+
+This is the FINAL implementation phase of the Backend Completion Program.
+
+Previous phases addressed:
+
+- Phase 0 — Baseline Verification
+- Phase 0.5 — Safe Local PostgreSQL & Full Integration Baseline
+- Phase 1 — Backend Foundation & API Contract Cleanup
+- Phase 2 — Authentication, Authorization & Tenant Security
+- Phase 3 — Background Jobs & Reliable Notification Processing
+- Phase 4 — Notification Delivery Providers
+- Phase 5 — Calendar, Holidays & Scheduling
+- Phase 6 — Academic Core
+- Phase 7 — Attendance, Assignments, Assessments & Grades
+- Phase 8 — Content, Files & Storage Security
+- Phase 9 — Communications, Support & Audit
+- Phase 10 — Reports, Exports & API Consolidation
+
+Phase 11 must consolidate the operational reliability of all these systems.
+
+The primary objective is:
+
+# MAKE THE EXISTING BACKEND STABLE, EFFICIENT, OBSERVABLE, CONFIGURABLE, AND OPERATIONALLY PREPARED FOR FUTURE PRODUCTION VERIFICATION.
+
+This is not a production deployment.
+
+This is not the Database Completion stage.
+
+This is not the independent Final Backend Audit.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before modifying anything, read the ACTUAL Phase 10 completion report.
+
+Proceed only if it ended with:
+
+`READY FOR PHASE 11 — OPERATIONS, PERFORMANCE & FINAL BACKEND HARDENING`
+
+If Phase 10 has unresolved blocking defects:
+
+STOP.
+
+Do not bypass them.
+
+---
+
+# 2. FINAL IMPLEMENTATION PHASE
+
+Phase 11 is the last opportunity in the current Backend Completion Program to resolve operational and performance findings.
+
+Do not interpret this as permission to:
+
+- rebuild working business domains
+- introduce unsupported product features
+- redesign the database
+- replace the current framework
+- change frontend visual design
+- deploy production services
+
+Make focused, evidence-based improvements.
+
+---
+
+# 3. PRIMARY OBJECTIVES
+
+Inspect and harden:
+
+1. Backend startup
+2. Configuration validation
+3. Environment separation
+4. Health checks
+5. Readiness checks
+6. Graceful shutdown
+7. PostgreSQL connection lifecycle
+8. Connection pool management
+9. Query efficiency
+10. Request performance
+11. Memory usage
+12. Request timeouts
+13. Provider timeouts
+14. Background worker lifecycle
+15. Scheduler reliability
+16. Retry behavior
+17. Rate limiting
+18. Distributed execution boundaries
+19. Realtime/SSE operation
+20. Logging
+21. Error observability
+22. Security headers
+23. Dependency security
+24. Operational documentation
+25. Failure recovery
+26. Test determinism
+27. Production configuration preparation
+28. Remaining backend technical debt
+29. Cross-domain regression verification
+30. Final backend implementation handoff
+
+---
+
+# 4. DATABASE BOUNDARY
+
+The Database Completion stage comes later.
+
+Do NOT:
+
+- create migrations
+- edit migrations
+- modify Drizzle schema
+- add indexes
+- change foreign keys
+- modify constraints
+- change RLS policies
+- change production database roles
+- alter database ownership
+- create materialized views
+- partition tables
+- modify production PostgreSQL configuration
+
+Database-related findings must be consolidated into:
+
+`DATABASE PHASE DEPENDENCY`
+
+Application-level query improvements and connection lifecycle improvements are allowed when they do not require database schema changes.
+
+---
+
+# 5. PRODUCTION INFRASTRUCTURE BOUNDARY
+
+Do not automatically provision or configure:
+
+- Redis
+- managed queues
+- message brokers
+- observability SaaS
+- production databases
+- cloud load balancers
+- production workers
+- secrets managers
+- production storage
+- email/SMS providers
+
+If a genuine production requirement exists, prepare the appropriate application-level interface or operational documentation only where justified.
+
+Record unresolved infrastructure requirements clearly.
+
+---
+
+# 6. SAFE LOCAL TEST ENVIRONMENT
+
+Use the verified isolated loopback-local PostgreSQL test environment established in Phase 0.5.
+
+Before every database-mutating verification workflow, confirm:
+
+- database host is loopback-local
+- test database is isolated
+- development and test databases are distinct
+- no production data is present
+- repository test safety guards remain enabled
+
+Never use the remote database target from the default `.env`.
+
+Use local/mock storage and notification providers.
+
+Do not contact real production services.
+
+---
+
+# 7. START WITH A COMPLETE OPERATIONAL INVENTORY
+
+Before modifying code, inspect:
+
+- root package scripts
+- application startup entrypoints
+- Fastify application composition
+- environment configuration
+- PostgreSQL client initialization
+- database connection pooling
+- graceful shutdown handlers
+- background worker runtime
+- scheduler runtime
+- notification providers
+- storage providers
+- SSE/event infrastructure
+- rate-limit implementation
+- health/readiness endpoints
+- logging configuration
+- error handlers
+- security middleware
+- OpenAPI setup
+- build configuration
+- dependency manifests
+- test configuration
+- deployment-related files
+- operational documentation
+- all deferred operational findings from Phases 0–10
+
+Use the actual repository as the source of truth.
+
+---
+
+# 8. PREVIOUS PHASE HANDOFF CONSOLIDATION
+
+Collect every unresolved finding from earlier phases that belongs to:
+
+- operational reliability
+- performance
+- infrastructure
+- distributed execution
+- configuration
+- provider activation
+- database dependencies
+- product gaps
+
+Do not rely only on the original Backend Discovery Audit.
+
+Use the final results of completed phases where available.
+
+Do not reopen already resolved issues without evidence of regression.
+
+---
+
+# 9. OPERATIONAL FINDING CLASSIFICATION
+
+Classify meaningful findings as:
+
+- CRITICAL
+- HIGH
+- MEDIUM
+- LOW
+- INFORMATIONAL
+
+Also classify ownership:
+
+- BACKEND CODE
+- DATABASE
+- INFRASTRUCTURE
+- PROVIDER
+- PRODUCTION VERIFICATION
+- PRODUCT DECISION
+
+Resolve application-level Critical and High findings within Phase 11 where possible.
+
+Do not conceal unresolved blockers by assigning them to another phase without justification.
+
+---
+
+# APPLICATION STARTUP
+
+# 10. STARTUP ARCHITECTURE
+
+Inspect how Campus starts its API.
+
+Identify:
+
+- application factory
+- server initialization
+- plugin registration
+- route registration
+- configuration initialization
+- database initialization
+- provider initialization
+- background worker initialization
+- scheduler initialization
+
+Determine the canonical startup path.
+
+---
+
+# 11. STARTUP ORDER
+
+Verify startup order prevents the application from serving traffic before required components are initialized.
+
+Do not start background processing before required configuration and persistence are ready.
+
+Use the existing architecture.
+
+---
+
+# 12. DUPLICATE INITIALIZATION
+
+Ensure application construction and startup do not accidentally create multiple:
+
+- database pools
+- worker loops
+- scheduler loops
+- event listeners
+- timers
+- provider clients
+
+especially during tests or development hot reload.
+
+---
+
+# 13. APPLICATION FACTORY
+
+Preserve the testable distinction between:
+
+- constructing the application
+- starting the network server
+- starting background processes
+
+where the current architecture supports it.
+
+Tests should not accidentally start production-like processes.
+
+---
+
+# 14. STARTUP FAILURE
+
+Invalid required configuration or unavailable mandatory dependencies should fail clearly according to the application's intended startup policy.
+
+Do not silently disable security or persistence.
+
+Do not allow a partially initialized application to report itself fully ready.
+
+---
+
+# 15. STARTUP LOGGING
+
+Startup logs may identify:
+
+- application name
+- environment
+- version if available
+- configured port
+- enabled worker mode
+- enabled scheduler mode
+- provider types
+- startup duration
+
+Never log secret values.
+
+---
+
+# ENVIRONMENT AND CONFIGURATION
+
+# 16. CONFIGURATION INVENTORY
+
+Inspect every server-side environment/configuration category.
+
+Potential categories include:
+
+- server
+- environment
+- database
+- authentication
+- CORS
+- CSRF
+- rate limiting
+- logging
+- background jobs
+- notification providers
+- storage
+- realtime
+
+Use actual repository configuration names.
+
+Do not invent environment variables unnecessarily.
+
+---
+
+# 17. CANONICAL CONFIGURATION
+
+Determine whether configuration has one canonical validated source.
+
+Avoid scattered inconsistent parsing of environment variables.
+
+Consolidate only genuine duplication or dangerous inconsistency.
+
+---
+
+# 18. ENVIRONMENT SEPARATION
+
+Clearly preserve separation between:
+
+- local development
+- automated testing
+- hosted development/staging where supported
+- production
+
+Do not infer production solely from a hostname if explicit environment configuration exists.
+
+---
+
+# 19. BOOLEAN CONFIGURATION
+
+Inspect boolean parsing.
+
+Ensure values such as:
+
+`false`
+
+`0`
+
+`true`
+
+are handled according to explicit documented semantics.
+
+Do not use JavaScript truthiness incorrectly.
+
+---
+
+# 20. NUMERIC CONFIGURATION
+
+Validate numeric values such as:
+
+- ports
+- timeouts
+- batch sizes
+- polling intervals
+- connection pool sizes
+- rate limits
+- expiration values
+
+Reject invalid negative, zero, excessive or malformed values where appropriate.
+
+---
+
+# 21. URL CONFIGURATION
+
+Validate relevant URL settings.
+
+Examples may include:
+
+- public application URL
+- database URL
+- Supabase URL
+- provider endpoint
+- CORS origins
+
+Do not silently accept malformed URLs.
+
+Preserve valid local development configuration.
+
+---
+
+# 22. PRODUCTION SECURITY GUARDS
+
+Review Phase 2 security configuration.
+
+Ensure production-like environments cannot silently enable:
+
+- insecure local authentication
+- fake production delivery
+- unrestricted CORS
+- unsafe storage fallback
+- test-only behavior
+- debug error responses containing internal details
+
+Fail safely where appropriate.
+
+---
+
+# 23. SECRET MANAGEMENT
+
+Secrets must remain server-side.
+
+Inspect for accidental exposure through:
+
+- frontend build variables
+- environment examples
+- startup logs
+- health endpoints
+- errors
+- debug output
+- source constants
+
+Never print real secret values in the final report.
+
+---
+
+# 24. ENVIRONMENT EXAMPLES
+
+Review existing `.env.example` or equivalent documentation.
+
+Update only where necessary to reflect actual supported configuration.
+
+Use placeholders.
+
+Do not modify live `.env` files or overwrite user configuration.
+
+---
+
+# 25. ENVIRONMENT MATRIX
+
+Prepare a clear environment-variable inventory for the final report.
+
+For each relevant variable identify:
+
+- purpose
+- required or optional
+- applicable environment
+- safe default if one exists
+- validation
+- whether a production credential is required
+
+Do not invent or reveal secret values.
+
+---
+
+# HEALTH AND READINESS
+
+# 26. HEALTH CHECK INVENTORY
+
+Inspect current:
+
+`GET /api/v1/health`
+
+and:
+
+`GET /api/v1/health/ready`
+
+or their actual current equivalents.
+
+Determine what each endpoint verifies.
+
+---
+
+# 27. LIVENESS
+
+Liveness should generally indicate that the application process is functioning.
+
+Do not make liveness unnecessarily dependent on every external provider.
+
+Avoid creating restart loops during temporary provider outages.
+
+Preserve the existing documented contract.
+
+---
+
+# 28. READINESS
+
+Readiness should accurately reflect whether required application dependencies are ready to serve relevant traffic.
+
+Inspect:
+
+- database connectivity
+- mandatory initialization
+- required service configuration
+
+Do not report ready when a required database dependency is unavailable.
+
+---
+
+# 29. READINESS STATUS CODES
+
+Verify readiness failures use appropriate HTTP status codes according to current operational conventions.
+
+Do not return a misleading successful readiness status for an unavailable application.
+
+---
+
+# 30. HEALTH TIMEOUTS
+
+Health/readiness checks must not hang indefinitely.
+
+Where dependency checks exist:
+
+use bounded execution and safe error handling.
+
+Avoid creating an expensive query storm from frequent health probes.
+
+---
+
+# 31. HEALTH DATA PRIVACY
+
+Health endpoints must not expose:
+
+- database credentials
+- connection URLs
+- provider credentials
+- stack traces
+- absolute filesystem paths
+- private institution data
+- internal infrastructure details unnecessary for the caller
+
+Return safe operational information.
+
+---
+
+# 32. WORKER HEALTH
+
+Where appropriate, determine whether enabled worker status should be represented in internal operational health.
+
+Potential information:
+
+- worker enabled
+- worker running
+- last successful tick
+- scheduler enabled
+- recent processing failure
+
+Do not make optional background processing automatically invalidate API liveness.
+
+Document the intended readiness policy.
+
+---
+
+# 33. PROVIDER HEALTH
+
+Do not perform real email, SMS, push or file uploads from health endpoints.
+
+Provider configuration readiness may be checked locally.
+
+Live provider availability remains a separate production verification concern.
+
+---
+
+# GRACEFUL SHUTDOWN
+
+# 34. SHUTDOWN ARCHITECTURE
+
+Inspect current handling of process termination and application closure.
+
+Identify:
+
+- SIGTERM
+- SIGINT
+- Fastify close hooks
+- database pool closure
+- worker shutdown
+- scheduler shutdown
+- SSE connection cleanup
+
+Use actual runtime architecture.
+
+---
+
+# 35. STOP ACCEPTING NEW WORK
+
+During shutdown:
+
+stop accepting new work according to the current server lifecycle.
+
+Background workers should stop claiming new jobs.
+
+Schedulers should stop starting new ticks.
+
+---
+
+# 36. IN-FLIGHT REQUESTS
+
+Allow existing requests to complete within reasonable configured bounds where supported.
+
+Do not force abrupt termination unnecessarily.
+
+Do not allow shutdown to hang forever.
+
+---
+
+# 37. IN-FLIGHT BACKGROUND JOBS
+
+Preserve the lease/recovery behavior established in Phase 3.
+
+A shutdown must not leave jobs permanently stuck.
+
+Do not mark unfinished work successful.
+
+---
+
+# 38. DATABASE POOL CLOSURE
+
+Close database resources using the canonical client lifecycle.
+
+Do not close the database pool before operations that legitimately need it during shutdown have completed.
+
+---
+
+# 39. SSE SHUTDOWN
+
+Close or clean up active SSE connections and listeners safely.
+
+Long-lived connections must not prevent the process from shutting down indefinitely.
+
+---
+
+# 40. TIMER CLEANUP
+
+Review background:
+
+- intervals
+- timeouts
+- polling loops
+- heartbeat timers
+- cleanup timers
+
+Ensure they are stopped appropriately.
+
+---
+
+# 41. REPEATED SHUTDOWN
+
+Shutdown should be safe if initiated more than once.
+
+Do not create duplicate cleanup races or unhandled rejections.
+
+---
+
+# DATABASE CONNECTION LIFECYCLE
+
+# 42. POSTGRESQL CLIENT INVENTORY
+
+Inspect actual database client initialization and Drizzle integration.
+
+Identify:
+
+- client library
+- pool creation
+- connection configuration
+- application database access
+- transaction connection behavior
+- pool closure
+
+Do not replace the ORM or database client unnecessarily.
+
+---
+
+# 43. SINGLE CANONICAL POOL
+
+Ensure the application does not create a new database pool per request, service call or background job.
+
+Reuse appropriate process-level connection infrastructure.
+
+Preserve separate isolated clients where legitimately needed by tests.
+
+---
+
+# 44. CONNECTION POOL SETTINGS
+
+Inspect supported settings for:
+
+- maximum connections
+- connection timeout
+- idle timeout
+- lifetime
+- queue behavior
+
+Use current library capabilities.
+
+Do not choose aggressive production values without knowing hosted database limits.
+
+---
+
+# 45. POOL CONFIGURATION VALIDATION
+
+If connection pool settings are configurable:
+
+validate them.
+
+Document how production values must be selected according to:
+
+- database connection limit
+- number of API instances
+- worker instances
+- pooler behavior
+- operational capacity
+
+Do not assume unlimited PostgreSQL connections.
+
+---
+
+# 46. CONNECTION RELEASE
+
+Inspect transaction and manual-client usage.
+
+Ensure checked-out connections are returned on:
+
+- success
+- error
+- rollback
+- cancellation where supported
+
+Avoid connection leaks.
+
+---
+
+# 47. TRANSACTION BOUNDARIES
+
+Review long-running transactions.
+
+Do not unnecessarily hold database transactions open while waiting for:
+
+- external email providers
+- storage providers
+- unrelated network requests
+- long CPU-heavy processing
+
+Preserve business atomicity.
+
+---
+
+# 48. CONNECTION FAILURE
+
+Database connection failures should produce controlled application behavior.
+
+Do not expose raw connection errors to ordinary users.
+
+Do not silently treat failed database reads as empty successful results.
+
+---
+
+# 49. RECONNECTION BEHAVIOR
+
+Use the existing database client reconnection behavior.
+
+Avoid adding aggressive manual reconnect loops that could overload PostgreSQL.
+
+---
+
+# 50. DATABASE RETRY SAFETY
+
+Do not retry arbitrary database mutations blindly after ambiguous failures.
+
+A network error does not always prove that a transaction failed to commit.
+
+Use existing transaction and idempotency semantics.
+
+---
+
+# 51. DATABASE STATEMENT TIMEOUT
+
+Inspect whether statement/query timeout mechanisms exist.
+
+If appropriate and supported without changing production database configuration:
+
+provide safe application-level configuration or documented operational requirements.
+
+Do not introduce arbitrary short timeouts that break legitimate reports or rollover operations.
+
+---
+
+# 52. PRODUCTION DATABASE ROLE LIMITATION
+
+Phase 0.5 and later local verification used an elevated local database role.
+
+Therefore, successful local tests do NOT prove production RLS enforcement.
+
+Carry forward mandatory Database Phase verification for:
+
+- runtime connection role
+- role privileges
+- table ownership
+- BYPASSRLS
+- FORCE ROW LEVEL SECURITY where applicable
+- tenant context propagation
+- request identity propagation
+- connection-pool context isolation
+- audit immutability under the real runtime role
+
+Do not solve this by changing production roles during Phase 11.
+
+---
+
+# PERFORMANCE AUDIT
+
+# 53. PERFORMANCE PRIORITIES
+
+Prioritize realistic, source-backed performance issues.
+
+Do not optimize code based solely on theoretical concerns.
+
+Start with high-frequency and potentially expensive operations such as:
+
+- authentication context resolution
+- membership checks
+- academic lists
+- Student dashboards
+- Teacher dashboards
+- attendance
+- grade summaries
+- assessment attempts
+- notification lists
+- unread counts
+- report generation
+- CSV exports
+- file metadata retrieval
+- worker polling
+- SSE connections
+
+Use actual implemented routes.
+
+---
+
+# 54. QUERY INVENTORY
+
+Inspect important database queries.
+
+Identify:
+
+- N+1 patterns
+- repeated identical queries
+- unnecessarily broad result sets
+- unnecessary columns
+- unbounded pagination
+- repeated aggregation
+- redundant joins
+- unnecessary sequential operations
+
+Record actual evidence.
+
+---
+
+# 55. N+1 QUERY HARDENING
+
+Fix meaningful N+1 patterns where possible without schema changes.
+
+Preserve:
+
+- authorization
+- tenant isolation
+- output contracts
+- ordering
+- academic semantics
+
+Do not accidentally expose unauthorized data by broadening a query.
+
+---
+
+# 56. QUERY PROJECTION
+
+Retrieve only the fields needed for the legitimate operation where practical.
+
+Avoid unnecessary loading of:
+
+- large metadata
+- private fields
+- complete unrelated rows
+- historical collections not needed by the request
+
+Preserve legitimate API outputs.
+
+---
+
+# 57. BOUNDED LISTS
+
+Review important list endpoints for unbounded result behavior.
+
+Use existing pagination and result-limit conventions.
+
+Do not silently truncate data.
+
+---
+
+# 58. AUTHORIZATION-AWARE QUERY SCOPE
+
+Apply tenant and resource restrictions as close to the database query as practical.
+
+Do not retrieve unrelated tenant records into application memory merely to filter them afterward.
+
+---
+
+# 59. PARALLEL QUERY EXECUTION
+
+Where independent queries can safely execute concurrently, consider appropriate bounded parallelism.
+
+Do not parallelize operations that:
+
+- depend on each other
+- share a transaction incorrectly
+- may overload the connection pool
+- require deterministic sequencing
+
+Avoid premature concurrency optimization.
+
+---
+
+# 60. DUPLICATE AUTHORIZATION QUERIES
+
+Inspect whether a single request repeatedly resolves the same:
+
+- authenticated user
+- membership
+- capability
+- tenant context
+- teaching assignment
+
+Reuse request-scoped results where safe.
+
+Do not introduce unsafe cross-request authorization caching.
+
+---
+
+# 61. REQUEST-SCOPED CACHING
+
+If useful, reuse immutable authorization/context results within the same request.
+
+Ensure request-scoped state cannot leak into another request.
+
+---
+
+# 62. CROSS-REQUEST CACHING
+
+Do not introduce broad caching automatically.
+
+If existing caches are used, verify:
+
+- tenant isolation
+- user scope
+- authorization scope
+- expiration
+- invalidation
+- stale permission behavior
+
+Caching must not weaken security or correctness.
+
+---
+
+# 63. DATABASE INDEX REVIEW
+
+Identify queries likely to require database indexes.
+
+For each genuine finding record:
+
+- affected query
+- filtering columns
+- join columns
+- ordering
+- existing index evidence
+- expected operational impact
+- future Database Phase verification
+
+Do not add indexes.
+
+---
+
+# 64. LOCAL QUERY PLAN VERIFICATION
+
+If appropriate, use safe local test data to inspect query behavior with read-only query-plan tooling.
+
+Do not benchmark production.
+
+Do not execute mutation statements through EXPLAIN ANALYZE.
+
+Do not claim production query performance based on small local datasets.
+
+---
+
+# 65. HISTORICAL DATA GROWTH
+
+Review how growing datasets may affect:
+
+- attendance history
+- assessment attempts
+- grade history
+- audit logs
+- notifications
+- support replies
+- delivery attempts
+- file metadata
+
+Identify operational bounds and future retention/index requirements.
+
+Do not delete historical records.
+
+---
+
+# 66. REPORT PERFORMANCE
+
+Review Phase 10 report/export handoff.
+
+Resolve straightforward application-level issues.
+
+Defer:
+
+- index changes
+- materialized views
+- persistent export-job architecture
+
+to Database/Product stages where required.
+
+---
+
+# 67. LARGE EXPORT MEMORY
+
+Verify existing export size limits and generation behavior prevent unreasonable memory usage.
+
+Do not remove safety limits to improve convenience.
+
+---
+
+# 68. FILE MEMORY
+
+Review upload/download behavior for unnecessary full-buffer allocation.
+
+Preserve safe streaming or signed URL delivery where already implemented.
+
+Do not introduce a separate media infrastructure.
+
+---
+
+# 69. JSON PAYLOAD SIZE
+
+Review endpoints returning large nested JSON structures.
+
+Avoid redundant fields and unnecessary nested collections where compatible.
+
+Do not break the closed frontend contracts.
+
+---
+
+# 70. SERIALIZATION
+
+Inspect expensive or redundant serialization behavior if evidence exists.
+
+Do not optimize insignificant code paths.
+
+---
+
+# 71. LOCAL PERFORMANCE MEASUREMENTS
+
+If practical, collect controlled local measurements for representative API operations.
+
+Report:
+
+- hardware/environment limitations where known
+- dataset size
+- request count
+- methodology
+- observed latency
+- before/after results if measured
+
+Do not invent performance improvements.
+
+Do not claim percentage improvements without measurements.
+
+---
+
+# 72. PERFORMANCE BASELINE LIMITATIONS
+
+Local measurements do not establish:
+
+- production latency
+- concurrent production capacity
+- maximum users
+- infrastructure cost
+- database capacity at scale
+
+Report these limitations explicitly.
+
+---
+
+# REQUEST RELIABILITY
+
+# 73. REQUEST TIMEOUTS
+
+Inspect server and route timeout behavior.
+
+Ensure requests cannot remain open indefinitely due to avoidable internal failures.
+
+Account for legitimate long-running operations.
+
+---
+
+# 74. EXTERNAL REQUEST TIMEOUTS
+
+Verify provider requests have bounded behavior where supported.
+
+Review:
+
+- notification delivery
+- storage operations
+- authentication/JWKS retrieval
+- other existing external requests
+
+Reuse established Phase 2, Phase 4 and Phase 8 improvements.
+
+---
+
+# 75. REQUEST BODY LIMITS
+
+Verify appropriate request body limits are applied.
+
+Preserve domain-specific upload requirements.
+
+Do not set a global limit that unintentionally breaks legitimate file uploads.
+
+---
+
+# 76. CLIENT DISCONNECT
+
+Inspect behavior when a client disconnects during long operations.
+
+Where practical, release resources or cancel work that no longer needs to continue.
+
+Do not cancel a committed business transaction incorrectly.
+
+---
+
+# 77. HTTP ERROR HANDLING
+
+Review the centralized error architecture from Phase 1.
+
+Verify handling of:
+
+- validation failures
+- authentication failures
+- authorization failures
+- resource not found
+- conflicts
+- rate-limit responses
+- database failures
+- provider failures
+- unexpected exceptions
+
+Preserve stable response contracts.
+
+---
+
+# 78. UNHANDLED PROMISE REJECTIONS
+
+Inspect background and asynchronous code for unhandled rejected promises.
+
+Do not catch and silently ignore all errors.
+
+Use controlled error handling and safe logging.
+
+---
+
+# 79. PROCESS-LEVEL FAILURES
+
+Inspect handling of fatal errors.
+
+Do not pretend the process can safely continue after every uncaught exception.
+
+Use the existing shutdown/restart architecture and document required external process supervision.
+
+---
+
+# BACKGROUND WORKERS AND SCHEDULERS
+
+# 80. PHASE 3 OPERATIONAL REVIEW
+
+Revisit the actual final background-worker implementation.
+
+Verify:
+
+- runtime registration
+- configuration
+- polling
+- bounded batches
+- leasing
+- retry/backoff
+- terminal failures
+- graceful shutdown
+- stale-job recovery
+- multi-instance safety
+
+Do not rebuild the worker.
+
+---
+
+# 81. WORKER STARTUP CONFIGURATION
+
+Determine the actual supported deployment model.
+
+Possible arrangements:
+
+- worker inside API process
+- dedicated worker process
+- combined mode
+- explicit worker enable flag
+
+Report only what the code supports.
+
+---
+
+# 82. IDLE WORKER BEHAVIOR
+
+Verify idle workers do not:
+
+- busy-spin
+- flood logs
+- execute unnecessary database queries continuously
+- start overlapping ticks without safeguards
+
+Use bounded polling.
+
+---
+
+# 83. WORKER TICK OVERLAP
+
+Ensure one slow worker iteration cannot cause uncontrolled accumulation of overlapping iterations within the same process.
+
+Preserve valid multi-worker concurrency.
+
+---
+
+# 84. RETRY STORMS
+
+Review retry behavior across provider and worker failures.
+
+Ensure:
+
+- bounded retries
+- backoff
+- terminal failure handling
+- appropriate batch limits
+- no aggressive immediate retry loops
+
+---
+
+# 85. DATABASE OUTAGE DURING WORKER EXECUTION
+
+Verify worker behavior under simulated database unavailability.
+
+A temporary outage must not cause:
+
+- CPU spinning
+- rapid reconnect storms
+- permanent process instability
+- false successful delivery status
+
+Use controlled local/mock testing.
+
+---
+
+# 86. PROVIDER OUTAGE DURING WORKER EXECUTION
+
+Verify provider failure remains isolated from unrelated work.
+
+Do not contact real providers.
+
+---
+
+# 87. WORKER BACKLOG VISIBILITY
+
+Determine whether operators can identify:
+
+- pending work
+- retrying work
+- terminal failures
+- stale leases
+- recent processing errors
+
+Use existing observability architecture.
+
+Do not expose private job payloads publicly.
+
+Do not create an unauthenticated administrative endpoint.
+
+---
+
+# 88. REMINDER SCHEDULER
+
+Verify the actual scheduler runtime.
+
+If the production reminder-policy registry remains empty:
+
+report it honestly.
+
+Do not invent reminder policies simply to demonstrate activity.
+
+---
+
+# 89. EXACTLY-ONCE LIMITATIONS
+
+Do not claim exactly-once external delivery.
+
+Report actual guarantees such as:
+
+- exclusive active leases
+- deduplicated canonical notification creation
+- at-least-once processing
+- provider-specific idempotency where supported
+
+Use verified evidence.
+
+---
+
+# RATE LIMITING
+
+# 90. RATE-LIMIT INVENTORY
+
+Review current rate-limit implementation and protected endpoints.
+
+Identify:
+
+- authentication limits
+- invitation limits
+- upload limits
+- export limits
+- support limits
+- general API limits
+- any route-specific policies
+
+Use actual source-backed behavior.
+
+---
+
+# 91. RATE-LIMIT CORRECTNESS
+
+Verify:
+
+- configured windows
+- request counters
+- reset behavior
+- expected status codes
+- appropriate headers where supported
+- invalid configuration behavior
+
+Do not weaken protections.
+
+---
+
+# 92. RATE-LIMIT KEY ISOLATION
+
+Inspect how rate-limit identities are derived.
+
+Depending on the actual operation, appropriate dimensions may include:
+
+- IP address
+- authenticated user
+- tenant
+- endpoint category
+
+Do not allow unrelated users to share an inappropriate global counter accidentally.
+
+Do not let arbitrary request headers determine trusted identity.
+
+---
+
+# 93. REVERSE PROXY TRUST
+
+Review Fastify proxy-trust configuration.
+
+If application logic uses forwarded IP information:
+
+ensure it is only trusted under a correctly configured proxy boundary.
+
+Do not enable unrestricted proxy trust merely to make IP-based rate limiting work.
+
+Record deployment-specific trust configuration requirements.
+
+---
+
+# 94. RATE-LIMIT STORAGE
+
+Determine whether current rate limits are:
+
+- process-local
+- shared
+- database-backed
+- externally coordinated
+
+Use actual code evidence.
+
+---
+
+# 95. DISTRIBUTED RATE LIMITING
+
+The original discovery identified process-local rate-limit state.
+
+Verify whether this remains true.
+
+If production will use multiple instances, process-local limits may not enforce one global limit.
+
+If the repository already contains an appropriate shared mechanism, evaluate reuse.
+
+Do NOT automatically install or provision Redis or another infrastructure service.
+
+Where necessary, record:
+
+`INFRASTRUCTURE DEPENDENCY — DISTRIBUTED RATE LIMITING`
+
+---
+
+# 96. RATE-LIMIT MEMORY GROWTH
+
+If a process-local implementation stores counters in memory:
+
+review expiration and cleanup.
+
+Ensure abandoned keys cannot grow indefinitely.
+
+---
+
+# 97. RATE-LIMIT OUTAGE POLICY
+
+If a shared limiter exists, inspect fail-open/fail-closed behavior.
+
+Use a policy appropriate to the sensitivity of the operation.
+
+Do not silently disable authentication protections during infrastructure failure.
+
+---
+
+# 98. RATE-LIMIT TESTING
+
+Use deterministic local tests.
+
+Do not perform brute-force attacks or excessive real network requests.
+
+---
+
+# REALTIME / SSE OPERATIONS
+
+# 99. REALTIME ARCHITECTURE REVIEW
+
+Inspect the final realtime implementation from Phase 9.
+
+Verify:
+
+- authentication
+- connection lifecycle
+- tenant routing
+- user routing
+- event payload size
+- listener cleanup
+- reconnect behavior
+
+---
+
+# 100. LONG-LIVED CONNECTIONS
+
+Review how SSE connections interact with:
+
+- server resources
+- connection limits
+- shutdown
+- heartbeat timers
+- proxy timeouts
+
+Do not assume unlimited concurrent connections.
+
+---
+
+# 101. HEARTBEAT BEHAVIOR
+
+If SSE heartbeat messages exist:
+
+ensure intervals are reasonable and timers are cleaned up.
+
+If absent, determine whether heartbeat support is actually required by the existing infrastructure model.
+
+Do not introduce unnecessary network traffic.
+
+---
+
+# 102. DISCONNECTED CLIENTS
+
+Ensure disconnected clients do not remain subscribed indefinitely.
+
+Review listener disposal and connection cleanup.
+
+---
+
+# 103. SLOW CLIENTS
+
+Inspect handling of slow or disconnected SSE consumers where supported by current architecture.
+
+Avoid unbounded in-memory buffering.
+
+Do not claim backpressure support unless implementation proves it.
+
+---
+
+# 104. REALTIME AUTHORIZATION
+
+Do not weaken Phase 9 event privacy.
+
+Realtime events must not become an unrestricted source of protected academic, notification or support information.
+
+---
+
+# 105. PROCESS-LOCAL EVENT BUS
+
+Determine whether the event bus remains process-local.
+
+If so:
+
+state clearly that an event produced in one process may not reach subscribers connected to another process.
+
+Do not claim distributed event delivery.
+
+---
+
+# 106. DISTRIBUTED REALTIME
+
+If multi-instance deployment requires cross-process event delivery:
+
+record:
+
+`INFRASTRUCTURE DEPENDENCY — DISTRIBUTED REALTIME`
+
+Do not introduce a message broker automatically.
+
+---
+
+# 107. REALTIME DEGRADED MODE
+
+The application should remain correct even when a realtime event is missed.
+
+Canonical API reads must still return authorized current state.
+
+Preserve frontend refresh/reconnect behavior.
+
+---
+
+# LOGGING AND OBSERVABILITY
+
+# 108. LOGGING ARCHITECTURE
+
+Inspect existing logging infrastructure.
+
+Identify:
+
+- logger implementation
+- structured log format
+- log levels
+- request IDs
+- error logging
+- background job logging
+- redaction
+
+Reuse existing architecture.
+
+---
+
+# 109. STRUCTURED LOGGING
+
+Prefer useful structured fields over unstructured concatenated messages.
+
+Do not introduce a separate logging framework unnecessarily.
+
+---
+
+# 110. REQUEST CORRELATION
+
+Verify request IDs are consistently available where expected.
+
+Use them to correlate:
+
+- incoming requests
+- error responses
+- relevant service logs
+
+Do not let arbitrary client-supplied identifiers compromise log integrity.
+
+---
+
+# 111. BACKGROUND JOB CORRELATION
+
+Use stable existing job or delivery-attempt identifiers in background logs.
+
+Do not require an HTTP request ID for work that is not associated with an active HTTP request.
+
+---
+
+# 112. LOG LEVEL CONFIGURATION
+
+Inspect log-level configuration.
+
+Validate supported values.
+
+Avoid enabling highly verbose development logs in production accidentally.
+
+---
+
+# 113. CREDENTIAL REDACTION
+
+Verify existing log redaction protects:
+
+- Authorization headers
+- cookies
+- access tokens
+- refresh tokens
+- passwords
+- provider API keys
+- database URLs
+- private storage credentials
+- signed URLs
+
+Add targeted protections where actual gaps exist.
+
+---
+
+# 114. PERSONAL DATA MINIMIZATION
+
+Do not log full:
+
+- student academic records
+- assessment answers
+- private support notes
+- support conversations
+- notification bodies
+- private files
+
+unless a narrowly justified existing policy requires specific information.
+
+Prefer identifiers and safe operational categories.
+
+---
+
+# 115. ERROR LOGGING
+
+Unexpected errors should be recorded with useful internal context.
+
+Client-facing error responses must remain safe.
+
+Do not expose stack traces through public APIs.
+
+---
+
+# 116. EXPECTED ERROR NOISE
+
+Do not treat every expected 400, 401, 403 or 404 response as a critical infrastructure failure.
+
+Maintain useful operational signal.
+
+Do not suppress meaningful security events.
+
+---
+
+# 117. SLOW REQUEST OBSERVABILITY
+
+If current logging supports request duration:
+
+review its usefulness.
+
+Where justified, improve slow-request visibility using configurable thresholds.
+
+Do not log private request/response bodies.
+
+---
+
+# 118. SLOW QUERY OBSERVABILITY
+
+Inspect available database query diagnostics.
+
+If adding diagnostics, ensure:
+
+- safe sampling
+- no secret parameters
+- no private query results
+- reasonable log volume
+
+Do not introduce expensive production SQL logging by default.
+
+---
+
+# 119. WORKER OBSERVABILITY
+
+Ensure meaningful background events are observable:
+
+- startup
+- shutdown
+- claim failures
+- processing failures
+- retry exhaustion
+- scheduler errors
+
+Do not log every idle poll unnecessarily.
+
+---
+
+# 120. METRICS INVENTORY
+
+Determine whether the repository already contains metrics instrumentation.
+
+If it exists:
+
+inspect correctness and security.
+
+If absent:
+
+do not automatically install a complete metrics platform.
+
+Identify useful future production metrics in the operational handoff.
+
+---
+
+# 121. PRODUCTION METRIC REQUIREMENTS
+
+Consider source-backed requirements for monitoring:
+
+- API latency
+- HTTP error rate
+- request throughput
+- database connection pressure
+- slow queries
+- worker backlog
+- retry failures
+- provider failures
+- SSE connection count
+- memory usage
+- process restarts
+
+Do not claim dashboards or alerts exist unless implemented and verified.
+
+---
+
+# 122. METRICS PRIVACY
+
+Operational metrics must not expose high-cardinality sensitive identifiers or private academic information unnecessarily.
+
+Do not create an unrestricted public metrics endpoint.
+
+---
+
+# 123. DISTRIBUTED TRACING
+
+If distributed tracing already exists, review it.
+
+If absent:
+
+do not automatically introduce a tracing vendor.
+
+Record future infrastructure requirements where justified.
+
+---
+
+# 124. AUDIT VS OPERATIONAL LOGS
+
+Preserve the Phase 9 distinction:
+
+Audit Log = historical business/security evidence.
+
+Operational Log = technical execution diagnostics.
+
+Do not replace one with the other.
+
+---
+
+# 125. LOG RETENTION
+
+Inspect whether retention is defined.
+
+Do not promise operational log retention or regulatory compliance without infrastructure evidence.
+
+Record future operational requirements.
+
+---
+
+# SECURITY AND DEPENDENCIES
+
+# 126. FINAL SECURITY CONFIGURATION REVIEW
+
+Review application-level security configuration after all implementation phases.
+
+Do not repeat the entire Phase 2 audit unnecessarily.
+
+Focus on operational regressions and configuration risks.
+
+---
+
+# 127. SECURITY HEADERS
+
+Inspect existing security-header middleware and route behavior.
+
+Verify appropriate headers where relevant to the application's response types and deployment model.
+
+Do not introduce browser policies that break legitimate frontend, file, authentication or SSE behavior.
+
+---
+
+# 128. CORS REGRESSION
+
+Verify earlier CORS protections remain intact.
+
+Production-like configuration must not silently permit unrestricted credentialed cross-origin requests.
+
+---
+
+# 129. CSRF REGRESSION
+
+Verify Phase 2 CSRF protections remain intact for applicable cookie-authenticated mutation flows.
+
+Do not apply unrelated protections mechanically to Bearer-token APIs.
+
+---
+
+# 130. PRIVATE RESPONSE CACHING
+
+Review sensitive responses and downloads where caching behavior matters.
+
+Do not allow protected academic data, private files or user-specific reports to become publicly cacheable through incorrect headers.
+
+---
+
+# 131. DEBUG FEATURES
+
+Inspect debug routes and development-only features.
+
+Verify they cannot accidentally become unrestricted production endpoints.
+
+---
+
+# 132. API DOCUMENTATION EXPOSURE
+
+Inspect how OpenAPI or API documentation is exposed.
+
+Use existing product/deployment policy.
+
+Do not expose secrets or internal-only debug operations through generated documentation.
+
+Do not remove legitimate API documentation without reason.
+
+---
+
+# 133. DEPENDENCY INVENTORY
+
+Review relevant backend dependencies and workspace package manifests.
+
+Identify:
+
+- unused dependencies where clearly proven
+- duplicate libraries
+- deprecated packages
+- significant security risks
+- unnecessary runtime dependencies
+
+Do not perform broad dependency upgrades.
+
+---
+
+# 134. DEPENDENCY SECURITY AUDIT
+
+Inspect existing dependency-security tooling.
+
+If a package-manager security audit can run safely and is supported by the environment, execute an appropriate read-only check.
+
+Do not expose private registry credentials.
+
+Do not pretend an offline dependency inspection provides a complete current vulnerability audit.
+
+If current advisory data cannot be obtained, report:
+
+`DEPENDENCY ADVISORY VERIFICATION NOT COMPLETED`
+
+with the exact reason.
+
+---
+
+# 135. SECURITY ADVISORY TRIAGE
+
+For confirmed dependency advisories, distinguish:
+
+- direct dependency
+- transitive dependency
+- production dependency
+- development dependency
+- affected feature
+- actual reachability where determinable
+- compatible patched version if available
+
+Do not blindly apply automated force-upgrades.
+
+---
+
+# 136. DEPENDENCY FIXES
+
+Make targeted compatible security updates only when justified.
+
+Do not:
+
+- upgrade all packages
+- replace frameworks
+- change major versions without necessity
+- introduce unrelated frontend changes
+
+Rerun relevant and full tests after dependency changes.
+
+---
+
+# 137. LOCKFILE INTEGRITY
+
+Preserve the canonical package manager and lockfile.
+
+Do not generate competing lockfiles.
+
+If dependency changes are required, use the repository's approved package-manager workflow.
+
+---
+
+# 138. TOOLCHAIN CONSISTENCY
+
+Phase 0.5 identified differences between installed and repository-declared Node/pnpm versions.
+
+Inspect current reality.
+
+Determine:
+
+- declared Node version
+- actual Node version
+- declared package-manager version
+- actual package-manager version
+- CI expectations
+- build/test compatibility
+
+Do not install or upgrade system software automatically.
+
+Record unresolved toolchain normalization requirements.
+
+---
+
+# 139. REPRODUCIBLE INSTALLATION
+
+Inspect canonical installation workflow.
+
+Verify documentation matches the actual monorepo and lockfile.
+
+Do not delete existing dependencies or reinstall the entire environment unnecessarily.
+
+---
+
+# 140. BUILD WARNINGS
+
+Review actual remaining build warnings.
+
+Previously observed warnings included:
+
+- Zod-related annotations
+- a large frontend JavaScript chunk
+
+Do not expand Phase 11 into an unrelated frontend optimization project.
+
+Resolve backend warnings where justified.
+
+Record frontend-specific warnings separately.
+
+---
+
+# OPERATIONAL RECOVERY
+
+# 141. FAILURE MODE INVENTORY
+
+Create an internal failure-mode matrix covering:
+
+- invalid configuration
+- database unavailable
+- database timeout
+- connection pool exhaustion
+- provider unavailable
+- provider timeout
+- missing storage object
+- worker crash
+- stale worker lease
+- SSE disconnection
+- oversized request
+- excessive report/export
+- unexpected application exception
+
+Inspect actual behavior.
+
+---
+
+# 142. FAIL SAFELY
+
+A failure must not silently become a successful business response.
+
+Examples:
+
+- failed grade write must not report saved
+- failed file upload must not report complete
+- failed notification delivery must not report sent
+- failed report query must not report an empty successful dataset
+- failed transaction must not report committed
+
+Fix genuine violations.
+
+---
+
+# 143. DEGRADED OPERATION
+
+Determine which optional dependencies may fail without disabling core academic functionality.
+
+Examples may include:
+
+- external email delivery
+- realtime hints
+
+Do not assume every dependency is optional.
+
+Use actual product contracts.
+
+---
+
+# 144. DATABASE UNAVAILABLE
+
+If PostgreSQL is unavailable:
+
+protected data operations must fail safely.
+
+Readiness must reflect required database unavailability.
+
+Do not return invented cached data or placeholder academic results.
+
+---
+
+# 145. PROVIDER UNAVAILABLE
+
+External provider failures should remain isolated according to existing business rules.
+
+Use persisted retry behavior where supported.
+
+---
+
+# 146. STORAGE UNAVAILABLE
+
+A storage outage must not create false file-upload or download success.
+
+Preserve canonical metadata and failure-recovery semantics.
+
+---
+
+# 147. BACKUP AND RESTORE
+
+The original Backend Discovery Audit did not establish a complete backup/restore process.
+
+Do NOT implement an unapproved backup infrastructure in Phase 11.
+
+Inspect existing operational documentation and scripts if present.
+
+Record actual missing requirements for the Database/Infrastructure stage:
+
+- backup policy
+- retention
+- point-in-time recovery where supported
+- recovery objectives
+- restore verification
+- disaster-recovery procedure
+
+Do not claim backups exist without evidence.
+
+---
+
+# 148. RESTORE TESTING
+
+Do not restore a production database.
+
+A destructive backup/restore rehearsal is outside this phase unless separately authorized and fully isolated.
+
+Prepare the future verification requirement.
+
+---
+
+# 149. DATA RETENTION
+
+Consolidate actual retention requirements for:
+
+- audit events
+- notification history
+- delivery attempts
+- support cases
+- file metadata
+- orphan objects
+- assessment history
+- academic history
+
+Do not invent retention periods or automatically delete records.
+
+---
+
+# 150. CLEANUP OPERATIONS
+
+Inspect existing cleanup tasks.
+
+Verify they are bounded, safe and correctly scoped.
+
+Do not introduce destructive bulk-cleanup jobs without proven ownership/reference safety.
+
+---
+
+# 151. MAINTENANCE MODE
+
+If an existing maintenance-mode mechanism is present, verify its behavior.
+
+If absent, do not invent a complete maintenance-control system.
+
+Record future operational needs if relevant.
+
+---
+
+# 152. OPERATOR COMMANDS
+
+Review existing scripts and commands used for:
+
+- API startup
+- worker startup
+- local development
+- test preparation
+- build
+- database integrity checks
+
+Ensure documentation accurately describes supported operations.
+
+Do not create redundant commands unnecessarily.
+
+---
+
+# DOCUMENTATION
+
+# 153. OPERATIONAL DOCUMENTATION INVENTORY
+
+Inspect current README files, backend documentation and operational instructions.
+
+Identify inaccurate or obsolete operational guidance.
+
+Update only what is necessary.
+
+---
+
+# 154. BACKEND RUNBOOK
+
+Create or update a concise canonical backend operational runbook if none adequately exists.
+
+Use the repository's documentation conventions.
+
+The runbook should include actual supported procedures for:
+
+- local startup
+- environment validation
+- local PostgreSQL configuration
+- safe isolated test setup
+- API health/readiness
+- background worker startup
+- scheduler startup
+- provider configuration categories
+- graceful shutdown
+- common failure diagnosis
+- safe logging
+- production prerequisites
+
+Do not duplicate existing accurate documentation unnecessarily.
+
+---
+
+# 155. SAFE LOCAL TEST RUNBOOK
+
+Document the important Phase 0.5 constraint:
+
+The default `.env` database target may be remote.
+
+Database-mutating tests must use explicit verified local test configuration.
+
+Include:
+
+- canonical test-preparation workflow
+- required safety guards
+- separation of development and test databases
+- prohibition on remote test execution
+
+Use placeholders instead of credentials.
+
+---
+
+# 156. PRODUCTION ENVIRONMENT DOCUMENTATION
+
+Document required production configuration categories.
+
+Distinguish:
+
+- mandatory application configuration
+- database configuration
+- authentication configuration
+- provider configuration
+- storage configuration
+- worker configuration
+- rate limiting
+- realtime infrastructure
+- observability
+
+Do not configure production.
+
+---
+
+# 157. DEPLOYMENT MODEL
+
+Explain the actual supported deployment topology.
+
+Identify:
+
+- API process
+- frontend relationship
+- database dependency
+- worker process or embedded worker
+- scheduler
+- storage
+- external providers
+- realtime limitations
+
+Do not assume a particular hosting vendor unless the repository explicitly requires it.
+
+---
+
+# 158. MULTI-INSTANCE READINESS
+
+Provide an evidence-based assessment of:
+
+- stateless API request handling
+- database connection management
+- worker leasing
+- rate-limit coordination
+- SSE delivery
+- process-local caches
+- scheduler coordination
+- session behavior
+
+Distinguish:
+
+- safe across instances
+- safe with configuration
+- requires additional infrastructure
+- not verified
+
+---
+
+# 159. PRODUCTION CHECKLIST
+
+Prepare a future production-verification checklist.
+
+Potential requirements include:
+
+- environment validation
+- correct database runtime role
+- production RLS verification
+- private storage bucket configuration
+- authentication provider verification
+- provider credentials
+- verified sender identities
+- worker supervision
+- reverse proxy configuration
+- TLS
+- rate-limit coordination
+- distributed realtime where required
+- monitoring
+- backup/restore verification
+
+Include only applicable requirements.
+
+Do not mark them completed without evidence.
+
+---
+
+# FINAL BACKEND DEBT CONSOLIDATION
+
+# 160. REVIEW PHASES 0–10
+
+Review available phase completion reports and deferred ledgers.
+
+Consolidate unresolved findings.
+
+Do not declare earlier phases complete solely because their prompts exist.
+
+If a prior completion report is missing, report that evidence gap.
+
+---
+
+# 161. BACKEND APPLICATION BLOCKERS
+
+Any unresolved defect that prevents existing backend functionality from operating correctly must remain visible.
+
+Do not reclassify genuine application bugs as optional product improvements.
+
+---
+
+# 162. DATABASE DEPENDENCIES
+
+Consolidate database-related findings into one organized ledger.
+
+Include known migration-order warnings:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+Also include actual discovered requirements concerning:
+
+- runtime database role
+- RLS enforcement
+- tenant context
+- ownership
+- constraints
+- relationship integrity
+- indexes
+- concurrency guarantees
+- retention
+- orphan cleanup
+- audit integrity
+- backup/restore
+
+Do not modify the database.
+
+---
+
+# 163. MIGRATION HISTORY LIMITATION
+
+A successful fresh application of all 47 original migrations during Phase 0.5 does not prove that every existing database can safely apply later migrations.
+
+Carry forward explicit migration-history verification for:
+
+- fresh databases
+- previously migrated databases
+- journal ordering
+- migration timestamps
+- upgrade paths
+- existing deployment compatibility
+
+Do not resolve migration ordering during Phase 11.
+
+---
+
+# 164. PROVIDER DEPENDENCIES
+
+Consolidate remaining live-provider requirements.
+
+Potential categories:
+
+- Supabase Auth
+- Supabase Storage
+- approved email provider
+- approved SMS provider if implemented
+- sender/domain verification
+- production credentials
+
+Use actual implemented channels.
+
+Do not imply unsupported push/SMS functionality exists.
+
+---
+
+# 165. INFRASTRUCTURE DEPENDENCIES
+
+Consolidate actual operational infrastructure needs.
+
+Potential categories:
+
+- distributed rate limiting
+- distributed realtime events
+- process supervision
+- production monitoring
+- logging aggregation
+- storage security
+- database capacity
+- backup infrastructure
+
+Distinguish mandatory production requirements from optional scaling improvements.
+
+---
+
+# 166. PRODUCT GAPS
+
+Consolidate unsupported product concepts separately.
+
+Examples only if applicable:
+
+- finance
+- admissions
+- facilities
+- inventory
+- contracts
+- external integrations
+- AI functionality
+- offline synchronization
+- mobile push
+- surveys
+- accreditation
+- advanced GPA/transcripts
+- custom report builders
+- PDF/XLSX exports
+
+Do not automatically implement them.
+
+Do not count an unapproved product feature as a defect in an existing supported feature.
+
+---
+
+# 167. MUTATION IDEMPOTENCY
+
+Review the original backend finding concerning incomplete universal mutation idempotency.
+
+Determine which high-risk operations already have sufficient domain-specific protection after Phases 6–10.
+
+Examples:
+
+- academic year rollover
+- enrollment
+- attendance
+- assignment submission
+- assessment finalization
+- grade release
+- announcement publication
+- notification processing
+- file finalization
+
+Do not build a universal Idempotency-Key platform automatically.
+
+Record actual remaining requirements and database dependencies.
+
+---
+
+# 168. EXTERNAL INTEGRATIONS
+
+Do not build unsupported:
+
+- Google integrations
+- Microsoft integrations
+- LMS synchronization
+- SSO systems beyond existing architecture
+- external calendars
+- external analytics
+- payment systems
+
+Record them separately if the existing product has unimplemented concepts.
+
+---
+
+# 169. FINAL FRONTEND COMPATIBILITY
+
+The frontend has already been formally closed.
+
+Preserve:
+
+- existing routes
+- shared contracts
+- Arabic/English behavior
+- existing role-specific workflows
+- native-compatible API behavior
+
+Do not reopen frontend visual development.
+
+Only make minimal compatibility corrections if required by genuine backend defects.
+
+---
+
+# 170. NO AUTOMATIC DATABASE STAGE
+
+After Phase 11, the next step is the independent Final Backend Audit.
+
+Do not start Database Discovery.
+
+Do not start database hardening.
+
+Do not create migration proposals as executable changes.
+
+---
+
+# TESTING REQUIREMENTS
+
+# 171. OPERATIONAL TEST STRATEGY
+
+Add meaningful regression tests for actual Phase 11 changes.
+
+Prioritize:
+
+- startup configuration
+- invalid production-like configuration
+- health/readiness
+- resource cleanup
+- worker lifecycle
+- rate-limit behavior
+- database failure handling
+- provider failure handling
+- logging redaction
+- SSE cleanup
+
+Avoid artificial tests that merely assert implementation details.
+
+---
+
+# 172. CONFIGURATION TESTS
+
+Test representative:
+
+- valid local configuration
+- malformed configuration
+- unsupported provider
+- unsafe local-auth production configuration
+- invalid numeric settings
+- missing required production-like configuration
+
+Use isolated environment injection.
+
+Never use real production secrets.
+
+---
+
+# 173. HEALTH TESTS
+
+Test:
+
+- healthy application process
+- ready database state
+- unavailable database state
+- safe health payloads
+- expected HTTP status codes
+
+Use local/mock dependencies.
+
+---
+
+# 174. SHUTDOWN TESTS
+
+Where practical, test:
+
+- application closure
+- worker stop
+- scheduler stop
+- timer cleanup
+- SSE cleanup
+- repeated shutdown
+
+Do not introduce flaky long real-time waits.
+
+---
+
+# 175. DATABASE FAILURE TESTS
+
+Simulate representative database failures safely.
+
+Verify:
+
+- appropriate error response
+- no false success
+- no raw credential exposure
+- controlled retry behavior where applicable
+
+Do not stop or damage shared development infrastructure.
+
+---
+
+# 176. WORKER FAILURE TESTS
+
+Verify representative:
+
+- provider outage
+- temporary database failure
+- processing failure
+- stale lease recovery
+- no overlapping uncontrolled loops
+- graceful shutdown
+
+Use existing test infrastructure.
+
+---
+
+# 177. RATE-LIMIT TESTS
+
+Verify representative:
+
+- allowed requests
+- exceeded limit
+- reset behavior
+- key isolation
+- correct configuration
+- memory cleanup where relevant
+
+Use deterministic clocks where supported.
+
+---
+
+# 178. REALTIME TESTS
+
+Verify representative:
+
+- authorized subscription
+- event isolation
+- disconnect cleanup
+- shutdown cleanup
+- missed-event behavior through canonical refetch where supported
+
+Do not claim multi-instance behavior without actual verification.
+
+---
+
+# 179. LOGGING SECURITY TESTS
+
+Where logging changes occur, test protection of:
+
+- authorization headers
+- cookies
+- tokens
+- passwords
+- signed URLs
+- provider credentials
+
+Do not include real secrets.
+
+---
+
+# 180. QUERY REGRESSION TESTS
+
+For meaningful query changes, verify:
+
+- unchanged authorized result semantics
+- tenant isolation
+- correct counts
+- correct ordering
+- correct pagination
+- no private-field exposure
+
+Do not trade correctness for performance.
+
+---
+
+# 181. CROSS-DOMAIN REGRESSION
+
+Verify previous implementation foundations remain intact.
+
+Representative areas:
+
+- authentication and RBAC
+- tenant/resource isolation
+- academic core
+- academic year rollover
+- attendance
+- assignments/submissions
+- assessments/attempts
+- grades
+- content/files
+- notifications
+- announcements
+- support/internal notes
+- audit
+- reports/CSV
+- background jobs
+
+Use existing automated regression coverage.
+
+---
+
+# 182. TEST QUALITY
+
+Do not:
+
+- skip failing tests to obtain a green result
+- weaken security assertions
+- change expected behavior merely to match a regression
+- disable integration coverage
+- remove tests without justified evidence
+
+Report genuine blockers.
+
+---
+
+# 183. TARGETED TESTS FIRST
+
+During implementation, run focused tests for changed modules.
+
+After the final code change, run the complete canonical quality pipeline.
+
+---
+
+# FINAL QUALITY GATES
+
+# 184. TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or current canonical equivalent.
+
+All relevant packages must PASS.
+
+---
+
+# 185. LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+or current canonical equivalent.
+
+Must PASS.
+
+Do not suppress genuine errors.
+
+---
+
+# 186. FULL REPOSITORY TEST SUITE
+
+Run the complete canonical repository test workflow against the verified isolated loopback-local PostgreSQL test environment.
+
+Use safe local/mock providers and storage.
+
+Report:
+
+- API test files
+- API tests
+- Database unit test files/tests
+- Database integration test files/tests
+- Web test files/tests
+- total test files
+- total tests
+- passed
+- failed
+- skipped
+
+Do not reuse previous phase results.
+
+---
+
+# 187. ORIGINAL BASELINE COMPARISON
+
+The verified Phase 0.5 baseline was:
+
+- 398 test files
+- 5,977 tests
+- 0 failures
+- 0 skipped
+
+Use this only as a historical comparison.
+
+Report actual final Phase 11 counts.
+
+Do not require the test count to remain identical.
+
+---
+
+# 188. BUILD
+
+Run the complete canonical supported local/development build.
+
+Use appropriate explicit environment configuration.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 189. OPENAPI VERIFICATION
+
+Run existing OpenAPI contract tests.
+
+Verify newly registered and previously hardened routes remain accurately represented.
+
+Do not invent route counts.
+
+Distinguish source route registrations from actual runtime route inventory where reporting counts.
+
+---
+
+# 190. DB CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current canonical equivalent.
+
+Report actual results.
+
+Known migration warnings may remain.
+
+Do not modify migrations.
+
+---
+
+# 191. LOCAL API SMOKE TEST
+
+Where safe, start or inspect the local API using verified local configuration.
+
+Check:
+
+- liveness
+- readiness
+- representative authorized API access using local test identities
+- representative unauthorized access denial
+
+Do not connect the local API to the default remote database.
+
+Do not mutate existing development data unnecessarily.
+
+---
+
+# 192. WORKER SMOKE TEST
+
+Where practical, verify the worker starts and stops correctly using:
+
+- isolated local database
+- fake/mock providers
+- safe test data
+
+Do not send real messages.
+
+Do not leave unnecessary background processes running.
+
+---
+
+# 193. OPERATIONAL MEASUREMENTS
+
+Report actual measurements if collected.
+
+Do not fabricate:
+
+- p95 latency
+- throughput
+- CPU usage
+- memory savings
+- maximum concurrent users
+- scalability guarantees
+
+Mark unmeasured categories as:
+
+`NOT MEASURED`
+
+---
+
+# 194. FINAL CHANGE VERIFICATION
+
+All final checks must be performed after the last relevant source/configuration/dependency modification.
+
+If another modification occurs afterward, rerun the affected final gates.
+
+Do not report stale results as final verification.
+
+---
+
+# SAFETY RULES
+
+# 195. DATABASE SAFETY
+
+No remote database access.
+
+No production data access.
+
+No database schema changes.
+
+No migration edits.
+
+No RLS modifications.
+
+No production database role changes.
+
+Existing migrations may only be applied through the approved isolated local test-preparation workflow.
+
+---
+
+# 196. PROVIDER SAFETY
+
+Do not contact production providers.
+
+Do not send real email, SMS or push notifications.
+
+Do not access production storage.
+
+Do not modify production credentials.
+
+---
+
+# 197. INFRASTRUCTURE SAFETY
+
+Do not provision new external infrastructure.
+
+Do not modify hosting configuration.
+
+Do not create cloud resources.
+
+Do not deploy workers or API services.
+
+---
+
+# 198. GIT SAFETY
+
+Unless separately authorized, do NOT execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Read-only Git inspection is allowed.
+
+Preserve all earlier working-tree changes.
+
+Phase 11 source changes may remain in the working tree.
+
+---
+
+# 199. NO FINAL BACKEND CLOSURE
+
+Do not declare:
+
+`BACKEND — CLOSED`
+
+during Phase 11.
+
+The independent Final Backend Audit must determine formal closure.
+
+Phase 11 completion means:
+
+`BACKEND IMPLEMENTATION PHASES COMPLETE`
+
+subject to actual evidence.
+
+It does not mean:
+
+- production ready
+- database complete
+- live providers verified
+- infrastructure complete
+- release approved
+
+---
+
+# PHASE 11 SUCCESS CRITERIA
+
+# 200. COMPLETION REQUIREMENTS
+
+Phase 11 may be marked COMPLETE only if:
+
+1. Phase 10 readiness was verified.
+2. Earlier operational handoffs were reviewed.
+3. Backend startup architecture was inspected.
+4. Required configuration is validated.
+5. Unsafe production configuration fails appropriately.
+6. Environment separation remains safe.
+7. Health/readiness behavior is accurate.
+8. Required dependency failures are handled safely.
+9. Graceful shutdown is verified.
+10. Database connection lifecycle is controlled.
+11. No known application-level connection leak remains.
+12. Meaningful query inefficiencies were reviewed.
+13. Straightforward performance defects were corrected.
+14. Database-dependent performance requirements were documented.
+15. Request and provider timeouts were reviewed.
+16. Background workers have controlled lifecycle behavior.
+17. Worker retries and polling are bounded.
+18. Scheduler behavior is understood.
+19. Rate limits are correctly configured and tested.
+20. Distributed rate-limit limitations are documented.
+21. SSE lifecycle and privacy remain safe.
+22. Distributed realtime limitations are documented.
+23. Operational logging is useful and appropriately redacted.
+24. Error responses do not expose secrets.
+25. Dependency security status is honestly reported.
+26. Toolchain discrepancies are documented.
+27. Operational failure modes are reviewed.
+28. Backend runbook is accurate.
+29. Safe local test instructions are documented.
+30. Production prerequisites are explicitly identified.
+31. Database dependencies are consolidated.
+32. Provider dependencies are consolidated.
+33. Infrastructure dependencies are consolidated.
+34. Unsupported product features are separately classified.
+35. Earlier backend functionality remains compatible.
+36. No database schema or migration changes occurred.
+37. No production deployment occurred.
+38. Typecheck passes.
+39. Lint passes.
+40. Full repository tests pass after final changes.
+41. Build passes.
+42. OpenAPI verification passes.
+43. No unresolved Critical or High application-level blocker remains.
+44. The implementation is ready for independent Final Backend Audit.
+
+Do not force completion if evidence does not support it.
+
+---
+
+# REQUIRED FINAL REPORT
+
+# 201. FIRST LINE
+
+The first line must be exactly:
+
+`PHASE 11 — COMPLETE`
+
+or:
+
+`PHASE 11 — NOT COMPLETE`
+
+---
+
+# 202. STARTING STATE
+
+Report:
+
+- Phase 10 readiness consumed
+- branch
+- starting HEAD
+- initial working-tree state
+- previous changes preserved
+- isolated local test database strategy
+- local/mock provider strategy
+
+---
+
+# 203. OPERATIONAL STATUS MATRIX
+
+Provide:
+
+| Domain | Previous State | Final State | Main Hardening | Remaining Limitation |
+|---|---|---|---|---|
+| Startup | | | | |
+| Environment Configuration | | | | |
+| Health | | | | |
+| Readiness | | | | |
+| Graceful Shutdown | | | | |
+| Database Connections | | | | |
+| Query Performance | | | | |
+| Request Timeouts | | | | |
+| Background Workers | | | | |
+| Scheduler | | | | |
+| Rate Limiting | | | | |
+| Realtime/SSE | | | | |
+| Logging | | | | |
+| Error Handling | | | | |
+| Observability | | | | |
+| Dependencies | | | | |
+| Toolchain | | | | |
+| Operational Documentation | | | | |
+
+Use actual evidence.
+
+---
+
+# 204. IMPLEMENTED CHANGES
+
+For every meaningful Phase 11 change, report:
+
+- file/module
+- original issue
+- implementation
+- reliability/security impact
+- performance impact if measured
+- compatibility impact
+- regression test
+
+Do not list trivial formatting changes.
+
+---
+
+# 205. STARTUP AND SHUTDOWN REPORT
+
+Explain:
+
+- canonical startup entrypoint
+- initialization order
+- required dependencies
+- worker startup
+- scheduler startup
+- shutdown sequence
+- resource cleanup
+- known limitations
+
+---
+
+# 206. HEALTH AND READINESS REPORT
+
+Report:
+
+- actual liveness endpoint
+- actual readiness endpoint
+- dependencies checked
+- healthy behavior
+- degraded/unavailable behavior
+- HTTP status codes
+- timeout behavior
+- privacy protections
+- local verification results
+
+---
+
+# 207. DATABASE CONNECTION REPORT
+
+Report:
+
+- actual client/pool architecture
+- connection lifecycle
+- configuration options
+- timeout behavior
+- transaction handling
+- shutdown behavior
+- production sizing considerations
+- remaining production role/RLS limitations
+
+Do not expose connection strings.
+
+---
+
+# 208. PERFORMANCE REPORT
+
+For each actual performance finding report:
+
+- affected operation
+- issue
+- evidence
+- implemented improvement
+- before/after measurement if available
+- remaining database dependency
+
+Clearly mark unmeasured performance outcomes.
+
+---
+
+# 209. BACKGROUND PROCESSING REPORT
+
+Report:
+
+- actual worker runtime
+- actual scheduler runtime
+- deployment model
+- polling behavior
+- batch limits
+- leasing
+- retries
+- stale-job recovery
+- graceful shutdown
+- failure observability
+- active reminder policies
+- production operational requirements
+
+---
+
+# 210. RATE-LIMIT REPORT
+
+Report:
+
+- implementation
+- protected route categories
+- key strategy
+- configuration
+- process-local/shared state
+- cleanup
+- reverse proxy assumptions
+- multi-instance limitations
+- test evidence
+
+---
+
+# 211. REALTIME REPORT
+
+Report:
+
+- actual realtime technology
+- authentication
+- routing
+- connection cleanup
+- shutdown
+- process-local limitations
+- distributed infrastructure requirements
+- canonical data fallback
+
+Do not claim distributed delivery without evidence.
+
+---
+
+# 212. LOGGING AND OBSERVABILITY REPORT
+
+Report:
+
+- logger architecture
+- request correlation
+- background job correlation
+- log levels
+- redaction
+- slow-request visibility
+- failure visibility
+- existing metrics
+- missing production monitoring
+
+Distinguish implemented capabilities from recommended future infrastructure.
+
+---
+
+# 213. ENVIRONMENT CONFIGURATION MATRIX
+
+Provide:
+
+| Configuration | Purpose | Required Environment | Validation | Production Dependency |
+|---|---|---|---|---|
+
+Use actual variable names.
+
+Do not print secret values.
+
+---
+
+# 214. DEPENDENCY AND TOOLCHAIN REPORT
+
+Report:
+
+- Node version
+- repository-declared Node version
+- pnpm version
+- repository-declared pnpm version
+- dependency audit execution status
+- confirmed advisories if any
+- targeted updates if any
+- remaining security verification limitations
+
+Do not claim no vulnerabilities if current advisory verification was unavailable.
+
+---
+
+# 215. FAILURE MODE MATRIX
+
+Provide:
+
+| Failure Scenario | Actual Application Behavior | Recovery Behavior | Verification |
+|---|---|---|---|
+| Invalid Configuration | | | |
+| Database Unavailable | | | |
+| Database Timeout | | | |
+| Provider Unavailable | | | |
+| Provider Timeout | | | |
+| Storage Object Missing | | | |
+| Worker Failure | | | |
+| Expired Worker Lease | | | |
+| SSE Disconnect | | | |
+| Oversized Request | | | |
+| Excessive Export | | | |
+| Unexpected Exception | | | |
+
+Use actual verified behavior.
+
+Mark unsupported or untested scenarios explicitly.
+
+---
+
+# 216. MULTI-INSTANCE READINESS MATRIX
+
+Provide:
+
+| Component | Single Instance | Multiple Instances | Remaining Requirement |
+|---|---|---|---|
+| API Requests | | | |
+| Authentication | | | |
+| Database Pooling | | | |
+| Background Worker | | | |
+| Scheduler | | | |
+| Rate Limiting | | | |
+| SSE/Event Bus | | | |
+| Caching | | | |
+| Storage | | | |
+
+Do not claim production scalability.
+
+---
+
+# 217. SECURITY FINDINGS
+
+Use IDs such as:
+
+`OPS-SEC-001`
+
+`OPS-PERF-001`
+
+`OPS-REL-001`
+
+`OPS-CONFIG-001`
+
+For each meaningful finding report:
+
+- severity
+- domain
+- evidence
+- fix
+- test
+- remaining dependency
+
+Explicitly state:
+
+`Critical application-level findings remaining: N`
+
+`High application-level findings remaining: N`
+
+Also disclose any Critical or High database/infrastructure dependencies separately.
+
+---
+
+# 218. OPERATIONAL DOCUMENTATION REPORT
+
+List documents created or updated.
+
+For each report:
+
+- file
+- purpose
+- procedures covered
+- important limitations
+
+Do not claim documentation itself proves runtime functionality.
+
+---
+
+# 219. FINAL TEST RESULTS
+
+Report fresh:
+
+### Targeted Phase 11 tests
+
+### Startup/configuration tests
+
+### Health/readiness tests
+
+### Worker/shutdown tests
+
+### Rate-limit tests
+
+### Realtime lifecycle tests
+
+### Security regression tests
+
+### Typecheck
+
+### Lint
+
+### Full repository tests
+
+### Build
+
+### OpenAPI
+
+### db:check
+
+### Local API smoke tests
+
+### Local worker smoke tests
+
+For executed tests, provide actual counts and results.
+
+Mark unexecuted checks explicitly.
+
+---
+
+# 220. HISTORICAL BASELINE COMPARISON
+
+Compare:
+
+| Metric | Phase 0.5 | Final Phase 11 |
+|---|---|---|
+| Test Files | 398 | Actual |
+| Tests | 5,977 | Actual |
+| Failed Tests | 0 | Actual |
+| Skipped Tests | 0 | Actual |
+| Typecheck | PASS | Actual |
+| Lint | PASS | Actual |
+| Build | PASS | Actual |
+| db:check | PASS with warnings | Actual |
+
+Do not fabricate new results.
+
+---
+
+# 221. DATABASE SAFETY REPORT
+
+Confirm:
+
+- isolated loopback-local test database used? YES/NO
+- remote database contacted? YES/NO
+- production data accessed? YES/NO
+- production data modified? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+- RLS policies changed? YES/NO
+- database roles changed? YES/NO
+
+---
+
+# 222. PROVIDER AND INFRASTRUCTURE SAFETY REPORT
+
+Confirm:
+
+- mock/local providers used? YES/NO
+- real external communications sent? YES/NO
+- production storage contacted? YES/NO
+- real user files accessed? YES/NO
+- production secrets modified? YES/NO
+- external infrastructure provisioned? YES/NO
+- production deployment performed? YES/NO
+
+---
+
+# 223. CONSOLIDATED DATABASE PHASE HANDOFF
+
+Create one comprehensive section:
+
+`DATABASE COMPLETION — CONSOLIDATED DEPENDENCY LEDGER`
+
+For every actual database-dependent finding include:
+
+- ID
+- originating phase
+- severity
+- affected domain
+- evidence
+- current application-level protection
+- remaining database requirement
+- required future verification
+- whether it blocks production readiness
+
+Include all unresolved database dependencies from Phases 0–11.
+
+Do not implement them.
+
+---
+
+# 224. CONSOLIDATED PROVIDER HANDOFF
+
+Create:
+
+`PROVIDER ACTIVATION & VERIFICATION LEDGER`
+
+For every applicable provider include:
+
+- implemented adapter
+- current local/mock verification
+- live verification status
+- required production configuration
+- remaining verification
+- production impact
+
+Do not expose credentials.
+
+---
+
+# 225. CONSOLIDATED INFRASTRUCTURE HANDOFF
+
+Create:
+
+`PRODUCTION INFRASTRUCTURE DEPENDENCY LEDGER`
+
+Classify each requirement as:
+
+- mandatory before production
+- required for multi-instance scaling
+- recommended operational improvement
+- optional future enhancement
+
+Use actual evidence.
+
+---
+
+# 226. CONSOLIDATED PRODUCT GAPS
+
+List unsupported product concepts that were deliberately excluded.
+
+Keep them separate from backend defects.
+
+Do not automatically schedule implementation.
+
+---
+
+# 227. REMAINING BACKEND DEBT
+
+Provide all unresolved application-level items.
+
+For each:
+
+- severity
+- evidence
+- reason unresolved
+- operational impact
+- recommendation
+- whether it blocks Final Backend Audit readiness
+
+Do not hide findings.
+
+---
+
+# 228. FULL BACKEND PHASE STATUS
+
+Provide:
+
+| Phase | Status | Evidence | Remaining Dependency |
+|---|---|---|---|
+| Phase 0 — Baseline | | | |
+| Phase 0.5 — Local Integration Baseline | | | |
+| Phase 1 — API Foundation | | | |
+| Phase 2 — Security | | | |
+| Phase 3 — Background Jobs | | | |
+| Phase 4 — Providers | | | |
+| Phase 5 — Calendar | | | |
+| Phase 6 — Academic Core | | | |
+| Phase 7 — Academic Workflows | | | |
+| Phase 8 — Files & Storage | | | |
+| Phase 9 — Communications, Support & Audit | | | |
+| Phase 10 — Reports & Exports | | | |
+| Phase 11 — Operations & Performance | | | |
+
+Use actual phase reports and evidence.
+
+If a prior completion report is unavailable, mark:
+
+`COMPLETION EVIDENCE UNAVAILABLE`
+
+Do not fabricate historical completion.
+
+---
+
+# 229. PRODUCTION READINESS LIMITATION
+
+Explicitly distinguish:
+
+### Backend application implementation
+
+### Database production readiness
+
+### Live provider readiness
+
+### Production infrastructure readiness
+
+### Full system integration readiness
+
+### Release approval
+
+Do not mark all six complete merely because Phase 11 passes.
+
+---
+
+# 230. GIT REPORT
+
+Report:
+
+- branch
+- HEAD
+- final working-tree state
+- Phase 11 changed files
+- earlier changes preserved
+- dependency/lockfile changes if any
+- documentation changes
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 231. FINAL BACKEND AUDIT READINESS
+
+End with exactly one of:
+
+`READY FOR FINAL BACKEND AUDIT — BACKEND APPLICATION LAYER`
+
+or:
+
+`NOT READY FOR FINAL BACKEND AUDIT`
+
+If NOT READY, list only the exact blockers after the readiness line.
+
+Do not begin the Final Backend Audit automatically.
+
+Do not begin Database Discovery automatically.
+
+Do not declare the backend formally closed.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 11 now.
+
+Read the ACTUAL Phase 10 completion report first.
+
+Inspect the current backend operational architecture and all available previous-phase handoff ledgers before modifying code.
+
+Make targeted, evidence-based improvements to application startup, environment validation, health/readiness, graceful shutdown, database connection lifecycle, query performance, request reliability, worker operation, scheduler operation, rate limiting, realtime lifecycle, logging, security configuration and operational documentation.
+
+Preserve the existing Campus architecture and all previously hardened business domains.
+
+Do not introduce unnecessary infrastructure or unsupported product features.
+
+Do not automatically provision Redis, external queues, message brokers or monitoring vendors.
+
+Do not modify database schema, migrations, constraints, indexes, RLS policies or database roles.
+
+Use only verified isolated local PostgreSQL and local/mock providers for testing.
+
+Do not contact production services.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Consolidate every actual remaining database, provider, infrastructure and product dependency.
+
+Run the complete fresh quality pipeline after the final relevant modification.
+
+Report actual test results and actual performance measurements.
+
+Do not fabricate historical completion evidence.
+
+Do not claim production readiness without production verification.
+
+Return the required Phase 11 completion report.
+
+Stop at the Final Backend Audit readiness decision.
+
+DO NOT BEGIN THE FINAL BACKEND AUDIT.
+
+DO NOT BEGIN THE DATABASE STAGE.
+
+DO NOT DECLARE BACKEND CLOSED.

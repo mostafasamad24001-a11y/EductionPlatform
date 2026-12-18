@@ -1,0 +1,28 @@
+- [Imported setup boundaries](imported-setup.md) — preserve local-auth safeguards and separate the workspace demo from production readiness.
+- [Attendance report source contract](attendance-report-source-contract.md) — Reports V2 must retain the owning Phase 8 eligibility, date, and calculation semantics.
+- [Grade report source contract](grade-report-source-contract.md) — project the canonical released-item summary; do not invent unsupported grade categories or finalization states.
+- [Assessment question-version alignment](assessment-question-version-alignment.md) — keep the user-approved Drizzle mapping aligned with the migration-backed question-version field.
+- [Assignment and assessment report source contract](assignment-assessment-report-source-contract.md) — project persisted submission/attempt facts; never infer release, grading, missing-work, or progress states.
+- [Report export source contract](report-export-source-contract.md) — reuse canonical report services, keep synchronous exports bounded, and enable only source-backed formats.
+- [Fastify logger serializer typing](fastify-logger-serializer-typing.md) — type request serializers against Fastify and emit a scalar host to preserve logger compatibility.
+- [Drizzle PostgreSQL error wrappers](drizzle-postgres-errors.md) — unwrap bounded `cause` chains for SQLSTATE mapping and keep raw query values out of logs.
+- [Postgres query parameter binding](postgres-query-parameter-binding.md) — prefer parameterized `IN` lists for JS UUID arrays and a non-backslash SQL escape marker for literal `ILIKE` searches.
+- [Hash-based migration compatibility](migration-hash-compatibility.md) — never edit applied migration SQL in place; use a verified legacy alias or a forward repair migration.
+- [Prompt closure rule](phase-prompt-closure-rule.md) — finish and verify each supplied prompt before moving to the next; fix in-scope omissions proactively.
+- [Incremental frontend redesign](incremental-frontend-redesign.md) — wait for approved visual identity, references, and batch instructions; preserve product behavior and validate each UI batch.
+- [API test database isolation](api-test-db-serialization.md) — API integration files share one disposable database; only parallelize once database state is isolated per file.
+- [Local PostgreSQL test runs](local-postgres-test-runs.md) — use a tracked persistent server on a verified free port and a fresh disposable database for full-suite runs.
+- [Corepack subprocess version drift](corepack-subprocess-version-drift.md) — verify the package manager selected by child processes; a top-level offline Corepack check may not prove the nested cache is available.
+- [pnpm store-link mismatch](pnpm-store-link-mismatch.md) — if installed links reflect another pnpm major than the workspace pin, force a frozen Corepack reinstall before updating packages.
+- [Localized error copy](localized-error-copy.md) — translate API errors through safe categories; do not leak raw server English into localized forms.
+- [Mutation retry safety](mutation-replay-safety.md) — never auto-replay a state-changing request without an idempotency contract; ambiguous timeouts may follow a committed change.
+- [File-picker context binding](native-file-picker-context.md) — capture account and tenant when a picker opens; discard late selections and abort unfinished uploads after context changes.
+- [Responsive viewport checks](responsive-viewport-checks.md) — compare document scroll width to `clientWidth`; `innerWidth` can hide overflow when classic scrollbars consume layout space.
+- [Filtered-list pagination state](filtered-list-pagination-state.md) — reset the page offset when filters change, but preserve filters and search when advancing pages.
+- [Capacitor plugin versions](capacitor-plugin-versions.md) — official plugin majors can differ from Capacitor Core; select by published peer compatibility, not matching numbers.
+- [Zod 4 UUID compatibility](zod4-uuid-compatibility.md) — `.uuid()` is stricter in Zod 4; preserve generic PostgreSQL UUID behavior with `.guid()` where required.
+- [Reserved postgres.js migration sessions](postgres-reserved-migration-sessions.md) — keep advisory locks and transaction control on the same reserved backend session.
+- [Signed upload cleanup window](signed-upload-cleanup-window.md) — don't remove pending objects before their signed upload capability expires; it can recreate an orphan.
+- [Master Architecture comparison scope](master-architecture-comparison-scope.md) — skip Master Architecture/Articulator comparisons for Phase 11, 12, and 13 work.
+- [Production deferral boundary](production-deferral-boundary.md) — defer provider setup and real production actions; finish repository-side work and identify external dependencies precisely.
+- [Restricted privileged workflows](restricted-privileged-workflows.md) — preserve platform-admin and due-work behavior through operation-specific database functions, not broad table grants or RLS bypass.

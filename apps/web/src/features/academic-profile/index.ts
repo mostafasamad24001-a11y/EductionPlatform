@@ -1,0 +1,1 @@
+export { AcademicProfilePage } from "./AcademicProfilePage";

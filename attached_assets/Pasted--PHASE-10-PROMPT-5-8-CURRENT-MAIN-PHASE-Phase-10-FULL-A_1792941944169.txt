@@ -1,0 +1,6514 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 10 — PROMPT 5/~8
+
+CURRENT MAIN PHASE:
+Phase 10 — FULL APPLICATION LOCALIZATION + UX ARCHITECTURE
+
+COMPLETED:
+Prompt 1/~8 — Full Application Localization Inventory + i18n Architecture
+Prompt 2/~8 — Arabic + English Application-Wide Localization
+Prompt 3/~8 — RTL / LTR Structural UX Hardening
+Prompt 4/~8 — Role-Aware Information Architecture + Navigation UX
+
+CURRENT:
+Prompt 5/~8 — GLOBAL UX STATES + LOADING / EMPTY / ERROR / RECOVERY ARCHITECTURE
+
+بعد نجاح هذا البرومبت يبقى:
+
+3 Prompts في Phase 10.
+
+الخطة المتبقية:
+
+Prompt 6/~8
+RESPONSIVE
++
+ACCESSIBILITY
++
+KEYBOARD
++
+FOCUS
++
+MOBILE / TABLET / DESKTOP
+
+Prompt 7/~8
+PHASE-10 ADVERSARIAL LOCALIZATION / RTL / UX HARDENING
+
+Prompt 8/~8
+FINAL 100% PHASE-10 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after successful completion of Phase 10 Prompt 4.
+
+Do NOT rebuild:
+
+- localization
+- RTL/LTR architecture
+- role-aware IA
+- route organization
+- Auth
+- RBAC
+- RLS
+- domain logic
+- Reports
+- Exports
+- Notifications
+- Support
+- Storage
+
+This Prompt is about:
+
+HOW THE APPLICATION COMMUNICATES STATE TO THE USER.
+
+
+It covers:
+
+LOADING
+EMPTY
+NO RESULTS
+SUCCESS
+ERROR
+RETRY
+FORBIDDEN
+NOT FOUND
+CONFLICT
+VALIDATION
+RATE LIMIT
+SESSION EXPIRED
+NETWORK FAILURE
+OFFLINE
+PARTIAL FAILURE
+UPLOAD
+DOWNLOAD
+REPORT
+EXPORT
+MUTATION FEEDBACK
+ERROR BOUNDARIES
+
+
+It is NOT:
+
+a feature prompt
+a domain rewrite
+an authorization rewrite
+a backend error-system rewrite from zero.
+
+
+Do NOT assume exact:
+
+- toast library
+- error boundary library
+- query client configuration
+- fetch wrapper
+- mutation hooks
+- error envelope
+- route error model
+- skeleton system
+- loading component
+- offline detection
+- upload implementation
+- export implementation
+- retry policy
+- notification system
+- test counts
+
+from this prompt.
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+
+أهم قاعدة:
+
+ERROR MESSAGE
+≠
+RAW BACKEND MESSAGE
+
+
+وأيضًا:
+
+EMPTY
+≠
+ERROR
+
+NO DATA
+≠
+NO PERMISSION
+
+NO RESULTS
+≠
+EMPTY COLLECTION
+
+PENDING
+≠
+FAILED
+
+FAILED
+≠
+RETRYABLE
+
+401
+≠
+403
+
+403
+≠
+404
+
+409
+≠
+422
+
+429
+≠
+500
+
+
+وكذلك:
+
+TOAST
+≠
+THE ONLY WAY TO COMMUNICATE FAILURE
+
+
+بعض الأخطاء تحتاج:
+
+inline field error
+
+بعضها:
+
+page-level error
+
+بعضها:
+
+dialog error
+
+بعضها:
+
+toast
+
+بعضها:
+
+route-level boundary
+
+بعضها:
+
+silent retry / controlled recovery
+
+حسب السياق.
+
+
+الهدف النهائي:
+
+المستخدم في كل صفحة يعرف:
+
+WHAT IS HAPPENING?
+IS THE APP WORKING?
+IS THERE NO DATA?
+AM I NOT ALLOWED?
+DID THE ACTION FAIL?
+CAN I RETRY?
+WILL RETRY DUPLICATE THE ACTION?
+WHAT SHOULD I DO NEXT?
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 10 — FULL APPLICATION LOCALIZATION + UX ARCHITECTURE
+
+PROMPT 5 OF APPROXIMATELY 8
+
+GLOBAL UX STATES
++
+MASTER-ARCHITECTURE UX-STATE REQUIREMENT AUDIT
++
+ACTUAL LOADING-STATE INVENTORY
++
+ACTUAL ERROR-STATE INVENTORY
++
+ACTUAL EMPTY-STATE INVENTORY
++
+ACTUAL TOAST INVENTORY
++
+ACTUAL ERROR-BOUNDARY INVENTORY
++
+GLOBAL UX STATE ARCHITECTURE
++
+LOADING STATES
++
+SKELETONS
++
+SPINNERS
++
+PROGRESS
++
+INITIAL LOAD
++
+BACKGROUND REFRESH
++
+PAGINATION LOAD
++
+INFINITE / PAGED LOAD WHERE APPLICABLE
++
+MUTATION PENDING
++
+FORM SUBMISSION
++
+UPLOAD
++
+DOWNLOAD
++
+REPORT GENERATION
++
+EXPORT GENERATION
++
+EMPTY STATES
++
+NO DATA
++
+NO RESULTS
++
+NO ELIGIBLE DATA
++
+NO PERMISSION
++
+NO FEATURE
++
+NO CURRENT CONTEXT
++
+SUCCESS FEEDBACK
++
+ERROR STATES
++
+RETRY UX
++
+401
++
+403
++
+404
++
+409
++
+422
++
+429
++
+5XX
++
+NETWORK FAILURE
++
+OFFLINE
++
+TIMEOUT
++
+UNKNOWN ERROR
++
+SESSION EXPIRED
++
+AUTH REFRESH FAILURE
++
+CONFLICT
++
+VALIDATION
++
+RATE LIMITING
++
+ROUTE ERROR BOUNDARIES
++
+PAGE ERROR BOUNDARIES
++
+COMPONENT ERROR BOUNDARIES
++
+DATA-FETCH ERROR STATES
++
+MUTATION ERROR STATES
++
+PARTIAL FAILURE
++
+STALE DATA
++
+RETRY POLICIES
++
+NO BLIND MUTATION RETRIES
++
+NO DUPLICATE MUTATION
++
+NO DUPLICATE TOAST SPAM
++
+NO ERROR TOAST STORMS
++
+NO RAW STACK
++
+NO RAW SQL
++
+NO RAW PROVIDER ERROR
++
+NO RAW OBJECT PATH
++
+NO RAW BACKEND `.message` AS DEFAULT UX
++
+LOCALIZED ENGLISH
++
+LOCALIZED ARABIC
++
+RTL/LTR
++
+ROLE-AWARE UX
++
+MOBILE
++
+TABLET
++
+DESKTOP
++
+ACCESSIBILITY FOUNDATION
++
+ARIA LIVE
++
+STATUS ANNOUNCEMENT
++
+FOCUS ON ERROR
++
+FORM ERROR SUMMARY WHERE APPROPRIATE
++
+NO AUTH SEMANTIC CHANGE
++
+NO DOMAIN SEMANTIC CHANGE
++
+NO PRODUCT SCOPE EXPANSION
++
+LOCAL-FIRST
++
+NO CLOUD
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+
+PHASE 10:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 10 — Full Application Localization + UX Architecture
+
+CURRENT PROMPT:
+5 of approximately 8
+
+PHASE 10 COMPLETED BEFORE THIS PROMPT:
+4 / ~8
+
+PHASE 10 REMAINING AFTER SUCCESS:
+~3 / ~8
+
+Do not begin Prompt 6 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Standardize all application-wide user-visible state communication so loading, empty, success, error, validation, permission, conflict, network, rate-limit, upload/download, and recovery states are clear, consistent, localized, accessible, privacy-safe, and semantically correct.
+
+By the end of this Prompt:
+
+1. Every major page must have intentional loading behavior.
+2. Every collection/list must distinguish empty vs filtered-no-results.
+3. Unauthorized states must not look like empty data.
+4. Missing resource must not look like forbidden unless privacy policy requires indistinguishable handling.
+5. Form validation must appear near fields and be localized.
+6. mutation failures must not rely only on transient toasts.
+7. successful mutations must use consistent feedback.
+8. 401 must route through canonical auth recovery.
+9. 403 must communicate lack of access without implying missing data.
+10. 404 must handle route/resource absence safely.
+11. 409 must communicate conflicts and next steps.
+12. 422 validation must map to fields/general errors.
+13. 429 must not trigger auth-refresh loops.
+14. 5xx must never expose internals.
+15. retry behavior must depend on request safety.
+16. stateful mutations must not blindly retry.
+17. query retries must be bounded.
+18. offline/network errors must be distinguishable where practical.
+19. upload/download/report/export states must be clear.
+20. error boundaries must prevent whole-app collapse.
+21. stale cached data must not be silently presented as fresh when failure matters.
+22. localization/RTL from Prompts 1–3 must be reused.
+23. role-aware navigation/IA from Prompt 4 must remain intact.
+24. no domain truth must be altered.
+25. no new product features must be added.
+
+
+================================================================
+ABSOLUTE RULE 1 — UX STATE ≠ DOMAIN STATE
+================================================================
+
+Do not invent domain status values to drive UI.
+
+Example:
+
+UI loading state:
+"isSaving"
+
+should not become DB status:
+
+SAVING
+
+unless domain actually has such a state.
+
+
+================================================================
+ABSOLUTE RULE 2 — DO NOT CONVERT ERROR INTO EMPTY
+================================================================
+
+Wrong:
+
+fetch failed → show "No assignments"
+
+Correct:
+
+fetch failed → show error/retry state.
+
+
+================================================================
+ABSOLUTE RULE 3 — DO NOT CONVERT FORBIDDEN INTO EMPTY
+================================================================
+
+Wrong:
+
+403 → "No grades"
+
+Correct:
+
+403 → access denied / privacy-safe outcome according to route policy.
+
+
+================================================================
+ABSOLUTE RULE 4 — MUTATIONS ARE NOT AUTOMATICALLY RETRYABLE
+================================================================
+
+Do not globally configure blind retry for:
+
+create
+update
+delete
+submit
+finalize
+release
+grade
+attendance write
+assessment submit
+file upload completion
+support reply
+notification preference mutation
+export job create
+
+unless operation is explicitly idempotent and architecture already supports safe retry.
+
+
+================================================================
+ABSOLUTE RULE 5 — QUERY RETRY MUST BE BOUNDED
+================================================================
+
+No endless retry loops.
+
+No retry storms.
+
+
+================================================================
+ABSOLUTE RULE 6 — 429 IS NOT AUTH FAILURE
+================================================================
+
+Do not refresh token because of rate limiting.
+
+
+================================================================
+ABSOLUTE RULE 7 — 403 IS NOT LOGIN FAILURE
+================================================================
+
+Do not log user out on 403.
+
+
+================================================================
+ABSOLUTE RULE 8 — 404 MAY BE PRIVACY-SENSITIVE
+================================================================
+
+For hidden/unauthorized resources, preserve canonical privacy behavior.
+
+Do not expose whether another tenant/resource exists.
+
+
+================================================================
+ABSOLUTE RULE 9 — RAW BACKEND ERROR IS NOT DEFAULT USER COPY
+================================================================
+
+Server provides:
+
+code
+status
+safe context
+
+UI provides:
+
+localized message
+recovery action
+
+
+================================================================
+ABSOLUTE RULE 10 — SUCCESS FEEDBACK MUST NOT LIE
+================================================================
+
+Do not show "Saved" before server confirms unless mutation is intentionally optimistic and rollback-safe.
+
+
+================================================================
+PART A — MASTER ARCHITECTURE UX-STATE AUDIT
+================================================================
+
+1. Re-read source requirements for:
+
+loading
+error
+empty
+validation
+retry
+notification
+toasts
+offline
+rate limit
+error boundaries
+file operations
+reports
+exports
+auth errors.
+
+2. Determine any explicit product behavior.
+
+3. Build requirement matrix.
+
+4. Do not invent offline-first product if source does not require.
+
+
+================================================================
+PART B — ACTUAL UX-STATE INVENTORY
+================================================================
+
+Audit repository for:
+
+5. loading spinners.
+
+6. skeletons.
+
+7. `isLoading`.
+
+8. `isPending`.
+
+9. `isFetching`.
+
+10. `isError`.
+
+11. `error`.
+
+12. empty-state components.
+
+13. toast calls.
+
+14. alert/banner calls.
+
+15. error boundaries.
+
+16. route error elements.
+
+17. fetch/query retry config.
+
+18. mutation retry config.
+
+19. global query client.
+
+20. API error mapper.
+
+21. form errors.
+
+22. upload progress.
+
+23. report/export status.
+
+24. network/offline handling.
+
+
+================================================================
+PART C — DUPLICATE UX SYSTEM AUDIT
+================================================================
+
+Find multiple independent:
+
+25. loading components.
+
+26. error cards.
+
+27. empty-state components.
+
+28. toast wrappers.
+
+29. error formatters.
+
+30. validation presenters.
+
+31. retry buttons.
+
+32. network error mappings.
+
+Consolidate where practical.
+
+
+================================================================
+PART D — GLOBAL UX PRIMITIVES
+================================================================
+
+Prefer reusable primitives where useful, e.g.:
+
+33. PageLoadingState.
+
+34. SectionLoadingState.
+
+35. EmptyState.
+
+36. NoResultsState.
+
+37. ErrorState.
+
+38. ForbiddenState.
+
+39. NotFoundState.
+
+40. RateLimitState.
+
+41. NetworkErrorState.
+
+42. RetryAction.
+
+43. InlineError.
+
+44. FormErrorSummary / where useful.
+
+45. StatusBanner.
+
+Use actual repository conventions.
+
+Do not create excessive abstraction.
+
+
+================================================================
+PART E — LOADING TAXONOMY
+================================================================
+
+Distinguish:
+
+46. initial page load.
+
+47. section load.
+
+48. background refetch.
+
+49. pagination.
+
+50. mutation pending.
+
+51. upload progress.
+
+52. long-running report/export.
+
+53. auth bootstrap.
+
+54. capability bootstrap.
+
+
+================================================================
+PART F — INITIAL PAGE LOAD
+================================================================
+
+55. use page skeleton/loading state.
+
+56. avoid blank white page.
+
+57. avoid premature empty state.
+
+58. avoid rendering unauthorized content before auth/capability resolution.
+
+
+================================================================
+PART G — SKELETONS
+================================================================
+
+59. match approximate page structure.
+
+60. avoid fake sensitive data.
+
+61. localized screen-reader loading label.
+
+62. RTL-safe.
+
+63. no layout shift where practical.
+
+
+================================================================
+PART H — SPINNER USAGE
+================================================================
+
+64. small local actions.
+
+65. buttons.
+
+66. compact sections.
+
+67. not every full-page load if skeleton provides better context.
+
+
+================================================================
+PART I — BACKGROUND FETCH
+================================================================
+
+68. keep current usable data.
+
+69. optionally subtle refresh indicator.
+
+70. do not replace page with full skeleton on every refetch.
+
+
+================================================================
+PART J — STALE DATA
+================================================================
+
+71. If background refetch fails while cached data exists:
+decide actual UX.
+
+72. may keep stale data with warning/retry.
+
+73. do not silently pretend fresh if freshness materially matters.
+
+
+================================================================
+PART K — PAGINATION LOADING
+================================================================
+
+74. preserve current page until new page arrives where safe.
+
+75. avoid flashing empty list.
+
+76. disable repeated rapid page clicks if needed.
+
+
+================================================================
+PART L — MUTATION PENDING
+================================================================
+
+77. disable duplicate submit if operation non-idempotent.
+
+78. show pending state.
+
+79. preserve form values.
+
+80. no double creation.
+
+
+================================================================
+PART M — BUTTON LOADING
+================================================================
+
+81. button retains meaning.
+
+82. spinner/label.
+
+83. disable appropriately.
+
+84. aria-busy where useful.
+
+85. avoid changing button width drastically.
+
+
+================================================================
+PART N — FORM SUBMIT
+================================================================
+
+86. pending state.
+
+87. success state.
+
+88. server validation.
+
+89. conflict.
+
+90. network error.
+
+91. preserve user input on failure.
+
+
+================================================================
+PART O — SUCCESS FEEDBACK
+================================================================
+
+Use appropriate channel:
+
+92. inline confirmation.
+
+93. toast.
+
+94. state transition.
+
+95. navigation.
+
+96. updated visible data.
+
+Do not toast every trivial action if UI already clearly reflects success.
+
+
+================================================================
+PART P — SUCCESS TOAST
+================================================================
+
+97. useful for background/secondary actions.
+
+98. concise.
+
+99. localized.
+
+100. no duplicate success messages from optimistic + server completion.
+
+
+================================================================
+PART Q — EMPTY STATE TAXONOMY
+================================================================
+
+Separate:
+
+101. empty collection.
+
+102. filtered no results.
+
+103. not yet configured.
+
+104. no eligible records.
+
+105. historical period with no data.
+
+106. no permission.
+
+107. load failure.
+
+Only first five are true empty-state families.
+
+
+================================================================
+PART R — EMPTY COLLECTION
+================================================================
+
+Examples:
+
+108. no assignments created.
+
+109. no notifications.
+
+110. no support cases.
+
+111. no reports / if authorized empty catalog source-backed.
+
+112. clear CTA only if actor authorized.
+
+
+================================================================
+PART S — NO RESULTS
+================================================================
+
+113. collection has data but current search/filter returns none.
+
+114. show clear filters/search action.
+
+115. do not imply there is no data at all.
+
+
+================================================================
+PART T — NO ELIGIBLE DATA
+================================================================
+
+Examples:
+
+116. no eligible Attendance sessions.
+
+117. no Grade evidence.
+
+118. no released result.
+
+119. no historical records.
+
+Use domain-specific safe wording.
+
+
+================================================================
+PART U — EMPTY CTA AUTHORIZATION
+================================================================
+
+120. Student empty page must not show staff "Create" CTA.
+
+121. Teacher/Admin CTA only if authorized.
+
+
+================================================================
+PART V — 401
+================================================================
+
+122. detect canonical unauthorized/session error.
+
+123. attempt auth refresh only according to existing canonical auth architecture.
+
+124. no infinite refresh loop.
+
+125. if refresh fails:
+clear auth safely.
+
+126. show/sign-in route as actual architecture requires.
+
+
+================================================================
+PART W — SESSION EXPIRED
+================================================================
+
+127. localized.
+
+128. preserve safe intended route where architecture supports.
+
+129. do not preserve sensitive form data in insecure storage.
+
+
+================================================================
+PART X — 403
+================================================================
+
+130. user authenticated.
+
+131. lacks access.
+
+132. do not auto-logout.
+
+133. show forbidden page/state or redirect according to IA.
+
+134. provide safe parent/home action.
+
+
+================================================================
+PART Y — 403 RESOURCE PRIVACY
+================================================================
+
+135. if canonical API intentionally returns 404 for hidden resource:
+UI must respect that.
+
+136. do not reinterpret every 404 as "does not exist."
+
+
+================================================================
+PART Z — 404 ROUTE
+================================================================
+
+137. unknown route.
+
+138. localized.
+
+139. link to safe home/parent.
+
+140. no redirect loop.
+
+
+================================================================
+PART AA — 404 RESOURCE
+================================================================
+
+141. deleted.
+
+142. inaccessible masked resource.
+
+143. stale deep link.
+
+144. safe copy.
+
+145. no cross-tenant metadata.
+
+
+================================================================
+PART AB — 409 CONFLICT
+================================================================
+
+Examples:
+
+146. stale version.
+
+147. duplicate entity.
+
+148. state transition conflict.
+
+149. already submitted.
+
+150. already finalized.
+
+151. optimistic concurrency.
+
+Use actual domain codes.
+
+
+================================================================
+PART AC — CONFLICT UX
+================================================================
+
+152. explain what changed.
+
+153. offer refresh/reload/retry only if safe.
+
+154. preserve user input where possible.
+
+
+================================================================
+PART AD — 422 VALIDATION
+================================================================
+
+155. field-specific issues.
+
+156. form-level issues.
+
+157. localize.
+
+158. focus first invalid field where appropriate.
+
+159. preserve user input.
+
+
+================================================================
+PART AE — FIELD ERRORS
+================================================================
+
+160. near field.
+
+161. aria-describedby.
+
+162. avoid only toast.
+
+163. exact field mapping.
+
+
+================================================================
+PART AF — FORM ERROR SUMMARY
+================================================================
+
+Use for long/complex forms where beneficial.
+
+164. link/focus to fields.
+
+165. accessible.
+
+166. not mandatory for every two-field form.
+
+
+================================================================
+PART AG — 429 RATE LIMIT
+================================================================
+
+167. localized.
+
+168. use Retry-After if actually available.
+
+169. disable/re-enable action where helpful.
+
+170. no auth refresh.
+
+171. no retry storm.
+
+
+================================================================
+PART AH — RATE-LIMIT COUNTDOWN
+================================================================
+
+If Retry-After exists and UX already supports:
+172. countdown optional.
+
+Do not invent complex timer if unnecessary.
+
+
+================================================================
+PART AI — 5XX
+================================================================
+
+173. generic safe copy.
+
+174. retry if query safe.
+
+175. no stack.
+
+176. no SQL.
+
+177. no provider internals.
+
+178. no object keys.
+
+
+================================================================
+PART AJ — NETWORK FAILURE
+================================================================
+
+179. distinguish fetch/network unavailable from HTTP error where possible.
+
+180. localized.
+
+181. retry.
+
+182. preserve cached data if safe.
+
+
+================================================================
+PART AK — OFFLINE
+================================================================
+
+If browser offline detection is reliable enough:
+
+183. show offline indicator/banner.
+
+184. do not claim all server failures are offline.
+
+185. no full offline-first implementation.
+
+186. no background write queue unless source-backed.
+
+
+================================================================
+PART AL — ONLINE RECOVERY
+================================================================
+
+187. reconnect.
+
+188. refetch safe queries.
+
+189. do not replay unsafe mutations blindly.
+
+
+================================================================
+PART AM — TIMEOUT
+================================================================
+
+190. distinguish where client/API timeout exists.
+
+191. user may retry safe query.
+
+192. mutation timeout is uncertain outcome:
+do not blindly repeat if operation may have succeeded.
+
+
+================================================================
+PART AN — UNCERTAIN MUTATION OUTCOME
+================================================================
+
+Critical:
+
+193. POST/submit times out after request may have reached server.
+
+194. do not automatically repeat unless idempotency exists.
+
+195. show safe state.
+
+196. refetch canonical resource status where appropriate.
+
+
+================================================================
+PART AO — QUERY RETRY POLICY
+================================================================
+
+Review global TanStack Query/current query retry.
+
+197. GET/read queries may retry limited times.
+
+198. no retry for 401/403/404 generally unless architecture says.
+
+199. 429 respects rate limit.
+
+200. 5xx/network may retry bounded.
+
+
+================================================================
+PART AP — MUTATION RETRY POLICY
+================================================================
+
+201. default mutation retry should normally be 0 unless operation explicitly safe.
+
+202. existing idempotent operations may have explicit controlled retry.
+
+203. document actual exceptions.
+
+
+================================================================
+PART AQ — RETRY BACKOFF
+================================================================
+
+204. bounded exponential/backoff where current query library supports.
+
+205. no long hidden waiting without feedback.
+
+
+================================================================
+PART AR — RETRY BUTTON
+================================================================
+
+206. safe read errors.
+
+207. user-controlled.
+
+208. disable while retrying.
+
+209. localized.
+
+
+================================================================
+PART AS — DUPLICATE RETRY
+================================================================
+
+210. rapid clicking should not launch many identical requests.
+
+
+================================================================
+PART AT — ERROR BOUNDARY HIERARCHY
+================================================================
+
+Audit current architecture.
+
+Potential levels:
+
+211. root app.
+
+212. authenticated shell.
+
+213. route/page.
+
+214. major widget.
+
+Use only levels actually useful.
+
+
+================================================================
+PART AU — ROOT ERROR BOUNDARY
+================================================================
+
+215. catastrophic rendering error.
+
+216. safe fallback.
+
+217. app refresh/reload option.
+
+218. no technical stack in production.
+
+
+================================================================
+PART AV — ROUTE ERROR BOUNDARY
+================================================================
+
+219. one page crash should not destroy entire authenticated shell where practical.
+
+220. nav remains usable.
+
+
+================================================================
+PART AW — COMPONENT BOUNDARY
+================================================================
+
+221. only around high-risk isolated modules if useful.
+
+222. do not wrap every component.
+
+
+================================================================
+PART AX — ERROR BOUNDARY RESET
+================================================================
+
+223. route change can recover.
+
+224. retry/reset action.
+
+225. avoid permanent stuck boundary.
+
+
+================================================================
+PART AY — DEV VS PROD ERROR DETAILS
+================================================================
+
+226. development may log technical details.
+
+227. production user UI remains safe.
+
+228. no hidden DOM stack dump.
+
+
+================================================================
+PART AZ — TOAST ARCHITECTURE
+================================================================
+
+Audit all toast usage.
+
+229. success.
+
+230. error.
+
+231. warning.
+
+232. info.
+
+233. duplicates.
+
+234. raw error messages.
+
+235. duration.
+
+236. placement.
+
+237. accessibility.
+
+
+================================================================
+PART BA — TOAST DEDUPLICATION
+================================================================
+
+238. avoid same failure generating:
+
+global interceptor toast
++
+hook toast
++
+page toast.
+
+239. establish ownership.
+
+
+================================================================
+PART BB — ERROR OWNERSHIP
+================================================================
+
+Example principle:
+
+API layer:
+classifies
+
+query/mutation hook:
+exposes structured error
+
+page/form:
+presents context-specific UX
+
+global layer:
+only truly global events.
+
+
+================================================================
+PART BC — NO GLOBAL ERROR TOAST FOR EVERYTHING
+================================================================
+
+240. query error with visible page ErrorState does not also need toast by default.
+
+241. field validation does not need toast.
+
+242. 403 route does not need repeated toast.
+
+
+================================================================
+PART BD — TOAST SPAM
+================================================================
+
+243. repeated background refetch failure.
+
+244. realtime invalidation.
+
+245. polling.
+
+246. avoid repeated identical toast storm.
+
+
+================================================================
+PART BE — TOAST ACCESSIBILITY
+================================================================
+
+247. status role/aria-live according to severity.
+
+248. duration sufficient.
+
+249. actionable toast remains keyboard usable.
+
+
+================================================================
+PART BF — RTL TOAST
+================================================================
+
+250. Prompt-3 direction preserved.
+
+251. Arabic/English localized.
+
+
+================================================================
+PART BG — AUTH GLOBAL ERRORS
+================================================================
+
+252. refresh failure.
+
+253. logout.
+
+254. session expiration.
+
+255. avoid multiple simultaneous logout/session-expired toasts.
+
+
+================================================================
+PART BH — FORM VALIDATION UX
+================================================================
+
+256. first submit.
+
+257. dirty fields.
+
+258. touched fields.
+
+259. server validation.
+
+260. clear on correction where appropriate.
+
+261. no stale server error after value changed if no longer relevant.
+
+
+================================================================
+PART BI — PASSWORD/AUTH FORM
+================================================================
+
+262. generic invalid credentials.
+
+263. avoid account-enumeration leaks according to auth policy.
+
+264. no provider internals.
+
+
+================================================================
+PART BJ — FILE UPLOAD STATES
+================================================================
+
+265. selected.
+
+266. validating.
+
+267. uploading.
+
+268. progress.
+
+269. complete.
+
+270. failed.
+
+271. cancelled / if supported.
+
+272. retry / if safe.
+
+273. remove.
+
+
+================================================================
+PART BK — FILE UPLOAD VALIDATION
+================================================================
+
+274. size.
+
+275. type.
+
+276. count.
+
+277. server validation.
+
+278. localized.
+
+279. no fake success before server canonical completion.
+
+
+================================================================
+PART BL — UPLOAD RETRY
+================================================================
+
+280. inspect Phase-5 storage architecture.
+
+281. retry must not create duplicate attachment records.
+
+282. reuse idempotent/staged behavior if available.
+
+
+================================================================
+PART BM — UPLOAD PARTIAL FAILURE
+================================================================
+
+Multiple files:
+
+283. some succeed.
+
+284. some fail.
+
+285. show per-file state.
+
+286. do not mark all failed/succeeded incorrectly.
+
+
+================================================================
+PART BN — DOWNLOAD STATES
+================================================================
+
+287. preparing.
+
+288. downloading if browser can expose.
+
+289. failed.
+
+290. unauthorized.
+
+291. expired / source-backed.
+
+292. not ready / source-backed.
+
+
+================================================================
+PART BO — DOWNLOAD RETRY
+================================================================
+
+293. safe if authorized GET/download.
+
+294. no token in URL.
+
+295. preserve Phase-9 privacy.
+
+
+================================================================
+PART BP — REPORT LOADING
+================================================================
+
+296. initial report.
+
+297. filter apply.
+
+298. page change.
+
+299. background refresh.
+
+300. avoid destroying useful current data unnecessarily.
+
+
+================================================================
+PART BQ — REPORT EMPTY
+================================================================
+
+301. no rows.
+
+302. no eligible data.
+
+303. no Grade evidence.
+
+304. no Attendance sessions.
+
+305. no submissions.
+
+306. no Attempts.
+
+Use domain-specific semantics.
+
+
+================================================================
+PART BR — REPORT ERROR
+================================================================
+
+307. forbidden.
+
+308. invalid filter.
+
+309. too broad / actual.
+
+310. server failure.
+
+311. retry safe query.
+
+
+================================================================
+PART BS — EXPORT STATES
+================================================================
+
+Based on Phase-9 actual implementation.
+
+If sync-only:
+
+312. preparing.
+
+313. downloading.
+
+314. too large.
+
+315. failure.
+
+If async:
+
+316. queued.
+
+317. processing.
+
+318. ready.
+
+319. failed.
+
+320. expired.
+
+321. cancelled.
+
+322. retry.
+
+
+================================================================
+PART BT — EXPORT FAILURE
+================================================================
+
+323. do not regenerate blindly if status uncertain.
+
+324. reuse canonical Phase-9 retry/idempotency semantics.
+
+
+================================================================
+PART BU — EXPORT TOO LARGE
+================================================================
+
+325. explain source-backed next step.
+
+326. reduce filters/date range.
+
+327. async if actual architecture supports.
+
+328. no fake "contact admin" unless source wants.
+
+
+================================================================
+PART BV — EXPORT HISTORY
+================================================================
+
+If source-backed:
+
+329. loading.
+
+330. empty.
+
+331. failed row.
+
+332. expired row.
+
+333. retry/cancel actions permission-safe.
+
+
+================================================================
+PART BW — ATTENDANCE UX STATES
+================================================================
+
+334. roster loading.
+
+335. no eligible students/sessions.
+
+336. saving attendance.
+
+337. partial save / only if actual API allows.
+
+338. conflict.
+
+339. permission.
+
+340. canonical Attendance states unchanged.
+
+
+================================================================
+PART BX — ATTENDANCE MUTATION SAFETY
+================================================================
+
+341. no blind retry of attendance write.
+
+342. on uncertain failure, refetch canonical state before user repeats where practical.
+
+
+================================================================
+PART BY — ASSIGNMENT UX STATES
+================================================================
+
+343. list loading.
+
+344. empty.
+
+345. submission pending.
+
+346. upload.
+
+347. late/due conflict.
+
+348. grade pending.
+
+349. failure.
+
+350. preserve input/files.
+
+
+================================================================
+PART BZ — ASSESSMENT UX STATES
+================================================================
+
+351. loading Assessment.
+
+352. unavailable.
+
+353. not yet open.
+
+354. closed.
+
+355. Attempt start pending.
+
+356. Attempt save/persist state actual.
+
+357. submit pending.
+
+358. timeout uncertainty.
+
+359. grading pending.
+
+360. result unreleased.
+
+361. result released.
+
+
+================================================================
+PART CA — ASSESSMENT SUBMIT SAFETY
+================================================================
+
+362. assessment submit is stateful.
+
+363. never blind auto-retry.
+
+364. prevent duplicate click.
+
+365. if network uncertainty:
+refetch Attempt status.
+
+
+================================================================
+PART CB — QUESTION NAVIGATION FAILURE
+================================================================
+
+If answer persistence is networked:
+
+366. do not silently lose answer.
+
+367. clear local status.
+
+368. preserve canonical architecture.
+
+
+================================================================
+PART CC — GRADEBOOK UX STATES
+================================================================
+
+369. loading.
+
+370. empty.
+
+371. saving manual Grade / actual.
+
+372. conflict.
+
+373. finalized.
+
+374. released.
+
+375. permission.
+
+376. source-linked read-only.
+
+377. no false "saved" before server confirms.
+
+
+================================================================
+PART CD — FINALIZE / RELEASE
+================================================================
+
+378. destructive/important state change.
+
+379. pending.
+
+380. success.
+
+381. conflict.
+
+382. no blind retry.
+
+383. refetch final state.
+
+
+================================================================
+PART CE — NOTIFICATIONS UX STATES
+================================================================
+
+384. loading.
+
+385. empty.
+
+386. mark read pending.
+
+387. preference save.
+
+388. retry.
+
+389. background polling/realtime errors should not spam toasts.
+
+
+================================================================
+PART CF — SUPPORT UX STATES
+================================================================
+
+390. case loading.
+
+391. empty.
+
+392. create pending.
+
+393. reply pending.
+
+394. attachment upload.
+
+395. conflict/closed case.
+
+396. permission.
+
+397. internal note failure staff-only.
+
+
+================================================================
+PART CG — ADMIN UX STATES
+================================================================
+
+398. Members.
+
+399. Roles.
+
+400. Features.
+
+401. Academic structure.
+
+402. Institution settings.
+
+403. Audit.
+
+404. Reports.
+
+405. distinguish empty vs forbidden.
+
+
+================================================================
+PART CH — PLATFORM ADMIN UX STATES
+================================================================
+
+406. institution operations.
+
+407. no tenant academic fallback.
+
+408. global error remains operational.
+
+
+================================================================
+PART CI — NAVIGATION LOADING
+================================================================
+
+409. authorization/capability bootstrap.
+
+410. neutral shell.
+
+411. no broad nav flash.
+
+412. no empty nav interpreted as no permission before loading completes.
+
+
+================================================================
+PART CJ — PAGE-LEVEL LOADING
+================================================================
+
+413. consistent placement.
+
+414. no duplicate nested spinners.
+
+
+================================================================
+PART CK — SECTION-LEVEL FAILURE
+================================================================
+
+If one dashboard card fails:
+
+415. isolate section where architecture supports.
+
+416. do not blank whole dashboard unnecessarily.
+
+
+================================================================
+PART CL — PARTIAL DASHBOARD FAILURE
+================================================================
+
+417. successful sections remain.
+
+418. failed section can retry.
+
+419. no misleading total if dependent data failed.
+
+
+================================================================
+PART CM — PARTIAL REPORT FAILURE
+================================================================
+
+Reports should generally be atomic coherent server responses.
+
+420. do not combine partial metrics from failed calls if server semantics require coherence.
+
+421. actual architecture decides.
+
+
+================================================================
+PART CN — EMPTY VS ZERO
+================================================================
+
+Critical:
+
+422. Grade 0 is data, not empty.
+
+423. Attendance 0% is data if denominator >0.
+
+424. zero notifications count is valid.
+
+425. zero rows may be empty.
+
+426. no-data null/N/A remains distinct.
+
+
+================================================================
+PART CO — NULL VS ERROR
+================================================================
+
+427. null field can be legitimate domain state.
+
+428. do not render generic error unless actual contract says invalid.
+
+
+================================================================
+PART CP — UNKNOWN STATUS
+================================================================
+
+429. safe fallback.
+
+430. do not crash page.
+
+431. development diagnostics.
+
+
+================================================================
+PART CQ — LOADING + PREVIOUS DATA
+================================================================
+
+432. use previous data where query model supports.
+
+433. distinguish stale vs fetching.
+
+
+================================================================
+PART CR — OPTIMISTIC UPDATES
+================================================================
+
+Audit actual optimistic mutations.
+
+434. mark read.
+
+435. preferences.
+
+436. simple toggles.
+
+437. other.
+
+Keep only where rollback-safe.
+
+Do not make high-impact academic mutations optimistic without evidence.
+
+
+================================================================
+PART CS — ROLLBACK
+================================================================
+
+438. optimistic failure restores canonical UI state.
+
+439. no contradictory toast.
+
+
+================================================================
+PART CT — DOUBLE SUBMIT
+================================================================
+
+440. Create Assignment.
+
+441. create Assessment.
+
+442. Support case.
+
+443. submission.
+
+444. Grade finalize.
+
+445. Export create / if async.
+
+446. prevent accidental duplicates.
+
+
+================================================================
+PART CU — FORM STATE AFTER SUCCESS
+================================================================
+
+447. navigate/reset only after confirmed success.
+
+448. do not erase user data on failed request.
+
+
+================================================================
+PART CV — FORM STATE AFTER 409
+================================================================
+
+449. preserve edits.
+
+450. allow refresh/reconcile.
+
+
+================================================================
+PART CW — FORM STATE AFTER 422
+================================================================
+
+451. preserve inputs.
+
+452. focus issue.
+
+
+================================================================
+PART CX — FORM STATE AFTER 500
+================================================================
+
+453. preserve inputs.
+
+454. retry if safe.
+
+
+================================================================
+PART CY — DESTRUCTIVE ACTION UX
+================================================================
+
+455. delete.
+
+456. archive.
+
+457. remove file.
+
+458. revoke access.
+
+459. cancel Attempt / actual.
+
+460. require confirmation according to current product.
+
+461. pending state.
+
+462. success.
+
+463. failure.
+
+464. no repeated click.
+
+
+================================================================
+PART CZ — CONFIRMATION DIALOG FAILURE
+================================================================
+
+465. keep dialog open on failure where useful.
+
+466. show inline error.
+
+467. avoid closing then showing orphan toast only.
+
+
+================================================================
+PART DA — CONFLICT AFTER DELETE
+================================================================
+
+468. already deleted.
+
+469. treat idempotently only if API semantics support.
+
+470. otherwise show conflict/not found.
+
+
+================================================================
+PART DB — NETWORK STATUS BANNER
+================================================================
+
+If implementing:
+
+471. non-blocking top/global banner.
+
+472. localized.
+
+473. disappears on reconnect.
+
+474. no duplication per page.
+
+Do not add if current app architecture already handles better.
+
+
+================================================================
+PART DC — OFFLINE MUTATION
+================================================================
+
+475. fail fast.
+
+476. keep user form data.
+
+477. no silent local queue unless source-backed.
+
+
+================================================================
+PART DD — FOCUS AFTER ERROR
+================================================================
+
+478. page-level error heading focus if navigation led to error page.
+
+479. form submit: first invalid field or summary.
+
+480. dialog mutation error: keep focus within dialog.
+
+
+================================================================
+PART DE — FOCUS AFTER SUCCESS
+================================================================
+
+481. if navigation occurs, page heading receives normal router focus behavior where architecture supports.
+
+482. do not force annoying focus changes for simple toast.
+
+
+================================================================
+PART DF — ARIA LIVE
+================================================================
+
+483. important asynchronous success/error messages.
+
+484. loading completion where useful.
+
+485. avoid announcing every background refetch.
+
+
+================================================================
+PART DG — `aria-busy`
+================================================================
+
+486. appropriate region/forms.
+
+487. not entire app permanently.
+
+
+================================================================
+PART DH — DISABLED VS ARIA-DISABLED
+================================================================
+
+488. use correct control semantics.
+
+489. disabled submit while pending.
+
+490. explanatory tooltip only if necessary.
+
+
+================================================================
+PART DI — SKELETON ACCESSIBILITY
+================================================================
+
+491. skeleton not read as fake content.
+
+492. hidden decorative placeholders.
+
+493. one loading announcement.
+
+
+================================================================
+PART DJ — EMPTY ILLUSTRATIONS
+================================================================
+
+494. decorative alt empty.
+
+495. text communicates state.
+
+
+================================================================
+PART DK — ERROR ICONS
+================================================================
+
+496. icon not sole carrier.
+
+497. text/status.
+
+
+================================================================
+PART DL — COLOR
+================================================================
+
+498. success/error/warning not color-only.
+
+Prompt 6 full accessibility later.
+
+
+================================================================
+PART DM — LOCALIZATION
+================================================================
+
+Every UX state needs:
+
+499. English.
+
+500. Arabic.
+
+501. no hardcoded status copy.
+
+502. no raw backend English.
+
+
+================================================================
+PART DN — RTL
+================================================================
+
+503. error cards.
+
+504. retry buttons.
+
+505. toasts.
+
+506. form errors.
+
+507. banners.
+
+508. progress.
+
+509. Prompt-3 direction preserved.
+
+
+================================================================
+PART DO — LONG ARABIC ERROR COPY
+================================================================
+
+510. wrap.
+
+511. no overflow.
+
+512. no fixed-height clipping.
+
+
+================================================================
+PART DP — TECHNICAL REFERENCE ID
+================================================================
+
+If support/error page exposes safe reference ID:
+
+513. bidi-isolated/LTR.
+
+514. copyable.
+
+515. no internal object key.
+
+
+================================================================
+PART DQ — ERROR CODE DISPLAY
+================================================================
+
+Do not show internal error code to normal user unless useful/source-approved.
+
+516. Developer logs may retain code.
+
+
+================================================================
+PART DR — SUPPORTABLE ERROR ID
+================================================================
+
+If existing request/correlation ID:
+517. safe generic support reference.
+
+Do not invent infra.
+
+
+================================================================
+PART DS — ERROR LOGGING
+================================================================
+
+518. technical details server/dev logs.
+
+519. no sensitive academic row dumps.
+
+520. no token.
+
+521. no answer keys.
+
+522. no storage keys.
+
+
+================================================================
+PART DT — CLIENT CONSOLE
+================================================================
+
+523. production should not spam full private API bodies on errors.
+
+524. development diagnostics can be controlled.
+
+
+================================================================
+PART DU — QUERY ERROR BOUNDARY
+================================================================
+
+Audit whether TanStack Query errors are thrown to boundaries.
+
+525. use deliberate policy.
+
+526. not every query.
+
+527. page-level important query may use ErrorState.
+
+
+================================================================
+PART DV — SUSPENSE
+================================================================
+
+If actual app uses Suspense:
+528. preserve.
+
+529. fallback localized/accessible.
+
+If not:
+do not introduce globally.
+
+
+================================================================
+PART DW — ROUTE LAZY LOAD ERROR
+================================================================
+
+530. chunk/module load failure.
+
+531. safe reload/retry message.
+
+532. no infinite blank screen.
+
+
+================================================================
+PART DX — CHUNK VERSION MISMATCH
+================================================================
+
+If current Vite deployment code already handles:
+533. preserve.
+
+Do not add production deployment complexity here.
+
+
+================================================================
+PART DY — CANCELLATION
+================================================================
+
+534. aborted navigation fetch is not user-facing error.
+
+535. query cancellation should be silent.
+
+536. distinguish AbortError.
+
+
+================================================================
+PART DZ — STALE REQUEST
+================================================================
+
+537. route/tenant switch old request fails.
+
+538. do not show irrelevant toast in new context.
+
+
+================================================================
+PART EA — PERSONA SWITCH ERRORS
+================================================================
+
+539. stale Admin query failure after switching Student should not surface as Student toast.
+
+540. cancel/ignore by cache context.
+
+
+================================================================
+PART EB — TENANT SWITCH ERRORS
+================================================================
+
+541. same.
+
+
+================================================================
+PART EC — LOGOUT ERRORS
+================================================================
+
+542. in-flight protected request failure after logout should not trigger auth refresh loop/toast storm.
+
+
+================================================================
+PART ED — BACKGROUND POLLING
+================================================================
+
+543. Notifications.
+
+544. Export status / N/A.
+
+545. other actual polling.
+
+546. repeated failures must not toast every interval.
+
+547. use subtle status/retry where needed.
+
+
+================================================================
+PART EE — REALTIME
+================================================================
+
+548. socket/realtime disconnect should not claim data loss automatically.
+
+549. HTTP remains authority.
+
+550. reconnect/refetch according to domain architecture.
+
+551. no toast spam.
+
+
+================================================================
+PART EF — RATE-LIMITED POLLING
+================================================================
+
+552. slow/stop polling.
+
+553. honor backoff.
+
+554. no 429 storm.
+
+
+================================================================
+PART EG — AUTH REFRESH SINGLE-FLIGHT
+================================================================
+
+Preserve canonical auth architecture.
+
+555. simultaneous 401s.
+
+556. one refresh.
+
+557. retry safe original requests according to existing policy.
+
+558. no mutation duplicate.
+
+
+================================================================
+PART EH — MUTATION AFTER TOKEN REFRESH
+================================================================
+
+559. inspect current client behavior carefully.
+
+560. stateful request replay must be safe/idempotent if auto-replayed.
+
+561. do not blindly replay if uncertain.
+
+
+================================================================
+PART EI — FORM VALIDATION + SERVER VALIDATION MERGE
+================================================================
+
+562. local quick validation.
+
+563. server authoritative validation.
+
+564. server field issue overrides/augments appropriately.
+
+
+================================================================
+PART EJ — ERROR CLEARING
+================================================================
+
+565. user changes invalid field.
+
+566. stale error clears when appropriate.
+
+567. unrelated server errors remain.
+
+
+================================================================
+PART EK — MULTI-FIELD ERROR
+================================================================
+
+568. password confirmation.
+
+569. date ranges.
+
+570. weight totals / actual.
+
+571. show group-level error if no single field owns issue.
+
+
+================================================================
+PART EL — ACADEMIC CONFLICT UX
+================================================================
+
+572. invalid Academic Year state.
+
+573. archived resource.
+
+574. closed Offering.
+
+575. current operation not allowed historical Year.
+
+576. use actual domain errors.
+
+
+================================================================
+PART EM — NO-DATA HISTORICAL UX
+================================================================
+
+577. historical year with no data.
+
+578. do not redirect silently to current Year.
+
+579. explicit empty.
+
+
+================================================================
+PART EN — FEATURE DISABLED UX
+================================================================
+
+580. route hidden by IA.
+
+581. direct old deep link gets correct safe state.
+
+582. not generic "server error."
+
+
+================================================================
+PART EO — PERMISSION REVOKED MID-SESSION
+================================================================
+
+583. next request 403.
+
+584. page transitions to forbidden/safe parent.
+
+585. nav updates after auth/capability invalidation.
+
+586. no stale sensitive content.
+
+
+================================================================
+PART EP — RESOURCE DELETED MID-SESSION
+================================================================
+
+587. next fetch 404.
+
+588. page state.
+
+589. back to parent.
+
+
+================================================================
+PART EQ — RESOURCE ARCHIVED MID-SESSION
+================================================================
+
+590. canonical read-only/archived behavior.
+
+
+================================================================
+PART ER — 409 STALE EDIT
+================================================================
+
+If optimistic concurrency/versioning exists:
+
+591. reload latest.
+
+592. preserve draft if possible.
+
+593. no silent overwrite.
+
+
+================================================================
+PART ES — DUPLICATE NAME CONFLICT
+================================================================
+
+594. localize.
+
+595. field/general mapping.
+
+
+================================================================
+PART ET — TOAST TIMING
+================================================================
+
+596. success short.
+
+597. error long enough.
+
+598. action toast if retry/undo actual.
+
+599. no infinite unless user action requires.
+
+
+================================================================
+PART EU — TOAST QUEUE LIMIT
+================================================================
+
+600. prevent hundreds stacking.
+
+601. use current library capabilities.
+
+
+================================================================
+PART EV — TOAST IDs
+================================================================
+
+602. dedupe same operation where practical.
+
+
+================================================================
+PART EW — GLOBAL BANNER VS TOAST
+================================================================
+
+Use banner for:
+
+603. sustained offline.
+
+604. system-wide degraded state / if actual.
+
+Use toast for:
+605. transient result.
+
+Do not abuse.
+
+
+================================================================
+PART EX — INLINE BANNER
+================================================================
+
+606. page-specific issue.
+
+607. stale data.
+
+608. partial warning.
+
+
+================================================================
+PART EY — WARNING STATES
+================================================================
+
+609. non-blocking warning distinct from error.
+
+610. e.g. stale cached data / actual.
+
+611. color + text/icon.
+
+
+================================================================
+PART EZ — INFO STATES
+================================================================
+
+612. explanatory no-data.
+
+613. setup required.
+
+
+================================================================
+PART FA — LOADING DELAY
+================================================================
+
+614. very fast requests need not flash spinner.
+
+615. use existing UX pattern.
+
+616. do not add complex artificial delays.
+
+
+================================================================
+PART FB — MINIMUM SPINNER TIME
+================================================================
+
+Avoid unnecessary artificial delay unless current design already uses it.
+
+
+================================================================
+PART FC — SKELETON DATA SHAPE
+================================================================
+
+617. Student list.
+
+618. Attendance.
+
+619. Assignment cards.
+
+620. Gradebook.
+
+621. Reports.
+
+622. Admin tables.
+
+Use representative existing page structure.
+
+
+================================================================
+PART FD — SKELETON PRIVACY
+================================================================
+
+623. do not show fake actual names/scores.
+
+
+================================================================
+PART FE — LOADING IN TABLES
+================================================================
+
+624. initial table skeleton.
+
+625. refetch can retain rows with subtle state.
+
+626. no "No results" while loading.
+
+
+================================================================
+PART FF — EMPTY FILTER STATE
+================================================================
+
+627. clear filter CTA.
+
+628. preserve search query.
+
+629. localized.
+
+
+================================================================
+PART FG — SEARCH LOADING
+================================================================
+
+630. debounce/current behavior.
+
+631. searching indicator.
+
+632. stale result handling.
+
+
+================================================================
+PART FH — SEARCH ERROR
+================================================================
+
+633. error.
+
+634. retry.
+
+635. not "no results."
+
+
+================================================================
+PART FI — SEARCH CANCELLATION
+================================================================
+
+636. new query aborts old.
+
+637. old error not shown.
+
+
+================================================================
+PART FJ — ADMIN BULK ACTION
+================================================================
+
+If actual bulk operations exist:
+
+638. pending.
+
+639. partial failure.
+
+640. exact count succeeded/failed.
+
+641. no blanket success.
+
+
+================================================================
+PART FK — PARTIAL FAILURE MODEL
+================================================================
+
+Only if API actually returns partial outcome.
+
+642. represent per-item result.
+
+643. no inventing partial status when operation is atomic.
+
+
+================================================================
+PART FL — ATOMIC OPERATION FAILURE
+================================================================
+
+644. if transaction fails:
+show failure for whole operation.
+
+645. no false partial success.
+
+
+================================================================
+PART FM — REPORT FILTER ERROR
+================================================================
+
+646. invalid combination.
+
+647. field/filter-level guidance.
+
+648. no generic 500.
+
+
+================================================================
+PART FN — EXPORT FORMAT ERROR
+================================================================
+
+649. unsupported format.
+
+650. source-safe message.
+
+651. no hidden staff format discovery to Student.
+
+
+================================================================
+PART FO — STORAGE ERROR UX
+================================================================
+
+652. upload failed.
+
+653. file not found.
+
+654. download forbidden.
+
+655. signed/private URL failure.
+
+656. no storage path leak.
+
+
+================================================================
+PART FP — SUPPORT ATTACHMENT FAILURE
+================================================================
+
+657. preserve message draft.
+
+658. attachment per-file state.
+
+659. internal note privacy unchanged.
+
+
+================================================================
+PART FQ — NOTIFICATION PREFERENCE FAILURE
+================================================================
+
+660. optimistic toggle rollback.
+
+661. clear feedback.
+
+
+================================================================
+PART FR — CALENDAR ERROR STATES
+================================================================
+
+662. event fetch failure.
+
+663. no events empty.
+
+664. invalid date range.
+
+665. event create/update conflict / actual.
+
+
+================================================================
+PART FS — ATTENDANCE NO SESSION
+================================================================
+
+666. explicit no eligible session.
+
+667. not "no students" if session itself absent.
+
+
+================================================================
+PART FT — GRADEBOOK NO ITEMS
+================================================================
+
+668. no Grade Items.
+
+669. not zero Grade.
+
+670. source-specific CTA if Teacher authorized.
+
+
+================================================================
+PART FU — ASSESSMENT RESULT PENDING
+================================================================
+
+671. grading pending.
+
+672. unreleased.
+
+673. no-result.
+
+674. error.
+
+All distinct.
+
+
+================================================================
+PART FV — FORM DIRTY STATE
+================================================================
+
+675. failed submit should not clear dirty state.
+
+676. success can reset depending flow.
+
+
+================================================================
+PART FW — NAVIGATION AFTER ERROR
+================================================================
+
+677. error page has parent/home action.
+
+678. no dead end.
+
+
+================================================================
+PART FX — ROUTE BOUNDARY + SIDEBAR
+================================================================
+
+679. route error should ideally preserve shell/sidebar if error localized to route.
+
+
+================================================================
+PART FY — AUTH SHELL FAILURE
+================================================================
+
+680. auth bootstrap catastrophic failure handled separately.
+
+681. no protected UI flash.
+
+
+================================================================
+PART FZ — CAPABILITY LOAD FAILURE
+================================================================
+
+682. fail safe.
+
+683. no "show all nav."
+
+
+================================================================
+PART GA — ERROR COMPONENT API
+================================================================
+
+If creating reusable ErrorState:
+
+684. titleKey/messageKey.
+
+685. safe details optional.
+
+686. retry callback optional.
+
+687. parent/home action optional.
+
+688. status semantic.
+
+689. no arbitrary raw HTML.
+
+
+================================================================
+PART GB — EMPTY COMPONENT API
+================================================================
+
+690. title.
+
+691. description.
+
+692. icon/illustration optional.
+
+693. action optional.
+
+694. no authorization logic inside generic component.
+
+
+================================================================
+PART GC — LOADING COMPONENT API
+================================================================
+
+695. label.
+
+696. shape/variant.
+
+697. aria.
+
+698. no domain-specific hidden semantics.
+
+
+================================================================
+PART GD — ERROR CODE MAPPING
+================================================================
+
+Use canonical mapper from Prompt 1/2.
+
+699. exact domain code.
+
+700. fallback by HTTP category.
+
+701. unknown safe fallback.
+
+
+================================================================
+PART GE — ERROR CONTEXT PARAMS
+================================================================
+
+702. max file size.
+
+703. entity label.
+
+704. Retry-After.
+
+705. safe interpolation.
+
+706. no object dump.
+
+
+================================================================
+PART GF — RAW ERROR SEARCH
+================================================================
+
+Search entire Web app for:
+
+707. `error.message`
+
+708. `err.message`
+
+709. `String(error)`
+
+710. `JSON.stringify(error)`
+
+711. `response.data.message`
+
+712. raw Axios/fetch status copy.
+
+Classify/fix user-facing usage.
+
+
+================================================================
+PART GG — `alert()` / `confirm()`
+================================================================
+
+Search browser-native:
+
+713. `alert()`.
+
+714. `confirm()`.
+
+715. `prompt()`.
+
+Replace product flows with existing UI dialog/toast architecture where appropriate.
+
+Do not replace browser-controlled security dialogs.
+
+
+================================================================
+PART GH — CONSOLE ERROR SEARCH
+================================================================
+
+716. private payload logging.
+
+717. academic data.
+
+718. tokens.
+
+719. remove unsafe production logs.
+
+
+================================================================
+PART GI — QUERY CLIENT GLOBAL CONFIG
+================================================================
+
+Audit actual defaults:
+
+720. staleTime.
+
+721. retry.
+
+722. retryDelay.
+
+723. refetchOnWindowFocus.
+
+724. network mode.
+
+725. mutation retry.
+
+Only change what is necessary for UX/safety.
+
+Do not broadly retune caching without evidence.
+
+
+================================================================
+PART GJ — WINDOW FOCUS REFETCH
+================================================================
+
+726. if enabled:
+do not full-page skeleton.
+
+727. no toast spam if fails.
+
+
+================================================================
+PART GK — RECONNECT REFETCH
+================================================================
+
+728. safe queries.
+
+729. not unsafe mutation replay.
+
+
+================================================================
+PART GL — FOCUS/NETWORK QUERY MANAGER
+================================================================
+
+Use existing TanStack mechanisms if present.
+
+Do not add custom duplicate network manager unnecessarily.
+
+
+================================================================
+PART GM — REQUEST ABORT
+================================================================
+
+730. route change.
+
+731. search change.
+
+732. query cancellation.
+
+733. no user error for intentional abort.
+
+
+================================================================
+PART GN — ERROR NORMALIZATION
+================================================================
+
+Canonical client error type should ideally expose:
+
+734. kind.
+
+735. HTTP status.
+
+736. code.
+
+737. validation issues.
+
+738. retryAfter.
+
+739. safe details.
+
+Reuse current implementation.
+
+
+================================================================
+PART GO — UNKNOWN NETWORK LIBRARY ERROR
+================================================================
+
+740. normalize to safe unknown/network.
+
+741. no vendor object to UI.
+
+
+================================================================
+PART GP — FETCH PARSE ERROR
+================================================================
+
+742. malformed server response.
+
+743. generic safe error.
+
+744. dev diagnostic.
+
+
+================================================================
+PART GQ — OPENAPI CONTRACT ERROR
+================================================================
+
+745. if runtime violates schema:
+fail safely.
+
+746. no user-facing raw parser details.
+
+
+================================================================
+PART GR — API ERROR STATUS PRESERVATION
+================================================================
+
+747. do not flatten all to 500/unknown in client.
+
+748. preserve 401/403/404/409/422/429.
+
+
+================================================================
+PART GS — ROUTE ERROR MAPPING
+================================================================
+
+749. 403 → forbidden.
+
+750. 404 → not found.
+
+751. 429 → rate-limit.
+
+752. 5xx → error.
+
+753. privacy policy exact.
+
+
+================================================================
+PART GT — LOCALE SWITCH DURING ERROR
+================================================================
+
+754. error copy updates to Arabic/English.
+
+755. retry callback remains.
+
+756. no new request solely because wording changes unless component re-render does.
+
+
+================================================================
+PART GU — RTL DURING ERROR
+================================================================
+
+757. layout correct.
+
+758. directional back action from Prompt 3.
+
+
+================================================================
+PART GV — PERSONA SWITCH DURING ERROR
+================================================================
+
+759. stale staff error should not remain on Student persona.
+
+760. route/caches reset per Prompt 4.
+
+
+================================================================
+PART GW — TENANT SWITCH DURING ERROR
+================================================================
+
+761. same.
+
+
+================================================================
+PART GX — AUTH LOSS DURING MUTATION
+================================================================
+
+762. 401.
+
+763. canonical refresh policy.
+
+764. uncertain mutation semantics respected.
+
+765. no duplicate write.
+
+
+================================================================
+PART GY — FORBIDDEN AFTER PERMISSION REVOKE
+================================================================
+
+766. no retry.
+
+767. clear state.
+
+768. nav refresh.
+
+
+================================================================
+PART GZ — 404 AFTER DELETE
+================================================================
+
+769. navigate parent or show deleted/not-found according to flow.
+
+770. no repeated fetch storm.
+
+
+================================================================
+PART HA — 409 IDEMPOTENT ACTION
+================================================================
+
+If resource already reached desired state:
+771. source/API may treat as success or conflict.
+
+Use actual domain semantics.
+
+Do not rewrite server casually.
+
+
+================================================================
+PART HB — RATE-LIMITED LOGIN
+================================================================
+
+772. localized.
+
+773. no repeated automatic retries.
+
+774. no account enumeration.
+
+
+================================================================
+PART HC — RATE-LIMITED EXPORT
+================================================================
+
+775. no auth refresh.
+
+776. retry later.
+
+777. preserve filters.
+
+
+================================================================
+PART HD — RATE-LIMITED SEARCH
+================================================================
+
+778. slow retries.
+
+779. don't spam per keystroke.
+
+
+================================================================
+PART HE — BACKOFF TEST CLOCK
+================================================================
+
+780. use fake/injected timers where tests can.
+
+781. avoid flaky long sleeps.
+
+
+================================================================
+PART HF — LOADING TESTS
+================================================================
+
+Representative:
+
+782. Dashboard initial.
+
+783. Assignment list.
+
+784. Assessment.
+
+785. Gradebook.
+
+786. Reports.
+
+787. Admin table.
+
+
+================================================================
+PART HG — EMPTY TESTS
+================================================================
+
+788. true empty.
+
+789. filtered no results.
+
+790. no eligible Attendance.
+
+791. no Grade Items.
+
+792. no Notifications.
+
+793. no Support Cases.
+
+
+================================================================
+PART HH — ERROR TESTS
+================================================================
+
+794. 401.
+
+795. 403.
+
+796. 404.
+
+797. 409.
+
+798. 422.
+
+799. 429.
+
+800. 500.
+
+801. network.
+
+802. timeout.
+
+803. unknown.
+
+
+================================================================
+PART HI — RETRY TESTS
+================================================================
+
+804. safe query succeeds second attempt.
+
+805. non-retryable 403 no retry.
+
+806. 404 no loop.
+
+807. 429 bounded.
+
+808. 5xx bounded.
+
+809. mutation no automatic retry.
+
+
+================================================================
+PART HJ — DOUBLE-SUBMIT TEST
+================================================================
+
+810. rapid click.
+
+811. only one stateful request where button disable/idempotency expects.
+
+
+================================================================
+PART HK — FORM TESTS
+================================================================
+
+812. local validation.
+
+813. server field validation.
+
+814. form-level error.
+
+815. preserve values.
+
+816. focus first error.
+
+817. localized en/ar.
+
+
+================================================================
+PART HL — TOAST TESTS
+================================================================
+
+818. one success.
+
+819. one failure.
+
+820. no duplicate.
+
+821. no repeated polling spam.
+
+822. locale.
+
+823. RTL.
+
+
+================================================================
+PART HM — ERROR BOUNDARY TESTS
+================================================================
+
+824. child component throws.
+
+825. route page throws.
+
+826. shell remains where intended.
+
+827. recovery action.
+
+
+================================================================
+PART HN — RAW ERROR PRIVACY TESTS
+================================================================
+
+828. SQL error.
+
+829. stack.
+
+830. object path.
+
+831. storage key.
+
+832. provider error.
+
+833. none rendered.
+
+
+================================================================
+PART HO — UPLOAD TESTS
+================================================================
+
+834. success.
+
+835. size error.
+
+836. type error.
+
+837. network failure.
+
+838. partial multi-file failure.
+
+839. retry.
+
+840. duplicate record 0.
+
+
+================================================================
+PART HP — DOWNLOAD TESTS
+================================================================
+
+841. success.
+
+842. forbidden.
+
+843. expired / N/A.
+
+844. network failure.
+
+845. retry.
+
+
+================================================================
+PART HQ — REPORT TESTS
+================================================================
+
+846. loading.
+
+847. empty.
+
+848. no eligible data.
+
+849. forbidden.
+
+850. server error.
+
+851. retry.
+
+852. filter validation.
+
+
+================================================================
+PART HR — EXPORT TESTS
+================================================================
+
+853. sync success.
+
+854. too large.
+
+855. failure.
+
+856. async states / N/A.
+
+857. no duplicate job / N/A.
+
+858. no duplicate toast.
+
+
+================================================================
+PART HS — ATTENDANCE TESTS
+================================================================
+
+859. roster loading.
+
+860. no sessions.
+
+861. save pending.
+
+862. failure.
+
+863. uncertain mutation refetch / actual.
+
+864. no blind retry.
+
+
+================================================================
+PART HT — ASSESSMENT TESTS
+================================================================
+
+865. start pending.
+
+866. submit double-click.
+
+867. submit timeout.
+
+868. refetch status.
+
+869. grading pending.
+
+870. unreleased.
+
+871. released.
+
+872. no duplicate submit.
+
+
+================================================================
+PART HU — GRADE TESTS
+================================================================
+
+873. save pending.
+
+874. zero.
+
+875. missing.
+
+876. finalize.
+
+877. release.
+
+878. conflict.
+
+879. no blind retry.
+
+
+================================================================
+PART HV — SUPPORT TESTS
+================================================================
+
+880. create.
+
+881. reply.
+
+882. file failure.
+
+883. closed case conflict.
+
+884. internal note error staff-only.
+
+
+================================================================
+PART HW — NETWORK OFFLINE TESTS
+================================================================
+
+885. navigator offline / if used.
+
+886. reconnect.
+
+887. query refetch.
+
+888. no mutation replay.
+
+
+================================================================
+PART HX — AUTH TESTS
+================================================================
+
+889. single-flight refresh.
+
+890. refresh fail.
+
+891. 403 no logout.
+
+892. 429 no refresh.
+
+893. logout in-flight.
+
+
+================================================================
+PART HY — PERSONA/TENANT CONTEXT TESTS
+================================================================
+
+894. stale error suppressed after persona switch.
+
+895. stale error suppressed after tenant switch.
+
+
+================================================================
+PART HZ — MOBILE TESTS
+================================================================
+
+896. error card.
+
+897. empty state.
+
+898. toast.
+
+899. form validation.
+
+900. retry button.
+
+901. no overflow.
+
+
+================================================================
+PART IA — TABLET TESTS
+================================================================
+
+902. same core states.
+
+
+================================================================
+PART IB — DESKTOP TESTS
+================================================================
+
+903. same core states.
+
+
+================================================================
+PART IC — LOCALIZATION TESTS
+================================================================
+
+904. English.
+
+905. Arabic.
+
+906. no raw English server text.
+
+907. placeholder interpolation.
+
+908. pluralization where state uses count.
+
+
+================================================================
+PART ID — RTL TESTS
+================================================================
+
+909. error/empty card.
+
+910. buttons.
+
+911. toast.
+
+912. validation.
+
+913. progress.
+
+914. retry/back icons.
+
+
+================================================================
+PART IE — ACCESSIBILITY FOUNDATION TESTS
+================================================================
+
+915. aria-live.
+
+916. aria-busy.
+
+917. focus invalid field.
+
+918. error heading.
+
+919. retry accessible name.
+
+920. status not color-only.
+
+Prompt 6 does deeper audit.
+
+
+================================================================
+PART IF — PHASE-9 REGRESSION
+================================================================
+
+921. Reports.
+
+922. Exports.
+
+923. Student privacy.
+
+924. Teacher scope.
+
+925. Admin scope.
+
+926. Platform Admin.
+
+927. no error message leaks sensitive data.
+
+928. no automatic export duplicate.
+
+
+================================================================
+PART IG — PHASE-10 P1–4 REGRESSION
+================================================================
+
+929. localization.
+
+930. Arabic.
+
+931. English.
+
+932. RTL.
+
+933. LTR.
+
+934. IA.
+
+935. navigation.
+
+936. deep links.
+
+937. role-aware pages.
+
+
+================================================================
+PART IH — DOMAIN REGRESSION
+================================================================
+
+938. Auth.
+
+939. Academic structure.
+
+940. Calendar.
+
+941. Attendance.
+
+942. Assignments.
+
+943. Assessments.
+
+944. Question Bank.
+
+945. Grades.
+
+946. Notifications.
+
+947. Support.
+
+948. Storage.
+
+949. Audit.
+
+950. Platform Admin.
+
+
+================================================================
+PART II — API CHANGES
+================================================================
+
+Expected:
+minimal or none.
+
+951. Reuse existing structured error envelope.
+
+952. If raw server errors lack canonical code where a source-backed domain UX cannot work safely:
+add minimal stable code only.
+
+953. Do not rewrite entire API error architecture.
+
+
+================================================================
+PART IJ — OPENAPI
+================================================================
+
+If server error contract changes:
+
+954. update schemas.
+
+955. status codes.
+
+956. validation issue shape.
+
+957. runtime parity.
+
+Otherwise:
+NOT AFFECTED.
+
+
+================================================================
+PART IK — DB
+================================================================
+
+Expected migration:
+0.
+
+958. no UX state table.
+
+959. no Error table.
+
+960. no Toast table.
+
+961. no Retry table.
+
+962. no migration.
+
+
+================================================================
+PART IL — DEPENDENCIES
+================================================================
+
+Expected runtime delta:
+0.
+
+963. reuse existing toast/error/query libraries.
+
+964. do not replace TanStack Query.
+
+965. do not add offline queue.
+
+966. do not add state machine library just for UX states.
+
+967. no unrelated upgrades.
+
+
+================================================================
+PART IM — FRESH INSTALL
+================================================================
+
+968. clean DB.
+
+969. migrations.
+
+970. bootstrap.
+
+971. English.
+
+972. Arabic.
+
+973. Student.
+
+974. Teacher.
+
+975. Admin.
+
+976. Platform Admin.
+
+977. loading.
+
+978. empty.
+
+979. validation.
+
+980. 403.
+
+981. 404.
+
+982. 409.
+
+983. 422.
+
+984. 429.
+
+985. 500.
+
+986. network failure.
+
+987. report/export.
+
+988. no cloud.
+
+
+================================================================
+PART IN — LEGACY UPGRADE
+================================================================
+
+989. existing pages.
+
+990. existing errors.
+
+991. no schema drift.
+
+992. no domain data drift.
+
+993. no auth drift.
+
+994. no report/export drift.
+
+
+================================================================
+PART IO — BOOTSTRAP
+================================================================
+
+995. run x2.
+
+996. no UX persistence rows.
+
+997. no Notifications/Alerts created because UI loaded.
+
+998. no duplicate error handlers.
+
+
+================================================================
+PART IP — HARD-CODED ERROR SCAN
+================================================================
+
+Re-run after implementation:
+
+999. raw `.message` user display candidates.
+
+1000. hardcoded English errors.
+
+1001. hardcoded Arabic errors.
+
+1002. browser `alert()`.
+
+1003. duplicate toasts.
+
+1004. global mutation retry.
+
+1005. unbounded query retry.
+
+1006. product-facing unreviewed candidates must be 0.
+
+
+================================================================
+PART IQ — QUALITY GATES
+================================================================
+
+1007. UX State Source Audit:
+PASS.
+
+1008. Loading Architecture:
+PASS.
+
+1009. Skeletons:
+PASS.
+
+1010. Background Refresh:
+PASS.
+
+1011. Mutation Pending:
+PASS.
+
+1012. Empty States:
+PASS.
+
+1013. No Results:
+PASS.
+
+1014. 401:
+PASS.
+
+1015. 403:
+PASS.
+
+1016. 404:
+PASS.
+
+1017. 409:
+PASS.
+
+1018. 422:
+PASS.
+
+1019. 429:
+PASS.
+
+1020. 5xx:
+PASS.
+
+1021. Network Error:
+PASS.
+
+1022. Offline:
+PASS / N/A.
+
+1023. Timeout:
+PASS / N/A.
+
+1024. Retry Safety:
+PASS.
+
+1025. Mutation Retry Safety:
+PASS.
+
+1026. Toast Architecture:
+PASS.
+
+1027. Error Boundaries:
+PASS.
+
+1028. Form Validation:
+PASS.
+
+1029. Upload States:
+PASS.
+
+1030. Download States:
+PASS.
+
+1031. Report States:
+PASS.
+
+1032. Export States:
+PASS.
+
+1033. Attendance States:
+PASS.
+
+1034. Assignment States:
+PASS.
+
+1035. Assessment States:
+PASS.
+
+1036. Grade States:
+PASS.
+
+1037. Notification States:
+PASS.
+
+1038. Support States:
+PASS.
+
+1039. Admin States:
+PASS.
+
+1040. Localization:
+PASS.
+
+1041. RTL:
+PASS.
+
+1042. Accessibility Foundation:
+PASS.
+
+1043. Error Privacy:
+PASS.
+
+1044. No Duplicate Toast Spam:
+PASS.
+
+1045. No Auth Refresh Loop:
+PASS.
+
+1046. Fresh Install:
+PASS.
+
+1047. Upgrade:
+PASS.
+
+1048. Typecheck:
+PASS.
+
+1049. Lint:
+PASS.
+
+1050. Build:
+PASS.
+
+1051. OpenAPI:
+PASS / NOT AFFECTED.
+
+1052. Architecture:
+PASS.
+
+1053. Module Boundaries:
+PASS.
+
+1054. db:check:
+PASS.
+
+1055. db:generate:
+CLEAN.
+
+
+================================================================
+PART IR — REPEATABILITY
+================================================================
+
+Run critical paths twice:
+
+1056. Initial Page Loading:
+PASS x2.
+
+1057. Empty State:
+PASS x2.
+
+1058. Filtered No Results:
+PASS x2.
+
+1059. 401 Recovery:
+PASS x2.
+
+1060. 403:
+PASS x2.
+
+1061. 404:
+PASS x2.
+
+1062. 409:
+PASS x2.
+
+1063. 422:
+PASS x2.
+
+1064. 429:
+PASS x2.
+
+1065. 500:
+PASS x2.
+
+1066. Network Error:
+PASS x2.
+
+1067. Safe Query Retry:
+PASS x2.
+
+1068. Mutation No-Auto-Retry:
+PASS x2.
+
+1069. Double Submit:
+PASS x2.
+
+1070. Toast Deduplication:
+PASS x2.
+
+1071. Error Boundary Recovery:
+PASS x2.
+
+1072. Upload Failure:
+PASS x2.
+
+1073. Assessment Submit Uncertainty:
+PASS x2.
+
+1074. Report Error:
+PASS x2.
+
+1075. Export Error:
+PASS x2 / N/A.
+
+1076. Localization:
+PASS x2.
+
+1077. RTL:
+PASS x2.
+
+1078. Tenant Switch Stale Error:
+PASS x2 / N/A.
+
+1079. Persona Switch Stale Error:
+PASS x2 / N/A.
+
+1080. Local Verify:
+PASS x2.
+
+1081. Bootstrap:
+PASS x2.
+
+1082. Fresh Install:
+PASS.
+
+1083. Upgrade:
+PASS.
+
+1084. Flaky Tests:
+0.
+
+
+================================================================
+STRICT OUT OF SCOPE
+================================================================
+
+DO NOT DO NOW:
+
+1085. new domain features.
+
+1086. offline-first write queue.
+
+1087. background sync architecture.
+
+1088. service worker mutation replay.
+
+1089. full responsive overhaul.
+
+1090. full accessibility/WCAG audit.
+
+1091. keyboard navigation overhaul.
+
+1092. native error UX.
+
+1093. push notification UX.
+
+1094. analytics.
+
+1095. observability platform.
+
+1096. Sentry integration unless already present/source-backed and needed.
+
+1097. cloud logging.
+
+1098. new Reports.
+
+1099. new Export formats.
+
+1100. new auth flow.
+
+1101. new authorization model.
+
+1102. backend rewrite.
+
+1103. domain status additions.
+
+1104. retrying non-idempotent mutations blindly.
+
+1105. toast-only validation.
+
+1106. hiding 403 as empty page.
+
+1107. showing raw backend messages.
+
+1108. production stack traces.
+
+1109. cloud.
+
+
+================================================================
+DEPENDENCY POLICY
+================================================================
+
+1110. Expected runtime dependency delta:
+0.
+
+1111. Reuse actual query/toast/form/router architecture.
+
+1112. No new offline queue library.
+
+1113. No new state machine package.
+
+1114. No new error-boundary package unless current framework lacks required capability and actual repository evidence justifies it.
+
+1115. no unrelated upgrades.
+
+1116. no unnecessary lockfile churn.
+
+
+================================================================
+MIGRATION POLICY
+================================================================
+
+1117. Expected DB migration:
+0.
+
+1118. No UX tables.
+
+1119. No toast/error persistence.
+
+1120. no domain status migration.
+
+1121. no empty migration.
+
+
+================================================================
+DOCUMENTATION
+================================================================
+
+Update living architecture/progress docs minimally with ACTUAL:
+
+1122. loading-state strategy.
+
+1123. empty-state taxonomy.
+
+1124. error-state taxonomy.
+
+1125. query retry policy.
+
+1126. mutation retry policy.
+
+1127. auth error handling.
+
+1128. 401/403/404/409/422/429/5xx mapping.
+
+1129. toast ownership.
+
+1130. error boundary hierarchy.
+
+1131. upload/download state handling.
+
+1132. Report/Export state handling.
+
+1133. stale/offline behavior.
+
+1134. localization/RTL behavior.
+
+1135. known justified exceptions.
+
+1136. Prompt-6 handoff.
+
+Do NOT create giant standalone UX-state report.
+
+
+================================================================
+GIT BOUNDARY
+================================================================
+
+1137. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1138. Preserve unrelated worktree changes.
+
+
+================================================================
+FAILURE POLICY
+================================================================
+
+Do NOT obtain green status by:
+
+1139. converting errors to empty states.
+
+1140. converting 403 to 404 everywhere without privacy reason.
+
+1141. converting 404 to 403 everywhere.
+
+1142. logging out on every 403.
+
+1143. refreshing auth on 429.
+
+1144. retrying mutations automatically.
+
+1145. increasing retry count until tests pass.
+
+1146. swallowing all errors silently.
+
+1147. showing one generic toast for every failure.
+
+1148. showing raw `.message`.
+
+1149. showing stack traces.
+
+1150. showing SQL errors.
+
+1151. showing object/storage paths.
+
+1152. showing provider errors.
+
+1153. clearing form inputs on failure.
+
+1154. marking success optimistically without rollback safety.
+
+1155. changing domain state values.
+
+1156. inventing offline queue.
+
+1157. adding error DB tables.
+
+1158. breaking Prompt-2 localization.
+
+1159. breaking Prompt-3 RTL.
+
+1160. breaking Prompt-4 navigation.
+
+1161. connecting cloud.
+
+1162. committing/pushing.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] UX-state source requirements re-read
+[ ] no feature invented
+[ ] actual app state patterns inventoried
+
+LOADING
+[ ] initial page
+[ ] section
+[ ] background refetch
+[ ] pagination
+[ ] mutation
+[ ] upload
+[ ] report
+[ ] export
+[ ] auth bootstrap
+[ ] capability bootstrap
+[ ] no false empty while loading
+
+SKELETONS
+[ ] page structure
+[ ] RTL
+[ ] accessibility
+[ ] no fake sensitive content
+[ ] no major layout shift
+
+MUTATION PENDING
+[ ] duplicate submit blocked
+[ ] pending feedback
+[ ] form values preserved
+[ ] no blind retry
+
+EMPTY STATES
+[ ] true empty
+[ ] no results
+[ ] no eligible data
+[ ] historical no data
+[ ] source-specific CTA
+[ ] role-safe CTA
+
+NO RESULTS
+[ ] search/filter-specific
+[ ] clear filters
+[ ] not confused with empty collection
+
+NO PERMISSION
+[ ] not rendered as empty
+[ ] 403/privacy-safe path
+[ ] parent/home action
+[ ] no data leak
+
+401
+[ ] canonical auth handling
+[ ] single-flight refresh
+[ ] refresh failure safe
+[ ] no loop
+[ ] intended route safe
+
+403
+[ ] no logout
+[ ] forbidden UX
+[ ] resource privacy exact
+[ ] nav refresh after permission revoke
+
+404
+[ ] route
+[ ] resource
+[ ] deleted
+[ ] masked hidden resource
+[ ] privacy safe
+[ ] no redirect loop
+
+409
+[ ] duplicate/conflict
+[ ] stale edit
+[ ] domain transition conflict
+[ ] user input preserved
+[ ] recovery action
+
+422
+[ ] field issues
+[ ] form issues
+[ ] localized
+[ ] focus first invalid
+[ ] no raw Zod prose as final UX
+
+429
+[ ] localized
+[ ] no auth refresh
+[ ] bounded retry
+[ ] Retry-After / N/A
+[ ] no polling storm
+
+5XX
+[ ] safe generic
+[ ] query retry where safe
+[ ] stack 0
+[ ] SQL 0
+[ ] provider internals 0
+
+NETWORK
+[ ] network error
+[ ] offline / N/A
+[ ] reconnect
+[ ] safe refetch
+[ ] no mutation replay
+
+TIMEOUT
+[ ] query timeout
+[ ] mutation uncertainty
+[ ] no blind stateful retry
+[ ] canonical refetch where useful
+
+QUERY RETRY
+[ ] bounded
+[ ] network/5xx only as appropriate
+[ ] 401 handled by auth architecture
+[ ] 403 no retry
+[ ] 404 no loop
+[ ] 429 backoff
+
+MUTATION RETRY
+[ ] default safe
+[ ] non-idempotent auto retry 0
+[ ] explicit idempotent exceptions documented
+[ ] duplicate writes 0
+
+TOASTS
+[ ] ownership clear
+[ ] no global+local duplicate
+[ ] success
+[ ] error
+[ ] warning
+[ ] info
+[ ] no validation toast-only
+[ ] no polling spam
+[ ] accessible
+[ ] localized
+[ ] RTL
+
+ERROR BOUNDARIES
+[ ] root
+[ ] route/page
+[ ] component only where needed
+[ ] recovery/reset
+[ ] production safe
+[ ] shell preserved where appropriate
+
+FORMS
+[ ] field errors
+[ ] form-level errors
+[ ] error summary / where useful
+[ ] preserve input
+[ ] focus
+[ ] pending
+[ ] success
+[ ] 409
+[ ] 422
+[ ] 500
+
+SUCCESS
+[ ] server-confirmed
+[ ] optimistic only rollback-safe
+[ ] no duplicate messages
+[ ] visible updated state
+
+UPLOAD
+[ ] validation
+[ ] progress
+[ ] success
+[ ] per-file failure
+[ ] retry
+[ ] no duplicate attachment
+[ ] preserve draft
+
+DOWNLOAD
+[ ] success
+[ ] forbidden
+[ ] expired / N/A
+[ ] network failure
+[ ] retry
+[ ] private security unchanged
+
+REPORTS
+[ ] loading
+[ ] filter loading
+[ ] no rows
+[ ] no eligible data
+[ ] invalid filter
+[ ] forbidden
+[ ] server failure
+[ ] safe retry
+
+EXPORTS
+[ ] preparing
+[ ] too large
+[ ] failure
+[ ] sync/async actual
+[ ] queued / N/A
+[ ] ready / N/A
+[ ] expired / N/A
+[ ] retry / N/A
+[ ] no duplicate job
+[ ] Phase-9 security unchanged
+
+ATTENDANCE
+[ ] loading
+[ ] no sessions
+[ ] mutation pending
+[ ] failure
+[ ] no blind retry
+[ ] semantics unchanged
+
+ASSIGNMENTS
+[ ] loading
+[ ] empty
+[ ] submission pending
+[ ] upload
+[ ] grading states
+[ ] errors
+[ ] values preserved
+
+ASSESSMENTS
+[ ] loading
+[ ] unavailable/open/closed states
+[ ] Attempt pending
+[ ] submit pending
+[ ] double submit blocked
+[ ] timeout uncertainty
+[ ] grading pending
+[ ] unreleased/released
+[ ] no duplicate submit
+
+GRADES
+[ ] loading
+[ ] empty
+[ ] save
+[ ] conflict
+[ ] finalize
+[ ] release
+[ ] zero != empty
+[ ] missing != error
+[ ] no blind retry
+
+NOTIFICATIONS
+[ ] loading
+[ ] empty
+[ ] mark read
+[ ] preferences
+[ ] background failure no spam
+
+SUPPORT
+[ ] loading
+[ ] empty
+[ ] create
+[ ] reply
+[ ] attachments
+[ ] conflict
+[ ] internal note privacy
+
+ADMIN
+[ ] lists
+[ ] forms
+[ ] empty vs forbidden
+[ ] mutation errors
+
+PLATFORM ADMIN
+[ ] operational states
+[ ] no tenant academic fallback
+
+ZERO / NULL
+[ ] Grade 0 preserved
+[ ] Attendance 0% preserved when valid
+[ ] null/no-data separate
+[ ] no NaN/Infinity user output
+
+STALE DATA
+[ ] cached data + refresh
+[ ] refresh failure
+[ ] warning where material
+[ ] no false fresh state
+
+BACKGROUND FETCH
+[ ] no full-page skeleton
+[ ] no toast spam
+[ ] safe stale rendering
+
+CANCELLATION
+[ ] aborted requests silent
+[ ] search cancellation
+[ ] route cancellation
+[ ] no false errors
+
+PERSONA SWITCH
+[ ] stale errors suppressed
+[ ] broad errors not shown to Student
+[ ] route state safe
+
+TENANT SWITCH
+[ ] stale errors suppressed
+[ ] no old-tenant toast/data
+
+LOGOUT
+[ ] in-flight failures do not refresh auth
+[ ] no toast storm
+[ ] protected state cleared
+
+LOCALIZATION
+[ ] English
+[ ] Arabic
+[ ] no raw backend English
+[ ] interpolation
+[ ] pluralization where relevant
+
+RTL
+[ ] errors
+[ ] empty states
+[ ] toasts
+[ ] banners
+[ ] validation
+[ ] progress
+[ ] directional actions
+
+ACCESSIBILITY FOUNDATION
+[ ] aria-live
+[ ] aria-busy
+[ ] error focus
+[ ] first invalid field
+[ ] status not color-only
+[ ] retry labels
+[ ] skeleton hidden appropriately
+
+ERROR PRIVACY
+[ ] SQL 0
+[ ] stack 0
+[ ] tokens 0
+[ ] object/storage paths 0
+[ ] provider internals 0
+[ ] peer metadata 0
+[ ] answer keys 0
+[ ] private report rows 0
+
+RAW ERROR AUDIT
+[ ] error.message
+[ ] err.message
+[ ] response.message
+[ ] String(error)
+[ ] JSON.stringify(error)
+[ ] browser alert()
+[ ] confirm()
+[ ] unreviewed user-facing candidates 0
+
+QUERY CLIENT
+[ ] retry defaults reviewed
+[ ] retryDelay
+[ ] mutation retry
+[ ] focus refetch
+[ ] reconnect refetch
+[ ] no unsafe global changes
+
+AUTH
+[ ] single-flight refresh
+[ ] 401
+[ ] 403 no logout
+[ ] 429 no refresh
+[ ] no refresh loop
+
+NAVIGATION
+[ ] Prompt-4 IA preserved
+[ ] route errors integrate
+[ ] no dead ends
+[ ] parent/home recovery
+
+PHASE-9
+[ ] Reports
+[ ] Exports
+[ ] Student privacy
+[ ] Teacher scope
+[ ] Admin scope
+[ ] Platform Admin
+[ ] no duplicate Export
+[ ] error privacy
+
+PHASE-10 P1–4
+[ ] localization
+[ ] English
+[ ] Arabic
+[ ] RTL
+[ ] LTR
+[ ] IA
+[ ] navigation
+[ ] deep links
+[ ] role context
+
+DOMAIN
+[ ] Auth
+[ ] Academic Structure
+[ ] Calendar
+[ ] Attendance
+[ ] Assignments
+[ ] Assessments
+[ ] Question Bank
+[ ] Grades
+[ ] Notifications
+[ ] Support
+[ ] Storage
+[ ] Audit
+[ ] Platform Admin
+
+API
+[ ] structured error reused
+[ ] no unnecessary rewrite
+[ ] OpenAPI only if contract changed
+[ ] canonical statuses unchanged
+
+DB
+[ ] migration 0 expected
+[ ] no UX state tables
+[ ] no data migration
+[ ] db:check
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] expected 0
+[ ] query library reused
+[ ] toast library reused
+[ ] form library reused
+[ ] no offline queue
+[ ] no state-machine dependency
+[ ] no unrelated upgrades
+
+FRESH INSTALL
+[ ] Student
+[ ] Teacher
+[ ] Admin
+[ ] Platform Admin
+[ ] loading
+[ ] empty
+[ ] validation
+[ ] 403
+[ ] 404
+[ ] 409
+[ ] 422
+[ ] 429
+[ ] 500
+[ ] network
+[ ] Reports
+[ ] Exports
+[ ] no cloud
+[ ] PASS
+
+UPGRADE
+[ ] no schema drift
+[ ] no data drift
+[ ] no auth drift
+[ ] no report/export drift
+[ ] PASS
+
+QUALITY
+[ ] UX state source audit green
+[ ] loading green
+[ ] empty green
+[ ] validation green
+[ ] 401 green
+[ ] 403 green
+[ ] 404 green
+[ ] 409 green
+[ ] 422 green
+[ ] 429 green
+[ ] 5xx green
+[ ] network green
+[ ] retry safety green
+[ ] mutation safety green
+[ ] toasts green
+[ ] error boundaries green
+[ ] uploads green
+[ ] downloads green
+[ ] Reports green
+[ ] Exports green
+[ ] localization green
+[ ] RTL green
+[ ] accessibility foundation green
+[ ] error privacy green
+[ ] fresh install green
+[ ] upgrade green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] OpenAPI green / N/A
+[ ] db:check green
+[ ] db:generate CLEAN
+
+REPEATABILITY
+[ ] Initial Loading PASS x2
+[ ] Empty PASS x2
+[ ] No Results PASS x2
+[ ] 401 PASS x2
+[ ] 403 PASS x2
+[ ] 404 PASS x2
+[ ] 409 PASS x2
+[ ] 422 PASS x2
+[ ] 429 PASS x2
+[ ] 500 PASS x2
+[ ] Network PASS x2
+[ ] Query Retry PASS x2
+[ ] Mutation No-Auto-Retry PASS x2
+[ ] Double Submit PASS x2
+[ ] Toast Deduplication PASS x2
+[ ] Error Boundary PASS x2
+[ ] Upload Failure PASS x2
+[ ] Assessment Submit Uncertainty PASS x2
+[ ] Report Error PASS x2
+[ ] Export Error PASS x2 / N/A
+[ ] Localization PASS x2
+[ ] RTL PASS x2
+[ ] Tenant Switch Stale Error PASS x2 / N/A
+[ ] Persona Switch Stale Error PASS x2 / N/A
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+EXTERNAL
+[ ] cloud NONE
+[ ] external error service NONE
+[ ] offline queue NONE
+[ ] manual provider setup NONE
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+QUERY STATE:
+
+
+REQUEST
+  │
+  ├── LOADING
+  │
+  ├── SUCCESS
+  │      ├── DATA
+  │      └── EMPTY
+  │
+  └── ERROR
+         ├── 401
+         ├── 403
+         ├── 404
+         ├── 429
+         ├── 5XX
+         └── NETWORK
+
+
+No:
+
+ERROR → EMPTY
+
+
+================================================================
+FORM STATE
+================================================================
+
+FORM
+ │
+ ├── IDLE
+ ├── LOCAL VALIDATION
+ ├── SUBMITTING
+ ├── SERVER VALIDATION
+ ├── CONFLICT
+ ├── FAILURE
+ └── SUCCESS
+
+
+On failure:
+
+USER INPUT PRESERVED
+
+
+================================================================
+AUTH ERROR TARGET
+================================================================
+
+401
+ │
+ ▼
+CANONICAL REFRESH FLOW
+ │
+ ├── SUCCESS → continue safely
+ │
+ └── FAIL → end session safely
+
+
+403
+ │
+ X
+TOKEN REFRESH
+
+
+429
+ │
+ X
+TOKEN REFRESH
+
+
+================================================================
+RETRY TARGET
+================================================================
+
+SAFE QUERY
+   │
+   └── bounded retry
+
+
+STATEFUL MUTATION
+   │
+   X
+blind automatic retry
+
+
+If uncertain:
+
+REFETCH CANONICAL RESOURCE STATE
+
+
+================================================================
+TOAST TARGET
+================================================================
+
+API
+ │
+ ▼
+STRUCTURED ERROR
+ │
+ ▼
+PAGE / FORM CONTEXT
+ │
+ ├── INLINE ERROR
+ ├── ERROR STATE
+ ├── DIALOG ERROR
+ └── TOAST only where appropriate
+
+
+Not:
+
+EVERY ERROR
+→ GLOBAL TOAST
+
+
+================================================================
+EMPTY TARGET
+================================================================
+
+EMPTY COLLECTION
+≠
+FILTERED NO RESULTS
+≠
+NO ELIGIBLE DATA
+≠
+FORBIDDEN
+≠
+FETCH FAILURE
+
+
+================================================================
+ASSESSMENT SUBMIT TARGET
+================================================================
+
+CLICK SUBMIT
+    │
+    ▼
+DISABLE DUPLICATE ACTION
+    │
+    ▼
+SERVER REQUEST
+    │
+    ├── CONFIRMED SUCCESS
+    │       ▼
+    │   SUBMITTED
+    │
+    └── NETWORK/TIMEOUT
+            ▼
+       UNCERTAIN OUTCOME
+            ▼
+       REFETCH ATTEMPT
+
+Never blindly submit twice.
+
+
+================================================================
+REPORT TARGET
+================================================================
+
+REPORT REQUEST
+   │
+   ├── LOADING
+   ├── DATA
+   ├── NO ELIGIBLE DATA
+   ├── FORBIDDEN
+   ├── INVALID FILTER
+   └── ERROR / RETRY
+
+
+================================================================
+EXPORT TARGET
+================================================================
+
+SYNC:
+
+PREPARING
+   │
+   ├── DOWNLOAD
+   ├── TOO LARGE
+   ├── FORBIDDEN
+   └── FAILURE
+
+
+ASYNC only if Phase 9 source-backed:
+
+QUEUED
+→ PROCESSING
+→ READY
+
+or
+
+FAILED / EXPIRED / CANCELLED
+
+
+================================================================
+ERROR PRIVACY TARGET
+================================================================
+
+SERVER:
+
+{
+  code: "REPORT_FORBIDDEN",
+  status: 403
+}
+
+UI:
+
+English:
+You don't have access to this report.
+
+Arabic:
+ليس لديك صلاحية للوصول إلى هذا التقرير.
+
+
+Never:
+
+SQL
+stack trace
+storage key
+provider error
+private object path
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone UX-state implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- error envelope
+- libraries
+- retry counts
+- test counts
+- status codes
+- file names
+- migration IDs
+- PASS values
+
+If required UX-state gates remain broken:
+return NOT COMPLETE with exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 10 — PROMPT 5: COMPLETE
+or
+PHASE 10 — PROMPT 5: NOT COMPLETE
+
+
+Global UX States:
+<PASS / NOT COMPLETE>
+
+
+UX-State Source Audit:
+<PASS / FAIL>
+
+Existing State Systems:
+<actual>
+
+Consolidated Primitives:
+<actual>
+
+Duplicate UX Systems Remaining:
+<actual>
+
+
+Loading Architecture:
+<PASS / FAIL>
+
+Initial Page:
+<actual>
+
+Section:
+<actual>
+
+Background Refetch:
+<actual>
+
+Pagination:
+<actual>
+
+Mutation:
+<actual>
+
+Auth Bootstrap:
+<actual>
+
+Capability Bootstrap:
+<actual>
+
+
+Skeletons:
+<PASS / FAIL>
+
+Major Surfaces:
+<actual>
+
+RTL:
+<PASS / FAIL>
+
+Accessibility:
+<actual>
+
+
+Empty States:
+<PASS / FAIL>
+
+True Empty:
+<actual>
+
+Filtered No Results:
+<actual>
+
+No Eligible Data:
+<actual>
+
+Forbidden Rendered As Empty:
+<NO / actual>
+
+Error Rendered As Empty:
+<NO / actual>
+
+
+401:
+<PASS / FAIL>
+
+Refresh Flow:
+<actual>
+
+Refresh Loops:
+<0 / actual>
+
+Session Expired UX:
+<actual>
+
+
+403:
+<PASS / FAIL>
+
+Auto Logout:
+NO
+
+Forbidden UX:
+<actual>
+
+Privacy-Masked Resources:
+<actual>
+
+
+404:
+<PASS / FAIL>
+
+Route:
+<actual>
+
+Resource:
+<actual>
+
+Privacy:
+<actual>
+
+
+409:
+<PASS / FAIL>
+
+Conflict Handling:
+<actual>
+
+User Input Preserved:
+<YES / actual>
+
+
+422:
+<PASS / FAIL>
+
+Field Errors:
+<actual>
+
+Form Errors:
+<actual>
+
+Focus:
+<actual>
+
+
+429:
+<PASS / FAIL>
+
+Auth Refresh Triggered:
+NO
+
+Retry-After:
+<actual / N/A>
+
+Retry Storm:
+<0 / actual>
+
+
+5xx:
+<PASS / FAIL>
+
+Raw Stack:
+0
+
+Raw SQL:
+0
+
+Provider Internals:
+0
+
+Retry:
+<actual>
+
+
+Network / Offline:
+<PASS / N/A / FAIL>
+
+Network Error:
+<actual>
+
+Offline Indicator:
+<actual / N/A>
+
+Reconnect:
+<actual>
+
+Mutation Replay:
+NONE
+
+
+Timeout:
+<PASS / N/A / FAIL>
+
+Query:
+<actual>
+
+Mutation Uncertain Outcome:
+<actual>
+
+Blind Mutation Retry:
+NO
+
+
+Query Retry:
+<PASS / FAIL>
+
+Policy:
+<actual>
+
+Bounded:
+YES
+
+401:
+<actual>
+
+403:
+<actual>
+
+404:
+<actual>
+
+429:
+<actual>
+
+5xx/network:
+<actual>
+
+
+Mutation Retry:
+<PASS / FAIL>
+
+Default:
+<actual>
+
+Non-Idempotent Auto Retry:
+<0 / actual>
+
+Explicit Safe Exceptions:
+<actual / NONE>
+
+
+Toast Architecture:
+<PASS / FAIL>
+
+Library:
+<actual>
+
+Global Error Toast For Every Failure:
+NO
+
+Duplicate Toast Paths:
+<actual>
+
+Polling Toast Spam:
+<0 / actual>
+
+Localized:
+YES
+
+RTL:
+PASS
+
+
+Error Boundaries:
+<PASS / FAIL>
+
+Root:
+<actual>
+
+Route:
+<actual>
+
+Component:
+<actual>
+
+Recovery:
+<actual>
+
+Production Stack Visible:
+NO
+
+
+Forms:
+<PASS / FAIL>
+
+Pending:
+<PASS / FAIL>
+
+Local Validation:
+<PASS / FAIL>
+
+Server Validation:
+<PASS / FAIL>
+
+Conflict:
+<PASS / FAIL>
+
+Failure Preserves Input:
+<YES / actual>
+
+First Invalid Focus:
+<actual>
+
+
+Double Submit:
+<PASS / FAIL>
+
+Affected Operations:
+<actual>
+
+Duplicate Stateful Requests:
+<0 / actual>
+
+
+Uploads:
+<PASS / N/A / FAIL>
+
+Validation:
+<actual>
+
+Progress:
+<actual>
+
+Partial Failure:
+<actual>
+
+Retry:
+<actual>
+
+Duplicate Attachment Records:
+<0 / actual>
+
+
+Downloads:
+<PASS / N/A / FAIL>
+
+Forbidden:
+<actual>
+
+Expired:
+<actual / N/A>
+
+Retry:
+<actual>
+
+Private Security:
+<PASS / FAIL>
+
+
+Reports:
+<PASS / FAIL>
+
+Loading:
+<actual>
+
+Empty:
+<actual>
+
+No Eligible Data:
+<actual>
+
+Invalid Filter:
+<actual>
+
+Forbidden:
+<actual>
+
+Retry:
+<actual>
+
+
+Exports:
+<PASS / N/A / FAIL>
+
+Architecture:
+<SYNC / ASYNC / BOTH / actual>
+
+Preparing:
+<actual>
+
+Too Large:
+<actual>
+
+Failure:
+<actual>
+
+Queued:
+<actual / N/A>
+
+Processing:
+<actual / N/A>
+
+Ready:
+<actual / N/A>
+
+Expired:
+<actual / N/A>
+
+Duplicate Jobs:
+<0 / N/A / actual>
+
+
+Attendance:
+<PASS / FAIL>
+
+Loading:
+<actual>
+
+No Session:
+<actual>
+
+Save Pending:
+<actual>
+
+Blind Retry:
+NO
+
+Semantics Changed:
+NO
+
+
+Assignments:
+<PASS / FAIL>
+
+Loading:
+<actual>
+
+Empty:
+<actual>
+
+Submission Pending:
+<actual>
+
+Upload Errors:
+<actual>
+
+Input Loss On Failure:
+<0 / actual>
+
+
+Assessments:
+<PASS / FAIL>
+
+Start Pending:
+<actual>
+
+Submit Pending:
+<actual>
+
+Double Submit:
+BLOCKED
+
+Timeout Uncertainty:
+<actual>
+
+Attempt Refetch:
+<actual>
+
+Grading Pending:
+<actual>
+
+Unreleased:
+<actual>
+
+Attempt Semantics Changed:
+NO
+
+
+Grades:
+<PASS / FAIL>
+
+Loading:
+<actual>
+
+Empty:
+<actual>
+
+Zero Preserved:
+YES
+
+Missing Preserved:
+YES
+
+Finalize Pending:
+<actual>
+
+Release Pending:
+<actual>
+
+Blind Retry:
+NO
+
+
+Notifications:
+<PASS / FAIL>
+
+Loading:
+<actual>
+
+Empty:
+<actual>
+
+Preference Mutation:
+<actual>
+
+Background Error Spam:
+<0 / actual>
+
+
+Support:
+<PASS / FAIL>
+
+Loading:
+<actual>
+
+Empty:
+<actual>
+
+Create Pending:
+<actual>
+
+Reply Pending:
+<actual>
+
+Attachment Failure:
+<actual>
+
+Internal Note Privacy:
+PASS
+
+
+Admin:
+<PASS / FAIL>
+
+Platform Admin:
+<PASS / FAIL>
+
+
+Zero / No Data:
+PASS
+
+Grade 0 Treated As Empty:
+NO
+
+Attendance 0% Treated As Empty:
+NO
+
+Null/No-Data:
+<actual>
+
+
+Stale Data:
+<PASS / N/A / FAIL>
+
+Cached Data During Refetch:
+<actual>
+
+Refresh Failure:
+<actual>
+
+Freshness Warning:
+<actual / N/A>
+
+
+Cancellation:
+PASS
+
+Intentional Abort Shown As Error:
+NO
+
+Search Old Request Error:
+NO
+
+Route Abort Error:
+NO
+
+
+Auth:
+<PASS / FAIL>
+
+Single-Flight Refresh:
+<PASS / actual>
+
+403 Logs Out:
+NO
+
+429 Refreshes Auth:
+NO
+
+Logout In-Flight Loop:
+<0 / actual>
+
+
+Error Privacy:
+PASS
+
+Raw `error.message` User Displays:
+<actual>
+
+Raw SQL:
+0
+
+Raw Stack:
+0
+
+Storage/Object Paths:
+0
+
+Tokens:
+0
+
+Provider Errors:
+0
+
+Private Academic Payloads:
+0
+
+
+Hardcoded Error Audit:
+PASS
+
+Hardcoded English Errors:
+<actual>
+
+Hardcoded Arabic Errors:
+<actual>
+
+Browser alert():
+<actual>
+
+Browser confirm():
+<actual>
+
+Unreviewed Product-Facing Error Candidates:
+<0 / exact>
+
+
+Localization:
+PASS
+
+English:
+<PASS / FAIL>
+
+Arabic:
+<PASS / FAIL>
+
+Raw Backend English:
+<0 / actual>
+
+
+RTL / LTR:
+<PASS / FAIL>
+
+Error Cards:
+<actual>
+
+Toasts:
+<actual>
+
+Validation:
+<actual>
+
+Banners:
+<actual>
+
+Progress:
+<actual>
+
+
+Accessibility Foundation:
+<PASS / FAIL>
+
+aria-live:
+<actual>
+
+aria-busy:
+<actual>
+
+Error Focus:
+<actual>
+
+First Invalid Field:
+<actual>
+
+Color-Only States:
+<0 / actual>
+
+
+Persona Switch:
+<PASS / N/A / FAIL>
+
+Stale Staff Errors:
+<0 / actual>
+
+
+Tenant Switch:
+<PASS / N/A / FAIL>
+
+Stale Tenant Errors:
+<0 / actual>
+
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / FAIL>
+
+Student Privacy:
+<PASS / FAIL>
+
+Teacher Scope:
+<PASS / FAIL>
+
+Tenant Admin:
+<PASS / FAIL>
+
+Platform Admin:
+<PASS / FAIL>
+
+Duplicate Export:
+<0 / N/A>
+
+
+Phase-10 Prompt-1–4 Regression:
+<PASS / FAIL>
+
+Localization:
+<PASS / FAIL>
+
+Arabic:
+<PASS / FAIL>
+
+English:
+<PASS / FAIL>
+
+RTL:
+<PASS / FAIL>
+
+LTR:
+<PASS / FAIL>
+
+IA:
+<PASS / FAIL>
+
+Navigation:
+<PASS / FAIL>
+
+Deep Links:
+<PASS / FAIL>
+
+
+Domain Regression:
+<PASS / FAIL>
+
+Auth:
+<PASS / FAIL>
+
+Academic Structure:
+<PASS / FAIL>
+
+Calendar:
+<PASS / FAIL>
+
+Attendance:
+<PASS / FAIL>
+
+Assignments:
+<PASS / FAIL>
+
+Assessments:
+<PASS / FAIL>
+
+Question Bank:
+<PASS / FAIL>
+
+Grades:
+<PASS / FAIL>
+
+Notifications:
+<PASS / FAIL>
+
+Support:
+<PASS / FAIL>
+
+Storage:
+<PASS / FAIL>
+
+Audit:
+<PASS / FAIL>
+
+
+API:
+<NOT AFFECTED / PASS / FAIL>
+
+Structured Error Envelope:
+<actual>
+
+New Error Codes:
+<actual / NONE>
+
+OpenAPI:
+<NOT AFFECTED / PASS / FAIL>
+
+
+Migration Required:
+<YES / NO>
+
+New Migration:
+<actual / NONE>
+
+UX Tables:
+NONE
+
+Domain Status Changes:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New UX-State Dependency:
+<NONE / actual>
+
+Offline Queue:
+NONE
+
+State Machine Package:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Fresh Install:
+<PASS / FAIL>
+
+Loading:
+<PASS / FAIL>
+
+Empty:
+<PASS / FAIL>
+
+Validation:
+<PASS / FAIL>
+
+403:
+<PASS / FAIL>
+
+404:
+<PASS / FAIL>
+
+409:
+<PASS / FAIL>
+
+422:
+<PASS / FAIL>
+
+429:
+<PASS / FAIL>
+
+500:
+<PASS / FAIL>
+
+Network:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / N/A>
+
+Cloud:
+NONE
+
+
+Legacy Upgrade:
+<PASS / FAIL>
+
+Schema Drift:
+0
+
+Academic Data Drift:
+0
+
+Auth Drift:
+0
+
+Report/Export Drift:
+0
+
+
+Focused UX-State Tests:
+<actual>
+
+Loading:
+<actual>
+
+Empty:
+<actual>
+
+HTTP Errors:
+<actual>
+
+Retry:
+<actual>
+
+Forms:
+<actual>
+
+Toasts:
+<actual>
+
+Boundaries:
+<actual>
+
+Uploads:
+<actual>
+
+Reports:
+<actual>
+
+Exports:
+<actual / N/A>
+
+Network:
+<actual>
+
+Auth:
+<actual>
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / FAIL>
+
+
+Repeatability:
+PASS
+
+Initial Loading:
+<PASS x2 / FAIL>
+
+Empty:
+<PASS x2 / FAIL>
+
+No Results:
+<PASS x2 / FAIL>
+
+401:
+<PASS x2 / FAIL>
+
+403:
+<PASS x2 / FAIL>
+
+404:
+<PASS x2 / FAIL>
+
+409:
+<PASS x2 / FAIL>
+
+422:
+<PASS x2 / FAIL>
+
+429:
+<PASS x2 / FAIL>
+
+500:
+<PASS x2 / FAIL>
+
+Network:
+<PASS x2 / FAIL>
+
+Query Retry:
+<PASS x2 / FAIL>
+
+Mutation No-Auto-Retry:
+<PASS x2 / FAIL>
+
+Double Submit:
+<PASS x2 / FAIL>
+
+Toast Deduplication:
+<PASS x2 / FAIL>
+
+Boundary Recovery:
+<PASS x2 / FAIL>
+
+Upload Failure:
+<PASS x2 / N/A / FAIL>
+
+Assessment Submit Uncertainty:
+<PASS x2 / FAIL>
+
+Report Error:
+<PASS x2 / FAIL>
+
+Export Error:
+<PASS x2 / N/A / FAIL>
+
+Localization:
+<PASS x2 / FAIL>
+
+RTL:
+<PASS x2 / FAIL>
+
+Tenant Stale Error:
+<PASS x2 / N/A / FAIL>
+
+Persona Stale Error:
+<PASS x2 / N/A / FAIL>
+
+Local Verify:
+<PASS x2 / FAIL>
+
+Bootstrap:
+<PASS x2 / FAIL>
+
+Fresh Install:
+<PASS / FAIL>
+
+Upgrade:
+<PASS / FAIL>
+
+Flaky Tests:
+<actual>
+
+
+Known unresolved UX-state defects:
+<0 OR exact>
+
+Known unsafe mutation retries:
+<0 OR exact>
+
+Known duplicate toast paths:
+<0 OR exact>
+
+Known raw backend error leaks:
+<0 OR exact>
+
+Known auth-refresh loops:
+<0 OR exact>
+
+Known empty-vs-error defects:
+<0 OR exact>
+
+Known Phase-9 regressions:
+<0 OR exact>
+
+Known Phase-10 Prompt-1–4 regressions:
+<0 OR exact>
+
+
+Cloud:
+NONE
+
+Manual Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-10 Prompt-5 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-5 gates pass:
+
+READY FOR PHASE 10 PROMPT 6
+
+Otherwise:
+
+NOT READY FOR PHASE 10 PROMPT 6
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 10 — PROMPT 6/~8
+
+RESPONSIVE
++
+ACCESSIBILITY
++
+KEYBOARD
++
+FOCUS
++
+MOBILE / TABLET / DESKTOP
++
+APPLICATION-WIDE RESPONSIVE HARDENING
++
+WCAG-ORIENTED ACCESSIBILITY AUDIT
++
+SEMANTIC HTML
++
+LANDMARKS
++
+HEADING HIERARCHY
++
+FORM LABELS
++
+ARIA
++
+COLOR CONTRAST AUDIT
++
+NON-COLOR STATUS SIGNALS
++
+KEYBOARD NAVIGATION
++
+TAB ORDER
++
+FOCUS MANAGEMENT
++
+FOCUS TRAPS
++
+FOCUS RESTORATION
++
+SKIP LINKS
++
+SCREEN READERS
++
+LIVE REGIONS
++
+TABLE ACCESSIBILITY
++
+MODAL / DIALOG ACCESSIBILITY
++
+MENU / DROPDOWN ACCESSIBILITY
++
+TABS
++
+DATE PICKER
++
+CALENDAR
++
+MOBILE TOUCH TARGETS
++
+ZOOM / TEXT SCALING
++
+REDUCED MOTION
++
+HIGH CONTRAST
++
+RESPONSIVE TABLES
++
+RESPONSIVE FORMS
++
+RESPONSIVE NAVIGATION
++
+RESPONSIVE REPORTS
++
+RESPONSIVE GRADEBOOK
++
+RESPONSIVE ADMIN
++
+ARABIC + ENGLISH
++
+RTL + LTR
++
+NO DOMAIN SEMANTIC CHANGES
++
+NO NEW PRODUCT FEATURES
++
+LOCAL-FIRST
+
+
+Prompt 6 will take the localized, RTL/LTR-correct, role-aware, state-consistent application and perform the dedicated accessibility + responsive + keyboard/focus hardening pass.
+
+Do not begin Phase 10 Prompt 6 automatically.

@@ -1,0 +1,6188 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 11 — PROMPT 3/~10
+
+CURRENT MAIN PHASE:
+Phase 11 — CAPACITOR NATIVE COMPLETION
+
+COMPLETED:
+Prompt 1/~10 — Native Architecture Re-Audit + Capacitor Baseline + Web/Native Boundary + iOS/Android Project Health
+Prompt 2/~10 — Native App Shell + Safe Areas + Status Bar + Splash + Viewport + Keyboard Shell Integration
+
+CURRENT:
+Prompt 3/~10 — NATIVE AUTH + WEBVIEW SESSION + OAUTH CALLBACKS + DEEP LINKS + SESSION RESTORATION
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+7 Prompts داخل Phase 11.
+
+المتبقي:
+
+Prompt 4/~10
+IOS / ANDROID NAVIGATION
++
+SYSTEM/HARDWARE BACK
++
+EXTERNAL LINKS
++
+UNIVERSAL LINKS / APP LINKS GENERAL ROUTING
++
+IN-APP / SYSTEM BROWSER BEHAVIOR
+
+Prompt 5/~10
+NATIVE FILES
++
+UPLOAD
++
+DOWNLOAD
++
+FILE PICKER
++
+CAMERA / PHOTOS WHERE SOURCE-BACKED
++
+SHARE
++
+PERMISSIONS
+
+Prompt 6/~10
+NATIVE NETWORK + APP LIFECYCLE
++
+BACKGROUND / FOREGROUND
++
+RESUME RECONCILIATION
++
+ASSESSMENT / FORM STATE PRESERVATION
+
+Prompt 7/~10
+PUSH NOTIFICATIONS
++
+DEVICE TOKEN LIFECYCLE
++
+NATIVE NOTIFICATION DEEP LINKS
++
+ONLY IF SOURCE-BACKED
+
+Prompt 8/~10
+NATIVE ACCESSIBILITY
++
+PHONE / TABLET
++
+TEXT SCALE
++
+ROTATION
++
+KEYBOARD
++
+ARABIC / ENGLISH
++
+RTL / LTR
+
+Prompt 9/~10
+PHASE-11 ADVERSARIAL NATIVE HARDENING
+
+Prompt 10/~10
+FINAL PHASE-11 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after successful completion of Phase 11 Prompt 2.
+
+Use the ACTUAL native-auth findings from Prompt 1.
+
+Do NOT assume that Native Auth requires a complete rewrite.
+
+Do NOT create a second authentication system just for Capacitor.
+
+The established canonical auth architecture remains authoritative unless the actual repository proves a narrow native compatibility adapter is required:
+
+FASTIFY AUTH BOUNDARY
++
+MEMORY-ONLY ACCESS TOKEN
++
+HTTPONLY REFRESH SESSION/COOKIE MODEL
++
+CSRF
++
+SINGLE-FLIGHT REFRESH
++
+CANONICAL LOGIN / REFRESH / LOGOUT
++
+RESOURCE AUTHORIZATION
++
+TENANT / PERSONA ISOLATION
+
+
+This Prompt must solve the NATIVE compatibility gap around that architecture.
+
+It is NOT permission to replace it with:
+
+localStorage tokens
+Capacitor Preferences tokens
+plain-text refresh tokens
+native-only JWT persistence
+service-role auth
+mobile bypass routes
+trusted-device authorization.
+
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+THE MASTER ARCHITECTURE / ORIGINAL SOURCE IS AUTHORITATIVE.
+
+
+Do NOT assume exact:
+
+- OAuth providers
+- cookie settings
+- SameSite values
+- CSRF implementation
+- native origin
+- custom URL scheme
+- Universal Links
+- Android App Links
+- Browser plugin
+- App plugin
+- Cookies plugin
+- native HTTP plugin
+- OAuth package
+- Apple Sign-In implementation
+- Google OAuth implementation
+- PKCE implementation
+- backend callback routes
+- login route names
+- callback route names
+- tenant switch behavior
+- persona support
+- auth cache keys
+- local dev URLs
+
+from this prompt.
+
+Inspect the actual code first.
+
+
+أهم قاعدة:
+
+NATIVE AUTH
+≠
+STORE TOKENS LOCALLY
+
+
+وكذلك:
+
+DEEP LINK
+≠
+AUTHORIZATION
+
+
+حتى لو التطبيق استلم:
+
+myapp://grades/student/123
+
+هذا لا يعني أنه يحق للمستخدم فتح المورد.
+
+العملية تبقى:
+
+DEEP LINK
+→ NORMAL ROUTE
+→ AUTH
+→ TENANT / PERSONA
+→ RESOURCE AUTHORIZATION
+→ API / RLS
+
+
+وأيضًا:
+
+OAUTH CALLBACK
+≠
+TRUST URL PARAMETERS
+
+
+يجب التحقق من:
+
+state
+PKCE
+nonce where applicable
+callback ownership
+expected provider
+one-time transaction
+safe return route
+
+
+وكذلك:
+
+APP RESUME
+≠
+LOGIN AGAIN
+
+
+إذا الجلسة لا تزال صحيحة:
+
+restore / refresh canonically.
+
+ولا نريد:
+
+app resumes
+→ creates second session
+→ duplicates user
+→ changes tenant/persona.
+
+
+وأيضًا:
+
+NATIVE COLD START FROM DEEP LINK
+
+يجب أن يتعامل مع الترتيب الصحيح:
+
+APP START
+→ AUTH BOOTSTRAP
+→ CONTEXT BOOTSTRAP
+→ VALIDATE DEEP LINK
+→ NAVIGATE
+
+وليس:
+
+DEEPLINK
+→ SHOW PRIVATE PAGE
+→ AUTH LATER.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 11 — CAPACITOR NATIVE COMPLETION
+
+PROMPT 3 OF APPROXIMATELY 10
+
+NATIVE AUTH
++
+MASTER-ARCHITECTURE AUTH RECONCILIATION
++
+PROMPT-1 NATIVE-AUTH FINDINGS REUSE
++
+PROMPT-2 SHELL REGRESSION PRESERVATION
++
+CAPACITOR WEBVIEW SESSION
++
+AUTH BOOTSTRAP
++
+COLD START SESSION RESTORATION
++
+APP RESUME SESSION RESTORATION
++
+MEMORY ACCESS TOKEN
++
+HTTPONLY REFRESH SESSION
++
+COOKIE / WEBVIEW COMPATIBILITY
++
+COOKIE DOMAIN
++
+SAMESITE
++
+SECURE
++
+CREDENTIALS
++
+CSRF
++
+NATIVE ORIGIN
++
+CORS
++
+AUTH SINGLE-FLIGHT
++
+NO TOKEN LOCALSTORAGE
++
+NO TOKEN SESSIONSTORAGE
++
+NO REFRESH TOKEN PREFERENCES
++
+NO REFRESH TOKEN FILESYSTEM
++
+EMAIL / PASSWORD AUTH
++
+OAUTH SOURCE AUDIT
++
+GOOGLE OAUTH WHERE ACTUAL
++
+APPLE SIGN-IN WHERE ACTUAL
++
+OTHER PROVIDERS WHERE ACTUAL
++
+SYSTEM BROWSER AUTH
++
+OAUTH CALLBACKS
++
+PKCE
++
+STATE
++
+NONCE WHERE APPLICABLE
++
+CUSTOM URL SCHEME
++
+UNIVERSAL LINKS WHERE SOURCE-BACKED
++
+ANDROID APP LINKS WHERE SOURCE-BACKED
++
+CAPACITOR APP URL OPEN
++
+AUTH TRANSACTION CORRELATION
++
+CALLBACK REPLAY PROTECTION
++
+CALLBACK PROVIDER CONFUSION PROTECTION
++
+RETURN-TO VALIDATION
++
+OPEN REDIRECT PROTECTION
++
+DEEP-LINK ROUTE RESTORATION
++
+DEEP-LINK AUTHORIZATION
++
+COLD START DEEP LINK
++
+WARM APP DEEP LINK
++
+AUTH CALLBACK WHILE APP ALREADY OPEN
++
+DUPLICATE CALLBACK HANDLING
++
+LOGIN FAILURE
++
+OAUTH CANCELLATION
++
+OAUTH PROVIDER ERROR
++
+NETWORK FAILURE
++
+SESSION EXPIRED
++
+REFRESH FAILURE
++
+LOGOUT
++
+LOGOUT DURING PENDING REQUEST
++
+USER A → USER B
++
+TENANT ISOLATION
++
+PERSONA ISOLATION
++
+CACHE CLEAR / INVALIDATION
++
+NO STALE PRIVILEGED DATA
++
+MULTI-TAB WEB REGRESSION
++
+NATIVE SINGLE-WEBVIEW MODEL
++
+WEB/PWA AUTH REGRESSION
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+ACCESSIBILITY
++
+NO AUTHORIZATION BY NATIVE STATE
++
+NO NEW DOMAIN FEATURES
++
+NO CLOUD PRODUCTION SETUP
++
+NO PRODUCTION OAUTH SECRET
++
+NO SIGNING / STORE RELEASE
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+
+PHASE 11:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+
+CURRENT:
+Prompt 3 — NATIVE AUTH + SESSION + CALLBACKS
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 11 — Capacitor Native Completion
+
+CURRENT PROMPT:
+3 of approximately 10
+
+PHASE 11 COMPLETED BEFORE THIS PROMPT:
+2 / ~10
+
+PHASE 11 REMAINING AFTER SUCCESS:
+~7 / ~10
+
+Do not begin Prompt 4 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Make the existing canonical authentication architecture work correctly, securely, and consistently in Capacitor iOS/Android while preserving the browser/PWA architecture and avoiding a second native auth system.
+
+By the end of this Prompt:
+
+1. Native WebView auth bootstrap must be deterministic.
+2. Current canonical session must restore correctly after cold start where architecture permits.
+3. Native app resume must revalidate session safely.
+4. access tokens must remain memory-only unless authoritative source explicitly defines another secure design.
+5. refresh credentials must not be moved into localStorage/Preferences as a shortcut.
+6. refresh-cookie/native-origin compatibility must be solved or explicitly proven compatible.
+7. CSRF must remain effective.
+8. Native origins must be explicitly handled where backend CORS requires them.
+9. OAuth provider inventory must be actual.
+10. each source-backed OAuth provider must have a valid native flow.
+11. OAuth should use secure external/system-browser flow when actual provider/platform architecture requires it.
+12. callback handling must support cold and warm app states.
+13. callback state/PKCE/nonce semantics must remain correct.
+14. callback replay must be blocked.
+15. duplicate callback delivery must be harmless/idempotent.
+16. callback cannot select arbitrary tenant/persona/role.
+17. return routes must be internal and validated.
+18. external/open redirects must be blocked.
+19. deep links must never bypass normal route/resource authorization.
+20. unauthenticated deep links must resume safely after authentication only if route remains authorized.
+21. expired session must have one coherent recovery path.
+22. 403 must not be interpreted as session expiry.
+23. 429 must not trigger auth refresh.
+24. simultaneous 401s must still use single-flight refresh.
+25. logout must invalidate canonical session.
+26. logout must clear identity-scoped caches.
+27. User A → User B must never expose A data.
+28. Tenant A → Tenant B must never expose A data.
+29. Admin → Student persona must never retain privileged data.
+30. Native auth changes must not regress browser/PWA auth.
+31. Native auth changes must not alter domain authorization.
+32. no production cloud/provider setup is required in this prompt.
+
+
+================================================================
+ABSOLUTE RULE 1 — ONE AUTH SYSTEM
+================================================================
+
+Native and Web must not have independent identity truth.
+
+Target:
+
+WEB/PWA
+    │
+    ├──────────────┐
+    │              │
+    ▼              ▼
+CANONICAL AUTH CLIENT / SESSION
+                   │
+NATIVE WEBVIEW ────┘
+                   │
+                   ▼
+             FASTIFY AUTH
+                   │
+                   ▼
+          RESOURCE AUTHORIZATION
+
+
+================================================================
+ABSOLUTE RULE 2 — NO LOCALSTORAGE ACCESS TOKEN
+================================================================
+
+Do NOT solve native session persistence by moving access token into:
+
+localStorage
+sessionStorage
+IndexedDB
+Preferences
+Filesystem.
+
+
+================================================================
+ABSOLUTE RULE 3 — NO PLAIN REFRESH TOKEN STORAGE
+================================================================
+
+Do NOT store refresh token in Capacitor Preferences or ordinary file storage.
+
+If actual WebView cookie behavior requires adaptation:
+
+design the smallest secure solution supported by the source and existing backend.
+
+Do not improvise a new insecure token model.
+
+
+================================================================
+ABSOLUTE RULE 4 — DO NOT DISABLE CSRF
+================================================================
+
+Do not solve Native compatibility by:
+
+turning CSRF off globally
+skipping CSRF for all mobile requests
+trusting `isNative=true`
+trusting user agent.
+
+
+================================================================
+ABSOLUTE RULE 5 — NATIVE ORIGIN IS NOT TRUST
+================================================================
+
+An allowed Capacitor origin only permits transport.
+
+It does NOT authorize:
+
+role
+tenant
+resource
+Grade
+Attendance
+Admin access.
+
+
+================================================================
+ABSOLUTE RULE 6 — OAUTH STATE MUST REMAIN SECURE
+================================================================
+
+OAuth callback must validate all applicable canonical anti-forgery/state elements.
+
+Do not accept callback merely because it contains `code=`.
+
+
+================================================================
+ABSOLUTE RULE 7 — NO CLIENT SECRET IN APP
+================================================================
+
+OAuth client secret belongs server-side where applicable.
+
+Native bundle may contain public client identifiers where provider architecture requires.
+
+Never embed private OAuth secret.
+
+
+================================================================
+ABSOLUTE RULE 8 — DEEP LINK IS UNTRUSTED INPUT
+================================================================
+
+Treat every incoming URL as attacker-controlled.
+
+Parse using strict allowlists and canonical route logic.
+
+
+================================================================
+ABSOLUTE RULE 9 — AUTH CALLBACK ≠ GENERAL DEEP LINK
+================================================================
+
+OAuth callbacks should have tightly defined:
+
+scheme
+host
+path
+query parameters
+
+and transaction validation.
+
+Do not route arbitrary links through OAuth callback handler.
+
+
+================================================================
+ABSOLUTE RULE 10 — RESUME MUST NOT REPLAY MUTATIONS
+================================================================
+
+Auth/session restore on resume may refresh session/read state.
+
+It must not blindly replay pending domain writes.
+
+
+================================================================
+PART A — PROMPT-1 AUTH FINDINGS REUSE
+================================================================
+
+1. Read actual Prompt-1 native-auth findings.
+
+2. Determine exact classification previously reached:
+
+COMPATIBLE AS-IS
+REQUIRES CALLBACK WORK
+REQUIRES COOKIE/ORIGIN ADAPTER
+OTHER.
+
+3. Reinspect only relevant current files.
+
+4. Do not redo unrelated native audit.
+
+
+================================================================
+PART B — MASTER ARCHITECTURE AUTH RE-READ
+================================================================
+
+Re-read source sections for:
+
+5. login.
+
+6. refresh.
+
+7. logout.
+
+8. access token.
+
+9. refresh token/session.
+
+10. cookies.
+
+11. CSRF.
+
+12. Google OAuth.
+
+13. Apple Sign-In.
+
+14. email/password.
+
+15. callback.
+
+16. PKCE.
+
+17. deep links.
+
+18. multi-tab.
+
+19. tenant/persona.
+
+20. Native/Capacitor.
+
+
+================================================================
+PART C — ACTUAL AUTH INVENTORY
+================================================================
+
+Inspect actual:
+
+21. AuthProvider/context.
+
+22. auth client/service.
+
+23. API client.
+
+24. refresh interceptor/single-flight implementation.
+
+25. login endpoint.
+
+26. refresh endpoint.
+
+27. logout endpoint.
+
+28. current-user/session bootstrap endpoint.
+
+29. CSRF endpoint/token mechanism.
+
+30. OAuth initiation routes.
+
+31. OAuth callback routes.
+
+32. state transaction storage.
+
+33. PKCE storage.
+
+34. nonce handling.
+
+35. identity linking.
+
+36. returnTo handling.
+
+37. auth routes/components.
+
+
+================================================================
+PART D — ACCESS TOKEN LIFECYCLE
+================================================================
+
+Verify actual:
+
+38. where token is held.
+
+39. how set after login.
+
+40. how renewed.
+
+41. how cleared.
+
+42. whether page reload requires refresh bootstrap.
+
+43. no persistent access-token regression.
+
+
+================================================================
+PART E — REFRESH SESSION LIFECYCLE
+================================================================
+
+Inspect:
+
+44. refresh cookie/token issuance.
+
+45. rotation.
+
+46. replay detection.
+
+47. expiration.
+
+48. revocation.
+
+49. logout invalidation.
+
+50. concurrent refresh semantics.
+
+Preserve canonical backend behavior.
+
+
+================================================================
+PART F — NATIVE COOKIE COMPATIBILITY
+================================================================
+
+Use actual Capacitor/WebView origin.
+
+Verify:
+
+51. cookie is accepted.
+
+52. sent to backend.
+
+53. Secure behavior.
+
+54. SameSite behavior.
+
+55. domain/path.
+
+56. credentials mode.
+
+57. native scheme/origin implications.
+
+58. iOS WebKit behavior.
+
+59. Android WebView behavior where evidence/tooling allows.
+
+
+================================================================
+PART G — COOKIE COMPATIBILITY DECISION
+================================================================
+
+After testing/inspection classify:
+
+60. WORKS AS-IS.
+
+61. CONFIGURATION FIX ONLY.
+
+62. NATIVE COOKIE ADAPTER REQUIRED.
+
+63. DIFFERENT SECURE SESSION ADAPTER REQUIRED.
+
+Do not choose #62/#63 without proving #60/#61 insufficient.
+
+
+================================================================
+PART H — NATIVE COOKIE ADAPTER POLICY
+================================================================
+
+If genuinely required:
+
+64. use minimal supported mechanism.
+
+65. HttpOnly semantics should be preserved wherever architecture supports.
+
+66. JS should not gain raw refresh-token access.
+
+67. cookie/token rotation remains backend authority.
+
+68. logout/revocation remains backend authority.
+
+69. do not create a second refresh-token format.
+
+
+================================================================
+PART I — CREDENTIALS
+================================================================
+
+70. canonical API calls include credentials where required.
+
+71. native calls use same auth client where possible.
+
+72. no one-off OAuth-only auth client that bypasses normal interceptors unless architecturally necessary.
+
+
+================================================================
+PART J — CSRF COMPATIBILITY
+================================================================
+
+Audit:
+
+73. CSRF cookie/header mechanism.
+
+74. bootstrap.
+
+75. mutation request.
+
+76. refresh.
+
+77. logout.
+
+78. native origin.
+
+79. cross-origin requests.
+
+Preserve canonical anti-CSRF semantics.
+
+
+================================================================
+PART K — NATIVE CSRF DECISION
+================================================================
+
+If current architecture is valid in WebView:
+keep it.
+
+If adaptation required:
+implement narrowly.
+
+Do not introduce:
+
+`if (Capacitor) skipCsrf()`.
+
+
+================================================================
+PART L — CORS
+================================================================
+
+If Prompt 1 identified native origin CORS gap:
+
+80. add exact source-backed native origins.
+
+81. preserve credential rules.
+
+82. preserve Web origins.
+
+83. preserve local dev origins.
+
+84. unknown origins blocked.
+
+85. no wildcard + credentials.
+
+
+================================================================
+PART M — ORIGIN VALIDATION
+================================================================
+
+Do not match origin using unsafe substring such as:
+
+`origin.includes("localhost")`
+
+or:
+
+`origin.endsWith("trusted.com")`
+
+without strict parsing/allowlisting.
+
+
+================================================================
+PART N — API CLIENT SINGLE SOURCE
+================================================================
+
+Prefer one canonical API client for:
+
+Web
+PWA
+Native WebView.
+
+86. auth header.
+
+87. credentials.
+
+88. CSRF.
+
+89. error normalization.
+
+90. refresh.
+
+91. request cancellation.
+
+
+================================================================
+PART O — NATIVE HTTP PLUGIN DECISION
+================================================================
+
+Do not switch transports unless Prompt 1 proved WebView fetch cannot support canonical session securely.
+
+If native HTTP transport is actually required:
+
+92. isolate behind same API interface.
+
+93. preserve error semantics.
+
+94. preserve authorization headers.
+
+95. preserve CSRF/session semantics.
+
+96. preserve cancellation.
+
+97. preserve privacy.
+
+98. Web implementation unchanged.
+
+This should be exceptional.
+
+
+================================================================
+PART P — AUTH BOOTSTRAP
+================================================================
+
+At native app cold start:
+
+99. no access token exists in memory.
+
+100. app enters neutral auth-loading state.
+
+101. canonical refresh/session bootstrap executes.
+
+102. if valid:
+hydrate authenticated identity/context.
+
+103. if invalid:
+show signed-out state.
+
+104. no unauthorized shell flash.
+
+
+================================================================
+PART Q — BOOTSTRAP SINGLE-FLIGHT
+================================================================
+
+105. initial route.
+
+106. API query.
+
+107. deep-link processing.
+
+108. app lifecycle listener.
+
+must not each trigger independent refresh storms.
+
+
+================================================================
+PART R — BOOTSTRAP ORDER
+================================================================
+
+Target conceptual order:
+
+APP START
+   │
+   ▼
+PLATFORM INIT
+   │
+   ▼
+AUTH BOOTSTRAP
+   │
+   ▼
+IDENTITY
+   │
+   ▼
+TENANT / PERSONA / CAPABILITY CONTEXT
+   │
+   ▼
+ROUTE / PENDING DEEP LINK
+   │
+   ▼
+DATA QUERIES
+
+
+Exact implementation may overlap safely but no authorization flash.
+
+
+================================================================
+PART S — SESSION RESTORATION
+================================================================
+
+109. valid refresh session restores User.
+
+110. role/capability data loads canonically.
+
+111. selected Tenant/persona restored only if still authorized.
+
+112. invalid old selection replaced safely.
+
+113. no stale cache used as authority.
+
+
+================================================================
+PART T — SESSION RESTORE FAILURE
+================================================================
+
+114. expired.
+
+115. revoked.
+
+116. replay-detected.
+
+117. malformed.
+
+118. network unavailable.
+
+Differentiate:
+
+not authenticated
+vs
+temporarily unable to verify session
+
+according to actual auth architecture.
+
+
+================================================================
+PART U — NETWORK FAILURE DURING BOOTSTRAP
+================================================================
+
+Do not automatically erase a still-possibly-valid session solely because network is unavailable unless current canonical architecture requires that.
+
+But also:
+do not expose protected stale data as if authenticated.
+
+Use safe Prompt-5 UX.
+
+
+================================================================
+PART V — APP RESUME AUTH
+================================================================
+
+On resume:
+
+119. inspect elapsed/staleness/session strategy.
+
+120. validate/refresh when necessary.
+
+121. avoid refreshing every tiny background transition if not needed.
+
+122. do not create refresh storms.
+
+
+================================================================
+PART W — RESUME + EXPIRED ACCESS TOKEN
+================================================================
+
+123. one canonical refresh.
+
+124. safe queries continue after success.
+
+125. failure ends session coherently if refresh invalid.
+
+
+================================================================
+PART X — RESUME + VALID ACCESS TOKEN
+================================================================
+
+Do not force unnecessary login/bootstrap if canonical session is still valid.
+
+
+================================================================
+PART Y — RESUME + IDENTITY CHANGE
+================================================================
+
+If backend session is now another/invalid user:
+
+126. clear old scoped caches.
+
+127. update identity.
+
+128. no stale private UI.
+
+
+================================================================
+PART Z — RESUME DOES NOT REPLAY MUTATION
+================================================================
+
+Explicitly ensure no resume callback reissues:
+
+129. Assignment submit.
+
+130. Assessment submit.
+
+131. Attendance write.
+
+132. Grade release/finalize.
+
+133. Support reply.
+
+134. Export creation.
+
+
+================================================================
+PART AA — EMAIL/PASSWORD LOGIN
+================================================================
+
+If actual:
+
+135. same existing endpoint.
+
+136. same validation.
+
+137. same rate limits.
+
+138. same session issuance.
+
+139. Native shell does not need separate password API.
+
+
+================================================================
+PART AB — EMAIL/PASSWORD NATIVE UX
+================================================================
+
+140. keyboard behavior from Prompt 2 preserved.
+
+141. error states localized.
+
+142. password visibility semantics.
+
+143. no token persistence shortcut.
+
+
+================================================================
+PART AC — LOGIN RATE LIMIT
+================================================================
+
+144. 429 remains rate limit.
+
+145. no auth-refresh attempt.
+
+146. no automatic repeated login.
+
+
+================================================================
+PART AD — ACTUAL OAUTH PROVIDERS
+================================================================
+
+Enumerate only repository/source-backed providers.
+
+For each provider record internally:
+
+147. initiation endpoint.
+
+148. callback endpoint.
+
+149. state.
+
+150. PKCE.
+
+151. nonce.
+
+152. provider callback restrictions.
+
+153. browser vs native flow.
+
+154. account-linking behavior.
+
+
+================================================================
+PART AE — SYSTEM BROWSER OAUTH
+================================================================
+
+Where provider/native security requires:
+
+APP
+ │
+ ▼
+SERVER / OAUTH INIT
+ │
+ ▼
+SYSTEM BROWSER
+ │
+ ▼
+PROVIDER
+ │
+ ▼
+SERVER CALLBACK / SECURE FLOW
+ │
+ ▼
+APP CALLBACK LINK
+ │
+ ▼
+CANONICAL SESSION BOOTSTRAP
+
+
+Do not perform privileged OAuth entirely inside an uncontrolled embedded WebView if provider architecture/source does not support it.
+
+
+================================================================
+PART AF — OAUTH FLOW OWNERSHIP
+================================================================
+
+Prefer backend ownership of:
+
+155. provider secret.
+
+156. code exchange where secret required.
+
+157. identity linking.
+
+158. account creation/update.
+
+159. canonical refresh/session issuance.
+
+
+================================================================
+PART AG — PKCE
+================================================================
+
+If actual OAuth flow uses PKCE:
+
+160. cryptographically strong verifier.
+
+161. corresponding challenge.
+
+162. one transaction.
+
+163. transaction expiry.
+
+164. verifier not reusable.
+
+165. verifier not logged.
+
+
+================================================================
+PART AH — OAUTH STATE
+================================================================
+
+166. cryptographically unpredictable.
+
+167. tied to transaction.
+
+168. validated on callback.
+
+169. expires.
+
+170. one-time use.
+
+171. not accepted cross-provider.
+
+
+================================================================
+PART AI — NONCE
+================================================================
+
+For Apple/OIDC/provider flows where applicable:
+
+172. generate correctly.
+
+173. bind to transaction.
+
+174. verify returned identity token/flow as canonical backend currently does.
+
+175. one-time/expiry semantics.
+
+
+================================================================
+PART AJ — STATE STORAGE
+================================================================
+
+Do not store sensitive OAuth transaction material in insecure long-lived client persistence if backend/session transaction architecture already exists.
+
+Use current secure architecture.
+
+
+================================================================
+PART AK — NATIVE OAUTH TRANSACTION
+================================================================
+
+Need safe correlation between:
+
+app initiation
+system browser
+provider callback
+app return.
+
+176. transaction ID/state.
+
+177. provider.
+
+178. expected callback.
+
+179. return route.
+
+180. expiry.
+
+
+================================================================
+PART AL — CALLBACK REPLAY
+================================================================
+
+181. same callback twice.
+
+Expected:
+no second account creation/session mutation/redirect corruption.
+
+182. reused state blocked.
+
+
+================================================================
+PART AM — DUPLICATE APP URL OPEN
+================================================================
+
+Capacitor/OS may deliver same callback more than once in odd lifecycle conditions.
+
+Handler must be idempotent/safely deduped.
+
+
+================================================================
+PART AN — PROVIDER CONFUSION
+================================================================
+
+Do not accept:
+
+Google callback parameters
+against Apple transaction
+
+or vice versa.
+
+
+================================================================
+PART AO — OAUTH CANCELLATION
+================================================================
+
+User closes system browser or declines.
+
+183. return to login safely.
+
+184. no stuck loading state.
+
+185. no partial session.
+
+186. no permanent OAuth transaction if cleanup/expiry architecture exists.
+
+
+================================================================
+PART AP — PROVIDER ERROR
+================================================================
+
+187. access_denied.
+
+188. invalid_request.
+
+189. provider temporary error.
+
+190. network error.
+
+Show safe localized UX.
+
+Do not display raw provider payload.
+
+
+================================================================
+PART AQ — CALLBACK URL PARSING
+================================================================
+
+Use URL parser.
+
+Do not parse query string via brittle string splitting.
+
+
+================================================================
+PART AR — CUSTOM URL SCHEME
+================================================================
+
+If actual source/native design uses one:
+
+191. exact scheme.
+
+192. exact callback host/path.
+
+193. app ID/name consistency.
+
+194. iOS registration.
+
+195. Android intent filter.
+
+196. no catch-all routing.
+
+197. no secret in URL.
+
+
+================================================================
+PART AS — UNIVERSAL LINKS
+================================================================
+
+If source-backed:
+
+198. app-side route/callback support may be prepared.
+
+199. associated-domain entitlement if already appropriate.
+
+200. hosted AASA remains external/Phase 12/13 if not available.
+
+Do not fake successful Universal Link verification without hosted domain evidence.
+
+
+================================================================
+PART AT — ANDROID APP LINKS
+================================================================
+
+Same principle:
+
+201. intent filters.
+
+202. `assetlinks.json` external verification deferred if unavailable.
+
+203. do not claim verified domain without actual verification.
+
+
+================================================================
+PART AU — AUTH CALLBACK LINK VS RESOURCE DEEP LINK
+================================================================
+
+Separate allowlists.
+
+OAuth callback should not accept arbitrary resource path data as trusted auth state.
+
+
+================================================================
+PART AV — GENERAL DEEP-LINK PARSING
+================================================================
+
+Define/reuse canonical parser for supported internal routes.
+
+Reject or safely ignore:
+
+204. unsupported scheme.
+
+205. unsupported host.
+
+206. malformed encoding.
+
+207. path traversal-like path.
+
+208. oversized URL.
+
+209. javascript:.
+
+210. data:.
+
+211. file:.
+
+212. intent: unless explicitly source-approved and safely handled.
+
+
+================================================================
+PART AW — RETURN-TO
+================================================================
+
+Return path after login/OAuth must be:
+
+213. internal.
+
+214. normalized.
+
+215. route-supported.
+
+216. authorization-checked after auth.
+
+217. no external origin.
+
+
+================================================================
+PART AX — OPEN REDIRECT TESTS
+================================================================
+
+Reject:
+
+218. `https://evil.example`.
+
+219. `//evil.example`.
+
+220. `\\evil.example`.
+
+221. encoded protocol-relative.
+
+222. `javascript:`.
+
+223. `data:`.
+
+224. malformed nested URL.
+
+
+================================================================
+PART AY — UNAUTHENTICATED RESOURCE DEEP LINK
+================================================================
+
+Conceptual:
+
+incoming:
+app://assignment/123
+
+if signed out:
+225. store safe internal pending route.
+
+226. show login.
+
+227. after successful login:
+re-evaluate route under authenticated Tenant/persona/resource authorization.
+
+228. if unauthorized:
+forbidden/not-found canonical path.
+
+Do not assume link owner has access.
+
+
+================================================================
+PART AZ — DEEP LINK WHILE AUTHENTICATED
+================================================================
+
+229. parse.
+
+230. normalize.
+
+231. determine route.
+
+232. normal route guards.
+
+233. resource authorization remains API authority.
+
+
+================================================================
+PART BA — COLD START DEEP LINK
+================================================================
+
+Race-safe order:
+
+234. record incoming URL safely.
+
+235. initialize app/auth.
+
+236. establish current identity/context.
+
+237. navigate once ready.
+
+238. no private page flash.
+
+
+================================================================
+PART BB — WARM APP DEEP LINK
+================================================================
+
+239. current route active.
+
+240. new deep link received.
+
+241. validate.
+
+242. close/reset stale overlay if needed.
+
+243. navigate.
+
+244. preserve current auth.
+
+
+================================================================
+PART BC — MULTIPLE DEEP LINKS
+================================================================
+
+245. A then B rapidly.
+
+Final intentional behavior must be deterministic.
+
+Prefer latest valid actionable link unless source defines queueing.
+
+No duplicate navigation loops.
+
+
+================================================================
+PART BD — DEEP LINK + TENANT
+================================================================
+
+Do not trust tenant ID from URL to switch authorization automatically.
+
+If link identifies tenant-scoped resource:
+
+246. verify current user membership/access.
+
+247. switch context only through canonical authorized tenant-selection logic if product supports it.
+
+248. otherwise deny safely.
+
+
+================================================================
+PART BE — DEEP LINK + PERSONA
+================================================================
+
+Do not trust persona/role parameter from URL.
+
+Never:
+
+`?role=admin`
+→ Admin persona.
+
+
+================================================================
+PART BF — DEEP LINK + ACADEMIC YEAR
+================================================================
+
+If link references historical context:
+
+249. load authorized resource.
+
+250. derive/validate Year context canonically.
+
+251. no current-year assumption.
+
+
+================================================================
+PART BG — DEEP LINK + NOTIFICATIONS
+================================================================
+
+General notification deep-link transport is Prompt 7 if push exists.
+
+But route security foundation must work now.
+
+
+================================================================
+PART BH — NATIVE APP URL LISTENER
+================================================================
+
+If Capacitor App/plugin is source-backed/required:
+
+252. register listener once.
+
+253. clean up appropriately.
+
+254. no duplicate listener after hot reload/remount.
+
+255. handler routes through one canonical deep-link service.
+
+
+================================================================
+PART BI — INITIAL LAUNCH URL
+================================================================
+
+Handle app launched from URL if actual Capacitor API differentiates initial URL from warm `appUrlOpen`.
+
+Do not miss cold-start link.
+
+
+================================================================
+PART BJ — LISTENER LOCATION
+================================================================
+
+Place listener at application/platform bootstrap layer.
+
+Not every route/page.
+
+
+================================================================
+PART BK — ROUTER INTEGRATION
+================================================================
+
+Incoming valid internal path should use canonical React Router navigation.
+
+Do not create parallel native route stack.
+
+
+================================================================
+PART BL — BROWSER HISTORY
+================================================================
+
+Native deep-link navigation should produce sensible Web history according to actual route semantics.
+
+Avoid infinite back-to-callback loops.
+
+
+================================================================
+PART BM — OAUTH CALLBACK HISTORY
+================================================================
+
+After successful OAuth:
+
+256. callback route should not remain as a reusable sensitive history entry if canonical architecture can replace it.
+
+257. sensitive query parameters should not remain visible unnecessarily.
+
+
+================================================================
+PART BN — CALLBACK QUERY CLEANUP
+================================================================
+
+Remove/replace callback URL after processing where appropriate.
+
+Do not leak:
+
+code
+state
+provider error
+
+in later copied URLs/history.
+
+
+================================================================
+PART BO — LOGGING
+================================================================
+
+Never log:
+
+258. OAuth code.
+
+259. state.
+
+260. verifier.
+
+261. nonce.
+
+262. ID token.
+
+263. access token.
+
+264. refresh token.
+
+265. session cookie.
+
+266. full sensitive callback URL.
+
+
+================================================================
+PART BP — AUTH ERROR NORMALIZATION
+================================================================
+
+Native/browser/plugin/provider failures feed existing Prompt-5 structured UX.
+
+Do not display:
+
+NSError
+Java exception
+provider JSON
+raw network object.
+
+
+================================================================
+PART BQ — AUTH CALLBACK FAILURE UX
+================================================================
+
+267. localized English.
+
+268. localized Arabic.
+
+269. retry sign-in.
+
+270. safe return to login.
+
+271. no stuck splash/loading.
+
+
+================================================================
+PART BR — RTL LOGIN/OAUTH
+================================================================
+
+272. login page.
+
+273. provider buttons.
+
+274. callback error page.
+
+275. session-expired page.
+
+Prompt-10 RTL remains authoritative.
+
+
+================================================================
+PART BS — ACCESSIBILITY AUTH
+================================================================
+
+276. provider buttons have accessible names.
+
+277. loading states announced appropriately.
+
+278. callback errors focus heading/message.
+
+279. no browser-return focus trap.
+
+
+================================================================
+PART BT — OAUTH POPUP WEB REGRESSION
+================================================================
+
+If Web currently uses popup/new window:
+preserve existing browser behavior.
+
+Native may use different adapter.
+
+Do not force system-browser callback architecture onto desktop Web if current flow is correct.
+
+
+================================================================
+PART BU — NATIVE VS WEB AUTH ADAPTER
+================================================================
+
+Potential pattern:
+
+AuthService
+   │
+   ├── normal email/password
+   ├── refresh/logout
+   │
+   └── OAuthLauncher
+          │
+          ├── WebOAuthLauncher
+          └── NativeOAuthLauncher
+
+
+Canonical backend/session remains shared.
+
+
+================================================================
+PART BV — NO PROVIDER SDK SPRAWL
+================================================================
+
+Do not add Google/Apple native SDKs unless source/current architecture explicitly requires native SDK sign-in rather than browser OAuth.
+
+External browser OAuth may be sufficient.
+
+Use evidence.
+
+
+================================================================
+PART BW — APPLE SIGN-IN
+================================================================
+
+If actual current Apple flow exists:
+
+280. inspect exact architecture.
+
+281. preserve PKCE/state.
+
+282. preserve identity linking.
+
+283. preserve relay/private email behavior.
+
+284. no duplicate account.
+
+285. native callback works.
+
+Do not replace with native Apple SDK merely because iOS exists unless required.
+
+
+================================================================
+PART BX — GOOGLE OAUTH
+================================================================
+
+If actual:
+
+286. inspect existing backend initiation/callback.
+
+287. preserve account linking.
+
+288. callback URI strategy.
+
+289. native system browser behavior.
+
+290. no embedded secret.
+
+
+================================================================
+PART BY — EMAIL VERIFICATION / RESET LINKS
+================================================================
+
+If source/current auth supports:
+
+291. email verification link.
+
+292. reset-password link.
+
+293. magic link / if actual.
+
+Determine whether native deep-link routing must support them.
+
+Do not invent flows.
+
+
+================================================================
+PART BZ — RESET PASSWORD DEEP LINK
+================================================================
+
+If actual:
+
+294. token not logged.
+
+295. expiry.
+
+296. route requires correct flow.
+
+297. external malformed links safe.
+
+
+================================================================
+PART CA — ACCOUNT LINKING
+================================================================
+
+OAuth identity linking must remain canonical backend logic.
+
+Native callback cannot link arbitrary provider identity to whichever user is currently logged in unless server policy allows and validates transaction.
+
+
+================================================================
+PART CB — DUPLICATE ACCOUNT PROTECTION
+================================================================
+
+Re-test provider identities associated with existing email/user according to actual source rules.
+
+No native duplicate-user regression.
+
+
+================================================================
+PART CC — SESSION FIXATION
+================================================================
+
+After login/OAuth:
+
+298. server session rotates/establishes canonical refresh identity according to existing architecture.
+
+Do not preserve attacker-controlled session identifiers.
+
+
+================================================================
+PART CD — REFRESH ROTATION
+================================================================
+
+Native changes must not bypass rotation/replay detection.
+
+
+================================================================
+PART CE — REPLAY DETECTION
+================================================================
+
+If canonical refresh replay triggers session-family invalidation:
+Native must surface coherent sign-out path.
+
+Do not loop refresh.
+
+
+================================================================
+PART CF — CONCURRENT 401 STRESS
+================================================================
+
+Simulate:
+
+299. many safe reads.
+
+300. expired access token.
+
+Expected:
+single refresh operation.
+
+301. successful refresh:
+requests continue according to canonical policy.
+
+302. failed refresh:
+one coherent logout/session-expiry transition.
+
+
+================================================================
+PART CG — MUTATIONS DURING 401
+================================================================
+
+Critical.
+
+Do not automatically duplicate unsafe mutation.
+
+Audit actual API client behavior when access token expires during:
+
+303. POST.
+
+304. PATCH.
+
+305. DELETE.
+
+306. Assessment submit.
+
+307. Grade release.
+
+308. Attendance save.
+
+If existing retry-after-refresh architecture replays requests:
+prove stateful replay is safe/idempotent.
+
+Otherwise alter policy so unsafe mutations are not blindly repeated.
+
+
+================================================================
+PART CH — READ VS WRITE REPLAY
+================================================================
+
+Safe GET:
+may retry after successful refresh.
+
+Stateful mutation:
+only retry automatically if operation has proven idempotency semantics.
+
+Document actual exceptions.
+
+
+================================================================
+PART CI — LOGIN WHILE OLD SESSION EXISTS
+================================================================
+
+309. sign out/in.
+
+310. login as different user.
+
+311. stale refresh/session cannot resurrect previous user.
+
+
+================================================================
+PART CJ — LOGOUT
+================================================================
+
+Canonical logout must:
+
+312. call backend invalidation.
+
+313. clear memory access token.
+
+314. clear CSRF/session client state as applicable.
+
+315. clear identity-scoped Query cache.
+
+316. clear tenant/persona context where needed.
+
+317. clear pending protected route state appropriately.
+
+318. stop protected polling/listeners.
+
+319. route to signed-out state.
+
+
+================================================================
+PART CK — LOGOUT OFFLINE / SERVER FAILURE
+================================================================
+
+Define actual safe behavior.
+
+Local app may clear sensitive UI immediately while backend session invalidation may fail.
+
+Do not silently claim server session revoked if it was not.
+
+Use existing canonical logout architecture/source.
+
+If logout requires online server invalidation, handle failure explicitly.
+
+
+================================================================
+PART CL — LOGOUT + DEEP LINK
+================================================================
+
+After logout:
+old pending protected deep link must not auto-open for next user unless intentionally re-evaluated under the new user.
+
+Prefer clearing identity-bound pending route.
+
+
+================================================================
+PART CM — USER A → USER B
+================================================================
+
+Test:
+
+320. User A logged in.
+
+321. browse private resources.
+
+322. logout.
+
+323. User B login.
+
+Verify no A:
+
+324. query data.
+
+325. Report.
+
+326. Grade.
+
+327. Attendance.
+
+328. Support.
+
+329. notification.
+
+330. breadcrumb.
+
+331. page title.
+
+332. toast.
+
+
+================================================================
+PART CN — TENANT A → TENANT B
+================================================================
+
+333. cache isolation.
+
+334. navigation.
+
+335. current route.
+
+336. active academic context.
+
+337. Reports.
+
+338. Grades.
+
+339. Support.
+
+No A data.
+
+
+================================================================
+PART CO — PERSONA ADMIN → STUDENT
+================================================================
+
+If supported:
+
+340. Admin query pending.
+
+341. switch Student.
+
+342. old response late.
+
+No privileged data/action.
+
+
+================================================================
+PART CP — AUTH CACHE KEYS
+================================================================
+
+Audit identity-dependent queries.
+
+Cache keys must include relevant identity/context.
+
+Do not rely only on logout clear if in-session persona/tenant can switch.
+
+
+================================================================
+PART CQ — AUTH CACHE CLEARING
+================================================================
+
+Avoid blanket clearing public/static data unnecessarily.
+
+Clear/invalidate protected identity-scoped data safely.
+
+
+================================================================
+PART CR — TOKEN-IN-QUERY-KEY PROHIBITION
+================================================================
+
+Never include raw access token in query cache key or persisted browser state.
+
+
+================================================================
+PART CS — AUTH IN URL PROHIBITION
+================================================================
+
+Do not send bearer/refresh tokens in resource URLs/query parameters.
+
+OAuth temporary `code` is protocol-specific and should be cleaned after callback.
+
+
+================================================================
+PART CT — NATIVE PERSISTENCE AUDIT
+================================================================
+
+Search:
+
+343. localStorage.
+
+344. sessionStorage.
+
+345. IndexedDB.
+
+346. Capacitor Preferences.
+
+347. Filesystem.
+
+348. cookies accessible to JS.
+
+Confirm no newly persistent auth secret.
+
+
+================================================================
+PART CU — BROWSER STORAGE TAMPERING
+================================================================
+
+Tamper locale/tenant/persona presentation preferences.
+
+Must not grant auth.
+
+
+================================================================
+PART CV — NATIVE APP STATE TAMPERING
+================================================================
+
+If platform marker/deep-link pending route can be manipulated:
+must not affect authorization.
+
+
+================================================================
+PART CW — COLD START WITH NO SESSION
+================================================================
+
+349. normal app launch.
+
+350. auth bootstrap returns unauthenticated.
+
+351. login shown.
+
+352. no refresh loop.
+
+
+================================================================
+PART CX — COLD START WITH VALID SESSION
+================================================================
+
+353. restore.
+
+354. no login flash where reasonably preventable.
+
+355. current authorized route/context.
+
+
+================================================================
+PART CY — COLD START WITH EXPIRED SESSION
+================================================================
+
+356. refresh rejected.
+
+357. signed-out state.
+
+358. private cache absent.
+
+
+================================================================
+PART CZ — COLD START WITH DEEP LINK + VALID SESSION
+================================================================
+
+359. bootstrap.
+
+360. authorize.
+
+361. navigate.
+
+
+================================================================
+PART DA — COLD START WITH DEEP LINK + EXPIRED SESSION
+================================================================
+
+362. preserve safe route intention.
+
+363. login.
+
+364. post-login reauthorization.
+
+365. navigate only if allowed.
+
+
+================================================================
+PART DB — COLD START OAUTH CALLBACK
+================================================================
+
+366. app was terminated.
+
+367. system browser completes provider flow.
+
+368. callback launches app.
+
+369. auth transaction recognized.
+
+370. session established.
+
+371. safe return route.
+
+
+================================================================
+PART DC — WARM OAUTH CALLBACK
+================================================================
+
+372. app already in memory.
+
+373. callback listener receives URL.
+
+374. no second root/bootstrap.
+
+375. transaction completes once.
+
+
+================================================================
+PART DD — CALLBACK AFTER TRANSACTION EXPIRED
+================================================================
+
+376. reject.
+
+377. safe localized error.
+
+378. user can restart login.
+
+
+================================================================
+PART DE — CALLBACK AFTER USER CANCELLED
+================================================================
+
+379. stale callback later should not produce unexpected account/session change if transaction invalidated/expired according to architecture.
+
+
+================================================================
+PART DF — CALLBACK FOR DIFFERENT USER SESSION
+================================================================
+
+If user logs in by another method while OAuth browser remains open:
+late callback must not silently replace/merge identity without valid transaction policy.
+
+
+================================================================
+PART DG — DUPLICATE CALLBACK RACE
+================================================================
+
+Two identical callback events nearly simultaneously.
+
+Expected one canonical completion.
+
+
+================================================================
+PART DH — CALLBACK + TENANT SWITCH
+================================================================
+
+OAuth transaction must not use stale tenant privilege as authority.
+
+Identity first, then normal current memberships/context.
+
+
+================================================================
+PART DI — AUTH RETURN ROUTE
+================================================================
+
+Store only normalized internal route/context needed.
+
+Do not persist full sensitive route indefinitely.
+
+
+================================================================
+PART DJ — RETURN ROUTE AUTHORIZATION
+================================================================
+
+After auth:
+route guards/resource API decide.
+
+No `returnTo=/admin` bypass.
+
+
+================================================================
+PART DK — OAUTH FAILURE ROUTE
+================================================================
+
+Do not leave app at custom scheme URI or blank callback page.
+
+Return to safe auth UI.
+
+
+================================================================
+PART DL — SYSTEM BROWSER CLOSE
+================================================================
+
+If user manually returns without callback:
+login must become usable again.
+
+No infinite spinner.
+
+
+================================================================
+PART DM — OAUTH PENDING TIMEOUT
+================================================================
+
+If UI tracks pending login:
+bounded/clearable.
+
+Do not wait forever.
+
+
+================================================================
+PART DN — AUTH ACTIVITY INDICATOR
+================================================================
+
+Reuse Prompt-5 loading states.
+
+No new native-only spinner architecture.
+
+
+================================================================
+PART DO — APP RESUME DURING OAUTH
+================================================================
+
+System browser temporarily backgrounds app.
+
+On resume before callback processing:
+do not incorrectly conclude OAuth failed or trigger logout.
+
+Coordinate lifecycle/auth callback.
+
+
+================================================================
+PART DP — APP RESUME AFTER CALLBACK
+================================================================
+
+Avoid:
+
+resume refresh
++
+callback session bootstrap
++
+page bootstrap
+
+all racing independently.
+
+One canonical coordinator/single-flight.
+
+
+================================================================
+PART DQ — SYSTEM BROWSER SECURITY
+================================================================
+
+Use trusted external browser mechanism.
+
+Do not embed provider credentials page in arbitrary custom iframe/WebView unless actual provider-approved current architecture.
+
+
+================================================================
+PART DR — AUTH URL ALLOWLIST
+================================================================
+
+Only approved backend/provider initiation URLs.
+
+Do not let arbitrary user content invoke auth browser.
+
+
+================================================================
+PART DS — EXTERNAL BROWSER RETURN
+================================================================
+
+Callback must be owned by this app scheme/domain.
+
+No accepting unrelated app URLs.
+
+
+================================================================
+PART DT — IOS URL REGISTRATION
+================================================================
+
+If custom scheme required:
+
+380. update/reconcile Info.plist/project config.
+
+381. unique canonical scheme.
+
+382. no broad unrelated schemes.
+
+383. static validation.
+
+
+================================================================
+PART DU — ANDROID INTENT FILTER
+================================================================
+
+If callback scheme required:
+
+384. exact scheme.
+
+385. host/path if architecture uses.
+
+386. exported setting correct.
+
+387. activity receives callback.
+
+388. no broad catch-all.
+
+
+================================================================
+PART DV — UNIVERSAL LINK APP-SIDE CONFIG
+================================================================
+
+Only if source-backed and available.
+
+No claim of end-to-end verification without external association file.
+
+
+================================================================
+PART DW — APP LINK APP-SIDE CONFIG
+================================================================
+
+Same.
+
+
+================================================================
+PART DX — CALLBACK SCHEME COLLISION
+================================================================
+
+Avoid overly generic scheme like:
+
+education://
+
+if actual canonical app identity has a safer unique scheme.
+
+But do not rename existing production/source scheme casually.
+
+Use actual source.
+
+
+================================================================
+PART DY — WEB CALLBACK URL
+================================================================
+
+Browser/PWA OAuth callback remains valid.
+
+Native work must not break existing hosted callback path.
+
+
+================================================================
+PART DZ — PROVIDER REDIRECT URI MATRIX
+================================================================
+
+Build internal matrix:
+
+PROVIDER
+WEB DEV
+WEB PROD/FUTURE
+IOS NATIVE
+ANDROID NATIVE
+CALLBACK TYPE
+CURRENT STATUS
+
+Do not add production provider console settings now.
+
+
+================================================================
+PART EA — PROVIDER CONSOLE EXTERNAL CONFIG
+================================================================
+
+If provider console must later register native callback:
+document as external future requirement.
+
+Do not fabricate completion.
+
+Prompt 3 should implement repository side where possible.
+
+
+================================================================
+PART EB — LOCAL DEVELOPMENT OAUTH
+================================================================
+
+Do not weaken production callback validation just to make Replit/local environment easier.
+
+Use actual local-test strategy/mocks.
+
+
+================================================================
+PART EC — OAUTH AUTOMATED TESTING
+================================================================
+
+Do not require real Google/Apple network auth for local regression.
+
+Use deterministic mocks/test provider boundaries while testing:
+
+389. state.
+
+390. PKCE.
+
+391. callback parsing.
+
+392. session completion.
+
+393. return route.
+
+394. replay.
+
+
+================================================================
+PART ED — PROVIDER SECRETS IN TESTS
+================================================================
+
+Use fake test credentials only.
+
+No real secrets.
+
+
+================================================================
+PART EE — AUTHORIZATION AFTER OAUTH
+================================================================
+
+OAuth only authenticates identity.
+
+It does not grant:
+
+Teacher
+Admin
+Tenant access
+Platform Admin.
+
+Membership/role remains canonical DB.
+
+
+================================================================
+PART EF — NEW USER OAUTH
+================================================================
+
+If canonical flow creates users:
+
+395. Tenant membership policy remains exact.
+
+396. no default privileged role.
+
+397. no native-specific admin default.
+
+
+================================================================
+PART EG — ACCOUNT LINKING SECURITY
+================================================================
+
+Do not link solely by unverified client-supplied email.
+
+Use canonical provider/backend verified identity rules.
+
+
+================================================================
+PART EH — APPLE EMAIL EDGE CASE
+================================================================
+
+If Apple provider actual:
+first callback may include name/email differently from later callbacks.
+
+Preserve current canonical handling.
+
+Do not require those fields every login if provider semantics/current code says otherwise.
+
+
+================================================================
+PART EI — GOOGLE EMAIL EDGE CASE
+================================================================
+
+Use verified provider claim/current canonical code.
+
+No client-only trust.
+
+
+================================================================
+PART EJ — PROVIDER TOKEN HANDLING
+================================================================
+
+Provider access/ID tokens, if used:
+handled by backend/canonical flow.
+
+Do not persist unnecessarily in WebView storage.
+
+
+================================================================
+PART EK — LOGOUT FROM PROVIDER
+================================================================
+
+App logout generally means local application session revocation.
+
+Do not attempt to globally sign the user out of Google/Apple unless source requires.
+
+
+================================================================
+PART EL — SESSION EXPIRATION UI
+================================================================
+
+Native user gets same localized safe session-expired UX.
+
+No native alert dialog with raw error.
+
+
+================================================================
+PART EM — APP BACKGROUND FOR LONG PERIOD
+================================================================
+
+On return:
+
+398. expired access token.
+
+399. maybe valid refresh session.
+
+400. canonical refresh.
+
+401. protected data hidden/neutral until auth known if needed.
+
+No stale privileged rendering.
+
+
+================================================================
+PART EN — OS PROCESS KILL
+================================================================
+
+After process kill:
+memory token gone.
+
+Canonical refresh/session mechanism should restore securely if session valid.
+
+No need for persistent access token.
+
+
+================================================================
+PART EO — WEBVIEW RELOAD
+================================================================
+
+Same principle.
+
+
+================================================================
+PART EP — SESSION COOKIE LOSS
+================================================================
+
+If Native platform does not persist required HttpOnly session across process restart:
+this is a real compatibility issue.
+
+Solve using the actual secure minimum architecture discovered in Part G.
+
+Do NOT paper over with access-token localStorage.
+
+
+================================================================
+PART EQ — COOKIE SECURITY REGRESSION TEST
+================================================================
+
+Verify browser Web still has:
+
+402. HttpOnly where actual.
+
+403. Secure in production context.
+
+404. SameSite canonical.
+
+405. path/domain.
+
+No relaxation just for Native.
+
+
+================================================================
+PART ER — NATIVE SESSION SECURITY
+================================================================
+
+If platform-specific session adapter required:
+
+406. raw refresh credential inaccessible to app JS where feasible.
+
+407. encrypted/OS-secure mechanism only if authoritative architecture requires.
+
+408. backend rotation/revocation unchanged.
+
+409. explicit threat model documented.
+
+Do not add secure-storage plugin without proving requirement.
+
+
+================================================================
+PART ES — BIOMETRIC AUTH
+================================================================
+
+OUT OF SCOPE unless Master Architecture explicitly requires.
+
+Do not invent "Face ID login."
+
+
+================================================================
+PART ET — DEVICE TRUST
+================================================================
+
+OUT OF SCOPE.
+
+No device-binding authorization unless source requires.
+
+
+================================================================
+PART EU — PIN AUTH
+================================================================
+
+OUT OF SCOPE.
+
+
+================================================================
+PART EV — CAPTCHA
+================================================================
+
+Preserve existing flow if any.
+
+Do not introduce native bypass.
+
+
+================================================================
+PART EW — RATE LIMITS
+================================================================
+
+Native uses same server rate limits.
+
+Do not whitelist Capacitor origin.
+
+
+================================================================
+PART EX — CSRF + OAUTH
+================================================================
+
+Audit auth initiation/callback semantics separately from authenticated mutation CSRF.
+
+Do not conflate OAuth `state` with application CSRF token.
+
+
+================================================================
+PART EY — ORIGIN + OAUTH
+================================================================
+
+Provider redirect should land only on canonical backend/app callback architecture.
+
+No arbitrary native origin reflection.
+
+
+================================================================
+PART EZ — CALLBACK HOST HEADER SECURITY
+================================================================
+
+If backend generates redirect URLs from request host:
+audit against Host-header/open-redirect abuse.
+
+Prefer configured canonical origins/callbacks.
+
+
+================================================================
+PART FA — NATIVE DEEP-LINK HANDLER INPUT LIMITS
+================================================================
+
+410. reasonable URL length.
+
+411. parsing failure safe.
+
+412. no crash from malformed UTF-8/encoding.
+
+
+================================================================
+PART FB — QUERY PARAM POLLUTION
+================================================================
+
+Callback/deep-link parser must handle repeated:
+
+`state=...&state=...`
+
+according to strict schema.
+
+Do not silently choose attacker-controlled ambiguous value.
+
+
+================================================================
+PART FC — UNKNOWN CALLBACK PARAMS
+================================================================
+
+Ignore/reject according to strict schema.
+
+Do not spread arbitrary params into navigation state.
+
+
+================================================================
+PART FD — PROTOTYPE-LIKE PARAMS
+================================================================
+
+`__proto__`
+`constructor`
+
+must not alter objects/config.
+
+
+================================================================
+PART FE — DEEP-LINK PATH NORMALIZATION
+================================================================
+
+Prevent:
+
+413. `..`.
+
+414. encoded slash confusion.
+
+415. double slash.
+
+416. backslash.
+
+417. null-byte-like characters.
+
+
+================================================================
+PART FF — DEEP-LINK RESOURCE IDS
+================================================================
+
+Validate through existing route/schema rules.
+
+No raw DB query construction.
+
+
+================================================================
+PART FG — DEEP-LINK LOG PRIVACY
+================================================================
+
+Do not log sensitive route query params.
+
+Resource ID logs only according to existing privacy policy.
+
+
+================================================================
+PART FH — AUTH CACHE PRIVACY
+================================================================
+
+On unauthenticated state:
+protected cached data must not remain visible.
+
+React Query Devtools/test tooling not production privacy source.
+
+
+================================================================
+PART FI — SERVICE WORKER AUTH REGRESSION
+================================================================
+
+If PWA service worker exists:
+
+418. no caching of authenticated API responses.
+
+419. Native Capacitor packaged app should not accidentally rely on stale service-worker auth cache.
+
+420. static app assets only according to existing architecture.
+
+
+================================================================
+PART FJ — BROWSER BACK AFTER LOGOUT
+================================================================
+
+421. must not restore protected content from app cache.
+
+422. route guard executes.
+
+
+================================================================
+PART FK — NATIVE BACK AFTER LOGOUT
+================================================================
+
+Prompt 4 handles hardware back details, but auth state must prevent returning to private route.
+
+
+================================================================
+PART FL — CALLBACK PAGE BACK
+================================================================
+
+Successful OAuth callback should not become a reusable Back destination that reprocesses code.
+
+
+================================================================
+PART FM — AUTH LISTENER CLEANUP
+================================================================
+
+423. app URL listeners.
+
+424. auth provider events if any.
+
+425. storage/multi-tab listeners.
+
+426. no duplicates after rerenders/HMR/tests.
+
+
+================================================================
+PART FN — MULTI-TAB WEB REGRESSION
+================================================================
+
+Browser Web multi-tab behavior from canonical architecture must remain:
+
+427. logout coordination.
+
+428. refresh behavior.
+
+429. no token broadcast.
+
+430. user/session isolation.
+
+Native single WebView code must not break it.
+
+
+================================================================
+PART FO — NATIVE SECOND WINDOW
+================================================================
+
+System browser is external.
+
+Do not treat it as authenticated app tab.
+
+
+================================================================
+PART FP — OAUTH POPUP MESSAGE HANDLING WEB
+================================================================
+
+If existing:
+preserve origin validation for `postMessage`.
+
+Native implementation should not loosen it.
+
+
+================================================================
+PART FQ — POSTMESSAGE SECURITY
+================================================================
+
+Audit any auth `window.postMessage` listener:
+
+431. exact allowed origin.
+
+432. event schema.
+
+433. transaction state.
+
+434. remove listener.
+
+No `*` trust.
+
+
+================================================================
+PART FR — AUTH CALLBACK COMPONENT
+================================================================
+
+If Web callback page remains:
+
+435. safe loading.
+
+436. success redirects.
+
+437. error localized.
+
+438. no code/state rendered.
+
+439. callback processing once.
+
+
+================================================================
+PART FS — NATIVE CALLBACK SERVICE
+================================================================
+
+If introduced:
+keep it small and route-independent.
+
+Responsibilities only:
+
+440. receive.
+
+441. parse.
+
+442. classify auth vs resource link.
+
+443. delegate.
+
+Do not put business authorization inside it.
+
+
+================================================================
+PART FT — PENDING DEEP LINK STORE
+================================================================
+
+If needed:
+keep ephemeral/minimal.
+
+Do not store protected DTO.
+
+Do not persist across unrelated User A→B session without revalidation.
+
+
+================================================================
+PART FU — PENDING AUTH TRANSACTION CLEANUP
+================================================================
+
+Clean on:
+
+444. success.
+
+445. explicit cancellation where observable.
+
+446. expiry.
+
+447. new OAuth attempt replacing old according to architecture.
+
+448. logout.
+
+
+================================================================
+PART FV — MULTIPLE OAUTH ATTEMPTS
+================================================================
+
+Prevent accidental two simultaneous flows from rapid button taps.
+
+449. provider button pending state.
+
+450. one transaction.
+
+451. no state overwrite race.
+
+
+================================================================
+PART FW — DOUBLE-CLICK LOGIN PROVIDER
+================================================================
+
+Only one browser launch/transaction.
+
+
+================================================================
+PART FX — PROVIDER BUTTON DISABLED STATE
+================================================================
+
+Accessible and localized.
+
+Do not permanently disable after cancellation.
+
+
+================================================================
+PART FY — DEEP LINK DURING MODAL
+================================================================
+
+If valid resource link arrives:
+close/reset incompatible stale modal according to canonical navigation.
+
+No private stale overlay.
+
+
+================================================================
+PART FZ — DEEP LINK DURING UNSAVED FORM
+================================================================
+
+Do not silently discard form unless current router product already has unsaved-change policy.
+
+Do not invent giant leave-confirmation system here.
+
+Preserve existing semantics.
+
+
+================================================================
+PART GA — DEEP LINK DURING ASSESSMENT
+================================================================
+
+High-risk.
+
+Do not navigate away automatically if active Assessment workflow has canonical protection.
+
+Use current navigation rules.
+
+A notification/deep link cannot bypass active Attempt safeguards.
+
+
+================================================================
+PART GB — OAUTH CALLBACK DURING ASSESSMENT
+================================================================
+
+Should normally not occur because sign-in transaction and active authenticated Assessment conflict.
+
+Handle safely if state is inconsistent.
+
+Do not reset canonical Attempt blindly.
+
+
+================================================================
+PART GC — AUTH FAILURE DURING ASSESSMENT
+================================================================
+
+If session expires:
+
+452. stop privileged mutation.
+
+453. preserve server Attempt truth.
+
+454. recover session if possible.
+
+455. refetch Attempt after auth recovery.
+
+456. no second Attempt.
+
+
+================================================================
+PART GD — AUTH FAILURE DURING FILE UPLOAD
+================================================================
+
+Do not blindly duplicate upload after refresh unless upload mechanism is idempotent.
+
+Prompt 5 will harden file-native behavior; auth layer must not create duplicate replay now.
+
+
+================================================================
+PART GE — AUTH FAILURE DURING EXPORT
+================================================================
+
+If export creation is stateful:
+no blind duplicate.
+
+If download GET:
+safe reauth/retry according to canonical Phase-9 semantics.
+
+
+================================================================
+PART GF — AUTH FAILURE DURING SUPPORT REPLY
+================================================================
+
+No automatic duplicate reply.
+
+
+================================================================
+PART GG — AUTH FAILURE DURING ATTENDANCE
+================================================================
+
+No duplicate save.
+
+
+================================================================
+PART GH — AUTH FAILURE DURING GRADE FINALIZATION
+================================================================
+
+No duplicate finalize/release.
+
+
+================================================================
+PART GI — TOKEN EXPIRY CLOCK
+================================================================
+
+If client tracks access expiry:
+use actual backend token data/current implementation.
+
+Do not introduce fragile wall-clock assumptions unnecessarily.
+
+
+================================================================
+PART GJ — CLOCK SKEW
+================================================================
+
+Refresh flow must tolerate reasonable clock differences according to JWT/backend implementation.
+
+Do not broaden validity insecurely.
+
+
+================================================================
+PART GK — TOKEN AUDIENCE / ISSUER
+================================================================
+
+Backend canonical verification unchanged.
+
+Native does not bypass JWT validation.
+
+
+================================================================
+PART GL — USER ID VS AUTH SUBJECT
+================================================================
+
+Preserve architectural invariant:
+
+AUTH SUBJECT
+may differ from
+APP USER ID
+
+unless actual source proves identical.
+
+Do not use provider/native subject directly as app database User ID.
+
+
+================================================================
+PART GM — IDENTITY LINKING
+================================================================
+
+Native OAuth result flows through existing mapping/linking service.
+
+
+================================================================
+PART GN — TENANT MEMBERSHIP
+================================================================
+
+Auth success does not mean current tenant membership.
+
+Bootstrap must fetch/validate current memberships.
+
+
+================================================================
+PART GO — PERSONA
+================================================================
+
+If user has multiple personas:
+restore only valid selected persona.
+
+No union of permissions.
+
+
+================================================================
+PART GP — PLATFORM ADMIN
+================================================================
+
+Platform Admin auth does not imply tenant academic membership.
+
+Deep links to tenant Grade/Attendance remain blocked absent explicit authority.
+
+
+================================================================
+PART GQ — STUDENT
+================================================================
+
+Native Student auth cannot access peer data.
+
+No Native-specific "offline cache" bypass.
+
+
+================================================================
+PART GR — TEACHER
+================================================================
+
+Native Teacher scope remains managed Offering/resource scope.
+
+
+================================================================
+PART GS — TENANT ADMIN
+================================================================
+
+Own Tenant only.
+
+
+================================================================
+PART GT — AUTHORIZATION TESTS
+================================================================
+
+Re-run representative native-authenticated API tests for:
+
+457. Student own.
+
+458. Student peer blocked.
+
+459. Teacher managed Offering.
+
+460. Teacher other Offering blocked.
+
+461. Tenant Admin own.
+
+462. cross-Tenant blocked.
+
+463. Platform Admin academic access blocked unless explicit.
+
+
+================================================================
+PART GU — RLS
+================================================================
+
+Native auth transport must eventually reach same transaction-local tenant context/RLS path.
+
+No special bypass connection.
+
+
+================================================================
+PART GV — CSRF TEST MATRIX
+================================================================
+
+Test actual:
+
+464. valid mutation.
+
+465. missing token.
+
+466. invalid token.
+
+467. wrong-origin browser request.
+
+468. native-origin valid request if applicable.
+
+469. hostile origin.
+
+470. refresh/logout as canonical architecture defines.
+
+
+================================================================
+PART GW — CORS TEST MATRIX
+================================================================
+
+471. Web dev allowed.
+
+472. Web production-configured origin semantics.
+
+473. Native iOS origin.
+
+474. Native Android origin.
+
+475. unknown hostile origin denied.
+
+476. credentials header correct.
+
+
+================================================================
+PART GX — AUTH BOOTSTRAP TESTS
+================================================================
+
+477. no session.
+
+478. valid session.
+
+479. expired session.
+
+480. revoked session.
+
+481. network failure.
+
+482. concurrent bootstrap callers.
+
+483. logout during bootstrap.
+
+
+================================================================
+PART GY — REFRESH TESTS
+================================================================
+
+484. success.
+
+485. invalid refresh.
+
+486. rotated old token replay.
+
+487. concurrent.
+
+488. network failure.
+
+489. no infinite loop.
+
+
+================================================================
+PART GZ — LOGIN TESTS
+================================================================
+
+490. valid credentials.
+
+491. invalid.
+
+492. validation.
+
+493. rate limit.
+
+494. network.
+
+495. double click.
+
+
+================================================================
+PART HA — OAUTH INIT TESTS
+================================================================
+
+For each actual provider:
+
+496. valid initiation.
+
+497. state.
+
+498. PKCE.
+
+499. nonce where applicable.
+
+500. safe returnTo.
+
+501. double click.
+
+502. unsupported provider.
+
+
+================================================================
+PART HB — OAUTH CALLBACK TESTS
+================================================================
+
+503. valid.
+
+504. wrong state.
+
+505. expired state.
+
+506. replay.
+
+507. wrong provider.
+
+508. missing code.
+
+509. provider error.
+
+510. duplicated params.
+
+511. malformed URL.
+
+512. cancellation.
+
+513. network failure during code exchange.
+
+514. User account linking.
+
+
+================================================================
+PART HC — NATIVE URL TESTS
+================================================================
+
+515. cold start auth callback.
+
+516. warm auth callback.
+
+517. cold resource deep link.
+
+518. warm resource deep link.
+
+519. malformed scheme.
+
+520. unsupported host.
+
+521. external malicious URL.
+
+522. duplicate URL event.
+
+
+================================================================
+PART HD — OPEN REDIRECT TESTS
+================================================================
+
+523. absolute HTTP.
+
+524. HTTPS.
+
+525. protocol-relative.
+
+526. javascript.
+
+527. data.
+
+528. encoded forms.
+
+529. backslashes.
+
+530. valid internal route.
+
+
+================================================================
+PART HE — DEEP LINK AUTH TESTS
+================================================================
+
+531. signed-out Student resource.
+
+532. login then authorized.
+
+533. login then unauthorized.
+
+534. peer Student route.
+
+535. cross-Tenant resource.
+
+536. Platform Admin tenant academic route.
+
+537. stale deleted resource.
+
+
+================================================================
+PART HF — USER A→B TESTS
+================================================================
+
+538. cached Dashboard.
+
+539. Reports.
+
+540. Grade.
+
+541. Support.
+
+542. route title.
+
+543. breadcrumb.
+
+544. toast.
+
+All A data absent after B login.
+
+
+================================================================
+PART HG — TENANT SWITCH TESTS
+================================================================
+
+545. cached queries.
+
+546. active route.
+
+547. nav.
+
+548. Report.
+
+549. Gradebook.
+
+550. late request.
+
+No leak.
+
+
+================================================================
+PART HH — PERSONA SWITCH TESTS
+================================================================
+
+If applicable:
+
+551. Admin→Student.
+
+552. late Admin response.
+
+553. current route.
+
+554. nav.
+
+555. cache.
+
+No privileged leak.
+
+
+================================================================
+PART HI — LOGOUT TESTS
+================================================================
+
+556. normal online logout.
+
+557. multiple simultaneous calls.
+
+558. pending GET.
+
+559. pending mutation.
+
+560. pending deep link.
+
+561. browser Back.
+
+562. re-login as other user.
+
+
+================================================================
+PART HJ — RESUME TESTS
+================================================================
+
+563. short background.
+
+564. long background with expired access.
+
+565. refresh invalid.
+
+566. offline.
+
+567. deep link received.
+
+568. OAuth callback.
+
+569. no mutation replay.
+
+
+================================================================
+PART HK — PROCESS RESTART TESTS
+================================================================
+
+Where testable:
+
+570. memory token gone.
+
+571. valid refresh session.
+
+572. expired session.
+
+573. pending deep link.
+
+574. locale preserved.
+
+575. no private local token persistence.
+
+
+================================================================
+PART HL — STORAGE AUDIT TEST
+================================================================
+
+Assert no auth secret appears in:
+
+576. localStorage.
+
+577. sessionStorage.
+
+578. IndexedDB where relevant.
+
+579. Preferences.
+
+580. Filesystem.
+
+581. URL.
+
+582. logs.
+
+
+================================================================
+PART HM — CALLBACK LOG AUDIT
+================================================================
+
+583. no code.
+
+584. no state.
+
+585. no verifier.
+
+586. no nonce.
+
+587. no token.
+
+
+================================================================
+PART HN — WEB OAUTH REGRESSION
+================================================================
+
+588. existing Web launch.
+
+589. popup/redirect actual.
+
+590. callback.
+
+591. origin validation.
+
+592. returnTo.
+
+593. account linking.
+
+
+================================================================
+PART HO — NATIVE ORIGIN REGRESSION
+================================================================
+
+Ensure adding native origin does not accidentally allow:
+
+594. any file:// page.
+
+595. any arbitrary custom scheme.
+
+596. wildcard origin.
+
+
+================================================================
+PART HP — PLUGIN INVENTORY CHANGE
+================================================================
+
+If Prompt 3 requires App/Browser plugin and not already present:
+
+597. first prove actual need.
+
+598. add official compatible plugin only.
+
+599. match Capacitor major.
+
+600. no unrelated plugins.
+
+601. no permission creep.
+
+
+================================================================
+PART HQ — BROWSER PLUGIN
+================================================================
+
+If system-browser flow uses it:
+
+602. browser open.
+
+603. cancellation/close behavior.
+
+604. no auth token passed in URL.
+
+605. no arbitrary URL invocation.
+
+
+================================================================
+PART HR — APP PLUGIN
+================================================================
+
+If deep-link listener uses it:
+
+606. initial URL.
+
+607. appUrlOpen listener.
+
+608. listener cleanup.
+
+609. no duplicated registration.
+
+
+================================================================
+PART HS — COOKIES PLUGIN
+================================================================
+
+Only if actual cookie compatibility requires.
+
+Do not add merely because it exists.
+
+
+================================================================
+PART HT — PREFERENCES PLUGIN
+================================================================
+
+Must NOT become auth-secret storage.
+
+If already used for locale/presentation, preserve only that purpose.
+
+
+================================================================
+PART HU — AUTH DEPENDENCY POLICY
+================================================================
+
+Expected:
+minimal or zero new runtime dependencies.
+
+Do not install a general auth framework replacing existing implementation.
+
+
+================================================================
+PART HV — IOS STATIC AUTH CONFIG
+================================================================
+
+If iOS callback changes:
+
+610. URL scheme.
+
+611. associated domains / only if source-backed.
+
+612. Info.plist valid.
+
+613. no secret.
+
+614. no new unrelated permission.
+
+
+================================================================
+PART HW — ANDROID STATIC AUTH CONFIG
+================================================================
+
+If callback changes:
+
+615. intent filter.
+
+616. exported.
+
+617. scheme/host/path.
+
+618. no broad unrelated intents.
+
+619. no secret.
+
+
+================================================================
+PART HX — IOS BUILD
+================================================================
+
+If Xcode available:
+run appropriate debug build.
+
+If unavailable:
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+Do not fabricate PASS.
+
+
+================================================================
+PART HY — ANDROID BUILD
+================================================================
+
+If Android toolchain available:
+run debug build.
+
+Otherwise report environment limitation.
+
+
+================================================================
+PART HZ — CAPACITOR SYNC
+================================================================
+
+If plugin/native config changed:
+
+620. Web build.
+
+621. cap sync.
+
+622. inspect changes.
+
+623. no destructive asset/config churn.
+
+
+================================================================
+PART IA — WEB REGRESSION
+================================================================
+
+Run:
+
+624. login.
+
+625. refresh.
+
+626. logout.
+
+627. OAuth actual.
+
+628. CSRF.
+
+629. CORS tests if touched.
+
+630. localization.
+
+631. RTL.
+
+632. routing.
+
+
+================================================================
+PART IB — PROMPT-2 NATIVE SHELL REGRESSION
+================================================================
+
+633. safe area.
+
+634. status bar.
+
+635. splash.
+
+636. keyboard shell.
+
+637. native startup.
+
+Auth changes must not reintroduce splash/stuck loading issues.
+
+
+================================================================
+PART IC — PHASE-10 REGRESSION
+================================================================
+
+638. localization.
+
+639. IA.
+
+640. error states.
+
+641. route guards.
+
+642. responsive.
+
+643. accessibility.
+
+644. cache isolation.
+
+
+================================================================
+PART ID — PHASE-9 REGRESSION
+================================================================
+
+Representative:
+
+645. Report auth.
+
+646. Export/download.
+
+647. Student privacy.
+
+648. Platform Admin boundary.
+
+
+================================================================
+PART IE — RLS REGRESSION
+================================================================
+
+649. identity/tenant context still correct.
+
+650. no native session path bypass.
+
+
+================================================================
+PART IF — TYPECHECK
+================================================================
+
+Full workspace.
+
+
+================================================================
+PART IG — LINT
+================================================================
+
+Full workspace.
+
+
+================================================================
+PART IH — BUILD
+================================================================
+
+Web/API/shared canonical build.
+
+
+================================================================
+PART II — OPENAPI
+================================================================
+
+If auth/deep-link API contracts changed:
+
+651. update documented status/schema.
+
+652. runtime parity.
+
+If no API contract change:
+NOT AFFECTED.
+
+
+================================================================
+PART IJ — DB
+================================================================
+
+Expected DB migration:
+0.
+
+Do not create a native-session table unless authoritative existing design absolutely requires one.
+
+Current refresh-session storage should remain canonical.
+
+
+================================================================
+PART IK — OAUTH TRANSACTION DB
+================================================================
+
+If existing canonical flow already persists OAuth transaction state:
+reuse.
+
+Do not create duplicate client/native transaction table.
+
+
+================================================================
+PART IL — DEVICE TABLE
+================================================================
+
+Not required for auth.
+
+Push device tokens belong Prompt 7 only if source-backed.
+
+
+================================================================
+PART IM — DEPENDENCIES
+================================================================
+
+Expected:
+0 or minimal official Capacitor App/Browser plugin only if absent and proven required.
+
+No:
+
+Firebase
+Auth0
+Clerk
+Supabase Auth client rewrite
+native OAuth mega-framework
+
+unless authoritative source already uses/requires it.
+
+
+================================================================
+PART IN — ARCHITECTURE
+================================================================
+
+Verify no:
+
+653. native auth business logic in domain.
+
+654. provider secret in Web.
+
+655. token storage in UI components.
+
+656. route component implementing OAuth exchange directly if backend owns it.
+
+657. duplicate auth context.
+
+658. duplicate API client.
+
+
+================================================================
+PART IO — MODULE BOUNDARIES
+================================================================
+
+Native auth/deep-link adapters belong in Web/platform area.
+
+API remains server side.
+
+Shared schemas can define safe callback/deep-link structures if architecture allows.
+
+
+================================================================
+PART IP — DOCUMENTATION
+================================================================
+
+Update existing living docs minimally with ACTUAL:
+
+659. Native auth compatibility final decision.
+
+660. Native origin.
+
+661. cookie/session strategy.
+
+662. CSRF strategy.
+
+663. OAuth providers.
+
+664. Web vs native OAuth launch behavior.
+
+665. callback scheme/path.
+
+666. PKCE/state/nonce architecture.
+
+667. deep-link parsing.
+
+668. cold-start ordering.
+
+669. resume auth strategy.
+
+670. logout/cache strategy.
+
+671. User A→B isolation.
+
+672. external provider-console items deferred.
+
+673. iOS/Android build limitations.
+
+674. Prompt-4 handoff.
+
+Do NOT create giant standalone auth report.
+
+
+================================================================
+PART IQ — NO PRODUCTION EXTERNAL SETUP
+================================================================
+
+Do not configure actual:
+
+675. Google Cloud OAuth console.
+
+676. Apple Developer callback domain.
+
+677. hosted AASA.
+
+678. hosted assetlinks.
+
+679. production domain CORS.
+
+680. production secrets.
+
+Document what will be required later.
+
+
+================================================================
+PART IR — GIT BOUNDARY
+================================================================
+
+681. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+682. Preserve unrelated worktree changes.
+
+
+================================================================
+PART IS — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+683. storing access token in localStorage.
+
+684. storing refresh token in Preferences.
+
+685. storing refresh token in Filesystem.
+
+686. removing HttpOnly just so JS can read refresh token.
+
+687. disabling CSRF.
+
+688. wildcarding CORS.
+
+689. trusting Capacitor origin as authorization.
+
+690. trusting `isNative`.
+
+691. trusting user agent.
+
+692. bypassing rate limits for Native.
+
+693. broadening roles on Native.
+
+694. bypassing RLS.
+
+695. accepting callback without state.
+
+696. dropping PKCE.
+
+697. skipping nonce where actual provider requires.
+
+698. accepting reused callback.
+
+699. accepting arbitrary returnTo.
+
+700. allowing external redirect.
+
+701. trusting tenant/persona from URL.
+
+702. logging OAuth code/state/verifier.
+
+703. embedding OAuth secret.
+
+704. using provider token as app authorization without canonical backend mapping.
+
+705. switching every request to native HTTP without proof.
+
+706. blindly replaying mutations after token refresh.
+
+707. clearing all app state whenever background/resume occurs.
+
+708. creating a second auth provider/context.
+
+709. breaking Web OAuth.
+
+710. creating production provider settings.
+
+711. adding cloud.
+
+712. claiming external callback-domain verification without actual external verification.
+
+713. claiming iOS build PASS without Xcode.
+
+714. committing/pushing.
+
+
+================================================================
+PART IT — BLOCKING CONDITIONS
+================================================================
+
+Prompt 3 is NOT COMPLETE if any source-required item remains:
+
+715. Native session cannot restore securely.
+
+716. auth works only by persistent access token.
+
+717. refresh credential exposed to JS/insecure storage without approved architecture.
+
+718. CSRF disabled/bypassed broadly.
+
+719. Native CORS requires insecure wildcard.
+
+720. required OAuth provider cannot complete Native flow due repository-side defect.
+
+721. callback can be replayed.
+
+722. callback state/PKCE validation broken.
+
+723. open redirect exists.
+
+724. arbitrary deep link can select elevated tenant/persona/role.
+
+725. deep link bypasses route/resource authorization.
+
+726. concurrent refresh causes refresh storm.
+
+727. 403 causes logout.
+
+728. 429 causes refresh.
+
+729. stateful mutations can be duplicated by auth retry.
+
+730. logout leaves old-user sensitive cache visible.
+
+731. User A data appears for User B.
+
+732. Admin persona data appears for Student persona.
+
+733. cross-Tenant stale data remains.
+
+734. OAuth code/token logged.
+
+735. provider secret embedded client-side.
+
+736. Web/PWA auth regression.
+
+737. Prompt-2 startup/splash regression.
+
+738. required Typecheck/build fails.
+
+
+================================================================
+PART IU — QUALITY GATES
+================================================================
+
+Required:
+
+739. Prompt-1 Native Auth Findings Reused:
+PASS.
+
+740. Master Architecture Auth Reconciliation:
+PASS.
+
+741. Canonical Auth Preserved:
+PASS.
+
+742. Access Token Memory Model:
+PASS.
+
+743. Refresh Session:
+PASS.
+
+744. Native Cookie Compatibility:
+PASS.
+
+745. CSRF:
+PASS.
+
+746. Native CORS:
+PASS.
+
+747. Auth Bootstrap:
+PASS.
+
+748. Cold Start Session Restore:
+PASS.
+
+749. Resume Session Restore:
+PASS.
+
+750. Refresh Single Flight:
+PASS.
+
+751. Unsafe Mutation Replay:
+0.
+
+752. Email/Password:
+PASS / N/A.
+
+753. OAuth Provider Inventory:
+PASS.
+
+754. Google:
+PASS / N/A.
+
+755. Apple:
+PASS / N/A.
+
+756. Other Provider:
+PASS / N/A.
+
+757. System Browser Flow:
+PASS / N/A.
+
+758. PKCE:
+PASS / N/A.
+
+759. State:
+PASS / N/A.
+
+760. Nonce:
+PASS / N/A.
+
+761. Callback Replay Protection:
+PASS.
+
+762. Native Callback Cold Start:
+PASS / N/A.
+
+763. Native Callback Warm App:
+PASS / N/A.
+
+764. Duplicate Callback:
+PASS.
+
+765. Custom Scheme:
+PASS / N/A.
+
+766. Universal Links App Side:
+PASS / DEFERRED-EXTERNAL / N/A.
+
+767. Android App Links App Side:
+PASS / DEFERRED-EXTERNAL / N/A.
+
+768. ReturnTo Validation:
+PASS.
+
+769. Open Redirect:
+BLOCKED.
+
+770. Deep-Link Authorization:
+PASS.
+
+771. Tenant/Persona URL Escalation:
+BLOCKED.
+
+772. Logout:
+PASS.
+
+773. User A→B:
+PASS.
+
+774. Tenant Isolation:
+PASS.
+
+775. Persona Isolation:
+PASS / N/A.
+
+776. Cache Isolation:
+PASS.
+
+777. Web Auth Regression:
+PASS.
+
+778. PWA Auth Regression:
+PASS / N/A.
+
+779. Prompt-2 Shell Regression:
+PASS.
+
+780. Phase-10 Regression:
+PASS.
+
+781. Phase-9 Representative Regression:
+PASS.
+
+782. RLS Representative Regression:
+PASS.
+
+783. No Auth Secrets In Client Storage:
+PASS.
+
+784. No Sensitive Auth Logs:
+PASS.
+
+785. Typecheck:
+PASS.
+
+786. Lint:
+PASS.
+
+787. Web Build:
+PASS.
+
+788. API Build:
+PASS.
+
+789. Capacitor Sync:
+PASS / N/A.
+
+790. Android Build:
+PASS / ENV-LIMITED / N/A.
+
+791. iOS Build:
+PASS / ENV-LIMITED / N/A.
+
+792. Architecture:
+PASS.
+
+793. Module Boundaries:
+PASS.
+
+794. OpenAPI:
+PASS / NOT AFFECTED.
+
+795. db:check:
+PASS.
+
+796. db:generate:
+CLEAN.
+
+
+================================================================
+PART IV — REPEATABILITY
+================================================================
+
+Run high-risk flows twice where test infrastructure allows:
+
+797. Native Auth Bootstrap:
+PASS x2.
+
+798. Valid Session Cold Start:
+PASS x2.
+
+799. Expired Session Cold Start:
+PASS x2.
+
+800. Concurrent 401 Single-Flight:
+PASS x2.
+
+801. Refresh Failure:
+PASS x2.
+
+802. 403 No Logout:
+PASS x2.
+
+803. 429 No Refresh:
+PASS x2.
+
+804. Stateful Mutation No Replay:
+PASS x2.
+
+805. OAuth State Validation:
+PASS x2 / N/A.
+
+806. PKCE:
+PASS x2 / N/A.
+
+807. Callback Replay:
+PASS x2 / N/A.
+
+808. Cold OAuth Callback:
+PASS x2 / N/A.
+
+809. Warm OAuth Callback:
+PASS x2 / N/A.
+
+810. Duplicate Callback:
+PASS x2 / N/A.
+
+811. Open Redirect:
+BLOCKED x2.
+
+812. Unauthorized Deep Link:
+BLOCKED x2.
+
+813. User A→B:
+PASS x2.
+
+814. Tenant A→B:
+PASS x2.
+
+815. Admin→Student Persona:
+PASS x2 / N/A.
+
+816. Logout:
+PASS x2.
+
+817. Web Login/Refresh/Logout:
+PASS x2.
+
+818. Prompt-2 Startup:
+PASS x2.
+
+819. Local Verify:
+PASS x2 where canonical.
+
+820. Flaky Core Tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-1 auth findings reused
+[ ] Master Architecture auth re-read
+[ ] actual providers identified
+[ ] no provider invented
+[ ] no auth redesign without evidence
+
+CANONICAL AUTH
+[ ] one AuthProvider/session architecture
+[ ] one API client
+[ ] one refresh flow
+[ ] one logout flow
+[ ] resource auth unchanged
+[ ] RLS unchanged
+
+ACCESS TOKEN
+[ ] memory-only
+[ ] no localStorage
+[ ] no sessionStorage
+[ ] no Preferences
+[ ] no Filesystem
+[ ] cleared on logout
+
+REFRESH SESSION
+[ ] canonical mechanism
+[ ] rotation
+[ ] replay detection
+[ ] expiration
+[ ] revocation
+[ ] logout invalidation
+[ ] Native compatibility verified
+
+COOKIES
+[ ] domain
+[ ] path
+[ ] Secure
+[ ] SameSite
+[ ] credentials
+[ ] iOS behavior
+[ ] Android behavior
+[ ] no security relaxation
+
+CSRF
+[ ] canonical flow
+[ ] valid mutation
+[ ] missing token blocked
+[ ] invalid token blocked
+[ ] Native path valid
+[ ] no `isNative` bypass
+
+CORS
+[ ] Web allowed
+[ ] iOS Native actual
+[ ] Android Native actual
+[ ] local dev
+[ ] hostile origin blocked
+[ ] wildcard credentials 0
+
+BOOTSTRAP
+[ ] neutral loading
+[ ] no session
+[ ] valid session
+[ ] expired session
+[ ] revoked session
+[ ] network failure
+[ ] concurrent callers
+[ ] no unauthorized flash
+
+COLD START
+[ ] session restore
+[ ] tenant/persona validation
+[ ] no stale cache
+[ ] deep link ordering
+[ ] callback ordering
+
+RESUME
+[ ] session validation policy
+[ ] short background
+[ ] long background
+[ ] expired access token
+[ ] refresh invalid
+[ ] offline
+[ ] no mutation replay
+
+EMAIL/PASSWORD
+[ ] actual / N/A
+[ ] same backend endpoint
+[ ] same rate limits
+[ ] errors localized
+[ ] no native token storage shortcut
+
+OAUTH INVENTORY
+[ ] actual providers only
+[ ] initiation routes
+[ ] callbacks
+[ ] PKCE
+[ ] state
+[ ] nonce
+[ ] account linking
+[ ] return route
+
+SYSTEM BROWSER
+[ ] actual / N/A
+[ ] trusted launch
+[ ] safe cancellation
+[ ] safe resume
+[ ] no token in launch URL
+[ ] no arbitrary URL
+
+GOOGLE
+[ ] actual / N/A
+[ ] provider config remains server-owned
+[ ] PKCE/state
+[ ] native callback
+[ ] Web regression
+[ ] account linking
+
+APPLE
+[ ] actual / N/A
+[ ] PKCE/state/nonce as actual
+[ ] native callback
+[ ] identity linking
+[ ] private relay semantics preserved
+[ ] Web regression
+
+OAUTH STATE
+[ ] unpredictable
+[ ] transaction-bound
+[ ] expires
+[ ] one-time
+[ ] provider-bound
+[ ] replay blocked
+
+PKCE
+[ ] verifier
+[ ] challenge
+[ ] transaction-bound
+[ ] one-time
+[ ] not logged
+
+NONCE
+[ ] actual / N/A
+[ ] transaction-bound
+[ ] verified
+[ ] not logged
+
+CALLBACK
+[ ] strict parsing
+[ ] cold start
+[ ] warm app
+[ ] duplicate event
+[ ] expired transaction
+[ ] wrong provider
+[ ] missing code
+[ ] provider error
+[ ] malformed URL
+[ ] one completion only
+[ ] sensitive URL cleaned
+
+CUSTOM SCHEME
+[ ] actual / N/A
+[ ] canonical
+[ ] iOS registration
+[ ] Android intent
+[ ] no broad catch-all
+[ ] no secret in scheme
+
+UNIVERSAL LINKS
+[ ] source-backed decision
+[ ] app-side config actual / N/A
+[ ] external domain verification honestly deferred if unavailable
+
+APP LINKS
+[ ] source-backed decision
+[ ] app-side config actual / N/A
+[ ] assetlinks verification honestly deferred if unavailable
+
+DEEP LINKS
+[ ] untrusted input
+[ ] strict scheme
+[ ] strict host
+[ ] normalized path
+[ ] malformed encoding
+[ ] unsupported scheme
+[ ] oversized URL
+[ ] route allowlist
+[ ] normal guards
+[ ] resource auth
+[ ] RLS
+
+RETURN TO
+[ ] internal only
+[ ] normalized
+[ ] authorized after login
+[ ] external absolute blocked
+[ ] protocol-relative blocked
+[ ] javascript blocked
+[ ] data blocked
+[ ] encoded attacks blocked
+
+TENANT
+[ ] no tenant escalation from URL
+[ ] membership checked
+[ ] cross-Tenant resource blocked
+[ ] stale Tenant data cleared
+
+PERSONA
+[ ] no role/persona from URL
+[ ] current persona validated
+[ ] Admin→Student cache safe
+[ ] no capability union
+
+ACADEMIC YEAR
+[ ] link context canonical
+[ ] historical links safe
+[ ] no current-year assumption
+
+AUTH RETRY
+[ ] GET safe retry after refresh
+[ ] mutation replay audited
+[ ] non-idempotent auto replay 0
+[ ] 403 no refresh
+[ ] 429 no refresh
+[ ] no loop
+
+SINGLE FLIGHT
+[ ] concurrent 401
+[ ] one refresh
+[ ] one failure transition
+[ ] no refresh storm
+
+LOGOUT
+[ ] backend session invalidated
+[ ] memory token cleared
+[ ] protected cache cleared
+[ ] tenant/persona safe
+[ ] pending protected route cleared/revalidated
+[ ] polling/listeners safe
+[ ] browser Back protected
+
+USER A→B
+[ ] Dashboard
+[ ] Reports
+[ ] Grade
+[ ] Attendance
+[ ] Support
+[ ] Notifications
+[ ] breadcrumb
+[ ] title
+[ ] toast
+[ ] A data 0
+
+TENANT A→B
+[ ] queries
+[ ] nav
+[ ] route
+[ ] Reports
+[ ] Gradebook
+[ ] Support
+[ ] late response
+[ ] A leak 0
+
+PERSONA
+[ ] actual / N/A
+[ ] broad data not reused
+[ ] route safe
+[ ] nav safe
+[ ] late response ignored
+
+CACHE
+[ ] identity-scoped
+[ ] tenant-scoped
+[ ] persona-scoped
+[ ] Academic Year where required
+[ ] Offering where required
+[ ] raw token not in keys
+[ ] logout isolation
+
+STORAGE
+[ ] localStorage auth secret 0
+[ ] sessionStorage auth secret 0
+[ ] IndexedDB auth secret 0
+[ ] Preferences auth secret 0
+[ ] Filesystem auth secret 0
+[ ] URL auth secret 0
+
+LOGS
+[ ] access token 0
+[ ] refresh token 0
+[ ] OAuth code 0
+[ ] state 0
+[ ] PKCE verifier 0
+[ ] nonce 0
+[ ] cookie 0
+[ ] sensitive callback URL 0
+
+ERROR UX
+[ ] English
+[ ] Arabic
+[ ] RTL
+[ ] provider error normalized
+[ ] native plugin error normalized
+[ ] no raw NSError/Java exception
+[ ] no stuck loading
+
+ACCESSIBILITY
+[ ] provider buttons named
+[ ] pending states
+[ ] callback error focus
+[ ] no focus trap after browser return
+[ ] Prompt-10 semantics preserved
+
+PROMPT-2 SHELL
+[ ] startup
+[ ] splash
+[ ] safe area
+[ ] keyboard
+[ ] no auth-loading splash deadlock
+
+WEB AUTH
+[ ] email/password
+[ ] OAuth actual
+[ ] refresh
+[ ] logout
+[ ] multi-tab
+[ ] CSRF
+[ ] no regression
+
+PWA
+[ ] auth actual / N/A
+[ ] no private API service-worker cache
+[ ] no native-only auth assumptions
+
+AUTHORIZATION
+[ ] Student own
+[ ] Student peer blocked
+[ ] Teacher managed Offering
+[ ] cross-Offering blocked
+[ ] Tenant Admin own Tenant
+[ ] cross-Tenant blocked
+[ ] Platform Admin academic blocked unless explicit
+
+RLS
+[ ] same DB path
+[ ] no native bypass
+[ ] tenant context
+[ ] transaction-local
+[ ] representative tests PASS
+
+IOS
+[ ] callback scheme actual / N/A
+[ ] Info.plist
+[ ] associated domains actual / deferred / N/A
+[ ] no secret
+[ ] compile actual status
+
+ANDROID
+[ ] intent filter actual / N/A
+[ ] exported correct
+[ ] scheme/host/path
+[ ] App Link actual / deferred / N/A
+[ ] no secret
+[ ] compile actual status
+
+PLUGINS
+[ ] App actual / N/A
+[ ] Browser actual / N/A
+[ ] Cookies only if proven required
+[ ] no Auth mega-framework added
+[ ] Capacitor major compatible
+[ ] no permission creep
+
+API
+[ ] auth contracts preserved
+[ ] callback contract actual
+[ ] OpenAPI updated only if changed
+[ ] no Native trust endpoint
+
+DB
+[ ] migration 0 expected
+[ ] no Native auth duplicate tables
+[ ] no device-token table
+[ ] db:check
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] minimal
+[ ] official Capacitor plugins only where proven
+[ ] no Firebase/Auth0/Clerk/etc.
+[ ] no unrelated upgrade
+[ ] pnpm only
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS
+[ ] Android actual status
+[ ] iOS actual status
+
+CAPACITOR
+[ ] sync if native config/plugin changed
+[ ] no unrelated native churn
+
+PHASE-10
+[ ] localization
+[ ] RTL
+[ ] IA
+[ ] UX states
+[ ] responsive
+[ ] accessibility
+[ ] cache isolation
+
+PHASE-9
+[ ] Report auth
+[ ] Export/download privacy
+[ ] Student privacy
+[ ] Platform Admin boundary
+
+REPEATABILITY
+[ ] Bootstrap PASS x2
+[ ] Valid Cold Start PASS x2
+[ ] Expired Cold Start PASS x2
+[ ] Single Flight PASS x2
+[ ] Refresh Failure PASS x2
+[ ] 403 No Logout PASS x2
+[ ] 429 No Refresh PASS x2
+[ ] Mutation No Replay PASS x2
+[ ] OAuth State PASS x2 / N/A
+[ ] PKCE PASS x2 / N/A
+[ ] Callback Replay PASS x2 / N/A
+[ ] Cold Callback PASS x2 / N/A
+[ ] Warm Callback PASS x2 / N/A
+[ ] Duplicate Callback PASS x2 / N/A
+[ ] Open Redirect BLOCKED x2
+[ ] Unauthorized Deep Link BLOCKED x2
+[ ] User A→B PASS x2
+[ ] Tenant A→B PASS x2
+[ ] Persona PASS x2 / N/A
+[ ] Logout PASS x2
+[ ] Web Auth PASS x2
+[ ] Prompt-2 Startup PASS x2
+[ ] Local Verify PASS x2 / actual
+[ ] Flaky Core Tests 0
+
+EXTERNAL
+[ ] production OAuth console setup NOT REQUIRED NOW
+[ ] hosted AASA NOT REQUIRED NOW
+[ ] hosted assetlinks NOT REQUIRED NOW
+[ ] production cloud NONE
+[ ] production signing NONE
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+AUTH:
+
+
+                 WEB / PWA
+                     │
+                     │
+NATIVE WEBVIEW ──────┼───── SAME AUTH CLIENT
+                     │
+                     ▼
+              FASTIFY AUTH API
+                     │
+        ┌────────────┴────────────┐
+        ▼                         ▼
+  ACCESS TOKEN               REFRESH SESSION
+  MEMORY ONLY                CANONICAL SECURE
+        │                         │
+        └────────────┬────────────┘
+                     ▼
+             RESOURCE AUTH
+                     │
+                     ▼
+                    RLS
+
+
+No Native-specific authorization source.
+
+
+================================================================
+NATIVE COLD START TARGET
+================================================================
+
+APP LAUNCH
+   │
+   ▼
+NATIVE / PLATFORM INITIALIZATION
+   │
+   ▼
+AUTH BOOTSTRAP
+   │
+   ├── VALID SESSION
+   │      │
+   │      ▼
+   │   IDENTITY
+   │      │
+   │      ▼
+   │   TENANT / PERSONA
+   │
+   └── NO VALID SESSION
+          │
+          ▼
+        LOGIN
+
+Then:
+
+PENDING DEEP LINK
+   │
+   ▼
+NORMAL ROUTE AUTHORIZATION
+
+
+================================================================
+OAUTH TARGET
+================================================================
+
+APP
+ │
+ ▼
+START OAUTH TRANSACTION
+ │
+ ├── STATE
+ ├── PKCE
+ ├── NONCE if applicable
+ └── SAFE RETURN ROUTE
+ │
+ ▼
+SYSTEM BROWSER
+ │
+ ▼
+PROVIDER
+ │
+ ▼
+CANONICAL CALLBACK / BACKEND EXCHANGE
+ │
+ ▼
+APP CALLBACK LINK
+ │
+ ▼
+VERIFY TRANSACTION
+ │
+ ▼
+CANONICAL SESSION
+ │
+ ▼
+NORMAL AUTH BOOTSTRAP
+
+
+Never:
+
+callback URL
+→ trust user
+→ set role.
+
+
+================================================================
+DEEP LINK TARGET
+================================================================
+
+UNTRUSTED URL
+    │
+    ▼
+STRICT PARSER
+    │
+    ▼
+SUPPORTED INTERNAL ROUTE?
+    │
+    ├── NO → reject/safe fallback
+    │
+    └── YES
+          │
+          ▼
+       AUTH READY?
+          │
+     ┌────┴────┐
+     ▼         ▼
+    NO        YES
+     │         │
+     ▼         ▼
+ LOGIN    NORMAL ROUTE GUARDS
+     │         │
+     ▼         ▼
+ RECHECK   API RESOURCE AUTH
+     │         │
+     └────┬────┘
+          ▼
+         RLS
+
+
+================================================================
+REFRESH TARGET
+================================================================
+
+MULTIPLE SAFE REQUESTS
+        │
+        ▼
+       401
+        │
+        ▼
+ONE SINGLE-FLIGHT REFRESH
+        │
+    ┌───┴────┐
+    ▼        ▼
+ SUCCESS    FAIL
+    │        │
+    ▼        ▼
+SAFE READ   ONE SESSION-
+CONTINUATION EXPIRY FLOW
+
+
+Stateful mutation replay is not automatic unless proven idempotent.
+
+
+================================================================
+LOGOUT TARGET
+================================================================
+
+LOGOUT
+  │
+  ├── SERVER SESSION INVALIDATE
+  ├── CLEAR MEMORY TOKEN
+  ├── CLEAR IDENTITY-SCOPED CACHE
+  ├── CLEAR/REVALIDATE TENANT + PERSONA CONTEXT
+  ├── STOP PROTECTED LISTENERS/POLLING
+  └── SIGNED-OUT ROUTE
+
+
+Then User B cannot see User A state.
+
+
+================================================================
+APP RESUME TARGET
+================================================================
+
+APP RESUME
+    │
+    ▼
+SESSION STALENESS CHECK
+    │
+    ├── VALID → safe read reconciliation if needed
+    │
+    └── REFRESH NEEDED
+             │
+             ▼
+         SINGLE-FLIGHT REFRESH
+
+
+Never:
+
+APP RESUME
+→ REPLAY LAST POST/PATCH/DELETE
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone Native Auth report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- OAuth providers
+- callback scheme
+- cookie attributes
+- CSRF design
+- Native origin
+- plugin usage
+- test counts
+- build results
+- external provider verification
+- PASS values
+
+If required Native Auth blockers remain:
+
+PHASE 11 — PROMPT 3: NOT COMPLETE
+
+and list exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 11 — PROMPT 3: COMPLETE
+or
+PHASE 11 — PROMPT 3: NOT COMPLETE
+
+
+Native Auth + Session + Callbacks:
+<PASS / NOT COMPLETE>
+
+
+Prompt-1 Auth Findings:
+<actual>
+
+Master Architecture Auth Reconciliation:
+<PASS / FAIL>
+
+
+Canonical Auth:
+PASS
+
+Auth Providers:
+<actual>
+
+Second Native Auth System:
+NONE
+
+
+Access Token:
+<actual>
+
+Persistent Access Token:
+NONE
+
+localStorage Access Token:
+NO
+
+Preferences Access Token:
+NO
+
+
+Refresh Session:
+<PASS / FAIL>
+
+Mechanism:
+<actual>
+
+Rotation:
+<actual>
+
+Replay Detection:
+<actual>
+
+Native Compatibility:
+<actual>
+
+
+Native Cookie Compatibility:
+<WORKS AS-IS / CONFIG FIX / ADAPTER REQUIRED / FAIL>
+
+iOS:
+<actual>
+
+Android:
+<actual>
+
+Domain:
+<actual>
+
+SameSite:
+<actual>
+
+Secure:
+<actual>
+
+Credentials:
+<actual>
+
+Raw Refresh Token Exposed To JS:
+NO
+
+
+CSRF:
+<PASS / FAIL>
+
+Mechanism:
+<actual>
+
+Native Compatibility:
+<actual>
+
+Native Bypass:
+NO
+
+
+CORS:
+<PASS / NOT AFFECTED / FAIL>
+
+Web Origins:
+<actual>
+
+Native iOS Origin:
+<actual>
+
+Native Android Origin:
+<actual>
+
+Wildcard Credentialed CORS:
+NO
+
+Hostile Origin:
+BLOCKED
+
+
+Auth Bootstrap:
+<PASS / FAIL>
+
+No Session:
+<PASS / FAIL>
+
+Valid Session:
+<PASS / FAIL>
+
+Expired Session:
+<PASS / FAIL>
+
+Revoked Session:
+<PASS / FAIL>
+
+Network Failure:
+<actual>
+
+Concurrent Bootstrap:
+<PASS / FAIL>
+
+
+Cold Start Session Restoration:
+<PASS / FAIL>
+
+Resume Session Restoration:
+<PASS / FAIL>
+
+Unauthorized Shell Flash:
+<0 / actual>
+
+
+Refresh Single Flight:
+<PASS / FAIL>
+
+Concurrent 401 Scenario:
+<actual>
+
+Refresh Calls:
+<actual>
+
+Refresh Loop:
+<0 / actual>
+
+
+403:
+<PASS / FAIL>
+
+Logs Out:
+NO
+
+Triggers Refresh:
+NO
+
+
+429:
+<PASS / FAIL>
+
+Triggers Refresh:
+NO
+
+Retry Storm:
+<0 / actual>
+
+
+Mutation Replay Safety:
+<PASS / FAIL>
+
+Non-Idempotent Automatic Replay:
+<0 / actual>
+
+Affected Mutations Audited:
+<actual>
+
+Canonical Refetch Strategy:
+<actual>
+
+
+Email / Password:
+<PASS / N/A / FAIL>
+
+Rate Limit:
+<PASS / N/A>
+
+Native-Specific Endpoint:
+NONE
+
+
+OAuth:
+<PASS / N/A / FAIL>
+
+Providers:
+<actual>
+
+Native Launch Method:
+<actual>
+
+System Browser:
+<actual / N/A>
+
+Web OAuth Preserved:
+<PASS / N/A / FAIL>
+
+
+Google:
+<PASS / N/A / FAIL>
+
+Flow:
+<actual>
+
+Native Callback:
+<actual / N/A>
+
+Account Linking:
+<actual>
+
+
+Apple:
+<PASS / N/A / FAIL>
+
+Flow:
+<actual>
+
+PKCE:
+<actual / N/A>
+
+Nonce:
+<actual / N/A>
+
+Native Callback:
+<actual / N/A>
+
+Identity Linking:
+<actual>
+
+
+Other Providers:
+<actual / NONE>
+
+
+OAuth State:
+<PASS / N/A / FAIL>
+
+One-Time:
+<YES / N/A>
+
+Expiry:
+<actual / N/A>
+
+Cross-Provider Confusion:
+<BLOCKED / N/A>
+
+
+PKCE:
+<PASS / N/A / FAIL>
+
+Verifier Persisted Insecurely:
+NO
+
+Replay:
+<BLOCKED / N/A>
+
+
+Nonce:
+<PASS / N/A / FAIL>
+
+
+Callback:
+<PASS / N/A / FAIL>
+
+Cold Start:
+<PASS / N/A / FAIL>
+
+Warm App:
+<PASS / N/A / FAIL>
+
+Duplicate Callback:
+<SAFE / N/A / FAIL>
+
+Expired Transaction:
+<BLOCKED / N/A>
+
+Wrong Provider:
+<BLOCKED / N/A>
+
+Malformed Callback:
+<SAFE / N/A>
+
+
+Custom URL Scheme:
+<actual / N/A>
+
+iOS Registration:
+<PASS / N/A / FAIL>
+
+Android Intent Filter:
+<PASS / N/A / FAIL>
+
+
+Universal Links:
+<PASS APP-SIDE / DEFERRED-EXTERNAL / N/A / FAIL>
+
+External Verification:
+<actual / N/A>
+
+
+Android App Links:
+<PASS APP-SIDE / DEFERRED-EXTERNAL / N/A / FAIL>
+
+External Verification:
+<actual / N/A>
+
+
+ReturnTo:
+PASS
+
+External Redirect:
+BLOCKED
+
+Protocol-Relative Redirect:
+BLOCKED
+
+javascript/data:
+BLOCKED
+
+Valid Internal Route:
+PASS
+
+
+Deep Links:
+<PASS / FAIL>
+
+Strict Parser:
+<PASS / FAIL>
+
+Cold Start:
+<PASS / FAIL>
+
+Warm App:
+<PASS / FAIL>
+
+Unauthenticated Route:
+<PASS / FAIL>
+
+Authorization Recheck:
+<PASS / FAIL>
+
+Tenant Escalation Via URL:
+BLOCKED
+
+Persona/Role Escalation Via URL:
+BLOCKED
+
+Cross-Tenant Resource:
+BLOCKED
+
+
+Logout:
+<PASS / FAIL>
+
+Backend Session Invalidated:
+<actual>
+
+Memory Token Cleared:
+YES
+
+Protected Cache Cleared:
+<PASS / FAIL>
+
+Pending Protected Route:
+<actual>
+
+Protected Polling/Listeners:
+<actual>
+
+
+User A → User B:
+<PASS / FAIL>
+
+A Data Visible To B:
+0
+
+A Breadcrumb/Title:
+0
+
+A Toast:
+0
+
+
+Tenant Isolation:
+<PASS / N/A / FAIL>
+
+Stale Cross-Tenant Data:
+0
+
+
+Persona Isolation:
+<PASS / N/A / FAIL>
+
+Admin Data Visible In Student Persona:
+0
+
+
+Cache Isolation:
+<PASS / FAIL>
+
+Identity:
+<PASS / FAIL>
+
+Tenant:
+<PASS / N/A / FAIL>
+
+Persona:
+<PASS / N/A / FAIL>
+
+Academic Year:
+<PASS / FAIL>
+
+Offering:
+<PASS / N/A / FAIL>
+
+
+Auth Secret Storage Audit:
+PASS
+
+localStorage:
+0 secrets
+
+sessionStorage:
+0 secrets
+
+IndexedDB:
+<actual>
+
+Preferences:
+0 auth secrets
+
+Filesystem:
+0 auth secrets
+
+URLs:
+0 auth secrets
+
+
+Sensitive Auth Logs:
+0
+
+OAuth Codes Logged:
+0
+
+OAuth State Logged:
+0
+
+PKCE Verifier Logged:
+0
+
+Nonce Logged:
+0
+
+Tokens Logged:
+0
+
+
+Native Plugins Used For Prompt 3:
+<actual / NONE>
+
+New Plugins:
+<actual / NONE>
+
+Cookie Plugin:
+<actual / N/A>
+
+App Plugin:
+<actual / N/A>
+
+Browser Plugin:
+<actual / N/A>
+
+Unrelated Plugins:
+NONE
+
+
+iOS Auth Config:
+<PASS / N/A / FAIL>
+
+URL Scheme:
+<actual / N/A>
+
+Associated Domains:
+<actual / N/A>
+
+New Secrets:
+NONE
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Android Auth Config:
+<PASS / N/A / FAIL>
+
+Intent Filter:
+<actual / N/A>
+
+App Links:
+<actual / N/A>
+
+Exported:
+<actual / N/A>
+
+New Secrets:
+NONE
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Capacitor Sync:
+<PASS / N/A / FAIL>
+
+Unexpected Native Churn:
+<0 / actual>
+
+
+Web Auth Regression:
+<PASS / FAIL>
+
+Login:
+<PASS / FAIL>
+
+Refresh:
+<PASS / FAIL>
+
+Logout:
+<PASS / FAIL>
+
+OAuth:
+<PASS / N/A / FAIL>
+
+CSRF:
+<PASS / FAIL>
+
+Multi-Tab:
+<PASS / N/A / FAIL>
+
+
+Prompt-2 Native Shell Regression:
+<PASS / FAIL>
+
+Splash/Auth Deadlock:
+<0 / actual>
+
+Safe Area:
+<PASS / FAIL>
+
+Startup:
+<PASS / FAIL>
+
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Localization:
+<PASS / FAIL>
+
+RTL:
+<PASS / FAIL>
+
+IA:
+<PASS / FAIL>
+
+UX States:
+<PASS / FAIL>
+
+Responsive:
+<PASS / FAIL>
+
+Accessibility:
+<PASS / FAIL>
+
+
+Phase-9 Representative Regression:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / N/A / FAIL>
+
+Student Privacy:
+<PASS / FAIL>
+
+Platform Admin Boundary:
+<PASS / FAIL>
+
+
+Authorization Regression:
+<PASS / FAIL>
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+RLS Representative Regression:
+<PASS / FAIL>
+
+
+API Changes:
+<actual / NONE>
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+
+Migration Required:
+<YES / NO>
+
+New Migration:
+<actual / NONE>
+
+Native Auth Tables:
+<NONE / actual>
+
+Device Token Tables:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+New Capacitor Plugins:
+<actual / NONE>
+
+Auth Framework Added:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Native Bootstrap:
+<PASS x2 / FAIL>
+
+Valid Cold Start:
+<PASS x2 / FAIL>
+
+Expired Cold Start:
+<PASS x2 / FAIL>
+
+Concurrent 401:
+<PASS x2 / FAIL>
+
+Refresh Failure:
+<PASS x2 / FAIL>
+
+403 No Logout:
+<PASS x2 / FAIL>
+
+429 No Refresh:
+<PASS x2 / FAIL>
+
+Mutation No Replay:
+<PASS x2 / FAIL>
+
+OAuth State:
+<PASS x2 / N/A / FAIL>
+
+PKCE:
+<PASS x2 / N/A / FAIL>
+
+Callback Replay:
+<PASS x2 / N/A / FAIL>
+
+Cold Callback:
+<PASS x2 / N/A / FAIL>
+
+Warm Callback:
+<PASS x2 / N/A / FAIL>
+
+Duplicate Callback:
+<PASS x2 / N/A / FAIL>
+
+Open Redirect:
+<BLOCKED x2 / FAIL>
+
+Unauthorized Deep Link:
+<BLOCKED x2 / FAIL>
+
+User A→B:
+<PASS x2 / FAIL>
+
+Tenant A→B:
+<PASS x2 / N/A / FAIL>
+
+Persona:
+<PASS x2 / N/A / FAIL>
+
+Logout:
+<PASS x2 / FAIL>
+
+Web Auth:
+<PASS x2 / FAIL>
+
+Prompt-2 Startup:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / N/A / FAIL>
+
+Flaky Core Tests:
+<actual>
+
+
+External Provider Configuration Still Required Later:
+<actual / NONE>
+
+Manual Real-Provider / Device Checks Not Performed:
+<actual / NONE>
+
+Known Environment-Only Limitations:
+<actual / NONE>
+
+
+Known Native Auth Security Blockers:
+<0 OR exact>
+
+Known Cookie/Session Blockers:
+<0 OR exact>
+
+Known OAuth Blockers:
+<0 OR exact>
+
+Known Deep-Link Blockers:
+<0 OR exact>
+
+Known Cache/Identity Isolation Blockers:
+<0 OR exact>
+
+Known Web Auth Regressions:
+<0 OR exact>
+
+Known Prompt-2 Regressions:
+<0 OR exact>
+
+Known Phase-10 Regressions:
+<0 OR exact>
+
+
+Cloud:
+NONE
+
+Production OAuth Console Setup:
+NONE
+
+Production Signing:
+NONE
+
+App Store Setup:
+NONE
+
+Google Play Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-11 Prompt-3 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-3 gates pass:
+
+READY FOR PHASE 11 PROMPT 4
+
+Otherwise:
+
+NOT READY FOR PHASE 11 PROMPT 4
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 11 — PROMPT 4/~10
+
+IOS / ANDROID NATIVE NAVIGATION
++
+SYSTEM / HARDWARE BACK
++
+APP HISTORY
++
+DRAWER / DIALOG / SHEET BACK PRIORITY
++
+ANDROID BACK BUTTON
++
+ROOT EXIT POLICY
++
+IOS NAVIGATION EXPECTATIONS
++
+EXTERNAL LINKS
++
+SYSTEM BROWSER
++
+SAFE URL OPENING
++
+UNIVERSAL LINKS
++
+ANDROID APP LINKS
++
+RESOURCE DEEP LINKS
++
+ROUTE RESTORATION
++
+NOTIFICATION-LINK ROUTING FOUNDATION
++
+MAILTO / TEL / EXTERNAL SCHEMES WHERE SOURCE-BACKED
++
+NO JAVASCRIPT / DATA / UNSAFE SCHEMES
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+FOCUS RESTORATION
++
+WEB/PWA REGRESSION
++
+NO DOMAIN CHANGES
++
+NO CLOUD
+
+
+Prompt 4 will build on the secure auth/deep-link foundation from Prompt 3 and finish general native navigation, system back behavior, and safe external-link handling.
+
+Do not begin Phase 11 Prompt 4 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

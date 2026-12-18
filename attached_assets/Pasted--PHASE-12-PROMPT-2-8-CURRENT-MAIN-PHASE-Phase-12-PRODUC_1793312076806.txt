@@ -1,0 +1,5916 @@
+ننتقل الآن مباشرة إلى:
+
+PHASE 12 — PROMPT 2/~8
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+COMPLETED:
+Prompt 1/~8 — Production Infrastructure Inventory + Master Architecture Reconciliation + Local→Production Gap Analysis + Environment/Secrets/Topology Baseline
+
+CURRENT:
+Prompt 2/~8 — PRODUCTION DATABASE + SUPABASE POSTGRESQL + MIGRATION SAFETY + POOLING + SSL + RLS + BACKUP / RESTORE + DATA-INTEGRITY
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+6 Prompts داخل Phase 12.
+
+المتبقي:
+
+Prompt 3/~8
+PRODUCTION STORAGE
++
+PRIVATE SUPABASE STORAGE
++
+SIGNED URLS
++
+UPLOAD / DOWNLOAD
++
+RETENTION
++
+MIME
++
+CORS
++
+SECURITY
+
+Prompt 4/~8
+PRODUCTION AUTH
++
+SUPABASE AUTH PROVIDER
++
+GOOGLE / APPLE / EMAIL
++
+JWT VALIDATION
++
+AUTH SUBJECT ↔ APP USER
++
+COOKIE / CSRF
++
+NATIVE CALLBACKS
+
+Prompt 5/~8
+PRODUCTION REALTIME
++
+NOTIFICATIONS
++
+PUSH ONLY IF SOURCE-BACKED
++
+DELIVERY INFRASTRUCTURE
++
+SEMANTIC INVALIDATION
+
+Prompt 6/~8
+PRODUCTION DEPLOYMENT
++
+WEB
++
+API
++
+DOMAINS
++
+TLS
++
+CORS
++
+CSP
++
+SECRETS
++
+HEALTH CHECKS
++
+OBSERVABILITY
+
+Prompt 7/~8
+PRODUCTION SECURITY
++
+OPERATIONS
++
+BACKUPS
++
+ROLLBACK
++
+LOAD
++
+PERFORMANCE
++
+COST
++
+FAILURE MODES
+
+Prompt 8/~8
+FINAL PHASE-12 INTEGRATED CLOSURE
+
+
+IMPORTANT:
+
+Continue only if Phase 12 Prompt 1 returned:
+
+READY FOR PHASE 12 PROMPT 2
+
+If Prompt 1 returned:
+
+NOT READY FOR PHASE 12 PROMPT 2
+
+then stop and fix those blockers first.
+
+This Prompt is focused ONLY on the Production Database layer.
+
+Do NOT:
+
+- migrate Storage yet,
+- switch Auth provider yet,
+- configure Realtime yet,
+- configure Push yet,
+- deploy Web/API production yet,
+- change production DNS,
+- create production OAuth credentials,
+- add Redis/queues,
+- change domain logic,
+- allow direct browser DB access,
+- move authorization out of Fastify,
+- replace RBAC/resource policy with RLS-only security,
+- use service-role as end-user auth,
+- create a second production schema,
+- invent data migrations not supported by actual repository,
+- destroy local development.
+
+The target remains:
+
+FASTIFY
+→ DRIZZLE
+→ SUPABASE POSTGRESQL
+
+with:
+
+APPLICATION AUTHORIZATION FIRST
++
+TRANSACTION-LOCAL TENANT CONTEXT
++
+RLS DEFENSE-IN-DEPTH
+
+
+أهم قاعدة في هذا البرومبت:
+
+SUPABASE POSTGRESQL
+≠
+SUPABASE DIRECT-BROWSER DATABASE ACCESS
+
+
+يعني:
+
+Browser / Native
+→ Fastify
+→ Drizzle
+→ PostgreSQL
+
+وليس:
+
+Browser
+→ Supabase DB directly
+→ bypass Fastify
+
+
+وأيضًا:
+
+RLS
+≠
+AUTHORIZATION REPLACEMENT
+
+
+الـRLS هنا:
+
+DEFENSE-IN-DEPTH
+
+وليس:
+الطبقة الوحيدة التي تقرر صلاحيات الطالب أو المدرس أو الأدمن.
+
+
+وكذلك:
+
+POOLING
+يجب ألا يخرب:
+
+transaction-local tenant context.
+
+إذا عندنا:
+
+SET LOCAL / transaction-local config
+
+فأي connection strategy نستخدمها في production يجب أن تحافظ على هذا السلوك بشكل صحيح.
+
+ولا يجوز أبدًا أن يتسرب tenant context من request إلى request آخر.
+
+
+وأيضًا:
+
+MIGRATION CONNECTION
+≠
+RUNTIME APPLICATION CONNECTION
+
+
+إذا احتجنا direct connection للمigrations:
+
+هذا لا يعني أن Runtime app يستخدم نفس privileged connection.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 2 OF APPROXIMATELY 8
+
+PRODUCTION DATABASE
++
+SUPABASE POSTGRESQL
++
+MASTER ARCHITECTURE DATABASE RECONCILIATION
++
+PROMPT-1 DATABASE TARGET REUSE
++
+LOCAL POSTGRESQL → PRODUCTION POSTGRESQL
++
+DRIZZLE
++
+DATABASE CONNECTION ARCHITECTURE
++
+DIRECT CONNECTION
++
+POOLER
++
+RUNTIME CONNECTION
++
+MIGRATION CONNECTION
++
+SSL
++
+TLS CERTIFICATE VALIDATION
++
+TRANSACTION-LOCAL TENANT CONTEXT
++
+RLS
++
+APP AUTHORIZATION FIRST
++
+NO DIRECT BROWSER DATABASE ACCESS
++
+NO SERVICE-ROLE END-USER AUTH
++
+DATABASE ROLES
++
+RUNTIME DB PRIVILEGES
++
+MIGRATION PRIVILEGES
++
+CONNECTION LIMITS
++
+POOL SIZING
++
+IDLE TIMEOUT
++
+STATEMENT TIMEOUT
++
+TRANSACTION TIMEOUT
++
+QUERY TIMEOUTS
++
+MIGRATION SAFETY
++
+EXPAND / CONTRACT
++
+FRESH DATABASE BOOTSTRAP
++
+EXISTING-DATA MIGRATION ONLY IF ACTUAL
++
+SEEDS
++
+PLATFORM ADMIN BOOTSTRAP
++
+NO DEFAULT PASSWORD
++
+ENUMS
++
+EXTENSIONS
++
+FUNCTIONS
++
+TRIGGERS
++
+INDEXES
++
+CONSTRAINTS
++
+FOREIGN KEYS
++
+RLS POLICIES
++
+SEARCH_PATH
++
+TRANSACTION ISOLATION
++
+CONCURRENT REQUEST CONTEXT
++
+CROSS-TENANT SAFETY
++
+STUDENT PEER SAFETY
++
+TEACHER OFFERING SCOPE
++
+TENANT ADMIN BOUNDARY
++
+PLATFORM ADMIN OPERATIONAL-PLANE BOUNDARY
++
+ACADEMIC YEAR HISTORY
++
+REPORTS / EXPORTS
++
+GRADES
++
+ATTENDANCE
++
+ASSIGNMENTS
++
+ASSESSMENTS
++
+QUESTION BANK
++
+NOTIFICATIONS
++
+SUPPORT
++
+FILES METADATA
++
+AUDIT
++
+BACKUP
++
+RESTORE
++
+PITR ONLY IF SOURCE-BACKED
++
+MIGRATION ROLLBACK / FORWARD-FIX
++
+ZERO DATA LOSS
++
+LOCAL DEVELOPMENT PRESERVED
++
+TEST DATABASE PRESERVED
++
+NO CLOUD PROVIDER SECRET IN CLIENT
++
+NO PRODUCTION AUTH SWITCH
++
+NO STORAGE SWITCH
++
+NO REALTIME SWITCH
++
+NO PUSH SWITCH
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+PHASE 12:
+Prompt 1 — COMPLETE
+
+CURRENT:
+Prompt 2 — PRODUCTION DATABASE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+2 of approximately 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+1 / ~8
+
+PHASE 12 REMAINING AFTER SUCCESS:
+~6 / ~8
+
+Do not begin Prompt 3 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Implement and verify the production PostgreSQL database architecture using the source-backed Supabase PostgreSQL target while preserving the entire local-first application security and domain model.
+
+By the end of this Prompt:
+
+1. production database target must be concretely wired in config architecture.
+2. local PostgreSQL must remain fully supported.
+3. test PostgreSQL must remain isolated.
+4. production DB config must fail closed if missing.
+5. direct connection vs pooler responsibilities must be explicit.
+6. migrations must use the correct connection path.
+7. runtime app must use least-privileged connection path.
+8. SSL/TLS must be production-safe.
+9. certificate verification must not be globally disabled.
+10. transaction-local tenant context must remain correct under pooling.
+11. tenant context must not bleed across requests.
+12. Student peer data must remain blocked.
+13. Teacher cross-Offering access must remain blocked.
+14. Tenant Admin cross-Tenant access must remain blocked.
+15. Platform Admin must not gain tenant academic access.
+16. RLS policies must remain intact.
+17. search_path hardening must remain intact.
+18. migration ordering must be safe.
+19. startup migration behavior must be production-safe.
+20. multi-instance migration races must be prevented.
+21. fresh production-like DB bootstrap must pass.
+22. supported upgrade path must pass.
+23. historical Academic Year data must remain correct.
+24. reports/exports must remain semantically correct.
+25. zero/NULL grade semantics must remain intact.
+26. attendance semantics must remain intact.
+27. assessment/release privacy must remain intact.
+28. backup strategy must be explicit.
+29. restore must be actually tested locally where practical.
+30. no real production user data may be copied into test.
+31. no browser/native client gets DB credentials.
+32. no service-role credential is used for end-user DB access.
+33. no destructive migration runs automatically at every app startup unless explicitly source-backed and safe.
+34. local dev must continue without Supabase credentials.
+35. no production Storage/Auth/Realtime work should leak into this Prompt.
+
+
+================================================================
+ABSOLUTE RULE 1 — FASTIFY REMAINS APPLICATION AUTHORITY
+================================================================
+
+No direct browser/native CRUD against production PostgreSQL.
+
+Canonical:
+
+CLIENT
+  │
+  ▼
+FASTIFY
+  │
+  ├── auth
+  ├── RBAC
+  ├── resource authorization
+  ├── domain logic
+  └── transaction-local DB context
+  │
+  ▼
+POSTGRESQL
+
+
+================================================================
+ABSOLUTE RULE 2 — RLS REMAINS DEFENSE-IN-DEPTH
+================================================================
+
+Do not move all authorization into SQL policy.
+
+Application resource policy remains mandatory.
+
+
+================================================================
+ABSOLUTE RULE 3 — NO TENANT CONTEXT LEAK
+================================================================
+
+Transaction-local context MUST be bounded to the current transaction.
+
+Never:
+
+SET tenant context
+→ release pooled connection
+→ next request inherits old Tenant.
+
+
+================================================================
+ABSOLUTE RULE 4 — NO BLIND CONNECTION-POOL CHANGE
+================================================================
+
+Do not choose Supabase pooler mode merely because it exists.
+
+Verify compatibility with:
+
+transactions
+SET LOCAL
+prepared statements if actual
+Drizzle
+migration behavior
+connection limits.
+
+
+================================================================
+ABSOLUTE RULE 5 — MIGRATION CONNECTION != RUNTIME CONNECTION
+================================================================
+
+If migrations need direct DB access:
+
+use dedicated production migration connection/config.
+
+Runtime must not automatically inherit elevated migration privileges.
+
+
+================================================================
+ABSOLUTE RULE 6 — SSL MUST FAIL SECURELY
+================================================================
+
+Do not set:
+
+rejectUnauthorized: false
+
+globally just to make production connect.
+
+
+================================================================
+ABSOLUTE RULE 7 — NO REAL PRODUCTION SECRET IN REPOSITORY
+================================================================
+
+Connection strings remain secret env values.
+
+Never print them.
+
+
+================================================================
+ABSOLUTE RULE 8 — NO PRODUCTION DATA LOSS
+================================================================
+
+Do not execute destructive data migration without:
+
+source-backed need
+backup strategy
+verification
+explicit compatibility path.
+
+
+================================================================
+ABSOLUTE RULE 9 — LOCAL TESTS MUST NOT TOUCH PRODUCTION
+================================================================
+
+No fallback such as:
+
+if TEST_DATABASE_URL missing
+→ use DATABASE_URL
+
+if DATABASE_URL could be production.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO AUTO-SUPERUSER
+================================================================
+
+Production runtime DB role must not be superuser unless provider architecture makes this unavoidable and source explicitly accepts it.
+
+Prefer least privilege.
+
+
+================================================================
+PART A — RELOAD PROMPT-1 DATABASE DECISION
+================================================================
+
+1. Read actual Prompt-1 database inventory.
+
+2. Confirm:
+
+current local DB.
+
+3. production target.
+
+4. current Drizzle setup.
+
+5. pooler/direct findings.
+
+6. RLS transaction-local findings.
+
+7. current env variables.
+
+8. startup migration behavior.
+
+9. backup/restore requirements.
+
+Do not redo unrelated infrastructure work.
+
+
+================================================================
+PART B — RE-READ MASTER ARCHITECTURE DATABASE REQUIREMENTS
+================================================================
+
+Search source for:
+
+10. Supabase PostgreSQL.
+
+11. local PostgreSQL.
+
+12. Drizzle.
+
+13. RLS.
+
+14. tenant context.
+
+15. transaction-local.
+
+16. migration.
+
+17. pooling.
+
+18. SSL.
+
+19. backup.
+
+20. restore.
+
+21. database roles.
+
+22. service role.
+
+23. production.
+
+24. region.
+
+25. Academic Year.
+
+26. historical data.
+
+27. audit.
+
+
+================================================================
+PART C — ACTUAL DATABASE FILE INVENTORY
+================================================================
+
+Inspect:
+
+28. Drizzle schema.
+
+29. drizzle config.
+
+30. migration folder.
+
+31. migration runner.
+
+32. DB client factory.
+
+33. pool config.
+
+34. transaction helpers.
+
+35. tenant-context helpers.
+
+36. RLS helpers.
+
+37. test DB helpers.
+
+38. seed/bootstrap.
+
+39. dev scripts.
+
+40. production scripts.
+
+41. API startup.
+
+42. graceful shutdown.
+
+
+================================================================
+PART D — DATABASE ENV CONTRACT
+================================================================
+
+Determine actual variables needed.
+
+Conceptually may include:
+
+DATABASE_URL
+DATABASE_DIRECT_URL / DIRECT_URL
+
+but use repository naming conventions.
+
+Do not create duplicate aliases without need.
+
+
+================================================================
+PART E — LOCAL DATABASE CONFIG
+================================================================
+
+Ensure local mode supports current local PostgreSQL exactly as before.
+
+No Supabase requirement.
+
+
+================================================================
+PART F — TEST DATABASE CONFIG
+================================================================
+
+Require isolated test DB.
+
+Never reuse production URL by fallback.
+
+
+================================================================
+PART G — PRODUCTION RUNTIME DB CONFIG
+================================================================
+
+Production mode must require explicit valid runtime DB URL.
+
+Missing URL:
+startup/config validation fails clearly.
+
+
+================================================================
+PART H — PRODUCTION MIGRATION DB CONFIG
+================================================================
+
+If migration connection differs:
+require explicit migration/direct URL.
+
+Do not silently use runtime pooler if migration semantics require direct connection.
+
+
+================================================================
+PART I — DATABASE URL LOGGING
+================================================================
+
+No full URL logs.
+
+If diagnostics need:
+provider/host class can be redacted safely.
+
+
+================================================================
+PART J — CONNECTION STRING PARAMETERS
+================================================================
+
+Audit any current:
+
+sslmode
+pool params
+statement cache
+application_name
+
+Do not append provider-specific flags without proof.
+
+
+================================================================
+PART K — SSL ARCHITECTURE
+================================================================
+
+Production Supabase PostgreSQL connections must use TLS according to provider requirements.
+
+Do not disable TLS verification globally.
+
+
+================================================================
+PART L — NODE POSTGRES SSL SETTINGS
+================================================================
+
+Inspect actual DB driver.
+
+Use supported secure configuration.
+
+Avoid custom insecure `ssl: { rejectUnauthorized: false }` unless exact provider certificate chain forces it and Master/source accepts; if such exception truly exists, document and minimize scope.
+
+
+================================================================
+PART M — LOCAL SSL
+================================================================
+
+Local PostgreSQL may be non-TLS.
+
+Production TLS rules must not break local.
+
+
+================================================================
+PART N — TEST SSL
+================================================================
+
+Isolated tests remain local-friendly.
+
+
+================================================================
+PART O — CONNECTION DRIVER
+================================================================
+
+Identify actual driver:
+
+node-postgres
+postgres.js
+other.
+
+Do not switch driver unless current production compatibility requires it and source supports.
+
+
+================================================================
+PART P — DRIZZLE COMPATIBILITY
+================================================================
+
+Verify current Drizzle version with actual driver and production PostgreSQL.
+
+No broad upgrade unless needed.
+
+
+================================================================
+PART Q — CONNECTION POOLING STRATEGY
+================================================================
+
+Determine runtime connection mode from actual Supabase target and current security semantics.
+
+Evaluate:
+
+direct
+session pooler
+transaction pooler
+
+using actual requirements.
+
+
+================================================================
+PART R — TRANSACTION POOLER RISK
+================================================================
+
+If using transaction pooler:
+verify current code does not depend on session-scoped state outside transaction.
+
+Transaction-local tenant context must be set inside transaction.
+
+
+================================================================
+PART S — SESSION POOLER RISK
+================================================================
+
+If session pooler:
+tenant context still must never persist beyond transaction.
+
+Do not rely on connection lifetime.
+
+
+================================================================
+PART T — PREPARED STATEMENT COMPATIBILITY
+================================================================
+
+Audit actual DB driver/Drizzle behavior.
+
+Some poolers have constraints.
+
+Configure only according to actual provider mode.
+
+
+================================================================
+PART U — MIGRATION VIA POOLER
+================================================================
+
+Do not assume migrations are safe through runtime pooler.
+
+Use direct migration connection if provider/tool requires.
+
+
+================================================================
+PART V — CONNECTION LIMITS
+================================================================
+
+Inventory provider limits from source/config if available.
+
+Do not hardcode generic pool size like 20/50 blindly.
+
+
+================================================================
+PART W — RUNTIME POOL SIZE
+================================================================
+
+Make configurable with safe default only if current architecture requires.
+
+Production value should reflect:
+
+provider limit
+API instance count
+connection mode.
+
+
+================================================================
+PART X — MULTI-INSTANCE POOL MATH
+================================================================
+
+Conceptually:
+
+instances × pool max
+must remain within provider limit.
+
+Document/configure without guessing deployment instance count.
+
+
+================================================================
+PART Y — MIN POOL
+================================================================
+
+Avoid unnecessary idle connections if host scales.
+
+Use current driver best practice/source.
+
+
+================================================================
+PART Z — IDLE TIMEOUT
+================================================================
+
+Configure if actual driver/provider requires.
+
+Do not make so short that every request reconnects.
+
+
+================================================================
+PART AA — CONNECTION TIMEOUT
+================================================================
+
+Bound connection attempts.
+
+No indefinite startup hang.
+
+
+================================================================
+PART AB — STATEMENT TIMEOUT
+================================================================
+
+Determine whether source/current architecture needs server/session/query timeout.
+
+Do not kill legitimate reports/uploads arbitrarily.
+
+
+================================================================
+PART AC — TRANSACTION TIMEOUT
+================================================================
+
+Long accidental transactions should not linger indefinitely if provider supports safe control.
+
+But do not break valid bulk operations.
+
+
+================================================================
+PART AD — QUERY CANCELLATION
+================================================================
+
+Use current driver/request cancellation where actual.
+
+No huge redesign.
+
+
+================================================================
+PART AE — DATABASE CLIENT LIFETIME
+================================================================
+
+One intended pool/client per API process.
+
+Do not create new pool per request.
+
+
+================================================================
+PART AF — HOT RELOAD
+================================================================
+
+Development should not leak pools during HMR if current dev model relevant.
+
+
+================================================================
+PART AG — GRACEFUL SHUTDOWN
+================================================================
+
+API shutdown must close DB pool cleanly.
+
+Production SIGTERM path.
+
+
+================================================================
+PART AH — STARTUP DB CHECK
+================================================================
+
+Determine if app should fail readiness/startup when DB unreachable.
+
+Avoid infinite retry loop.
+
+
+================================================================
+PART AI — LIVENESS VS DB
+================================================================
+
+DB failure may affect readiness, not necessarily liveness process death.
+
+Keep health semantics for Prompt 6.
+
+
+================================================================
+PART AJ — TRANSACTION HELPER
+================================================================
+
+Inspect canonical helper for:
+
+begin
+tenant context
+resource query
+commit/rollback.
+
+
+================================================================
+PART AK — TENANT CONTEXT SETTING
+================================================================
+
+Critical:
+
+context must be set using transaction-local mechanism.
+
+No persistent `SET` outside transaction.
+
+
+================================================================
+PART AL — SET LOCAL
+================================================================
+
+If implementation uses `SET LOCAL`:
+verify all protected DB operations occur inside the same transaction.
+
+
+================================================================
+PART AM — CURRENT_TENANT FUNCTION
+================================================================
+
+If schema uses custom settings/function:
+inspect exact names.
+
+Do not invent replacements.
+
+
+================================================================
+PART AN — CURRENT USER / PERSONA CONTEXT
+================================================================
+
+If RLS uses more than tenant context:
+verify actual variables.
+
+Do not add broad identity context unless source already uses.
+
+
+================================================================
+PART AO — TRANSACTION ROLLBACK
+================================================================
+
+Rollback clears transaction-local context naturally.
+
+Test.
+
+
+================================================================
+PART AP — CONNECTION RELEASE
+================================================================
+
+After commit/rollback:
+next transaction on same pooled connection must have no inherited tenant context.
+
+
+================================================================
+PART AQ — CONTEXT BLEED TEST
+================================================================
+
+Test deliberately:
+
+Transaction 1:
+Tenant A.
+
+same underlying pooled connection if test can force:
+Transaction 2:
+Tenant B.
+
+No A context.
+
+
+================================================================
+PART AR — NO-CONTEXT TEST
+================================================================
+
+Protected query with no tenant context:
+must fail/return no unauthorized data according to policy.
+
+Do not default to "all tenants."
+
+
+================================================================
+PART AS — MALFORMED CONTEXT
+================================================================
+
+Invalid tenant ID:
+safe failure/no data.
+
+
+================================================================
+PART AT — CROSS-TENANT CONTEXT ATTACK
+================================================================
+
+Server-side resource authorization still blocks user choosing another tenant even if client supplies ID.
+
+RLS additionally blocks.
+
+
+================================================================
+PART AU — RLS POLICY INVENTORY
+================================================================
+
+Inspect actual policy coverage for relevant tables.
+
+Do not assume every table needs identical tenant_id policy.
+
+
+================================================================
+PART AV — GLOBAL TABLES
+================================================================
+
+Some tables may be global/reference/platform-level.
+
+Classify carefully.
+
+Do not incorrectly tenant-scope global data.
+
+
+================================================================
+PART AW — PLATFORM ADMIN TABLES
+================================================================
+
+Operational global plane may have separate access semantics.
+
+Do not use tenant RLS to accidentally grant academic access.
+
+
+================================================================
+PART AX — STUDENT OWN-ROW POLICY
+================================================================
+
+For private student data:
+ensure actual RLS/resource policies match source.
+
+Do not weaken.
+
+
+================================================================
+PART AY — TEACHER OFFERING SCOPE
+================================================================
+
+RLS defense where actual, app resource authorization primary.
+
+
+================================================================
+PART AZ — TENANT ADMIN
+================================================================
+
+Own tenant operational scope only.
+
+No cross-tenant.
+
+
+================================================================
+PART BA — PLATFORM ADMIN
+================================================================
+
+Critical:
+global operational role does NOT automatically bypass tenant academic RLS.
+
+No production convenience bypass.
+
+
+================================================================
+PART BB — SERVICE / MIGRATION ROLE
+================================================================
+
+Migration/admin DB connection may bypass RLS as needed for schema migration.
+
+This must never be used for user requests.
+
+
+================================================================
+PART BC — RUNTIME ROLE RLS BYPASS
+================================================================
+
+Ensure production runtime DB role does not accidentally have BYPASSRLS/superuser privileges if avoidable.
+
+
+================================================================
+PART BD — FORCE RLS
+================================================================
+
+Preserve existing architecture decision:
+do not enable FORCE RLS globally by default.
+
+Use source/current policy.
+
+
+================================================================
+PART BE — OWNER ROLE ISSUE
+================================================================
+
+Postgres table owner may bypass RLS unless FORCE RLS.
+
+Determine actual runtime role/table ownership implications.
+
+Important:
+if runtime connection uses table owner role, RLS defense may not behave as expected.
+
+Fix architecture appropriately without blindly enabling FORCE RLS.
+
+
+================================================================
+PART BF — RUNTIME ROLE DESIGN
+================================================================
+
+If current local dev role is owner/superuser, production may need separate app runtime role.
+
+Implement/source-back if required.
+
+
+================================================================
+PART BG — MIGRATION ROLE DESIGN
+================================================================
+
+Privileged schema owner/migration role separate from app runtime role where practical/provider supports.
+
+
+================================================================
+PART BH — GRANTS
+================================================================
+
+Apply only required:
+
+SELECT
+INSERT
+UPDATE
+DELETE
+sequence/function rights
+
+on application schema.
+
+Do not grant schema-wide superuser privileges casually.
+
+
+================================================================
+PART BI — DEFAULT PRIVILEGES
+================================================================
+
+If runtime role separation is implemented:
+new tables/functions created by future migrations must receive correct grants.
+
+Use safe migration patterns.
+
+
+================================================================
+PART BJ — SCHEMA USAGE
+================================================================
+
+Runtime role needs USAGE only on relevant schemas.
+
+
+================================================================
+PART BK — PUBLIC SCHEMA
+================================================================
+
+Audit CREATE privileges/public defaults.
+
+Do not allow untrusted role schema object creation.
+
+
+================================================================
+PART BL — SEARCH_PATH
+================================================================
+
+Preserve fixed/safe search_path for functions and runtime.
+
+Avoid function hijacking.
+
+
+================================================================
+PART BM — SECURITY DEFINER FUNCTIONS
+================================================================
+
+Inventory actual.
+
+For each:
+safe fixed search_path.
+least privilege.
+input validation.
+
+No new unsafe security-definer shortcut.
+
+
+================================================================
+PART BN — FUNCTIONS
+================================================================
+
+Ensure all schema functions migrate to production.
+
+
+================================================================
+PART BO — TRIGGERS
+================================================================
+
+Inventory and verify migrations include all.
+
+
+================================================================
+PART BP — EXTENSIONS
+================================================================
+
+List actual required Postgres extensions.
+
+Do not enable speculative ones.
+
+
+================================================================
+PART BQ — SUPABASE EXTENSION AVAILABILITY
+================================================================
+
+Verify required extensions are supported by target.
+
+If unsupported:
+Prompt 2 blocker, not silent replacement.
+
+
+================================================================
+PART BR — UUID GENERATION
+================================================================
+
+Audit actual UUID function/extension.
+
+Production parity.
+
+
+================================================================
+PART BS — CITEXT / CASE INSENSITIVE
+================================================================
+
+If actual:
+verify extension/support.
+
+Do not invent.
+
+
+================================================================
+PART BT — JSONB
+================================================================
+
+Native Postgres feature; preserve semantics.
+
+
+================================================================
+PART BU — ENUMS
+================================================================
+
+Inventory enums.
+
+Migrations must preserve exact values/order semantics where relevant.
+
+
+================================================================
+PART BV — CHECK CONSTRAINTS
+================================================================
+
+Verify all source integrity checks.
+
+
+================================================================
+PART BW — UNIQUE CONSTRAINTS
+================================================================
+
+Critical for:
+
+identity
+membership
+submission uniqueness
+active records
+device token if actual.
+
+Preserve.
+
+
+================================================================
+PART BX — FOREIGN KEYS
+================================================================
+
+Verify actions:
+
+CASCADE
+RESTRICT
+SET NULL
+
+source-backed.
+
+Do not change just for migration ease.
+
+
+================================================================
+PART BY — INDEXES
+================================================================
+
+Verify migration completeness.
+
+Do not drop performance/security-relevant indexes accidentally.
+
+
+================================================================
+PART BZ — PARTIAL INDEXES
+================================================================
+
+Preserve.
+
+
+================================================================
+PART CA — UNIQUE PARTIAL INDEXES
+================================================================
+
+Preserve exact semantics.
+
+
+================================================================
+PART CB — GENERATED COLUMNS
+================================================================
+
+If actual:
+verify Supabase compatibility.
+
+
+================================================================
+PART CC — SEQUENCES
+================================================================
+
+Preserve if actual.
+
+
+================================================================
+PART CD — IDENTITY COLUMNS
+================================================================
+
+Preserve.
+
+
+================================================================
+PART CE — TIMESTAMPS
+================================================================
+
+Audit:
+
+timestamp with timezone
+timestamp without timezone
+
+Do not silently alter.
+
+
+================================================================
+PART CF — UTC INVARIANT
+================================================================
+
+Production DB/server must not change canonical timestamp interpretation.
+
+
+================================================================
+PART CG — ACADEMIC YEAR HISTORY
+================================================================
+
+Critical.
+
+Production migration must not collapse historical years.
+
+Verify:
+
+current year
+past year
+offerings
+grades
+attendance
+reports
+
+remain historically scoped.
+
+
+================================================================
+PART CH — SOFT DELETE
+================================================================
+
+Preserve actual semantics.
+
+Do not convert to hard delete during migration.
+
+
+================================================================
+PART CI — ARCHIVAL
+================================================================
+
+Preserve.
+
+
+================================================================
+PART CJ — NULL SEMANTICS
+================================================================
+
+Critical for Grades/Attendance.
+
+Do not turn NULL into 0/default accidentally.
+
+
+================================================================
+PART CK — GRADE ZERO VS MISSING
+================================================================
+
+Verify:
+0 is a legitimate value if source says.
+NULL/missing remains distinct.
+
+
+================================================================
+PART CL — FINALIZED / RELEASED
+================================================================
+
+Production DB preserves grade states distinctly.
+
+
+================================================================
+PART CM — ASSESSMENT RELEASE
+================================================================
+
+No answer-key leakage from schema/migration/view.
+
+
+================================================================
+PART CN — ATTENDANCE SEMANTICS
+================================================================
+
+Missing record != absent unless canonical schema explicitly says.
+
+Do not backfill missing to absent.
+
+
+================================================================
+PART CO — ASSIGNMENT SUBMISSIONS
+================================================================
+
+Preserve submission history/status.
+
+
+================================================================
+PART CP — FILE METADATA
+================================================================
+
+Database migration only handles metadata.
+
+Storage objects remain Prompt 3.
+
+Do not convert object paths to public URLs.
+
+
+================================================================
+PART CQ — SUPPORT PRIVACY
+================================================================
+
+Preserve internal/requester distinctions.
+
+
+================================================================
+PART CR — NOTIFICATIONS
+================================================================
+
+Preserve read/unread/audience semantics.
+
+
+================================================================
+PART CS — AUDIT LOGS
+================================================================
+
+Preserve immutable/history semantics.
+
+Do not truncate.
+
+
+================================================================
+PART CT — PLATFORM ADMIN
+================================================================
+
+Preserve global operational records without creating implicit tenant academic membership.
+
+
+================================================================
+PART CU — REPORTS
+================================================================
+
+Reports remain projections.
+
+No report cache/source-of-truth table invented.
+
+
+================================================================
+PART CV — EXPORT JOBS
+================================================================
+
+Use actual Phase-9 source-backed implementation.
+
+Do not add queue tables if not present.
+
+
+================================================================
+PART CW — DATABASE VIEWS
+================================================================
+
+Inventory actual.
+
+Verify migration completeness and security.
+
+
+================================================================
+PART CX — MATERIALIZED VIEWS
+================================================================
+
+If none:
+do not add.
+
+If actual:
+inventory refresh strategy.
+
+
+================================================================
+PART CY — DB TRIGGERS VS DOMAIN LOGIC
+================================================================
+
+Do not move app business logic into triggers during production migration.
+
+
+================================================================
+PART CZ — SUPABASE-SPECIFIC SCHEMAS
+================================================================
+
+Do not couple app schema unnecessarily to `auth`/`storage` yet before dedicated Auth/Storage prompts.
+
+Database Prompt 2 should prepare compatibility only.
+
+
+================================================================
+PART DA — AUTH SUBJECT MAPPING TABLES
+================================================================
+
+If current schema already has identity mapping:
+preserve.
+
+If not yet implemented for Supabase Auth:
+do not invent full Auth Prompt 4 work here unless DB schema prerequisite is clearly source-backed.
+
+Prefer defer to Prompt 4.
+
+
+================================================================
+PART DB — STORAGE METADATA TABLES
+================================================================
+
+Do not migrate to Supabase storage schema here.
+
+Prompt 3.
+
+
+================================================================
+PART DC — REALTIME PUBLICATION
+================================================================
+
+Do not add tables to realtime publication yet.
+
+Prompt 5.
+
+
+================================================================
+PART DD — FRESH PRODUCTION-LIKE DATABASE
+================================================================
+
+Create a local isolated production-like PostgreSQL database/container/environment if current tooling supports.
+
+Apply all migrations from zero.
+
+
+================================================================
+PART DE — FRESH BOOTSTRAP
+================================================================
+
+Verify:
+
+schema
+constraints
+policies
+functions
+triggers
+grants
+seeds/source config
+app startup.
+
+
+================================================================
+PART DF — NO CLOUD REQUIRED FOR TEST
+================================================================
+
+If real Supabase DB credentials are unavailable, local Postgres remains valid for migration/security verification.
+
+Provider-specific connection compatibility may be tested statically/config-wise.
+
+Do not fabricate real Supabase PASS.
+
+
+================================================================
+PART DG — ACTUAL SUPABASE CONNECTION
+================================================================
+
+If user/environment already provides actual Supabase credentials and Prompt-1 architecture says database implementation should now target it:
+use only source-backed environment variables without printing values.
+
+Do not create an account/project on user's behalf unless tooling/authorization explicitly supports and source requires.
+
+Do not guess.
+
+
+================================================================
+PART DH — PRODUCTION DATABASE CREATION
+================================================================
+
+If no actual production Supabase project exists:
+do not fabricate one.
+
+Prompt can still complete repository-side DB production readiness if source permits.
+
+Report external provisioning as DEFERRED-EXTERNAL.
+
+
+================================================================
+PART DI — EXISTING DATA MIGRATION DECISION
+================================================================
+
+From Prompt 1 determine:
+
+NEW EMPTY PRODUCTION DB
+or
+MIGRATE EXISTING DATA
+
+Do not assume.
+
+
+================================================================
+PART DJ — NEW EMPTY PRODUCTION DB PATH
+================================================================
+
+If new:
+migrations
+required reference/bootstrap data
+secure admin bootstrap.
+
+No demo user/data unless source requires.
+
+
+================================================================
+PART DK — EXISTING DATA PATH
+================================================================
+
+If actual existing production-like data must move:
+design/test exact migration process using sanitized/local copy where possible.
+
+Do not copy real sensitive data into logs/files/repo.
+
+
+================================================================
+PART DL — DATA EXPORT FORMAT
+================================================================
+
+Use PostgreSQL-native safe approach where appropriate.
+
+Do not build JSON export/import if pg_dump/restore/source approach is safer.
+
+
+================================================================
+PART DM — SCHEMA-ONLY VS DATA
+================================================================
+
+Separate concerns.
+
+Test both if needed.
+
+
+================================================================
+PART DN — FK ORDER
+================================================================
+
+Native backup/restore should preserve dependencies.
+
+
+================================================================
+PART DO — SEQUENCES AFTER RESTORE
+================================================================
+
+If sequences used:
+ensure values correct.
+
+
+================================================================
+PART DP — LARGE TABLES
+================================================================
+
+If actual existing data size large:
+avoid row-by-row app migration.
+
+Use DB-native tools.
+
+No need to optimize hypothetical scale if empty/new production.
+
+
+================================================================
+PART DQ — DATA VALIDATION AFTER MIGRATION
+================================================================
+
+If data migration actual:
+compare:
+
+row counts where safe
+critical constraints
+representative records
+cross-table integrity
+domain invariants.
+
+Do not print private data.
+
+
+================================================================
+PART DR — CHECKSUM / SAMPLE VALIDATION
+================================================================
+
+Use non-sensitive aggregate validation if useful.
+
+No full user data output.
+
+
+================================================================
+PART DS — PRODUCTION SEED POLICY
+================================================================
+
+Audit current seed scripts.
+
+Classify:
+
+reference/config seed
+demo seed
+test seed
+admin bootstrap.
+
+
+================================================================
+PART DT — DEMO SEED
+================================================================
+
+Must not run automatically in production.
+
+
+================================================================
+PART DU — TEST SEED
+================================================================
+
+Must not run in production.
+
+
+================================================================
+PART DV — PLATFORM ADMIN BOOTSTRAP
+================================================================
+
+Use secure source-backed mechanism.
+
+No hardcoded default password.
+
+
+================================================================
+PART DW — INITIAL TENANT
+================================================================
+
+Do not create unless source explicitly requires.
+
+
+================================================================
+PART DX — MIGRATION RUNNER
+================================================================
+
+Inspect actual command.
+
+Production should execute controlled migration command.
+
+No race across every API instance.
+
+
+================================================================
+PART DY — AUTO-MIGRATION ON STARTUP
+================================================================
+
+If current API automatically runs migrations on startup:
+
+evaluate production risk.
+
+Preferred:
+separate deployment migration step if multi-instance/production.
+
+Fix if source-compatible.
+
+
+================================================================
+PART DZ — MULTI-INSTANCE MIGRATION RACE
+================================================================
+
+Prevent two API replicas from concurrently migrating.
+
+
+================================================================
+PART EA — MIGRATION LOCK
+================================================================
+
+If current migration tooling/provider handles locking:
+verify.
+
+Otherwise separate one-shot deployment step.
+
+
+================================================================
+PART EB — MIGRATION TRANSACTION
+================================================================
+
+Determine actual Drizzle migration transaction behavior.
+
+Do not assume.
+
+
+================================================================
+PART EC — NONTRANSACTIONAL DDL
+================================================================
+
+If future migration includes unsupported transactional operation:
+explicit process.
+
+No current speculative changes.
+
+
+================================================================
+PART ED — EXPAND / CONTRACT
+================================================================
+
+For production-compatible migrations:
+prefer:
+
+add nullable/new structure
+deploy compatible code
+backfill if required
+enforce/drop later
+
+instead of one breaking migration.
+
+
+================================================================
+PART EE — CURRENT MIGRATIONS AUDIT
+================================================================
+
+Review all existing migrations for assumptions unsafe on hosted Postgres.
+
+Do not rewrite historical migrations casually if already deployed.
+
+Fix forward where needed.
+
+
+================================================================
+PART EF — MIGRATION IMMUTABILITY
+================================================================
+
+If migration already applied in existing environments:
+do not edit it without strong source-backed reason.
+
+Prefer new migration.
+
+
+================================================================
+PART EG — MIGRATION DRIFT
+================================================================
+
+Run canonical drift/check.
+
+No uncommitted generated schema difference after intentional changes.
+
+
+================================================================
+PART EH — MIGRATION NAMING
+================================================================
+
+Use repository conventions.
+
+
+================================================================
+PART EI — MIGRATION SECRET
+================================================================
+
+No connection URL in migration file.
+
+
+================================================================
+PART EJ — MIGRATION LOGGING
+================================================================
+
+Do not print credentials.
+
+
+================================================================
+PART EK — DATABASE ROLE MIGRATION
+================================================================
+
+If production runtime/migration role SQL is needed:
+decide whether it belongs in migrations/bootstrap vs external provider setup.
+
+Do not assume hosted provider permits all role creation operations.
+
+Use source/provider-compatible approach.
+
+
+================================================================
+PART EL — SUPABASE ROLE LIMITATIONS
+================================================================
+
+Verify actual available role model before creating custom roles.
+
+Do not invent `CREATE ROLE` if target plan/provider constraints make it inappropriate.
+
+
+================================================================
+PART EM — PROVIDER-SUPPLIED POSTGRES ROLE
+================================================================
+
+If Supabase connection uses provider-managed role:
+ensure RLS expectations and table ownership are understood.
+
+Do not falsely claim least-privileged custom role if not actually created.
+
+
+================================================================
+PART EN — RLS TEST CONNECTION
+================================================================
+
+RLS tests should exercise a role/context representative of runtime behavior.
+
+Testing only as superuser is insufficient.
+
+
+================================================================
+PART EO — OWNER BYPASS TEST
+================================================================
+
+Explicitly detect whether test/runtime role bypasses policies because of ownership.
+
+Do not mark RLS PASS if tests unknowingly bypass it.
+
+
+================================================================
+PART EP — BYPASSRLS TEST
+================================================================
+
+Inspect role attributes where environment allows.
+
+Runtime should not have BYPASSRLS unless architecture intentionally handles this differently.
+
+
+================================================================
+PART EQ — RLS APP + DB DOUBLE GATE
+================================================================
+
+Test:
+
+App authorization denies
+even if DB could return.
+
+DB RLS denies
+if app query is mistakenly over-broad.
+
+Defense in depth.
+
+
+================================================================
+PART ER — STUDENT PEER TEST
+================================================================
+
+Student A attempts Student B:
+
+grade
+attendance
+submission
+report
+private file metadata.
+
+Blocked.
+
+
+================================================================
+PART ES — TEACHER CROSS-OFFERING TEST
+================================================================
+
+Blocked.
+
+
+================================================================
+PART ET — TENANT ADMIN CROSS-TENANT TEST
+================================================================
+
+Blocked.
+
+
+================================================================
+PART EU — PLATFORM ADMIN ACADEMIC TEST
+================================================================
+
+Blocked absent explicit academic membership/resource permission.
+
+
+================================================================
+PART EV — NO TENANT CONTEXT TEST
+================================================================
+
+Protected table query should not return all rows.
+
+
+================================================================
+PART EW — WRONG TENANT CONTEXT TEST
+================================================================
+
+Blocked.
+
+
+================================================================
+PART EX — CONTEXT BLEED CONCURRENCY TEST
+================================================================
+
+Run concurrent transactions for Tenant A/B repeatedly.
+
+No cross-data.
+
+
+================================================================
+PART EY — POOL REUSE TEST
+================================================================
+
+Force many sequential transactions through small pool.
+
+No context leak.
+
+
+================================================================
+PART EZ — ROLLBACK CONTEXT TEST
+================================================================
+
+Tenant A transaction rolls back.
+
+Next B transaction safe.
+
+
+================================================================
+PART FA — EXCEPTION CONTEXT TEST
+================================================================
+
+Query throws inside tenant transaction.
+
+Connection returns safely.
+
+Next context clean.
+
+
+================================================================
+PART FB — NESTED TRANSACTION
+================================================================
+
+If current code uses nested/savepoint:
+verify context semantics.
+
+Do not invent if not used.
+
+
+================================================================
+PART FC — LONG QUERY
+================================================================
+
+Timeout/cancellation should rollback safely and clear context.
+
+
+================================================================
+PART FD — DATABASE ERROR NORMALIZATION
+================================================================
+
+Production API errors must not expose:
+
+SQL text
+table names unnecessarily
+connection URL
+host
+role
+constraint internals beyond safe mapping.
+
+
+================================================================
+PART FE — UNIQUE CONSTRAINT ERRORS
+================================================================
+
+Map known business conflicts safely.
+
+No raw DB error.
+
+
+================================================================
+PART FF — FK ERRORS
+================================================================
+
+Safe conflict/not-found mapping.
+
+
+================================================================
+PART FG — DB UNAVAILABLE
+================================================================
+
+Readiness fails appropriately.
+
+API returns safe 5xx.
+
+No secret leak.
+
+
+================================================================
+PART FH — CONNECTION EXHAUSTION
+================================================================
+
+Fail safely.
+
+No endless request hang.
+
+
+================================================================
+PART FI — SSL FAILURE
+================================================================
+
+Fail closed.
+
+Do not retry using insecure plaintext.
+
+
+================================================================
+PART FJ — DNS FAILURE
+================================================================
+
+Safe error.
+
+
+================================================================
+PART FK — AUTHORIZATION ON DB ERROR
+================================================================
+
+Never turn DB error into "allow."
+
+
+================================================================
+PART FL — BACKUP STRATEGY
+================================================================
+
+Implement/document source-backed database backup plan.
+
+At minimum classify:
+
+provider automated backup
+manual logical backup
+restore test.
+
+
+================================================================
+PART FM — SUPABASE MANAGED BACKUPS
+================================================================
+
+If actual plan/provider tier supports:
+document as production capability requirement.
+
+Do not fabricate enabled status.
+
+
+================================================================
+PART FN — PITR
+================================================================
+
+Only if source/budget/plan requires.
+
+If not available:
+do not claim.
+
+
+================================================================
+PART FO — LOGICAL BACKUP
+================================================================
+
+Provide/run local equivalent using pg_dump or current DB tooling.
+
+Do not include secrets in command output/docs.
+
+
+================================================================
+PART FP — BACKUP SECURITY
+================================================================
+
+Backups contain private student data.
+
+They must not be:
+
+committed to repo
+served publicly
+left in shared temp path.
+
+
+================================================================
+PART FQ — BACKUP ENCRYPTION
+================================================================
+
+Provider-managed encryption actual.
+
+Do not invent custom crypto.
+
+Local test backup can use synthetic data.
+
+
+================================================================
+PART FR — BACKUP RETENTION
+================================================================
+
+Plan retention in Prompt 7 if source requires.
+
+Prompt 2 records DB-specific need.
+
+
+================================================================
+PART FS — RESTORE TEST
+================================================================
+
+Critical.
+
+Using synthetic/local DB:
+
+1. create source DB.
+2. migrate.
+3. seed safe synthetic data.
+4. backup.
+5. restore to separate clean DB.
+6. run integrity/auth/RLS representative checks.
+
+Do not restore over working dev DB.
+
+
+================================================================
+PART FT — RESTORE VALIDATION
+================================================================
+
+Verify:
+
+schema
+migrations
+constraints
+indexes
+functions
+triggers
+RLS policies
+synthetic domain data.
+
+
+================================================================
+PART FU — RESTORE CONNECTION CONFIG
+================================================================
+
+Never restore to production accidentally.
+
+Require explicit target.
+
+
+================================================================
+PART FV — DROP/CREATE SAFETY
+================================================================
+
+Test scripts must refuse dangerous production-looking target where possible.
+
+No automatic `DROP DATABASE` on generic DATABASE_URL.
+
+
+================================================================
+PART FW — ENV SAFETY GUARD
+================================================================
+
+Destructive local/test DB reset commands must require recognized non-production environment/database.
+
+If current tooling lacks obvious guard, add minimal robust safeguard.
+
+
+================================================================
+PART FX — HOSTNAME SAFETY
+================================================================
+
+Do not rely only on DB name string if unsafe.
+
+Use explicit environment acknowledgement/config if needed.
+
+
+================================================================
+PART FY — PRODUCTION RESET COMMAND
+================================================================
+
+There should be no casual command that drops production DB.
+
+Audit scripts.
+
+
+================================================================
+PART FZ — TEST DATABASE RESET
+================================================================
+
+Remain supported.
+
+
+================================================================
+PART GA — DEVELOPMENT DATABASE RESET
+================================================================
+
+Explicit intentional command only.
+
+No startup reset.
+
+
+================================================================
+PART GB — SEED RESET
+================================================================
+
+No production implicit wipe.
+
+
+================================================================
+PART GC — BACKUP BEFORE MIGRATION
+================================================================
+
+Production operational plan should require appropriate backup/restore point before high-risk migration.
+
+No actual production backup if no production DB exists yet.
+
+
+================================================================
+PART GD — ROLLBACK / FORWARD FIX
+================================================================
+
+Database rollback policy:
+
+Code rollback is not automatically schema rollback.
+
+For applied migrations:
+prefer forward-fix when reverse migration risks data loss.
+
+Document actual current approach.
+
+
+================================================================
+PART GE — REVERSIBLE MIGRATION
+================================================================
+
+Where migrations are safely reversible:
+document.
+
+Do not create fake down migrations if Drizzle/current workflow does not use them.
+
+
+================================================================
+PART GF — DATA-DESTRUCTIVE MIGRATION
+================================================================
+
+Any future drop/transform must require explicit backup/data migration.
+
+No such change expected here unless existing source requires fixing.
+
+
+================================================================
+PART GG — DATABASE VERSION
+================================================================
+
+Determine actual local Postgres major.
+
+Determine target Supabase Postgres major from actual environment/source if known.
+
+Do not invent target version if project not provisioned.
+
+
+================================================================
+PART GH — VERSION COMPATIBILITY
+================================================================
+
+Schema/features must be compatible with target major.
+
+
+================================================================
+PART GI — LOCAL / TARGET VERSION DIFFERENCE
+================================================================
+
+If different:
+record and test relevant features.
+
+
+================================================================
+PART GJ — TIMEZONE
+================================================================
+
+Set/expect UTC or actual source-backed database timezone.
+
+Application domain dates should not depend on host timezone.
+
+
+================================================================
+PART GK — ENCODING
+================================================================
+
+UTF-8.
+
+Arabic data preserved.
+
+
+================================================================
+PART GL — COLLATION
+================================================================
+
+Do not change without need.
+
+Record actual.
+
+
+================================================================
+PART GM — ARABIC TEXT
+================================================================
+
+Synthetic migration/restore tests should include Arabic values.
+
+Verify exact roundtrip.
+
+
+================================================================
+PART GN — BIDI TEXT
+================================================================
+
+Database preserves raw string.
+
+UI handles presentation.
+
+
+================================================================
+PART GO — LONG TEXT
+================================================================
+
+Support/announcements/etc. preserve limits/source constraints.
+
+
+================================================================
+PART GP — JSON DATA
+================================================================
+
+If JSONB:
+roundtrip.
+
+
+================================================================
+PART GQ — DECIMALS
+================================================================
+
+Grades/weights precision must remain exact.
+
+Avoid float coercion introduced by migration.
+
+
+================================================================
+PART GR — NUMERIC TYPES
+================================================================
+
+Preserve.
+
+
+================================================================
+PART GS — MONEY
+================================================================
+
+If any actual:
+preserve exact numeric semantics.
+
+
+================================================================
+PART GT — BOOLEAN DEFAULTS
+================================================================
+
+Do not backfill wrong defaults.
+
+
+================================================================
+PART GU — NOT NULL MIGRATIONS
+================================================================
+
+If introducing any:
+must handle existing rows safely.
+
+No speculative schema change expected.
+
+
+================================================================
+PART GV — UNIQUE DATA CLEANLINESS
+================================================================
+
+Before applying stricter unique constraint to existing data:
+validate duplicates.
+
+Again, avoid new schema constraints unless source need exists.
+
+
+================================================================
+PART GW — ORPHAN DATA
+================================================================
+
+Detect representative FK orphans if migration data path actual.
+
+Do not silently delete.
+
+
+================================================================
+PART GX — DATA CORRECTION
+================================================================
+
+Do not "fix" user/domain data during infrastructure migration unless source explicitly defines correction.
+
+
+================================================================
+PART GY — ROW COUNTS
+================================================================
+
+If migrating data:
+use aggregate counts for verification.
+
+No private row dumps.
+
+
+================================================================
+PART GZ — AUDIT COUNTS
+================================================================
+
+Preserve audit history.
+
+
+================================================================
+PART HA — APP STARTUP MIGRATION SEPARATION
+================================================================
+
+Preferred production flow if current architecture allows:
+
+deployment migration step
+→ API startup
+
+not every API replica mutating schema.
+
+
+================================================================
+PART HB — MIGRATION COMMAND
+================================================================
+
+Create/reuse canonical package script only if needed.
+
+Do not duplicate existing command.
+
+
+================================================================
+PART HC — RUNTIME START
+================================================================
+
+Should not require migration privileges.
+
+
+================================================================
+PART HD — PRODUCTION STARTUP FAIL
+================================================================
+
+If schema is incompatible/outdated:
+app should fail readiness clearly rather than corrupt data.
+
+
+================================================================
+PART HE — SCHEMA VERSION CHECK
+================================================================
+
+If current migration system supports checking applied migrations:
+use it.
+
+Do not build custom version table unless Drizzle already manages.
+
+
+================================================================
+PART HF — MIGRATION LOCKFILE / META
+================================================================
+
+Preserve Drizzle metadata.
+
+
+================================================================
+PART HG — MANUAL SQL
+================================================================
+
+Audit manual SQL migrations.
+
+Ensure production-safe.
+
+
+================================================================
+PART HH — SQL INJECTION
+================================================================
+
+Database infrastructure changes must not introduce string-built queries.
+
+Tenant context setting must parameterize safely where possible.
+
+
+================================================================
+PART HI — DYNAMIC IDENTIFIER USE
+================================================================
+
+Avoid untrusted table/schema names.
+
+
+================================================================
+PART HJ — SEARCH_PATH ATTACK
+================================================================
+
+Fixed safe path.
+
+No user-controlled path.
+
+
+================================================================
+PART HK — FUNCTION INPUT VALIDATION
+================================================================
+
+Security-definer functions safe.
+
+
+================================================================
+PART HL — ROW SECURITY OFF
+================================================================
+
+No runtime code toggles `row_security = off` for user request.
+
+
+================================================================
+PART HM — SET ROLE
+================================================================
+
+No untrusted/client-controlled role switching.
+
+
+================================================================
+PART HN — CURRENT_USER
+================================================================
+
+Do not treat DB login role as app end-user identity unless architecture explicitly does.
+
+
+================================================================
+PART HO — SUPABASE AUTH SCHEMA
+================================================================
+
+Prompt 4 handles external auth integration.
+
+Do not make app authorization depend directly on `auth.uid()` now unless Master Architecture already explicitly uses that DB pattern.
+
+Current architecture says Fastify app auth primary.
+
+
+================================================================
+PART HP — DIRECT CLIENT JWT TO DB
+================================================================
+
+No.
+
+
+================================================================
+PART HQ — SERVICE ROLE
+================================================================
+
+No client use.
+
+No per-user impersonation shortcut.
+
+
+================================================================
+PART HR — RUNTIME DB CREDENTIAL ROTATION
+================================================================
+
+Plan/env architecture should allow rotation without code change.
+
+No hardcoded credentials.
+
+
+================================================================
+PART HS — PASSWORD SPECIAL CHARS
+================================================================
+
+Connection string parsing must work safely.
+
+Do not manually split URL.
+
+
+================================================================
+PART HT — SECRET REDACTION
+================================================================
+
+Error/logger redaction for DB URL/password.
+
+
+================================================================
+PART HU — PROCESS ENV INSPECTION
+================================================================
+
+No endpoint exposes env.
+
+
+================================================================
+PART HV — HEALTH DB DETAILS
+================================================================
+
+Readiness can say database unavailable, not host/password/version internals publicly.
+
+
+================================================================
+PART HW — DB METRICS
+================================================================
+
+Do not add vendor metrics in this Prompt.
+
+Prompt 6/7 if needed.
+
+
+================================================================
+PART HX — SLOW QUERY LOGGING
+================================================================
+
+If current logger has it:
+ensure no sensitive bound params.
+
+Do not implement broad query logging in production.
+
+
+================================================================
+PART HY — SQL LOGGING
+================================================================
+
+Production should not log raw SQL + values indiscriminately.
+
+
+================================================================
+PART HZ — DRIZZLE LOGGING
+================================================================
+
+Audit dev vs production.
+
+
+================================================================
+PART IA — CONNECTION APPLICATION_NAME
+================================================================
+
+Optional operational improvement if supported and useful.
+
+Do not block.
+
+
+================================================================
+PART IB — TRANSACTION ISOLATION
+================================================================
+
+Use current/default unless domain requires stronger isolation.
+
+Do not globally force SERIALIZABLE for convenience.
+
+
+================================================================
+PART IC — CRITICAL CONCURRENCY
+================================================================
+
+Audit existing transaction handling for:
+
+grade finalize/release
+submission uniqueness
+assessment attempt start/submit
+attendance updates
+
+Do not redesign domain, but ensure production pooling does not weaken.
+
+
+================================================================
+PART ID — ASSESSMENT ATTEMPT CONCURRENCY
+================================================================
+
+No duplicate Attempt due multi-instance race.
+
+Verify DB constraints/transaction/domain implementation.
+
+
+================================================================
+PART IE — SUBMISSION DUPLICATE
+================================================================
+
+Preserve uniqueness/idempotency.
+
+
+================================================================
+PART IF — GRADE FINALIZE
+================================================================
+
+Preserve state transition safety.
+
+
+================================================================
+PART IG — ATTENDANCE
+================================================================
+
+Preserve conflict/version semantics actual.
+
+
+================================================================
+PART IH — EXPORT JOBS
+================================================================
+
+If actual async job rows:
+multi-instance safe according to Phase-9 implementation.
+
+Do not add workers here.
+
+
+================================================================
+PART II — NOTIFICATION CREATION
+================================================================
+
+Preserve duplicate prevention actual.
+
+
+================================================================
+PART IJ — AUDIT INSERT
+================================================================
+
+Preserve transaction relationship if actual.
+
+
+================================================================
+PART IK — DB TRIGGERS MULTI-INSTANCE
+================================================================
+
+Server instance count irrelevant to DB-enforced constraints.
+
+Good.
+
+
+================================================================
+PART IL — TRANSACTION RETRIES
+================================================================
+
+Do not generically retry stateful transactions on serialization/deadlock unless current domain operation is safely retryable.
+
+No blind duplicate writes.
+
+
+================================================================
+PART IM — DEADLOCK
+================================================================
+
+Safe error/explicit current behavior.
+
+Do not introduce complex retry framework.
+
+
+================================================================
+PART IN — DATABASE READ REPLICAS
+================================================================
+
+Do not add.
+
+Out of scope unless source requires.
+
+
+================================================================
+PART IO — SUPABASE READ REPLICA
+================================================================
+
+N/A unless actual plan.
+
+
+================================================================
+PART IP — CONNECTION REGION
+================================================================
+
+Record unresolved until API host/DB region finalized.
+
+Do not pick in code.
+
+
+================================================================
+PART IQ — NETWORK LATENCY
+================================================================
+
+Prompt 6 deployment addresses proximity.
+
+
+================================================================
+PART IR — SSL ROOT CERT
+================================================================
+
+Do not bundle random CA file unless provider requires.
+
+
+================================================================
+PART IS — CERT ROTATION
+================================================================
+
+Use normal TLS verification/provider endpoint.
+
+
+================================================================
+PART IT — DNS
+================================================================
+
+Database hostname from env.
+
+
+================================================================
+PART IU — IPV4 / IPV6 POOLER
+================================================================
+
+Provider connection specifics external.
+
+Do not hardcode networking assumptions unless actual.
+
+
+================================================================
+PART IV — LOCAL SUPABASE CLI
+================================================================
+
+Do not introduce Supabase CLI unless actual workflow/source needs.
+
+Local PostgreSQL is already canonical dev base.
+
+
+================================================================
+PART IW — SUPABASE MIGRATIONS
+================================================================
+
+Keep Drizzle as canonical migration system.
+
+Do not create parallel Supabase SQL migration system unless source explicitly requires.
+
+
+================================================================
+PART IX — ONE MIGRATION SOURCE OF TRUTH
+================================================================
+
+Critical:
+Drizzle migrations remain canonical.
+
+No duplicate migration histories.
+
+
+================================================================
+PART IY — SUPABASE DASHBOARD MANUAL DDL
+================================================================
+
+Do not rely on manual dashboard schema changes.
+
+Production schema should be reproducible from repository migrations.
+
+
+================================================================
+PART IZ — MANUAL POLICY CHANGES
+================================================================
+
+Same:
+RLS/policies should be migration-controlled where feasible.
+
+
+================================================================
+PART JA — PROVIDER EXTENSION ENABLEMENT
+================================================================
+
+If required extension needs dashboard/SQL privileged action:
+document reproducible setup.
+
+
+================================================================
+PART JB — POSTGRES SETTINGS
+================================================================
+
+Do not rely on unmanaged manual server setting unless provider/source supports.
+
+Use transaction/session SQL where needed.
+
+
+================================================================
+PART JC — PGBOUNCER MODE
+================================================================
+
+If Supabase pooler is PgBouncer/Supavisor-like:
+verify actual mode and prepared statement constraints from current authoritative provider docs if implementation uses real provider.
+
+Do not rely on stale assumptions.
+
+If no external provider connection currently provisioned:
+encode abstraction/config, mark provider-specific final test deferred.
+
+
+================================================================
+PART JD — EXTERNAL DOCS VERIFICATION
+================================================================
+
+If accessing current Supabase-specific connection behavior is materially needed for implementation, use current provider documentation if available through the environment.
+
+Do not guess connection-mode details.
+
+If Replit cannot browse docs, use project/source/config evidence and explicitly mark provider-external verification required.
+
+
+================================================================
+PART JE — MIGRATION PRECHECK
+================================================================
+
+Before migration command against any non-test DB:
+
+1. identify target environment.
+2. reject obvious production destructive reset.
+3. verify migration pending list if tool supports.
+4. backup policy status where relevant.
+
+
+================================================================
+PART JF — MIGRATION DRY RUN
+================================================================
+
+If Drizzle/tooling supports no true dry-run:
+do not fake it.
+
+Use isolated clone/test DB.
+
+
+================================================================
+PART JG — PRODUCTION DB CONNECTION TEST
+================================================================
+
+If actual production/Supabase DB credentials exist:
+perform read-only connectivity/schema checks first.
+
+Never print URL.
+
+Do not run destructive test.
+
+
+================================================================
+PART JH — NO PROD CREDENTIALS PATH
+================================================================
+
+If no real credentials:
+repository-side production DB readiness can still be completed if all code/config/migration/RLS/restore tests pass locally.
+
+External connectivity:
+DEFERRED-EXTERNAL.
+
+
+================================================================
+PART JI — DATA MIGRATION SCRIPT
+================================================================
+
+Create only if Prompt-1 actual state requires moving existing data.
+
+No script for hypothetical migration.
+
+
+================================================================
+PART JJ — DATA MIGRATION IDEMPOTENCY
+================================================================
+
+If created:
+must be restart-safe or clearly one-shot with safeguards.
+
+
+================================================================
+PART JK — DATA MIGRATION LOGGING
+================================================================
+
+Counts/status only.
+
+No private row contents.
+
+
+================================================================
+PART JL — DATA MIGRATION VALIDATION
+================================================================
+
+Reject unexpected duplicate/conflict rather than silently skip unless source rule says skip.
+
+
+================================================================
+PART JM — DATA MIGRATION TIMEZONE
+================================================================
+
+Preserve timestamps exactly.
+
+
+================================================================
+PART JN — DATA MIGRATION IDs
+================================================================
+
+Preserve canonical IDs if moving existing data.
+
+
+================================================================
+PART JO — DATA MIGRATION FILE REFERENCES
+================================================================
+
+Preserve metadata/object keys only.
+
+Storage objects migrate Prompt 3.
+
+Do not rewrite to fake URLs.
+
+
+================================================================
+PART JP — DATA MIGRATION AUTH IDENTITIES
+================================================================
+
+Do not convert to Supabase Auth identities yet unless Prompt 4 requires coordinated migration.
+
+Preserve app users/current identity structures.
+
+
+================================================================
+PART JQ — PARTIAL CUTOVER
+================================================================
+
+Do not point production API to new DB while Storage/Auth are incompatible unless actual deployment plan explicitly supports staged cutover.
+
+Prompt 2 prepares DB; full cutover occurs later deployment prompt.
+
+
+================================================================
+PART JR — DATABASE FEATURE FLAG
+================================================================
+
+Do not put DB provider behind user-facing feature flag.
+
+Use environment/provider config.
+
+
+================================================================
+PART JS — DUAL WRITE
+================================================================
+
+Do not implement local+Supabase dual write unless source explicitly requires migration strategy.
+
+Avoid complexity/data divergence.
+
+
+================================================================
+PART JT — DATABASE SHADOW READ
+================================================================
+
+Do not build comparison system unless existing-data migration genuinely requires.
+
+Not default.
+
+
+================================================================
+PART JU — LOCAL / PRODUCTION SCHEMA PARITY
+================================================================
+
+Same migrations.
+
+No production-only schema divergence except provider-managed schemas.
+
+
+================================================================
+PART JV — TEST SCHEMA PARITY
+================================================================
+
+Same app migrations.
+
+
+================================================================
+PART JW — SUPABASE MANAGED SCHEMAS
+================================================================
+
+Do not make Drizzle own provider-managed `auth`, `storage`, etc. unless dedicated integration requires and source supports.
+
+App schema stays canonical.
+
+
+================================================================
+PART JX — SCHEMA NAME
+================================================================
+
+Use current actual schema.
+
+Do not rename for production.
+
+
+================================================================
+PART JY — MIGRATION TABLE
+================================================================
+
+Preserve Drizzle migration tracking.
+
+
+================================================================
+PART JZ — RLS POLICY MIGRATIONS
+================================================================
+
+Ensure reproducible.
+
+
+================================================================
+PART KA — FUNCTION OWNER
+================================================================
+
+Security-definer function ownership/privileges safe in production.
+
+No runtime user can replace function.
+
+
+================================================================
+PART KB — PUBLIC EXECUTE
+================================================================
+
+Audit default function EXECUTE privileges.
+
+Restrict sensitive functions if needed/source-backed.
+
+
+================================================================
+PART KC — TABLE PUBLIC PRIVILEGES
+================================================================
+
+Audit no unintended PUBLIC rights.
+
+
+================================================================
+PART KD — ANON ROLE
+================================================================
+
+Architecture says no broad anon.
+
+Verify no broad anonymous grants/policies.
+
+
+================================================================
+PART KE — AUTHENTICATED DB ROLE
+================================================================
+
+Do not assume Supabase `authenticated` role is app user's primary DB path if clients never query DB directly.
+
+Current app Fastify runtime path remains separate.
+
+
+================================================================
+PART KF — RLS TEST USERS
+================================================================
+
+Use synthetic users/tenants/personas.
+
+No real data.
+
+
+================================================================
+PART KG — ARABIC DATA ROUNDTRIP
+================================================================
+
+Synthetic:
+
+Arabic institution/course/user-generated text
+
+backup → restore → exact roundtrip.
+
+
+================================================================
+PART KH — REPORT NUMERIC ROUNDTRIP
+================================================================
+
+Weights/grades exact.
+
+
+================================================================
+PART KI — TIMESTAMP ROUNDTRIP
+================================================================
+
+Exact timezone semantics.
+
+
+================================================================
+PART KJ — JSON ROUNDTRIP
+================================================================
+
+If actual.
+
+
+================================================================
+PART KK — BLOB/BYTEA
+================================================================
+
+If no file blobs in DB:
+do not add.
+
+Files remain storage.
+
+
+================================================================
+PART KL — DB SIZE LIMIT
+================================================================
+
+No need to configure unless provider plan known.
+
+Inventory later ops.
+
+
+================================================================
+PART KM — VACUUM / ANALYZE
+================================================================
+
+Managed Postgres handles normal autovacuum.
+
+Do not custom-tune without evidence.
+
+
+================================================================
+PART KN — INDEX MAINTENANCE
+================================================================
+
+No speculative.
+
+
+================================================================
+PART KO — QUERY PLAN REVIEW
+================================================================
+
+Only actual known slow critical production queries.
+
+Do not optimize hypothetical.
+
+
+================================================================
+PART KP — REPORTS LOAD
+================================================================
+
+Run representative bounded report queries against production-like data sizes if test fixtures support.
+
+No need to generate millions of rows unless existing performance suite does.
+
+
+================================================================
+PART KQ — ATTENDANCE LOAD
+================================================================
+
+Representative.
+
+
+================================================================
+PART KR — GRADEBOOK LOAD
+================================================================
+
+Representative.
+
+
+================================================================
+PART KS — DATABASE CONNECTION TESTS
+================================================================
+
+Add/extend tests for:
+
+1. local valid URL.
+2. production missing runtime URL.
+3. production missing direct/migration URL if required.
+4. malformed URL.
+5. SSL config.
+6. pool max validation.
+7. invalid pool config.
+8. production cannot select local fallback.
+
+
+================================================================
+PART KT — RUNTIME VS MIGRATION CONFIG TEST
+================================================================
+
+Ensure separate resolution.
+
+
+================================================================
+PART KU — SECRET REDACTION TEST
+================================================================
+
+Thrown config/connection error does not output password.
+
+
+================================================================
+PART KV — POOL SINGLETON TEST
+================================================================
+
+One per process/context.
+
+
+================================================================
+PART KW — GRACEFUL CLOSE TEST
+================================================================
+
+Pool ends once.
+
+
+================================================================
+PART KX — TRANSACTION TENANT CONTEXT TESTS
+================================================================
+
+At minimum:
+
+Tenant A correct.
+Tenant B correct.
+No context.
+Wrong context.
+rollback.
+exception.
+pool reuse.
+concurrency.
+
+
+================================================================
+PART KY — AUTHORIZATION + RLS TESTS
+================================================================
+
+Student own allowed.
+Student peer blocked.
+Teacher managed allowed.
+Teacher cross-Offering blocked.
+Tenant Admin own allowed.
+cross-Tenant blocked.
+Platform Admin operational allowed.
+Platform Admin academic implicit blocked.
+
+
+================================================================
+PART KZ — FRESH MIGRATION TEST
+================================================================
+
+Clean DB from zero.
+
+PASS.
+
+
+================================================================
+PART LA — UPGRADE MIGRATION TEST
+================================================================
+
+Actual supported previous schema → current.
+
+PASS / N/A if no new schema change and current migration history already verified, but do not casually mark N/A if production migration path matters.
+
+
+================================================================
+PART LB — MIGRATION REPEATABILITY
+================================================================
+
+Fresh DB x2.
+
+No nondeterministic SQL.
+
+
+================================================================
+PART LC — DB CHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART LD — DB GENERATE
+================================================================
+
+CLEAN after intended changes.
+
+
+================================================================
+PART LE — SCHEMA DRIFT
+================================================================
+
+0 unintended.
+
+
+================================================================
+PART LF — BACKUP TEST
+================================================================
+
+Synthetic/local backup creation.
+
+PASS.
+
+
+================================================================
+PART LG — RESTORE TEST
+================================================================
+
+Separate DB.
+
+PASS.
+
+
+================================================================
+PART LH — RESTORE RLS TEST
+================================================================
+
+Policies still work.
+
+
+================================================================
+PART LI — RESTORE FUNCTION/TRIGGER TEST
+================================================================
+
+Actual source features.
+
+
+================================================================
+PART LJ — RESTORE DOMAIN TEST
+================================================================
+
+Representative:
+
+Student own grade
+Attendance
+Assignment
+Assessment
+Notification
+Support
+Audit
+Report.
+
+
+================================================================
+PART LK — RESTORE CLEANUP
+================================================================
+
+Delete local test restore DB/artifact safely.
+
+Do not touch production.
+
+Do not use `git clean`.
+
+
+================================================================
+PART LL — BACKUP FILE LOCATION
+================================================================
+
+Temporary local test path outside source tree where practical.
+
+Never commit.
+
+
+================================================================
+PART LM — BACKUP FILE PERMISSIONS
+================================================================
+
+Reasonable local privacy.
+
+No need for overengineering.
+
+
+================================================================
+PART LN — PRODUCTION BACKUP DOC
+================================================================
+
+Living readiness doc can describe provider-managed + logical backup requirements.
+
+No secrets.
+
+
+================================================================
+PART LO — PRODUCTION RESTORE RUNBOOK
+================================================================
+
+Minimal but concrete:
+
+identify incident
+freeze writes if needed
+select backup
+restore isolated target first
+validate
+cutover/change config carefully
+post-restore integrity/security validation.
+
+Do not create huge separate document if existing ops doc can hold it.
+
+
+================================================================
+PART LP — DEPLOYMENT DB ORDER
+================================================================
+
+Prompt 6 later should use:
+
+pre-deploy backup/verification
+→ migration one-shot
+→ API rollout
+→ readiness
+→ Web rollout
+
+actual exact order depends on compatibility.
+
+
+================================================================
+PART LQ — MIGRATION FAILURE
+================================================================
+
+If migration fails:
+API deployment must not proceed blindly.
+
+
+================================================================
+PART LR — API FAILURE AFTER MIGRATION
+================================================================
+
+Use compatible schema/forward-fix/code rollback plan.
+
+No destructive DB rollback assumption.
+
+
+================================================================
+PART LS — DB FAILURE AFTER WEB DEPLOY
+================================================================
+
+Readiness/rollback.
+
+
+================================================================
+PART LT — CURRENT LOCAL DEV
+================================================================
+
+Run actual local API + DB representative smoke.
+
+No production env needed.
+
+
+================================================================
+PART LU — TEST ENV
+================================================================
+
+Run isolated suite.
+
+
+================================================================
+PART LV — PHASE-11 REGRESSION
+================================================================
+
+Production DB config changes must not break:
+
+native auth
+files metadata
+lifecycle
+Assessment
+Arabic/RTL
+Web/PWA.
+
+
+================================================================
+PART LW — PHASE-10 REGRESSION
+================================================================
+
+No UX/i18n change.
+
+
+================================================================
+PART LX — PHASE-9 REGRESSION
+================================================================
+
+Critical:
+Reports/Exports queries and historical Year semantics.
+
+
+================================================================
+PART LY — PHASE-8 REGRESSION
+================================================================
+
+Attendance
+Notifications
+Support.
+
+
+================================================================
+PART LZ — PHASE-7 REGRESSION
+================================================================
+
+Grades weighted/finalized/released.
+
+
+================================================================
+PART MA — PHASE-6 REGRESSION
+================================================================
+
+Assessments/Question Bank privacy.
+
+
+================================================================
+PART MB — PHASE-5 REGRESSION
+================================================================
+
+File metadata authorization.
+
+
+================================================================
+PART MC — PHASE-4 REGRESSION
+================================================================
+
+Academic Year lifecycle.
+
+
+================================================================
+PART MD — PHASE-3 REGRESSION
+================================================================
+
+Tenant config/platform operations.
+
+
+================================================================
+PART ME — PHASE-2 REGRESSION
+================================================================
+
+Security/architecture literal parity.
+
+
+================================================================
+PART MF — PHASE-1 REGRESSION
+================================================================
+
+RLS/security foundation.
+
+
+================================================================
+PART MG — FULL TEST SUITE
+================================================================
+
+Run current canonical full suite if practical/current workflow expects.
+
+Use actual counts only.
+
+
+================================================================
+PART MH — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART MI — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART MJ — WEB BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART MK — API BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART ML — SHARED BUILD
+================================================================
+
+PASS / N/A.
+
+
+================================================================
+PART MM — OPENAPI
+================================================================
+
+Database config should not affect API contract.
+
+Expected NOT AFFECTED.
+
+If health/config endpoints changed:
+keep parity.
+
+
+================================================================
+PART MN — CAPACITOR
+================================================================
+
+No native DB client.
+
+No Capacitor change expected.
+
+
+================================================================
+PART MO — DATABASE MIGRATION EXPECTATION
+================================================================
+
+This Prompt MAY produce migration(s) ONLY if source-backed DB production security requires actual schema/role/RLS fix.
+
+Do NOT create migration just because production provider changes.
+
+If schema unchanged:
+New migration = NONE.
+
+
+================================================================
+PART MP — DEPENDENCY EXPECTATION
+================================================================
+
+Expected runtime dependency delta:
+0.
+
+Do not add:
+
+Supabase JS client for DB
+ORM replacement
+Redis
+queue
+migration framework replacement.
+
+
+================================================================
+PART MQ — DRIZZLE VERSION
+================================================================
+
+Do not upgrade broadly unless current version cannot support target production connection and source-backed issue is proven.
+
+
+================================================================
+PART MR — POSTGRES DRIVER VERSION
+================================================================
+
+Same.
+
+
+================================================================
+PART MS — TEST DEPENDENCIES
+================================================================
+
+Reuse existing.
+
+No Docker dependency if environment cannot support; use actual local Postgres tooling.
+
+
+================================================================
+PART MT — SUPABASE SDK
+================================================================
+
+Database connection from Fastify should remain normal PostgreSQL driver/Drizzle unless actual architecture explicitly uses server Supabase DB client.
+
+Do not add Supabase JS client for generic SQL.
+
+
+================================================================
+PART MU — DIRECT BROWSER SUPABASE SDK
+================================================================
+
+Absolutely not for database CRUD.
+
+
+================================================================
+PART MV — SERVICE ROLE
+================================================================
+
+No browser/native use.
+
+No `VITE_SUPABASE_SERVICE_ROLE_KEY`.
+
+
+================================================================
+PART MW — PUBLIC ANON KEY
+================================================================
+
+Not needed for database direct access.
+
+If later Auth/Realtime requires public key:
+Prompt 4/5 handles it.
+
+Do not add now unless existing source needs config placeholder.
+
+
+================================================================
+PART MX — PRODUCTION DATABASE ENV FILE
+================================================================
+
+Do not create real `.env.production` with secrets.
+
+Use example/schema only.
+
+
+================================================================
+PART MY — DEPLOYMENT PLATFORM SECRET STORE
+================================================================
+
+Prompt 6.
+
+Do not wire vendor now.
+
+
+================================================================
+PART MZ — DATABASE PROVIDER EXTERNAL PROVISIONING
+================================================================
+
+If Supabase project does not exist:
+record:
+
+DEFERRED-EXTERNAL — PROJECT PROVISIONING / CONNECTION VALUES
+
+This is not necessarily repository code blocker.
+
+But do not claim real production DB connection verified.
+
+
+================================================================
+PART NA — REAL PROD DB CONNECTION CLASSIFICATION
+================================================================
+
+Possible final status:
+
+REPOSITORY PRODUCTION DB ARCHITECTURE:
+PASS
+
+REAL SUPABASE CONNECTIVITY:
+DEFERRED-EXTERNAL
+
+if no actual provisioned project and Master Architecture allows.
+
+
+================================================================
+PART NB — REQUIRED EXTERNAL BLOCKER
+================================================================
+
+If source requires actual production DB connection before Prompt 2 can be complete and credentials/project unavailable:
+NOT COMPLETE.
+
+Use source, not convenience.
+
+
+================================================================
+PART NC — DOCUMENTATION
+================================================================
+
+Update existing living production-readiness/architecture docs minimally with ACTUAL:
+
+1. current local DB.
+2. target DB.
+3. runtime connection.
+4. migration connection.
+5. pooler/direct decision.
+6. SSL.
+7. RLS transaction context.
+8. runtime vs migration privilege.
+9. migration execution strategy.
+10. production bootstrap.
+11. existing-data migration decision.
+12. backup.
+13. restore.
+14. external provisioning state.
+15. Prompt-3 storage handoff.
+
+Do NOT create a huge standalone DB report.
+
+
+================================================================
+PART ND — NO CREDENTIALS IN DOCS
+================================================================
+
+Variable names/placeholders only.
+
+
+================================================================
+PART NE — GIT BOUNDARY
+================================================================
+
+DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+Preserve unrelated worktree changes.
+
+
+================================================================
+PART NF — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+1. disabling RLS.
+2. using superuser for runtime without analysis.
+3. setting BYPASSRLS.
+4. enabling FORCE RLS blindly.
+5. direct browser DB access.
+6. service-role client use.
+7. using same migration/admin connection for all runtime requests.
+8. `rejectUnauthorized=false` globally.
+9. plaintext production DB connection.
+10. public DB endpoint with weak auth assumptions.
+11. using one global tenant variable outside transaction.
+12. setting tenant context without transaction.
+13. using session `SET` that leaks through pool.
+14. removing transaction-local RLS context.
+15. widening policies for Platform Admin.
+16. allowing Platform Admin academic bypass.
+17. making Student peer data visible to make tests pass.
+18. dropping historical data.
+19. converting NULL grades to zero.
+20. converting missing attendance to absent.
+21. rewriting migration history casually.
+22. deleting old migrations.
+23. adding direct Supabase client CRUD.
+24. creating parallel Supabase migration system.
+25. editing production data manually in dashboard.
+26. creating real secrets in repo.
+27. logging connection strings.
+28. using production DB for tests.
+29. destructive reset against production.
+30. assuming backup without restore test.
+31. claiming PITR enabled without evidence.
+32. claiming Supabase connectivity if not tested.
+33. breaking local dev.
+34. adding Storage/Auth/Realtime work early.
+35. adding unrelated dependencies.
+36. committing/pushing.
+
+
+================================================================
+PART NG — BLOCKING CONDITIONS
+================================================================
+
+Prompt 2 is NOT COMPLETE if:
+
+1. transaction-local tenant context can leak across pooled connections.
+2. runtime role bypasses RLS unexpectedly and defense-in-depth is ineffective.
+3. app authorization is replaced by direct DB access.
+4. browser/native receives privileged DB credentials.
+5. service-role is used as end-user auth.
+6. production DB requires insecure TLS settings.
+7. migration path uses wrong pooler/connection semantics.
+8. runtime and migration privilege separation is unresolved where required.
+9. startup migrations can race across production instances.
+10. RLS Student peer isolation fails.
+11. Teacher cross-Offering isolation fails.
+12. Tenant Admin cross-Tenant isolation fails.
+13. Platform Admin academic boundary fails.
+14. historical Academic Year semantics break.
+15. Grade zero/NULL semantics break.
+16. Attendance missing/absent semantics break.
+17. assessment release/answer-key privacy breaks.
+18. reports/exports regress.
+19. schema cannot bootstrap from zero.
+20. supported upgrade path fails.
+21. backup/restore synthetic verification fails.
+22. local development breaks.
+23. tests can accidentally target production.
+24. real secrets are exposed.
+25. typecheck/build fails due Prompt-2 changes.
+
+
+================================================================
+PART NH — QUALITY GATES
+================================================================
+
+Required:
+
+1. Master Architecture DB Reconciliation:
+PASS.
+
+2. Prompt-1 DB Target Reused:
+PASS.
+
+3. Production DB Target:
+CONFIRMED.
+
+4. Local PostgreSQL:
+PASS.
+
+5. Test DB Isolation:
+PASS.
+
+6. Runtime DB Config:
+PASS.
+
+7. Migration/Direct DB Config:
+PASS / N/A source-backed.
+
+8. Production Missing DB Config:
+FAIL-CLOSED.
+
+9. Connection String Redaction:
+PASS.
+
+10. Production TLS:
+PASS.
+
+11. Insecure TLS Fallback:
+0.
+
+12. Pooling Strategy:
+PASS.
+
+13. Drizzle Compatibility:
+PASS.
+
+14. Runtime Pool Singleton:
+PASS.
+
+15. Graceful Close:
+PASS.
+
+16. Transaction-Local Tenant Context:
+PASS.
+
+17. Tenant Context Bleed:
+0.
+
+18. No-Context Protected Access:
+BLOCKED.
+
+19. Wrong-Tenant Access:
+BLOCKED.
+
+20. Context Rollback Safety:
+PASS.
+
+21. Context Exception Safety:
+PASS.
+
+22. Concurrent Tenant Isolation:
+PASS.
+
+23. RLS Runtime Effectiveness:
+PASS.
+
+24. Runtime BYPASSRLS:
+NO / exact source-backed exception.
+
+25. Runtime Superuser:
+NO / exact provider limitation documented.
+
+26. Student Peer:
+BLOCKED.
+
+27. Teacher Cross-Offering:
+BLOCKED.
+
+28. Tenant Admin Cross-Tenant:
+BLOCKED.
+
+29. Platform Admin Implicit Academic:
+BLOCKED.
+
+30. App Authorization:
+PASS.
+
+31. RLS Defense-In-Depth:
+PASS.
+
+32. search_path:
+PASS.
+
+33. Security-Definer Functions:
+PASS / N/A.
+
+34. Extensions:
+PASS.
+
+35. Functions:
+PASS / N/A.
+
+36. Triggers:
+PASS / N/A.
+
+37. Constraints:
+PASS.
+
+38. Indexes:
+PASS.
+
+39. Fresh Migration:
+PASS.
+
+40. Upgrade Migration:
+PASS / N/A.
+
+41. Migration Repeatability:
+PASS.
+
+42. Migration Startup Race:
+0.
+
+43. Migration Source of Truth:
+Drizzle only.
+
+44. Parallel Supabase Migration System:
+NONE.
+
+45. Production Demo Seed:
+NO.
+
+46. Hardcoded Admin Password:
+0.
+
+47. Academic Year History:
+PASS.
+
+48. Grade Zero vs Missing:
+PASS.
+
+49. Finalized/Released Grade:
+PASS.
+
+50. Attendance Missing vs Absent:
+PASS.
+
+51. Assessment Privacy:
+PASS.
+
+52. Assignment/Submission:
+PASS.
+
+53. Support Privacy:
+PASS.
+
+54. Notifications:
+PASS.
+
+55. Audit:
+PASS.
+
+56. Reports/Exports:
+PASS.
+
+57. File Metadata:
+PASS / N/A.
+
+58. Backup:
+PASS.
+
+59. Restore:
+PASS.
+
+60. Restore RLS:
+PASS.
+
+61. Restore Domain Integrity:
+PASS.
+
+62. PITR:
+SOURCE-BACKED ENABLED / DEFERRED / N/A.
+
+63. Production DB Reset Safety:
+PASS.
+
+64. Tests Against Production Risk:
+0.
+
+65. Secret Exposure:
+0.
+
+66. Local Development:
+PASS.
+
+67. Phase-11 Regression:
+PASS.
+
+68. Phase-10 Regression:
+PASS.
+
+69. Phase-9 Regression:
+PASS.
+
+70. Full Domain Regression:
+PASS.
+
+71. Typecheck:
+PASS.
+
+72. Lint:
+PASS.
+
+73. Web Build:
+PASS.
+
+74. API Build:
+PASS.
+
+75. Shared Build:
+PASS / N/A.
+
+76. OpenAPI:
+PASS / NOT AFFECTED.
+
+77. db:check:
+PASS.
+
+78. db:generate:
+CLEAN.
+
+79. Unexpected Migration:
+0.
+
+80. Runtime Dependency Delta:
+0 expected.
+
+
+================================================================
+PART NI — REPEATABILITY
+================================================================
+
+Repeat critical DB/security paths twice:
+
+1. local DB config:
+PASS x2.
+
+2. production missing-config fail-closed:
+PASS x2.
+
+3. connection redaction:
+PASS x2.
+
+4. tenant A→B pool reuse:
+PASS x2.
+
+5. concurrent tenant isolation:
+PASS x2.
+
+6. no-context access:
+BLOCKED x2.
+
+7. Student peer:
+BLOCKED x2.
+
+8. Teacher cross-Offering:
+BLOCKED x2.
+
+9. Tenant Admin cross-Tenant:
+BLOCKED x2.
+
+10. Platform Admin academic:
+BLOCKED x2.
+
+11. fresh migration:
+PASS x2.
+
+12. restore:
+PASS x2.
+
+13. restored RLS:
+PASS x2.
+
+14. Academic Year history:
+PASS x2.
+
+15. Grade zero/NULL:
+PASS x2.
+
+16. Attendance semantics:
+PASS x2.
+
+17. Assessment privacy:
+PASS x2.
+
+18. Reports representative:
+PASS x2.
+
+19. local dev startup:
+PASS x2.
+
+20. canonical DB verification:
+PASS x2.
+
+21. required flaky tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-1 DB result re-read
+[ ] Master Architecture DB sections re-read
+[ ] no provider behavior guessed
+[ ] actual Drizzle/driver inspected
+
+TARGET
+[ ] Supabase PostgreSQL source-backed
+[ ] local PostgreSQL retained
+[ ] test PostgreSQL retained
+[ ] no direct browser DB
+
+ENV
+[ ] local DB config
+[ ] test DB config
+[ ] production runtime URL
+[ ] production migration/direct URL actual/N/A
+[ ] missing production config fails closed
+[ ] no secret values logged
+[ ] no public/client DB credential
+
+TLS
+[ ] production TLS
+[ ] no plaintext fallback
+[ ] no global rejectUnauthorized=false
+[ ] local non-TLS still works
+
+DRIZZLE
+[ ] canonical ORM
+[ ] canonical migrations
+[ ] no parallel Supabase migration history
+[ ] no unnecessary version upgrade
+
+POOLING
+[ ] actual mode selected/source-backed
+[ ] direct vs pooler responsibilities
+[ ] prepared-statement compatibility
+[ ] transaction compatibility
+[ ] connection limit
+[ ] pool max configurable/actual
+[ ] no pool per request
+[ ] graceful shutdown
+
+TENANT CONTEXT
+[ ] transaction-local
+[ ] no session-scoped leakage
+[ ] no context => blocked
+[ ] wrong context => blocked
+[ ] rollback safe
+[ ] exception safe
+[ ] pool reuse safe
+[ ] concurrent A/B safe
+
+RLS
+[ ] enabled as actual
+[ ] defense-in-depth
+[ ] runtime role effective
+[ ] no unexpected BYPASSRLS
+[ ] owner-bypass issue handled
+[ ] Student peer blocked
+[ ] Teacher cross-Offering blocked
+[ ] Tenant Admin cross-Tenant blocked
+[ ] Platform Admin academic blocked
+[ ] transaction context isolation
+[ ] no broad anon
+
+APP AUTHORIZATION
+[ ] still primary
+[ ] Fastify authoritative
+[ ] no direct Supabase DB CRUD
+[ ] feature flag != permission
+
+ROLES / PRIVILEGES
+[ ] runtime connection role identified
+[ ] migration role identified
+[ ] runtime not unnecessarily superuser
+[ ] runtime not migration admin
+[ ] schema usage safe
+[ ] table grants safe
+[ ] functions safe
+[ ] default privileges actual
+
+SEARCH PATH
+[ ] fixed/safe
+[ ] functions safe
+[ ] no user-controlled path
+
+FUNCTIONS / TRIGGERS
+[ ] inventoried
+[ ] migrated
+[ ] security-definer reviewed
+[ ] no business logic moved unnecessarily
+
+EXTENSIONS
+[ ] actual list
+[ ] target compatibility
+[ ] no speculative extension
+
+SCHEMA
+[ ] enums
+[ ] constraints
+[ ] unique constraints
+[ ] foreign keys
+[ ] indexes
+[ ] partial indexes
+[ ] sequences/identity
+[ ] timestamps
+[ ] defaults
+[ ] RLS policies
+[ ] views actual/N/A
+
+MIGRATIONS
+[ ] Drizzle only
+[ ] historical migrations preserved
+[ ] no casual rewrite
+[ ] fresh DB pass
+[ ] supported upgrade pass
+[ ] repeatable
+[ ] no startup race
+[ ] controlled migration step
+[ ] production runtime does not need migration privilege
+[ ] no production destructive auto-migration
+
+EXPAND / CONTRACT
+[ ] principle documented
+[ ] no breaking one-step cutover introduced
+
+SEEDS
+[ ] reference/config actual
+[ ] demo not production
+[ ] test seed not production
+[ ] Platform Admin bootstrap safe
+[ ] no default password
+
+DATA
+[ ] existing-data migration decision explicit
+[ ] new-empty path actual OR migration path actual
+[ ] no private data dumped
+[ ] no IDs changed unnecessarily
+[ ] no timestamp changes
+[ ] no silent data correction
+
+ACADEMIC YEAR
+[ ] current
+[ ] historical
+[ ] offerings
+[ ] grades
+[ ] attendance
+[ ] reports
+[ ] rollover/history preserved
+
+GRADES
+[ ] zero != missing
+[ ] finalized distinct
+[ ] released distinct
+[ ] weighted semantics preserved
+[ ] precision preserved
+
+ATTENDANCE
+[ ] missing != absent unless canonical
+[ ] threshold/source semantics preserved
+[ ] no forced backfill
+
+ASSESSMENTS
+[ ] Attempt integrity
+[ ] release privacy
+[ ] answer-key privacy
+[ ] no duplicate Attempt from DB concurrency
+
+ASSIGNMENTS
+[ ] submissions
+[ ] uniqueness/history
+[ ] deadlines
+[ ] attachments metadata
+
+NOTIFICATIONS
+[ ] read/unread
+[ ] audience
+[ ] no duplicate domain logic
+
+SUPPORT
+[ ] requester/internal separation
+[ ] privacy
+
+AUDIT
+[ ] history preserved
+[ ] production migration does not truncate
+
+REPORTS / EXPORTS
+[ ] report projection semantics
+[ ] historical Year
+[ ] Grade privacy
+[ ] Attendance semantics
+[ ] Assessment privacy
+[ ] bounded datasets
+[ ] no duplicate queue architecture
+
+FILES METADATA
+[ ] object keys preserved
+[ ] no public URLs
+[ ] storage migration deferred to Prompt 3
+
+AUTH
+[ ] current app users preserved
+[ ] external auth subject mapping deferred to Prompt 4 where appropriate
+[ ] no auth-provider migration in Prompt 2
+
+STORAGE
+[ ] no Supabase Storage migration yet
+
+REALTIME
+[ ] no provider switch yet
+
+PUSH
+[ ] no provider switch yet
+
+BACKUP
+[ ] source-backed production requirement
+[ ] local synthetic logical backup
+[ ] no backup in repo
+[ ] private-data sensitivity
+[ ] provider-managed backup status honestly classified
+
+RESTORE
+[ ] restore to separate local DB
+[ ] schema
+[ ] constraints
+[ ] indexes
+[ ] functions
+[ ] triggers
+[ ] RLS
+[ ] synthetic data
+[ ] domain checks
+[ ] no restore over production
+
+PITR
+[ ] source-backed / N/A / deferred
+[ ] no false enabled claim
+
+DESTRUCTIVE SAFETY
+[ ] production reset impossible/carefully guarded
+[ ] test reset isolated
+[ ] dev reset explicit
+[ ] no startup wipe
+[ ] no automatic DROP production
+
+ERRORS
+[ ] no SQL leak
+[ ] no DB URL leak
+[ ] no password leak
+[ ] safe unique/FK errors
+[ ] DB unavailable safe
+[ ] SSL failure safe
+[ ] connection exhaustion safe
+
+LOGGING
+[ ] production SQL values not dumped
+[ ] connection URL redacted
+[ ] no secrets
+
+HEALTH
+[ ] DB readiness semantics mapped
+[ ] no secret details
+
+LOCAL DEVELOPMENT
+[ ] no Supabase required
+[ ] local PostgreSQL works
+[ ] current scripts work
+[ ] HMR/dev connection safe
+
+TESTING
+[ ] isolated DB
+[ ] never production fallback
+[ ] synthetic users
+[ ] synthetic Arabic content
+[ ] no real production data
+
+PHASE-1
+[ ] RLS/security foundation
+
+PHASE-4
+[ ] Academic Year
+
+PHASE-5
+[ ] file metadata
+
+PHASE-6
+[ ] Assessment/Question Bank
+
+PHASE-7
+[ ] Grades
+
+PHASE-8
+[ ] Attendance/Notifications/Support
+
+PHASE-9
+[ ] Reports/Exports
+
+PHASE-10
+[ ] no localization/UX regression
+
+PHASE-11
+[ ] no Native regression
+
+AUTHORIZATION
+[ ] Student own
+[ ] Student peer blocked
+[ ] Teacher managed Offering
+[ ] cross-Offering blocked
+[ ] Tenant Admin own
+[ ] cross-Tenant blocked
+[ ] Platform Admin operational-only boundary
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS/N/A
+
+DB
+[ ] db:check PASS
+[ ] db:generate CLEAN
+[ ] intended migrations only
+[ ] no schema drift
+
+DEPENDENCIES
+[ ] runtime delta 0 expected
+[ ] no Supabase JS DB client
+[ ] no ORM replacement
+[ ] no Redis
+[ ] no queue
+[ ] no unrelated upgrade
+
+EXTERNAL
+[ ] actual Supabase project provisioned status classified
+[ ] real connectivity status classified
+[ ] no fabricated host/project
+[ ] no printed credentials
+[ ] no production Storage/Auth/Realtime work
+
+REPEATABILITY
+[ ] config x2
+[ ] tenant isolation x2
+[ ] RLS x2
+[ ] fresh migration x2
+[ ] restore x2
+[ ] domain invariants x2
+[ ] local verify x2
+[ ] required flaky tests 0
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET DATABASE ARCHITECTURE
+================================================================
+
+CLIENTS
+   │
+   ├── WEB
+   ├── PWA
+   ├── IOS
+   └── ANDROID
+        │
+        ▼
+      FASTIFY
+        │
+        ├── AUTH
+        ├── RBAC
+        ├── RESOURCE POLICY
+        └── DOMAIN LOGIC
+        │
+        ▼
+  TRANSACTION BOUNDARY
+        │
+        ├── SET TRANSACTION-LOCAL TENANT CONTEXT
+        └── DRIZZLE QUERIES
+        │
+        ▼
+  SUPABASE POSTGRESQL
+        │
+        └── RLS DEFENSE-IN-DEPTH
+
+
+No direct browser DB access.
+
+
+================================================================
+CONNECTION TARGET
+================================================================
+
+RUNTIME API
+   │
+   ▼
+RUNTIME DB CONNECTION / POOL
+   │
+   ▼
+APPLICATION QUERIES
+
+
+CONTROLLED MIGRATION STEP
+   │
+   ▼
+DIRECT / MIGRATION CONNECTION
+   │
+   ▼
+SCHEMA MIGRATIONS
+
+
+Runtime and migration privileges are not conflated.
+
+
+================================================================
+TENANT CONTEXT TARGET
+================================================================
+
+REQUEST FOR TENANT A
+        │
+        ▼
+BEGIN TRANSACTION
+        │
+        ▼
+SET LOCAL TENANT = A
+        │
+        ▼
+AUTHORIZED QUERY
+        │
+        ▼
+COMMIT / ROLLBACK
+        │
+        ▼
+CONTEXT GONE
+
+
+Next pooled request:
+
+TENANT B
+
+must NEVER inherit A.
+
+
+================================================================
+SECURITY TARGET
+================================================================
+
+APP AUTHORIZATION
+       │
+       ▼
+RESOURCE POLICY
+       │
+       ▼
+AUTHORIZED SQL
+       │
+       ▼
+RLS SECONDARY DEFENSE
+
+
+Not:
+
+RLS only
+→ business authorization.
+
+
+================================================================
+BACKUP / RESTORE TARGET
+================================================================
+
+SOURCE DB
+   │
+   ▼
+SECURE BACKUP
+   │
+   ▼
+SEPARATE RESTORE TARGET
+   │
+   ▼
+MIGRATIONS / SCHEMA VALIDATION
+   │
+   ▼
+RLS VALIDATION
+   │
+   ▼
+DOMAIN-INTEGRITY VALIDATION
+
+
+No backup is considered operationally useful until restore is proven.
+
+
+================================================================
+MIGRATION TARGET
+================================================================
+
+PRE-DEPLOY VERIFY
+      │
+      ▼
+BACKUP / RECOVERY POINT AS APPROPRIATE
+      │
+      ▼
+ONE CONTROLLED MIGRATION RUNNER
+      │
+      ▼
+SCHEMA VALIDATION
+      │
+      ▼
+API DEPLOYMENT
+      │
+      ▼
+READINESS / SMOKE
+      │
+      ▼
+WEB DEPLOYMENT
+
+
+No multiple API replicas racing to migrate.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Production Database report.
+
+Return only a concise terminal summary using ACTUAL repository/source values.
+
+Do NOT fabricate:
+
+- Supabase project
+- database host
+- database password
+- pooler endpoint
+- provider region
+- Postgres version
+- role attributes
+- backup status
+- PITR status
+- test counts
+- migration counts
+- PASS values
+
+
+FIRST LINE MUST BE:
+
+PHASE 12 — PROMPT 2: COMPLETE
+
+or
+
+PHASE 12 — PROMPT 2: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 12 — PROMPT 2: COMPLETE
+or
+PHASE 12 — PROMPT 2: NOT COMPLETE
+
+
+Production Database:
+<PASS / NOT COMPLETE>
+
+
+Prompt-1 Prerequisite:
+<READY / NOT READY>
+
+
+Master Architecture DB Reconciliation:
+<PASS / FAIL>
+
+
+Database Target:
+<actual>
+
+
+Current Local Database:
+<actual>
+
+
+Production Database Provider:
+<actual>
+
+
+Real Supabase Project Provisioned:
+<YES / NO / UNKNOWN>
+
+
+Real Production Connectivity:
+<PASS / DEFERRED-EXTERNAL / NOT EXECUTABLE / FAIL>
+
+
+PostgreSQL Version:
+
+Local:
+<actual>
+
+Target:
+<actual / NOT YET PROVISIONED>
+
+
+ORM:
+<actual>
+
+Driver:
+<actual>
+
+
+Migration Source Of Truth:
+<actual>
+
+Parallel Migration System:
+NONE
+
+
+Runtime Database Config:
+<PASS / FAIL>
+
+Migration/Direct Config:
+<PASS / N/A / FAIL>
+
+Production Missing Config:
+<FAIL-CLOSED / FAIL>
+
+
+Connection Strings Logged:
+0
+
+Database Secrets In Client:
+0
+
+
+TLS:
+<PASS / FAIL>
+
+Production TLS Required:
+YES
+
+Insecure TLS Fallback:
+0
+
+rejectUnauthorized=false Global:
+NO
+
+
+Pooling:
+<PASS / FAIL>
+
+Runtime Mode:
+<actual>
+
+Migration Mode:
+<actual>
+
+Pool Max:
+<actual/configurable>
+
+Connection Timeout:
+<actual>
+
+Idle Timeout:
+<actual>
+
+Statement Timeout:
+<actual / N/A>
+
+Transaction Timeout:
+<actual / N/A>
+
+
+Prepared Statement Compatibility:
+<PASS / N/A / FAIL>
+
+
+Pool Singleton:
+<PASS / FAIL>
+
+Pool Per Request:
+NO
+
+
+Graceful Shutdown:
+<PASS / FAIL>
+
+
+Runtime DB Role:
+<actual>
+
+Migration/Admin DB Role:
+<actual>
+
+Runtime Superuser:
+<NO / provider limitation exact>
+
+Runtime BYPASSRLS:
+<NO / exact source-backed exception>
+
+Runtime Table Owner:
+<actual>
+
+RLS Owner-Bypass Risk:
+<RESOLVED / exact blocker>
+
+
+Runtime vs Migration Privilege Separation:
+<PASS / N/A / FAIL>
+
+
+Transaction-Local Tenant Context:
+<PASS / FAIL>
+
+Tenant Context Mechanism:
+<actual>
+
+Persistent Session Tenant SET:
+NO
+
+Context Bleed:
+0
+
+Rollback Clears Context:
+<PASS / FAIL>
+
+Exception Clears Context:
+<PASS / FAIL>
+
+Pool Reuse Isolation:
+<PASS / FAIL>
+
+Concurrent Tenant Isolation:
+<PASS / FAIL>
+
+
+No-Context Protected Query:
+BLOCKED
+
+Wrong-Tenant Protected Query:
+BLOCKED
+
+
+RLS:
+<PASS / FAIL>
+
+RLS Is Primary Authorization:
+NO
+
+Application Authorization Remains Primary:
+YES
+
+Broad Anonymous Policy:
+0
+
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+Platform Admin Operational Plane:
+<PASS / FAIL>
+
+
+search_path:
+<PASS / FAIL>
+
+
+Security-Definer Functions:
+<PASS / N/A / FAIL>
+
+
+Extensions:
+<actual>
+
+
+Unsupported Target Extensions:
+<0 OR exact blockers>
+
+
+Functions:
+<actual / N/A>
+
+Triggers:
+<actual / N/A>
+
+Views:
+<actual / N/A>
+
+
+Constraints:
+<PASS / FAIL>
+
+Foreign Keys:
+<PASS / FAIL>
+
+Unique Constraints:
+<PASS / FAIL>
+
+Indexes:
+<PASS / FAIL>
+
+
+Fresh Database Migration:
+<PASS / FAIL>
+
+Fresh Migration Run 1:
+<PASS / FAIL>
+
+Fresh Migration Run 2:
+<PASS / FAIL>
+
+
+Supported Upgrade:
+<PASS / N/A / FAIL>
+
+
+Migration Startup Strategy:
+<actual>
+
+
+API Auto-Migrates On Every Production Start:
+<YES / NO / actual>
+
+Multi-Instance Migration Race:
+<0 / exact blocker>
+
+
+Expand / Contract Strategy:
+<PASS / N/A / FAIL>
+
+
+Historical Migrations Rewritten:
+NO
+
+
+New Prompt-2 Migrations:
+<actual / NONE>
+
+Unexpected Migrations:
+0
+
+
+Academic Year History:
+<PASS / FAIL>
+
+
+Grades:
+<PASS / FAIL>
+
+Zero Distinct From Missing:
+YES
+
+Finalized Distinct:
+YES
+
+Released Distinct:
+YES
+
+Numeric Precision:
+<PASS / FAIL>
+
+
+Attendance:
+<PASS / FAIL>
+
+Missing Automatically Treated As Absent:
+NO unless canonical source explicitly says otherwise
+
+
+Assignments / Submissions:
+<PASS / FAIL>
+
+
+Assessments:
+<PASS / FAIL>
+
+Duplicate Attempt DB Race:
+0
+
+Answer-Key Privacy:
+<PASS / FAIL>
+
+Release Privacy:
+<PASS / FAIL>
+
+
+Question Bank:
+<PASS / FAIL>
+
+
+Notifications:
+<PASS / FAIL>
+
+
+Support:
+<PASS / FAIL>
+
+Internal Privacy:
+<PASS / FAIL>
+
+
+Audit:
+<PASS / FAIL>
+
+
+Reports / Exports:
+<PASS / FAIL>
+
+Historical Year:
+<PASS / FAIL>
+
+Duplicate Export DB Semantics:
+<0 / N/A>
+
+
+File Metadata:
+<PASS / N/A / FAIL>
+
+Public File URLs Introduced:
+NO
+
+Storage Migration Performed:
+NO
+
+
+Auth Provider Migration Performed:
+NO
+
+Realtime Migration Performed:
+NO
+
+Push Migration Performed:
+NO
+
+
+Seed Policy:
+<PASS / FAIL>
+
+Production Demo Seed:
+NO
+
+Production Test Seed:
+NO
+
+Hardcoded Platform Admin Password:
+0
+
+Platform Admin Bootstrap:
+<actual>
+
+
+Existing Data Migration Requirement:
+<NEW EMPTY DB / MIGRATE EXISTING DATA / actual>
+
+
+Data Migration Performed:
+<YES SOURCE-BACKED / NO / N/A>
+
+
+Existing Data Validation:
+<PASS / N/A / FAIL>
+
+
+Arabic Data Roundtrip:
+<PASS / FAIL>
+
+Timestamp Roundtrip:
+<PASS / FAIL>
+
+JSON Roundtrip:
+<PASS / N/A / FAIL>
+
+Numeric Roundtrip:
+<PASS / FAIL>
+
+
+Backup:
+<PASS / FAIL>
+
+Backup Type Tested:
+<actual>
+
+Backup Contains Synthetic Data Only:
+YES
+
+Backup Artifact Committed:
+NO
+
+
+Provider Managed Backup:
+<actual / DEFERRED-EXTERNAL / UNKNOWN>
+
+PITR:
+<actual / DEFERRED / N/A>
+
+
+Restore:
+<PASS / FAIL>
+
+Restored Into Separate DB:
+YES
+
+Restore Schema:
+<PASS / FAIL>
+
+Restore Constraints:
+<PASS / FAIL>
+
+Restore Indexes:
+<PASS / FAIL>
+
+Restore Functions:
+<PASS / N/A / FAIL>
+
+Restore Triggers:
+<PASS / N/A / FAIL>
+
+Restore RLS:
+<PASS / FAIL>
+
+Restore Domain Integrity:
+<PASS / FAIL>
+
+
+Production Reset Safety:
+<PASS / FAIL>
+
+Test Reset Can Target Production:
+NO
+
+Dev Reset Can Target Production Accidentally:
+NO
+
+
+Database Error Privacy:
+<PASS / FAIL>
+
+SQL Leak:
+0
+
+DB URL Leak:
+0
+
+Password Leak:
+0
+
+Raw Connection Error Leak:
+0
+
+
+Local Development:
+<PASS / FAIL>
+
+Supabase Credentials Required Locally:
+NO
+
+
+Test Database:
+<PASS / FAIL>
+
+Production Fallback:
+NONE
+
+
+Phase-11 Regression:
+<PASS / FAIL>
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+Phase-8 Regression:
+<PASS / FAIL>
+
+Phase-7 Regression:
+<PASS / FAIL>
+
+Phase-6 Regression:
+<PASS / FAIL>
+
+Phase-5 Regression:
+<PASS / FAIL>
+
+Phase-4 Regression:
+<PASS / FAIL>
+
+Phase-1 Security Regression:
+<PASS / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+
+RLS Representative:
+<PASS / FAIL>
+
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Schema Drift:
+<0 / actual>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<NONE / exact justified>
+
+Supabase JS Client Added For DB CRUD:
+NO
+
+ORM Replacement:
+NO
+
+Redis:
+NONE
+
+Queue:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Test Suites:
+<actual commands + actual counts/results>
+
+
+Repeatability:
+<PASS / FAIL>
+
+DB Config:
+<PASS x2 / FAIL>
+
+Production Fail-Closed Config:
+<PASS x2 / FAIL>
+
+Tenant Pool Reuse:
+<PASS x2 / FAIL>
+
+Concurrent Tenant Isolation:
+<PASS x2 / FAIL>
+
+No-Context Access:
+<BLOCKED x2 / FAIL>
+
+Student Peer:
+<BLOCKED x2 / FAIL>
+
+Teacher Cross-Offering:
+<BLOCKED x2 / FAIL>
+
+Tenant Admin Cross-Tenant:
+<BLOCKED x2 / FAIL>
+
+Platform Admin Academic:
+<BLOCKED x2 / FAIL>
+
+Fresh Migration:
+<PASS x2 / FAIL>
+
+Restore:
+<PASS x2 / FAIL>
+
+Restore RLS:
+<PASS x2 / FAIL>
+
+Academic Year:
+<PASS x2 / FAIL>
+
+Grade Zero/NULL:
+<PASS x2 / FAIL>
+
+Attendance Semantics:
+<PASS x2 / FAIL>
+
+Assessment Privacy:
+<PASS x2 / FAIL>
+
+Reports Representative:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / FAIL>
+
+Flaky Required Tests:
+<actual>
+
+
+External Production DB Provisioning:
+<actual / DEFERRED-EXTERNAL>
+
+Real Supabase Connectivity:
+<actual / DEFERRED-EXTERNAL>
+
+Provider Region:
+<actual / NOT YET SELECTED>
+
+Production DB Credentials Added To Repository:
+NO
+
+
+Known Connection/Pooling Blockers:
+<0 OR exact>
+
+Known RLS/Tenant-Context Blockers:
+<0 OR exact>
+
+Known Runtime-Role Blockers:
+<0 OR exact>
+
+Known Migration Blockers:
+<0 OR exact>
+
+Known Data-Migration Blockers:
+<0 OR exact>
+
+Known Backup/Restore Blockers:
+<0 OR exact>
+
+Known Domain Regression Blockers:
+<0 OR exact>
+
+Known Local Development Regressions:
+<0 OR exact>
+
+Known External Provisioning Dependencies:
+<actual / NONE>
+
+
+Production Storage Migration:
+NONE
+
+Production Auth Migration:
+NONE
+
+Production Realtime Migration:
+NONE
+
+Production Push Setup:
+NONE
+
+Web/API Production Deployment:
+NONE
+
+DNS Changes:
+NONE
+
+Production Signing:
+NONE
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-12 Prompt-2 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-2 gates pass:
+
+READY FOR PHASE 12 PROMPT 3
+
+Otherwise:
+
+NOT READY FOR PHASE 12 PROMPT 3
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 12 — PROMPT 3/~8
+
+PRODUCTION STORAGE
++
+SUPABASE STORAGE
++
+PRIVATE BUCKET ARCHITECTURE
++
+PROVIDER-NEUTRAL STORAGE INTERFACE
++
+LOCAL → PRODUCTION STORAGE PARITY
++
+PRIVATE OBJECTS
++
+OBJECT KEYS
++
+SERVER-SIDE AUTHORIZATION
++
+SIGNED URLS
++
+SHORT EXPIRY
++
+NO PERMANENT SIGNED URL STORAGE
++
+UPLOADS
++
+DOWNLOADS
++
+STREAMING
++
+LARGE FILES
++
+MIME
++
+SIZE LIMITS
++
+CORS
++
+CACHE HEADERS
++
+RANGE REQUESTS WHERE SOURCE-BACKED
++
+TEMPORARY EXPORTS
++
+RETENTION
++
+ORPHAN CLEANUP
++
+ASSIGNMENT FILES
++
+SUBMISSION FILES
++
+SUPPORT ATTACHMENTS
++
+REPORT EXPORTS
++
+BRANDING ASSETS
++
+NO PUBLIC BUCKET SHORTCUT
++
+NO SERVICE-ROLE CLIENT EXPOSURE
++
+USER A→B
++
+TENANT A→B
++
+PEER FILE PRIVACY
++
+BACKUP / RECOVERY
++
+PROVIDER OUTAGE
++
+LOCAL DEVELOPMENT PRESERVED
+
+
+Prompt 3 will implement the production private-storage layer while keeping the current Fastify authorization boundary and the same application-facing storage semantics.
+
+Do not begin Phase 12 Prompt 3 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

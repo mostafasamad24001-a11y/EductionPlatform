@@ -1,0 +1,6303 @@
+نبدأ الآن:
+
+PHASE 12 — PROMPT 1/~8
+
+وهذا هو أول برومبت من مرحلة:
+
+PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+ويبدأ فقط بعد أن يكون:
+
+PHASE 11 — CLOSED
+
+فعليًا وفق Prompt 10.
+
+إذا كان Replit قد أعاد:
+
+PHASE 11 — NOT CLOSED
+
+فلا تنفّذ هذا البرومبت، وأصلح Blockers Phase 11 أولًا.
+
+أما إذا كان Phase 11 قد أُغلق رسميًا بنجاح، فابدأ بهذا البرومبت.
+
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PHASE 11:
+10/10 COMPLETE / FORMALLY CLOSED — prerequisite
+
+CURRENT:
+Phase 12 — Prompt 1/~8
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+7 Prompts داخل Phase 12.
+
+الخطة الحالية:
+
+Prompt 1/~8
+PRODUCTION INFRASTRUCTURE INVENTORY
++
+MASTER ARCHITECTURE PRODUCTION RECONCILIATION
++
+LOCAL → PRODUCTION GAP ANALYSIS
++
+TARGET TOPOLOGY
++
+ENVIRONMENT MODEL
++
+SECRETS MODEL
++
+DOMAINS
++
+CORS
++
+DATABASE / STORAGE / AUTH / REALTIME / PUSH PROVIDER DECISIONS
++
+NO DEPLOYMENT YET
+
+Prompt 2/~8
+PRODUCTION DATABASE
++
+SUPABASE POSTGRESQL
++
+MIGRATION SAFETY
++
+POOLING
++
+SSL
++
+RLS
++
+BACKUP / RESTORE
++
+DATA-INTEGRITY
+
+Prompt 3/~8
+PRODUCTION STORAGE
++
+PRIVATE SUPABASE STORAGE
++
+SIGNED URLS
++
+UPLOAD / DOWNLOAD
++
+RETENTION
++
+MIME
++
+CORS
++
+SECURITY
+
+Prompt 4/~8
+PRODUCTION AUTH
++
+SUPABASE AUTH PROVIDER
++
+GOOGLE / APPLE / EMAIL
++
+JWT VALIDATION
++
+AUTH SUBJECT ↔ APP USER
++
+COOKIE / CSRF
++
+NATIVE CALLBACKS
+
+Prompt 5/~8
+PRODUCTION REALTIME
++
+NOTIFICATIONS
++
+PUSH ONLY IF SOURCE-BACKED
++
+DELIVERY INFRASTRUCTURE
++
+RECONNECT
++
+SEMANTIC INVALIDATION
+
+Prompt 6/~8
+PRODUCTION DEPLOYMENT
++
+WEB
++
+API
++
+DOMAINS
++
+TLS
++
+CORS
++
+CSP
++
+SECRETS
++
+HEALTH CHECKS
++
+OBSERVABILITY
+
+Prompt 7/~8
+PRODUCTION SECURITY
++
+OPERATIONS
++
+BACKUPS
++
+ROLLBACK
++
+LOAD
++
+PERFORMANCE
++
+COST
++
+FAILURE MODES
++
+INCIDENT HARDENING
+
+Prompt 8/~8
+FINAL PHASE-12 INTEGRATED CLOSURE
+
+
+IMPORTANT:
+
+THIS PROMPT IS INVENTORY + ARCHITECTURE RECONCILIATION.
+
+Do NOT deploy production yet.
+
+Do NOT migrate the database yet.
+
+Do NOT move files yet.
+
+Do NOT create Supabase buckets yet.
+
+Do NOT configure Google/Apple production OAuth yet.
+
+Do NOT add production APNs/FCM credentials yet.
+
+Do NOT change DNS yet.
+
+Do NOT create production cloud resources merely because they seem useful.
+
+Do NOT replace local providers before their dedicated prompts.
+
+Do NOT guess provider-specific values.
+
+Do NOT fabricate project IDs, URLs, secrets, domains, connection strings, regions, bucket names, JWT issuers, OAuth callback URLs, or deployment hosts.
+
+The purpose of Prompt 1 is to answer, from the actual Master Architecture and repository:
+
+WHAT EXISTS?
+WHAT IS LOCAL-ONLY?
+WHAT IS ALREADY PROVIDER-NEUTRAL?
+WHAT MUST CHANGE FOR PRODUCTION?
+WHAT MUST NOT CHANGE?
+WHICH PROVIDERS ARE ACTUALLY REQUIRED?
+WHICH SECRETS/DOMAINS/ENVIRONMENTS WILL BE NEEDED?
+WHAT ORDER MUST THE MIGRATION FOLLOW?
+
+Then create/repair only the architecture/configuration foundations necessary to make the future Phase-12 implementation safe.
+
+No production cutover yet.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 1 OF APPROXIMATELY 8
+
+PRODUCTION INFRASTRUCTURE INVENTORY
++
+MASTER ARCHITECTURE PRODUCTION RECONCILIATION
++
+ACTUAL REPOSITORY INFRASTRUCTURE AUDIT
++
+LOCAL-FIRST BASELINE REVALIDATION
++
+LOCAL → PRODUCTION GAP ANALYSIS
++
+PRODUCTION TARGET TOPOLOGY
++
+ENVIRONMENT MODEL
++
+DEVELOPMENT
++
+TEST
++
+STAGING / PREPRODUCTION ONLY IF SOURCE-BACKED
++
+PRODUCTION
++
+ENV VARIABLE INVENTORY
++
+SECRET CLASSIFICATION
++
+PUBLIC CONFIG CLASSIFICATION
++
+SERVER-ONLY CONFIG
++
+CLIENT-SAFE CONFIG
++
+DATABASE TARGET
++
+SUPABASE POSTGRESQL TARGET RECONFIRMATION
++
+CONNECTION MODELS
++
+POOLING INVENTORY
++
+SSL INVENTORY
++
+RLS / TRANSACTION-LOCAL CONTEXT PRESERVATION
++
+STORAGE TARGET
++
+PRIVATE SUPABASE STORAGE TARGET RECONFIRMATION
++
+SIGNED URL ARCHITECTURE
++
+AUTH TARGET
++
+SUPABASE AUTH PROVIDER TARGET RECONFIRMATION
++
+GOOGLE
++
+APPLE
++
+EMAIL/PASSWORD
++
+AUTH SUBJECT ↔ APPLICATION USER MAPPING
++
+REALTIME TARGET
++
+SUPABASE REALTIME ONLY IF SOURCE-BACKED
++
+SEMANTIC INVALIDATION ONLY
++
+PUSH TARGET
++
+ONLY IF PHASE-11 / MASTER ARCHITECTURE CONFIRMED
++
+WEB HOSTING TARGET INVENTORY
++
+API HOSTING TARGET INVENTORY
++
+DOMAIN MODEL
++
+SUBDOMAINS
++
+TLS
++
+CORS
++
+CSP
++
+COOKIE DOMAIN / SAMESITE / SECURE STRATEGY
++
+NATIVE ORIGINS
++
+OAUTH CALLBACK URL INVENTORY
++
+DEEP-LINK PRODUCTION DOMAIN INVENTORY
++
+UNIVERSAL LINKS / APP LINKS EXTERNAL REQUIREMENTS
++
+HEALTH CHECK INVENTORY
++
+LOGGING INVENTORY
++
+OBSERVABILITY INVENTORY
++
+BACKUP INVENTORY
++
+RESTORE REQUIREMENTS
++
+RATE-LIMIT INVENTORY
++
+EMAIL / OUTBOUND PROVIDERS ONLY IF SOURCE-BACKED
++
+FILE LIMITS
++
+DATABASE LIMITS
++
+RUNTIME LIMITS
++
+DEPLOYMENT SCRIPTS
++
+CI/CD INVENTORY
++
+DOCKER / NON-DOCKER DECISION FROM SOURCE
++
+OPENAPI PRODUCTION CONSIDERATIONS
++
+MIGRATION ORDER
++
+ROLLBACK ORDER
++
+ZERO-DOWNTIME CONSIDERATIONS
++
+PRODUCTION READINESS LEDGER
++
+NO ACTUAL PRODUCTION DEPLOYMENT
++
+NO ACTUAL CLOUD MIGRATION
++
+NO DOMAIN DNS CHANGE
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+CURRENT:
+PHASE 12 — PROMPT 1/~8
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+1 of approximately 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+0 / ~8
+
+PHASE 12 REMAINING AFTER SUCCESS:
+~7 / ~8
+
+Do not begin Prompt 2 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Produce a source-backed, repository-backed production architecture baseline before any production migration or deployment occurs.
+
+By the end of this Prompt:
+
+1. every current local infrastructure dependency must be identified.
+2. every existing provider abstraction must be identified.
+3. production provider requirements must be reconciled with Master Architecture.
+4. database target must be explicit.
+5. storage target must be explicit.
+6. auth target must be explicit.
+7. realtime target must be explicit.
+8. push target must reflect Phase-11 actual decision.
+9. web hosting requirements must be explicit.
+10. API hosting requirements must be explicit.
+11. required domains/subdomains must be explicit conceptually.
+12. required OAuth callbacks must be inventoried.
+13. required deep-link domains must be inventoried.
+14. environment separation must be explicit.
+15. client-safe config and server secrets must be separated.
+16. no secret may be exposed to Vite/client bundle accidentally.
+17. CORS architecture must be explicit.
+18. cookie/security architecture must be explicit.
+19. production TLS assumptions must be explicit.
+20. production CSP implications must be explicit.
+21. production rate-limit behavior must be inventoried.
+22. health-check requirements must be inventoried.
+23. logging/observability gaps must be inventoried.
+24. backup/restore requirements must be inventoried.
+25. deployment order must be defined.
+26. rollback requirements must be defined.
+27. no provider migration must occur yet.
+28. no real production secret must be committed.
+29. local development must remain functional after this prompt.
+30. future Phase-12 prompts must have one authoritative readiness ledger.
+
+
+================================================================
+ABSOLUTE RULE 1 — SOURCE FIRST
+================================================================
+
+Do not choose infrastructure based on generic preference.
+
+First read:
+
+Master Architecture
++
+actual repository
++
+actual existing abstractions
++
+Phase-11 final state.
+
+Use source-backed targets.
+
+
+================================================================
+ABSOLUTE RULE 2 — INVENTORY BEFORE MIGRATION
+================================================================
+
+Do not:
+
+change DB URL to Supabase
+create buckets
+enable Supabase Auth
+configure production domains
+deploy servers
+
+during Prompt 1.
+
+
+================================================================
+ABSOLUTE RULE 3 — NO SECRET INVENTION
+================================================================
+
+Never invent:
+
+SUPABASE_URL
+SUPABASE_PROJECT_REF
+DATABASE_URL
+DIRECT_URL
+SERVICE_ROLE_KEY
+ANON_KEY
+JWT_SECRET
+APPLE_CLIENT_SECRET
+GOOGLE_CLIENT_SECRET
+APNS_KEY
+FCM_PRIVATE_KEY
+SMTP_PASSWORD
+production domain
+
+Use placeholders/schema only where necessary.
+
+
+================================================================
+ABSOLUTE RULE 4 — CLIENT PUBLIC ≠ SERVER SECRET
+================================================================
+
+Classify every config variable.
+
+Examples conceptually:
+
+PUBLIC:
+client-safe application origin
+public Supabase URL if architecture requires
+public anon/publishable key if source requires
+
+SECRET:
+database credentials
+service role
+OAuth client secret
+signing secret
+APNs private key
+FCM service account
+SMTP credential
+internal API secret
+
+Do not put secrets behind `VITE_`.
+
+
+================================================================
+ABSOLUTE RULE 5 — SUPABASE SERVICE ROLE NEVER BROWSER AUTH
+================================================================
+
+The service-role credential must never become the browser/native end-user authorization path.
+
+
+================================================================
+ABSOLUTE RULE 6 — FASTIFY REMAINS AUTHORITATIVE APPLICATION BOUNDARY
+================================================================
+
+Do not move business authorization directly into frontend Supabase calls just because production uses Supabase services.
+
+Canonical pattern remains:
+
+WEB / NATIVE
+     │
+     ▼
+FASTIFY
+     │
+     ├── Auth/session validation
+     ├── RBAC/resource authorization
+     ├── domain logic
+     └── transaction-local tenant context
+     │
+     ▼
+POSTGRES / STORAGE / PROVIDERS
+
+
+================================================================
+ABSOLUTE RULE 7 — RLS REMAINS DEFENSE-IN-DEPTH
+================================================================
+
+Do not replace application authorization with RLS-only architecture.
+
+
+================================================================
+ABSOLUTE RULE 8 — STORAGE REMAINS PRIVATE
+================================================================
+
+Do not plan public bucket shortcuts.
+
+
+================================================================
+ABSOLUTE RULE 9 — REALTIME REMAINS SEMANTIC INVALIDATION
+================================================================
+
+If Supabase Realtime is source-backed:
+
+Realtime event
+→ invalidate/refetch authorized canonical API data
+
+not:
+
+Realtime payload
+→ trusted protected DTO.
+
+
+================================================================
+ABSOLUTE RULE 10 — LOCAL DEVELOPMENT MUST KEEP WORKING
+================================================================
+
+Production architecture additions must not make developers require production Supabase/cloud credentials merely to run local development.
+
+
+================================================================
+PART A — AUTHORITATIVE PRODUCTION REQUIREMENT RELOAD
+================================================================
+
+1. Re-read Master Architecture.
+
+Search explicitly for:
+
+2. production.
+
+3. deployment.
+
+4. Supabase.
+
+5. PostgreSQL.
+
+6. database hosting.
+
+7. storage.
+
+8. authentication.
+
+9. realtime.
+
+10. environment variables.
+
+11. domains.
+
+12. HTTPS/TLS.
+
+13. backups.
+
+14. observability.
+
+15. logging.
+
+16. monitoring.
+
+17. rate limiting.
+
+18. deployment topology.
+
+19. CI/CD.
+
+20. native production.
+
+21. web hosting.
+
+22. API hosting.
+
+23. OAuth callbacks.
+
+24. email.
+
+25. push.
+
+26. queue.
+
+27. CDN.
+
+28. caching.
+
+29. secrets.
+
+30. disaster recovery.
+
+
+================================================================
+PART B — ACTUAL REPOSITORY INFRASTRUCTURE INVENTORY
+================================================================
+
+Inspect actual current repository for:
+
+31. `.env.example`.
+
+32. `.env*` handling.
+
+33. Vite env access.
+
+34. API env schema.
+
+35. runtime config modules.
+
+36. deployment scripts.
+
+37. Dockerfiles.
+
+38. compose files.
+
+39. CI workflows.
+
+40. hosting configuration.
+
+41. database scripts.
+
+42. migration scripts.
+
+43. storage providers.
+
+44. auth providers.
+
+45. realtime providers.
+
+46. Push providers.
+
+47. email providers.
+
+48. health endpoints.
+
+49. logging setup.
+
+50. metrics.
+
+51. error tracking.
+
+52. OpenAPI production settings.
+
+53. CORS configuration.
+
+54. CSP/security headers.
+
+55. cookie settings.
+
+56. trusted proxies.
+
+57. rate limiting.
+
+58. static asset config.
+
+59. PWA service worker.
+
+60. Capacitor production config.
+
+
+================================================================
+PART C — CURRENT LOCAL BASELINE
+================================================================
+
+Document actual local architecture:
+
+61. local PostgreSQL.
+
+62. local file storage/provider.
+
+63. local AuthProvider.
+
+64. local realtime behavior actual.
+
+65. fake/disabled push actual.
+
+66. Web dev host.
+
+67. API dev host.
+
+68. test DB.
+
+69. test storage.
+
+70. migrations.
+
+Do not modify working local behavior.
+
+
+================================================================
+PART D — PROVIDER ABSTRACTION STATUS
+================================================================
+
+For each subsystem classify:
+
+IMPLEMENTED PROVIDER ABSTRACTION
+PARTIAL
+MISSING
+NOT REQUIRED
+
+Subsystems:
+
+71. DB connection.
+
+72. auth.
+
+73. storage.
+
+74. realtime.
+
+75. Push.
+
+76. email.
+
+77. logging.
+
+78. observability.
+
+Do not build providers prematurely; only repair abstraction boundary if clearly required for future production prompts.
+
+
+================================================================
+PART E — LOCAL → PRODUCTION GAP MATRIX
+================================================================
+
+Create/reuse living readiness ledger.
+
+For each infrastructure component capture internally:
+
+CURRENT LOCAL STATE
+TARGET PRODUCTION STATE
+GAP
+PROMPT THAT WILL IMPLEMENT IT
+BLOCKING DEPENDENCY
+SECURITY NOTES
+
+
+No giant standalone report.
+
+
+================================================================
+PART F — TARGET PRODUCTION TOPOLOGY
+================================================================
+
+Derive source-backed topology.
+
+Conceptually likely:
+
+Browser / PWA / Capacitor
+          │
+          ▼
+       HTTPS
+          │
+   ┌──────┴───────┐
+   ▼              ▼
+WEB HOST         API HOST
+                   │
+       ┌───────────┼────────────┐
+       ▼           ▼            ▼
+   Supabase     Storage      Auth Provider
+   PostgreSQL   Provider       / Supabase
+       │
+       ▼
+      RLS
+
+
+But DO NOT assume exact host/provider unless source says so.
+
+
+================================================================
+PART G — FRONTEND HOSTING TARGET
+================================================================
+
+Determine actual source target for production Web/PWA.
+
+Record:
+
+79. provider required/source-backed.
+
+80. static build output.
+
+81. SPA fallback.
+
+82. asset caching.
+
+83. service worker.
+
+84. environment injection.
+
+85. custom domain.
+
+86. HTTPS.
+
+87. deploy command.
+
+Do not deploy.
+
+
+================================================================
+PART H — API HOSTING TARGET
+================================================================
+
+Determine actual production hosting requirements for Fastify:
+
+88. long-running Node process or serverless compatibility.
+
+89. WebSocket/realtime needs.
+
+90. file streaming needs.
+
+91. upload limits.
+
+92. memory limits.
+
+93. timeout requirements.
+
+94. trusted proxy.
+
+95. health check.
+
+96. graceful shutdown.
+
+97. region/database latency.
+
+Do not pick a host unsupported by architecture.
+
+
+================================================================
+PART I — SERVERLESS COMPATIBILITY
+================================================================
+
+Audit whether current Fastify app assumes:
+
+98. long-lived memory.
+
+99. sockets.
+
+100. background intervals.
+
+101. filesystem persistence.
+
+102. local storage provider.
+
+103. sticky sessions.
+
+104. process-local rate limiting.
+
+Do not choose serverless deployment blindly if these assumptions conflict.
+
+
+================================================================
+PART J — STATELESS PRODUCTION API TARGET
+================================================================
+
+Identify what must become stateless before horizontal scale.
+
+Examples to inspect:
+
+105. sessions.
+
+106. upload state.
+
+107. export jobs.
+
+108. local file provider.
+
+109. in-memory rate limit.
+
+110. socket connections.
+
+111. caches.
+
+No implementation unless required foundation.
+
+
+================================================================
+PART K — DATABASE TARGET RECONFIRMATION
+================================================================
+
+Master Architecture target historically:
+Supabase PostgreSQL.
+
+Reconfirm from actual source.
+
+Do NOT migrate yet.
+
+
+================================================================
+PART L — DATABASE CONNECTION INVENTORY
+================================================================
+
+Inspect:
+
+112. Drizzle config.
+
+113. runtime DB client.
+
+114. migration connection.
+
+115. tests.
+
+116. pool settings.
+
+117. transaction behavior.
+
+118. connection string parsing.
+
+119. SSL.
+
+120. statement timeouts if actual.
+
+
+================================================================
+PART M — SUPABASE CONNECTION MODES
+================================================================
+
+Plan distinction between:
+
+121. direct connection.
+
+122. transaction/session pooler if required.
+
+123. migration/admin connection.
+
+Do not hardcode until actual Supabase deployment values exist.
+
+
+================================================================
+PART N — TRANSACTION-LOCAL RLS CONTEXT
+================================================================
+
+Critical.
+
+Verify production connection-pooling choice will preserve:
+
+124. transaction boundaries.
+
+125. `SET LOCAL` / transaction-local context semantics actual.
+
+126. no tenant context leakage.
+
+Do not choose pooling mode incompatible with current security design.
+
+
+================================================================
+PART O — MIGRATION CONNECTION
+================================================================
+
+Production migration tooling may require direct/non-pooled connection.
+
+Document requirement.
+
+Do not make runtime use privileged migration connection.
+
+
+================================================================
+PART P — DATABASE SSL
+================================================================
+
+Production should require secure connection according to provider.
+
+Do not disable certificate verification casually.
+
+
+================================================================
+PART Q — DATABASE CREDENTIAL CLASSES
+================================================================
+
+Separate:
+
+127. runtime app DB user.
+
+128. migration/admin DB user if architecture uses.
+
+129. local dev.
+
+130. test.
+
+No browser access.
+
+
+================================================================
+PART R — DATABASE PRIVILEGES
+================================================================
+
+Inventory expected runtime privileges.
+
+Do not run production app as unnecessary superuser if avoidable.
+
+
+================================================================
+PART S — RLS PRODUCTION PRESERVATION
+================================================================
+
+Plan exact verification in Prompt 2:
+
+131. policies.
+
+132. tenant context.
+
+133. app authorization.
+
+134. Platform Admin boundary.
+
+135. cross-tenant.
+
+136. Student peer.
+
+137. Teacher cross-Offering.
+
+
+================================================================
+PART T — DATABASE BACKUP REQUIREMENTS
+================================================================
+
+Determine source/provider capabilities needed:
+
+138. automatic backups.
+
+139. PITR if source/budget requires.
+
+140. manual backup.
+
+141. restore test.
+
+142. retention.
+
+Do not buy/enable provider features now.
+
+
+================================================================
+PART U — DATABASE RESTORE REQUIREMENT
+================================================================
+
+Phase 12 must include tested restore strategy, not only backup existence.
+
+Mark for Prompt 7/8 according to plan.
+
+
+================================================================
+PART V — DATABASE REGION
+================================================================
+
+Do not select region blindly.
+
+Requirements:
+
+143. user latency.
+
+144. API proximity.
+
+145. provider availability.
+
+146. legal/compliance if source says.
+
+Record unresolved external choice if actual.
+
+
+================================================================
+PART W — STORAGE TARGET RECONFIRMATION
+================================================================
+
+Reconfirm Master Architecture target:
+
+provider-neutral current local
+→ future private Supabase Storage
+
+if actual source still says so.
+
+
+================================================================
+PART X — STORAGE PROVIDER BOUNDARY
+================================================================
+
+Inspect current storage interface for:
+
+147. upload.
+
+148. delete.
+
+149. stream/download.
+
+150. signed URL / future.
+
+151. metadata.
+
+152. object keys.
+
+153. content type.
+
+154. size.
+
+155. range support actual.
+
+Prompt 3 will implement provider.
+
+
+================================================================
+PART Y — PRIVATE BUCKET PRINCIPLE
+================================================================
+
+All protected academic files remain private.
+
+No direct anonymous object URLs.
+
+
+================================================================
+PART Z — STORAGE OBJECT KEYS
+================================================================
+
+Server-generated canonical keys remain.
+
+Do not include sensitive user names unnecessarily.
+
+
+================================================================
+PART AA — STORAGE SIGNED URL STRATEGY
+================================================================
+
+Plan:
+
+authorization first
+→ short-lived signed URL only if architecture uses it.
+
+No permanent URL stored in DB/client.
+
+
+================================================================
+PART AB — STORAGE CORS
+================================================================
+
+Inventory whether direct client upload/download will even be used.
+
+If API remains proxy/authority:
+storage CORS may be minimal.
+
+Do not open bucket broadly.
+
+
+================================================================
+PART AC — LARGE FILE STRATEGY
+================================================================
+
+Re-read actual source-backed maximum.
+
+Determine if production upload transport must support large files.
+
+Do not invent multipart/resumable provider scheme yet.
+
+
+================================================================
+PART AD — STORAGE RETENTION
+================================================================
+
+Inventory:
+
+156. assignment attachments.
+
+157. submission files.
+
+158. support files.
+
+159. exports.
+
+160. branding.
+
+161. temporary artifacts.
+
+Define which require persistent vs temporary retention in later prompt.
+
+
+================================================================
+PART AE — AUTH TARGET RECONFIRMATION
+================================================================
+
+Reconfirm:
+
+Supabase Auth-compatible/provider
++
+Fastify authoritative boundary
+
+if source-backed.
+
+
+================================================================
+PART AF — AUTH PROVIDER INTERFACE
+================================================================
+
+Inspect current provider abstraction.
+
+Required future capability:
+
+162. verify identity/JWT.
+
+163. local auth.
+
+164. Supabase Auth.
+
+165. user mapping.
+
+166. refresh/session integration actual.
+
+Do not switch provider now.
+
+
+================================================================
+PART AG — AUTH SUBJECT VS APP USER ID
+================================================================
+
+Critical invariant:
+
+external auth subject MAY differ from application user ID.
+
+Production mapping must be explicit.
+
+Do not assume equality.
+
+
+================================================================
+PART AH — AUTH IDENTITY LINKING
+================================================================
+
+Inventory source requirements for:
+
+167. email/password.
+
+168. Google.
+
+169. Apple.
+
+170. same-email linking.
+
+171. provider identity records.
+
+172. account merge safety.
+
+Prompt 4 will implement.
+
+
+================================================================
+PART AI — GOOGLE OAUTH PRODUCTION REQUIREMENTS
+================================================================
+
+Inventory only:
+
+173. web client ID.
+
+174. client secret.
+
+175. authorized origins.
+
+176. redirect/callback URLs.
+
+177. Native callback handling if architecture requires.
+
+Do not configure real credentials.
+
+
+================================================================
+PART AJ — APPLE PRODUCTION REQUIREMENTS
+================================================================
+
+Inventory:
+
+178. Service ID / bundle relation.
+
+179. Team ID.
+
+180. Key ID.
+
+181. private key.
+
+182. redirect URL.
+
+183. Native/web distinctions.
+
+184. PKCE/state.
+
+No real secret now.
+
+
+================================================================
+PART AK — EMAIL/PASSWORD PRODUCTION
+================================================================
+
+Determine whether Supabase Auth email provider is source target.
+
+Inventory:
+
+185. email verification.
+
+186. password reset.
+
+187. redirect URLs.
+
+188. rate limiting.
+
+189. email templates.
+
+190. SMTP/custom email provider requirement if any.
+
+
+================================================================
+PART AL — AUTH EMAIL PROVIDER
+================================================================
+
+Do not add SMTP provider unless source/production requirement explicitly needs custom email delivery.
+
+Supabase default/custom path to be decided from actual architecture.
+
+
+================================================================
+PART AM — COOKIE PRODUCTION MODEL
+================================================================
+
+Inventory intended:
+
+191. Secure.
+
+192. HttpOnly.
+
+193. SameSite.
+
+194. Path.
+
+195. Domain.
+
+196. expiration.
+
+197. rotation.
+
+198. cross-origin requirements.
+
+Do not choose `SameSite=None` blindly.
+
+
+================================================================
+PART AN — WEB / API SAME-SITE TOPOLOGY
+================================================================
+
+Determine whether production topology should use same parent domain, e.g. conceptual:
+
+app.example.com
+api.example.com
+
+because cookie/CORS/security behavior depends on this.
+
+Do not invent actual domain.
+
+
+================================================================
+PART AO — NATIVE COOKIE MODEL
+================================================================
+
+Reconcile Prompt 3 with production API domain.
+
+Native WebView cookies must work securely.
+
+No access-token persistent workaround.
+
+
+================================================================
+PART AP — CORS INVENTORY
+================================================================
+
+List categories of allowed origins:
+
+199. local Web dev.
+
+200. test.
+
+201. production Web origin.
+
+202. approved Native origins.
+
+203. OAuth-related origins if relevant.
+
+No wildcard.
+
+
+================================================================
+PART AQ — CORS ENVIRONMENT SEPARATION
+================================================================
+
+Production should not accept dev localhost origins unless explicit operational need.
+
+Dev should remain usable.
+
+
+================================================================
+PART AR — CSP INVENTORY
+================================================================
+
+Inspect current CSP/security headers.
+
+Inventory future required production sources for:
+
+204. API.
+
+205. fonts.
+
+206. images.
+
+207. Supabase.
+
+208. OAuth.
+
+209. storage signed URLs.
+
+210. WebSocket/Reatime.
+
+211. analytics only if actual.
+
+Do not broaden `*`.
+
+
+================================================================
+PART AS — CSP NATIVE
+================================================================
+
+Ensure production CSP does not break Capacitor/WebView requirements, while not adding broad unsafe sources.
+
+Plan only.
+
+
+================================================================
+PART AT — HTTPS / TLS
+================================================================
+
+Production external traffic must be HTTPS.
+
+No production HTTP fallback.
+
+
+================================================================
+PART AU — HSTS
+================================================================
+
+Inventory whether hosting layer/app should set HSTS.
+
+Do not enable blindly in local/test.
+
+
+================================================================
+PART AV — TRUSTED PROXY
+================================================================
+
+If deployed behind proxy/load balancer:
+
+212. Fastify `trustProxy` strategy.
+
+213. secure cookies.
+
+214. IP rate limit accuracy.
+
+215. protocol detection.
+
+Do not use trust-all without provider reason.
+
+
+================================================================
+PART AW — DOMAIN INVENTORY
+================================================================
+
+Define conceptual required domain roles:
+
+216. primary Web app domain.
+
+217. API domain.
+
+218. OAuth callback domain.
+
+219. Universal Link domain if actual.
+
+220. Android App Link domain if actual.
+
+221. storage custom domain only if source-backed.
+
+Do not invent exact names.
+
+
+================================================================
+PART AX — WWW / ROOT REDIRECT
+================================================================
+
+Inventory desired canonical-host behavior if source says.
+
+No DNS changes now.
+
+
+================================================================
+PART AY — DEEP-LINK PRODUCTION REQUIREMENTS
+================================================================
+
+From Phase 11, identify external files needed later:
+
+222. Apple AASA.
+
+223. Android `assetlinks.json`.
+
+224. hosted HTTPS domain.
+
+225. bundle/package IDs.
+
+226. signing certificate fingerprints for Android if needed.
+
+Do not fabricate fingerprints.
+
+
+================================================================
+PART AZ — UNIVERSAL LINK HOSTING
+================================================================
+
+Plan well-known endpoint path and MIME/redirect constraints.
+
+Implementation/deployment later.
+
+
+================================================================
+PART BA — APP LINK HOSTING
+================================================================
+
+Same.
+
+
+================================================================
+PART BB — PWA PRODUCTION
+================================================================
+
+Inventory:
+
+227. manifest.
+
+228. icons.
+
+229. service worker.
+
+230. cache strategy.
+
+231. private API exclusion.
+
+232. update behavior.
+
+233. SPA routing.
+
+Prompt 6 deployment must preserve.
+
+
+================================================================
+PART BC — SERVICE WORKER ENVIRONMENT
+================================================================
+
+Ensure SW does not hardcode localhost or production API incorrectly.
+
+Do not change unless actual bug found.
+
+
+================================================================
+PART BD — API BASE URL CONFIG
+================================================================
+
+Inventory current client API-base logic.
+
+Target:
+
+environment-driven
+validated
+no hardcoded dev URL
+no arbitrary runtime injection.
+
+
+================================================================
+PART BE — NATIVE API BASE URL
+================================================================
+
+Production Native app must target HTTPS production API.
+
+Local physical-device development may use environment-specific LAN/dev endpoints.
+
+Do not mix production bundle with local server URL.
+
+
+================================================================
+PART BF — CONFIG BUILD-TIME VS RUNTIME
+================================================================
+
+Classify each config as:
+
+234. build-time public client config.
+
+235. server runtime secret/config.
+
+236. deployment metadata.
+
+Avoid requiring rebuild for server-only values.
+
+
+================================================================
+PART BG — ENV SCHEMA
+================================================================
+
+Inspect actual env validation.
+
+Production target should fail fast for missing required server config.
+
+Local optional providers should have safe defaults.
+
+
+================================================================
+PART BH — ENV NAMING
+================================================================
+
+Use consistent names.
+
+Do not create duplicate synonyms like:
+
+DATABASE_URL
+POSTGRES_URL
+DB_URL
+
+unless repository/provider requires.
+
+
+================================================================
+PART BI — PUBLIC ENV PREFIX
+================================================================
+
+Audit all `VITE_*`.
+
+Anything under Vite is assumed client-exposed.
+
+Secret values under public prefix:
+0.
+
+
+================================================================
+PART BJ — ENV EXAMPLE SECURITY
+================================================================
+
+`.env.example` may contain:
+
+variable names
+safe placeholders
+descriptions
+
+Never real values.
+
+
+================================================================
+PART BK — ENV FILE GITIGNORE
+================================================================
+
+Verify actual secret env files ignored.
+
+Do not modify unrelated ignore rules without need.
+
+
+================================================================
+PART BL — SECRET SCAN BASELINE
+================================================================
+
+Run repository scan for obvious committed:
+
+237. DB credentials.
+
+238. JWT/private keys.
+
+239. Supabase service role.
+
+240. OAuth secrets.
+
+241. APNs keys.
+
+242. FCM service-account keys.
+
+243. SMTP passwords.
+
+If actual secret exists:
+this is a blocker/security incident requiring immediate remediation strategy.
+
+Do not expose the secret in output.
+
+
+================================================================
+PART BM — SECRET ROTATION PLAN
+================================================================
+
+If existing leaked secret is found:
+mark compromised and require rotation.
+
+Do not print it.
+
+
+================================================================
+PART BN — SUPABASE PUBLIC VS SECRET KEYS
+================================================================
+
+Distinguish actual provider key classes.
+
+Do not blindly classify every Supabase key as secret.
+
+But service-role/elevated server credentials remain server-only.
+
+
+================================================================
+PART BO — DATABASE URL REDACTION
+================================================================
+
+Never log full production connection string.
+
+
+================================================================
+PART BP — OBSERVABILITY INVENTORY
+================================================================
+
+Inspect current:
+
+244. logger.
+
+245. request IDs.
+
+246. correlation IDs.
+
+247. error logs.
+
+248. structured logging.
+
+249. health metrics.
+
+250. performance metrics.
+
+251. exception tracking.
+
+Do not install vendor yet unless source-backed.
+
+
+================================================================
+PART BQ — LOG PRIVACY
+================================================================
+
+Production logs must not contain:
+
+252. passwords.
+
+253. tokens.
+
+254. refresh cookies.
+
+255. OAuth codes.
+
+256. PKCE verifier.
+
+257. signed URLs.
+
+258. push tokens.
+
+259. full private Support content.
+
+260. unnecessary student private data.
+
+
+================================================================
+PART BR — LOG LEVELS
+================================================================
+
+Inventory dev vs production verbosity.
+
+Production debug logging should be controlled.
+
+
+================================================================
+PART BS — REQUEST IDs
+================================================================
+
+If already present:
+preserve.
+
+If missing and architecture clearly needs:
+plan for Prompt 6/7.
+
+Do not overbuild now.
+
+
+================================================================
+PART BT — HEALTH CHECK INVENTORY
+================================================================
+
+Determine current endpoints:
+
+261. liveness.
+
+262. readiness.
+
+263. DB connectivity.
+
+264. storage/provider dependency checks.
+
+A health endpoint must not expose secret/system details.
+
+
+================================================================
+PART BU — LIVENESS VS READINESS
+================================================================
+
+Do not make liveness fail because optional provider is temporarily unavailable.
+
+Plan distinction if hosting uses it.
+
+
+================================================================
+PART BV — VERSION / BUILD INFO
+================================================================
+
+If health/status exposes build version:
+no secrets.
+
+Do not expose Git internals unnecessarily.
+
+
+================================================================
+PART BW — RATE LIMIT INVENTORY
+================================================================
+
+Inspect current rate limiters:
+
+265. auth.
+
+266. password reset.
+
+267. API general.
+
+268. uploads.
+
+269. exports.
+
+270. Support.
+
+271. push token registration actual.
+
+Production scaling implications:
+process-local vs shared.
+
+Do not add Redis now.
+
+
+================================================================
+PART BX — HORIZONTAL SCALE RATE LIMIT GAP
+================================================================
+
+If current limiter is memory-only:
+record production limitation.
+
+Phase 7 may address source-backed shared store if horizontal scaling requires.
+
+Do not automatically add Redis.
+
+
+================================================================
+PART BY — REALTIME TARGET RECONFIRMATION
+================================================================
+
+Re-read Master Architecture.
+
+If target:
+Supabase Realtime as provider-neutral semantic invalidation.
+
+Otherwise formal N/A.
+
+
+================================================================
+PART BZ — CURRENT REALTIME INVENTORY
+================================================================
+
+Inspect actual:
+
+272. Socket.IO.
+
+273. WebSocket.
+
+274. polling.
+
+275. in-memory event bus.
+
+276. provider interface.
+
+277. topics/channels.
+
+278. authorization.
+
+
+================================================================
+PART CA — REALTIME PRODUCTION GAP
+================================================================
+
+Determine:
+
+279. whether current WebSocket server requires sticky/long-lived deployment.
+
+280. whether Supabase Realtime replacement is source target.
+
+281. whether only certain domains use realtime.
+
+No implementation now.
+
+
+================================================================
+PART CB — REALTIME AUTHORITY
+================================================================
+
+Preserve:
+payload = hint.
+
+Canonical API refetch remains.
+
+
+================================================================
+PART CC — PUSH TARGET RECONFIRMATION
+================================================================
+
+Use ACTUAL Phase-11 Prompt-7 closure.
+
+If Push:
+NOT SOURCE-BACKED
+
+then production Push remains N/A.
+
+Do NOT add FCM/APNs in Phase 12.
+
+If Push:
+SOURCE-BACKED
+
+then inventory provider requirements for Prompt 5.
+
+
+================================================================
+PART CD — PUSH PRODUCTION REQUIREMENTS
+================================================================
+
+Only if required:
+
+282. iOS APNs route.
+
+283. Android FCM route.
+
+284. provider server credentials.
+
+285. token table actual.
+
+286. delivery infrastructure.
+
+287. invalid token cleanup.
+
+288. retries.
+
+289. privacy.
+
+No credentials now.
+
+
+================================================================
+PART CE — EMAIL / OUTBOUND MESSAGE INVENTORY
+================================================================
+
+Search source/repository for production requirements for:
+
+290. auth emails.
+
+291. password reset.
+
+292. verification.
+
+293. application emails.
+
+294. notifications email channel.
+
+Do not invent transactional email feature.
+
+
+================================================================
+PART CF — JOB / QUEUE INVENTORY
+================================================================
+
+Search:
+
+295. queues.
+
+296. workers.
+
+297. scheduled jobs.
+
+298. exports.
+
+299. reminders.
+
+300. notification dispatch.
+
+301. cleanup.
+
+Classify whether production requires durable worker infrastructure.
+
+Do not add one yet.
+
+
+================================================================
+PART CG — ASYNC EXPORTS
+================================================================
+
+Recall Phase-9 rule:
+async only if source-backed.
+
+Inspect actual final result.
+
+Do not invent queue infrastructure if exports remain synchronous/source-designed.
+
+
+================================================================
+PART CH — CRON / SCHEDULER
+================================================================
+
+If source has scheduled jobs:
+inventory.
+
+Otherwise N/A.
+
+
+================================================================
+PART CI — BACKGROUND CLEANUP
+================================================================
+
+Inventory source-backed cleanup needs:
+
+302. expired exports.
+
+303. orphan files.
+
+304. invalid push tokens.
+
+305. old sessions.
+
+306. temp records.
+
+Determine whether provider/server process handles or future scheduled job required.
+
+
+================================================================
+PART CJ — CACHE INVENTORY
+================================================================
+
+Inspect:
+
+307. application caches.
+
+308. query caches.
+
+309. API caches.
+
+310. HTTP caching.
+
+311. CDN assumptions.
+
+Do not add Redis/CDN blindly.
+
+
+================================================================
+PART CK — PRIVATE RESPONSE CACHE POLICY
+================================================================
+
+Production must not public-cache:
+
+312. Grades.
+
+313. Attendance.
+
+314. Support.
+
+315. submissions.
+
+316. private reports.
+
+317. signed URLs/files.
+
+
+================================================================
+PART CL — STATIC ASSET CACHE POLICY
+================================================================
+
+Fingerprint/static assets can be long-cached.
+
+Plan only.
+
+
+================================================================
+PART CM — CDN DECISION
+================================================================
+
+Use host-native static CDN if appropriate.
+
+Do not create separate CDN unless source/scale requires.
+
+
+================================================================
+PART CN — CSP / STATIC HOST INTERACTION
+================================================================
+
+Plan headers at correct layer:
+Web host vs API.
+
+Do not duplicate contradictory headers.
+
+
+================================================================
+PART CO — API SECURITY HEADERS
+================================================================
+
+Inventory current:
+
+318. CSP actual relevance.
+
+319. frame protection.
+
+320. MIME sniffing.
+
+321. referrer policy.
+
+322. permissions policy.
+
+323. HSTS.
+
+324. CORS.
+
+Prompt 6/7 hardens.
+
+
+================================================================
+PART CP — WEB SECURITY HEADERS
+================================================================
+
+Separate frontend static-host headers from API headers.
+
+
+================================================================
+PART CQ — COOKIE / DOMAIN TOPOLOGY MATRIX
+================================================================
+
+Model actual future cases conceptually:
+
+same site:
+`app.<domain>`
+`api.<domain>`
+
+vs cross-site providers.
+
+Determine cookie/CORS implications.
+
+Do not set values now.
+
+
+================================================================
+PART CR — SAME-SITE SECURITY
+================================================================
+
+Prefer least-permissive cookie policy compatible with actual topology.
+
+Do not default to `None`.
+
+
+================================================================
+PART CS — SECURE COOKIE
+================================================================
+
+Production must be Secure under HTTPS.
+
+
+================================================================
+PART CT — COOKIE DOMAIN
+================================================================
+
+Avoid broad `.example.com` if host-only cookie suffices.
+
+Source/topology first.
+
+
+================================================================
+PART CU — NATIVE WEBVIEW ORIGIN + COOKIE
+================================================================
+
+Reconcile Native session with production API origin.
+
+Identify any actual WebView cookie/SameSite requirement needing Prompt 4/6 production adjustments.
+
+
+================================================================
+PART CV — CORS + CREDENTIALS
+================================================================
+
+If cookies used:
+exact origins + credentials.
+
+Never `*`.
+
+
+================================================================
+PART CW — PREFLIGHT
+================================================================
+
+Inventory required headers/methods.
+
+No broad allow-all.
+
+
+================================================================
+PART CX — HTTP METHOD INVENTORY
+================================================================
+
+Ensure production proxy/host allows required:
+
+GET
+POST
+PATCH
+PUT actual
+DELETE
+OPTIONS
+
+without altering semantics.
+
+
+================================================================
+PART CY — UPLOAD BODY LIMIT
+================================================================
+
+Inventory Fastify/proxy/provider limits.
+
+Production host must support source-backed file size.
+
+Do not silently reduce product capability.
+
+
+================================================================
+PART CZ — REQUEST TIMEOUTS
+================================================================
+
+Inventory:
+
+325. normal API.
+
+326. upload.
+
+327. download.
+
+328. report/export generation.
+
+329. auth.
+
+Host/proxy timeout must not break valid operations.
+
+
+================================================================
+PART DA — RESPONSE STREAMING
+================================================================
+
+Determine whether private downloads stream through API.
+
+Production host must support.
+
+Do not pick incompatible runtime.
+
+
+================================================================
+PART DB — WEBSOCKET SUPPORT
+================================================================
+
+If current/provider realtime requires WebSockets:
+hosting target must support.
+
+Inventory only.
+
+
+================================================================
+PART DC — GRACEFUL SHUTDOWN
+================================================================
+
+Inspect current API shutdown handling.
+
+Production deployment should close:
+
+330. HTTP server.
+
+331. DB pool.
+
+332. socket/realtime.
+
+333. workers actual.
+
+Plan fix if missing in Prompt 6/7.
+
+
+================================================================
+PART DD — SIGNAL HANDLING
+================================================================
+
+Inventory SIGTERM/SIGINT.
+
+Do not assume serverless if process semantics needed.
+
+
+================================================================
+PART DE — READINESS DURING SHUTDOWN
+================================================================
+
+Future production should stop receiving traffic before resource shutdown if host supports.
+
+Plan only.
+
+
+================================================================
+PART DF — DATABASE MIGRATION DEPLOYMENT ORDER
+================================================================
+
+Define safe sequence conceptually:
+
+migration compatibility
+→ backend deployment
+→ frontend deployment
+
+or actual architecture-specific order.
+
+Avoid schema changes requiring instant coordinated cutover where possible.
+
+
+================================================================
+PART DG — EXPAND / CONTRACT PRINCIPLE
+================================================================
+
+If production migration later requires breaking schema:
+prefer compatible expand/contract sequence.
+
+Do not perform now.
+
+
+================================================================
+PART DH — ROLLBACK PRINCIPLE
+================================================================
+
+Future deployment rollback must not assume irreversible DB downgrade automatically.
+
+Classify:
+
+code rollback
+DB forward-fix
+storage/provider rollback
+
+Plan only.
+
+
+================================================================
+PART DI — DEPLOYMENT FAILURE MATRIX
+================================================================
+
+Inventory later handling for:
+
+334. DB migration succeeds, API deploy fails.
+
+335. API deploy succeeds, Web fails.
+
+336. storage config fails.
+
+337. OAuth provider misconfig.
+
+338. realtime provider unavailable.
+
+339. push provider unavailable.
+
+340. DNS/TLS issue.
+
+No implementation now.
+
+
+================================================================
+PART DJ — FEATURE-FLAG DEPLOYMENT
+================================================================
+
+Do not use feature flags as authorization.
+
+They may stage provider rollout only if existing architecture supports.
+
+
+================================================================
+PART DK — DATABASE CUTOVER STRATEGY
+================================================================
+
+Prompt 2 will define actual local→Supabase migration.
+
+Prompt 1 should identify whether production starts:
+
+new empty DB
+or
+data migration from existing environment.
+
+Use source/current project reality.
+
+Do not guess.
+
+
+================================================================
+PART DL — INITIAL PRODUCTION DATA
+================================================================
+
+Inventory whether production needs:
+
+341. migrations only.
+
+342. seed reference data.
+
+343. bootstrap Platform Admin.
+
+344. tenant seed.
+
+345. demo data.
+
+Do not seed demo data into production unless source requires.
+
+
+================================================================
+PART DM — PLATFORM ADMIN BOOTSTRAP
+================================================================
+
+Determine source-backed secure bootstrap mechanism.
+
+Do not create hardcoded admin credential.
+
+
+================================================================
+PART DN — FIRST ADMIN SECRET
+================================================================
+
+No default password in repository.
+
+
+================================================================
+PART DO — SEED SAFETY
+================================================================
+
+Production seed scripts must be idempotent or deliberately one-time.
+
+Plan.
+
+
+================================================================
+PART DP — DATABASE DATA MIGRATION TOOLING
+================================================================
+
+If current data must migrate:
+inventory safe export/import approach.
+
+Do not dump production-like data to repository.
+
+
+================================================================
+PART DQ — PII / STUDENT DATA
+================================================================
+
+Production migration/logging/backups must treat student private data appropriately.
+
+Do not copy real data into test fixtures.
+
+
+================================================================
+PART DR — TEST / STAGING DATA
+================================================================
+
+Use synthetic data.
+
+No production user data reuse unless explicit secure process/source-backed.
+
+
+================================================================
+PART DS — ENVIRONMENT MODEL
+================================================================
+
+Define actual supported environments.
+
+Minimum likely:
+
+development
+test
+production
+
+Add staging only if source/team workflow needs it.
+
+Do not create complexity for its own sake.
+
+
+================================================================
+PART DT — ENVIRONMENT ISOLATION
+================================================================
+
+Production must not share:
+
+346. database.
+
+347. storage bucket.
+
+348. OAuth credentials ideally.
+
+349. push tokens/provider environment.
+
+350. secrets.
+
+with local/test in unsafe ways.
+
+
+================================================================
+PART DU — TEST ENVIRONMENT
+================================================================
+
+Tests must remain local/deterministic.
+
+No production Supabase dependency for unit/integration suite.
+
+
+================================================================
+PART DV — STAGING DECISION
+================================================================
+
+If source does not require:
+do not mandate.
+
+If useful but not source-backed:
+mark optional operational enhancement, not closure blocker.
+
+
+================================================================
+PART DW — PRODUCTION CONFIG VALIDATION
+================================================================
+
+Design env schema so production fails startup if mandatory config missing.
+
+Local mode may use local providers.
+
+
+================================================================
+PART DX — PROVIDER SELECTION SWITCH
+================================================================
+
+Prefer explicit server env selection such as actual architecture supports:
+
+AUTH_PROVIDER
+STORAGE_PROVIDER
+REALTIME_PROVIDER
+
+only if repository/provider design needs it.
+
+Do not add generic abstraction knobs unnecessarily.
+
+
+================================================================
+PART DY — PROVIDER AUTO-DETECTION
+================================================================
+
+Avoid dangerous behavior like:
+
+if SUPABASE_URL exists then silently switch all providers.
+
+Prefer explicit configuration where needed.
+
+
+================================================================
+PART DZ — CLIENT PROVIDER CONFIG
+================================================================
+
+Frontend should not know internal database/storage service credentials.
+
+Only public config required for end-user provider integration.
+
+
+================================================================
+PART EA — AUTH CLIENT CONFIG
+================================================================
+
+If frontend needs public Supabase Auth settings:
+document actual public variables.
+
+No service role.
+
+
+================================================================
+PART EB — NATIVE BUNDLE CONFIG
+================================================================
+
+Production Native bundle public environment may be embedded.
+
+Secrets cannot.
+
+
+================================================================
+PART EC — BUILD VARIANT
+================================================================
+
+Determine if Capacitor production build requires separate env/build command.
+
+Do not duplicate app source.
+
+
+================================================================
+PART ED — PACKAGE SCRIPTS INVENTORY
+================================================================
+
+Inspect actual scripts.
+
+Identify needed future commands conceptually:
+
+351. build web.
+
+352. build API.
+
+353. DB migrate.
+
+354. DB check.
+
+355. test.
+
+356. production verify.
+
+357. cap sync.
+
+358. Android build.
+
+359. iOS open/build.
+
+Do not create redundant scripts if current ones suffice.
+
+
+================================================================
+PART EE — CI INVENTORY
+================================================================
+
+Inspect current CI.
+
+Determine actual gaps for:
+
+360. install.
+
+361. typecheck.
+
+362. lint.
+
+363. tests.
+
+364. build.
+
+365. db validation.
+
+366. OpenAPI.
+
+367. security scans.
+
+368. migration validation.
+
+369. artifact deployment.
+
+Prompt 6/7 can harden.
+
+
+================================================================
+PART EF — CI SECRETS
+================================================================
+
+No production secrets in workflow YAML.
+
+Use secret store in actual deployment platform later.
+
+
+================================================================
+PART EG — CI PULL-REQUEST SAFETY
+================================================================
+
+Production secrets should not be exposed to untrusted PR/fork contexts.
+
+Plan if relevant.
+
+
+================================================================
+PART EH — CI DATABASE
+================================================================
+
+Use isolated test DB.
+
+Do not run tests against production.
+
+
+================================================================
+PART EI — MIGRATION CI
+================================================================
+
+Future CI should verify migrations against clean DB.
+
+Already canonical local checks may cover.
+
+Inventory.
+
+
+================================================================
+PART EJ — OPENAPI PRODUCTION
+================================================================
+
+Determine:
+
+370. docs enabled in production?
+
+371. auth.
+
+372. sensitive schema exposure.
+
+373. route path.
+
+Do not expose operational secrets.
+
+Public API docs decision from source.
+
+
+================================================================
+PART EK — SWAGGER UI
+================================================================
+
+If current app includes it:
+decide source-backed production exposure.
+
+No implementation unless needed.
+
+
+================================================================
+PART EL — HEALTH ENDPOINT AUTH
+================================================================
+
+Liveness may be unauthenticated but minimal.
+
+Detailed diagnostics should not be public.
+
+
+================================================================
+PART EM — ERROR TRACKING
+================================================================
+
+Do not add Sentry/vendor unless source-backed.
+
+Inventory whether generic adapter needed.
+
+Usually defer.
+
+
+================================================================
+PART EN — METRICS
+================================================================
+
+Do not add Prometheus/vendor automatically.
+
+Inventory actual operational need.
+
+
+================================================================
+PART EO — LOGGING PROVIDER
+================================================================
+
+Structured stdout may be enough for host.
+
+Source/host first.
+
+
+================================================================
+PART EP — AUDIT LOG VS SYSTEM LOG
+================================================================
+
+Critical distinction:
+
+application Audit domain
+≠
+infrastructure logs.
+
+Do not merge.
+
+
+================================================================
+PART EQ — AUDIT LOG PRODUCTION
+================================================================
+
+Academic/admin Audit records stay canonical DB records.
+
+Infrastructure logger must not replace them.
+
+
+================================================================
+PART ER — PRODUCTION DATABASE AUDIT
+================================================================
+
+Audit tables/policies remain.
+
+No provider-specific bypass.
+
+
+================================================================
+PART ES — SECURITY HEADERS + OAUTH
+================================================================
+
+CSP/frame rules must not break OAuth callback/system-browser flow.
+
+Plan exact sources later.
+
+
+================================================================
+PART ET — SECURITY HEADERS + FILES
+================================================================
+
+`connect-src`, `img-src`, etc. may need signed storage domains if browser directly renders authorized file.
+
+Inventory.
+
+
+================================================================
+PART EU — SECURITY HEADERS + REALTIME
+================================================================
+
+If Supabase Realtime:
+`wss:` provider host may need connect-src.
+
+Do not add wildcard.
+
+
+================================================================
+PART EV — SECURITY HEADERS + NATIVE
+================================================================
+
+Capacitor scheme/source needs source-backed handling.
+
+No `*`.
+
+
+================================================================
+PART EW — API ERROR MODE
+================================================================
+
+Production must not expose dev stack traces.
+
+Inspect current env behavior.
+
+
+================================================================
+PART EX — SOURCE MAPS
+================================================================
+
+Determine production source map policy.
+
+Do not publish sensitive server source maps accidentally.
+
+Frontend source maps can be policy choice; source first.
+
+
+================================================================
+PART EY — BUILD MINIFICATION
+================================================================
+
+Inventory current Vite production build.
+
+No custom obfuscation requirement.
+
+
+================================================================
+PART EZ — CSP NONCES
+================================================================
+
+Do not add nonce architecture unless current hosting/render model needs it.
+
+
+================================================================
+PART FA — STATIC SPA CSP
+================================================================
+
+Prefer static compatible strict policy.
+
+Inventory actual script/style needs.
+
+
+================================================================
+PART FB — INLINE SCRIPT AUDIT
+================================================================
+
+Check whether production frontend depends on inline scripts/styles that complicate CSP.
+
+
+================================================================
+PART FC — THIRD-PARTY RESOURCE INVENTORY
+================================================================
+
+Search frontend for:
+
+374. external fonts.
+
+375. CDN scripts.
+
+376. embedded videos.
+
+377. maps actual.
+
+378. analytics.
+
+379. external images.
+
+Production CSP/privacy implications.
+
+Do not add third parties.
+
+
+================================================================
+PART FD — EXTERNAL VIDEO CONTENT
+================================================================
+
+If education platform supports video links/embeds:
+inventory host allowlists.
+
+Do not broaden CSP to arbitrary Web.
+
+
+================================================================
+PART FE — USER-SUPPLIED LINKS
+================================================================
+
+Existing safe external-link policy remains.
+
+Production CSP does not make them trusted inside app.
+
+
+================================================================
+PART FF — RATE-LIMIT PROXY IP
+================================================================
+
+If behind proxy:
+client IP extraction must be correct.
+
+Do not trust spoofed forwarded headers when proxy config unknown.
+
+
+================================================================
+PART FG — TRUST PROXY SOURCE
+================================================================
+
+Later configure according to actual host, not `true` blindly.
+
+
+================================================================
+PART FH — SECURE COOKIE PROXY
+================================================================
+
+HTTPS termination at proxy must still lead to Secure cookie behavior.
+
+
+================================================================
+PART FI — HOST HEADER
+================================================================
+
+Review whether app uses request Host to generate links/callbacks.
+
+Do not trust arbitrary Host for security-sensitive URLs.
+
+
+================================================================
+PART FJ — CANONICAL PUBLIC URL
+================================================================
+
+Prefer configured production base URL for outbound links/callbacks rather than untrusted request Host where relevant.
+
+
+================================================================
+PART FK — PASSWORD RESET LINKS
+================================================================
+
+Production reset redirect must use allowlisted configured app origin.
+
+No open redirect.
+
+
+================================================================
+PART FL — EMAIL VERIFICATION LINKS
+================================================================
+
+Same.
+
+
+================================================================
+PART FM — OAUTH CALLBACK URLs
+================================================================
+
+Strict configured values.
+
+No request-derived arbitrary callback.
+
+
+================================================================
+PART FN — CORS ORIGIN NORMALIZATION
+================================================================
+
+Do not use substring matching.
+
+Exact normalized origins.
+
+
+================================================================
+PART FO — TRAILING SLASH
+================================================================
+
+Normalize env origin formats consistently.
+
+
+================================================================
+PART FP — PORTS
+================================================================
+
+Production allowed origin matching must account for exact scheme/host/port.
+
+
+================================================================
+PART FQ — IPV6 / LOCALHOST
+================================================================
+
+Local dev may require explicit localhost variants.
+
+Production no broad local wildcard.
+
+
+================================================================
+PART FR — NETWORK SECURITY IOS
+================================================================
+
+Production HTTPS means no broad ATS exception.
+
+Record Prompt-11 result.
+
+
+================================================================
+PART FS — NETWORK SECURITY ANDROID
+================================================================
+
+Production HTTPS means no global cleartext allowance.
+
+Local dev may need debug-only behavior.
+
+Plan separate debug/release handling.
+
+
+================================================================
+PART FT — DEBUG VS RELEASE NATIVE CONFIG
+================================================================
+
+Identify current ability to separate:
+
+380. dev API endpoint.
+
+381. production API endpoint.
+
+382. cleartext debug allowance if truly required.
+
+383. release strict TLS.
+
+Do not implement insecure release config.
+
+
+================================================================
+PART FU — ANDROID SIGNING
+================================================================
+
+Inventory production requirements only.
+
+No keystore generation/commit in Prompt 1.
+
+
+================================================================
+PART FV — IOS SIGNING
+================================================================
+
+Inventory:
+
+384. Apple team.
+
+385. bundle ID.
+
+386. capabilities.
+
+387. entitlements.
+
+No certificate/profile creation.
+
+
+================================================================
+PART FW — APP STORE / PLAY STORE
+================================================================
+
+Out of scope for Prompt 1.
+
+Phase 13 release may handle store release readiness.
+
+Do not begin.
+
+
+================================================================
+PART FX — VERSIONING
+================================================================
+
+Inspect current app/package/native version source.
+
+Determine single-source strategy if current architecture already has one.
+
+Do not arbitrarily bump version.
+
+
+================================================================
+PART FY — BUILD NUMBER
+================================================================
+
+Inventory only.
+
+
+================================================================
+PART FZ — FEATURE ENVIRONMENT DRIFT
+================================================================
+
+Production must not differ in domain logic from local merely because provider changes.
+
+Provider swap should preserve canonical behavior.
+
+
+================================================================
+PART GA — DATA SEMANTICS PARITY
+================================================================
+
+Supabase PostgreSQL must preserve:
+
+388. Academic Year.
+
+389. Grade semantics.
+
+390. Attendance semantics.
+
+391. Assignments.
+
+392. Assessments.
+
+393. Question Bank.
+
+394. Reports.
+
+No provider-specific semantic rewrite.
+
+
+================================================================
+PART GB — STORAGE SEMANTICS PARITY
+================================================================
+
+Local vs Supabase Storage:
+same application-facing authorization/metadata semantics.
+
+
+================================================================
+PART GC — AUTH SEMANTICS PARITY
+================================================================
+
+Local vs Supabase Auth:
+same app user/RBAC/resource policy.
+
+
+================================================================
+PART GD — REALTIME SEMANTICS PARITY
+================================================================
+
+Realtime provider only changes invalidation transport.
+
+
+================================================================
+PART GE — PUSH SEMANTICS PARITY
+================================================================
+
+Push provider only changes delivery transport.
+
+
+================================================================
+PART GF — DATABASE QUERY COMPATIBILITY
+================================================================
+
+Audit Postgres extensions/functions current schema requires.
+
+Supabase PostgreSQL target should support them.
+
+Do not enable production extensions now.
+
+
+================================================================
+PART GG — EXTENSION INVENTORY
+================================================================
+
+List actual required extensions only.
+
+No speculative PostGIS/vector/etc.
+
+
+================================================================
+PART GH — CASE / COLLATION / TIMEZONE
+================================================================
+
+Inventory DB assumptions:
+
+395. timezone.
+
+396. collation.
+
+397. UUID generation.
+
+398. timestamps.
+
+399. case-insensitive behavior actual.
+
+Production DB should match.
+
+
+================================================================
+PART GI — DATABASE TIMEZONE
+================================================================
+
+Prefer UTC storage/canonical current architecture.
+
+Do not change domain dates.
+
+
+================================================================
+PART GJ — APP TIMEZONE
+================================================================
+
+Presentation remains localized; production infrastructure does not alter stored semantics.
+
+
+================================================================
+PART GK — CONNECTION POOL EXHAUSTION
+================================================================
+
+Inventory likely pool size/current settings.
+
+Prompt 2 will configure based on host/provider limits.
+
+Do not hardcode large pool.
+
+
+================================================================
+PART GL — N+1 / QUERY LOAD
+================================================================
+
+Not primarily Prompt 1.
+
+Record known production-critical DB hotspots if actual tests reveal.
+
+No premature optimization.
+
+
+================================================================
+PART GM — REPORT LARGE DATASETS
+================================================================
+
+Production DB/API limits must support Phase-9 bounded reporting/export behavior.
+
+Inventory.
+
+
+================================================================
+PART GN — STORAGE LARGE DATASETS
+================================================================
+
+Same.
+
+
+================================================================
+PART GO — BACKUP OF STORAGE
+================================================================
+
+Determine whether source requires independent storage backup/versioning.
+
+Do not assume DB backup includes files.
+
+
+================================================================
+PART GP — DISASTER RECOVERY INVENTORY
+================================================================
+
+Later Phase 7 should address:
+
+400. DB restore.
+
+401. storage recovery.
+
+402. secrets rotation.
+
+403. rollback.
+
+404. provider outage.
+
+Prompt 1 only maps.
+
+
+================================================================
+PART GQ — PROVIDER OUTAGE MATRIX
+================================================================
+
+Document later behavior for:
+
+405. DB unavailable.
+
+406. Storage unavailable.
+
+407. Auth provider unavailable.
+
+408. Realtime unavailable.
+
+409. Push unavailable.
+
+410. email unavailable.
+
+Core behavior:
+secondary provider outage should not cause unrelated data corruption.
+
+
+================================================================
+PART GR — REALTIME OUTAGE
+================================================================
+
+App should continue via normal API/refetch where practical.
+
+Realtime not authority.
+
+
+================================================================
+PART GS — PUSH OUTAGE
+================================================================
+
+If Push actual:
+in-app Notifications remain.
+
+Push failure should not fail academic transaction.
+
+
+================================================================
+PART GT — STORAGE OUTAGE
+================================================================
+
+File operation fails safely; unrelated app can remain available.
+
+
+================================================================
+PART GU — AUTH OUTAGE
+================================================================
+
+Existing sessions may behave according to canonical token/session semantics.
+
+Do not invent offline auth.
+
+
+================================================================
+PART GV — DB OUTAGE
+================================================================
+
+Readiness should fail appropriately.
+
+No fake success.
+
+
+================================================================
+PART GW — MAINTENANCE MODE
+================================================================
+
+Do not add unless source requires.
+
+
+================================================================
+PART GX — DEPLOYMENT FREEZE
+================================================================
+
+No feature freeze mechanism required here.
+
+
+================================================================
+PART GY — PRODUCTION READINESS LEDGER
+================================================================
+
+Create/reuse one living internal project document if repository already has architecture/readiness docs.
+
+Do NOT create a huge generated report.
+
+Ledger sections should cover:
+
+411. Database.
+
+412. Storage.
+
+413. Auth.
+
+414. Realtime.
+
+415. Push.
+
+416. Web hosting.
+
+417. API hosting.
+
+418. Domains/DNS.
+
+419. TLS.
+
+420. CORS/CSP.
+
+421. cookies.
+
+422. secrets.
+
+423. logging.
+
+424. observability.
+
+425. backups.
+
+426. deployment.
+
+427. rollback.
+
+428. Native production.
+
+429. external provider validations.
+
+
+================================================================
+PART GZ — LEDGER STATUS VALUES
+================================================================
+
+Use concise statuses:
+
+CURRENT
+READY-FOR-IMPLEMENTATION
+MISSING
+N/A
+DEFERRED
+BLOCKED
+
+Do not mark production READY before dedicated implementation prompts.
+
+
+================================================================
+PART HA — DO NOT STORE SECRETS IN LEDGER
+================================================================
+
+Only variable names/requirements.
+
+
+================================================================
+PART HB — PRODUCTION ENV CONTRACT
+================================================================
+
+Define/repair typed env schema architecture if repository currently lacks a reliable central validator.
+
+But do not overbuild.
+
+Requirements:
+
+430. server-only vars validated server-side.
+
+431. client public vars validated separately.
+
+432. local defaults safe.
+
+433. production missing required value fails clearly.
+
+434. secrets never serialized to client.
+
+
+================================================================
+PART HC — ENV VALIDATION TESTS
+================================================================
+
+If env schema changes:
+
+435. valid dev.
+
+436. valid test.
+
+437. missing required production.
+
+438. malformed URL.
+
+439. invalid provider enum.
+
+440. client secret under public prefix detection if tooling supports.
+
+
+================================================================
+PART HD — NO SECRET DUMP ON ENV ERROR
+================================================================
+
+Validation errors name missing variable, not its value.
+
+
+================================================================
+PART HE — ENV BOOLEAN PARSING
+================================================================
+
+Avoid `"false"` becoming truthy accidentally.
+
+Use schema.
+
+
+================================================================
+PART HF — ENV URL VALIDATION
+================================================================
+
+Production origins:
+HTTPS requirement where applicable.
+
+
+================================================================
+PART HG — ENV ORIGIN VALIDATION
+================================================================
+
+CORS origins must be origins, not arbitrary paths.
+
+
+================================================================
+PART HH — ENV CSV LIST
+================================================================
+
+If allowed origins stored as list:
+trim/dedupe/validate.
+
+No substring matching.
+
+
+================================================================
+PART HI — ENV PROVIDER MODE
+================================================================
+
+Explicit provider value should reject unknown enum.
+
+
+================================================================
+PART HJ — LOCAL FALLBACK
+================================================================
+
+Do not silently use production provider when local env missing.
+
+Local should intentionally select local provider.
+
+
+================================================================
+PART HK — PRODUCTION FALLBACK
+================================================================
+
+Do not silently fall back from missing production storage/auth to insecure local provider in production.
+
+Production configuration must fail safely.
+
+
+================================================================
+PART HL — NODE ENV
+================================================================
+
+Do not rely solely on NODE_ENV for every provider.
+
+Use actual repository configuration pattern.
+
+
+================================================================
+PART HM — BUILD MODE
+================================================================
+
+Vite mode/client environment actual.
+
+No secret injection.
+
+
+================================================================
+PART HN — PRODUCTION FILESYSTEM
+================================================================
+
+Current local storage provider must not be assumed durable on ephemeral production host.
+
+Record as production blocker to be solved Prompt 3.
+
+Do not deploy with local filesystem storage.
+
+
+================================================================
+PART HO — PROCESS MEMORY
+================================================================
+
+Any in-memory state that affects correctness under multi-instance production must be inventoried.
+
+Examples:
+
+441. rate limit.
+
+442. export jobs.
+
+443. token caches.
+
+444. realtime subscribers.
+
+445. session state.
+
+Do not automatically externalize unless source needs scale.
+
+
+================================================================
+PART HP — MULTI-INSTANCE COMPATIBILITY
+================================================================
+
+Classify each process-local component:
+
+SAFE LOCAL CACHE
+NOT SAFE FOR MULTI-INSTANCE
+N/A
+
+Future Prompt 6/7 resolves production-required ones.
+
+
+================================================================
+PART HQ — STICKY SESSION REQUIREMENT
+================================================================
+
+Do not rely on sticky session for auth if canonical cookie/token architecture is stateless enough.
+
+Realtime may have separate connection semantics.
+
+
+================================================================
+PART HR — SESSION STORE
+================================================================
+
+Inspect whether server sessions are database/in-memory/cookie/token-based.
+
+Do not add Redis if not needed.
+
+
+================================================================
+PART HS — AUTH REFRESH TOKENS
+================================================================
+
+Local opaque refresh token persistence actual.
+
+Determine how Supabase Auth production model integrates without violating Fastify boundary.
+
+Prompt 4 resolves.
+
+Do not preemptively delete local auth implementation.
+
+
+================================================================
+PART HT — SUPABASE JWT VERIFICATION
+================================================================
+
+Inventory expected verification mechanism:
+
+446. JWKS/public key.
+
+447. issuer.
+
+448. audience.
+
+449. expiration.
+
+450. subject mapping.
+
+No actual production issuer yet.
+
+
+================================================================
+PART HU — JWKS CACHING
+================================================================
+
+Plan safe bounded caching if provider requires.
+
+No implementation unless foundation actual.
+
+
+================================================================
+PART HV — JWT ALGORITHM
+================================================================
+
+Do not hardcode unsupported legacy assumptions.
+
+Source/provider docs later during Prompt 4.
+
+
+================================================================
+PART HW — SERVICE ROLE USE
+================================================================
+
+Inventory legitimate server-only operations if any.
+
+Default:
+application DB connection/service boundary, not browser.
+
+No end-user identity impersonation shortcut.
+
+
+================================================================
+PART HX — SUPABASE RLS VS APP DB CONNECTION
+================================================================
+
+Reconcile current transaction-local tenant context design with Supabase hosted Postgres.
+
+Do not switch app to direct browser Supabase DB queries.
+
+
+================================================================
+PART HY — STORAGE SERVICE ROLE
+================================================================
+
+If server uses elevated storage credential:
+resource authorization MUST happen before storage operation.
+
+No client exposure.
+
+
+================================================================
+PART HZ — SIGNED URL CREATION
+================================================================
+
+Server only after resource authorization if source architecture requires.
+
+
+================================================================
+PART IA — REALTIME CLIENT ACCESS
+================================================================
+
+If frontend connects to Supabase Realtime:
+channel authorization/security must prevent using payload as protected data.
+
+Prefer semantic IDs/hints.
+
+
+================================================================
+PART IB — REALTIME RLS
+================================================================
+
+Inventory Supabase Realtime RLS/provider requirements for Prompt 5.
+
+Do not implement now.
+
+
+================================================================
+PART IC — NOTIFICATION DATABASE TRIGGERS
+================================================================
+
+Do not move application notification audience/business logic into DB triggers unless source explicitly says.
+
+Keep domain services canonical.
+
+
+================================================================
+PART ID — DATABASE TRIGGERS INVENTORY
+================================================================
+
+List existing triggers/functions.
+
+Ensure future Supabase migration includes them.
+
+
+================================================================
+PART IE — FUNCTIONS / PROCEDURES
+================================================================
+
+Same.
+
+
+================================================================
+PART IF — SEQUENCES / ENUMS / CHECKS
+================================================================
+
+Inventory for migration compatibility.
+
+
+================================================================
+PART IG — CASE-SENSITIVE IDENTIFIERS
+================================================================
+
+Ensure migration tooling supports actual schema naming.
+
+
+================================================================
+PART IH — OPENAPI BASE URL
+================================================================
+
+Production docs/schema may need server URL config.
+
+Do not hardcode domain.
+
+
+================================================================
+PART II — CORS + OPENAPI UI
+================================================================
+
+No broad CORS just for Swagger.
+
+
+================================================================
+PART IJ — CLIENT BUILD BASE PATH
+================================================================
+
+Verify if production app serves at root or subpath.
+
+Source target first.
+
+
+================================================================
+PART IK — SPA FALLBACK
+================================================================
+
+Hosting must route unknown client routes to index without intercepting static files/well-known deep-link files incorrectly.
+
+
+================================================================
+PART IL — WELL-KNOWN PATHS
+================================================================
+
+Universal/App Link files must not be SPA fallback HTML.
+
+Record deployment requirement.
+
+
+================================================================
+PART IM — ROBOTS / INDEXING
+================================================================
+
+Determine source behavior.
+
+Private app pages should not leak sensitive content through static metadata anyway.
+
+Do not overbuild SEO.
+
+
+================================================================
+PART IN — PUBLIC LANDING PAGE
+================================================================
+
+If source app has one:
+inventory separately from authenticated SPA.
+
+No new marketing site.
+
+
+================================================================
+PART IO — CACHE HEADERS SPA
+================================================================
+
+Plan:
+hashed assets immutable/long-lived
+HTML shorter/no-cache as appropriate
+service worker update-safe.
+
+Implementation later.
+
+
+================================================================
+PART IP — API CACHE HEADERS
+================================================================
+
+Private APIs default safe.
+
+No broad CDN cache.
+
+
+================================================================
+PART IQ — FILE DOWNLOAD CACHE HEADERS
+================================================================
+
+Private/download semantics from Phase 5/9 remain.
+
+
+================================================================
+PART IR — COMPRESSION
+================================================================
+
+Inventory current host/API compression.
+
+Do not compress already-compressed large binary unnecessarily.
+
+Production host may handle static compression.
+
+
+================================================================
+PART IS — HTTP/2 / HTTP/3
+================================================================
+
+Hosting detail, not application requirement unless source says.
+
+Do not engineer.
+
+
+================================================================
+PART IT — IPV6
+================================================================
+
+Provider detail, not blocker unless actual.
+
+
+================================================================
+PART IU — CLOCK / NTP
+================================================================
+
+Production infrastructure should use normal provider clock; Assessment server timing remains canonical.
+
+No special service.
+
+
+================================================================
+PART IV — TIMEZONE ENV
+================================================================
+
+Server should not rely on host local timezone for business semantics.
+
+Audit current code for local timezone assumptions.
+
+Fix only obvious production blocker if source-backed.
+
+
+================================================================
+PART IW — FILE PATH ASSUMPTIONS
+================================================================
+
+Search server for:
+
+451. cwd-relative persistent storage.
+
+452. OS-specific separators.
+
+453. local temp dirs.
+
+Classify what breaks ephemeral cloud host.
+
+
+================================================================
+PART IX — CASE-SENSITIVE FS
+================================================================
+
+Production Linux may expose filename import-case bugs.
+
+Run build/tests in current Linux environment where possible.
+
+
+================================================================
+PART IY — STATIC FILE PATHS
+================================================================
+
+Do not serve private storage directory publicly.
+
+
+================================================================
+PART IZ — UPLOAD TEMP DIRECTORY
+================================================================
+
+If multipart uses temp disk:
+inventory lifecycle and host storage constraints.
+
+
+================================================================
+PART JA — MEMORY UPLOAD
+================================================================
+
+If upload buffers entire file:
+record production risk for source-backed large limits.
+
+Prompt 3 can resolve within storage architecture.
+
+
+================================================================
+PART JB — BODY LIMIT CONFIG
+================================================================
+
+Inventory API parser/multipart limits.
+
+
+================================================================
+PART JC — HOST PROXY BODY LIMIT
+================================================================
+
+Must be considered in deployment Prompt 6.
+
+
+================================================================
+PART JD — DATABASE MIGRATION LOCKING
+================================================================
+
+Inventory high-risk large-table migration patterns if actual.
+
+Prompt 2 hardens.
+
+
+================================================================
+PART JE — MIGRATION TRANSACTIONS
+================================================================
+
+Review Drizzle migration behavior.
+
+Do not assume all DDL transactional without verification.
+
+
+================================================================
+PART JF — PRODUCTION MIGRATION BACKUP
+================================================================
+
+Plan backup/restore point before risky migration where provider supports.
+
+
+================================================================
+PART JG — MIGRATION ACCESS CONTROL
+================================================================
+
+Only controlled deployment process executes migrations.
+
+App runtime should not auto-run destructive migrations at every startup unless architecture explicitly uses safe mechanism.
+
+
+================================================================
+PART JH — STARTUP AUTO-MIGRATION AUDIT
+================================================================
+
+Inspect whether API runs migrations on boot.
+
+Classify production safety.
+
+Do not change blindly.
+
+
+================================================================
+PART JI — MULTI-INSTANCE MIGRATION RACE
+================================================================
+
+If migrations run at startup, multiple instances could race.
+
+Record as production blocker for Prompt 2/6 if actual.
+
+
+================================================================
+PART JJ — BOOTSTRAP ADMIN RACE
+================================================================
+
+If bootstrap logic creates initial admin/config, must be idempotent.
+
+Inventory.
+
+
+================================================================
+PART JK — FEATURE DEFAULTS
+================================================================
+
+Production defaults should not accidentally enable privileged features.
+
+Use existing canonical settings.
+
+
+================================================================
+PART JL — DEMO / DEV ROUTES
+================================================================
+
+Search for:
+
+454. dev-only endpoints.
+
+455. test login.
+
+456. debug routes.
+
+457. fake provider controls.
+
+458. seed endpoints.
+
+Production must disable/remove.
+
+Do not remove required development tooling globally; gate by environment.
+
+
+================================================================
+PART JM — TEST DATA ENDPOINTS
+================================================================
+
+Must not be production-accessible.
+
+
+================================================================
+PART JN — MOCK PROVIDERS
+================================================================
+
+Local fake providers must not activate silently in production.
+
+
+================================================================
+PART JO — DEVELOPMENT BANNERS
+================================================================
+
+If dev UI exists:
+production hidden.
+
+No security dependency.
+
+
+================================================================
+PART JP — CONSOLE LOGGING
+================================================================
+
+Remove/disable sensitive debug console logs in production paths if found.
+
+Do not remove useful safe structured server logging.
+
+
+================================================================
+PART JQ — FRONTEND ERROR LOGGING
+================================================================
+
+No token/private DTO dump in console.
+
+
+================================================================
+PART JR — PRODUCTION SOURCE MAP SECRET SCAN
+================================================================
+
+If frontend source maps generated:
+they should still contain no secrets because secrets never client-bundled.
+
+Server source maps not publicly exposed.
+
+
+================================================================
+PART JS — CLIENT BUNDLE ENV SCAN
+================================================================
+
+Build frontend and inspect generated output for known secret variable names/values patterns where deterministic.
+
+Do not expose actual secrets in summary.
+
+
+================================================================
+PART JT — FRONTEND BUNDLE DB ACCESS
+================================================================
+
+Ensure no database credential/client direct privileged DB path.
+
+
+================================================================
+PART JU — FRONTEND STORAGE CREDENTIAL
+================================================================
+
+Only public storage/auth config if source architecture requires.
+
+No service role.
+
+
+================================================================
+PART JV — NATIVE BUNDLE SECRET SCAN
+================================================================
+
+Same for Capacitor Web build/static assets.
+
+
+================================================================
+PART JW — MOBILE CONFIG FILES
+================================================================
+
+Distinguish public native provider config from secrets.
+
+Do not label public Firebase app config as server secret, but do not fabricate/add production files now.
+
+
+================================================================
+PART JX — APPLE ASSOCIATED DOMAINS
+================================================================
+
+Production entitlement may contain domain later.
+
+No placeholder invalid production domain committed unless current environment supports configurable build.
+
+Inventory.
+
+
+================================================================
+PART JY — ANDROID INTENT FILTER DOMAIN
+================================================================
+
+Same.
+
+
+================================================================
+PART JZ — ENV-SPECIFIC NATIVE LINKS
+================================================================
+
+Avoid production app accepting dev domains unless source requires.
+
+Plan release/debug separation.
+
+
+================================================================
+PART KA — TESTING PRODUCTION CONFIG WITHOUT REAL CLOUD
+================================================================
+
+Use mocked/config-validation tests.
+
+Do not require production credentials to pass local test suite.
+
+
+================================================================
+PART KB — CONFIG FAIL-CLOSED TEST
+================================================================
+
+Simulate production mode missing mandatory config.
+
+Expected:
+clear startup/config failure, not fallback to insecure local provider.
+
+
+================================================================
+PART KC — LOCAL MODE TEST
+================================================================
+
+Missing production vars:
+local app still starts using local providers.
+
+
+================================================================
+PART KD — SECRET CLASSIFICATION TEST
+================================================================
+
+Static test/lint or documented assertion:
+server secret env names are not referenced by Web source.
+
+Implement small guard only if useful/current tooling supports.
+
+
+================================================================
+PART KE — ORIGIN CLASSIFICATION TEST
+================================================================
+
+Validate production CORS parser against:
+
+459. exact valid origin.
+
+460. attacker suffix.
+
+461. path appended.
+
+462. malformed.
+
+463. wildcard.
+
+464. localhost in production.
+
+
+================================================================
+PART KF — PUBLIC URL VALIDATION TEST
+================================================================
+
+Production Web/API base URL must be valid HTTPS where applicable.
+
+
+================================================================
+PART KG — COOKIE CONFIG TEST
+================================================================
+
+Production:
+Secure.
+
+SameSite/domain actual.
+
+Development:
+works locally without weakening production.
+
+
+================================================================
+PART KH — TRUST PROXY TEST
+================================================================
+
+If current implementation already has config:
+test known trusted mode.
+
+Do not guess provider yet.
+
+
+================================================================
+PART KI — DATABASE CONFIG TEST
+================================================================
+
+Current local DB URL valid.
+
+Future production placeholders not required locally.
+
+
+================================================================
+PART KJ — STORAGE PROVIDER CONFIG TEST
+================================================================
+
+Local mode:
+local.
+
+Production without configured source-required provider:
+fail closed when eventually switched.
+
+Do not enable production provider now.
+
+
+================================================================
+PART KK — AUTH PROVIDER CONFIG TEST
+================================================================
+
+Same.
+
+
+================================================================
+PART KL — REALTIME PROVIDER CONFIG TEST
+================================================================
+
+Same.
+
+
+================================================================
+PART KM — PUSH CONFIG TEST
+================================================================
+
+If Push N/A:
+no production push config required.
+
+If required:
+production provider config later.
+
+Local fake/disabled remains.
+
+
+================================================================
+PART KN — PRODUCTION READINESS TEST COMMAND
+================================================================
+
+If repository already has verify script:
+extend carefully.
+
+Otherwise do NOT create a giant shell script merely for one prompt.
+
+Use existing commands + focused config tests.
+
+
+================================================================
+PART KO — PHASE-11 REGRESSION
+================================================================
+
+Production-config architecture changes must not break:
+
+465. Native Web build.
+
+466. Capacitor config.
+
+467. auth.
+
+468. files.
+
+469. lifecycle.
+
+470. Arabic/RTL.
+
+471. accessibility.
+
+472. Web/PWA.
+
+
+================================================================
+PART KP — PHASE-10 REGRESSION
+================================================================
+
+No localization/UX drift.
+
+
+================================================================
+PART KQ — PHASE-9 REGRESSION
+================================================================
+
+No report/export semantic drift.
+
+
+================================================================
+PART KR — DOMAIN REGRESSION
+================================================================
+
+No production-env refactor may change domain behavior.
+
+
+================================================================
+PART KS — AUTHORIZATION
+================================================================
+
+No provider selection can weaken:
+
+473. Student peer isolation.
+
+474. Teacher Offering scope.
+
+475. Tenant boundaries.
+
+476. Platform Admin boundary.
+
+
+================================================================
+PART KT — RLS
+================================================================
+
+No environment/provider abstraction disables RLS/security setup.
+
+
+================================================================
+PART KU — LOCAL DB VERIFICATION
+================================================================
+
+Run current canonical DB checks.
+
+
+================================================================
+PART KV — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART KW — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART KX — WEB BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART KY — API BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART KZ — SHARED BUILD
+================================================================
+
+PASS if current repository has canonical separate build.
+
+
+================================================================
+PART LA — CAPACITOR BUILD INPUT
+================================================================
+
+Production config foundation must not break `webDir`/Web build used by Capacitor.
+
+Sync only if config code changed and actual workflow needs.
+
+
+================================================================
+PART LB — OPENAPI
+================================================================
+
+No protocol change expected.
+
+If config/health endpoint schema changes:
+maintain parity.
+
+
+================================================================
+PART LC — DATABASE MIGRATION EXPECTATION
+================================================================
+
+Expected:
+0 new migration.
+
+This is inventory/config foundation.
+
+Do not create production-provider DB tables.
+
+Exception:
+none expected in Prompt 1.
+
+
+================================================================
+PART LD — DEPENDENCY EXPECTATION
+================================================================
+
+Expected runtime dependency delta:
+0.
+
+Do not install:
+
+Supabase SDK
+cloud SDK
+Sentry
+Redis
+queue
+deployment SDK
+
+merely for inventory.
+
+If a tiny dev-only env-validation tool is already absent:
+prefer existing Zod before adding dependency.
+
+
+================================================================
+PART LE — DOCUMENTATION
+================================================================
+
+Update existing architecture/readiness documentation minimally with ACTUAL findings.
+
+Do NOT create enormous standalone report.
+
+Capture:
+
+477. current local topology.
+
+478. target production topology.
+
+479. DB target.
+
+480. Storage target.
+
+481. Auth target.
+
+482. Realtime target.
+
+483. Push decision.
+
+484. Web hosting requirements.
+
+485. API hosting requirements.
+
+486. environment model.
+
+487. public config.
+
+488. secret config.
+
+489. domains required.
+
+490. CORS model.
+
+491. cookie topology.
+
+492. deep-link external files.
+
+493. logging/health status.
+
+494. backup/restore requirements.
+
+495. migration order.
+
+496. rollback principles.
+
+497. Phase-12 prompt ownership.
+
+498. actual blockers.
+
+
+================================================================
+PART LF — NO CREDENTIAL VALUES IN DOCS
+================================================================
+
+Variable names only.
+
+
+================================================================
+PART LG — GIT BOUNDARY
+================================================================
+
+499. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+500. Preserve unrelated worktree changes.
+
+
+================================================================
+PART LH — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+501. deploying production prematurely.
+
+502. creating random Supabase project config.
+
+503. inventing domains.
+
+504. hardcoding fake production URLs.
+
+505. putting secrets in `.env.example`.
+
+506. putting secrets in Vite env.
+
+507. switching browser directly to service-role Supabase.
+
+508. bypassing Fastify.
+
+509. replacing app auth with RLS only.
+
+510. publicizing Storage.
+
+511. enabling realtime payload authority.
+
+512. adding Push if source says N/A.
+
+513. choosing provider based only on popularity.
+
+514. adding Redis without need.
+
+515. adding queue without need.
+
+516. adding Sentry without source/decision.
+
+517. adding Docker solely because "production."
+
+518. enabling CORS `*`.
+
+519. enabling broad Native origin wildcard.
+
+520. setting SameSite=None blindly.
+
+521. disabling CSRF for Native.
+
+522. using HTTP production URL.
+
+523. allowing broad ATS/Android cleartext in release.
+
+524. making local filesystem the production persistent storage plan.
+
+525. running production app as DB superuser unnecessarily.
+
+526. logging secrets.
+
+527. exposing health diagnostics.
+
+528. seeding default admin password.
+
+529. auto-running destructive migrations unsafely.
+
+530. breaking local development.
+
+531. creating DB migration in this prompt.
+
+532. adding unrelated dependencies.
+
+533. claiming production readiness before dedicated prompts.
+
+534. committing/pushing.
+
+
+================================================================
+PART LI — BLOCKING CONDITIONS
+================================================================
+
+Prompt 1 is NOT COMPLETE if:
+
+535. production targets cannot be determined from source/repository.
+
+536. provider architecture contains unresolved contradictory paths.
+
+537. server secrets are currently referenced by frontend code.
+
+538. real secrets are committed/exposed.
+
+539. Fastify boundary is bypassed by planned production architecture.
+
+540. service-role browser path exists.
+
+541. production DB plan would break transaction-local tenant context.
+
+542. storage production plan requires public files.
+
+543. auth production plan assumes auth subject = app user ID without proof.
+
+544. Push decision contradicts Phase 11.
+
+545. CORS production architecture requires wildcard.
+
+546. cookie topology is fundamentally unresolved in a way that blocks later implementation.
+
+547. Native production origin/cookie architecture is unresolved.
+
+548. current local provider abstractions cannot be safely extended and no repair is made.
+
+549. production environment would silently fall back to insecure local provider.
+
+550. local development is broken.
+
+551. typecheck/build fails from Prompt-1 changes.
+
+
+================================================================
+PART LJ — QUALITY GATES
+================================================================
+
+Required:
+
+552. Master Architecture Production Reconciliation:
+PASS.
+
+553. Repository Infrastructure Inventory:
+PASS.
+
+554. Local Baseline:
+PASS.
+
+555. Local→Production Gap Matrix:
+PASS.
+
+556. Production Topology:
+PASS.
+
+557. Environment Model:
+PASS.
+
+558. Secret Classification:
+PASS.
+
+559. Client-Public Config Classification:
+PASS.
+
+560. Secret-in-Client References:
+0.
+
+561. Database Target:
+CONFIRMED / exact source-backed result.
+
+562. Storage Target:
+CONFIRMED / exact source-backed result.
+
+563. Auth Target:
+CONFIRMED / exact source-backed result.
+
+564. Realtime Target:
+CONFIRMED / N/A.
+
+565. Push Target:
+CONFIRMED / N/A according to Phase 11.
+
+566. Web Hosting Requirements:
+PASS.
+
+567. API Hosting Requirements:
+PASS.
+
+568. Domain Requirements:
+PASS.
+
+569. CORS Model:
+PASS.
+
+570. Cookie Model:
+PASS.
+
+571. TLS Requirements:
+PASS.
+
+572. CSP Inventory:
+PASS.
+
+573. OAuth Callback Inventory:
+PASS.
+
+574. Deep-Link External Requirements:
+PASS.
+
+575. Health Inventory:
+PASS.
+
+576. Logging Inventory:
+PASS.
+
+577. Backup/Restore Requirements:
+PASS.
+
+578. Rate-Limit Inventory:
+PASS.
+
+579. Migration Order:
+PASS.
+
+580. Rollback Principles:
+PASS.
+
+581. Production Readiness Ledger:
+PASS.
+
+582. No Production Deployment:
+PASS.
+
+583. No Cloud Migration:
+PASS.
+
+584. No Production Secrets Added:
+PASS.
+
+585. Local Development:
+PASS.
+
+586. Phase-11 Regression:
+PASS.
+
+587. Phase-10 Regression:
+PASS.
+
+588. Phase-9 Regression:
+PASS.
+
+589. Authorization Regression:
+PASS.
+
+590. RLS Representative:
+PASS.
+
+591. Typecheck:
+PASS.
+
+592. Lint:
+PASS.
+
+593. Web Build:
+PASS.
+
+594. API Build:
+PASS.
+
+595. Shared Build:
+PASS / N/A.
+
+596. OpenAPI:
+PASS / NOT AFFECTED.
+
+597. db:check:
+PASS.
+
+598. db:generate:
+CLEAN.
+
+599. New DB Migration:
+NONE.
+
+600. Runtime Dependency Delta:
+0 expected.
+
+
+================================================================
+PART LK — REPEATABILITY
+================================================================
+
+Repeat high-risk configuration checks twice:
+
+601. Dev env validation:
+PASS x2.
+
+602. Test env validation:
+PASS x2.
+
+603. Production missing-required-config failure:
+PASS x2.
+
+604. Client secret exposure scan:
+PASS x2.
+
+605. CORS origin parsing:
+PASS x2.
+
+606. malicious origin rejection:
+PASS x2.
+
+607. local provider startup:
+PASS x2.
+
+608. build:
+PASS x2 where practical.
+
+609. db:check:
+PASS x2 where canonical.
+
+610. secret scan:
+PASS x2.
+
+611. Phase-11 representative regression:
+PASS x2.
+
+612. Authorization representative:
+PASS x2.
+
+613. Required flaky tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Master Architecture production sections re-read
+[ ] actual repo infrastructure re-read
+[ ] no provider guessed
+[ ] no domain guessed
+[ ] no secret guessed
+
+LOCAL BASELINE
+[ ] PostgreSQL
+[ ] storage
+[ ] auth
+[ ] realtime actual/N/A
+[ ] Push actual/N/A
+[ ] dev Web
+[ ] dev API
+[ ] tests
+[ ] local mode still works
+
+TARGET TOPOLOGY
+[ ] Web host requirements
+[ ] API host requirements
+[ ] database
+[ ] storage
+[ ] auth
+[ ] realtime
+[ ] Push
+[ ] domains
+[ ] TLS
+[ ] no deployment yet
+
+DATABASE
+[ ] target confirmed
+[ ] runtime connection
+[ ] migration connection
+[ ] pooling implications
+[ ] SSL
+[ ] transaction-local RLS context
+[ ] runtime privilege
+[ ] backup
+[ ] restore
+[ ] region dependency recognized
+[ ] no migration performed
+
+STORAGE
+[ ] target confirmed
+[ ] private
+[ ] provider abstraction
+[ ] signed URL strategy
+[ ] object keys
+[ ] CORS requirements
+[ ] file-size requirements
+[ ] retention classes
+[ ] no bucket created
+[ ] no public URL shortcut
+
+AUTH
+[ ] target confirmed
+[ ] Fastify remains authority
+[ ] local provider preserved
+[ ] production provider mapped
+[ ] subject↔app user mapping
+[ ] email/password
+[ ] Google actual/source-backed
+[ ] Apple actual/source-backed
+[ ] no service-role browser auth
+[ ] no provider switch performed
+
+COOKIE
+[ ] Secure production
+[ ] HttpOnly
+[ ] SameSite topology mapped
+[ ] Domain topology mapped
+[ ] Native implications mapped
+[ ] no blanket None
+
+CORS
+[ ] local origins
+[ ] production Web origin
+[ ] Native origins
+[ ] exact matching
+[ ] no wildcard
+[ ] production excludes unnecessary localhost
+[ ] credential behavior mapped
+
+CSP
+[ ] current policy inventoried
+[ ] API
+[ ] storage
+[ ] OAuth
+[ ] realtime actual/N/A
+[ ] third-party resources
+[ ] no wildcard planned
+
+TLS
+[ ] HTTPS mandatory
+[ ] no production HTTP fallback
+[ ] ATS implications
+[ ] Android cleartext implications
+
+REALTIME
+[ ] target confirmed/N/A
+[ ] current implementation inventoried
+[ ] semantic invalidation
+[ ] no payload authority
+[ ] hosting/WebSocket implications mapped
+
+PUSH
+[ ] Phase-11 result reused
+[ ] if N/A, remains N/A
+[ ] if source-backed, provider requirements inventoried
+[ ] no production credentials
+
+EMAIL
+[ ] auth email requirements inventoried
+[ ] application email actual/N/A
+[ ] no SMTP invented
+
+ENVIRONMENT MODEL
+[ ] development
+[ ] test
+[ ] production
+[ ] staging only if source-backed
+[ ] isolated data/secrets
+[ ] production fail-closed
+[ ] local fallback safe
+
+ENV CONTRACT
+[ ] typed/validated actual
+[ ] public vars separated
+[ ] server secrets separated
+[ ] malformed URLs rejected
+[ ] invalid enums rejected
+[ ] secrets not dumped
+[ ] VITE secret exposure 0
+
+SECRETS
+[ ] DB credentials server-only
+[ ] Supabase service role server-only
+[ ] OAuth client secret server-only
+[ ] APNs private key server-only
+[ ] FCM private credential server-only
+[ ] SMTP credential server-only
+[ ] `.env.example` placeholders only
+[ ] real committed secret scan
+[ ] leak handling if found
+
+DOMAINS
+[ ] Web domain role
+[ ] API domain role
+[ ] OAuth callback role
+[ ] Universal Link domain actual/N/A
+[ ] App Link domain actual/N/A
+[ ] no exact names invented
+
+DEEP LINKS
+[ ] AASA requirement
+[ ] assetlinks requirement
+[ ] package/bundle IDs actual
+[ ] signing fingerprint deferred if unavailable
+[ ] no production host deployment yet
+
+WEB
+[ ] static build
+[ ] SPA fallback
+[ ] PWA
+[ ] SW
+[ ] cache policy
+[ ] environment config
+[ ] custom domain requirement
+[ ] HTTPS
+
+API
+[ ] runtime assumptions
+[ ] long-lived process/serverless classification
+[ ] WebSockets actual/N/A
+[ ] upload body limits
+[ ] streaming
+[ ] timeouts
+[ ] trusted proxy
+[ ] graceful shutdown
+[ ] health
+
+PROXY
+[ ] trusted proxy need recognized
+[ ] IP/rate-limit implications
+[ ] Secure cookie implications
+[ ] no trust-all guess
+
+HEALTH
+[ ] liveness inventory
+[ ] readiness inventory
+[ ] no detailed secret exposure
+
+LOGGING
+[ ] structured logger actual
+[ ] request ID actual/N/A
+[ ] production level
+[ ] secret/private-data exclusions
+[ ] Audit domain kept separate
+
+OBSERVABILITY
+[ ] actual current state
+[ ] gaps mapped
+[ ] no vendor invented
+
+RATE LIMITS
+[ ] auth
+[ ] password reset
+[ ] general API
+[ ] files
+[ ] exports
+[ ] Support
+[ ] Push registration actual/N/A
+[ ] process-local scaling limitation mapped
+[ ] no Redis added
+
+QUEUES / JOBS
+[ ] actual async work inventoried
+[ ] export behavior actual
+[ ] cleanup jobs actual
+[ ] Push delivery actual/N/A
+[ ] no worker infra invented
+
+CACHE
+[ ] current caches inventoried
+[ ] private response policy
+[ ] static asset policy
+[ ] no Redis/CDN invented
+
+DEPLOYMENT ORDER
+[ ] migration strategy
+[ ] API
+[ ] Web
+[ ] provider config
+[ ] compatibility
+[ ] no cutover performed
+
+ROLLBACK
+[ ] code rollback principle
+[ ] DB forward-fix/rollback implications
+[ ] provider failure handling
+[ ] no destructive assumption
+
+DATABASE MIGRATIONS
+[ ] no automatic unsafe startup race
+[ ] migration executor identified
+[ ] multi-instance implications
+[ ] expand/contract principle
+[ ] no Prompt-1 migration
+
+FIRST PRODUCTION DATA
+[ ] migration vs fresh production determined
+[ ] bootstrap Admin strategy inventoried
+[ ] no hardcoded admin password
+[ ] demo data not assumed
+
+PWA
+[ ] SPA routes
+[ ] well-known paths not swallowed
+[ ] private cache exclusions
+[ ] update behavior
+
+NATIVE
+[ ] prod API-base requirement
+[ ] dev vs release config
+[ ] iOS HTTPS strict
+[ ] Android release cleartext strict
+[ ] signing requirements inventoried only
+[ ] no credentials generated
+
+IOS
+[ ] bundle ID actual
+[ ] Associated Domains requirement
+[ ] production OAuth requirement
+[ ] signing inventory
+[ ] no broad ATS
+
+ANDROID
+[ ] application ID actual
+[ ] App Link requirement
+[ ] signing fingerprint future requirement
+[ ] release network security
+[ ] no cleartext production
+
+CI
+[ ] current workflows inventoried
+[ ] build/test gaps mapped
+[ ] secret handling mapped
+[ ] production deployment not performed
+
+OPENAPI
+[ ] production exposure decision inventoried
+[ ] no secret diagnostics
+[ ] parity preserved
+
+SECURITY
+[ ] Fastify authority
+[ ] RLS defense-in-depth
+[ ] no service-role browser
+[ ] private storage
+[ ] exact CORS
+[ ] HTTPS
+[ ] CSRF
+[ ] safe cookies
+[ ] no secret logs
+
+AUTHORIZATION
+[ ] Student peer blocked
+[ ] Teacher cross-Offering blocked
+[ ] Tenant Admin cross-Tenant blocked
+[ ] Platform Admin implicit academic blocked
+[ ] provider change cannot bypass policy
+
+RLS
+[ ] transaction-local context preserved by target design
+[ ] pooler compatibility recognized
+[ ] no direct-browser DB model
+
+LOCAL DEVELOPMENT
+[ ] no production credentials required
+[ ] local DB still works
+[ ] local storage still works
+[ ] local auth still works
+[ ] fake/disabled optional providers still work
+
+PHASE-11 REGRESSION
+[ ] Native build foundation
+[ ] auth
+[ ] files
+[ ] lifecycle
+[ ] Arabic/RTL
+[ ] accessibility
+
+PHASE-10 REGRESSION
+[ ] localization
+[ ] IA
+[ ] responsive
+[ ] accessibility
+
+PHASE-9 REGRESSION
+[ ] reports
+[ ] exports
+[ ] private artifacts
+
+DB
+[ ] db:check PASS
+[ ] db:generate CLEAN
+[ ] migration 0
+
+DEPENDENCIES
+[ ] runtime delta 0 expected
+[ ] no Supabase SDK added prematurely
+[ ] no Redis
+[ ] no queue
+[ ] no Sentry
+[ ] no deployment SDK
+[ ] no unrelated upgrades
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS/N/A
+
+REPEATABILITY
+[ ] env validation x2
+[ ] production fail-closed x2
+[ ] CORS validation x2
+[ ] secret scan x2
+[ ] local startup x2
+[ ] build x2
+[ ] representative authorization x2
+[ ] flaky required tests 0
+
+EXTERNAL
+[ ] no production deployment
+[ ] no DNS changes
+[ ] no production DB migration
+[ ] no production Storage bucket
+[ ] no production Auth provider activation
+[ ] no production Push credentials
+[ ] no production signing
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET PRODUCTION ARCHITECTURE — PLANNING ONLY
+================================================================
+
+CLIENTS
+  │
+  ├── WEB
+  ├── PWA
+  ├── IOS
+  └── ANDROID
+        │
+        ▼
+      HTTPS
+        │
+        ▼
+   FASTIFY API
+        │
+  ┌─────┼───────────────┬──────────────────┐
+  ▼     ▼               ▼                  ▼
+POSTGRES STORAGE       AUTH              REALTIME
+TARGET   TARGET        PROVIDER          PROVIDER
+  │       │               │                  │
+  ▼       ▼               ▼                  ▼
+SUPABASE PRIVATE       SOURCE-BACKED     SOURCE-BACKED
+POSTGRES STORAGE       PRODUCTION AUTH   INVALIDATION
+(if confirmed)         (if confirmed)    ONLY
+
+
+PUSH:
+ONLY IF PHASE-11 / MASTER ARCHITECTURE CONFIRMS.
+
+
+================================================================
+CONFIG TARGET
+================================================================
+
+CLIENT PUBLIC CONFIG
+        │
+        ├── public app URLs
+        ├── public provider identifiers only where required
+        └── NO SERVER SECRETS
+
+
+SERVER CONFIG
+        │
+        ├── DB credentials
+        ├── service/provider secrets
+        ├── OAuth secrets
+        ├── signing/provider secrets
+        └── production security policy
+
+
+================================================================
+ENVIRONMENT TARGET
+================================================================
+
+DEVELOPMENT
+     │
+     ├── local PostgreSQL
+     ├── local storage
+     ├── local auth
+     └── fake/disabled optional providers
+
+
+TEST
+     │
+     └── isolated deterministic local resources
+
+
+PRODUCTION
+     │
+     ├── production PostgreSQL target
+     ├── production private storage
+     ├── production auth provider
+     ├── HTTPS
+     ├── exact domains
+     └── source-backed providers
+
+
+No production fallback to local filesystem/provider.
+
+
+================================================================
+DATABASE TARGET
+================================================================
+
+FASTIFY
+   │
+   ▼
+PRODUCTION POSTGRES
+   │
+   ▼
+TRANSACTION
+   │
+   ├── application auth/resource policy
+   └── transaction-local tenant/RLS context
+   │
+   ▼
+DATA
+
+
+Connection pooling must NEVER leak tenant context across requests.
+
+
+================================================================
+STORAGE TARGET
+================================================================
+
+AUTHORIZED APPLICATION REQUEST
+          │
+          ▼
+       FASTIFY
+          │
+          ▼
+PRIVATE STORAGE PROVIDER
+          │
+          ▼
+PRIVATE OBJECT
+
+
+If signed URL is required:
+
+AUTHORIZATION
+→ SHORT-LIVED URL
+→ NO PERMANENT STORAGE
+
+
+================================================================
+AUTH TARGET
+================================================================
+
+EXTERNAL AUTH PROVIDER
+        │
+        ▼
+EXTERNAL AUTH SUBJECT
+        │
+        ▼
+CANONICAL IDENTITY MAPPING
+        │
+        ▼
+APPLICATION USER
+        │
+        ▼
+RBAC + RESOURCE POLICY
+        │
+        ▼
+API / RLS
+
+
+Never:
+
+auth provider subject
+= automatically application user ID
+unless explicitly proven.
+
+
+================================================================
+REALTIME TARGET
+================================================================
+
+REALTIME EVENT
+     │
+     ▼
+SEMANTIC HINT
+     │
+     ▼
+AUTHORIZED QUERY INVALIDATION
+     │
+     ▼
+FASTIFY API
+     │
+     ▼
+CANONICAL DATA
+
+
+================================================================
+DEPLOYMENT TARGET
+================================================================
+
+PRODUCTION CHANGE
+      │
+      ▼
+PRE-DEPLOY VERIFY
+      │
+      ▼
+MIGRATION / PROVIDER CHANGE
+      │
+      ▼
+API
+      │
+      ▼
+WEB
+      │
+      ▼
+HEALTH / SECURITY / SMOKE VALIDATION
+      │
+      ▼
+ROLLBACK / FORWARD-FIX IF REQUIRED
+
+
+Exact sequence must be finalized from actual compatibility constraints.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone production inventory report.
+
+Return only a concise terminal summary using ACTUAL repository/source findings.
+
+Do NOT fabricate:
+
+- domains
+- providers
+- Supabase project details
+- database URLs
+- secrets
+- production regions
+- hosting provider
+- OAuth credentials
+- push provider
+- migration counts
+- test counts
+- PASS values
+
+
+FIRST LINE MUST BE:
+
+PHASE 12 — PROMPT 1: COMPLETE
+
+or
+
+PHASE 12 — PROMPT 1: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 12 — PROMPT 1: COMPLETE
+or
+PHASE 12 — PROMPT 1: NOT COMPLETE
+
+
+Production Infrastructure Inventory:
+<PASS / NOT COMPLETE>
+
+
+Phase-11 Prerequisite:
+<CLOSED / NOT CLOSED>
+
+
+Master Architecture Production Reconciliation:
+<PASS / FAIL>
+
+
+Current Local Topology:
+<actual concise topology>
+
+
+Target Production Topology:
+<actual source-backed topology>
+
+
+Database Target:
+<actual>
+
+Current Database:
+<actual>
+
+Production Provider:
+<actual / unresolved>
+
+Connection Architecture:
+<actual>
+
+Pooler / Direct Connection Requirements:
+<actual>
+
+Transaction-Local RLS Compatibility:
+<PASS / BLOCKER / TO VERIFY IN PROMPT 2>
+
+Production Database Migration Performed:
+NO
+
+
+Storage Target:
+<actual>
+
+Current Storage Provider:
+<actual>
+
+Production Storage Provider:
+<actual / N/A / unresolved>
+
+Private Storage Required:
+YES
+
+Public Bucket Planned:
+NO
+
+Signed URL Strategy:
+<actual / planned source-backed / N/A>
+
+Production Bucket Created:
+NO
+
+
+Auth Target:
+<actual>
+
+Current Auth Provider:
+<actual>
+
+Production Auth Provider:
+<actual / unresolved>
+
+Fastify Remains Authoritative:
+YES
+
+Auth Subject = App User Assumed:
+NO
+
+Production Auth Activated:
+NO
+
+
+Google OAuth Requirement:
+<actual / N/A>
+
+Apple OAuth Requirement:
+<actual / N/A>
+
+Email/Password Requirement:
+<actual / N/A>
+
+
+Realtime Target:
+<actual / N/A>
+
+Current Realtime:
+<actual / N/A>
+
+Production Realtime:
+<actual / N/A>
+
+Payload As Authorization:
+NO
+
+
+Push Requirement:
+<actual from Phase 11>
+
+Production Push Provider:
+<actual / N/A / deferred>
+
+Production Push Credentials Added:
+NO
+
+
+Web Hosting Requirements:
+<actual>
+
+Selected Production Web Host:
+<actual source-backed / NOT YET SELECTED>
+
+Deployment Performed:
+NO
+
+
+API Hosting Requirements:
+<actual>
+
+Selected Production API Host:
+<actual source-backed / NOT YET SELECTED>
+
+Long-Lived Process Required:
+<actual>
+
+WebSocket Requirement:
+<actual / N/A>
+
+File Streaming Requirement:
+<actual / N/A>
+
+Deployment Performed:
+NO
+
+
+Environment Model:
+<actual>
+
+Development:
+<PASS>
+
+Test:
+<PASS>
+
+Staging:
+<actual / N/A>
+
+Production:
+<PASS architecture only>
+
+
+Environment Validation:
+<PASS / FAIL>
+
+Production Missing Required Config:
+<FAIL-CLOSED / FAIL>
+
+
+Client-Public Config:
+<actual variable names/categories>
+
+Server-Only Secrets:
+<actual variable names/categories>
+
+
+Secret Values Printed:
+NO
+
+Secret Values Added:
+NO
+
+Secret Values Committed:
+NO
+
+
+Secret-in-Vite/Public Env Findings:
+<0 OR exact blockers>
+
+Committed Secret Findings:
+<0 OR redacted blocker description>
+
+
+CORS Architecture:
+<PASS / FAIL>
+
+Wildcard Production Origins:
+0
+
+Native Origins:
+<actual requirement>
+
+Production Localhost Acceptance:
+<NO / exact justified exception>
+
+
+Cookie Architecture:
+<PASS / FAIL>
+
+Secure Production:
+<YES>
+
+HttpOnly Refresh:
+<YES>
+
+SameSite Strategy:
+<actual planned topology>
+
+Cookie Domain Strategy:
+<actual planned topology>
+
+
+TLS:
+<PASS>
+
+Production HTTP Planned:
+NO
+
+
+CSP Inventory:
+<PASS / FAIL>
+
+Known Required Production Sources:
+<actual categories>
+
+
+Domains Required:
+<actual conceptual roles>
+
+Exact Domains Invented:
+NO
+
+
+OAuth Callback Roles:
+<actual conceptual list>
+
+Production Callback Values Configured:
+NO
+
+
+Universal Links:
+<required / N/A>
+
+AASA External Hosting:
+<DEFERRED / N/A>
+
+Android App Links:
+<required / N/A>
+
+assetlinks External Hosting:
+<DEFERRED / N/A>
+
+
+PWA Production Requirements:
+<PASS / N/A>
+
+Service Worker Private API Cache:
+<SAFE / blocker>
+
+
+Health Checks:
+<actual>
+
+Liveness:
+<actual / missing>
+
+Readiness:
+<actual / missing>
+
+Sensitive Diagnostics Public:
+<NO / blocker>
+
+
+Logging:
+<actual>
+
+Structured:
+<actual>
+
+Sensitive Log Findings:
+<0 OR exact blockers>
+
+Audit Domain Separate From Infra Logs:
+YES
+
+
+Observability:
+<actual current state>
+
+Production Vendor Added:
+NO
+
+
+Rate Limiting:
+<actual>
+
+Current Storage:
+<process-local/shared/actual>
+
+Horizontal-Scale Limitation:
+<actual / NONE>
+
+
+Queues / Workers:
+<actual / NONE>
+
+New Queue Infrastructure Added:
+NO
+
+
+Email / Outbound Provider:
+<actual / N/A / deferred>
+
+New SMTP Provider Added:
+NO
+
+
+Backup Requirements:
+<actual>
+
+Restore Verification Requirement:
+<actual>
+
+Backups Configured:
+NO
+
+
+Migration Strategy:
+<actual concise strategy>
+
+Expand / Contract Needed:
+<actual / N/A>
+
+Startup Auto-Migration:
+<actual>
+
+Multi-Instance Migration Risk:
+<actual / NONE>
+
+
+Rollback Strategy:
+<actual concise principles>
+
+
+Production First-Data Strategy:
+<NEW EMPTY / DATA MIGRATION / actual / unresolved>
+
+Default Admin Password Added:
+NO
+
+
+Platform Admin Bootstrap:
+<actual source-backed requirement>
+
+
+Native Production Config:
+<PASS / FAIL>
+
+Production API Endpoint Hardcoded:
+NO
+
+Release Cleartext HTTP:
+NO
+
+iOS Broad ATS Exception Planned:
+NO
+
+Android Broad Cleartext Release Planned:
+NO
+
+
+iOS Signing:
+<inventory only / actual>
+
+Android Signing:
+<inventory only / actual>
+
+Production Signing Performed:
+NO
+
+
+CI/CD Inventory:
+<PASS / FAIL>
+
+Production Deployment Workflow Implemented:
+<actual / NO>
+
+Production Secrets In Workflow:
+0
+
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+Production Docs Exposure:
+<actual / undecided source-backed>
+
+
+Provider Abstractions:
+
+Database:
+<actual>
+
+Storage:
+<actual>
+
+Auth:
+<actual>
+
+Realtime:
+<actual / N/A>
+
+Push:
+<actual / N/A>
+
+
+Local → Production Readiness Ledger:
+<PASS / FAIL>
+
+
+Local Development:
+<PASS / FAIL>
+
+Production Credentials Required For Local Start:
+NO
+
+
+Phase-11 Regression:
+<PASS / FAIL>
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+RLS Representative:
+<PASS / FAIL>
+
+
+Database:
+<PASS>
+
+New Migration:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<NONE / exact justified>
+
+Supabase SDK Added:
+<NO / actual pre-existing>
+
+Redis Added:
+NO
+
+Queue Framework Added:
+NO
+
+Observability Vendor Added:
+NO
+
+Deployment SDK Added:
+NO
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Dev Env Validation:
+<PASS x2 / FAIL>
+
+Test Env Validation:
+<PASS x2 / FAIL>
+
+Production Fail-Closed Config:
+<PASS x2 / FAIL>
+
+Secret Exposure Scan:
+<PASS x2 / FAIL>
+
+CORS Exact-Origin Tests:
+<PASS x2 / FAIL>
+
+Malicious Origin Rejection:
+<PASS x2 / FAIL>
+
+Local Provider Startup:
+<PASS x2 / FAIL>
+
+Build:
+<PASS x2 / actual>
+
+Authorization Representative:
+<PASS x2 / FAIL>
+
+Flaky Required Tests:
+<actual>
+
+
+Production Deployments Performed:
+NONE
+
+Production Database Migration:
+NONE
+
+Production Storage Migration:
+NONE
+
+Production Auth Activation:
+NONE
+
+Production Push Credentials:
+NONE
+
+DNS Changes:
+NONE
+
+Production Signing:
+NONE
+
+
+Known Database Production Blockers:
+<0 OR exact>
+
+Known Storage Production Blockers:
+<0 OR exact>
+
+Known Auth Production Blockers:
+<0 OR exact>
+
+Known Realtime Production Blockers:
+<0 OR exact / N/A>
+
+Known Push Production Blockers:
+<0 OR exact / N/A>
+
+Known Hosting / Domain Blockers:
+<0 OR exact>
+
+Known Secret / Config Blockers:
+<0 OR exact>
+
+Known Local Development Regressions:
+<0 OR exact>
+
+Known Phase-11 Regressions:
+<0 OR exact>
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-12 Prompt-1 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all Prompt-1 required gates pass:
+
+READY FOR PHASE 12 PROMPT 2
+
+Otherwise:
+
+NOT READY FOR PHASE 12 PROMPT 2
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 12 — PROMPT 2/~8
+
+PRODUCTION DATABASE
++
+SUPABASE POSTGRESQL
++
+SOURCE-BACKED DATABASE TARGET IMPLEMENTATION
++
+LOCAL → PRODUCTION DATABASE COMPATIBILITY
++
+DRIZZLE
++
+DATABASE URLS
++
+DIRECT CONNECTION
++
+POOLER
++
+SSL
++
+MIGRATION EXECUTION
++
+TRANSACTION-LOCAL TENANT CONTEXT
++
+RLS
++
+RUNTIME DB ROLE
++
+MIGRATION DB ROLE
++
+CONNECTION LIMITS
++
+POOL SIZING
++
+TIMEOUTS
++
+MIGRATION SAFETY
++
+EXPAND / CONTRACT
++
+FRESH PRODUCTION DATABASE
++
+OPTIONAL EXISTING DATA MIGRATION IF ACTUAL
++
+BACKUP
++
+RESTORE
++
+PITR IF SOURCE-BACKED
++
+ROLLBACK / FORWARD-FIX
++
+NO DATA LOSS
++
+NO BROWSER DIRECT DB ACCESS
++
+NO SERVICE-ROLE END-USER AUTH
++
+NO PRODUCTION DEPLOYMENT BEYOND DATABASE-SCOPED SOURCE-BACKED IMPLEMENTATION
+
+
+Prompt 2 will implement and verify the production PostgreSQL/Supabase database layer while preserving all application authorization and transaction-local RLS invariants.
+
+Do not begin Phase 12 Prompt 2 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

@@ -1,0 +1,1885 @@
+{
+  "generatedAt": "2026-12-18T17:44:43.334Z",
+  "repeats": 5,
+  "results": [
+    {
+      "profile": "medium",
+      "dbName": "p29_medium",
+      "sample": {
+        "inst": "d4754e11-112c-4368-bd81-0e9f5cadd624",
+        "member": "c84e6290-c33f-4e17-bf29-485f78dc868c",
+        "offering": "af8e3e30-d2e6-406a-9b5b-a5017eac7b44"
+      },
+      "queries": [
+        {
+          "id": "RLS-Q1_content_list",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.065,
+              "max": 0.145,
+              "median": 0.138,
+              "mean": 0.1198
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.133,
+              "max": 5.623,
+              "median": 0.284,
+              "mean": 1.3238
+            },
+            "buffers": {
+              "n": 5,
+              "min": 31,
+              "max": 43,
+              "median": 31,
+              "mean": 33.4
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Nested Loop": 2,
+              "Seq Scan": 3
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "ci.updated_at DESC",
+                  "ci.created_at DESC",
+                  "ci.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 35,
+                "actualRows": 20,
+                "planRows": 20
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 1.266,
+              "max": 3.765,
+              "median": 1.302,
+              "mean": 1.7896
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.259,
+              "max": 25.209,
+              "median": 0.267,
+              "mean": 5.2604
+            },
+            "buffers": {
+              "n": 5,
+              "min": 65,
+              "max": 176,
+              "median": 65,
+              "mean": 87.2
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Nested Loop": 2,
+              "Seq Scan": 3
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "ci.updated_at DESC",
+                  "ci.created_at DESC",
+                  "ci.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 35,
+                "actualRows": 20,
+                "planRows": 20
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 20,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 1.121,
+            "max": 3.652,
+            "median": 1.2029999999999998,
+            "mean": 1.6698
+          }
+        },
+        {
+          "id": "RLS-Q2_notifications_inbox",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.126,
+              "max": 0.212,
+              "median": 0.137,
+              "mean": 0.1484
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.234,
+              "max": 6.79,
+              "median": 0.254,
+              "mean": 1.5564
+            },
+            "buffers": {
+              "n": 5,
+              "min": 68,
+              "max": 68,
+              "median": 68,
+              "mean": 68
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Hash Join": 1,
+              "Seq Scan": 1,
+              "Hash": 1,
+              "Bitmap Heap Scan": 1,
+              "Bitmap Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "n.created_at DESC",
+                  "nr.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 27,
+                "actualRows": 20,
+                "planRows": 20
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.451,
+              "max": 0.939,
+              "median": 0.822,
+              "mean": 0.7396
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.131,
+              "max": 6.652,
+              "median": 0.246,
+              "mean": 1.4958
+            },
+            "buffers": {
+              "n": 5,
+              "min": 109,
+              "max": 109,
+              "median": 109,
+              "mean": 109
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Hash Join": 1,
+              "Seq Scan": 1,
+              "Hash": 1,
+              "Bitmap Heap Scan": 1,
+              "Bitmap Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "n.created_at DESC",
+                  "nr.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 27,
+                "actualRows": 20,
+                "planRows": 20
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 20,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 0.314,
+            "max": 0.727,
+            "median": 0.6849999999999999,
+            "mean": 0.5912
+          }
+        },
+        {
+          "id": "RLS-Q3_support_cases",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.016,
+              "max": 0.037,
+              "median": 0.018,
+              "mean": 0.0218
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.034,
+              "max": 3.373,
+              "median": 0.038,
+              "mean": 0.7054
+            },
+            "buffers": {
+              "n": 5,
+              "min": 6,
+              "max": 6,
+              "median": 6,
+              "mean": 6
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "created_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 27,
+                "actualRows": 20,
+                "planRows": 30
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.391,
+              "max": 0.784,
+              "median": 0.409,
+              "mean": 0.481
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.054,
+              "max": 3.06,
+              "median": 0.075,
+              "mean": 0.6666
+            },
+            "buffers": {
+              "n": 5,
+              "min": 35,
+              "max": 35,
+              "median": 35,
+              "mean": 35
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "created_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 27,
+                "actualRows": 20,
+                "planRows": 30
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 20,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 0.373,
+            "max": 0.768,
+            "median": 0.388,
+            "mean": 0.4592
+          }
+        },
+        {
+          "id": "RLS-Q4_gradebook_entries",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.014,
+              "max": 0.045,
+              "median": 0.022,
+              "mean": 0.0276
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.049,
+              "max": 0.136,
+              "median": 0.067,
+              "mean": 0.0848
+            },
+            "buffers": {
+              "n": 5,
+              "min": 2,
+              "max": 2,
+              "median": 2,
+              "mean": 2
+            },
+            "nodeTypes": {
+              "Sort": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "grade_item_id",
+                  "id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 26,
+                "actualRows": 10,
+                "planRows": 3
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 3.333,
+              "max": 3.333,
+              "median": 3.333,
+              "mean": 3.333
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.399,
+              "max": 1.106,
+              "median": 0.478,
+              "mean": 0.632
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.048,
+              "max": 2.442,
+              "median": 0.096,
+              "mean": 0.5604
+            },
+            "buffers": {
+              "n": 5,
+              "min": 21,
+              "max": 21,
+              "median": 21,
+              "mean": 21
+            },
+            "nodeTypes": {
+              "Sort": 1,
+              "Result": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "grade_item_id",
+                  "id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 26,
+                "actualRows": 10,
+                "planRows": 3
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 3.333,
+              "max": 3.333,
+              "median": 3.333,
+              "mean": 3.333
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 10,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 0.36200000000000004,
+            "max": 1.086,
+            "median": 0.46399999999999997,
+            "mean": 0.6044
+          }
+        },
+        {
+          "id": "RLS-Q5_grade_history",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.016,
+              "max": 0.033,
+              "median": 0.02,
+              "mean": 0.0232
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.05,
+              "max": 2.54,
+              "median": 0.062,
+              "mean": 0.5602
+            },
+            "buffers": {
+              "n": 5,
+              "min": 3,
+              "max": 3,
+              "median": 3,
+              "mean": 3
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "occurred_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.382,
+              "max": 1.232,
+              "median": 0.405,
+              "mean": 0.5782
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.055,
+              "max": 1.967,
+              "median": 0.069,
+              "mean": 0.4598
+            },
+            "buffers": {
+              "n": 5,
+              "min": 31,
+              "max": 31,
+              "median": 31,
+              "mean": 31
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "occurred_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 1,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 0.364,
+            "max": 1.199,
+            "median": 0.378,
+            "mean": 0.555
+          }
+        },
+        {
+          "id": "RLS-Q6_attendance_report",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.664,
+              "max": 1.572,
+              "median": 0.781,
+              "mean": 0.9996
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.662,
+              "max": 14.456,
+              "median": 0.928,
+              "mean": 3.6414
+            },
+            "buffers": {
+              "n": 5,
+              "min": 726,
+              "max": 735,
+              "median": 726,
+              "mean": 727.8
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Aggregate": 1,
+              "Sort": 1,
+              "Hash Join": 3,
+              "Seq Scan": 5,
+              "Hash": 3,
+              "Nested Loop": 2,
+              "Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 47,
+                "actualRows": 400,
+                "planRows": 7
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 2.857,
+              "max": 2.857,
+              "median": 2.857,
+              "mean": 2.857
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 4.295,
+              "max": 6.474,
+              "median": 4.605,
+              "mean": 5.0744
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.716,
+              "max": 10.971,
+              "median": 1.243,
+              "mean": 3.0084
+            },
+            "buffers": {
+              "n": 5,
+              "min": 1236,
+              "max": 1245,
+              "median": 1236,
+              "mean": 1237.8
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Aggregate": 1,
+              "Sort": 1,
+              "Result": 3,
+              "Hash Join": 2,
+              "Seq Scan": 4,
+              "Hash": 2,
+              "Nested Loop": 3,
+              "Memoize": 1,
+              "Index Scan": 2
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 26,
+                "actualRows": 20,
+                "planRows": 7
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 0.143,
+              "max": 0.143,
+              "median": 0.143,
+              "mean": 0.143
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 1,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 3.3080000000000007,
+            "max": 4.902,
+            "median": 3.938,
+            "mean": 4.0748
+          }
+        },
+        {
+          "id": "RLS-Q7_enrollment_roster",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.093,
+              "max": 0.113,
+              "median": 0.099,
+              "mean": 0.1006
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.266,
+              "max": 0.345,
+              "median": 0.293,
+              "mean": 0.3036
+            },
+            "buffers": {
+              "n": 5,
+              "min": 176,
+              "max": 176,
+              "median": 176,
+              "mean": 176
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Nested Loop": 1,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1,
+              "Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 27,
+                "actualRows": 20,
+                "planRows": 2
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "mean": 10
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 3.612,
+              "max": 10.212,
+              "median": 8.571,
+              "mean": 7.9794
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.483,
+              "max": 0.832,
+              "median": 0.789,
+              "mean": 0.7376
+            },
+            "buffers": {
+              "n": 5,
+              "min": 216,
+              "max": 216,
+              "median": 216,
+              "mean": 216
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Nested Loop": 1,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1,
+              "Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 26,
+                "actualRows": 20,
+                "planRows": 2
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "mean": 10
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 20,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 3.499,
+            "max": 10.110999999999999,
+            "median": 8.472,
+            "mean": 7.8788
+          }
+        },
+        {
+          "id": "RLS-Q8_assessment_attempts",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.036,
+              "max": 0.064,
+              "median": 0.036,
+              "mean": 0.0472
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.141,
+              "max": 5.377,
+              "median": 0.151,
+              "mean": 1.2136
+            },
+            "buffers": {
+              "n": 5,
+              "min": 11,
+              "max": 11,
+              "median": 11,
+              "mean": 11
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Aggregate": 1,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "a.created_at DESC",
+                  "a.id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.77,
+              "max": 2.703,
+              "median": 2.615,
+              "mean": 2.084
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.337,
+              "max": 5.012,
+              "median": 0.391,
+              "mean": 1.3062
+            },
+            "buffers": {
+              "n": 5,
+              "min": 104,
+              "max": 104,
+              "median": 104,
+              "mean": 104
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Aggregate": 1,
+              "Result": 2,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "a.created_at DESC",
+                  "a.id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 1,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 0.706,
+            "max": 2.667,
+            "median": 2.579,
+            "mean": 2.0368
+          }
+        }
+      ],
+      "worker": null,
+      "errors": [
+        "conn.client.transaction is not a function ()"
+      ]
+    },
+    {
+      "profile": "large",
+      "dbName": "p29_large",
+      "sample": {
+        "inst": "9e0683b9-404f-488b-b653-30aa0ea34f9a",
+        "member": "d21c29f2-3218-4f0b-b26d-10769935a87a",
+        "offering": "8863b87d-2db8-4829-8016-417c6e85ff2d"
+      },
+      "queries": [
+        {
+          "id": "RLS-Q1_content_list",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.199,
+              "max": 0.503,
+              "median": 0.214,
+              "mean": 0.2716
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.27,
+              "max": 9.818,
+              "median": 0.289,
+              "mean": 2.1974
+            },
+            "buffers": {
+              "n": 5,
+              "min": 42,
+              "max": 54,
+              "median": 42,
+              "mean": 44.4
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Nested Loop": 2,
+              "Seq Scan": 2,
+              "Bitmap Heap Scan": 1,
+              "Bitmap Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "ci.updated_at DESC",
+                  "ci.created_at DESC",
+                  "ci.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 35,
+                "actualRows": 20,
+                "planRows": 24
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 1.459,
+              "max": 3.32,
+              "median": 1.55,
+              "mean": 1.8868
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.323,
+              "max": 8.594,
+              "median": 0.345,
+              "mean": 1.9926
+            },
+            "buffers": {
+              "n": 5,
+              "min": 78,
+              "max": 189,
+              "median": 78,
+              "mean": 100.2
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Nested Loop": 2,
+              "Seq Scan": 2,
+              "Bitmap Heap Scan": 1,
+              "Bitmap Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "ci.updated_at DESC",
+                  "ci.created_at DESC",
+                  "ci.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 35,
+                "actualRows": 20,
+                "planRows": 24
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 20,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 1.2510000000000001,
+            "max": 2.8169999999999997,
+            "median": 1.342,
+            "mean": 1.6152
+          }
+        },
+        {
+          "id": "RLS-Q2_notifications_inbox",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.239,
+              "max": 0.522,
+              "median": 0.245,
+              "mean": 0.2994
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.326,
+              "max": 10.585,
+              "median": 0.337,
+              "mean": 2.3838
+            },
+            "buffers": {
+              "n": 5,
+              "min": 113,
+              "max": 113,
+              "median": 113,
+              "mean": 113
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Hash Join": 1,
+              "Seq Scan": 1,
+              "Hash": 1,
+              "Bitmap Heap Scan": 1,
+              "Bitmap Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "n.created_at DESC",
+                  "nr.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 27,
+                "actualRows": 20,
+                "planRows": 20
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 1.444,
+              "max": 1.725,
+              "median": 1.466,
+              "mean": 1.5332
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.342,
+              "max": 10.991,
+              "median": 0.359,
+              "mean": 2.4852
+            },
+            "buffers": {
+              "n": 5,
+              "min": 164,
+              "max": 164,
+              "median": 164,
+              "mean": 164
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Hash Join": 1,
+              "Seq Scan": 1,
+              "Hash": 1,
+              "Bitmap Heap Scan": 1,
+              "Bitmap Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "n.created_at DESC",
+                  "nr.id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 27,
+                "actualRows": 20,
+                "planRows": 20
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 20,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 1.201,
+            "max": 1.335,
+            "median": 1.2120000000000002,
+            "mean": 1.2338
+          }
+        },
+        {
+          "id": "RLS-Q3_support_cases",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.09,
+              "max": 0.332,
+              "median": 0.094,
+              "mean": 0.1506
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.128,
+              "max": 8.422,
+              "median": 0.144,
+              "mean": 1.7968
+            },
+            "buffers": {
+              "n": 5,
+              "min": 15,
+              "max": 15,
+              "median": 15,
+              "mean": 15
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "created_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 26,
+                "actualRows": 20,
+                "planRows": 60
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 1.251,
+              "max": 1.459,
+              "median": 1.26,
+              "mean": 1.302
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.133,
+              "max": 7.774,
+              "median": 0.137,
+              "mean": 1.6636
+            },
+            "buffers": {
+              "n": 5,
+              "min": 47,
+              "max": 47,
+              "median": 47,
+              "mean": 47
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "created_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "top-N heapsort",
+                "sortSpaceUsed": 26,
+                "actualRows": 20,
+                "planRows": 60
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 20,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 1.127,
+            "max": 1.168,
+            "median": 1.1569999999999998,
+            "mean": 1.1514
+          }
+        },
+        {
+          "id": "RLS-Q4_gradebook_entries",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.042,
+              "max": 0.079,
+              "median": 0.042,
+              "mean": 0.0496
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.119,
+              "max": 0.237,
+              "median": 0.12,
+              "mean": 0.144
+            },
+            "buffers": {
+              "n": 5,
+              "min": 4,
+              "max": 4,
+              "median": 4,
+              "mean": 4
+            },
+            "nodeTypes": {
+              "Sort": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "grade_item_id",
+                  "id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 26,
+                "actualRows": 10,
+                "planRows": 2
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "mean": 5
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 1.239,
+              "max": 1.339,
+              "median": 1.254,
+              "mean": 1.2794
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.141,
+              "max": 6.066,
+              "median": 0.145,
+              "mean": 1.3336
+            },
+            "buffers": {
+              "n": 5,
+              "min": 24,
+              "max": 24,
+              "median": 24,
+              "mean": 24
+            },
+            "nodeTypes": {
+              "Sort": 1,
+              "Result": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "grade_item_id",
+                  "id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 26,
+                "actualRows": 10,
+                "planRows": 2
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "mean": 5
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 10,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 1.197,
+            "max": 1.2710000000000001,
+            "median": 1.212,
+            "mean": 1.2298
+          }
+        },
+        {
+          "id": "RLS-Q5_grade_history",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.045,
+              "max": 0.075,
+              "median": 0.045,
+              "mean": 0.0518
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.128,
+              "max": 5.026,
+              "median": 0.133,
+              "mean": 1.1124
+            },
+            "buffers": {
+              "n": 5,
+              "min": 6,
+              "max": 6,
+              "median": 6,
+              "mean": 6
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "occurred_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 1.199,
+              "max": 2.857,
+              "median": 1.219,
+              "mean": 1.5494
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.129,
+              "max": 5.456,
+              "median": 0.13,
+              "mean": 1.1972
+            },
+            "buffers": {
+              "n": 5,
+              "min": 35,
+              "max": 35,
+              "median": 35,
+              "mean": 35
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Seq Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "occurred_at DESC",
+                  "id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 1,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 1.1540000000000001,
+            "max": 2.782,
+            "median": 1.1700000000000002,
+            "mean": 1.4976
+          }
+        },
+        {
+          "id": "RLS-Q6_attendance_report",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 4.927,
+              "max": 5.456,
+              "median": 5.29,
+              "mean": 5.2058
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 1.339,
+              "max": 31.865,
+              "median": 1.511,
+              "mean": 7.5338
+            },
+            "buffers": {
+              "n": 5,
+              "min": 13677,
+              "max": 13686,
+              "median": 13677,
+              "mean": 13678.8
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Aggregate": 1,
+              "Sort": 1,
+              "Nested Loop": 4,
+              "Hash Join": 1,
+              "Seq Scan": 3,
+              "Hash": 1,
+              "Index Scan": 3
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 74,
+                "actualRows": 900,
+                "planRows": 6
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "mean": 5
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 36.816,
+              "max": 42.064,
+              "median": 39.842,
+              "mean": 39.5406
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 2.196,
+              "max": 34.915,
+              "median": 2.319,
+              "mean": 8.8142
+            },
+            "buffers": {
+              "n": 5,
+              "min": 2499,
+              "max": 2508,
+              "median": 2499,
+              "mean": 2500.8
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Aggregate": 1,
+              "Sort": 1,
+              "Result": 3,
+              "Nested Loop": 5,
+              "Index Scan": 4,
+              "Seq Scan": 2
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 26,
+                "actualRows": 30,
+                "planRows": 6
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 0.167,
+              "max": 0.167,
+              "median": 0.167,
+              "mean": 0.167
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 1,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 31.889000000000003,
+            "max": 37.038,
+            "median": 34.385999999999996,
+            "mean": 34.3348
+          }
+        },
+        {
+          "id": "RLS-Q7_enrollment_roster",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.226,
+              "max": 0.275,
+              "median": 0.229,
+              "mean": 0.241
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.532,
+              "max": 0.639,
+              "median": 0.541,
+              "mean": 0.5628
+            },
+            "buffers": {
+              "n": 5,
+              "min": 278,
+              "max": 278,
+              "median": 278,
+              "mean": 278
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Nested Loop": 1,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1,
+              "Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 28,
+                "actualRows": 30,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 30,
+              "max": 30,
+              "median": 30,
+              "mean": 30
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 4.951,
+              "max": 10.377,
+              "median": 9.187,
+              "mean": 8.5896
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.56,
+              "max": 0.845,
+              "median": 0.753,
+              "mean": 0.7312
+            },
+            "buffers": {
+              "n": 5,
+              "min": 322,
+              "max": 322,
+              "median": 322,
+              "mean": 322
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 1,
+              "Result": 1,
+              "Nested Loop": 1,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1,
+              "Index Scan": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "au.display_name",
+                  "oe.id"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 27,
+                "actualRows": 30,
+                "planRows": 1
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 30,
+              "max": 30,
+              "median": 30,
+              "mean": 30
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 30,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 4.7219999999999995,
+            "max": 10.102,
+            "median": 8.960999999999999,
+            "mean": 8.3486
+          }
+        },
+        {
+          "id": "RLS-Q8_assessment_attempts",
+          "baseline": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.084,
+              "max": 0.129,
+              "median": 0.09,
+              "mean": 0.0992
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.315,
+              "max": 14.129,
+              "median": 0.337,
+              "mean": 3.088
+            },
+            "buffers": {
+              "n": 5,
+              "min": 19,
+              "max": 19,
+              "median": 19,
+              "mean": 19
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 2,
+              "Aggregate": 1,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "a.created_at DESC",
+                  "a.id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              },
+              {
+                "sortKey": [
+                  "a.id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 10,
+                "planRows": 2
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "restricted": {
+            "executionMs": {
+              "n": 5,
+              "min": 0.897,
+              "max": 1.373,
+              "median": 1.141,
+              "mean": 1.1366
+            },
+            "planningMs": {
+              "n": 5,
+              "min": 0.185,
+              "max": 9.491,
+              "median": 0.263,
+              "mean": 2.1388
+            },
+            "buffers": {
+              "n": 5,
+              "min": 132,
+              "max": 132,
+              "median": 132,
+              "mean": 132
+            },
+            "nodeTypes": {
+              "Limit": 1,
+              "Sort": 2,
+              "Aggregate": 1,
+              "Result": 2,
+              "Hash Join": 1,
+              "Seq Scan": 2,
+              "Hash": 1
+            },
+            "sorts": [
+              {
+                "sortKey": [
+                  "a.created_at DESC",
+                  "a.id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 1,
+                "planRows": 1
+              },
+              {
+                "sortKey": [
+                  "a.id DESC"
+                ],
+                "sortMethod": "quicksort",
+                "sortSpaceUsed": 25,
+                "actualRows": 10,
+                "planRows": 2
+              }
+            ],
+            "estimateDiscrepancy": {
+              "n": 5,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "mean": 1
+            }
+          },
+          "authInfo": {
+            "currentUser": "education_platform_authenticated",
+            "sessionUser": "p10_cluster_admin"
+          },
+          "rowCounts": 1,
+          "rlsExecutionOverheadMs": {
+            "n": 5,
+            "min": 0.807,
+            "max": 1.244,
+            "median": 1.057,
+            "mean": 1.0374
+          }
+        }
+      ],
+      "worker": null,
+      "errors": [
+        "conn.client.transaction is not a function ()"
+      ]
+    }
+  ]
+}

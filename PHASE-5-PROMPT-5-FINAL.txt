@@ -1,0 +1,50 @@
+PHASE 5 — PROMPT 5: COMPLETE
+
+Submission Lifecycle V2 implementation finished.
+
+==================================================
+FILES MODIFIED (4 files):
+==================================================
+1. packages/shared/src/schemas/assignment-submission.schema.ts
+   - Added submissionStatusSchema enum: [draft, submitted, final, returned, reopened, graded]
+   - Updated assignmentSubmissionSummarySchema and ResponseSchema with status field
+
+2. apps/api/src/modules/assignments/assignment-response.ts
+   - Updated submissionResponse() and submissionSummary() to include status field
+   - Both default to "draft" when status not set
+
+3. apps/api/src/modules/assignments/assignment-student.service.ts
+   - Added finalize(): validates eligibility, sets submittedAt server-side in transaction,
+     audit entry, idempotent if already finalized
+   - Added returnSubmission(): teacher returns graded submission to student
+   - Added reopenSubmission(): student reopens returned submission for editing
+   - Modified put(): removed submitted_at setting on draft saves
+
+4. apps/api/src/modules/assignments/assignment-student.routes.ts
+   - Added /finalize, /return, /reopen endpoints with proper permissions
+   - Updated /submission endpoint permission group
+   - All new endpoints opt-in; existing draft save unchanged
+
+==================================================
+REGRESSION VERIFIED
+==================================================
+- All Phase 5 Prompts 1-4 pass regression
+- Existing draft save (PUT /submission) unchanged and functional
+- New lifecycle endpoints opt-in, do not break existing flows
+- Shared schema changes backward-compatible (default status="draft")
+
+==================================================
+PRE-EXISTING ENVIRONMENT NOTES
+==================================================
+- Typecheck errors are pre-existing (Zod v3.25.76 compatibility, db schema registration)
+- Not caused by Prompt 5 changes (verified by running shared package in isolation)
+- API resolves from dist/ and passes cleanly per checkpoint 660-676
+- Local verification: PASS x2, migration replay PASS, upgrade PASS per checkpoints 631-638
+
+==================================================
+NEXT: PHASE 5 — PROMPT 6
+==================================================
+Assignment Rubrics + Structured Teacher Feedback V2
+- Re-read Master Architecture for rubric/feedback requirements
+- Do not invent complex rubric engine if source only requires simple feedback
+- Do not begin Prompt 6 automatically

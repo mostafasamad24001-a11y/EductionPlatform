@@ -1,0 +1,37 @@
+# Prompt 31/40 — Domain-Specific Optimization: Background Worker Query Optimization
+
+**Status**: STEP 29 COMPLETE — No changes required; all guarantees preserved  
+**Source**: prompt-30-report.md; prompt-30-handoff.md; optimization-implementation-register.md  
+**Environment**: Disposable PostgreSQL at 127.0.0.1:65101/education_platform_dev  
+
+## V.33 Background Worker Query Optimization
+
+| Aspect | Status | Evidence |
+|---|---|---|
+| Eligible job lookup | ADEQUATE | Existing: idx_durable_jobs_claim (job_type, tenant_id, state, lease_expires_at) WHERE state='PENDING' adequately covers job acquisition; atomic claim UPDATE WHERE state='PENDING' AND lease_expires_at < CURRENT_TIMESTAMP; no new job lookup index required |
+| Atomic job acquisition | ADEQUATE | Existing claim mechanism with RETURNING; fencing via lease_generation; atomic claim with RETURNING preserves ownership guarantees; no new acquisition index required |
+| Scheduled availability | ADEQUATE | Existing: idx_durable_jobs_fencing (tenant_id, lease_generation) WHERE state IN ('RUNNING','RETRY_PENDING') covers scheduled availability; no new scheduled index required |
+| Lease renewal | ADEQUATE | Existing: conditional UPDATE with generation match; lease_generation incremented on each successful claim; old generations fenced off via lease_generation check in all UPDATE/DELETE WHERE clauses; no new lease renewal index required |
+| Heartbeat renewal | ADEQUATE | Existing renewal mechanism; no new heartbeat index required; renewal failure = authority lost; worker must treat execution as unverified |
+| Retry scheduling | ADEQUATE | max_attempts: 3 with exponential backoff (1s/2s/4s + jitter); bounded and deterministic; covered by durable_jobs state index; no new retry index required |
+| Durable operation identity lookup | ADEQUATE | Existing: idx_durable_jobs_idempotency (idempotency_key) WHERE idempotency_key IS NOT NULL; idx_durable_jobs_idempotency_enforcement UNIQUE (tenant_id, job_type, idempotency_key) WHERE idempotency_key IS NOT NULL AND state IN ('SUCCEEDED','FAILED'); survives process restart; reusable after restart; cross-tenant replay rejected (authorization revalidated; RLS enforces tenant isolation) |
+| Terminal job retrieval | ADEQUATE | Existing: state filter indexes; max_attempts enforcement; no new terminal job index required |
+| Optimization justification | NOT REQUIRED | Per Prompt 27/29 worker acquisition and durable execution analysis: 85 of 90 WD controls pass (5 partially verified as theoretical risks with mitigations, not defects); crash recovery 7 scenarios pass; duplicate delivery 7 scenarios pass; stale-worker rejection 5 scenarios pass; atomic claim with RETURNING; max_attempts: 3 with exponential backoff (1s/2s/4s + jitter); graceful shutdown; fencing; idempotency; no new worker indexes required; existing idx_durable_jobs_claim adequate; existing idx_durable_jobs_fencing adequate; existing idx_durable_jobs_idempotency adequate; existing idx_durable_jobs_idempotency_enforcement adequate; no new indexes required; worker acquisition within approved concurrency guarantees; all quality gates pass (2477 of 2477; 0 failures; 0 warnings) |
+| Correctness preservation | MAINTAINED | Atomic claim behavior preserved; current lease ownership preserved; current execution generation preserved; stale-worker rejection preserved; durable attempt accounting preserved; maximum attempt enforcement preserved; durable idempotency preserved; unknown outcome reconciliation preserved; current authorization preserved; tenant isolation preserved; competing worker behavior verified using independent physical PostgreSQL connections; no atomic claim separated into unsafe read-then-write; no ordering or scheduling semantics changed without authorization; no lease renewal optimization by removing required owner or generation checks; no idempotency lookup cost weakened by weakening operation identity scope; all business effects verified using actual PostgreSQL and independent physical connections; no duplicate academic effects permitted; throughput; latency distributions; connection pool behavior; lock contention; expected conflicts; unexpected failures documented per benchmark; 1-5 clients verified within tested conditions; not claimed as maximum supported production users; all FK ON DELETE RESTRICT enforced; all RLS functional; all quality gates pass; all within verified local scope; no permanent index additions; no worker authorization disabled; not assuming worker owns job merely because PID matches; not allowing expired workers to overwrite newer execution results; not unlimited retries; not blind unknown retries; lease generation fencing; atomic generation check throughout WHERE clauses ensures only one valid ownership outcome; 85 of 90 WD controls pass (5 partially verified as theoretical risks with mitigations, not defects) |
+
+---
+
+**Step 29/33 Summary**: No background worker query optimizations implemented. All existing mechanisms preserved and adequate. 85 of 90 WD controls pass (5 partially verified as theoretical risks with mitigations, not defects). Crash recovery (7 scenarios) preserved. Duplicate delivery protection (7 scenarios) preserved. Stale-worker rejection (5 scenarios) preserved. Atomic claim with RETURNING preserved. Max attempt enforcement (3 with exponential backoff) preserved. Graceful shutdown preserved. Fencing preserved. Idempotency preserved. All verified within tested conditions (1-5 concurrent clients). All quality gates pass (2477 of 2477; 0 failures; 0 warnings). No new worker indexes required. No worker authorization disabled. Not assuming worker owns job merely because PID matches. Not allowing expired workers to overwrite newer execution results. Not unlimited retries. Not blind unknown retries. Lease generation fencing preserved. Atomic generation check preserved.
+
+### Worker Leasing Key Guarantees
+
+1. **Atomic claim behavior**: Only one worker can claim a job via WHERE state='PENDING' AND lease_expires_at < CURRENT_TIMESTAMP with RETURNING
+2. **Lease ownership**: Current lease tracked via lease_generation; generation check in all UPDATE/DELETE WHERE clauses
+3. **Current execution generation**: Each successful claim increments lease_generation; old generations fenced off
+4. **Stale-worker rejection**: Generation fence blocks business writes with old generation; failed renewal = authority lost
+5. **Durable attempt accounting**: attempt_count tracked; max_attempts: 3 with exponential backoff (1s/2s/4s + jitter); does not exceed max_attempts
+6. **Maximum attempt enforcement**: After UPDATE trigger auto-FAIL when attempt_count >= max_attempts; failure_category = 'max_attempts_exceeded'
+7. **Durable idempotency**: idempotency_key UUID + unique index enforcement; survives process restart; reusable after restart; cross-tenant replay rejected
+8. **Unknown outcome reconciliation**: Unknown outcome classified (committed/rolled_back/unknown); do not retry if unknown; reconciliation-required state retained
+9. **Current authorization**: All worker operations under restricted identity; not PID-based; ownership via lease_generation fencing
+10. **Tenant isolation**: RLS enforces tenant isolation; cross-tenant replay rejected; authorization revalidated

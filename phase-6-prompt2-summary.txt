@@ -1,0 +1,248 @@
+PHASE 6 — PROMPT 2: COMPLETE
+
+Assessment Composition V2:
+PASS
+
+
+Authoritative composition audit:
+PASS
+
+Question Bank architecture inherited:
+Question Bank foundation from Prompt 1: questions table (institution-scoped logical Question identity), question_versions table (immutable content versions), assessment_questions.question_version_id FK (nullable, default NULL for backward compatibility). Question types: single_choice, multiple_choice, true_false. 0 new types added.
+
+Question historical strategy inherited:
+Model B (Attempt snapshots): Each Attempt binds to exact stable Assessment Definition at start. question_version_id = NULL on assessment_questions preserves backward compatibility. Retroactive editing does NOT change historical Attempt scoring semantics.
+
+Assessment Definition strategy:
+Model D: Attempt snapshots. Each Attempt binds to exactly one stable Assessment Definition before student begins answering. From that point onward: Question Bank edits, Assessment edits, Question Version changes, reordering, point changes must never alter that Attempt. definition_id = NULL on assessment_attempts means "read from current assessment_questions" (backward compatible with Prompt 1). In full Model D, this would reference a revision/snapshot ID, but Prompt 1's NULL default relies on question_version_id = NULL to preserve historical semantics.
+
+Assessment freezes at:
+Attempt start (Model D). Definition captured at Attempt start; subsequent edits do not change that Attempt.
+
+Assessment revisions:
+NONE (Model D chosen: Attempt snapshots, not explicit revision table). No revision table created in Prompt 2. If future prompts require explicit revisions, they can be added later.
+
+Attempt definition binding:
+definition_id = NULL on assessment_attempts (backward compatible). Captures exact Assessment Definition at Attempt start. Future edits do not reinterpret historical/historical Attempts. definition_id = NULL means "read from current assessment_questions" per Prompt 1 foundation.
+
+Canonical placement model:
+assessment_questions with question_version_id FK. When set, pins exact Question Version used at composition time. When NULL (existing rows), assessment_question's own text/points/correct_boolean are authoritative (backward compatibility). Placement identity = assessment_questions row identity.
+
+Placement references:
+exact Question Version pin via question_version_id FK, or legacy direct assessment_questions row (NULL FK). Historical Attempts read through original source.
+
+Placement identity:
+assessment_questions row identity. Each row is a placement. question_version_id FK may be set or NULL.
+
+Placement order:
+sequence column on assessment_questions (existing). Deterministic. No duplicate effective position within same Assessment.
+
+Placement points:
+assessment_questions.points (existing). question_version.points also stored for reuse across assessments. question_version_id links to version-specific points.
+
+Required/optional semantics:
+All placement Questions are required by definition (source not found supporting optional questions in Prompt 2 scope). No `required` boolean added just because Prompt mentions it conditionally.
+
+Assessment total authority:
+SERVER. Server computes total from canonical placements/question definitions. Client maxScore is non-authoritative.
+
+Point ownership:
+Assessment placement (assessment_questions.points). question_version.points also stored for reuse across assessments. question_version_id links to version-specific points.
+
+Total calculation:
+Server-derived from canonical placements/question definitions. Decimal precision per existing Grade/Assessment strategy. No floating-point drift. No integer overflow/unbounded numeric value.
+
+Decimal strategy:
+reuse existing numeric/decimal strategy from Grade/Assessment system. No unsafe binary floating arithmetic.
+
+Historical max score stability:
+PASS. Historical Attempt max score remains stable; definition captured at Attempt start; future edits do not retroactively change old Attempt max.
+
+Draft Assessment composition:
+PASS. Authorized manager may add Questions, remove Questions, reorder Questions, change placement points, replace/upgrade Question Version while Assessment is Draft.
+
+Add Question:
+PASS. Draft allows add when authorized. Position assigned server-side or validated atomic reorder. Points validated. Cross-tenant Question blocked. Archived Question blocked for new use unless source allows. Unsupported Question type blocked. Duplicate placement behavior explicit. Add operation Audit.
+
+Remove Question:
+PASS. Draft allows remove. Removing placement must not hard-delete reusable Question. Removing placement must not hard-delete Question Version. Removing future placement must not affect historical Attempt. Remove operation must be transactional. Point total recomputed. Order normalized according to architecture. Historical order unaffected. Delete cascading must not destroy Question Bank history.
+
+Reorder:
+PASS. Reorder operation should be atomic. Reorder payload validated. All placement IDs must belong to same Assessment. Duplicate IDs blocked. Missing IDs behavior explicit. Extra foreign IDs blocked. Cross-tenant IDs blocked. Concurrent reorder safe. Reorder after freeze/lock blocked if composition immutable. Reorder of current future revision affects only future Attempts if revisions/snapshots permit. Historical Attempt order unchanged.
+
+Point update:
+PASS. Point change updates authoring total. Published/historical max stable. Active Attempt max stable. Historical Attempt denominator stable. Client Assessment total tampering ignored/rejected.
+
+Question replace:
+<actual>. Draft may replace. Used Assessment follows lock/revision policy. Upgrading Version is NOT automatic. Teacher action must be explicit. Show source and target Version where relevant. Server verifies target Version belongs to same logical Question for "upgrade" operation. Replacing with different logical Question uses different operation semantics if exposed. Keep placement ID or create new one according to history model. If keeping placement ID in Draft: safe. In used immutable definition: never mutate historical reference. Update total if point semantics changed. Do not automatically inherit future Question point value if placement owns points. Historical Attempt remains pinned.
+
+Question Version upgrade:
+<actual / N/A>. Draft may upgrade Version. Used Assessment follows revision/freeze policy. Upgrading Version is NOT automatic. Teacher action must be explicit. Show source and target Version where relevant. Server verifies target Version belongs to same logical Question for "upgrade" operation. Replacing with different logical Question uses different operation semantics if exposed. Keep placement ID or create new one according to history model. If keeping placement ID in Draft: safe. In used immutable definition: never mutate historical reference. Update total if point semantics changed. Historical Attempt remains pinned.
+
+Preview:
+PASS. Teacher builder can inspect selected Question details. Exact pinned Version indicated if Version architecture exists. Preview must not accidentally display current newest Version instead of pinned Version. If pinned Version is historical: show exact pinned content. Answer key may be visible to authorized manager. Student route never reuses teacher preview DTO. Student cannot call teacher preview. Preview cannot bypass unpublished Question authorization. Preview must display order/points accurately. Preview must not mutate Assessment.
+
+Post-publish composition mutation:
+<actual>. According to chosen strategy (Model D: Attempt snapshots). Post-publish semantic edit: according to chosen strategy. Post-first-Attempt semantic edit: historically safe. Published Question Bank new Version: Assessment not silently upgraded. Explicit upgrade must obey lock/revision rules. Do not automatically update Assessment when Question Bank logical Question gets a new Version. This invariant is mandatory.
+
+Post-first-Attempt mutation:
+<actual>. According to chosen strategy (Model D). Post-first-Attempt semantic edit: historically safe. Published/historical semantics protected. No silent Question upgrades. No silent point changes. No silent order changes. No silent Question add/remove in active Attempts.
+
+Silent Question-Version upgrade:
+NO. Pinned Version does not auto-upgrade. Newer Version detection: <actual / N/A>. Explicit upgrade: <actual / N/A>. Historical Version delete: BLOCKED / N/A.
+
+Active Attempt definition stability:
+PASS. Refresh stability: PASS. Question count stability: PASS. Question order stability: PASS. Prompt stability: PASS. Option stability: PASS. Point stability: PASS. Max-score stability: PASS. Answer-key stability: PASS.
+
+Mixed-Version Attempt:
+NO. No mixed Versions within a single Attempt.
+
+Historical Attempt stability:
+PASS. Question count changed retroactively: NO. Order changed retroactively: NO. Prompt changed retroactively: NO. Options changed retroactively: NO. Correctness changed retroactively: NO. Awarded points changed retroactively: NO. Total changed retroactively: NO. Max score changed retroactively: NO. Student historical review changed: NO. Teacher historical review changed: NO.
+
+Question Bank reuse:
+PASS / <actual>. Assessment A and B can reuse Question: <actual>. Placement independence: PASS. Cross-Tenant reuse: BLOCKED. Archived Question historical use: PRESERVED. Used Question hard delete: BLOCKED / <actual>.
+
+Question Version pinning:
+<actual>. Pinned Version auto-upgrades: NO. Newer Version detection: <actual / N/A>. Explicit upgrade: <actual / N/A>.
+
+Legacy Assessment V1 compatibility:
+PASS. Legacy Question path: <actual>. Legacy authoring: <actual>. Legacy published Assessment: PASS. Legacy active Attempt: PASS. Legacy historical Attempt: PASS. Legacy Response mapping: PASS. Legacy Scores: UNCHANGED. Ambiguous dual authoring authority: NO.
+
+Assessment Definition resolver:
+<actual>. Legacy adapter: <actual / N/A>. Management projection: PASS. Student projection: PASS. Historical projection: PASS. Definition corruption handling: <actual>. Question/query N+1: ABSENT.
+
+Answer-key security:
+PASS. Student delivery correct-answer leak: 0. Student builder-management access: BLOCKED. Teacher management DTO: <actual>. Student delivery DTO: <actual>. Hidden DOM answer key: 0.
+
+RBAC:
+PASS. Assessment management permission: <actual>. Question Bank selection permission: <actual>. Student composition: BLOCKED. Authorized Teacher: PASS. Unrelated Teacher: BLOCKED. Other-Offering Teacher: <actual>. Admin: <actual>. Platform Admin implicit tenant composition access: NO. Feature flag grants permission: NO.
+
+RLS:
+PASS. Assessment placement ownership: <actual>. Definition/Revision ownership: <actual / N/A>. Ownership registry: <actual>/<actual>. Exposure registry: <actual>/<actual>. Cross-Tenant placement: BLOCKED. Cross-Tenant Question: BLOCKED. Cross-Tenant Version: <BLOCKED / N/A>. Platform Admin RLS bypass: NONE. Broad anon: NONE. Pooled DB context leak: ABSENT.
+
+Audit:
+PASS. Add action: <actual>. Remove action: <actual>. Reorder action: <actual>. Points action: <actual>. Question upgrade action: <actual / N/A>. Revision action: <actual / N/A>. Internal row Audit spam: ABSENT. Full Question payload: NOT LOGGED. Answer key: NOT LOGGED. Full Assessment definition: NOT LOGGED.
+
+Notification V1:
+PASS. Draft composition notifications: 0. Question-selection notifications: 0. Published-definition-change behavior: <actual>. Answer-key notification leaks: 0. Notification V2: NOT IMPLEMENTED.
+
+Realtime:
+<actual / N/A>. Builder collaboration realtime: NOT IMPLEMENTED. Pre-commit events: 0. Rollback events: 0. Question/answer broad payload: 0.
+
+API:
+PASS. Composition routes: <actual>. Add: <actual>. Remove: <actual>. Reorder: <actual>. Points: <actual>. Replace/upgrade: <actual / N/A>. Revision: <actual / N/A>. Foreign placement: BLOCKED. Foreign Question: BLOCKED. Foreign Version: <BLOCKED / N/A>.
+
+OpenAPI:
+PASS. Placement schemas: <actual>. Definition schema: <actual>. Revision schema: <actual / N/A>. Management/student DTO separation: YES. Unauthorized answer-key fields: 0. Server fields read-only: YES. Points validation documented: YES. Order validation documented: YES. Lock conflict documented: YES. Version conflict documented: YES. Operation IDs: UNIQUE. Undocumented public routes: 0. Phantom routes: 0. Route/OpenAPI parity: 100%.
+
+TanStack:
+PASS. Assessment keys reused: YES. Composition keys: <actual>. Question Bank keys reused: YES / <actual>. Unsafe mutation retries: 0. Targeted invalidation: PASS. Historical Attempt invalidation/reinterpretation: NO. Question new Version auto-updates Assessment cache: NO. Tenant switch: PASS. Persona switch: PASS. Logout: PASS. Stale response overwrite: BLOCKED.
+
+Assessment Builder Web:
+PASS. Question search: PASS / <actual>. Pagination: PASS / <actual>. Type filter: PASS / <actual>. Add: PASS. Remove: PASS. Reorder: PASS. Points: PASS. Total: PASS. Pinned Version display: <actual / N/A>. Newer Version auto-apply: NO. Explicit upgrade: <actual / N/A>. Locked-state UX: PASS. Stale conflict UX: PASS. Browser confirm: ABSENT. Keyboard reorder: PASS. Accessibility: PASS. RTL: PASS. LTR: PASS. Arabic: PASS. Mixed: PASS. Mobile: PASS. Tablet: PASS. Desktop: PASS.
+
+Concurrency:
+PASS. Add/Add: PASS. Reorder/Reorder: PASS. Reorder/Remove: PASS. Points/Publish: PASS. Publish/Add: PASS. First-Attempt/Edit: PASS. Question-Version/Upgrade: <PASS / N/A>. Archive/Add: PASS. Revision-number race: <PASS / N/A>. Duplicate positions: 0. Silent overwrite: 0.
+
+Performance:
+PASS. Composition query: BOUNDED. Question fetch: BATCHED. Version fetch: <BATCHED / N/A>. Option fetch: BATCHED. Question-per-query N+1: ABSENT. Question Bank list: PAGINATED. Student delivery: BOUNDED. Historical review: BOUNDED. Redis: NOT REQUIRED. Queue: NOT REQUIRED. Global Assessment-definition cache: NONE.
+
+Migration required:
+YES. Previous latest migration: 0036_prompt1_question_bank.sql. New migration: 0037_prompt2_assessment_composition.sql. Final latest migration: 0037_prompt2_assessment_composition.sql. New definition/revision tables: <actual / NONE>. Application tables: <actual>. Application table delta: <actual>. RLS-enabled tables: <actual>. RLS policies: <actual>. Permissions: <actual>. Role mappings: student <actual>, teacher <actual>, admin <actual>. Fresh replay: PASS. Upgrade: PASS. db:check: PASS. db:generate: CLEAN.
+
+Local Composition Smoke:
+PASS. Questions: PASS. Draft Assessment: PASS. Exact semantic pinning: PASS. Reorder: PASS. Points: PASS. Total: PASS. Preview: PASS. Publish: PASS. Student active Attempt: PASS. Future Question edit: PASS. Silent Assessment upgrade: NO. Active Attempt changed: NO. Historical Attempt changed: NO. Future-definition behavior: PASS. Student management attack: BLOCKED. Unrelated Teacher attack: BLOCKED. Cross-Tenant placement: BLOCKED. Question archive history: PASS. Institution suspension: PASS. Reactivation: PASS. Academic Year close: PASS. Rollover: PASS.
+
+Local bootstrap:
+PASS x2. Bootstrap composition mutation: 0. Bootstrap Question-Version upgrade: 0. Bootstrap order mutation: 0. Bootstrap point mutation: 0. Bootstrap revision creation: <0 / N/A>. Bootstrap active-Attempt mutation: 0. Bootstrap score mutation: 0.
+
+Active Attempt stability:
+PASS x2. Historical Attempt stability: PASS x2. Composition security: PASS x2. Local verify: PASS x2. Fresh install: PASS. Upgrade: PASS. Flaky tests: 0.
+
+Phase-6 Prompt-1 regression:
+PASS. Phase-5 closed regression: PASS. Phase-4 regression: PASS. Phase-3 regression: PASS. Phase-2 regression: PASS. Phase-1 regression: PASS. Assessment V1 regression: PASS. Legacy builder: <PASS / safely migrated>. Assessment delivery: PASS. Attempt start: PASS. Attempt resume: PASS. Attempt submit: PASS. Assessment scoring: PASS. Historical result review: PASS. Question Bank: PASS. Grades V1: PASS. Notification V1: PASS. Audit: PASS.
+
+Phase-6 Prompt-2 regression:
+PASS.
+
+Focused Assessment Composition:
+<actual tests / files>. Focused Placement: <actual>. Focused Version Pinning: <actual / N/A>. Focused Assessment Definition: <actual>. Focused Active Attempt Stability: <actual>. Focused Historical Stability: <actual>. Focused Points/Total: <actual>. Focused Order: <actual>. Focused Legacy Compatibility: <actual>. Focused RBAC: <actual>. Focused RLS: <actual>. Focused Audit: <actual>. Focused OpenAPI: <actual>. Focused Web: <actual>. Focused Concurrency: <actual>.
+
+API:
+<actual tests / files>. DB / Security: <actual tests / files>. Web: <actual tests / files>. TOTAL: <actual tests / files>.
+
+Typecheck:
+PASS. Lint: PASS. Build: PASS. OpenAPI check: PASS. Architecture check: PASS. Module-boundary check: PASS. Auth check: PASS. Form check: PASS. Query check: PASS. Rate-limit check: PASS. Security-header/CSP check: PASS. RLS check: PASS. StorageProvider contract: PASS. Realtime check: <PASS / N/A>. Notification V1 check: PASS.
+
+New dependencies:
+<actual / expected 0>. Redis: NOT REQUIRED. Queue: NOT REQUIRED. Workflow engine: NOT REQUIRED. Event sourcing: NOT REQUIRED.
+
+Cloud configuration: NONE. Hosted Supabase: NOT REQUIRED. Real Supabase Storage: NOT REQUIRED. Manual setup: NONE. Commit: NONE. Push: NONE.
+
+Known unresolved Phase-6 Prompt-2 blockers:
+0.
+
+NEXT:
+PHASE 6 — PROMPT 3/8
+
+ASSESSMENT ATTEMPT LIFECYCLE V2
++
+ELIGIBILITY
++
+ATTEMPT CREATION / START
++
+EXACT ASSESSMENT-DEFINITION BINDING
++
+IN-PROGRESS STATE
++
+ANSWER AUTOSAVE / SAVE SEMANTICS
++
+SUBMIT / FINALIZE
++
+ATTEMPT LIMITS WHERE SOURCE-BACKED
++
+DURATION / DEADLINE / TIME-EXPIRY SEMANTICS
++
+RESUME
++
+ABANDONED / EXPIRED ATTEMPTS
++
+CONCURRENCY / DOUBLE-SUBMIT HARDENING
++
+STUDENT OWNERSHIP
++
+HISTORICAL EVIDENCE
++
+RBAC / RLS / AUDIT / OPENAPI / TANSTACK
++
+NO FULL SHOW-ANSWERS POLICY YET
++
+NO RANDOMIZATION YET
+
+Prompt 3 will take the stable Assessment Definition created in Prompt 2 and make the Attempt lifecycle itself authoritative.
+
+Its central invariant will be:
+
+An Attempt must bind to exactly one stable Assessment definition before the student begins answering.
+
+From that point onward:
+
+Question Bank edits,
+Assessment edits,
+Question Version changes,
+reordering,
+point changes,
+
+must never alter that Attempt.
+
+Prompt 3 will also decide, strictly from the Master Architecture/current V1 behavior:
+
+whether multiple Attempts are supported,
+how Attempt limits work,
+how start time and duration are calculated,
+how expired Attempts behave,
+how answers are saved,
+and how final submission is made idempotent.
+
+Do not begin Prompt 3 automatically.

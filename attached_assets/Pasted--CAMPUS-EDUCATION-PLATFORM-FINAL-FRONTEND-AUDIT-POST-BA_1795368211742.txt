@@ -1,0 +1,3094 @@
+# CAMPUS EDUCATION PLATFORM
+# FINAL FRONTEND AUDIT
+# POST BATCHES 1–14
+# COMPLETE INTEGRATED FRONTEND REVIEW + CONSOLIDATION + POLISH + CLOSURE
+
+The Campus Education Platform frontend redesign has now completed its planned:
+
+**14 / 14 design batches.**
+
+You must now perform the:
+
+# FINAL FRONTEND AUDIT
+
+This is NOT Batch 15.
+
+This is a final integrated audit of the entire redesigned frontend as ONE PRODUCT.
+
+The previous batches were intentionally implemented incrementally.
+
+Your task now is to inspect the CURRENT repository and ensure that the accumulated work has resulted in one:
+
+- coherent,
+- premium,
+- production-quality,
+- responsive,
+- accessible,
+- bilingual,
+- role-aware,
+- maintainable
+
+Campus Education Platform frontend.
+
+Do not treat the previous batches as independent deliverables anymore.
+
+From this point forward:
+
+**Campus must be evaluated as one complete application.**
+
+---
+
+# 1. PRIMARY OBJECTIVE
+
+Audit the entire frontend and answer:
+
+> Does the current Campus frontend now feel and behave like one professionally designed commercial education platform?
+
+Review:
+
+- visual identity,
+- design-system consistency,
+- architecture,
+- component reuse,
+- navigation,
+- responsiveness,
+- Arabic RTL,
+- English LTR,
+- accessibility,
+- loading states,
+- empty states,
+- error states,
+- permissions,
+- data presentation,
+- interaction consistency,
+- mobile UX,
+- tablet UX,
+- desktop UX,
+- frontend performance,
+- maintainability.
+
+Fix genuine frontend issues discovered during the audit.
+
+Do not create unsupported product features merely to make the audit look complete.
+
+---
+
+# 2. REPOSITORY IS THE FUNCTIONAL SOURCE OF TRUTH
+
+The current repository is authoritative for:
+
+- actual routes,
+- real modules,
+- permissions,
+- capabilities,
+- source-backed data,
+- business workflows,
+- backend availability,
+- actual feature support.
+
+The approved Campus visual identity and the Batch 1–14 design references are authoritative for:
+
+- visual direction,
+- UX quality,
+- material system,
+- spacing,
+- hierarchy,
+- typography,
+- responsiveness,
+- visual consistency.
+
+Use both correctly.
+
+Never sacrifice functional truth to reproduce a mockup.
+
+---
+
+# 3. DO NOT REBUILD THE FRONTEND
+
+This is an AUDIT and CONSOLIDATION pass.
+
+Do NOT:
+
+- rebuild the application,
+- replace the architecture,
+- rewrite every page,
+- create a second design system,
+- create duplicate routes,
+- introduce a new UI framework,
+- restart the redesign.
+
+Prefer:
+
+- consolidation,
+- correction,
+- refinement,
+- reuse,
+- cleanup,
+- shared-component improvements.
+
+---
+
+# 4. NO NEW MAJOR PRODUCT DOMAINS
+
+Do not use the audit to implement previously unsupported conceptual features such as:
+
+- AI Assistant,
+- Finance,
+- Admissions,
+- Inventory,
+- Contracts,
+- Forums,
+- Virtual Classes,
+- Learning Paths,
+- Surveys,
+- Accreditation,
+- full Offline Sync,
+- Dashboard Builder,
+- Academic Mail,
+
+unless they are ALREADY source-backed in the current repository.
+
+Missing unsupported features are not frontend audit failures.
+
+They should remain documented product gaps.
+
+---
+
+# 5. FRONTEND AUDIT SCOPE
+
+Audit all currently implemented frontend areas introduced or refined throughout Batches 1–14.
+
+This includes all source-backed surfaces related to:
+
+- Authentication
+- Application shell
+- Dashboard
+- Navigation
+- Academic operations
+- Calendar
+- Timetable
+- Attendance
+- Assignments
+- Assessments
+- Grades
+- Learning content
+- Users
+- Reports
+- Notifications
+- Announcements
+- Support
+- Profile
+- Settings
+- Academic administration
+- Roles & permissions
+- Audit logs
+- System administration
+- Native/mobile UX
+- Localization
+- Accessibility
+- Utility/final experience surfaces
+
+and every additional frontend surface actually present in the repository.
+
+---
+
+# 6. BUILD A CURRENT FRONTEND INVENTORY FIRST
+
+Before changing code, inspect the repository.
+
+Produce an internal inventory of:
+
+- routes,
+- layouts,
+- pages,
+- major components,
+- shared primitives,
+- navigation surfaces,
+- role-specific surfaces,
+- desktop-only flows,
+- mobile-specific adaptations,
+- dialogs,
+- sheets,
+- tables,
+- charts,
+- forms,
+- loading components,
+- empty states,
+- error states.
+
+Do not rely on memory from previous batches.
+
+Inspect current code.
+
+---
+
+# 7. IDENTIFY CURRENT IMPLEMENTATION STATUS
+
+Classify each major frontend route/surface as:
+
+- POLISHED
+- ACCEPTABLE
+- NEEDS MINOR FIX
+- NEEDS CONSOLIDATION
+- NEEDS RESPONSIVE FIX
+- NEEDS RTL FIX
+- NEEDS ACCESSIBILITY FIX
+- DUPLICATE / LEGACY
+- SOURCE-BACKED BUT INCOMPLETE UI
+- INTENTIONALLY NOT IMPLEMENTED
+- NOT SOURCE-BACKED
+
+Use this classification internally to guide work.
+
+---
+
+# 8. CAMPUS VISUAL IDENTITY
+
+The approved default Campus identity remains:
+
+### Character
+
+- Premium
+- Academic
+- Institutional
+- Modern
+- Calm
+- Trustworthy
+- Elegant
+- Responsive
+
+### Primary visual family
+
+Deep Academic Emerald  
+approximately:
+
+`#0B4D42`
+
+Primary Emerald  
+approximately:
+
+`#0E7A6A`
+
+Supporting:
+
+- Teal
+- Aqua
+- Cool white
+- Pale jade
+- Academic gold
+
+Academic Gold approximately:
+
+`#D4A76A`
+
+These are visual direction values.
+
+Prefer established semantic design tokens rather than duplicated hardcoded values.
+
+---
+
+# 9. FINAL COLOR TOKEN AUDIT
+
+Search the frontend for inconsistent or duplicated color usage.
+
+Check for:
+
+- arbitrary greens,
+- mismatched emerald tones,
+- random blue accents,
+- excessive gold,
+- obsolete colors from the old UI,
+- hardcoded page-specific colors,
+- incorrect semantic red/yellow/green.
+
+Where appropriate, consolidate into established semantic/design tokens.
+
+Do not break tenant branding.
+
+---
+
+# 10. BRAND COLOR VS SEMANTIC COLOR
+
+Maintain distinction:
+
+Brand:
+
+- Emerald
+- Teal
+- Gold
+
+Semantic:
+
+- Success green
+- Warning amber
+- Danger red/coral
+- Information blue
+
+Do not use brand gold to represent errors.
+
+Do not use danger red decoratively.
+
+---
+
+# 11. CUSTOMER BRANDING
+
+Campus is the DEFAULT visual identity.
+
+Institution customization may modify:
+
+- logo,
+- institution name,
+- primary/accent branding,
+
+where current product architecture supports it.
+
+Audit that redesigned pages use appropriate theme tokens rather than unnecessarily hardcoded Campus values.
+
+---
+
+# 12. GLASS MATERIAL SYSTEM
+
+Audit all glass-style surfaces.
+
+The target material should feel:
+
+- bright,
+- clean,
+- lightly translucent,
+- premium,
+- subtle.
+
+Avoid:
+
+- excessive blur,
+- unreadable text,
+- stacked transparency,
+- huge GPU-heavy backdrop-filter regions,
+- inconsistent opacity,
+- heavy shadows.
+
+Operational/data surfaces should remain crisp.
+
+---
+
+# 13. SURFACE HIERARCHY
+
+Ensure a coherent hierarchy exists between:
+
+1. App background
+2. Main surface
+3. Card
+4. Elevated/dialog surface
+
+Do not allow random pages to use unrelated surface treatments.
+
+---
+
+# 14. SHADOW AUDIT
+
+Identify inconsistent shadows.
+
+Standardize recurring elevation levels.
+
+Remove:
+
+- extremely dark shadows,
+- old Bootstrap-style shadows,
+- excessive glow,
+- duplicated nested shadows.
+
+Keep depth refined.
+
+---
+
+# 15. BORDER AUDIT
+
+Audit:
+
+- card borders,
+- inputs,
+- table separators,
+- dialogs,
+- segmented controls.
+
+Use consistent border opacity/thickness.
+
+Avoid heavy gray boxes.
+
+---
+
+# 16. BORDER RADIUS AUDIT
+
+Establish coherent radius families for:
+
+- small controls,
+- inputs/buttons,
+- cards,
+- large panels,
+- sheets/dialogs.
+
+Do not allow arbitrary 6px / 11px / 17px / 23px values everywhere unless intentional.
+
+---
+
+# 17. SPACING SYSTEM AUDIT
+
+Inspect repeated spacing across the frontend.
+
+Audit:
+
+- page padding,
+- section spacing,
+- card padding,
+- grid gaps,
+- form spacing,
+- table spacing,
+- mobile margins.
+
+Fix obvious inconsistencies.
+
+Do not mechanically rewrite every spacing value.
+
+---
+
+# 18. TYPOGRAPHY SYSTEM
+
+Audit typography as one system.
+
+Arabic should use the approved professional Arabic font direction.
+
+English should use the established modern UI font direction.
+
+Ensure coherent hierarchy for:
+
+- page title,
+- page description,
+- section title,
+- card title,
+- body,
+- metadata,
+- labels,
+- buttons,
+- tables,
+- numbers.
+
+---
+
+# 19. TYPOGRAPHY WEIGHT
+
+Avoid excessive bold text.
+
+Not every label needs 700 weight.
+
+Use hierarchy deliberately.
+
+Page title:
+strong.
+
+Card title:
+medium/semibold.
+
+Body:
+regular.
+
+Metadata:
+muted.
+
+---
+
+# 20. FONT SIZE CONSISTENCY
+
+Find obviously inconsistent typography.
+
+Examples:
+
+- tiny metadata on one page,
+- giant form labels elsewhere,
+- inconsistent table text,
+- oversized mobile headings.
+
+Normalize through shared tokens/styles where appropriate.
+
+---
+
+# 21. ARABIC TYPOGRAPHY
+
+Verify Arabic text:
+
+- line height,
+- glyph clipping,
+- bold rendering,
+- mixed-number alignment,
+- multiline wrapping.
+
+No Arabic text should appear vertically cramped.
+
+---
+
+# 22. ENGLISH TYPOGRAPHY
+
+Verify English does not inherit awkward Arabic-specific spacing or sizing.
+
+Both languages must feel intentional.
+
+---
+
+# 23. APP SHELL AUDIT
+
+Inspect the canonical desktop application shell.
+
+Audit:
+
+- sidebar
+- top header
+- current user
+- institution identity
+- search/utility area
+- notification access
+- content layout
+- responsive shell transition
+
+There must be ONE coherent shell.
+
+---
+
+# 24. SIDEBAR
+
+Check:
+
+- width,
+- spacing,
+- icon consistency,
+- selected state,
+- hover/focus state,
+- long labels,
+- Arabic layout,
+- English layout,
+- scroll behavior,
+- role-aware visibility.
+
+The sidebar should remain visually strong but not overpower content.
+
+---
+
+# 25. ACTIVE NAVIGATION STATE
+
+All routes should use one coherent selected-state language.
+
+Do not allow different active treatments across separate modules.
+
+---
+
+# 26. SIDEBAR ICONOGRAPHY
+
+Audit icon size/stroke/container treatment.
+
+Remove obvious icon-family inconsistencies.
+
+Avoid duplicate semantic icons for unrelated concepts where clearer alternatives exist.
+
+---
+
+# 27. DESKTOP HEADER
+
+Audit:
+
+- profile block,
+- notifications,
+- search,
+- page-level vs app-level actions,
+- spacing.
+
+Avoid crowded duplicated navigation.
+
+---
+
+# 28. MOBILE SHELL
+
+Audit the entire mobile shell.
+
+Check:
+
+- safe areas,
+- top navigation,
+- bottom navigation,
+- back behavior,
+- tab selection,
+- More menu,
+- scrolling,
+- route transitions.
+
+Mobile should feel native.
+
+---
+
+# 29. MOBILE BOTTOM NAVIGATION
+
+Keep only high-priority destinations.
+
+Do not place every module in the bottom bar.
+
+Secondary destinations belong under:
+
+- More
+- Profile
+- Settings
+- contextual navigation.
+
+---
+
+# 30. TABLET NAVIGATION
+
+Audit intermediate widths.
+
+Do not jump directly from desktop sidebar to phone layout in an awkward way.
+
+Tablet should have intentional navigation.
+
+---
+
+# 31. ROLE-AWARE INFORMATION ARCHITECTURE
+
+Verify navigation for:
+
+- Student
+- Teacher
+- Tenant Admin
+- Platform Admin
+
+using actual authorization architecture.
+
+Do not show irrelevant modules solely because routes exist.
+
+---
+
+# 32. PLATFORM ADMIN BOUNDARY
+
+Continue preserving the architectural rule:
+
+Platform Admin ≠ automatic tenant academic superuser.
+
+The frontend must not imply otherwise.
+
+---
+
+# 33. NAVIGATION PERMISSION SAFETY
+
+Navigation visibility is usability.
+
+It is NOT authorization.
+
+Do not weaken server authorization.
+
+---
+
+# 34. ROUTE AUDIT
+
+Inspect current frontend routes.
+
+Identify:
+
+- duplicate routes,
+- obsolete routes,
+- unreachable pages,
+- old redesign remnants,
+- routes pointing to deleted components,
+- accidental competing versions.
+
+Remove or consolidate only when safe.
+
+---
+
+# 35. DEAD LINKS
+
+Search for:
+
+- buttons with no action,
+- links to missing routes,
+- placeholders,
+- hash links,
+- temporary actions.
+
+A production frontend should not contain decorative dead controls.
+
+---
+
+# 36. BACK NAVIGATION
+
+Audit:
+
+- mobile back buttons,
+- detail-to-list transitions,
+- modal dismissal,
+- browser back behavior.
+
+Avoid custom back logic that conflicts with router history.
+
+---
+
+# 37. PAGE HEADER CONSISTENCY
+
+Audit page headers across all major modules.
+
+A standard page header should generally support:
+
+- title,
+- description,
+- contextual actions,
+- optional context/filter area.
+
+Do not force identical layout where the domain requires different presentation.
+
+---
+
+# 38. PAGE WIDTH
+
+Audit overly wide or overly narrow pages.
+
+Use content width appropriate to the feature.
+
+Examples:
+
+Timetable:
+may need width.
+
+Grade tables:
+may need width.
+
+Profile:
+can remain more constrained.
+
+Settings:
+should not stretch forms endlessly.
+
+---
+
+# 39. BUTTON SYSTEM
+
+Audit:
+
+- primary,
+- secondary,
+- tertiary,
+- danger,
+- icon-only.
+
+Check:
+
+- height,
+- radius,
+- padding,
+- icon size,
+- focus,
+- disabled,
+- loading.
+
+Remove inconsistent one-off button styling.
+
+---
+
+# 40. PRIMARY BUTTONS
+
+Campus primary action:
+
+emerald.
+
+Do not use different primary colors module by module.
+
+---
+
+# 41. GOLD BUTTONS
+
+Gold should generally NOT become the default primary action.
+
+Reserve it for selective academic/premium emphasis.
+
+---
+
+# 42. DANGER BUTTONS
+
+Danger/destructive actions require:
+
+- semantic red,
+- clear label,
+- deliberate confirmation where appropriate.
+
+Do not make destructive actions visually equivalent to normal actions.
+
+---
+
+# 43. ICON-ONLY BUTTONS
+
+Ensure:
+
+- accessible names,
+- sufficient touch targets,
+- consistent visual container,
+- tooltip where useful on desktop.
+
+---
+
+# 44. INPUT SYSTEM
+
+Audit:
+
+- text inputs,
+- password inputs,
+- search,
+- textarea,
+- number fields,
+- selects,
+- date fields.
+
+Standardize:
+
+- height,
+- border,
+- radius,
+- focus,
+- disabled,
+- error.
+
+---
+
+# 45. FORM LABELS
+
+Every field must have a clear accessible label.
+
+Do not rely solely on placeholder text.
+
+---
+
+# 46. FORM DESCRIPTIONS
+
+Use concise help descriptions for complex administrative settings.
+
+Avoid cluttering simple fields.
+
+---
+
+# 47. FORM VALIDATION
+
+Audit:
+
+- error placement,
+- error color,
+- accessibility,
+- server validation feedback.
+
+Do not expose raw backend messages unnecessarily.
+
+---
+
+# 48. SELECT / DROPDOWN SYSTEM
+
+Audit consistency across:
+
+- academic context selectors,
+- filters,
+- role selectors,
+- status selectors.
+
+Use one visual language.
+
+---
+
+# 49. TOGGLES
+
+Audit toggle size, style, labels and semantics.
+
+Active should usually use brand emerald unless semantic state suggests otherwise.
+
+---
+
+# 50. CHECKBOXES / RADIO
+
+Ensure sufficient touch target and visible focus.
+
+---
+
+# 51. SEGMENTED CONTROLS
+
+Consolidate visual behavior.
+
+Selected:
+
+- strong brand state.
+
+Unselected:
+
+- light/neutral material.
+
+Do not create 10 different tab styles.
+
+---
+
+# 52. FILTER UI
+
+Audit filters across:
+
+- Users
+- Assignments
+- Assessments
+- Reports
+- Attendance
+- Calendar
+- Notifications
+
+Aim for one coherent pattern.
+
+---
+
+# 53. SEARCH UI
+
+Audit all search fields.
+
+Search should:
+
+- actually function,
+- use correct target scope,
+- have consistent style,
+- handle RTL/LTR correctly.
+
+Remove decorative search fields.
+
+---
+
+# 54. TABLE SYSTEM
+
+Audit all tables globally.
+
+Check:
+
+- headers,
+- spacing,
+- alignment,
+- row height,
+- hover,
+- selected state,
+- actions,
+- loading,
+- empty,
+- pagination,
+- mobile transformation.
+
+---
+
+# 55. NUMERIC TABLE ALIGNMENT
+
+Grades, counts, dates, percentages should align consistently.
+
+---
+
+# 56. ZERO VS MISSING DATA
+
+Critical academic rule:
+
+`0` must remain visible as zero.
+
+Missing/ungraded must remain visually distinct.
+
+Do not use truthy/falsy rendering that loses legitimate zeros.
+
+---
+
+# 57. TABLE ACTIONS
+
+Avoid excessive buttons in every row.
+
+Use compact contextual menus for secondary actions where appropriate.
+
+---
+
+# 58. TABLE MOBILE STRATEGY
+
+Never rely on unreadable 900px horizontal tables on phone unless controlled horizontal data browsing is genuinely appropriate.
+
+Use:
+
+- cards,
+- detail screens,
+- responsive columns,
+- controlled horizontal scrolling.
+
+---
+
+# 59. CARD SYSTEM
+
+Audit:
+
+- padding,
+- title spacing,
+- icon position,
+- border,
+- shadow,
+- radius.
+
+Cards should look like members of the same design system.
+
+---
+
+# 60. METRIC CARDS
+
+Metric cards should generally contain:
+
+- icon,
+- value,
+- label,
+- optional small context.
+
+Avoid unnecessary mini-charts.
+
+---
+
+# 61. STATUS BADGES
+
+Standardize status chips globally.
+
+Ensure:
+
+- similar height,
+- typography,
+- padding,
+- semantic colors.
+
+---
+
+# 62. STATUS SEMANTICS
+
+Do not use color inconsistently.
+
+Green:
+success/completed/active when appropriate.
+
+Amber:
+pending/warning.
+
+Red:
+error/danger/overdue.
+
+Blue:
+information.
+
+Gray:
+neutral/inactive.
+
+---
+
+# 63. PROGRESS INDICATORS
+
+Audit:
+
+- progress rings,
+- progress bars,
+- percentage formatting.
+
+Reuse one visual family.
+
+Do not use progress graphics where no canonical metric exists.
+
+---
+
+# 64. CHART SYSTEM
+
+Audit all charts.
+
+Check:
+
+- palette,
+- labels,
+- legends,
+- grid lines,
+- RTL,
+- responsive behavior,
+- accessibility,
+- empty data.
+
+Charts should feel like one family.
+
+---
+
+# 65. NO ANALYTICS THEATER
+
+Remove/avoid visuals that display invented or misleading analytics.
+
+Every metric must remain source-backed.
+
+---
+
+# 66. DIALOG SYSTEM
+
+Audit modal/dialog behavior.
+
+Check:
+
+- radius,
+- overlay,
+- max width,
+- close button,
+- focus trapping,
+- Escape handling,
+- mobile behavior,
+- destructive confirmations.
+
+---
+
+# 67. MOBILE SHEETS
+
+Where appropriate, use sheets for mobile contextual actions.
+
+Avoid huge desktop-style modals on phones.
+
+---
+
+# 68. TOASTS / NOTIFICATIONS
+
+Audit feedback messages.
+
+Ensure:
+
+- success/error states are consistent,
+- wording is concise,
+- no duplicate alerts,
+- screen-reader accessibility exists.
+
+---
+
+# 69. LOADING SYSTEM
+
+Audit loading behavior throughout the application.
+
+Prefer:
+
+- skeletons,
+- localized progress states,
+- preserved page shell.
+
+Avoid unnecessary full-screen spinners.
+
+---
+
+# 70. SKELETON CONSISTENCY
+
+Skeletons should resemble the eventual layout.
+
+Do not use one generic rectangle everywhere.
+
+---
+
+# 71. EMPTY STATES
+
+Every major collection should have a polished empty state.
+
+Examples:
+
+- No assignments
+- No assessments
+- No notifications
+- No reports
+- No files/content
+- No users
+- No support cases
+
+Use:
+
+- small icon,
+- concise explanation,
+- authorized action if relevant.
+
+---
+
+# 72. ERROR STATES
+
+Audit errors globally.
+
+Differentiate:
+
+- network error,
+- authorization issue,
+- not found,
+- data failure,
+- server error.
+
+Do not display raw stack traces.
+
+---
+
+# 73. OFFLINE / CONNECTION STATES
+
+If current frontend has network-state behavior:
+
+ensure it is truthful.
+
+Do not claim full offline support if unavailable.
+
+---
+
+# 74. SESSION EXPIRY
+
+Audit session-expiry UX.
+
+The user should not see confusing broken pages when authentication expires.
+
+Use canonical auth recovery behavior.
+
+---
+
+# 75. NO BLIND MUTATION RETRIES
+
+Preserve the existing architecture rule.
+
+Stateful actions must not be silently retried when that could cause duplicates.
+
+Examples:
+
+- assessment submission,
+- attendance save,
+- assignment submission,
+- support reply,
+- settings mutation.
+
+---
+
+# 76. AUTHENTICATION FRONTEND
+
+Audit:
+
+- Login
+- Registration if real
+- Password reset
+- Email-related flows
+- Google/Apple auth UI if real
+- Error messages
+- loading state
+- mobile layouts
+
+Authentication should visually belong to Campus.
+
+---
+
+# 77. AUTH BRANDING
+
+Campus identity should be premium but restrained.
+
+Avoid oversized decoration that distracts from login.
+
+---
+
+# 78. DASHBOARD
+
+Audit role-aware dashboards.
+
+Ensure widgets/data:
+
+- are source-backed,
+- are authorized,
+- use consistent card styles,
+- respond correctly,
+- do not repeat information unnecessarily.
+
+---
+
+# 79. STUDENT DASHBOARD
+
+Prioritize:
+
+- current academic context,
+- upcoming work,
+- timetable,
+- relevant academic summaries.
+
+Do not expose admin functionality.
+
+---
+
+# 80. TEACHER DASHBOARD
+
+Prioritize source-backed workflows such as:
+
+- teaching context,
+- attendance,
+- assignments,
+- assessments,
+- relevant classes.
+
+---
+
+# 81. TENANT ADMIN DASHBOARD
+
+Prioritize:
+
+- institutional/academic administration,
+- source-backed operational summaries.
+
+Do not fill it with fake KPIs.
+
+---
+
+# 82. ACADEMIC CALENDAR
+
+Audit:
+
+- month navigation,
+- current date,
+- selected date,
+- event hierarchy,
+- mobile,
+- RTL.
+
+Ensure calendar events use actual source data.
+
+---
+
+# 83. TIMETABLE
+
+Audit:
+
+- desktop weekly view,
+- mobile daily/agenda view,
+- tablet behavior,
+- long course names,
+- time/room display,
+- current day.
+
+---
+
+# 84. ATTENDANCE
+
+Audit:
+
+Student:
+own attendance.
+
+Teacher:
+record/manage where authorized.
+
+Admin:
+oversight where authorized.
+
+Ensure semantic consistency.
+
+---
+
+# 85. ASSIGNMENTS
+
+Audit:
+
+- list hierarchy,
+- due dates,
+- status,
+- student vs teacher actions,
+- mobile layout,
+- empty/loading/error states.
+
+---
+
+# 86. ASSESSMENTS
+
+Audit:
+
+- lifecycle state,
+- availability,
+- action visibility,
+- privacy,
+- released result behavior,
+- mobile hierarchy.
+
+Do not expose restricted information.
+
+---
+
+# 87. GRADES
+
+Audit:
+
+- released vs unreleased,
+- student own data,
+- teacher gradebook,
+- numeric formatting,
+- zero vs missing,
+- responsive table/card behavior.
+
+---
+
+# 88. CONTENT / LEARNING MATERIALS
+
+Audit:
+
+- files,
+- URLs,
+- content types,
+- cards,
+- list/grid,
+- mobile,
+- download/open actions,
+- privacy.
+
+Avoid duplicate Files/Learning Resources architectures.
+
+---
+
+# 89. USERS
+
+Audit:
+
+- user list,
+- role/member context,
+- statuses,
+- actions,
+- mobile list,
+- privacy,
+- admin-only controls.
+
+---
+
+# 90. REPORTS
+
+Audit:
+
+- report discovery,
+- filters,
+- tables/charts,
+- export controls,
+- mobile entry points.
+
+Do not show unsupported export formats.
+
+---
+
+# 91. NOTIFICATIONS
+
+Audit:
+
+- canonical Notification Center,
+- unread state,
+- filters,
+- target navigation,
+- responsive behavior.
+
+Ensure previous batch work is consolidated, not duplicated.
+
+---
+
+# 92. ANNOUNCEMENTS
+
+Audit:
+
+- title,
+- audience/context,
+- published/draft state,
+- dates,
+- mobile readability.
+
+---
+
+# 93. SUPPORT
+
+Audit:
+
+- Support landing page,
+- case list,
+- case details,
+- replies,
+- attachments,
+- staff actions,
+- mobile.
+
+Do not expose internal notes to normal users.
+
+---
+
+# 94. PROFILE
+
+Audit:
+
+- personal identity,
+- editable fields,
+- preferences,
+- security routes,
+- mobile grouped settings.
+
+Do not invent profile fields.
+
+---
+
+# 95. SETTINGS
+
+Ensure there is a coherent distinction between:
+
+- Institution/System Settings
+- Branding
+- User Preferences
+- Appearance/Language
+- Security
+- Platform-level Settings
+
+Avoid duplicate settings areas.
+
+---
+
+# 96. ACADEMIC YEARS & TERMS
+
+Audit the Batch 10 work.
+
+Ensure:
+
+- hierarchy is clear,
+- active/historical status is understandable,
+- dates render correctly,
+- mobile is usable.
+
+---
+
+# 97. PROGRAMS & LEVELS
+
+Audit relationship clarity.
+
+Avoid flat confusing lists where hierarchy matters.
+
+---
+
+# 98. COHORTS & ENROLLMENT
+
+Audit:
+
+- cohort identity,
+- academic context,
+- counts,
+- enrollment actions,
+- hierarchy,
+- mobile.
+
+---
+
+# 99. SUBJECTS & OFFERINGS
+
+Ensure Subject and Offering remain visually and conceptually distinct.
+
+This is a critical product concept.
+
+---
+
+# 100. TEACHING ASSIGNMENTS
+
+Ensure administrators understand:
+
+who teaches what and in which context.
+
+---
+
+# 101. ACADEMIC YEAR ROLLOVER
+
+Audit the frontend around:
+
+- preview,
+- warnings,
+- execution,
+- history.
+
+High-risk action UX must be deliberate.
+
+Do not alter canonical rollover logic.
+
+---
+
+# 102. ROLES & PERMISSIONS
+
+Audit:
+
+- actual role architecture,
+- permissions,
+- member counts if canonical,
+- edit/read-only distinctions,
+- Platform Admin boundary.
+
+Do not create fake custom roles.
+
+---
+
+# 103. AUDIT LOG
+
+Audit:
+
+- chronological clarity,
+- actor/action/resource presentation,
+- filters,
+- pagination,
+- mobile,
+- secret redaction.
+
+---
+
+# 104. SECURITY SURFACES
+
+Only source-backed controls should exist.
+
+Remove/de-emphasize fake:
+
+- security scores,
+- MFA toggles,
+- device management,
+- password-policy UI
+
+if they are not real.
+
+---
+
+# 105. NATIVE / CAPACITOR FRONTEND
+
+Audit frontend behavior when running inside native shells.
+
+Verify architecture has not accidentally created a separate UI tree.
+
+The React application remains canonical.
+
+---
+
+# 106. SAFE AREAS
+
+Audit mobile:
+
+- top notch/dynamic island,
+- home indicator,
+- bottom navigation,
+- modals,
+- full-screen pages.
+
+---
+
+# 107. NATIVE BACK BEHAVIOR
+
+Verify Android/iOS back-navigation behavior remains logical where source-backed.
+
+---
+
+# 108. FILE PICKER / SHARE UX
+
+If source-backed:
+
+ensure native actions visually integrate with Campus.
+
+Do not redesign provider/system-native dialogs.
+
+---
+
+# 109. EXTERNAL LINKS
+
+Ensure safe visual/external navigation behavior.
+
+Do not accidentally render unsafe external destinations inside app content.
+
+---
+
+# 110. RESPONSIVE AUDIT
+
+Test representative viewport categories.
+
+At minimum:
+
+### Small phones
+~360 px
+
+### Modern phones
+~390–430 px
+
+### Tablet portrait
+~768 px
+
+### Tablet landscape
+~1024 px
+
+### Laptop
+~1280 px
+
+### Desktop
+1440+
+
+### Wide desktop
+where applicable
+
+---
+
+# 111. RESPONSIVE PROBLEMS TO FIND
+
+Look for:
+
+- horizontal overflow,
+- clipped cards,
+- invisible actions,
+- overlapping controls,
+- truncated Arabic,
+- incorrect table behavior,
+- giant unused whitespace,
+- cards becoming excessively wide,
+- tiny touch controls.
+
+---
+
+# 112. DO NOT ONLY TEST MOCKUP DIMENSIONS
+
+The frontend must work responsively, not merely reproduce concept-image screenshots.
+
+---
+
+# 113. MOBILE CARD DENSITY
+
+Avoid oversized mobile cards that cause excessive scrolling.
+
+Premium does not mean huge.
+
+---
+
+# 114. MOBILE FORM UX
+
+Forms should be:
+
+- full-width enough,
+- keyboard-safe,
+- easy to scroll,
+- touch-friendly.
+
+---
+
+# 115. TABLET QUALITY
+
+Tablet is a first-class target for education.
+
+Do not treat 768–1024 px as an awkward intermediary breakpoint.
+
+Teachers especially may use tablets heavily.
+
+---
+
+# 116. RTL SYSTEM AUDIT
+
+Run a full Arabic RTL frontend audit.
+
+Do not merely check text alignment.
+
+Review:
+
+- layout flow,
+- margins/padding,
+- flex/grid ordering,
+- navigation,
+- tables,
+- cards,
+- arrows,
+- chevrons,
+- icons,
+- dates,
+- technical strings,
+- charts,
+- dialogs,
+- sheets.
+
+---
+
+# 117. LOGICAL CSS
+
+Prefer logical properties where appropriate:
+
+- margin-inline
+- padding-inline
+- inset-inline
+- border-inline
+
+instead of route-specific RTL hacks.
+
+---
+
+# 118. ARROW ICONS
+
+Only mirror directional icons where semantics require it.
+
+Do NOT mirror universal icons such as:
+
+- play,
+- refresh,
+- search,
+- settings,
+
+unless actual semantic direction requires it.
+
+---
+
+# 119. TECHNICAL STRINGS IN RTL
+
+Protect:
+
+- emails,
+- URLs,
+- codes,
+- file names,
+- IDs,
+- versions,
+- times where needed.
+
+Use correct bidi handling.
+
+---
+
+# 120. ENGLISH LTR SYSTEM AUDIT
+
+Switch the entire application to English.
+
+Look for:
+
+- broken alignment,
+- cramped labels,
+- old untranslated Arabic,
+- strange right alignment,
+- oversized controls,
+- unexpected RTL inheritance.
+
+---
+
+# 121. LOCALIZATION COMPLETENESS
+
+Search frontend user-visible strings for hardcoded text.
+
+Audit:
+
+- Arabic
+- English
+- fallback strings,
+- placeholders,
+- validation messages,
+- empty states,
+- dialogs,
+- tooltips.
+
+Move appropriate user-facing UI strings into the existing localization system.
+
+---
+
+# 122. DO NOT LOCALIZE USER CONTENT
+
+Do not translate:
+
+- user names,
+- file names,
+- course names,
+- institution-provided content,
+
+unless product rules explicitly do so.
+
+---
+
+# 123. PLURALIZATION
+
+Use existing locale-aware pluralization where relevant.
+
+Avoid English-style plural concatenation in Arabic.
+
+---
+
+# 124. DATE / NUMBER LOCALIZATION
+
+Audit:
+
+- dates,
+- times,
+- percentages,
+- numbers.
+
+Use existing locale/timezone architecture.
+
+---
+
+# 125. ACCESSIBILITY — GLOBAL
+
+Perform a serious accessibility audit.
+
+Check:
+
+- semantics,
+- headings,
+- landmarks,
+- labels,
+- roles,
+- focus,
+- keyboard,
+- screen reader,
+- contrast,
+- zoom,
+- touch,
+- reduced motion.
+
+---
+
+# 126. HEADING STRUCTURE
+
+Avoid arbitrary heading-level jumps.
+
+Every page should have a logical page heading.
+
+---
+
+# 127. LANDMARKS
+
+Ensure meaningful:
+
+- main,
+- nav,
+- header,
+- aside where appropriate.
+
+---
+
+# 128. KEYBOARD NAVIGATION
+
+Major workflows must remain usable without mouse.
+
+Check:
+
+- sidebar,
+- menus,
+- forms,
+- tables,
+- dialogs,
+- tabs,
+- dropdowns.
+
+---
+
+# 129. FOCUS STATES
+
+Focus must be visible.
+
+Do not remove outlines without replacement.
+
+Use a coherent Campus focus treatment.
+
+---
+
+# 130. FOCUS TRAPPING
+
+Dialogs/sheets must manage focus correctly.
+
+---
+
+# 131. FOCUS RESTORATION
+
+Closing a dialog should return focus to a meaningful trigger.
+
+---
+
+# 132. TOUCH TARGETS
+
+Audit mobile control sizes.
+
+Avoid tiny icon-only interactions.
+
+---
+
+# 133. COLOR CONTRAST
+
+Glass materials must still meet readable contrast.
+
+Pay special attention to:
+
+- muted text,
+- placeholder text,
+- gold accents,
+- disabled controls,
+- light badges.
+
+---
+
+# 134. ZOOM
+
+Audit at significant browser zoom.
+
+Do not create inaccessible clipped fixed-height layouts.
+
+---
+
+# 135. REDUCED MOTION
+
+Ensure decorative transitions respect `prefers-reduced-motion`.
+
+---
+
+# 136. SCREEN-READER LABELS
+
+Icon-only controls require accessible names.
+
+Charts require textual context.
+
+Status must not be color-only.
+
+---
+
+# 137. IMAGE ALT TEXT
+
+Meaningful content imagery requires useful alt text.
+
+Decorative images should not create screen-reader noise.
+
+---
+
+# 138. DESIGN MOTION AUDIT
+
+Audit animation consistency.
+
+Campus motion should be:
+
+- smooth,
+- restrained,
+- fast,
+- functional.
+
+Avoid:
+
+- bounce,
+- excessive scaling,
+- long fades,
+- animation for every card.
+
+---
+
+# 139. HOVER STATES
+
+Desktop interactive surfaces should have consistent hover response.
+
+No hover-only functionality.
+
+---
+
+# 140. PRESSED STATES
+
+Mobile controls should visibly respond to touch.
+
+---
+
+# 141. DATA AUTHORIZATION AUDIT
+
+Frontend redesign must not have introduced data leakage.
+
+Inspect major user-facing views for accidental broad queries or preloaded restricted data.
+
+Pay particular attention to:
+
+- grades,
+- attendance,
+- assessment attempts,
+- reports,
+- files,
+- support,
+- users.
+
+---
+
+# 142. HIDDEN DOM IS NOT AUTHORIZATION
+
+Do not fetch restricted data and merely hide it with CSS.
+
+Restricted data should not be present in the frontend payload when unauthorized.
+
+---
+
+# 143. USER A → USER B CACHE ISOLATION
+
+Review query/cache keys where frontend architecture exposes persona-sensitive data.
+
+Do not allow another user to see stale previous-user data after logout/login.
+
+---
+
+# 144. TENANT CACHE ISOLATION
+
+Ensure tenant-specific cached data cannot bleed across tenant/context changes.
+
+---
+
+# 145. ROLE/PERSONA CACHE ISOLATION
+
+Ensure administrative data is not accidentally reused when persona/context changes.
+
+---
+
+# 146. FRONTEND PERFORMANCE AUDIT
+
+Inspect frontend performance.
+
+Look for:
+
+- duplicate imports,
+- duplicated libraries,
+- oversized assets,
+- large route bundles,
+- unnecessary rerenders,
+- excessive blur,
+- heavy animation,
+- duplicate API queries,
+- unnecessarily eager routes.
+
+---
+
+# 147. ROUTE LAZY LOADING
+
+Where current architecture already supports route/code splitting:
+
+verify heavy secondary modules are not unnecessarily loaded on first page.
+
+Do not introduce complexity for tiny routes.
+
+---
+
+# 148. IMAGE OPTIMIZATION
+
+Audit decorative/branding imagery.
+
+Avoid unnecessary multi-megabyte images.
+
+Use appropriate formats and dimensions.
+
+---
+
+# 149. ICON LIBRARY
+
+Avoid shipping multiple redundant icon systems solely because different batches used different imports.
+
+Consolidate where safely possible.
+
+---
+
+# 150. CSS DUPLICATION
+
+Look for repeated one-off CSS created during incremental batches.
+
+Consolidate shared patterns.
+
+Do not perform a risky full CSS rewrite.
+
+---
+
+# 151. COMPONENT DUPLICATION
+
+Search for obviously duplicated components such as:
+
+- PageHeader variants,
+- Card variants,
+- StatusBadge variants,
+- SearchInput variants,
+- FilterPill variants,
+- EmptyState variants,
+- MobileRow variants.
+
+Merge when safe and beneficial.
+
+---
+
+# 152. DO NOT OVER-ABSTRACT
+
+Do not turn every three lines of JSX into a generic component.
+
+The goal is maintainability, not abstraction for abstraction’s sake.
+
+---
+
+# 153. COMPONENT OWNERSHIP
+
+Keep domain-specific logic inside appropriate domain components.
+
+Shared design primitives should remain domain-agnostic.
+
+---
+
+# 154. TYPESCRIPT QUALITY
+
+Audit frontend TypeScript.
+
+Look for:
+
+- unnecessary `any`,
+- unsafe casts,
+- duplicated frontend types,
+- missing null handling,
+- stale types from old designs.
+
+Prefer shared/domain types where available.
+
+---
+
+# 155. REACT QUALITY
+
+Look for:
+
+- unstable keys,
+- derived state stored unnecessarily,
+- effects duplicating render logic,
+- stale closure bugs,
+- duplicated queries,
+- unnecessary local copies of server state.
+
+Do not rewrite working code without reason.
+
+---
+
+# 156. QUERY STATE
+
+TanStack Query or existing query architecture should remain the canonical server-state layer where applicable.
+
+Do not duplicate server state into unnecessary global stores.
+
+---
+
+# 157. MUTATION FEEDBACK
+
+Audit:
+
+- pending,
+- success,
+- failure,
+- disable/duplicate-click protection.
+
+---
+
+# 158. DOUBLE SUBMISSION
+
+Prevent accidental double actions on sensitive flows where not already protected.
+
+---
+
+# 159. ERROR BOUNDARIES
+
+Review whether route/page-level failures have a safe presentation.
+
+Do not wrap every component unnecessarily.
+
+---
+
+# 160. CONSOLE CLEANLINESS
+
+Inspect development console during representative navigation.
+
+Address genuine:
+
+- React warnings,
+- duplicate-key warnings,
+- accessibility warnings,
+- uncaught errors,
+- noisy debug logging
+
+introduced by frontend work.
+
+Do not hide legitimate warnings without fixing root cause.
+
+---
+
+# 161. PRODUCTION DEBUG CODE
+
+Search for obvious temporary:
+
+- console.log,
+- test UI,
+- demo values,
+- mock data,
+- TODO visual placeholders,
+- development badges.
+
+Remove only clearly unintended frontend leftovers.
+
+---
+
+# 162. MOCK DATA
+
+No source-backed production page should depend on fake data solely for visual completeness.
+
+Use:
+
+- real data,
+- empty state,
+- loading state.
+
+---
+
+# 163. PLACEHOLDER CONTROLS
+
+Remove/omit buttons that:
+
+- have no action,
+- say Coming Soon without intentional product policy,
+- are remnants from concept references.
+
+---
+
+# 164. LEGACY VISUAL FRAGMENTS
+
+Find screens/components still using obviously old styling inconsistent with Campus.
+
+If source-backed and user-facing:
+
+bring them into the shared visual system.
+
+Do not redesign obsolete/internal code nobody can reach.
+
+---
+
+# 165. OVERLAPPING FEATURES
+
+Reconcile overlapping concepts introduced across batches.
+
+Examples:
+
+Content
+vs
+Learning Resources
+vs
+Files
+
+Notifications
+across multiple batches
+
+Support
+vs
+Knowledge Base
+
+Profile
+vs
+Academic Profile
+
+Settings
+vs
+System Settings
+vs
+User Preferences
+
+Use canonical product ownership.
+
+---
+
+# 166. NO DUPLICATE CONTENT SYSTEMS
+
+There should not be multiple frontends presenting the same canonical data as unrelated systems unless product architecture intentionally differentiates them.
+
+---
+
+# 167. PAGE TITLES / TERMINOLOGY
+
+Audit terminology consistency.
+
+One concept should generally have one product name.
+
+Avoid variants such as:
+
+- Grades
+- Marks
+- Results
+- Scores
+
+on different pages unless the domain meaning truly differs.
+
+---
+
+# 168. ARABIC TERMINOLOGY
+
+Use consistent Arabic vocabulary throughout the application.
+
+Do not mix different translations for the same feature without reason.
+
+---
+
+# 169. MOBILE TERMINOLOGY
+
+Mobile labels should use the same domain terminology as desktop.
+
+---
+
+# 170. CONTENT DENSITY
+
+Audit extremely sparse and extremely dense pages.
+
+Premium design should balance:
+
+- readability,
+- productivity,
+- whitespace.
+
+---
+
+# 171. ADMIN PRODUCTIVITY
+
+Admin screens should not sacrifice operational efficiency for oversized visuals.
+
+Optimize:
+
+- Users
+- Academic administration
+- Reports
+- Roles
+- Audit
+- Settings
+
+for repeated work.
+
+---
+
+# 172. STUDENT SIMPLICITY
+
+Student-facing screens should remain more focused.
+
+Avoid unnecessary administrative complexity.
+
+---
+
+# 173. TEACHER EFFICIENCY
+
+Teacher workflows such as Attendance should support fast repeated action.
+
+---
+
+# 174. FINAL MICROCOPY AUDIT
+
+Review important interface text.
+
+Improve obvious wording issues such as:
+
+- vague button labels,
+- inconsistent capitalization,
+- awkward Arabic,
+- unclear empty-state messages.
+
+Do not rewrite institution-generated/user content.
+
+---
+
+# 175. CONFIRMATION COPY
+
+High-risk confirmations should explain:
+
+- what happens,
+- what cannot be undone if applicable.
+
+Avoid generic:
+
+`Are you sure?`
+
+when more context is helpful.
+
+---
+
+# 176. DATE / TIMEZONE CONSISTENCY
+
+Review date-bearing surfaces.
+
+Use existing institution/timezone semantics consistently.
+
+---
+
+# 177. FILE SIZE FORMATTING
+
+Use one formatter for:
+
+- KB,
+- MB,
+- GB
+
+where applicable.
+
+---
+
+# 178. PERCENTAGE FORMATTING
+
+Use consistent rounding.
+
+Do not randomly display:
+
+92
+92.0%
+92.00%
+
+across similar surfaces.
+
+---
+
+# 179. NUMERIC LOCALIZATION
+
+Use the current product’s established numeral behavior consistently.
+
+Do not create page-specific number formatting.
+
+---
+
+# 180. FINAL MOBILE AUDIT
+
+Navigate the full major mobile experience.
+
+Review:
+
+- login,
+- dashboard,
+- timetable,
+- attendance,
+- assignments,
+- assessments,
+- grades,
+- content,
+- notifications,
+- profile,
+- settings,
+- support,
+- academic administration where permitted.
+
+Fix obvious systemic mobile issues.
+
+---
+
+# 181. FINAL TABLET AUDIT
+
+Tablet deserves a separate audit.
+
+Review representative data-heavy and student-facing modules.
+
+Fix obvious breakpoint problems.
+
+---
+
+# 182. FINAL DESKTOP AUDIT
+
+Review at standard laptop and desktop widths.
+
+Ensure AppShell and page widths remain balanced.
+
+---
+
+# 183. FINAL WIDE-DESKTOP AUDIT
+
+Avoid interfaces becoming absurdly stretched on very wide displays.
+
+Use appropriate content constraints.
+
+---
+
+# 184. FINAL DESIGN TOKEN AUDIT
+
+Review whether shared tokens now adequately represent:
+
+- brand colors,
+- semantic colors,
+- surfaces,
+- borders,
+- radii,
+- spacing,
+- shadows,
+- typography,
+- motion.
+
+Do not perform a risky design-token rewrite if current structure already works.
+
+---
+
+# 185. FRONTEND TESTS
+
+Inspect existing frontend tests.
+
+Update/add tests only where frontend audit changes justify them.
+
+Prioritize meaningful behaviors such as:
+
+- role-aware navigation,
+- RTL/LTR,
+- critical components,
+- route states,
+- zero/missing grades,
+- permission-aware actions.
+
+Do not create meaningless snapshot coverage just to inflate numbers.
+
+---
+
+# 186. TYPECHECK
+
+Run the repository’s canonical frontend/shared typecheck.
+
+Fix frontend issues introduced or exposed by the audit.
+
+---
+
+# 187. LINT
+
+Run the canonical linting workflow.
+
+Fix appropriate frontend issues.
+
+Do not silence meaningful rules simply to get green output.
+
+---
+
+# 188. FRONTEND BUILD
+
+Run the canonical production frontend build using the appropriate available configuration.
+
+Do not invent production environment values.
+
+If true production configuration is unavailable:
+
+use the repository’s appropriate build validation mode and report limitations honestly.
+
+---
+
+# 189. DO NOT CLAIM PROD READINESS FROM A DEV BUILD
+
+A successful local/dev build does not automatically mean production is released or configured.
+
+This audit is frontend closure only.
+
+---
+
+# 190. BUNDLE OBSERVATION
+
+Review major bundle warnings.
+
+If there is an obvious frontend-only optimization with low risk:
+
+address it.
+
+Do not perform major architecture rewrites solely because one chunk warning exists.
+
+---
+
+# 191. ACCESSIBILITY AUTOMATION
+
+If the repository already has automated accessibility tooling:
+
+run it.
+
+If not:
+
+do not introduce a huge new tooling stack solely for this audit.
+
+Still perform source/manual semantic review.
+
+---
+
+# 192. BROWSER QA
+
+Use any available browser/runtime preview capabilities to inspect representative screens.
+
+Check actual rendered output where environment permits.
+
+Do not mark unexecuted physical-device checks as PASS.
+
+---
+
+# 193. FRONTEND AUDIT FIX POLICY
+
+You ARE authorized within this audit to fix genuine FRONTEND issues such as:
+
+- styling inconsistencies,
+- layout problems,
+- responsive bugs,
+- accessibility issues,
+- localization issues,
+- duplicate visual primitives,
+- dead frontend controls,
+- minor navigation inconsistencies,
+- frontend state handling,
+- small safe component refactors.
+
+---
+
+# 194. DO NOT EXPAND INTO BACKEND FEATURE DEVELOPMENT
+
+If the audit discovers that a UI concept requires:
+
+- new tables,
+- new major API domain,
+- new infrastructure,
+- new provider integration,
+- large business logic,
+
+do not build it during the frontend audit.
+
+Document it as:
+
+`BACKEND / PRODUCT GAP`
+
+and continue.
+
+---
+
+# 195. BACKEND BUG DISCOVERY
+
+If a frontend issue is actually caused by a backend bug:
+
+do not hide it with fake frontend data.
+
+Document:
+
+- affected surface,
+- actual behavior,
+- expected behavior,
+- likely backend dependency.
+
+Only make frontend-safe defensive handling if appropriate.
+
+---
+
+# 196. NO BREAKING API CHANGES
+
+Do not redesign backend contracts as part of a visual audit unless absolutely necessary to fix an existing frontend correctness problem.
+
+---
+
+# 197. DO NOT CHANGE BUSINESS SEMANTICS
+
+Examples:
+
+- grade formulas,
+- attendance rules,
+- assessment release policy,
+- enrollment semantics,
+- permission semantics.
+
+Frontend audit should not redefine these.
+
+---
+
+# 198. NO FAKE FEATURE COMPLETION
+
+A missing unsupported concept from a reference is NOT solved by creating:
+
+- static UI,
+- demo data,
+- disabled buttons,
+- placeholder cards.
+
+Leave it omitted and report the gap.
+
+---
+
+# 199. PRESERVE EXISTING USER DATA
+
+No destructive data operations belong in this audit.
+
+---
+
+# 200. GIT SAFETY
+
+Do NOT perform:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+unless the user separately and explicitly authorizes Git mutation.
+
+You may inspect Git state read-only.
+
+Do not discard unrelated work.
+
+---
+
+# 201. FINAL AUDIT BLOCKERS
+
+Create an internal blocker list for genuine frontend closure issues.
+
+Classify:
+
+### CRITICAL
+Cannot safely use major frontend area.
+
+### HIGH
+Major broken responsive/accessibility/navigation/permission presentation.
+
+### MEDIUM
+Important visual/UX inconsistency.
+
+### LOW
+Minor polish issue.
+
+Fix Critical and High frontend blockers where possible.
+
+Fix Medium/Low where safe and proportionate.
+
+---
+
+# 202. WHAT IS NOT A FRONTEND BLOCKER
+
+These are not automatically frontend blockers:
+
+- conceptual feature not source-backed,
+- production deployment not configured,
+- store submission incomplete,
+- backend future roadmap feature,
+- infrastructure provider unavailable.
+
+Document separately.
+
+---
+
+# 203. FRONTEND CLOSURE CRITERIA
+
+The frontend redesign may be declared CLOSED only if all of the following are true:
+
+1. No known Critical frontend blocker remains.
+
+2. No known High frontend blocker remains.
+
+3. Shared Campus visual identity is coherent across major source-backed routes.
+
+4. Desktop experience is coherent.
+
+5. Tablet experience has no major breakpoint failure.
+
+6. Mobile experience has no major breakpoint/navigation failure.
+
+7. Arabic RTL has no major systemic issue.
+
+8. English LTR has no major systemic issue.
+
+9. Accessibility has no known major blocker.
+
+10. Loading states are usable.
+
+11. Empty states are usable.
+
+12. Error states are usable.
+
+13. Navigation is coherent and permission-aware.
+
+14. Major frontend duplicate systems have been reconciled.
+
+15. Unsupported mockup concepts have NOT been faked.
+
+16. Frontend typecheck passes.
+
+17. Relevant frontend lint passes or any remaining source-existing limitation is precisely documented.
+
+18. Frontend build validation passes in the available supported environment.
+
+---
+
+# 204. FRONTEND CLOSURE DOES NOT MEAN RELEASE APPROVAL
+
+Even if this audit passes:
+
+DO NOT claim:
+
+- Production release approved
+- App Store ready
+- Google Play ready
+- Backend complete
+- Security fully certified
+- Infrastructure complete
+
+unless separately proven.
+
+This closure means only:
+
+**The planned Campus frontend redesign is internally coherent and ready to proceed to the next product-development stage.**
+
+---
+
+# 205. REQUIRED FINAL TERMINAL SUMMARY
+
+At the end, print a concise ACTUAL summary.
+
+Do not create a giant markdown report file unless the repository already requires one.
+
+The first line MUST be exactly one of:
+
+`FINAL FRONTEND AUDIT — PASSED`
+
+or
+
+`FINAL FRONTEND AUDIT — NOT PASSED`
+
+Then report actual results for:
+
+### Frontend inventory
+- major routes inspected
+- source-backed surfaces reviewed
+
+### Design system
+- shared primitives
+- visual consistency
+- tokens/components consolidated
+
+### Desktop
+- status
+
+### Tablet
+- status
+
+### Mobile
+- status
+
+### Arabic RTL
+- status
+
+### English LTR
+- status
+
+### Accessibility
+- status
+
+### Navigation
+- status
+
+### Forms / inputs
+- status
+
+### Tables
+- status
+
+### Cards / metrics
+- status
+
+### Loading / empty / error states
+- status
+
+### Auth frontend
+- status
+
+### Dashboard
+- status
+
+### Academic modules
+- status
+
+### Users/admin
+- status
+
+### Reports
+- status
+
+### Notifications
+- status
+
+### Support
+- status
+
+### Settings
+- status
+
+### Academic administration
+- status
+
+### RBAC/Audit frontend
+- status
+
+### Native/mobile UI
+- status
+
+### Performance observations
+- actual findings
+
+### Typecheck
+- actual result
+
+### Lint
+- actual result
+
+### Frontend build
+- actual result
+
+### Remaining frontend blockers
+- exact count by Critical / High / Medium / Low
+
+### Product/backend gaps found
+- concise list
+- these must be clearly separated from frontend blockers
+
+### Unsupported reference concepts intentionally not implemented
+- concise list
+
+### Git state
+- branch
+- HEAD
+- dirty/clean
+- confirm no commit/push/tag performed
+
+---
+
+# 206. PASS OUTPUT
+
+Only if ALL frontend closure criteria are genuinely satisfied, finish with:
+
+`FRONTEND REDESIGN — 14/14 BATCHES CLOSED`
+
+and:
+
+`FRONTEND READY FOR NEXT DEVELOPMENT STAGE`
+
+---
+
+# 207. FAILURE OUTPUT
+
+If any Critical/High frontend blocker remains, finish with:
+
+`FRONTEND REDESIGN — NOT CLOSED`
+
+and list exactly what remains.
+
+Do not hide issues to force closure.
+
+---
+
+# 208. FINAL PRINCIPLE
+
+The purpose of this audit is not to make the repository LOOK complete.
+
+The purpose is to determine whether the frontend genuinely functions as:
+
+**one coherent premium Campus Education Platform.**
+
+The final frontend should feel as though it was designed intentionally as one system from the beginning — not assembled incrementally through fourteen AI-generated batches.
+
+Use:
+
+**repository truth**
++
+**Campus visual identity**
++
+**shared design-system discipline**
++
+**responsive engineering**
++
+**accessibility**
++
+**localization**
++
+**professional judgment**
+
+to deliver the strongest final frontend possible.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin the:
+
+# FINAL FRONTEND AUDIT
+
+now.
+
+Inspect the current repository first.
+
+Audit the complete source-backed frontend.
+
+Fix genuine frontend inconsistencies and blockers.
+
+Consolidate shared visual behavior where safe.
+
+Do not invent unsupported functionality.
+
+Do not expand into a new backend phase.
+
+Do not weaken authorization.
+
+Do not create fake data.
+
+Do not perform Git mutation.
+
+At completion, provide the required final terminal summary and determine truthfully whether the Campus frontend redesign can now be declared CLOSED.

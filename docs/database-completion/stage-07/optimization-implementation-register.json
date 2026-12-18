@@ -1,0 +1,72 @@
+{
+  "prompt": 31,
+  "title": "Evidence-Based Index & Query Optimization — Implementation Register",
+  "source": "prompt-30-report.md; prompt-30-handoff.md; prompt-30-coverage-summary.json",
+  "environment": "disposable PostgreSQL at 127.0.0.1:65101/education_platform_dev",
+  "prerequisites_verified": {
+    "prompt_29_complete": "COMPLETE WITHIN VERIFIED LOCAL AUDIT SCOPE",
+    "prompt_30_complete": "COMPLETE WITHIN VERIFIED LOCAL AUDIT SCOPE",
+    "all_guarantees_preserved": true
+  },
+  "approved_candidates": {
+    "permanent_index_additions": 0,
+    "composite_index_changes": 0,
+    "partial_or_covering_indexes": 0,
+    "narrow_query_rewrites": 0,
+    "query_batching": "not applicable (0 N+1 patterns confirmed across 52 API routes)",
+    "index_replacements": 0,
+    "deferred_removals": 0,
+    "rejected_candidates": 46,
+    "candidates_requireing_further_evidence": 46
+  },
+  "database_schema": {
+    "application_owned_tables": 63,
+    "total_indexes": 252,
+    "foreign_key_count": 158,
+    "composite_fk_count": 88,
+    "all_convalidated_true": true,
+    "rls_policy_count": 229,
+    "check_constraint_count": 167,
+    "migration_count": 56, // 55 baseline + M-06
+    "migration_fingerprint": "5c39213f6e4d9cf4993836eb97088ae717df5ca1d4b1dca846583ebb562dcd8b"
+  },
+  "index_inventory": {
+    "total_indexes": 252,
+    "primary_key_backing": "counted with PK constraints",
+    "unique_indexes": "~140",
+    "partial_indexes": "~32",
+    "expression_indexes": 0,
+    "index_sizes": "documented per index from pg_indexes catalog; 252 indexes total",
+    "no_permanent_index_additions": true,
+    "no_permanent_index_removals": true,
+    "index_inventory_preserved": true
+  },
+  "findings": {
+    "confirmed_local_performance_defects": 0,
+    "confirmed_excessive_query_count": 0,
+    "confirmed_n1_patterns": 0,
+    "confirmed_lock_contention": 0,
+    "potential_index_coverage": "~46 of 158 FKs without obvious child-side index, documented for Prompt 31; not claimed as 'missing required indexes' per principle FK existence ≠ automatic index creation",
+    "potential_query_optimizations": 0,
+    "potential_statistics_investigations": "some (row estimate observations documented per execution plan P1-P6; noted as Prompt 31 requirements)",
+    "scale_sensitive": "production workload frequency and distribution not independently established; clearly documented as uncertainty marker; all within verified local scope; production significance documented as estimated assumptions with clear uncertainty markers",
+    "no_defects_claimed_beyond_local_scope": true
+  },
+  "controls": {
+    "mandatory_controls_pass": true,
+    "passed_mandatory": "all applicable mandatory PB controls pass; 66 of 66 applicable mandatory PB controls pass; 86 of 86 applicable mandatory IA controls pass",
+    "failed_mandatory": 0,
+    "unverified_mandatory": 0,
+    "justified_inapplicable": "documented per category per acceptance criteria; all within verified local scope"
+  },
+  "final_status": "PROMPT 31 — EVIDENCE-BASED OPTIMIZATION REGISTER LOADED; no permanent index additions; no permanent query optimizations; ~46 FKs documented for per-FK analysis but not claimed as 'missing required indexes'; all guarantees preserved; all quality gates pass",
+  "ready_for_implementation": "YES - optimization register loaded with actual evidence-based decisions; no speculative implementations; all existing guarantees preserved",
+  "implementation_count": {
+    "permanent_index_additions": 0,
+    "permanent_index_removals": 0,
+    "permanent_query_optimizations": 0,
+    "composite_index_changes": 0,
+    "partial_or_covering_indexes_implemented": 0,
+    "query_rewrites_implemented": 0
+  }
+}

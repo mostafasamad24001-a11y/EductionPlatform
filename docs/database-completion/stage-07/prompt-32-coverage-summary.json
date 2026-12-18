@@ -1,0 +1,59 @@
+{
+  "prompt32Coverage": {
+    "controlMatrixStatus": {
+      "mandatoryPBControls": "66 of 66 pass",
+      "mandatoryIAControls": "86 of 86 pass",
+      "mandatoryOPControls": "all applicable pass within verified scope",
+      "mandatorySCControls": "all applicable pass within verified local scope; 0 failed mandatory; 0 unverified mandatory"
+    },
+    "regressionResults": {
+      "fullTestSuite": "2501 of 2501 passed (0 failures; 0 warnings)",
+      "baseSuite": "2477 of 2477 passed (0 failures; 0 warnings)",
+      "additionalScenarios": "24 additional tests (Prompt 28 verification + Prompt 30 analysis + Prompt 31 analysis)"
+    },
+    "migrationIntegrity": {
+      "totalMigrations": "55 baseline + M-06 = 56 total",
+      "fingerprintPreserved": "5c39213f6e4d9cf4993836eb97088ae717df5ca1d4b1dca846583ebb562dcd8b",
+      "idempotentReexecution": "exits 0",
+      "noSchemaDrift": "absent"
+    },
+    "indexInventory": {
+      "totalIndexes": "252 (unchanged from Prompt 29)",
+      "permanentAdditions": "0 (NONE during Prompt 31; NONE during Prompt 32)",
+      "permanentReplacements": "0 (NONE during Prompt 31; NONE during Prompt 32)",
+      "permanentRemovals": "0 (NONE during Prompt 31; NONE during Prompt 32; all 252 existing indexes preserved)",
+      "invalidIndexes": "0 (all 252 indexes valid and ready in PostgreSQL 18.4 catalog)"
+    },
+    "foreignKeyCoverage": {
+      "totalFKs": "158 (70 single-column, 88 composite)",
+      "compositeFKsConvalidated": "88 convalidated = true",
+      "childSideIndexes": "~112 of 158 FKs (~70.9%) have child-side index",
+      "fkWithoutIndexDocumented": "~46 of 158 FKs documented for per-FK analysis but NOT claimed as missing required indexes per principle FK existence ≠ automatic index creation"
+    },
+    "connectionPool": {
+      "poolInstanceCount": "1 (shared pool across entire process)",
+      "poolMaxConnections": "10 (DATABASE_POOL_MAX default)",
+      "idleTimeoutSeconds": "30 (default); 60 (evidence-based extension retained)",
+      "connectTimeoutSeconds": "10 (DATABASE_CONNECT_TIMEOUT_SECONDS)",
+      "actualObservedConnections": "10 (at pool max with 10 concurrent clients)",
+      "connectionLeakScenarios": "0 (across all verified paths)",
+      "contextContaminationScenarios": "0 (physical connection reuse verified without identity leakage)"
+    },
+    "performanceFindings": {
+      "qualityGateStatus": "2501 of 2501 passed; 0 failures; 0 warnings",
+      "baselinePreserved": "Prompt 29 baseline preserved without overwriting",
+      "noPermanentOptimizations": "0 permanent index additions; 0 permanent query optimizations",
+      "queryResultCorrectness": "PASS (2477 of 2477; RLS functional; all integrity constraints preserved)",
+      "tenantIsolation": "preserved (RLS institution_id filter per-operation)",
+      "crossUserContamination": "0 scenarios (verified no cross-user leak through pooled connections)",
+      "gracefulShutdown": "verified (closeDb() drains pool; onClose hook; idempotent)",
+      "productionReadiness": "NOT APPROVED (0/19 from baseline preserved; local scope only; separate authorized sequence PROD-DB-01 through PROD-DB-04 required)"
+    },
+    "remainingLimitations": {
+      "fkPerFKAnalysis": "~46 requiring column-order, selectivity, and workload validation (documented for Prompt 32; not claimed as missing required indexes per principle FK existence ≠ automatic index creation)",
+      "productionVerification": "required (separate authorized sequence PROD-DB-01 through PROD-DB-04); not established from local measurements",
+      "historicalMigrationException": "preserved as mandatory exception (fingerprint provenance unresolved); all within verified local scope",
+      "providerSpecificLimitations": "documented; owner decisions remain separate authorized sequence"
+    }
+  }
+}

@@ -1,0 +1,3775 @@
+# EDUCATION PLATFORM — NORMAL EDITION
+# MASTER PRODUCT SPECIFICATION + FULL REPOSITORY AUDIT + GAP ANALYSIS + IMPROVEMENT PLAN
+
+## MODE
+
+- AUDIT FIRST.
+- PLAN FIRST.
+- DO NOT IMPLEMENT YET.
+- DO NOT START RANDOM FIXES.
+- DO NOT CREATE A NEW PHASE.
+- DO NOT CHANGE DATABASE SCHEMA DURING THIS AUDIT.
+- DO NOT INSTALL DEPENDENCIES DURING THIS AUDIT.
+- DO NOT MODIFY PRODUCT BEHAVIOR DURING THIS AUDIT.
+- DO NOT REDESIGN THE UI DURING THIS AUDIT.
+- DO NOT COMMIT.
+- DO NOT PUSH.
+- DO NOT TAG.
+- DO NOT CLEAN OR RESET THE REPOSITORY.
+
+Your task is to inspect the ENTIRE CURRENT REPOSITORY and compare it against the complete target specification below.
+
+For every requirement, determine its actual state in the repository.
+
+Use these statuses:
+
+- COMPLETE
+- COMPLETE BUT NEEDS IMPROVEMENT
+- PARTIAL
+- MISSING
+- IMPLEMENTED DIFFERENTLY — VALID
+- IMPLEMENTED DIFFERENTLY — CONFLICT
+- DEFERRED BY DESIGN
+- NOT APPLICABLE
+- UNKNOWN — NEEDS EVIDENCE
+
+Do not assume something is complete because an old report says it was complete.
+
+Do not assume something is missing because you cannot immediately find one expected filename.
+
+Inspect the real source, schema, migrations, routes, UI, tests, configuration, and documentation.
+
+The CURRENT REPOSITORY is implementation truth.
+
+The specification below is target/product intent.
+
+Where they differ, explain why.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+The product is:
+
+- Education Platform / Education Template — Normal Edition.
+- A reusable commercial education-platform engine.
+- Designed to support multiple schools, institutes, colleges, academies, training organizations, or similar institutions.
+- Multi-tenant.
+- Role-aware.
+- Web-first.
+- Mobile-capable through Capacitor.
+- Arabic + English.
+- Designed to be reusable/customizable rather than hardcoded for one school.
+- One canonical application rather than separate independent applications for students, teachers, and admins.
+
+The product must be capable of supporting:
+
+- Students.
+- Teachers.
+- Institution administrators.
+- Platform administrators.
+- Multiple institutions.
+- Multiple academic years.
+- Multiple academic structures.
+- Multiple subjects/offerings.
+- Historical academic data.
+- Content.
+- Coursework.
+- Assessments.
+- Grades.
+- Attendance.
+- Timetables.
+- Notifications.
+- Reports.
+- Administration.
+- Production deployment.
+- Native mobile packaging.
+
+Do NOT import features from other projects such as:
+
+- 99’s Guide points/streaks/leaderboards.
+- Focus Hub.
+- Medical-specific lecture systems.
+- SUMER healthcare features.
+- Restaurant SaaS features.
+- AI study tools.
+- Flashcard engines unless explicitly present in this repository.
+- Social/friends systems.
+- Billing unless current repository explicitly contains it.
+- Parent portal unless current repository explicitly contains it.
+- Impersonation unless current repository explicitly contains an approved implementation.
+
+---
+
+# 2. CORE ARCHITECTURE
+
+Target architecture:
+
+- Modular monolith.
+- TypeScript monorepo.
+- pnpm workspaces.
+- One repository.
+
+Expected major areas:
+
+- `apps/web`
+- `apps/api`
+- `packages/shared`
+- database package/location currently used by the repository, historically `packages/database` if present.
+
+Frontend stack:
+
+- React 19.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- TanStack Query.
+
+Backend stack:
+
+- Fastify.
+- TypeScript.
+- Domain-organized modular monolith.
+
+Database:
+
+- PostgreSQL.
+- Drizzle ORM.
+- Drizzle migrations.
+- Typed queries.
+- Transaction support.
+
+Shared contract layer:
+
+- Zod.
+- Shared schemas/types between Web/API where appropriate.
+
+Native:
+
+- Capacitor.
+- iOS shell.
+- Android shell.
+- Same React product inside native shell.
+- No duplicate native business/domain implementation.
+
+API style:
+
+- REST.
+- `/api/v1` style versioning.
+- OpenAPI where implemented.
+- Standard validation/error model.
+
+Audit whether the repository still follows this architecture or has drifted.
+
+---
+
+# 3. REPOSITORY ORGANIZATION
+
+Audit whether frontend code is feature/domain oriented.
+
+Typical frontend domains should live under feature-oriented structures such as:
+
+- auth
+- dashboard
+- institutions
+- academics
+- participation/enrollments
+- timetable
+- attendance
+- assignments
+- assessments
+- grades
+- content
+- notifications
+- announcements
+- reports
+- support
+- audit
+- platform-admin
+- localization
+- settings/config if implemented.
+
+Shared generic UI should not contain domain business rules.
+
+Examples of generic reusable components:
+
+- Button
+- Input
+- Select
+- Modal/Dialog
+- DataTable
+- Pagination
+- FormField
+- LoadingState
+- EmptyState
+- ErrorState
+- StatusBadge
+- ConfirmDialog
+- PageHeader.
+
+Audit for:
+
+- god components.
+- enormous unrelated pages.
+- duplicate helpers.
+- cross-feature private imports.
+- circular feature dependencies.
+- server-state fetched with raw `fetch + useState` when TanStack Query is the established architecture.
+- duplicate API clients.
+- duplicate auth clients.
+- duplicated validation types.
+
+Backend modules should be domain-oriented.
+
+Preferred flow:
+
+Route
+→ Service
+→ Repository
+→ Drizzle
+→ PostgreSQL.
+
+Audit whether:
+
+- routes contain business logic.
+- repositories contain authorization/business rules.
+- services directly know HTTP internals unnecessarily.
+- controllers/routes bypass services.
+- DB access is scattered outside repository/data layers.
+- multiple competing domain architectures exist.
+
+Small modules may remain simple; do not split files merely for aesthetics.
+
+---
+
+# 4. FRONTEND ARCHITECTURE
+
+Frontend must be:
+
+- Responsive.
+- Role-aware.
+- Accessible.
+- Arabic/English capable.
+- RTL/LTR capable.
+- Mobile/tablet/desktop usable.
+- Web and Capacitor compatible.
+
+Server state should normally use TanStack Query.
+
+Query keys containing private data should be scoped to relevant identity dimensions such as:
+
+- applicationUserId.
+- institutionMembershipId.
+- institutionId.
+- persona/scope where required.
+- academic context where required.
+
+Audit cache isolation for:
+
+- User A → User B.
+- Institution A → Institution B.
+- Teacher/Admin → Student downgrade.
+- Academic Year switch.
+- Offering switch.
+
+No private stale cache must leak between contexts.
+
+Mutations:
+
+- use controlled TanStack mutations.
+- only use optimistic updates when safe.
+- do not blindly retry state-changing operations.
+
+Examples of unsafe blind retries:
+
+- Assessment submission.
+- Assignment submission.
+- Grade release/finalization.
+- Attendance mutation.
+- Support reply.
+- File finalization.
+
+---
+
+# 5. FRONTEND ROUTING
+
+Audit the actual route tree.
+
+Expected functional surfaces include, where applicable:
+
+Authentication:
+
+- Login.
+- Account activation.
+- Password recovery/reset.
+- OAuth callback handling.
+- Institution selection.
+
+Main authenticated app:
+
+- Dashboard.
+- Academic structure.
+- Academic participation/enrollments.
+- Timetable.
+- Attendance.
+- Assignments.
+- Assessments.
+- Grades.
+- Content / Learning Materials.
+- Notifications.
+- Announcements.
+- Reports.
+- Support.
+- User management.
+- Audit Logs.
+- Institution settings/configuration if implemented.
+- Platform Admin operational area.
+
+Exact paths may differ.
+
+Do NOT treat path differences as missing features if equivalent functionality exists.
+
+Audit:
+
+- protected routes.
+- unauthorized route handling.
+- 404.
+- loading state.
+- auth bootstrap state.
+- permission guards.
+- lazy-loaded major route groups.
+- error boundaries.
+- browser back/forward behavior.
+
+---
+
+# 6. ROLE-AWARE UI
+
+The application is ONE React application.
+
+Do not create separate student/admin/teacher applications.
+
+Navigation and visible tools should be capability-aware.
+
+Primary personas:
+
+## Student
+
+Typical student capabilities/screens:
+
+- Dashboard.
+- Timetable.
+- Own attendance.
+- Assignments.
+- Assignment submissions.
+- Assessments.
+- Question/assessment participation.
+- Own grades.
+- Learning materials/content.
+- Notifications.
+- Announcements.
+- Support.
+- Own reports/summaries only if policy permits.
+
+Student must NOT gain:
+
+- peer grades.
+- peer attendance.
+- peer submissions.
+- teacher management tools.
+- tenant admin tools.
+- platform admin tools.
+
+## Teacher
+
+Typical teacher capabilities:
+
+- Dashboard.
+- Timetable.
+- Managed subject offerings.
+- Attendance recording.
+- Attendance history/reports.
+- Assignment management.
+- Assessment management.
+- Question Bank management where permitted.
+- Grade management for assigned offerings.
+- Content management for authorized offerings.
+- Reports for assigned offerings.
+- Notifications.
+- Announcements according to permissions.
+- Support where relevant.
+
+Teacher must not automatically see every offering in the institution.
+
+## Tenant Admin
+
+Typical tenant admin capabilities:
+
+- User/member/invitation management.
+- Academic structure.
+- Enrollments.
+- Teaching assignments.
+- Timetable administration.
+- Attendance oversight.
+- Assignments.
+- Assessments.
+- Grades.
+- Content.
+- Reports.
+- Announcements.
+- Audit Logs if permitted.
+- Institution-level configuration where implemented.
+
+Admin scope remains within own institution.
+
+## Platform Admin
+
+Separate global operational plane.
+
+Platform Admin must NOT automatically become academic superuser inside tenants.
+
+Audit this extremely carefully.
+
+---
+
+# 7. CAPABILITY-BASED AUTHORIZATION
+
+Frontend visibility should primarily follow capabilities/permissions, not raw role-name checks.
+
+Example concept:
+
+`can("grades.read_own")`
+`can("grades.manage")`
+`can("timetable.read")`
+
+rather than:
+
+`if role === "teacher"` everywhere.
+
+Backend remains authoritative.
+
+Hiding a button is NOT authorization.
+
+Feature flags are NOT authorization.
+
+Route guards are NOT authorization.
+
+---
+
+# 8. AUTHENTICATION — PRODUCT FUNCTIONS
+
+Audit support for:
+
+- Email/password authentication where source-backed.
+- Google OAuth where source-backed.
+- Apple Sign-In where source-backed.
+- Password recovery/reset.
+- Account activation.
+- Session bootstrap.
+- Logout.
+- Expired session handling.
+- Multi-tab logout/session behavior.
+- Native OAuth/deep-link callbacks where applicable.
+
+External identity must map to an application user.
+
+Important invariant:
+
+AUTH PROVIDER SUBJECT
+!=
+APPLICATION USER ID
+
+unless explicitly mapped.
+
+No academic role should be trusted from external provider metadata.
+
+---
+
+# 9. AUTH SESSION SECURITY
+
+Target session architecture:
+
+- Access token memory-only.
+- No access token persistence in localStorage.
+- No access token persistence in sessionStorage.
+- No access token persistence in IndexedDB.
+- No access token persistence in Capacitor Preferences.
+- No refresh token persistence in JS-readable client storage.
+
+Refresh/session mechanism should remain canonical through Fastify.
+
+Where browser cookies are used:
+
+- HttpOnly.
+- Secure in production.
+- correct SameSite.
+- correct Domain/Path.
+- CSRF protection.
+
+Audit:
+
+- refresh rotation.
+- replay.
+- concurrent 401 single-flight.
+- logout during refresh.
+- stale refresh result after user switch.
+- 403 not causing refresh loops.
+- 429 not causing refresh loops.
+
+---
+
+# 10. IDENTITY LINKING
+
+Critical rule:
+
+SAME EMAIL != SAME ACCOUNT.
+
+Do not auto-link Google/Apple/password identities solely by email.
+
+Audit account linking/security.
+
+---
+
+# 11. USER / MEMBERSHIP / INVITATION SYSTEM
+
+Expected concepts:
+
+- application user.
+- institution.
+- institution membership.
+- system roles.
+- permissions.
+- role-permission mappings.
+- membership-role mappings.
+- invitations.
+- activation.
+
+Tenant admin provisioning should be server-controlled.
+
+Audit support for:
+
+- invite/create user.
+- membership creation.
+- role assignment.
+- invitation lifecycle.
+- revoke/reissue if implemented.
+- activation.
+- institution membership selection.
+
+Security expectations:
+
+- institution derived from trusted tenant context.
+- not trusted blindly from request body.
+- raw invitation token shown only where intentionally required.
+- token storage should be safe/hashed where appropriate.
+- client should not submit arbitrary role UUID if canonical design resolves role keys server-side.
+- role assignment should not permit privilege escalation.
+- self-escalation/self-provisioning should be controlled.
+
+---
+
+# 12. MULTI-TENANCY
+
+Platform is shared multi-tenant SaaS.
+
+Tenant/institution context must be explicit and enforced.
+
+Expected:
+
+- institution_id on tenant-owned domain data where architecture requires.
+- composite tenant foreign keys where current schema pattern uses them.
+- server queries scoped by trusted institution context.
+- resource authorization.
+- RLS defense-in-depth.
+
+Audit all cross-tenant boundaries.
+
+Tenant A must never read/write Tenant B data through:
+
+- guessed UUID.
+- filters.
+- reports.
+- exports.
+- file object keys.
+- cached queries.
+- stale requests.
+- platform-admin routes accidentally using tenant context incorrectly.
+
+---
+
+# 13. PLATFORM ADMIN PLANE
+
+Platform Admin is separate from tenant RBAC.
+
+Audit current implementation against this intent.
+
+Expected operational capabilities from historical Platform Admin V1 include:
+
+- discover whether current application user is platform administrator.
+- list platform administrators.
+- grant/regrant platform administrator.
+- revoke platform administrator.
+- prevent unsafe revocation of self/last required active admin according to current source.
+- list institutions globally.
+- view institution detail globally.
+- platform navigation/pages.
+- bootstrap first platform administrator via controlled seed/CLI process.
+
+Expected route family historically:
+
+- `/api/v1/platform/...`
+
+Platform routes should use:
+
+- identity.
+- platform-admin authorization.
+
+They should NOT require tenant membership merely to operate globally.
+
+Explicitly audit that Platform Admin does NOT imply:
+
+- academic impersonation.
+- tenant grade access.
+- tenant attendance access.
+- tenant assessment answers.
+- tenant private files.
+
+Do not add impersonation unless current approved architecture explicitly contains it.
+
+---
+
+# 14. INSTITUTION CONFIGURATION / BRANDING
+
+Audit whether institution configuration is implemented and whether current Phase-3 decisions require it.
+
+Target conceptual configuration may include:
+
+- Institution name.
+- Slug.
+- Logo.
+- Primary color.
+- Secondary color.
+- Contact information where source-backed.
+- Website where source-backed.
+- Timezone.
+- Preferred/default language.
+- Feature flags.
+- Custom terminology.
+
+Potential terminology customization:
+
+- Stage vs Grade vs Cycle.
+- Class vs Section vs Cohort.
+- Term vs Semester vs Period.
+
+Configuration layers should remain separated:
+
+- Application defaults.
+- Environment configuration.
+- Tenant configuration.
+
+Feature flag:
+
+ENABLED
+!=
+AUTHORIZED.
+
+If this feature was deliberately deferred in the final implementation, mark DEFERRED BY DESIGN with evidence rather than silently implementing it.
+
+---
+
+# 15. ACADEMIC STRUCTURE
+
+Canonical modern concepts should be audited around:
+
+- Academic Year.
+- Academic Term.
+- Academic Program.
+- Academic Level.
+- Academic Cohort.
+- Parent cohort/sub-group where supported.
+- Subject.
+- Subject Offering.
+- Academic Enrollment.
+- Offering Enrollment.
+- Teaching Assignment.
+
+The system should be generic enough for:
+
+- school grade levels.
+- university stages.
+- institute programs.
+- training cohorts.
+
+Do not hardcode school-specific language into domain models.
+
+---
+
+# 16. ACADEMIC YEAR
+
+Audit:
+
+- Current academic year.
+- Historical academic years.
+- Terms.
+- Year switching.
+- Year-scoped data.
+- Historical reporting.
+- rollover/archival behavior.
+
+Historical records must not be overwritten when a new academic year begins.
+
+Data such as:
+
+- grades.
+- attendance.
+- submissions.
+- assessment attempts.
+- reports.
+
+must remain attributable to the correct historical academic context.
+
+---
+
+# 17. ACADEMIC PARTICIPATION
+
+Audit:
+
+- Student academic enrollment.
+- Student offering enrollment.
+- Teacher teaching assignments.
+- Enrollment lifecycle.
+- Offering lifecycle.
+
+Expected current lifecycle terminology may include:
+
+- active.
+- completed.
+- withdrawn.
+
+Use CURRENT SOURCE semantics.
+
+Do not reintroduce older conceptual statuses if the closed repository intentionally uses different canonical values.
+
+---
+
+# 18. DASHBOARD V1
+
+Dashboard is the authenticated landing experience.
+
+It should be:
+
+- Read-only aggregation.
+- Personalized.
+- Capability-aware.
+- Bounded.
+- No duplicated domain calculations.
+- No independent analytics truth.
+
+Dashboard should reuse existing domain APIs rather than becoming a second business-logic backend.
+
+## Student Dashboard
+
+Audit support for:
+
+- Welcome greeting.
+- Institution context.
+- Upcoming assignments.
+- Upcoming assessments.
+- Recent grades.
+- Unread notifications.
+- Quick links.
+
+Possible canonical sources historically:
+
+- `/me/assignments`
+- `/me/assessments`
+- `/me/grades`
+- `/notifications/unread-count`
+
+Dashboard must display domain-owned calculations, not recompute grade/assessment semantics itself.
+
+## Teacher Dashboard
+
+Audit:
+
+- Welcome.
+- Today's sessions.
+- Assigned offerings.
+- Unread notifications.
+- Quick links.
+
+## Admin Dashboard
+
+Audit:
+
+- Welcome.
+- Today's sessions.
+- Notifications.
+- Administrative quick links.
+
+Dashboard is NOT intended to become:
+
+- BI analytics platform.
+- customizable widget marketplace.
+- export engine.
+- real-time monitoring console.
+
+unless later repository evidence explicitly expanded it.
+
+---
+
+# 19. TIMETABLE / SCHEDULING
+
+The timetable domain should be audited for the full closed roadmap.
+
+Expected functionality includes:
+
+- Concrete scheduled sessions.
+- Session-level teacher assignment.
+- Student timetable reads.
+- Teacher timetable reads.
+- Admin timetable reads.
+- Timetable management.
+- Session create.
+- Session update.
+- Session cancellation.
+- Session reactivation where supported.
+- Session deletion where allowed.
+- Recurrence.
+- Recurrence preview.
+- Recurrence generation.
+- Idempotent recurrence replay.
+- Recurrence history.
+- Recurrence exceptions.
+- Deletion tombstones where implemented.
+- Rooms.
+- Room normalization.
+- Room conflict detection.
+- Session types.
+- Attendance integration.
+
+Audit collision logic for:
+
+- Teacher conflicts.
+- Room conflicts.
+- Cohort/offering conflicts according to current source.
+
+Do not invent previously excluded conflict expansions without evidence.
+
+---
+
+# 20. CALENDAR
+
+Calendar is distinct from recurring timetable.
+
+Audit date-specific academic events such as:
+
+- holidays.
+- institution events.
+- exam-related dates.
+- assignment deadlines where integrated.
+- academic milestones.
+
+Do not duplicate Assessment scheduling if assessments already own open/close times.
+
+---
+
+# 21. ATTENDANCE
+
+Audit support for:
+
+- Student own attendance.
+- Teacher roster attendance.
+- Bulk recording.
+- Attendance history.
+- Institution/admin oversight where allowed.
+- Reports.
+- Threshold logic if implemented.
+- Notifications for attendance conditions where implemented.
+
+Statuses may include:
+
+- present.
+- absent.
+- late.
+- excused.
+
+Use current canonical source.
+
+Critical semantic rule:
+
+MISSING ATTENDANCE RECORD
+!=
+ABSENT
+
+unless current source explicitly defines it.
+
+Bulk attendance mutation should be atomic where appropriate.
+
+---
+
+# 22. ASSIGNMENTS / COURSEWORK
+
+Audit:
+
+- Assignment creation.
+- Assignment update.
+- Assignment publishing.
+- Assignment archiving.
+- Student assignment listing.
+- Assignment detail.
+- Assignment availability based on dates.
+- Student submission.
+- Submission ownership.
+- Teacher management.
+- Attachments.
+- Student submission files.
+- Submission history.
+- Grading/feedback integration where implemented.
+- Authorization.
+
+Later implementation patterns used lifecycle values such as:
+
+- draft.
+- published.
+- archived.
+
+Availability may separately be:
+
+- not_open.
+- open.
+- closed.
+
+Do NOT blindly reintroduce an older `draft/open/closed` persisted lifecycle if current source intentionally separates lifecycle from availability.
+
+Likewise, do NOT invent `late` or `missing` persisted submission semantics if current schema intentionally does not support them.
+
+Audit CURRENT behavior.
+
+---
+
+# 23. ASSIGNMENT SECURITY
+
+Students:
+
+- only own submissions.
+- cannot inspect peer submissions.
+- cannot manage assignments.
+
+Teachers:
+
+- only authorized offerings unless broad academic permission applies.
+
+Admins:
+
+- tenant-scoped.
+
+Files:
+
+- private.
+- resource-authorized.
+
+---
+
+# 24. QUESTION BANK
+
+Audit Question Bank capabilities.
+
+Expected concepts may include:
+
+- Question banks.
+- Questions.
+- Subject/offering ownership.
+- MCQ.
+- True/False.
+- Options.
+- Correct answer.
+- Points.
+- Authoring scope.
+- Question reuse.
+- Assessment linkage.
+
+Do not expose correct answers prematurely.
+
+If later V2 added more question types, report them as current enhancements.
+
+---
+
+# 25. ASSESSMENTS / QUIZZES / EXAMS
+
+Audit:
+
+- Assessment management.
+- Student assessment listing.
+- Availability.
+- Start attempt.
+- Resume attempt.
+- Submit attempt.
+- Attempt ownership.
+- Timer/duration.
+- Open/close schedule.
+- Max attempts.
+- Questions.
+- Answers.
+- Scores.
+- Result/review release.
+- Question Bank linkage.
+
+Potential assessment types:
+
+- quiz.
+- midterm.
+- final.
+
+Use actual source.
+
+---
+
+# 26. ASSESSMENT ATTEMPT INVARIANTS
+
+Canonical attempt lives server-side.
+
+Do not duplicate attempt because of:
+
+- double click.
+- page reload.
+- app resume.
+- auth refresh.
+- network retry.
+
+Timer/deadline must be server-canonical.
+
+Background/resume must not reset time.
+
+Submission must not blindly replay.
+
+When submit result is uncertain:
+
+- refetch canonical Attempt.
+- reconcile actual server status.
+
+Submitted attempt should follow immutability rules defined by current domain.
+
+---
+
+# 27. ANSWER-KEY PRIVACY
+
+Correct answers / answer keys must not leak before source-defined release through:
+
+- assessment DTO.
+- student question DTO.
+- report.
+- export.
+- notification.
+- realtime.
+- Push.
+- browser cache.
+- HTML hidden DOM.
+
+This is a critical security audit item.
+
+---
+
+# 28. GRADES / GRADEBOOK
+
+Audit Gradebook V2.
+
+Expected concepts:
+
+- Grade items/components.
+- Grade entries.
+- Grade entry history/audit where implemented.
+- Configurable weighting.
+- Student own grades.
+- Teacher authorized grade management.
+- Admin tenant-level scope according to policy.
+- Released/finalized state semantics.
+- Reports.
+
+Critical invariant:
+
+GRADE = 0
+is a real numeric grade.
+
+GRADE = MISSING
+is different.
+
+Never convert 0 to missing through truthy/falsy bugs.
+
+---
+
+# 29. GRADE STATES
+
+Audit current canonical distinction between, as implemented:
+
+- draft/current.
+- finalized.
+- released.
+- archived.
+
+Do not expose unreleased grade information to students.
+
+Teacher editing rights must remain source-backed.
+
+Released student summaries should reuse canonical grade calculation.
+
+Do not implement a second formula inside:
+
+- Dashboard.
+- Reports.
+- Exports.
+
+---
+
+# 30. WEIGHTED GRADING
+
+Where weighted configuration exists:
+
+- weights are data/configuration.
+- not hard-coded frontend formulas.
+- canonical calculation should be shared/server-owned.
+- totals/percentage should not diverge across Gradebook, Dashboard, and Reports.
+
+Audit rounding and missing-item semantics.
+
+---
+
+# 31. CONTENT / LEARNING MATERIALS
+
+Audit Content/Learning Materials domain.
+
+Expected current architecture includes:
+
+- Subject/Subject Offering scoped content.
+- Content items.
+- Content attachments.
+- Teacher/Admin management.
+- Student published-content access.
+- Lifecycle such as:
+  - draft.
+  - published.
+  - archived.
+- Files.
+- External URLs where supported.
+- Ordering.
+- Visibility.
+- Authorization.
+
+Historical V1 content plan also supported file/URL resource branches.
+
+If URLs are supported:
+
+- require safe HTTPS according to current validation.
+- do not create arbitrary server-side fetching unless intended.
+
+Content must not become a second storage authorization system.
+
+---
+
+# 32. CONTENT FILE STORAGE
+
+Historical implementation used private storage concepts.
+
+Audit:
+
+- attachment metadata.
+- provider adapter.
+- reservation/confirmation flow if currently used.
+- cleanup states.
+- signed upload.
+- signed download.
+- object-key design.
+- tenant scoping.
+- content item scoping.
+
+No public protected bucket.
+
+No object-key authority.
+
+No signed URL persistence.
+
+No resumable/TUS requirement should be invented unless current implementation added it.
+
+---
+
+# 33. NOTIFICATIONS
+
+In-app Notification domain is canonical.
+
+Audit:
+
+- Notification list.
+- Unread count.
+- Mark read.
+- Mark all read where implemented.
+- Filtering/pagination.
+- Target user.
+- Tenant scoping.
+- Deep-link/resource route.
+- Stale-resource handling.
+- User-switch cache isolation.
+
+Notification creation should originate from canonical domain events/services.
+
+Examples may include:
+
+- assignment.
+- assessment/exam.
+- grade/result.
+- attendance.
+- announcement.
+- system.
+- support.
+
+Do not assume all types exist; inspect.
+
+---
+
+# 34. NOTIFICATIONS VS ANNOUNCEMENTS
+
+Keep domains separate.
+
+Notifications:
+
+- recipient-level delivery/state.
+- read/unread.
+
+Announcements:
+
+- authored broadcast content.
+
+Do not implement an admin-broadcast mutation inside Notifications if Announcements is the canonical broadcast domain.
+
+---
+
+# 35. ANNOUNCEMENTS
+
+Audit Announcements V1.
+
+Expected capabilities:
+
+- list/read announcements.
+- management surface.
+- create.
+- edit.
+- publish.
+- archive.
+- delete where canonical rules allow.
+- tenant scoping.
+- authorized target audience.
+- localization.
+- RTL.
+- responsive UI.
+
+Potential target scopes historically include:
+
+- institution.
+- stage/level/cohort.
+- class/group.
+- subject/offering.
+
+Use actual current implementation rather than assuming all targeting options exist.
+
+---
+
+# 36. SUPPORT
+
+Audit Support domain if Phase 8 implementation exists.
+
+Expected boundaries:
+
+- User/requester creates or views own support requests.
+- Authorized support/admin staff can manage requests.
+- Status lifecycle.
+- Thread/messages where implemented.
+- Attachments where implemented.
+- Internal notes where implemented.
+- Internal staff-only data never visible to requester.
+
+Support attachments must be private.
+
+User A must not see User B support request.
+
+Cross-tenant access must be blocked.
+
+---
+
+# 37. REPORTS
+
+Audit Reports V2/current reports.
+
+Reports must be authorized projections of canonical domains.
+
+Rule:
+
+FILTER != AUTHORIZATION.
+
+A user choosing another student/offering in a query parameter must not gain access.
+
+Potential report categories based on roadmap evolution include:
+
+- Attendance report.
+- Grade report.
+- Student academic summary.
+- Assignment-related report.
+- Assessment/progress report.
+- Academic progress report.
+
+Determine EXACT implemented report types.
+
+Do not invent missing report types solely from older conceptual architecture if later plans intentionally scoped V1 differently.
+
+Historical Reports V1 used:
+
+- Attendance Report.
+- Grade Report.
+- Student Academic Summary.
+
+Later Phase-9 work may have expanded this.
+
+Audit current repository and report exact state.
+
+---
+
+# 38. REPORT ACCESS
+
+Teacher:
+
+- only managed subject offerings unless broad authorized permission.
+
+Tenant Admin:
+
+- own institution.
+
+Student:
+
+- only own/student-safe report where explicitly allowed.
+- older Reports V1 denied student report access, so verify current V2 before assuming.
+
+Platform Admin:
+
+- no implicit academic report access.
+
+---
+
+# 39. EXPORTS
+
+Audit actual supported formats.
+
+Potential supported formats:
+
+- CSV.
+- XLSX.
+- PDF.
+
+Only treat formats present/source-backed as required.
+
+Export must use SAME canonical authorized report projection.
+
+Do not create a second query/authorization implementation.
+
+Format cannot elevate access.
+
+Generated private export must remain private.
+
+User A cannot download User B export.
+
+Audit:
+
+- row bounds.
+- date bounds.
+- memory safety.
+- download authorization.
+- retention.
+- temporary cleanup.
+
+---
+
+# 40. CSV / XLSX SECURITY
+
+Audit formula injection for user-controlled values beginning with potentially executable spreadsheet prefixes.
+
+Do not corrupt legitimate data unnecessarily.
+
+Use the repository’s established escaping/sanitization policy.
+
+---
+
+# 41. DASHBOARD / REPORT CALCULATION OWNERSHIP
+
+No metric should have multiple conflicting implementations.
+
+Examples:
+
+- Grade overall → Grade domain canonical helper.
+- Attendance aggregate → Attendance/Reports canonical logic.
+- Assignment availability → Assignment domain.
+- Assessment availability → Assessment domain.
+- Notification unread count → Notification domain.
+
+Dashboard should present, not redefine.
+
+Reports should aggregate, not redefine canonical grade semantics.
+
+---
+
+# 42. AUDIT LOG
+
+Audit Audit Log V1.
+
+Expected characteristics:
+
+- append-only.
+- institution scoped.
+- authorized read-only UI/API.
+- admin/capability access.
+- event allowlist.
+- data minimization.
+- no raw request snapshots.
+- no delete.
+- no audit mutation UI.
+- localized EN/AR.
+- RTL.
+- filtering.
+- detail view.
+- pagination.
+- manually refreshable.
+- historically no polling/realtime.
+
+Historical closed state used:
+
+- `audit.read`.
+- admin default mapping.
+- institution-scoped audit.
+
+Do NOT create a fake institution for Platform Admin events.
+
+Platform-global audit is separate/deferred unless current source has an approved implementation.
+
+---
+
+# 43. AUDIT LOG PRIVACY
+
+Audit records should not dump:
+
+- passwords.
+- tokens.
+- Authorization header.
+- cookies.
+- full private file URLs.
+- assessment answers.
+- unnecessary support message body.
+- raw sensitive requests.
+
+Audit != operational logs.
+
+---
+
+# 44. FRONTEND NAVIGATION
+
+Audit AppShell/navigation for coherent role/capability-based grouping.
+
+Potential groups include:
+
+General:
+
+- Dashboard.
+
+Academics:
+
+- Academic structure.
+- Participation/enrollments.
+- Timetable.
+- Attendance.
+
+Learning:
+
+- Assignments.
+- Assessments.
+- Grades.
+- Content.
+
+Communication:
+
+- Notifications.
+- Announcements.
+- Support.
+
+Insights/Admin:
+
+- Reports.
+- Users.
+- Audit Logs.
+- Institution configuration.
+
+Platform:
+
+- Platform Admin operational pages.
+
+Do not require exactly these labels/groups.
+
+Judge:
+
+- clarity.
+- consistency.
+- role relevance.
+- information architecture.
+- mobile usability.
+- Arabic/RTL behavior.
+
+---
+
+# 45. FRONTEND VISUAL / UX QUALITY
+
+The product should feel like a professional modern education SaaS.
+
+Audit:
+
+- consistency across pages.
+- spacing.
+- typography.
+- visual hierarchy.
+- card consistency.
+- form consistency.
+- table consistency.
+- modal/dialog consistency.
+- status badges.
+- empty states.
+- skeleton/loading states.
+- error states.
+- retry states.
+- destructive confirmation.
+- responsive behavior.
+- touch usability.
+- RTL.
+
+Do NOT perform visual redesign yet.
+
+Identify improvement opportunities.
+
+Separate:
+
+REQUIRED CORRECTION
+
+from:
+
+OPTIONAL VISUAL IMPROVEMENT.
+
+Do not call personal taste a blocker.
+
+---
+
+# 46. RESPONSIVE DESIGN
+
+Audit at representative widths:
+
+- small phone.
+- modern phone.
+- tablet.
+- laptop.
+- desktop.
+
+Look for:
+
+- horizontal page overflow.
+- unusable tables.
+- clipped dialogs.
+- fixed-width forms.
+- nav overflow.
+- inaccessible action menus.
+- buttons too small for touch.
+- charts/tables that cannot adapt.
+- Arabic text overflow.
+
+Use responsive tables/cards appropriately.
+
+---
+
+# 47. LOCALIZATION
+
+Required languages:
+
+- English.
+- Arabic.
+
+Audit localization system.
+
+Expected:
+
+- centralized translation resources.
+- namespaces/domains where appropriate.
+- no significant user-facing hardcoded English left unintentionally.
+- valid Arabic translations.
+- fallback behavior.
+- locale persistence/preferences.
+- authenticated locale boundary if current architecture uses it.
+
+Do not machine-translate stored user content.
+
+---
+
+# 48. RTL
+
+Arabic must switch layout direction correctly.
+
+Audit:
+
+- AppShell.
+- Sidebar.
+- Breadcrumbs.
+- forms.
+- tables.
+- filters.
+- dialogs.
+- pagination.
+- cards.
+- arrows.
+- icons with direction semantics.
+- date/time layouts.
+- file names.
+- emails.
+- IDs.
+- URLs.
+
+Use logical CSS direction where practical.
+
+No separate duplicate Arabic component tree.
+
+---
+
+# 49. DATE / TIME
+
+Audit:
+
+- UTC/storage semantics.
+- Institution timezone.
+- Academic dates.
+- session dates.
+- assignment open/due.
+- assessment open/close.
+- attendance date.
+- report ranges.
+- display localization.
+
+Server should own security/business deadlines.
+
+Do not rely on client clock for assessment/authorization rules.
+
+---
+
+# 50. ACCESSIBILITY
+
+Audit representative accessibility:
+
+- semantic headings.
+- landmarks.
+- labels.
+- buttons.
+- links.
+- tables.
+- dialog semantics.
+- focus management.
+- keyboard navigation.
+- visible focus.
+- error announcements.
+- color contrast where measurable.
+- touch target sizes.
+- browser zoom.
+- large text.
+- reduced motion.
+
+Native:
+
+- VoiceOver readiness.
+- TalkBack readiness.
+
+If physical accessibility testing is unavailable:
+
+mark MANUAL QA, not PASS.
+
+---
+
+# 51. ERROR UX
+
+App should have:
+
+- Global error boundary.
+- Role/layout-level error recovery where useful.
+- Complex feature boundaries where useful.
+- Query error states.
+- Mutation error states.
+- Retry controls.
+- meaningful user messages.
+- no raw stack traces.
+
+Audit whether errors are localized.
+
+---
+
+# 52. LOADING / EMPTY / NETWORK STATES
+
+Every major list/detail/data surface should have appropriate:
+
+- initial loading.
+- background refetch.
+- empty.
+- error.
+- offline/network unavailable.
+- session expired.
+
+Do not show blank pages.
+
+Do not treat empty result as error.
+
+---
+
+# 53. API DESIGN
+
+Audit REST conventions.
+
+Expected broad patterns:
+
+- `/api/v1/...`
+- predictable resource naming.
+- Zod validation.
+- pagination.
+- filters.
+- sorting.
+- bulk operations where appropriate.
+- standardized error envelope.
+- structured error codes.
+
+Historical conceptual pagination:
+
+- default around 20/25 depending domain.
+- maximum around 100.
+
+Do not rewrite existing consistent pagination merely to force one universal number.
+
+But every list must be bounded.
+
+---
+
+# 54. API RESPONSES
+
+Audit consistency of:
+
+success responses.
+
+error responses.
+
+pagination.
+
+validation failures.
+
+authorization failures.
+
+not-found.
+
+conflict.
+
+rate limit.
+
+Do not expose internal exceptions/stacks in production.
+
+---
+
+# 55. BACKEND ERROR MODEL
+
+Expected centralized error handling.
+
+Common classes/concepts:
+
+- Validation error.
+- Authentication error.
+- Authorization error.
+- Not found.
+- Conflict.
+- Rate limit.
+- Internal error.
+
+Domain-specific error codes should remain predictable.
+
+Audit duplicate local error serialization.
+
+---
+
+# 56. DATABASE DOMAIN — IDENTITY
+
+Audit actual schema for:
+
+- application_users.
+- institutions.
+- institution_memberships.
+- roles.
+- permissions.
+- role_permissions.
+- membership_roles.
+- invitations.
+- platform_administrators.
+
+Exact table names may vary only if current schema intentionally changed them.
+
+---
+
+# 57. DATABASE DOMAIN — ACADEMICS
+
+Audit:
+
+- academic_years.
+- academic_terms.
+- academic_programs.
+- academic_levels.
+- academic_cohorts.
+- subjects.
+- subject_offerings.
+- academic_enrollments.
+- offering_enrollments.
+- teaching_assignments.
+
+Audit tenant-safe relationships.
+
+---
+
+# 58. DATABASE DOMAIN — TIMETABLE
+
+Audit:
+
+- scheduled_sessions.
+- session teachers.
+- recurrence rules.
+- recurrence weekdays.
+- recurrence teachers.
+- recurrence exceptions.
+- rooms.
+- session types.
+- attendance records.
+
+Use actual names.
+
+---
+
+# 59. DATABASE DOMAIN — COURSEWORK
+
+Audit actual tables/entities for:
+
+Assignments:
+
+- assignments.
+- attachments.
+- submissions.
+- submission attachments/files.
+- grading/feedback if present.
+
+Assessments:
+
+- assessment entities.
+- question/question bank entities.
+- assessment-question relationships if used.
+- attempts.
+- attempt answers.
+
+Grades:
+
+- grade items/config.
+- grade entries.
+- grade entry history.
+- release/finalization fields.
+
+Content:
+
+- content items.
+- content attachments.
+
+---
+
+# 60. DATABASE DOMAIN — COMMUNICATION / OPERATIONS
+
+Audit:
+
+- notifications.
+- announcements.
+- support.
+- audit logs.
+- institution configuration.
+- platform admin.
+
+Reports may be computed and need no report table.
+
+Do not invent persistence if current report architecture is projection-only.
+
+---
+
+# 61. DATABASE CONSTRAINTS
+
+Audit:
+
+- primary keys.
+- unique constraints.
+- tenant-safe foreign keys.
+- composite FKs where established.
+- status checks.
+- range checks.
+- timestamp integrity.
+- lifecycle constraints.
+- actor foreign keys.
+- indexes supporting common authorization/query paths.
+- ON DELETE behavior.
+
+Historical implementation commonly used:
+
+- tenant composite keys.
+- `ON DELETE RESTRICT`.
+
+Do not automatically change all FKs if current validated source has legitimate exceptions.
+
+---
+
+# 62. DATA IMMUTABILITY / HISTORY
+
+Audit whether historical/critical records are protected.
+
+Examples:
+
+- submitted assessment attempts.
+- released grades/history.
+- audit logs.
+- archived academic years.
+- assignment/submission history.
+- grade-entry history.
+
+Do not silently hard-delete academic history.
+
+---
+
+# 63. RLS
+
+RLS is defense-in-depth.
+
+Application authorization remains primary.
+
+Audit actual RLS coverage.
+
+Required high-risk tests:
+
+- correct tenant.
+- wrong tenant.
+- no tenant.
+- transaction rollback.
+- thrown exception.
+- pool reuse.
+- Tenant A/Tenant B concurrency.
+
+Runtime DB role must make RLS tests meaningful.
+
+Do not call RLS PASS if tests use a superuser/owner that bypasses it.
+
+---
+
+# 64. TRANSACTION-LOCAL TENANT CONTEXT
+
+Expected pattern conceptually:
+
+BEGIN
+→ SET transaction-local tenant context
+→ queries
+→ COMMIT/ROLLBACK.
+
+Tenant context must disappear after transaction.
+
+Audit pooled connection reuse.
+
+Cross-request tenant bleed is CRITICAL.
+
+---
+
+# 65. DATABASE CONNECTIONS
+
+Audit:
+
+- runtime DB connection.
+- migration/admin DB connection.
+- SSL.
+- pool sizing.
+- timeouts.
+- shutdown.
+- test isolation.
+- production fail-closed behavior.
+
+Tests must not silently connect to production.
+
+---
+
+# 66. MIGRATIONS
+
+Drizzle migration history is canonical.
+
+Audit:
+
+- migration ordering.
+- schema/migration drift.
+- duplicate IDs.
+- edited historical migrations.
+- generated snapshots/journal if used.
+- fresh DB migration.
+- supported upgrade path.
+- current latest migration.
+
+Do not create migration during this audit.
+
+---
+
+# 67. BACKUP / RESTORE
+
+Audit actual capability.
+
+Important:
+
+BACKUP EXISTS
+!=
+RESTORE PROVEN.
+
+Architecture should support testing:
+
+backup
+→ clean isolated DB
+→ restore
+→ current migrations if needed
+→ RLS test
+→ authorization test
+→ representative domain smoke
+→ current API.
+
+Production managed backup/PITR is separate from local restore proof.
+
+---
+
+# 68. STORAGE ARCHITECTURE
+
+Storage must be provider-neutral.
+
+Development may use local provider.
+
+Production historically targets private Supabase Storage where enabled.
+
+No protected academic bucket should be public.
+
+Canonical pattern:
+
+Client
+→ Fastify authentication
+→ resource authorization
+→ storage operation / signed transport.
+
+Object path is not authority.
+
+---
+
+# 69. STORAGE OBJECT KEYS
+
+Audit object key design for:
+
+- institution separation.
+- domain separation.
+- collision safety.
+- no raw unsafe filenames as authority.
+- no unnecessary PII in keys.
+
+Historical content implementation used institution/offering/item/attachment dimensions.
+
+Do not require the exact old string format if current implementation improved it safely.
+
+---
+
+# 70. STORAGE UPLOAD / DOWNLOAD
+
+Audit:
+
+- upload authorization.
+- MIME/type validation.
+- size limits.
+- metadata.
+- cancellation.
+- partial failures.
+- download authorization.
+- signed URL duration.
+- cleanup.
+- missing-object handling.
+
+No false READY file metadata.
+
+---
+
+# 71. REALTIME
+
+Realtime is optional/source-backed.
+
+Historically intended for limited events such as:
+
+- notifications.
+- schedule changes.
+
+If current implementation uses Realtime:
+
+- events should be semantic hints.
+- protected data must be refetched from Fastify.
+- event != authority.
+- channel != authorization.
+
+No full protected DTO in events.
+
+No signed URLs.
+
+No tokens.
+
+No answer keys.
+
+Audit listener lifecycle and reconnect behavior.
+
+If current repository intentionally has no Realtime:
+
+do NOT add it automatically.
+
+---
+
+# 72. PUSH NOTIFICATIONS
+
+Push is conditional.
+
+Use previous/current project decision.
+
+If Push is NOT source-backed:
+
+- do not mark missing Push as product defect.
+- do not add APNs/FCM/plugins unnecessarily.
+
+If Push exists:
+
+- in-app Notification remains canonical.
+- token registration derives current authenticated user.
+- token != identity.
+- multiple devices if supported.
+- invalid token cleanup.
+- privacy-minimal payload.
+- deep-link reauthorization.
+- current-user check after tap.
+- no answer key.
+- no signed URL.
+- no auth token.
+- no internal support note.
+
+---
+
+# 73. ANNOUNCEMENTS / NOTIFICATION RELATIONSHIP
+
+Audit whether announcement publication creates notifications.
+
+If current architecture intentionally does not fan out automatically:
+
+do not introduce fanout merely because it seems useful.
+
+Classify as enhancement suggestion.
+
+---
+
+# 74. SECURITY — SECRETS
+
+Audit source + bundles for:
+
+- DB passwords.
+- DATABASE_URL credentials.
+- Supabase service role.
+- Google client secret.
+- Apple private key.
+- JWT signing secret.
+- APNs private key.
+- FCM service credentials.
+- OAuth authorization codes.
+- refresh tokens.
+
+No server secret in `VITE_*`.
+
+No secrets in native/public bundles.
+
+No secret values in logs.
+
+---
+
+# 75. SECURITY — CORS
+
+Production:
+
+- exact trusted origins.
+- no wildcard with credentials.
+- no attacker suffix match.
+- correct Native origins if needed.
+- localhost only where appropriate to development.
+
+---
+
+# 76. SECURITY — CSRF
+
+Audit state-changing cookie/session requests.
+
+Do not disable CSRF for Native broadly.
+
+Architecture should distinguish:
+
+Bearer-auth behavior
+vs
+cookie-authenticated state mutation.
+
+---
+
+# 77. SECURITY — CSP / HEADERS
+
+Audit:
+
+- CSP.
+- frame protection.
+- object-src where relevant.
+- base-uri.
+- Referrer-Policy.
+- nosniff.
+- Permissions Policy where relevant.
+- HSTS only in proper production HTTPS context.
+
+Do not add broad wildcard merely to silence CSP errors.
+
+---
+
+# 78. SECURITY — RATE LIMITING
+
+Audit high-risk/high-cost endpoints:
+
+- login.
+- refresh.
+- password reset.
+- verification resend.
+- OAuth initiation.
+- uploads.
+- reports.
+- exports.
+- Support.
+- Platform operations.
+- Push registration if applicable.
+
+Proxy/client-IP logic must resist spoofing.
+
+Rate limiting does not replace authorization.
+
+---
+
+# 79. SECURITY — INPUT VALIDATION
+
+Audit:
+
+- Zod boundaries.
+- query parameters.
+- path parameters.
+- bodies.
+- sort keys.
+- pagination.
+- filter arrays.
+- upload metadata.
+
+Look for:
+
+- SQL injection.
+- sort-field injection.
+- mass assignment.
+- IDOR.
+- path traversal.
+- open redirect.
+- Host header injection.
+- unsafe URL redirects.
+- command injection.
+- SSRF where server fetches user URLs.
+- XSS.
+
+---
+
+# 80. SECURITY — AUTHORIZATION MATRIX
+
+Audit representative resources for:
+
+## Student
+
+Allowed:
+
+- own authorized resources.
+
+Blocked:
+
+- peer grade.
+- peer attendance.
+- peer submission.
+- peer assessment attempt.
+- peer file.
+- peer report.
+- peer Support request.
+
+## Teacher
+
+Allowed:
+
+- managed offering/resource.
+
+Blocked:
+
+- unauthorized offering.
+
+## Tenant Admin
+
+Allowed:
+
+- source-authorized own institution.
+
+Blocked:
+
+- other institution.
+
+## Platform Admin
+
+Allowed:
+
+- platform operational plane.
+
+Blocked:
+
+- automatic tenant academic content.
+
+---
+
+# 81. USER SWITCH SAFETY
+
+Explicitly audit:
+
+User A
+→ logout
+→ User B.
+
+There must be no stale A data in B session through:
+
+- TanStack Query.
+- browser storage.
+- notification count/list.
+- files.
+- reports.
+- Support.
+- route state.
+- toasts.
+- realtime listeners.
+- late requests.
+- refresh responses.
+
+---
+
+# 82. TENANT SWITCH SAFETY
+
+Audit:
+
+Institution A
+→ Institution B.
+
+No stale:
+
+- Academic data.
+- Timetable.
+- Grades.
+- Attendance.
+- Reports.
+- Content.
+- Files.
+- Notifications.
+
+---
+
+# 83. PERSONA DOWNGRADE SAFETY
+
+Teacher/Admin
+→ Student.
+
+No stale privileged:
+
+- cache.
+- route.
+- form.
+- report.
+- list.
+- action.
+- realtime result.
+
+---
+
+# 84. PRODUCTION CONFIG
+
+Audit explicit environments:
+
+- development.
+- test.
+- staging if actually used.
+- production.
+
+Production provider selection must be explicit.
+
+Missing mandatory production config should fail closed.
+
+No silent production fallback to:
+
+- local DB.
+- local file storage.
+- local auth.
+- mock provider.
+
+---
+
+# 85. PRODUCTION WEB
+
+Audit:
+
+- production build.
+- SPA deep route fallback.
+- asset caching.
+- index caching.
+- security headers.
+- API origin.
+- service worker if applicable.
+- no dev endpoint.
+- no secrets.
+- no debug controls.
+
+---
+
+# 86. PWA
+
+Do not assume either direction.
+
+Determine from current repository and phase records whether an installable PWA is:
+
+- REQUIRED.
+- LIMITED WEB/PWA SAFETY ONLY.
+- NOT REQUIRED.
+
+If PWA exists, audit:
+
+- manifest.
+- icons.
+- installability.
+- service worker.
+- update lifecycle.
+- private API cache exclusions.
+- auth response exclusions.
+- User A→B cache isolation.
+- offline failure UX.
+
+If PWA was intentionally excluded, mark that with evidence.
+
+---
+
+# 87. API PRODUCTION RUNTIME
+
+Audit:
+
+- compiled production start.
+- env validation.
+- no dev server.
+- health.
+- readiness.
+- graceful shutdown.
+- DB close.
+- provider listener close.
+- logging.
+- request IDs.
+- trusted proxy.
+
+---
+
+# 88. HEALTH
+
+Separate:
+
+Liveness:
+- process alive.
+
+Readiness:
+- app can safely serve.
+
+DB outage should generally make readiness fail.
+
+Optional Push/Realtime outage should not necessarily make API unavailable if canonical functionality remains.
+
+No secret details in health response.
+
+---
+
+# 89. LOGGING
+
+Audit structured logging.
+
+Do not log:
+
+- passwords.
+- Authorization headers.
+- cookies.
+- tokens.
+- DB URLs with passwords.
+- OAuth codes.
+- PKCE verifier.
+- full signed URLs.
+- Push tokens.
+- answer keys.
+- private support content unnecessarily.
+
+Logs != Audit Log.
+
+---
+
+# 90. PERFORMANCE
+
+Audit real performance risks rather than optimizing blindly.
+
+Review:
+
+- production JS bundle.
+- initial chunks.
+- lazy-loading.
+- enormous components.
+- N+1 queries.
+- unbounded queries.
+- large reports.
+- large exports.
+- file buffering.
+- DB pool pressure.
+- repeated polling.
+- reconnect loops.
+- duplicate listeners.
+
+A Vite size warning alone is NOT automatically a blocker.
+
+Classify:
+
+- actual blocker.
+- recommended optimization.
+- harmless warning.
+
+---
+
+# 91. FRONTEND CODE SPLITTING
+
+Audit route/feature lazy loading.
+
+Heavy admin-only code should not unnecessarily load for Student if architecture supports splitting.
+
+Do not rewrite the entire app just to reduce bundle size.
+
+---
+
+# 92. FILE STREAMING / MEMORY
+
+Audit whether uploads/downloads/exports can cause whole large files to be buffered into server memory unnecessarily.
+
+Use streaming/backpressure where appropriate to current design.
+
+---
+
+# 93. REPORT / EXPORT RESOURCE BOUNDS
+
+Audit:
+
+- page/row limits.
+- date range.
+- concurrency.
+- memory.
+- timeout.
+- file retention.
+- download authorization.
+
+No endpoint should accept effectively unlimited dataset size accidentally.
+
+---
+
+# 94. DISASTER / FAILURE BEHAVIOR
+
+Audit documented/implemented behavior for:
+
+- DB down.
+- Storage down.
+- Auth provider down.
+- Realtime down.
+- Push down.
+- API restart.
+- bad deployment.
+- migration failure.
+- DNS/TLS failure.
+
+Important:
+
+provider failure must never become authorization fail-open.
+
+---
+
+# 95. ROLLBACK
+
+Audit:
+
+- Web artifact rollback.
+- API artifact rollback.
+- config rollback.
+- migration compatibility.
+- forward fix.
+
+Do not make destructive DB down-migration the default rollback plan.
+
+---
+
+# 96. NATIVE ARCHITECTURE
+
+Capacitor wraps the SAME React application.
+
+Audit:
+
+- iOS project.
+- Android project.
+- app ID.
+- display name.
+- webDir.
+- production API config.
+- plugin use.
+- no dev `server.url` in release.
+
+No duplicate native domain layer.
+
+---
+
+# 97. NATIVE UI INTEGRATION
+
+Audit:
+
+- safe areas.
+- status bar.
+- keyboard.
+- bottom/top navigation interaction.
+- dialogs/sheets.
+- orientation.
+- tablet layouts.
+- external browser.
+- file picker.
+- share sheet.
+
+Native UI should feel usable, but do not rebuild the product in Swift/Kotlin.
+
+---
+
+# 98. NATIVE DEEP LINKS
+
+Audit:
+
+- parser.
+- allowed hosts/schemes.
+- OAuth callback classification.
+- resource link classification.
+- duplicate callbacks.
+- cold start.
+- warm app.
+- background app.
+
+Deep link never grants authorization.
+
+Flow:
+
+receive
+→ validate
+→ auth bootstrap
+→ current context
+→ API/resource authorization
+→ navigate.
+
+---
+
+# 99. ANDROID BACK
+
+Audit:
+
+- close dialog first.
+- close sheet/drawer.
+- Router back.
+- root behavior.
+
+No duplicate back listeners.
+
+---
+
+# 100. NATIVE LIFECYCLE
+
+Audit background/resume:
+
+- auth session.
+- query invalidation.
+- network recovery.
+- Assessment timer.
+- Assessment attempt.
+- unsaved forms.
+- file picker return.
+- deep links.
+- realtime subscriptions.
+
+No invalidate-all storm.
+
+No blind mutation replay.
+
+---
+
+# 101. IOS RELEASE SAFETY
+
+Audit repository-side:
+
+- Bundle ID.
+- version/build.
+- minimum iOS.
+- Info.plist.
+- required privacy strings.
+- entitlements.
+- URL schemes.
+- Associated Domains if applicable.
+- Push capability only if required.
+- Sign in with Apple capability only if required.
+- no broad ATS.
+- HTTPS API.
+- icons/splash.
+
+Do not treat lack of Xcode inside Linux/Replit as code failure.
+
+Classify external build/sign/device actions separately.
+
+---
+
+# 102. ANDROID RELEASE SAFETY
+
+Audit:
+
+- applicationId.
+- versionName.
+- versionCode.
+- minSdk.
+- targetSdk.
+- compileSdk.
+- manifest.
+- permissions.
+- App Links if required.
+- no global cleartext.
+- no `MANAGE_EXTERNAL_STORAGE` unless truly required.
+- no debug release.
+- no hardcoded production debug signing.
+- production HTTPS API.
+
+---
+
+# 103. PERMISSIONS
+
+Native permissions must map to actual feature.
+
+Audit:
+
+- Internet.
+- Camera if file/camera upload exists.
+- Photos/media if actually needed.
+- Notifications only if Push is required.
+- Microphone only if feature exists.
+- Location only if feature exists.
+- Contacts only if feature exists.
+- broad storage permissions.
+
+Remove nothing during this audit.
+
+List unjustified permissions in the plan.
+
+---
+
+# 104. UNIVERSAL LINKS / APP LINKS
+
+If actual:
+
+iOS AASA.
+
+Android assetlinks.
+
+Audit repository config.
+
+Do not fabricate:
+
+- Apple Team ID.
+- Android release fingerprint.
+
+Separate:
+
+repository readiness
+from
+live hosting/device verification.
+
+---
+
+# 105. TESTING ARCHITECTURE
+
+Audit actual testing stack.
+
+Historically:
+
+- Vitest used.
+- Testing Library used for Web.
+- DB integration tests used.
+- Playwright historically absent, but inspect current repository.
+
+Do not automatically install Playwright.
+
+If genuine E2E coverage would materially improve release confidence, recommend it separately as:
+
+OPTIONAL / RECOMMENDED ENHANCEMENT
+
+unless current architecture explicitly requires it.
+
+---
+
+# 106. TEST CATEGORIES
+
+Audit coverage for:
+
+- shared schemas.
+- database constraints.
+- migrations.
+- API services.
+- HTTP routes.
+- authorization.
+- RLS.
+- concurrency.
+- Web hooks.
+- Web pages.
+- routing.
+- navigation.
+- cache isolation.
+- localization.
+- RTL.
+- accessibility.
+- native config.
+- production config.
+- security.
+- backup/restore.
+- provider failure.
+
+Do not use historical counts as current counts.
+
+---
+
+# 107. CRITICAL CONCURRENCY TESTS
+
+Audit concurrent behavior around:
+
+- tenant context.
+- invitations.
+- platform admin grant/revoke.
+- timetable conflicts.
+- recurrence replay.
+- attendance write.
+- assignment state.
+- assessment attempt creation.
+- assessment submission.
+- grade edits/release.
+- file confirmation.
+- notifications/read state.
+
+Do not add concurrency complexity where domain does not need it.
+
+---
+
+# 108. AUDIT CURRENT RELEASE BASELINE
+
+Replit previously reported approximately:
+
+- Branch: `main`.
+- HEAD: `f682381fac94a23f1a5fb66f423847e1fe662634`.
+- Dirty worktree: NO at that time.
+- Local branch ahead of origin by 73.
+- RC version: `0.1.0`.
+- Node: `24.22.1`.
+- pnpm: `10.26.1`.
+- TypeScript: `5.9.3`.
+- React: `19.2.8`.
+- Vite: `6.4.5`.
+- Fastify: `5.12.6`.
+- Drizzle: `0.45.4`.
+- Capacitor: `8.5.3`.
+- Migration count reported: 47.
+- Latest reported migration: `0047_assignment_attachments_rls`.
+
+VERIFY ALL OF THESE AGAIN.
+
+Do not treat them as permanently frozen facts.
+
+---
+
+# 109. KNOWN CURRENT CLOSURE CONTEXT
+
+Previous final closure attempt reported:
+
+- Local code/static validation mostly green.
+- 177 closure-focused tests reported:
+  - 18 frontend.
+  - 126 API.
+  - 33 database.
+- These are NOT necessarily the complete repository test counts.
+- `db:check` passed with historical warnings.
+- `db:generate` was clean.
+- No new migration created during closure.
+- Production infrastructure was not actually provisioned/live.
+- iOS/Android real release builds/device tests were not executable in the Linux environment.
+- Remote CI had not run because repository changes had not been pushed.
+- Master Architecture comparison was previously blocked because the original file was unavailable.
+
+The Master Architecture/specification is NOW supplied in this prompt.
+
+Therefore:
+
+- missing historical architecture file is NOT a blocker.
+- compare against THIS specification.
+
+---
+
+# 110. CURRENT CLOSED/EXPECTED DOMAIN INVENTORY
+
+Audit current code for all of these.
+
+Historically closed/implemented across the program:
+
+1. Identity / Authorization.
+2. Institutions.
+3. Memberships / Invitations.
+4. Academic Structure.
+5. Academic Participation.
+6. Timetable / Scheduling.
+7. Attendance.
+8. Assignments / Coursework.
+9. Assessments.
+10. Grades / Gradebook.
+11. Content / Learning Materials.
+12. Notifications.
+13. Reports.
+14. Localization / RTL.
+15. Dashboard.
+16. Announcements.
+17. Audit Log.
+18. Platform Admin / platform operations from later phases.
+19. Support from later Phase-8 work.
+20. Production infrastructure/hardening from Phase 12.
+
+For each domain:
+
+do not blindly believe the old CLOSED status.
+
+Inspect current repository and assign current status.
+
+---
+
+# 111. EXPLICITLY DO NOT OVERBUILD
+
+Do not mark these as missing unless current approved repository/spec explicitly contains them:
+
+- Billing.
+- Subscription payments.
+- Parent portal.
+- Messaging/chat platform.
+- Video conferencing.
+- AI analytics.
+- Predictive scoring.
+- GPA/letter grades if not current.
+- Student ranking/percentiles.
+- Social features.
+- Friends.
+- Gamification.
+- Leaderboards.
+- Flashcard system.
+- Focus timer.
+- Impersonation.
+- Platform-global academic access.
+- Marketing automation.
+- CRM.
+- Full LMS SCORM/xAPI support.
+- Resume/TUS file uploads.
+- Kubernetes.
+- Redis.
+- Kafka.
+- RabbitMQ.
+- BullMQ.
+- Microservices.
+- GraphQL.
+- React Native.
+
+These are NOT automatically required.
+
+---
+
+# 112. FRONTEND AUDIT — REQUIRED OUTPUT
+
+Produce a route/page inventory.
+
+For EACH frontend surface report:
+
+- Route.
+- Page/component.
+- Persona/capability.
+- Data source.
+- Loading state.
+- Empty state.
+- Error state.
+- Responsive status.
+- Arabic status.
+- RTL status.
+- Accessibility status.
+- Tests.
+- Status.
+- Problems.
+- Recommended improvements.
+
+Include at minimum:
+
+- Auth.
+- Dashboard.
+- Institution selection.
+- User/invitation admin.
+- Academic structure.
+- Enrollment/participation.
+- Timetable.
+- Attendance.
+- Assignments.
+- Assessments.
+- Grades.
+- Content.
+- Notifications.
+- Announcements.
+- Reports.
+- Support.
+- Audit.
+- Platform Admin.
+- Settings/config if present.
+
+---
+
+# 113. BACKEND AUDIT — REQUIRED OUTPUT
+
+Produce API/module inventory.
+
+For EACH domain:
+
+- Module/files.
+- Route count.
+- Route list/high-level endpoints.
+- Auth middleware.
+- Tenant middleware.
+- Permission.
+- Resource policy.
+- Service.
+- Repository.
+- Transaction behavior.
+- Errors.
+- Zod/shared schema.
+- Tests.
+- Status.
+- Problems.
+- Improvements.
+
+Flag:
+
+- unguarded protected routes.
+- inconsistent errors.
+- business logic in routes.
+- missing resource authorization.
+- unbounded reads.
+- missing transaction.
+- unsafe retry.
+- cross-tenant risk.
+
+---
+
+# 114. DATABASE AUDIT — REQUIRED OUTPUT
+
+Produce database/domain matrix.
+
+For each domain report:
+
+- Tables.
+- Key relationships.
+- Tenant scoping.
+- Unique constraints.
+- CHECK constraints.
+- FK behavior.
+- indexes.
+- actor/history model.
+- RLS.
+- migrations.
+- DB tests.
+- current gaps.
+
+Also report:
+
+- actual migration count.
+- latest migration.
+- migration warnings.
+- drift.
+- fresh migration status if testable.
+
+---
+
+# 115. SECURITY AUDIT — REQUIRED OUTPUT
+
+Give explicit PASS/PARTIAL/FAIL for:
+
+- Authentication.
+- Identity mapping.
+- Session.
+- Token storage.
+- Refresh replay.
+- CSRF.
+- CORS.
+- CSP.
+- Rate limiting.
+- Input validation.
+- SQL injection.
+- XSS.
+- IDOR.
+- Mass assignment.
+- Open redirects.
+- Tenant isolation.
+- Resource authorization.
+- RLS.
+- Storage authorization.
+- Secret leakage.
+- Logging privacy.
+- Platform Admin separation.
+- User A→B.
+- Tenant A→B.
+- Persona downgrade.
+
+Do not write generic claims.
+
+Point to actual evidence/files/tests.
+
+---
+
+# 116. FRONTEND QUALITY AUDIT
+
+Score or classify:
+
+- Information architecture.
+- Navigation.
+- UI consistency.
+- Responsive.
+- Mobile usability.
+- Tablet usability.
+- Accessibility.
+- English.
+- Arabic.
+- RTL.
+- Loading states.
+- Empty states.
+- Error states.
+- Forms.
+- Tables.
+- Dialogs.
+- Performance.
+- Bundle splitting.
+- Cache safety.
+
+Do not redesign yet.
+
+List concrete improvements.
+
+---
+
+# 117. BACKEND QUALITY AUDIT
+
+Assess:
+
+- Module boundaries.
+- Route/service/repository separation.
+- Domain ownership.
+- Shared schema reuse.
+- Error model.
+- transactions.
+- concurrency.
+- query efficiency.
+- logging.
+- health.
+- shutdown.
+- config validation.
+- testability.
+- source file complexity.
+
+---
+
+# 118. DATABASE QUALITY AUDIT
+
+Assess:
+
+- normalization.
+- tenant integrity.
+- composite FKs.
+- indexes.
+- RLS.
+- migrations.
+- historical integrity.
+- lifecycle constraints.
+- delete semantics.
+- concurrency.
+- restore readiness.
+
+Do not suggest arbitrary schema rewrites when current schema is safe.
+
+---
+
+# 119. PRODUCTION / DEVOPS AUDIT
+
+Audit:
+
+- development env.
+- test env.
+- production env.
+- `.env.example`.
+- secrets.
+- DB production provider.
+- Storage provider.
+- Auth provider.
+- Realtime.
+- Push.
+- Web host config.
+- API host config.
+- DNS readiness.
+- TLS readiness.
+- CORS.
+- CSP.
+- cookies.
+- CSRF.
+- trust proxy.
+- health.
+- readiness.
+- graceful shutdown.
+- logging.
+- backup.
+- restore.
+- CI.
+- deployment pipeline.
+- rollback.
+
+Classify each:
+
+- VERIFIED.
+- REPOSITORY READY.
+- PARTIAL.
+- MISSING.
+- EXTERNAL ACTION REQUIRED.
+- NOT APPLICABLE.
+
+Do not confuse external deployment work with missing source implementation.
+
+---
+
+# 120. NATIVE AUDIT
+
+Audit repository-side iOS/Android readiness.
+
+Report:
+
+- Capacitor version/config.
+- iOS project.
+- Android project.
+- IDs.
+- versions.
+- production API config.
+- deep links.
+- file picker/share.
+- keyboard.
+- safe area.
+- lifecycle.
+- system back.
+- RTL.
+- accessibility.
+- permissions.
+- network security.
+- signing config.
+- icons/splash.
+
+Classify things requiring:
+
+- macOS/Xcode.
+- Android SDK.
+- signing credentials.
+- physical devices.
+- store console.
+
+Do not fake PASS.
+
+---
+
+# 121. TEST AUDIT
+
+Report ACTUAL CURRENT counts.
+
+Do not reuse 177 or old historical totals without rerunning.
+
+Give:
+
+- Shared tests.
+- DB tests.
+- API tests.
+- Web tests.
+- Security tests.
+- Native/static tests.
+- Release/config tests.
+
+For each:
+
+- passing.
+- failing.
+- skipped.
+- flaky.
+- reason.
+
+Identify important gaps in test coverage.
+
+---
+
+# 122. CODE QUALITY / MAINTAINABILITY AUDIT
+
+Find:
+
+- god files.
+- files with multiple unrelated responsibilities.
+- dead code.
+- duplicate code.
+- stale feature flags.
+- unused permissions.
+- orphan routes.
+- orphan schemas.
+- stale docs.
+- placeholder code.
+- TODO/FIXME/HACK.
+- duplicate clients.
+- duplicate types.
+- inconsistent naming.
+- unsafe any/casts.
+- excessive coupling.
+- cyclic dependencies.
+
+Separate:
+
+MUST FIX
+
+from:
+
+NICE TO IMPROVE.
+
+---
+
+# 123. PERFORMANCE AUDIT
+
+Inspect evidence before recommending optimization.
+
+Review:
+
+- production bundle size.
+- lazy chunks.
+- repeated fetches.
+- N+1 queries.
+- slow report paths.
+- export memory usage.
+- file memory usage.
+- DB pool.
+- query indexes.
+- unnecessary polling.
+- listener leaks.
+
+If no performance benchmark exists:
+
+do not fabricate metrics.
+
+Recommend measurements where useful.
+
+---
+
+# 124. PRODUCT GAP ANALYSIS
+
+After inspecting everything, produce a MASTER GAP MATRIX.
+
+Columns:
+
+- ID.
+- Area.
+- Requirement.
+- Expected behavior.
+- Current evidence.
+- Current behavior.
+- Status.
+- Severity.
+- User impact.
+- Security/data impact.
+- Recommended action.
+- Files likely affected.
+- DB migration needed? YES/NO.
+- New dependency needed? YES/NO.
+- Tests required.
+- Complexity: XS/S/M/L/XL.
+- Priority.
+
+---
+
+# 125. IMPROVEMENT CLASSIFICATION
+
+Every proposed change must belong to exactly one category:
+
+## P0 — CRITICAL
+
+Examples:
+
+- Security vulnerability.
+- Cross-tenant leak.
+- Auth bypass.
+- Data corruption.
+- Broken RLS.
+- Client secret exposure.
+- Broken migration.
+- Answer-key leak.
+- Private-file exposure.
+
+## P1 — REQUIRED PRODUCT GAP
+
+Required feature/spec is missing or incomplete.
+
+## P2 — QUALITY / UX IMPROVEMENT
+
+Existing feature works but needs meaningful:
+
+- UX.
+- accessibility.
+- performance.
+- maintainability.
+- test improvement.
+
+## P3 — OPTIONAL ENHANCEMENT
+
+Not required by current product spec.
+
+Do not mix optional ideas with missing requirements.
+
+---
+
+# 126. IMPLEMENTATION PLAN AFTER AUDIT
+
+After the Gap Matrix, propose a phased remediation plan.
+
+DO NOT IMPLEMENT IT.
+
+Plan should minimize risk.
+
+Prefer this ordering:
+
+### AUDIT REMEDIATION PHASE A — P0 SECURITY / DATA INTEGRITY
+
+Only actual P0 findings.
+
+### PHASE B — MISSING CORE FUNCTIONALITY
+
+P1 product gaps.
+
+### PHASE C — FRONTEND / UX / ACCESSIBILITY
+
+Important P2 improvements.
+
+### PHASE D — BACKEND / DATABASE QUALITY
+
+Maintainability/performance corrections.
+
+### PHASE E — PRODUCTION / RELEASE
+
+Provider/config/deployment gaps.
+
+### PHASE F — NATIVE / DEVICE / STORE EXTERNAL GATES
+
+External release work.
+
+### PHASE G — OPTIONAL ENHANCEMENTS
+
+P3 only.
+
+Do not create phases with no work.
+
+---
+
+# 127. EACH PLAN ITEM MUST INCLUDE
+
+For every planned item:
+
+- Exact problem.
+- Why it matters.
+- Current evidence.
+- Target behavior.
+- Backend changes.
+- Frontend changes.
+- Database changes.
+- Migration required.
+- Shared-schema changes.
+- Security implications.
+- Test additions.
+- Regression suites.
+- Dependency changes.
+- Risk level.
+- Complexity.
+- Prerequisites.
+- Acceptance criteria.
+
+---
+
+# 128. DO NOT IMPLEMENT DURING THIS REQUEST
+
+This is extremely important.
+
+During THIS request:
+
+- inspect.
+- read.
+- search.
+- run safe read-only checks/tests if useful.
+- create the audit in your response.
+
+Do NOT:
+
+- edit production code.
+- create migration.
+- change schema.
+- change permissions.
+- install packages.
+- modify UI.
+- refactor.
+- fix findings.
+- commit.
+- push.
+
+I want to review the plan BEFORE implementation.
+
+---
+
+# 129. GIT RESTRICTIONS
+
+DO NOT run:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- destructive checkout/restore.
+
+Read-only commands are allowed:
+
+- status.
+- diff.
+- log.
+- rev-parse.
+- branch inspection.
+
+---
+
+# 130. NO GIANT GENERATED REPORT FILE
+
+Do not create a 1,000-line repository report just to answer.
+
+Return the audit in the Replit response.
+
+You may inspect existing plan/closure documents as evidence.
+
+Do not let stale documents override current source.
+
+---
+
+# 131. REQUIRED FINAL RESPONSE STRUCTURE
+
+Your final response must have these sections:
+
+## 1. EXECUTIVE RESULT
+
+Include:
+
+- Overall application state.
+- Estimated percentage of target specification actually complete ONLY if you can derive it from the requirement matrix.
+- Do not invent percentage.
+- Number COMPLETE.
+- Number PARTIAL.
+- Number MISSING.
+- Number CONFLICT.
+- P0 count.
+- P1 count.
+- P2 count.
+- P3 count.
+
+## 2. CURRENT REPOSITORY BASELINE
+
+- Branch.
+- HEAD.
+- Dirty.
+- ahead/behind origin.
+- versions.
+- migrations.
+- dependencies.
+- current test counts.
+
+## 3. PRODUCT FUNCTION MATRIX
+
+List every product domain from this prompt.
+
+For each:
+
+- COMPLETE / PARTIAL / MISSING / etc.
+- evidence.
+- key gaps.
+
+## 4. FRONTEND AUDIT
+
+Include every route/page/surface.
+
+## 5. BACKEND AUDIT
+
+Include every API module/domain.
+
+## 6. DATABASE AUDIT
+
+Include schema/RLS/migrations.
+
+## 7. SECURITY AUDIT
+
+Include all high-risk boundaries.
+
+## 8. UX / RESPONSIVE / RTL / ACCESSIBILITY AUDIT
+
+## 9. NATIVE AUDIT
+
+## 10. PRODUCTION / DEVOPS AUDIT
+
+## 11. TEST COVERAGE AUDIT
+
+## 12. PERFORMANCE / MAINTAINABILITY AUDIT
+
+## 13. MASTER GAP MATRIX
+
+Full prioritized gaps.
+
+## 14. IMPROVEMENT OPPORTUNITIES
+
+Only actual evidence-based improvements.
+
+## 15. IMPLEMENTATION PLAN
+
+P0 → P1 → P2 → P3.
+
+## 16. PROPOSED PHASE COUNT
+
+Tell me exactly how many implementation phases you recommend AFTER this audit.
+
+For each phase:
+
+- title.
+- objective.
+- items.
+- dependencies.
+- estimated complexity.
+- final gate.
+
+## 17. THINGS THAT ARE ALREADY CORRECT AND SHOULD NOT BE TOUCHED
+
+This section is mandatory.
+
+Prevent unnecessary rewrites.
+
+## 18. THINGS YOU RECOMMEND REMOVING
+
+Only if evidence proves:
+
+- dead.
+- insecure.
+- duplicate.
+- obsolete.
+- unused.
+
+## 19. EXTERNAL / MANUAL ITEMS
+
+Separate:
+
+- code work.
+- production provisioning.
+- Git/CI.
+- DNS/TLS.
+- iOS/macOS.
+- Android SDK.
+- signing.
+- physical devices.
+- App Store.
+- Google Play.
+
+## 20. FINAL VERDICT
+
+End EXACTLY with:
+
+MASTER APPLICATION AUDIT: COMPLETE
+
+IMPLEMENTATION STATUS:
+<COMPLETE / PARTIAL / MAJOR GAPS>
+
+CRITICAL P0 ITEMS:
+<number>
+
+REQUIRED P1 ITEMS:
+<number>
+
+QUALITY P2 ITEMS:
+<number>
+
+OPTIONAL P3 ITEMS:
+<number>
+
+RECOMMENDED IMPLEMENTATION PHASES:
+<number>
+
+READY FOR MASTER AUDIT PLAN REVIEW
+
+DO NOT BEGIN IMPLEMENTATION AUTOMATICALLY.
+
+---
+
+# 132. FINAL AUDIT PRINCIPLE
+
+Do not try to prove that the project is good.
+
+Do not try to prove that the project is bad.
+
+Your job is to establish the truth of the current repository.
+
+For every requirement ask:
+
+1. Does it exist?
+2. Does it work?
+3. Is it secure?
+4. Is it correctly authorized?
+5. Is it tenant-safe?
+6. Is it tested?
+7. Is it responsive?
+8. Is it bilingual/RTL where required?
+9. Is it maintainable?
+10. Is it production-ready?
+11. Does it need improvement?
+12. Is the proposed improvement actually required or only optional?
+
+Do a full repository-wide audit now.
+
+Do not implement.
+
+Return the complete audit + prioritized implementation plan and stop.

@@ -1,0 +1,1786 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 8 OF 14
+# ACADEMIC CALENDAR + ANNOUNCEMENTS + MESSAGES + ACADEMIC MAIL + PEOPLE DIRECTORY + HELP & SUPPORT
+
+You are now receiving the approved visual references for:
+
+**Frontend Redesign — Batch 8/14**
+
+This batch continues directly from:
+
+- the approved Campus visual identity,
+- Batch 1 application foundation,
+- Batch 2 academic operations,
+- Batch 3 institutional/admin experience,
+- Batch 4 calendar/communication/discovery concepts,
+- Batch 5 student academic journey,
+- Batch 6 deeper academic activity and analysis,
+- Batch 7 digital-learning experience.
+
+Batch 8 focuses on:
+
+**Academic Communication + Institutional Coordination + People Discovery + Support**
+
+This batch should make Campus feel more connected and institutionally complete while remaining calm, professional, and academically focused.
+
+This prompt is intentionally DESCRIPTIVE.
+
+It defines:
+
+- visual direction,
+- UX goals,
+- information hierarchy,
+- responsive behavior,
+- product relationships,
+- and expected quality.
+
+It intentionally does NOT prescribe:
+
+- exact source files,
+- exact React components,
+- exact routes,
+- exact API implementation,
+- exact database architecture,
+- exact CSS strategy,
+- or exact engineering steps.
+
+Inspect the actual current repository and determine the best implementation strategy yourself.
+
+Use:
+
+**the supplied images for visual direction**
++
+**the repository for functional truth**
++
+**your own senior product/frontend judgment for the final implementation.**
+
+---
+
+# 1. BATCH 8 SCOPE
+
+The supplied references cover six areas:
+
+1. Academic Calendar
+2. Announcements
+3. Messages
+4. Academic Mail
+5. People Directory
+6. Help & Support
+
+For each area there is:
+
+- Desktop reference
+- Mobile reference
+
+There are approximately:
+
+**12 primary visual references**
+
+plus:
+
+**1 Batch 8 overview board**
+
+Use the overview board for overall art direction.
+
+Use the separate images for detailed design guidance.
+
+---
+
+# 2. IMPORTANT FUNCTIONAL WARNING
+
+Not every Batch 8 concept should be assumed to exist in the current product.
+
+Known areas likely to already exist strongly include:
+
+- Calendar
+- Announcements
+- Notifications
+- Support
+- Users / memberships
+
+Areas that may or may not exist as dedicated product domains include:
+
+- Direct Messages
+- Academic Mail
+- People Directory as a dedicated searchable module
+
+Before implementation, inspect the repository and classify each concept as:
+
+A. Existing and source-backed  
+B. Existing but visually incomplete  
+C. Backend/domain exists but frontend is weak  
+D. Can safely map to existing functionality  
+E. Not source-backed
+
+For A–D:
+
+implement/refine appropriately.
+
+For E:
+
+DO NOT create a fake product feature merely to match the image.
+
+Report it clearly.
+
+---
+
+# 3. GLOBAL VISUAL LANGUAGE
+
+Batch 8 must remain unmistakably part of Campus Education Platform.
+
+Continue using:
+
+- deep academic emerald,
+- supporting teal/aqua,
+- selective academic gold,
+- light cool jade/blue-white canvas,
+- sophisticated glass materials,
+- thin luminous borders,
+- soft shadows,
+- restrained gradients,
+- premium rounded geometry,
+- modern Arabic typography,
+- clean English typography,
+- iOS-inspired visual refinement.
+
+The interface should feel:
+
+- academic,
+- connected,
+- trustworthy,
+- calm,
+- premium,
+- organized,
+- institutional.
+
+---
+
+# 4. COMMUNICATION CHARACTER
+
+Communication surfaces in Campus should NOT feel like social media.
+
+The desired character is:
+
+**Institutional + Academic + Clear + Respectful + Efficient**
+
+Avoid:
+
+- social-feed aesthetics,
+- excessive profile emphasis,
+- chat-app gimmicks,
+- reaction-heavy interfaces,
+- entertainment styling.
+
+Campus communication should feel appropriate for:
+
+- students,
+- teachers,
+- academic staff,
+- administrators,
+- institutional operations.
+
+---
+
+# 5. PRIMARY COLOR DIRECTION
+
+Continue the approved Campus palette.
+
+Approximate visual family:
+
+Deep Emerald:
+`#0B4D42`
+
+Primary Emerald:
+`#0E7A6A`
+
+Supporting Teal:
+existing approved Campus secondary family
+
+Academic Gold:
+approximately `#D4A76A`
+
+Light Surfaces:
+cool white / pale jade / blue-white
+
+Semantic colors:
+
+Success:
+green
+
+Warning:
+amber
+
+Danger:
+coral/red
+
+Information:
+blue
+
+---
+
+# 6. APP SHELL CONTINUITY
+
+All desktop Batch 8 screens should remain inside the shared application shell.
+
+Preserve:
+
+- Campus/institution identity,
+- role-aware navigation,
+- emerald sidebar,
+- user/account context,
+- notifications,
+- top utility region,
+- content canvas.
+
+Do not create separate application shells for communication modules.
+
+Mobile continues using:
+
+- compact native-feeling header,
+- bottom navigation,
+- safe areas,
+- More menu,
+- touch-friendly controls.
+
+---
+
+# 7. ACADEMIC CALENDAR — DESKTOP
+
+The Academic Calendar reference presents a clean institutional calendar experience.
+
+The visual composition includes:
+
+- page title,
+- short description,
+- Add Event action where authorized,
+- month navigation,
+- monthly calendar,
+- current/selected day,
+- event indicators,
+- Today’s Events or Upcoming Events panel.
+
+The interface should answer:
+
+- What is happening today?
+- What is coming next?
+- What important academic dates exist?
+- Which dates require attention?
+
+---
+
+# 8. CALENDAR VISUAL STYLE
+
+The calendar should feel:
+
+- light,
+- organized,
+- premium,
+- easy to scan.
+
+Use:
+
+- subtle grid separation,
+- clear month/day hierarchy,
+- restrained event colors,
+- selected date emphasis,
+- current-day emphasis,
+- soft glass surfaces.
+
+Avoid:
+
+- thick spreadsheet-like gridlines,
+- excessive badges,
+- visually noisy multi-color event blocks.
+
+---
+
+# 9. CALENDAR EVENT TYPES
+
+The visual reference contains examples such as:
+
+- Lecture
+- Assignment Deadline
+- Exam
+- Academic Event
+
+Use only actual source-backed event types.
+
+Do not invent a new calendar taxonomy to match the screenshot.
+
+---
+
+# 10. CALENDAR DATA OWNERSHIP
+
+The application may already have multiple date-owning domains:
+
+- Calendar events
+- Timetable sessions
+- Assignments
+- Assessments
+- Holidays
+
+Do not duplicate them.
+
+If a unified calendar read model exists:
+
+use it appropriately.
+
+If it does not:
+
+do not build an ad-hoc frontend merge that changes domain semantics.
+
+---
+
+# 11. CALENDAR — MOBILE
+
+The mobile reference emphasizes:
+
+- month title,
+- compact month grid,
+- selected day,
+- today/upcoming events,
+- simple navigation.
+
+This should feel native and focused.
+
+Do not shrink the desktop calendar mechanically.
+
+---
+
+# 12. ANNOUNCEMENTS — DESKTOP
+
+The Announcements reference presents institutional broadcast communication.
+
+The visual hierarchy includes:
+
+- page title,
+- short description,
+- category/status filters,
+- announcement list,
+- title,
+- audience/context,
+- publication date,
+- status or type,
+- subtle icon.
+
+Announcements should feel official and trustworthy.
+
+---
+
+# 13. ANNOUNCEMENT TYPES / FILTERS
+
+The visual reference may suggest categories such as:
+
+- All
+- Administrative
+- Academic
+- General
+
+Use only actual source-backed categorization.
+
+If the product uses different targeting/status semantics:
+
+adapt the design.
+
+Do not invent fields.
+
+---
+
+# 14. ANNOUNCEMENT PRIORITY
+
+Important announcements can use:
+
+- subtle academic gold,
+- information green,
+- refined alert styling.
+
+Do not use aggressive warning styling unless the announcement is genuinely urgent.
+
+---
+
+# 15. ANNOUNCEMENT TARGETING
+
+If announcements have audience targeting:
+
+preserve actual rules.
+
+Possible target concepts may include:
+
+- institution,
+- academic level,
+- cohort,
+- offering,
+- selected audience.
+
+Do not broaden visibility for visual convenience.
+
+---
+
+# 16. ANNOUNCEMENTS — MOBILE
+
+The mobile reference uses a clean stacked list.
+
+Each announcement should clearly show:
+
+- title,
+- category/context,
+- date,
+- small visual type indicator.
+
+Use the existing announcement detail flow.
+
+Do not place excessive text on the list screen.
+
+---
+
+# 17. MESSAGES — CORE CONCEPT
+
+The Messages reference represents direct institutional messaging.
+
+Conceptually it includes:
+
+- conversation list,
+- unread state,
+- contact identity,
+- message preview,
+- active conversation,
+- message composer.
+
+This is a real product domain only if the repository actually contains messaging functionality.
+
+---
+
+# 18. DO NOT INVENT DIRECT MESSAGING
+
+Do NOT create:
+
+- conversation tables,
+- message backend,
+- WebSocket chat,
+- read receipts,
+- typing indicators,
+- attachment system,
+- group chat
+
+solely because the reference contains Messages.
+
+Inspect the repository first.
+
+---
+
+# 19. IF DIRECT MESSAGING EXISTS
+
+If real messaging exists:
+
+the desktop visual direction should use a professional split layout.
+
+Possible structure:
+
+Left/side:
+- conversations,
+- search,
+- unread indication,
+- recent preview.
+
+Main:
+- active conversation,
+- message history,
+- composer,
+- supported actions.
+
+The interface should feel calm and professional.
+
+---
+
+# 20. MESSAGE BUBBLES
+
+Use restrained message styling.
+
+Own messages:
+subtle emerald-tinted bubble.
+
+Other messages:
+neutral glass surface.
+
+Timestamps:
+muted.
+
+Avoid loud colors.
+
+---
+
+# 21. MESSAGE COMPOSER
+
+Only expose real supported controls.
+
+Possible real controls:
+
+- text,
+- send,
+- attachment if supported.
+
+Do not include decorative icons for:
+
+- voice,
+- video,
+- emoji,
+- GIF,
+- reactions
+
+unless these actually exist.
+
+---
+
+# 22. MESSAGE PRIVACY
+
+If messaging exists:
+
+conversation membership is server-authorized.
+
+Conversation ID is not authorization.
+
+No cross-tenant conversation access.
+
+No hidden peer messages.
+
+---
+
+# 23. MESSAGES — MOBILE
+
+If source-backed:
+
+mobile should behave like a focused native messenger.
+
+Use:
+
+- conversation list,
+- identity,
+- preview,
+- unread indicator,
+- dedicated conversation screen.
+
+Do not use desktop split layout on phone.
+
+---
+
+# 24. IF MESSAGING DOES NOT EXIST
+
+Do not create a fake page.
+
+Report:
+
+`Direct Messaging is not currently source-backed.`
+
+Existing:
+
+- Announcements
+- Notifications
+- Support
+
+should remain distinct.
+
+Do not pretend these constitute direct chat.
+
+---
+
+# 25. ACADEMIC MAIL — CORE CONCEPT
+
+The Academic Mail reference represents a formal institutional inbox.
+
+It visually includes concepts such as:
+
+- Inbox
+- Sent
+- Drafts
+- Archive
+- Trash
+- Compose
+- Email list
+- Sender
+- Subject
+- Date
+- Search
+
+This may or may not exist.
+
+Inspect the product carefully.
+
+---
+
+# 26. ACADEMIC MAIL VS MESSAGES
+
+Do not conflate:
+
+Messages:
+internal conversation.
+
+Academic Mail:
+formal mailbox/email-like system.
+
+They are distinct products.
+
+If neither exists, do not create either.
+
+---
+
+# 27. DO NOT INVENT EMAIL INFRASTRUCTURE
+
+Do NOT create:
+
+- IMAP-like mailbox,
+- SMTP client,
+- email account system,
+- external email synchronization,
+- message drafts,
+- mailbox storage
+
+during frontend redesign.
+
+---
+
+# 28. IF ACADEMIC MAIL EXISTS
+
+If a real internal mail domain exists:
+
+use the reference visual style.
+
+Desktop may include:
+
+- mailbox navigation,
+- message list,
+- search,
+- compose action.
+
+Keep the interface formal and clean.
+
+---
+
+# 29. EMAIL LIST VISUAL STYLE
+
+Use a compact inbox list.
+
+Primary:
+
+- sender,
+- subject.
+
+Secondary:
+
+- preview,
+- date/time.
+
+Unread:
+stronger weight / subtle tint.
+
+Read:
+calmer surface.
+
+---
+
+# 30. ACADEMIC MAIL — MOBILE
+
+If real:
+
+use a native mailbox pattern.
+
+Keep:
+
+- Inbox
+- Sent
+- Drafts
+- Archive
+- Compose
+
+only if those states genuinely exist.
+
+---
+
+# 31. IF ACADEMIC MAIL DOES NOT EXIST
+
+Do not build a fake mail client.
+
+Report:
+
+`Academic Mail is not currently source-backed.`
+
+If the system only has Notifications or Announcements:
+
+do not relabel them as Mail.
+
+---
+
+# 32. PEOPLE DIRECTORY — CORE CONCEPT
+
+The People Directory reference represents institution member discovery.
+
+It visually includes:
+
+- search,
+- filters,
+- student/staff categories,
+- identity cards,
+- role/department/context,
+- communication shortcuts.
+
+This may be safely related to existing:
+
+- users,
+- institution memberships,
+- roles,
+- teaching assignments.
+
+But privacy must be considered carefully.
+
+---
+
+# 33. DIRECTORY FUNCTIONAL MAPPING
+
+Determine whether the current product already allows authorized users to browse/search institution members.
+
+Possible real sources:
+
+- tenant user management,
+- memberships,
+- teacher assignments,
+- student enrollment.
+
+Do not assume every authenticated user can browse everyone.
+
+---
+
+# 34. DIRECTORY ACCESS
+
+A People Directory must have explicit audience rules.
+
+Potentially:
+
+- students may see limited teacher/staff contact information,
+- teachers may see appropriate members,
+- admins may have broader member management access.
+
+Use actual policy.
+
+Do not expose private administrative user information to students.
+
+---
+
+# 35. DIRECTORY PROFILE CARDS
+
+If source-backed, cards may show:
+
+- avatar/initials,
+- full name,
+- role/context,
+- department/subject if real.
+
+Do not display:
+
+- phone,
+- private email,
+- home address,
+- other PII
+
+unless the actual domain explicitly allows it.
+
+---
+
+# 36. DIRECTORY COMMUNICATION ACTIONS
+
+The reference includes phone/email-style action icons.
+
+Only display actions that are truly supported and authorized.
+
+Do not show:
+
+- call button,
+- email button,
+- message button
+
+if those destinations do not exist.
+
+---
+
+# 37. DIRECTORY SEARCH
+
+If directory search exists:
+
+use a clean prominent search field.
+
+Search should be:
+
+- bounded,
+- authorized,
+- tenant-scoped.
+
+Do not load the entire institution user base client-side if a backend search API is needed.
+
+---
+
+# 38. DIRECTORY FILTERS
+
+The concept suggests:
+
+- All
+- Students
+- Faculty/Teachers
+- Staff
+
+Use actual membership/role concepts.
+
+Do not expose platform-level roles unnecessarily.
+
+---
+
+# 39. PEOPLE DIRECTORY — MOBILE
+
+The mobile reference uses:
+
+- search,
+- category filters,
+- compact identity rows,
+- optional safe contact actions.
+
+This is an appropriate native direction if the feature is source-backed.
+
+---
+
+# 40. HELP & SUPPORT — DESKTOP
+
+The Help & Support reference presents a polished support hub.
+
+It visually contains:
+
+- Support title,
+- major help actions,
+- User Guide,
+- FAQ,
+- Create Support Ticket,
+- request tracking,
+- help articles/resources.
+
+This overlaps with previous Support work.
+
+Do not build a second Support system.
+
+---
+
+# 41. EXISTING SUPPORT DOMAIN
+
+The existing Support domain may already contain:
+
+- cases,
+- case creation,
+- case list,
+- replies,
+- attachments,
+- staff actions,
+- internal notes.
+
+Preserve these workflows.
+
+Batch 8 should refine the user-facing support entry point rather than replace the domain.
+
+---
+
+# 42. SUPPORT ACTION CARDS
+
+High-level cards may represent real actions such as:
+
+- Create Support Case
+- View My Cases
+- User Guide
+- FAQ / Help
+
+Only show source-backed actions.
+
+---
+
+# 43. USER GUIDE / FAQ
+
+If real help resources exist:
+
+present them elegantly.
+
+If no knowledge-base/article system exists:
+
+do not invent a CMS.
+
+A static source-backed help guide may still be valid if already present.
+
+---
+
+# 44. SUPPORT ARTICLES
+
+Only display actual help articles/resources.
+
+Do not hardcode fake article titles from mockups.
+
+---
+
+# 45. SUPPORT — MOBILE
+
+The mobile reference uses large touch-friendly help actions.
+
+This is a strong direction.
+
+The user should quickly reach:
+
+- Support Ticket
+- Request Tracking
+- FAQ
+- User Guide
+
+only where these real destinations exist.
+
+---
+
+# 46. BATCH 8 RELATION TO PREVIOUS BATCHES
+
+Batch 8 intentionally overlaps with some earlier visual concepts.
+
+Do not create duplicates.
+
+Calendar:
+Batch 4 already introduced Calendar.
+
+Announcements:
+Batch 3 contained communication concepts.
+
+Messages:
+Batch 4 conceptually showed Messages.
+
+Support:
+Batch 3 and Batch 7 touched Support/Knowledge.
+
+Reuse and refine existing implementations.
+
+Do not build parallel pages.
+
+---
+
+# 47. CALENDAR REFINEMENT, NOT DUPLICATION
+
+If Calendar was already redesigned in Batch 4:
+
+use Batch 8 references to improve:
+
+- event hierarchy,
+- academic context,
+- mobile layout,
+- upcoming events.
+
+Do not replace the architecture.
+
+---
+
+# 48. ANNOUNCEMENTS REFINEMENT
+
+If Announcements were redesigned in Batch 3:
+
+use this reference as a refinement layer.
+
+Focus on:
+
+- better list density,
+- categories,
+- official tone,
+- mobile readability.
+
+---
+
+# 49. SUPPORT REFINEMENT
+
+If Support entry screens already exist:
+
+preserve all functionality.
+
+Improve:
+
+- discoverability,
+- visual grouping,
+- mobile UX,
+- help resources.
+
+---
+
+# 50. COMMUNICATION SYSTEM CONSISTENCY
+
+Campus may have several communication surfaces:
+
+- Notifications
+- Announcements
+- Support
+- potentially Messages
+- potentially Mail
+
+Each must have a distinct purpose.
+
+Do not merge them into one confusing generic “Communication” feature unless the actual architecture does so.
+
+---
+
+# 51. NOTIFICATIONS
+
+Notifications are system/user alerts.
+
+Do not turn them into messages.
+
+---
+
+# 52. ANNOUNCEMENTS
+
+Announcements are institution-authorized broadcast content.
+
+Do not turn them into threaded chat.
+
+---
+
+# 53. SUPPORT
+
+Support is help/case workflow.
+
+Do not expose support cases as public discussions.
+
+---
+
+# 54. MESSAGES
+
+Messages, if real, are direct institutional conversations.
+
+---
+
+# 55. MAIL
+
+Mail, if real, is a formal inbox/outbox experience.
+
+Keep semantic distinctions clear.
+
+---
+
+# 56. VISUAL CONSISTENCY
+
+Even though domains differ, repeated patterns should remain consistent.
+
+Examples:
+
+- search fields,
+- segmented controls,
+- list rows,
+- avatars,
+- unread indicators,
+- status badges,
+- page headers,
+- action buttons,
+- empty states.
+
+Do not create six visual languages.
+
+---
+
+# 57. AVATAR STYLE
+
+Use the established Campus avatar system.
+
+If no photo:
+
+use initials/fallback.
+
+Do not ship fake generated portraits as user data.
+
+---
+
+# 58. UNREAD STATES
+
+For Messages/Mail/Announcements where relevant:
+
+use:
+
+- slightly stronger background,
+- bolder title,
+- small indicator.
+
+Do not use bright notification-red across entire rows.
+
+---
+
+# 59. SEARCH FIELD STYLE
+
+Where real search exists, use one consistent search component.
+
+Characteristics:
+
+- rounded glass surface,
+- subtle border,
+- search icon,
+- calm placeholder,
+- clear focus state,
+- correct RTL/LTR placement.
+
+---
+
+# 60. FILTERS
+
+Reuse established segmented controls.
+
+Desktop:
+horizontal pills/segments.
+
+Mobile:
+compact tabs or horizontally scrollable segments where appropriate.
+
+---
+
+# 61. PRIMARY ACTIONS
+
+Examples:
+
+Add Event
+Create Announcement
+New Message
+Compose Mail
+Create Ticket
+
+Only show if real and authorized.
+
+Use the Campus emerald primary button.
+
+---
+
+# 62. SECONDARY ACTIONS
+
+Use soft glass/outline styling.
+
+Avoid creating too many high-priority buttons.
+
+---
+
+# 63. GOLD ACCENTS
+
+Gold can be used for:
+
+- important announcements,
+- calendar importance,
+- official communication,
+- support/help highlight.
+
+Keep it limited.
+
+---
+
+# 64. DATA DENSITY
+
+Calendar:
+moderate.
+
+Announcements:
+compact list.
+
+Messages:
+high conversational scanability.
+
+Mail:
+dense inbox.
+
+Directory:
+medium identity list.
+
+Support:
+open/help-oriented.
+
+Use context-appropriate density.
+
+---
+
+# 65. MOBILE PHILOSOPHY
+
+Mobile screens should feel native.
+
+Avoid trying to reproduce:
+
+- desktop inbox columns,
+- wide directory cards,
+- large calendar panels.
+
+Use focused screens and natural navigation.
+
+---
+
+# 66. TABLET EXPERIENCE
+
+Tablet is important for institutional workflows.
+
+Possible tablet behavior:
+
+Calendar:
+grid + upcoming events.
+
+Announcements:
+2-column where useful.
+
+Messages:
+conversation list + active chat.
+
+Mail:
+mailbox + message list.
+
+Directory:
+2-column identity grid.
+
+Support:
+cards + case list.
+
+Only where functionality exists.
+
+---
+
+# 67. ARABIC RTL
+
+Explicitly verify RTL for:
+
+Calendar:
+month arrows and weekday order.
+
+Announcements:
+metadata/date placement.
+
+Messages:
+bubble alignment and composer.
+
+Mail:
+folder navigation and sender/date.
+
+Directory:
+identity cards and contact actions.
+
+Support:
+card layout and article rows.
+
+Arabic should feel native.
+
+---
+
+# 68. ENGLISH LTR
+
+All layouts must also work cleanly in English.
+
+Do not hardcode right-side assumptions.
+
+---
+
+# 69. MIXED TEXT
+
+Communication interfaces frequently contain:
+
+- English names,
+- Arabic names,
+- email addresses,
+- URLs,
+- subject/course names.
+
+Use correct bidi isolation.
+
+---
+
+# 70. DATE / TIME
+
+Communication requires accurate timestamps.
+
+Use:
+
+- institution timezone,
+- locale-aware formatting,
+- relative time only where existing architecture supports it.
+
+Do not copy timestamps from images.
+
+---
+
+# 71. PRIVACY — MESSAGES
+
+If messaging exists:
+
+only authorized conversation participants see content.
+
+---
+
+# 72. PRIVACY — MAIL
+
+If mail exists:
+
+mailboxes are private.
+
+No cross-user mailbox access.
+
+---
+
+# 73. PRIVACY — DIRECTORY
+
+Directory data must be limited to allowed institutional information.
+
+Do not expose private profile data.
+
+---
+
+# 74. PRIVACY — SUPPORT
+
+Support case privacy remains strict.
+
+Requester data, staff notes, and attachments remain protected.
+
+---
+
+# 75. TENANT ISOLATION
+
+All communication and directory surfaces must remain tenant-scoped.
+
+Institution A must not see Institution B:
+
+- announcements,
+- users,
+- messages,
+- mail,
+- support data.
+
+---
+
+# 76. PLATFORM ADMIN BOUNDARY
+
+Platform Admin does not automatically gain tenant academic communication access.
+
+Do not weaken this rule.
+
+---
+
+# 77. NO FAKE MESSAGE DATA
+
+Do not hardcode mock conversations.
+
+---
+
+# 78. NO FAKE EMAIL DATA
+
+Do not hardcode inbox messages.
+
+---
+
+# 79. NO FAKE DIRECTORY PEOPLE
+
+Do not hardcode fake faculty/student members.
+
+---
+
+# 80. NO FAKE SUPPORT ARTICLES
+
+Do not invent content solely to fill the screen.
+
+---
+
+# 81. EMPTY STATES
+
+Design strong empty states.
+
+Calendar:
+No events.
+
+Announcements:
+No announcements.
+
+Messages:
+No conversations.
+
+Mail:
+Inbox empty.
+
+Directory:
+No matching people.
+
+Support:
+No cases / No resources.
+
+Use concise text.
+
+---
+
+# 82. LOADING STATES
+
+Use geometry-aware skeletons.
+
+Calendar:
+calendar/event skeleton.
+
+Announcements:
+announcement-row skeleton.
+
+Messages:
+conversation skeleton.
+
+Mail:
+inbox-row skeleton.
+
+Directory:
+identity-row/card skeleton.
+
+Support:
+help-card/case skeleton.
+
+---
+
+# 83. ERROR STATES
+
+Use established Campus error surfaces.
+
+Provide:
+
+- clear message,
+- safe retry,
+- restrained semantic red.
+
+No raw error objects.
+
+---
+
+# 84. OFFLINE / NETWORK STATES
+
+Communication features are network-sensitive.
+
+If network is unavailable:
+
+do not show false successful actions.
+
+Preserve existing error/retry semantics.
+
+Do not blindly replay message/send actions.
+
+---
+
+# 85. MESSAGING MUTATIONS
+
+If messaging exists:
+
+sending a message is a state-changing mutation.
+
+Do not blindly retry an uncertain send if it could duplicate the message.
+
+Use canonical server state.
+
+---
+
+# 86. MAIL MUTATIONS
+
+If mail exists:
+
+sending, deleting, archiving should use existing safe mutation patterns.
+
+Do not invent mail mutation behavior.
+
+---
+
+# 87. SUPPORT MUTATIONS
+
+Preserve existing Support mutation safety.
+
+Do not duplicate replies or tickets through retry behavior.
+
+---
+
+# 88. ACCESSIBILITY
+
+Maintain:
+
+- semantic navigation,
+- search labels,
+- dialog semantics,
+- accessible conversation list,
+- composer labels,
+- calendar controls,
+- support action labels,
+- keyboard focus,
+- contrast,
+- touch target size,
+- reduced motion.
+
+---
+
+# 89. MESSAGE ACCESSIBILITY
+
+If messaging exists:
+
+screen readers should distinguish:
+
+- sender,
+- content,
+- timestamp,
+- own/other message.
+
+Do not rely only on bubble position.
+
+---
+
+# 90. CALENDAR ACCESSIBILITY
+
+Calendar interaction should not be mouse-only.
+
+Use proper accessible controls.
+
+---
+
+# 91. DIRECTORY ACCESSIBILITY
+
+Identity actions should have clear accessible names.
+
+---
+
+# 92. PERFORMANCE
+
+Potential heavy Batch 8 surfaces include:
+
+- calendar,
+- message history,
+- large directory,
+- mail inbox.
+
+Avoid:
+
+- unbounded result loading,
+- excessive blur,
+- huge user lists,
+- rendering thousands of rows,
+- unnecessary polling.
+
+Use current bounded query patterns.
+
+---
+
+# 93. NO NEW CHAT DEPENDENCY
+
+Do not install a chat framework merely for the mockup.
+
+---
+
+# 94. NO NEW MAIL FRAMEWORK
+
+Do not install an email client framework.
+
+---
+
+# 95. NO NEW DIRECTORY ENGINE
+
+Reuse existing Users/Memberships capabilities where appropriate.
+
+---
+
+# 96. DESIGN SYSTEM REUSE
+
+By Batch 8, use existing Campus primitives heavily.
+
+Potential reuse:
+
+- AppShell
+- PageHeader
+- GlassPanel
+- SearchField
+- SegmentedControl
+- StatusBadge
+- ListRow
+- Avatar
+- EmptyState
+- Skeleton
+- Dialog/Sheet
+- PrimaryButton
+- MobileList
+
+Do not create duplicates.
+
+---
+
+# 97. REFERENCE ORDER
+
+Use the supplied images in this order.
+
+## DESKTOP
+
+1. Desktop Academic Calendar
+2. Desktop Announcements
+3. Desktop Messages
+4. Desktop Academic Mail
+5. Desktop People Directory
+6. Desktop Help & Support
+
+## MOBILE
+
+7. Mobile Academic Calendar
+8. Mobile Announcements
+9. Mobile Messages
+10. Mobile Academic Mail
+11. Mobile People Directory
+12. Mobile Help & Support
+
+The Batch 8 overview board may be used as an additional visual reference.
+
+---
+
+# 98. FEATURE MAPPING OUTPUT
+
+For Messages, Academic Mail, and People Directory in particular, explicitly determine source status.
+
+At completion report:
+
+FEATURE:
+<name>
+
+SOURCE STATUS:
+<EXISTING / PARTIAL / NOT SOURCE-BACKED>
+
+EXISTING RELATED DOMAIN:
+<actual>
+
+VISUAL DECISION:
+<redesigned / adapted / omitted>
+
+FUTURE PRODUCT WORK:
+<if any>
+
+---
+
+# 99. BATCH 8 SUCCESS STANDARD
+
+Batch 8 succeeds when:
+
+- Academic Calendar feels premium and usable,
+- Announcements feel official and clear,
+- Messages are implemented only if real,
+- Academic Mail is implemented only if real,
+- People Directory respects privacy and source capabilities,
+- Support remains coherent with the existing support domain,
+- mobile UX feels native,
+- tablet UX is intentional,
+- Arabic RTL is excellent,
+- English LTR is equally polished,
+- communication/privacy boundaries remain strong,
+- no fake data or dead controls exist.
+
+---
+
+# 100. EXPECTED PRODUCT FEEL AFTER BATCH 8
+
+After Batch 8, Campus should feel much more connected institutionally.
+
+The application should present a coherent communication ecosystem around:
+
+- Academic Events
+- Announcements
+- Notifications
+- Support
+- People
+
+and any real messaging/mail functionality the product genuinely contains.
+
+The product should feel like a mature institutional education platform rather than a collection of academic CRUD screens.
+
+---
+
+# 101. CREATIVE FREEDOM
+
+You are encouraged to improve the references.
+
+Possible improvements:
+
+- better calendar layout,
+- stronger announcement hierarchy,
+- more efficient conversation list,
+- clearer inbox design,
+- better directory privacy/filters,
+- improved support discovery,
+- better tablet behavior,
+- better mobile navigation.
+
+Do not reproduce generated-image imperfections.
+
+---
+
+# 102. REPOSITORY TRUTH > MOCKUP
+
+Examples:
+
+No direct messaging:
+→ do not invent it.
+
+No academic mail:
+→ do not create a mailbox.
+
+No directory access for students:
+→ do not expose users.
+
+No help articles:
+→ do not create fake articles.
+
+Existing Calendar already redesigned:
+→ refine rather than fork.
+
+Existing Support already strong:
+→ reuse it.
+
+---
+
+# 103. VISUAL DIRECTION REMAINS AUTHORITATIVE
+
+Where functionality exists:
+
+the supplied images remain the approved visual direction.
+
+Preserve:
+
+- premium emerald identity,
+- academic gold accents,
+- glass surfaces,
+- calm white/jade canvas,
+- refined mobile experience,
+- academic institutional character.
+
+---
+
+# FINAL INSTRUCTION
+
+Proceed with:
+
+**Frontend Redesign — Batch 8/14**
+
+using the supplied desktop and mobile visual references.
+
+Continue the exact Campus design language established throughout Batches 1–7.
+
+For Calendar, Announcements, and Support:
+
+reuse and refine the existing product rather than duplicating it.
+
+For Messages, Academic Mail, and People Directory:
+
+first determine whether the current repository genuinely supports them and what the real authorization/privacy rules are.
+
+Do not create unsupported backend domains.
+
+Do not create fake conversations.
+
+Do not create fake mail.
+
+Do not expose private user information.
+
+Do not introduce dead controls.
+
+At completion provide a concise summary containing:
+
+- which Batch 8 areas were source-backed,
+- which existing screens were redesigned/refined,
+- how Calendar work relates to previous batches,
+- how Announcements were refined,
+- whether direct Messaging is genuinely supported,
+- whether Academic Mail is genuinely supported,
+- whether a People Directory is supported and for which audiences,
+- how Support maps to the existing Support domain,
+- which concepts were adapted or omitted,
+- mobile/tablet improvements,
+- important differences from the references,
+- future product capabilities discovered,
+- and whether Batch 8 is ready for review.
+
+Do not automatically begin Batch 9.

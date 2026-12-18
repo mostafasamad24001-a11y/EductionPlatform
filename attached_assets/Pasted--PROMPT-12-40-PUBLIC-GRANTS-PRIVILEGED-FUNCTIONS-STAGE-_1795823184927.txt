@@ -1,0 +1,1324 @@
+# PROMPT 12/40 — PUBLIC GRANTS & PRIVILEGED FUNCTIONS
+
+## STAGE 03/10 — DATABASE ROLES & LEAST PRIVILEGE
+
+You are continuing the approved 40-prompt, 10-stage Database Completion Master Plan for the existing Education Platform.
+
+This is a controlled continuation of the existing database security implementation, not a new project, a database redesign, or a general application refactoring exercise.
+
+Execute Prompt 12 only.
+
+---
+
+## 1. MANDATORY PREVIOUS PROMPT VERIFICATION
+
+Before modifying anything, inspect and verify the completion evidence for Prompts 10 and 11.
+
+Read the applicable documents:
+
+- `docs/database-completion/stage-02/stage-02-completion-report.md`
+- `docs/database-completion/stage-03/prompt-10-report.md`
+- `docs/database-completion/stage-03/prompt-11-report.md`
+- `docs/database-completion/stage-03/database-role-architecture.md`
+- `docs/database-completion/stage-03/database-role-matrix.md`
+- `docs/database-completion/stage-03/runtime-least-privilege-contract.md`
+- `docs/database-completion/stage-03/runtime-object-privilege-matrix.md`
+- `docs/database-completion/stage-03/runtime-privilege-verification.md`
+- `docs/database-completion/stage-03/runtime-connection-identity-runbook.md`
+
+Use equivalent repository paths if documented by previous prompts.
+
+Inspect the actual implementation, provisioning scripts, configuration contracts, integration tests, and Prompt 12 handoff.
+
+Confirm that:
+
+- Prompt 10 is complete within its verified local scope.
+- Prompt 11 is complete within its verified local scope.
+- Database ownership and runtime identities are separated.
+- Restricted application runtime credentials have been verified locally.
+- Required direct runtime permissions have been established.
+- Essential runtime security invariants remain intact.
+- Remaining PUBLIC privileges and privileged function findings have been documented.
+- Migration safety protections remain intact.
+- No unresolved blocker prevents Prompt 12 execution.
+- Production database readiness remains unapproved.
+
+Do not assume previous test counts, Git state, role names, object names, or implementation details.
+
+Use the actual repository evidence as the authoritative baseline.
+
+If a mandatory prerequisite is missing or incomplete, stop before implementation and report the exact blocker.
+
+Do not silently complete an unfinished Prompt 10 or Prompt 11 under Prompt 12.
+
+---
+
+## 2. PRIMARY OBJECTIVE
+
+Eliminate unnecessary database privileges originating from PUBLIC grants, unsafe default privileges, and improperly controlled privileged database functions.
+
+Ensure that the effective permissions of the application runtime identity match the intended least-privilege architecture.
+
+Address applicable risks originating from:
+
+- Database-level PUBLIC privileges.
+- Schema-level PUBLIC privileges.
+- Table and view PUBLIC privileges.
+- Sequence PUBLIC privileges.
+- Function and procedure PUBLIC execution privileges.
+- Unsafe default privileges.
+- SECURITY DEFINER functions.
+- Excessive function owner privileges.
+- Unsafe function search_path configuration.
+- Unqualified object references.
+- Unsafe dynamic SQL.
+- Unnecessary function execution grants.
+- Indirect privilege escalation through callable database objects.
+- Privileged views and equivalent execution contexts.
+
+The objective is to close unintended indirect privilege paths without breaking legitimate application functionality.
+
+Do not begin the comprehensive Stage 03 closure verification reserved for Prompt 13.
+
+---
+
+## 3. STRICT EXECUTION BOUNDARIES
+
+The following restrictions are mandatory:
+
+- Work only within the existing repository.
+- Preserve all previous implementation changes.
+- Preserve the approved database role architecture.
+- Preserve the restricted runtime architecture established in Prompt 11.
+- Use only explicitly verified isolated disposable PostgreSQL environments.
+- Do not connect to production databases.
+- Do not connect to staging, protected, shared, or unidentified databases.
+- Do not connect to the historical database affected by the unresolved migration fingerprint.
+- Do not request a production Supabase URL.
+- Do not request production credentials.
+- Do not modify hosted Supabase configuration.
+- Do not modify PostgreSQL or Supabase-managed infrastructure roles.
+- Do not modify provider-owned objects.
+- Do not modify extension-owned objects without an explicitly established safe application-owned boundary.
+- Do not modify existing historical migration SQL files.
+- Do not rewrite historical migration fingerprints.
+- Do not modify migration history or existing snapshots.
+- Do not modify preserved Prompt 08 synthetic historical databases.
+- Do not disable migration safety protections.
+- Do not introduce hardcoded secrets.
+- Do not expose credentials in logs or reports.
+- Do not disable existing Row-Level Security.
+- Do not modify existing RLS policies as a general remediation strategy.
+- Do not redesign application-level authorization.
+- Do not change business permissions to compensate for database permission failures.
+- Do not introduce broad privilege grants to restore broken functionality.
+- Do not introduce automatic privileged connection fallback.
+- Do not perform unrelated frontend, API, or business logic refactoring.
+- Do not execute Git staging, commit, push, reset, checkout, clean, stash, or rebase operations.
+
+Read-only Git inspection is permitted.
+
+Record the initial Git HEAD and working-tree state.
+
+PostgreSQL roles are cluster-level objects. A localhost connection or disposable database name alone is insufficient evidence of isolation.
+
+Perform any cluster-level role or membership modifications only in a verified isolated disposable PostgreSQL cluster.
+
+Stop any operation whose target, ownership, or safety cannot be established.
+
+---
+
+## 4. STEP A — COMPLETE PUBLIC PRIVILEGE INVENTORY
+
+Inspect all applicable database privileges granted to PUBLIC within the actual database architecture.
+
+Remember that PUBLIC is an implicit PostgreSQL privilege grantee representing all roles.
+
+Removing direct privileges from an individual role does not remove privileges that the role receives through PUBLIC.
+
+Inspect applicable:
+
+### Database privileges
+
+- CONNECT.
+- CREATE.
+- TEMPORARY.
+
+### Schema privileges
+
+- USAGE.
+- CREATE.
+
+### Tables, views, and materialized views
+
+- SELECT.
+- INSERT.
+- UPDATE.
+- DELETE.
+- TRUNCATE.
+- REFERENCES.
+- TRIGGER.
+- Other supported privilege types.
+
+### Sequences
+
+- USAGE.
+- SELECT.
+- UPDATE.
+
+### Functions and procedures
+
+- EXECUTE.
+
+### Additional object types
+
+Inspect applicable privileges involving:
+
+- Data types.
+- Languages.
+- Foreign-data wrappers.
+- Foreign servers.
+- Large objects.
+- Other PostgreSQL object types actually used by the repository.
+
+Do not invent requirements for unused object categories.
+
+Inspect:
+
+- Explicit ACL entries.
+- Implicit PostgreSQL default privileges.
+- Object ownership.
+- Role membership relationships.
+- Global default privileges.
+- Schema-specific default privileges.
+- Grant options.
+- Object creation identities.
+
+Use appropriate PostgreSQL catalogs and privilege inspection functions.
+
+Where an ACL is NULL, evaluate the applicable built-in defaults rather than assuming that no privileges exist.
+
+Distinguish the following:
+
+1. Explicitly granted PUBLIC privileges.
+2. Implicit built-in PUBLIC privileges.
+3. Privileges introduced by default ACL configuration.
+4. Privileges inherited through role memberships.
+5. Ownership-derived privileges.
+6. Provider-managed privileges.
+7. Extension-managed privileges.
+
+For every relevant privilege, document:
+
+- Object identity.
+- Object type.
+- Owning role.
+- Privilege type.
+- Privilege source.
+- Effective runtime access.
+- Whether the privilege is required.
+- Security impact.
+- Proposed remediation.
+- Responsible implementation mechanism.
+
+Create an evidence-based baseline inventory before applying changes.
+
+---
+
+## 5. STEP B — CLASSIFY PUBLIC PRIVILEGES
+
+Do not blindly revoke every PUBLIC privilege throughout the database.
+
+Classify identified privileges into:
+
+### Category A — Unauthorized Application Privileges
+
+Privileges on application-owned objects that create unnecessary access or weaken the intended role architecture.
+
+These should be removed within the authorized scope.
+
+### Category B — Required Application Privileges
+
+Privileges genuinely required by existing application operations.
+
+Where possible, replace unnecessary PUBLIC access with explicit grants to the intended application identity.
+
+### Category C — PostgreSQL Infrastructure Privileges
+
+Privileges required by PostgreSQL itself or its supported infrastructure.
+
+Preserve these unless a specific application-owned security requirement justifies a safe change.
+
+### Category D — Provider-Managed Privileges
+
+Privileges controlled by Supabase or another managed database provider.
+
+Document these separately.
+
+Do not modify them.
+
+### Category E — Extension-Owned Privileges
+
+Privileges belonging to installed database extensions.
+
+Do not apply blanket changes.
+
+Inspect dependencies and document required future production verification.
+
+### Category F — Intentionally Accessible Objects
+
+Objects whose broader accessibility is explicitly required by the approved architecture.
+
+Document their intended consumers, access boundaries, and security justification.
+
+Any retained PUBLIC privilege must have a documented justification or an explicit unresolved classification.
+
+Do not declare a privilege safe solely because PostgreSQL grants it by default.
+
+---
+
+## 6. STEP C — IMPLEMENT TARGETED PUBLIC GRANT HARDENING
+
+Implement the required PUBLIC privilege remediation on authorized application-owned objects.
+
+Use the repository's approved provisioning and migration architecture.
+
+Ensure that:
+
+- Unauthorized PUBLIC access is removed.
+- Required runtime operations remain functional.
+- Required migration operations remain functional.
+- Required worker operations remain functional.
+- Operational identities retain only their intended access.
+- Application object ownership remains correctly assigned.
+- Unrelated database identities remain unaffected.
+- Provider-managed privileges remain untouched.
+- Extension-owned objects remain protected from unintended modifications.
+
+Evaluate application database CONNECT and TEMPORARY privileges individually.
+
+Do not revoke privileges required by legitimate connection or temporary-object workflows without establishing the necessary replacement grants.
+
+Evaluate the actual public schema configuration and PostgreSQL version.
+
+Do not assume that all PostgreSQL versions or hosted environments use identical schema defaults.
+
+Remove unnecessary schema CREATE permissions where authorized and required by the security architecture.
+
+Do not issue unrestricted database-wide or schema-wide privilege changes that may affect unrelated or provider-managed objects.
+
+Use explicit object ownership validation and target allowlists where appropriate.
+
+Do not use GRANT ALL as a compatibility workaround.
+
+Any replacement grant must be minimal, intentional, and supported by the runtime privilege inventory.
+
+The implementation must be:
+
+- Deterministic.
+- Repeatable.
+- Reviewable.
+- Safe against unexpected ownership.
+- Protected against unsafe database targets.
+- Compatible with the existing role provisioning lifecycle.
+- Compatible with existing migrations.
+
+---
+
+## 7. STEP D — DEFAULT PRIVILEGE HARDENING
+
+Inspect the default privileges applied when new database objects are created.
+
+Identify every role that actually creates application database objects, including the designated migration identity and any ownership role assumed during migration execution.
+
+Evaluate applicable default privileges for:
+
+- Tables.
+- Sequences.
+- Functions.
+- Procedures or routines.
+- Types.
+- Schemas.
+- Other supported object categories actually relevant to the repository.
+
+Account for PostgreSQL's behavior that default privileges depend on the identity creating the object.
+
+Do not assume that membership in another role automatically applies that other role's default privileges.
+
+Inspect both global and schema-specific default ACLs.
+
+Account for the distinction between global default grants and schema-specific default grants.
+
+Do not assume a schema-specific REVOKE can remove an effective privilege inherited from global default ACL configuration.
+
+Pay particular attention to the built-in default EXECUTE privilege granted to PUBLIC for newly created functions and applicable routines.
+
+Implement an explicit future-object privilege policy.
+
+The resulting policy must ensure that:
+
+- New application functions do not unintentionally become executable by every database role.
+- New application tables do not automatically receive excessive runtime privileges.
+- New sequences receive only intentionally required access.
+- New application objects remain under the expected ownership model.
+- Future migrations do not reintroduce previously removed PUBLIC privileges.
+- Legitimate access to newly created objects is established deliberately.
+- The policy does not modify provider-managed defaults.
+
+Where relevant, apply the correct global default privilege policy for the actual object-creating role.
+
+Use schema-specific default privileges only where their semantics satisfy the intended policy.
+
+Verify the policy by creating real temporary test objects under the actual designated object-creation identities.
+
+Do not rely solely on inspecting configuration statements.
+
+Document any behavior that cannot be guaranteed in hosted Supabase until production verification occurs.
+
+---
+
+## 8. STEP E — COMPLETE PRIVILEGED FUNCTION INVENTORY
+
+Inspect all application-owned database functions and procedures.
+
+Do not inspect only the functions explicitly mentioned in previous reports.
+
+Identify applicable:
+
+- SECURITY DEFINER functions.
+- SECURITY INVOKER functions.
+- Trigger functions.
+- Procedures.
+- Overloaded functions.
+- Functions called directly by the application.
+- Functions called through views.
+- Functions called through database triggers.
+- Functions invoked by other functions.
+- Functions used by authentication or authorization workflows.
+- Functions used by background jobs.
+- Functions used by database maintenance operations.
+- Functions potentially exposed through an API or RPC mechanism.
+
+Only include categories that exist in the actual repository.
+
+For every relevant function or procedure, document:
+
+1. Schema.
+2. Name.
+3. Exact identity argument signature.
+4. Object owner.
+5. Function language.
+6. Security execution mode.
+7. Explicit execution grants.
+8. PUBLIC execution privileges.
+9. Effective execution privileges.
+10. search_path configuration.
+11. Referenced database objects.
+12. Called functions.
+13. Dynamic SQL usage.
+14. Input validation.
+15. Authorization requirements.
+16. Row-Level Security implications.
+17. Expected callers.
+18. Application dependencies.
+19. Provider or extension ownership.
+20. Required remediation.
+
+Use full schema-qualified function identities and argument signatures.
+
+Do not apply ambiguous changes to overloaded functions.
+
+Use PostgreSQL catalog inspection and repository source inspection together.
+
+Record the actual evidence supporting each security finding.
+
+---
+
+## 9. STEP F — REVIEW SECURITY DEFINER NECESSITY
+
+Evaluate every application-owned SECURITY DEFINER function individually.
+
+For each function, determine whether elevated execution privileges are genuinely required.
+
+Classify it as:
+
+- SECURITY DEFINER required.
+- SECURITY INVOKER sufficient.
+- Privileged maintenance only.
+- Internal trigger or database workflow.
+- Unused or unconfirmed.
+- Provider-managed or extension-managed.
+- Requires additional verification.
+
+Where SECURITY INVOKER is sufficient, safely remove unnecessary SECURITY DEFINER behavior after verifying compatibility.
+
+Do not automatically convert all SECURITY DEFINER functions to SECURITY INVOKER.
+
+Some legitimate operations may rely on controlled elevated execution.
+
+Do not delete functions solely because static analysis does not identify a direct application caller.
+
+Inspect indirect dependencies, triggers, views, database routines, and existing integration paths.
+
+For functions that legitimately require SECURITY DEFINER:
+
+- Retain elevated execution only when justified.
+- Ensure ownership follows the approved database role architecture.
+- Prevent unnecessary administrative ownership.
+- Avoid using superuser ownership when a narrower authorized owner is sufficient.
+- Ensure the owner has no more authority than required by the approved architecture.
+- Restrict EXECUTE to intended callers.
+- Prevent unintended access to sensitive operations.
+- Preserve required business and authorization behavior.
+
+If a necessary ownership change would conflict with the approved role architecture, document the conflict.
+
+Do not invent privileged roles without evidence or authorization.
+
+---
+
+## 10. STEP G — HARDEN FUNCTION EXECUTION PRIVILEGES
+
+Implement explicit execution privilege boundaries for application-owned functions and procedures.
+
+Remove unnecessary PUBLIC EXECUTE privileges.
+
+Grant execution privileges only to the identities that legitimately require them.
+
+Evaluate access for:
+
+- Application runtime.
+- Background workers.
+- Migration executor.
+- Operational administration.
+- Read-only verification.
+- Existing provider-related identities, where relevant and already authorized.
+
+Do not give the normal runtime identity unrestricted execution access to administrative functions.
+
+Do not grant execution access to migration-only or maintenance-only routines unless a legitimate existing workflow requires it.
+
+Account for overloaded functions by using exact object signatures.
+
+For trigger functions, evaluate how PostgreSQL enforces execution privileges at trigger creation and during trigger execution in the supported version.
+
+Do not assume that ordinary direct EXECUTE restrictions automatically protect every trigger-related execution path.
+
+Preserve required trigger behavior and prevent unauthorized trigger creation or modification through the existing role boundaries.
+
+Where privileged functions call other privileged functions, inspect the complete execution chain.
+
+Do not treat removal of PUBLIC EXECUTE from a single function as sufficient evidence that the underlying privileged operation is inaccessible.
+
+Verify that unauthorized users cannot reach the same operation indirectly through another callable object.
+
+---
+
+## 11. STEP H — HARDEN SEARCH_PATH AND OBJECT RESOLUTION
+
+Review object resolution behavior for all application-owned privileged functions.
+
+Identify risks involving:
+
+- Mutable search_path configuration.
+- Schemas writable by untrusted roles.
+- Unqualified table names.
+- Unqualified view names.
+- Unqualified sequence names.
+- Unqualified function calls.
+- Unqualified type references.
+- Operator resolution.
+- Temporary schema object shadowing.
+- Dynamic SQL object resolution.
+
+Establish an explicit, trusted search_path for every function that requires it.
+
+For SECURITY DEFINER functions, use a search_path containing only trusted schemas, with safe handling of PostgreSQL's temporary schema.
+
+Where appropriate, explicitly place pg_temp last.
+
+Prefer fully qualified references to application database objects.
+
+Do not assume that schema qualification alone resolves every search_path risk.
+
+Verify the ownership and CREATE privileges of every schema included in a privileged function's search_path.
+
+Do not include schemas writable by untrusted identities.
+
+Preserve required PostgreSQL catalog resolution behavior.
+
+Do not use an empty or restrictive search_path indiscriminately if it breaks required function behavior.
+
+For every changed function, document:
+
+- Previous search_path.
+- New search_path.
+- Referenced schemas.
+- Schema trust justification.
+- Object qualification changes.
+- Expected security improvement.
+- Compatibility verification.
+
+Verify that untrusted caller-controlled session settings cannot alter privileged object resolution.
+
+---
+
+## 12. STEP I — DYNAMIC SQL AND FUNCTION INPUT SAFETY
+
+Inspect dynamic SQL within application-owned privileged functions and procedures.
+
+Determine whether caller-controlled input can influence:
+
+- SQL expressions.
+- Object identifiers.
+- Schema names.
+- Table names.
+- Column names.
+- Function names.
+- Ordering expressions.
+- Filtering conditions.
+- Administrative operations.
+- Ownership or privilege changes.
+
+Where unsafe construction exists, implement the minimum required remediation.
+
+Prefer:
+
+- Static SQL where practical.
+- Parameterized data values.
+- Safe identifier handling.
+- Explicit object allowlists.
+- Appropriate input validation.
+- Narrow operation boundaries.
+
+Do not use string concatenation for untrusted SQL values or identifiers.
+
+Do not treat identifier quoting as authorization.
+
+A safely quoted identifier can still reference an unauthorized object unless the allowed target is restricted.
+
+Preserve legitimate function behavior.
+
+Do not expand this prompt into an unrelated application-wide SQL injection refactoring exercise.
+
+Document broader findings outside the authorized scope without silently concealing them.
+
+If an out-of-scope finding invalidates the mandatory security guarantees of Prompt 12, report it as a blocker.
+
+---
+
+## 13. STEP J — PRIVILEGED EXECUTION AND RLS INTERACTION
+
+Inspect how privileged functions interact with existing Row-Level Security and application-level authorization.
+
+Determine whether any function:
+
+- Executes as a table owner.
+- Executes as a role possessing BYPASSRLS.
+- Accesses rows otherwise restricted from the caller.
+- Performs writes beyond the caller's normal database privileges.
+- Executes administrative operations.
+- Relies on application-provided user identity.
+- Uses session-level or transaction-level authorization context.
+- Can be invoked without its intended application authorization checks.
+
+Remember that SECURITY DEFINER changes the execution identity and may affect which RLS policies apply.
+
+Do not assume that existing RLS policies automatically protect every privileged execution path.
+
+Do not implement the full RLS redesign reserved for Stage 04.
+
+Do not disable, broadly bypass, or weaken existing RLS controls.
+
+Where an existing privileged function intentionally operates beyond ordinary caller permissions, verify that its intended callers and operation scope are explicitly restricted.
+
+Inspect whether caller-supplied identity parameters can be misused to access another user's protected data.
+
+Preserve existing legitimate administrative workflows.
+
+Distinguish:
+
+- Verified existing authorization behavior.
+- Privileged function risks remediated in Prompt 12.
+- RLS-specific work deferred to Stage 04.
+- Essential unresolved privilege issues that block Prompt 12 completion.
+
+Do not report comprehensive RLS security as verified during this prompt.
+
+---
+
+## 14. STEP K — INDIRECT PRIVILEGE PATHS THROUGH VIEWS AND OTHER OBJECTS
+
+Inspect relevant application-owned views, materialized views, and equivalent database objects that may expose otherwise restricted operations or data.
+
+Evaluate:
+
+- View ownership.
+- Underlying table access.
+- Direct and indirect grants.
+- Security execution behavior.
+- SECURITY INVOKER support where available.
+- SECURITY BARRIER behavior where relevant.
+- Automatically updatable views.
+- Trigger-based view modifications.
+- Functions executed through views.
+- Access to restricted underlying data.
+
+Account for the actual supported PostgreSQL version.
+
+Do not assume that every view executes with caller privileges.
+
+Do not automatically convert all views to SECURITY INVOKER.
+
+Do not redesign existing reporting or application query architecture.
+
+Address only evidence-based indirect privilege exposures within the authorized Prompt 12 scope.
+
+Document remaining RLS-related concerns for Stage 04.
+
+Preserve legitimate view access and existing application behavior.
+
+---
+
+## 15. STEP L — IMPLEMENTATION AND MIGRATION COMPATIBILITY
+
+Apply the required changes through the appropriate repository-owned mechanism.
+
+Use:
+
+- The approved role provisioning architecture.
+- Explicit privilege reconciliation.
+- Forward-only schema migrations where genuinely necessary.
+- Existing repository conventions.
+
+Database-level role provisioning and application object definition changes may require different implementation mechanisms.
+
+Do not force cluster-level role changes into ordinary schema migrations.
+
+Where existing function definitions must be changed permanently, use an appropriate new forward-only migration or another explicitly approved repository mechanism.
+
+Never edit historical migration SQL files.
+
+Preserve function signatures, dependencies, grants, ownership, and required trigger behavior unless a specific change is authorized and verified.
+
+Do not introduce unnecessary DROP and CREATE operations when a safer supported alteration is sufficient.
+
+Inspect transaction boundaries for privilege changes.
+
+Where technically feasible, create or modify privileged functions and establish their intended execution permissions atomically.
+
+Avoid temporary unintended PUBLIC execution exposure.
+
+The implementation must preserve:
+
+- Existing migration ordering.
+- Existing migration fingerprints.
+- Existing migration ledger behavior.
+- Existing migration safety protections.
+- Existing runtime identity separation.
+- Existing application API behavior.
+
+Report the actual migration count.
+
+The original baseline consisted of 47 historical migrations. Do not assume the current migration count remains 47 if previous authorized prompts added forward-only migrations.
+
+The unresolved historical migration fingerprint must remain preserved.
+
+The affected historical database must remain blocked from upgrading.
+
+---
+
+## 16. STEP M — POSITIVE POSTGRESQL INTEGRATION VERIFICATION
+
+Use real PostgreSQL integration tests within verified isolated disposable environments.
+
+Verify required functionality using the intended actual database identities.
+
+Test applicable:
+
+1. Restricted application runtime startup.
+2. Application health and readiness.
+3. Required database connections.
+4. Required application table access.
+5. Required view access.
+6. Required sequence usage.
+7. Authorized function execution.
+8. Authorized procedure execution.
+9. Required trigger behavior.
+10. Required background worker operations.
+11. Required scheduled jobs.
+12. Existing authentication-related database operations.
+13. Existing education-related database operations.
+14. Existing application administration workflows.
+15. Transaction commits and rollbacks.
+16. Designated migration identity operations.
+17. Required operational maintenance procedures.
+18. Safe creation of future application objects.
+19. Correct application of default privilege policy.
+20. Graceful application shutdown.
+
+Verify actual session_user and current_user where appropriate.
+
+Do not rely exclusively on an administrative connection using SET ROLE.
+
+Use separately authenticated restricted database connections as primary evidence.
+
+Use synthetic local fixtures only.
+
+Where external service behavior cannot be verified without production credentials or external connectivity, use existing approved local test doubles and document the limitation.
+
+Do not claim that an external integration has been verified if only its local database behavior was tested.
+
+---
+
+## 17. STEP N — NEGATIVE PUBLIC PRIVILEGE VERIFICATION
+
+Create controlled real PostgreSQL integration tests proving unauthorized access is rejected.
+
+Use an isolated disposable test identity with no unnecessary direct grants.
+
+Verify applicable attempts to:
+
+- Access application tables through PUBLIC.
+- Modify application data through PUBLIC.
+- Access restricted views through PUBLIC.
+- Use restricted application sequences through PUBLIC.
+- Execute restricted application functions through PUBLIC.
+- Execute restricted procedures through PUBLIC.
+- Create objects in restricted schemas.
+- Create unauthorized database objects.
+- Access newly created application objects through unintended default privileges.
+- Acquire administrative permissions through inherited or PUBLIC access.
+- Access the migration ledger.
+- Perform migration-only operations.
+
+Distinguish a successful database connection from authorization to access application objects.
+
+Where CONNECT is intentionally available, verify that the identity still cannot access protected application data.
+
+For every negative test:
+
+- Confirm the target exists.
+- Confirm the attempted operation is valid.
+- Confirm the appropriate authorized identity can perform it where applicable.
+- Verify rejection for the expected security reason.
+- Verify the expected SQLSTATE or structured error where applicable.
+- Verify that no unauthorized persistent change occurred.
+
+Do not count missing objects, invalid SQL, network failures, or incorrect credentials as successful authorization enforcement.
+
+---
+
+## 18. STEP O — NEGATIVE PRIVILEGED FUNCTION VERIFICATION
+
+Implement controlled local verification of the security boundaries of privileged application functions.
+
+Test applicable:
+
+### Unauthorized execution
+
+Verify that unauthorized identities cannot directly execute restricted functions or procedures.
+
+### Indirect execution
+
+Verify that unauthorized identities cannot reach restricted operations through another callable application object.
+
+### Role escalation
+
+Verify that calling a permitted function does not provide unintended administrative, ownership, or migration capabilities.
+
+### Object resolution
+
+Use isolated benign sentinel fixtures to verify that untrusted schema objects cannot replace the intended objects referenced by privileged functions.
+
+### Temporary schema resolution
+
+Where relevant, verify that caller-created temporary objects cannot alter privileged function behavior.
+
+### Session search_path
+
+Verify that caller-controlled session search_path changes do not override the intended trusted execution environment.
+
+### Dynamic SQL
+
+Where relevant, verify that unexpected inputs cannot select unauthorized objects or expand the permitted operation.
+
+### Authorization context
+
+Where relevant, verify that a caller cannot manipulate another user's identity or exceed the intended application authorization boundary.
+
+### Overloaded functions
+
+Verify that grants and restrictions apply to the correct exact function signatures.
+
+### Existing security controls
+
+Verify that privileged execution does not introduce a newly unauthorized path around existing application and database protections.
+
+Perform all tests only against isolated local synthetic fixtures.
+
+Use harmless, non-destructive verification operations and controlled rollback or cleanup where possible.
+
+Do not run privilege-escalation experiments against protected databases or real user data.
+
+Record both positive and negative control results.
+
+---
+
+## 19. STEP P — FUTURE OBJECT PRIVILEGE VERIFICATION
+
+Prove that newly created database objects follow the hardened default privilege policy.
+
+Within an isolated disposable environment:
+
+1. Provision the approved role architecture.
+2. Apply the complete current migration sequence.
+3. Authenticate using the actual designated migration or object-creation identity.
+4. Create controlled test objects representing relevant object categories.
+5. Inspect their ownership and effective ACLs.
+6. Verify that unauthorized PUBLIC privileges are absent.
+7. Verify that the runtime role does not receive unintended access.
+8. Apply explicitly approved required grants where applicable.
+9. Verify that intended callers can access the objects.
+10. Verify that unauthorized identities remain restricted.
+11. Remove only the controlled test objects created by this prompt.
+
+Include applicable test functions, tables, sequences, views, and other relevant object types.
+
+Verify behavior under every application object-creation identity actually used by the repository.
+
+Do not assume that a default privilege policy verified under one role necessarily applies to another role.
+
+Repeat privilege provisioning or reconciliation and verify that it remains safe and deterministic.
+
+---
+
+## 20. STEP Q — MIGRATION AND OWNERSHIP REGRESSION VERIFICATION
+
+Verify that the hardened privileges and function definitions remain compatible with the existing migration lifecycle.
+
+Using a separate verified isolated disposable environment, verify:
+
+- Safe role provisioning.
+- Fresh installation of all existing migrations.
+- Application of any authorized new forward-only migrations.
+- Correct object ownership.
+- Correct function ownership.
+- Correct runtime privileges.
+- Correct PUBLIC privilege policy.
+- Correct default privilege policy.
+- Correct function execution boundaries.
+- Successful repeated migration execution.
+- Continued rejection of unknown migration fingerprints.
+- Continued rejection of invalid migration ordering.
+- Continued safe handling of uncertain migration commit outcomes.
+- Continued rejection of unauthorized migration execution.
+- Successful application startup using restricted credentials.
+
+Do not modify or overwrite preserved historical verification fixtures.
+
+Do not attempt to resolve the historical fingerprint exception as an incidental part of this prompt.
+
+Record the actual fresh installation results.
+
+---
+
+## 21. STEP R — FULL REGRESSION AND QUALITY GATES
+
+Execute all applicable repository-standard validation commands.
+
+At minimum, run:
+
+- Full automated test suite.
+- Existing database role architecture tests.
+- Existing runtime least-privilege tests.
+- New PUBLIC privilege tests.
+- New default privilege tests.
+- New privileged function tests.
+- Real PostgreSQL integration tests.
+- Existing migration integrity tests.
+- Existing migration safety tests.
+- Database configuration tests.
+- Authentication and authorization regression tests.
+- Worker regression tests, where applicable.
+- Type checking.
+- Formatting verification.
+- Linting, where configured.
+- Production build.
+- OpenAPI verification.
+- Database verification.
+- Restricted local application startup.
+- Local health endpoint verification.
+- Local readiness endpoint verification.
+- Graceful application shutdown.
+
+Use the actual Prompt 11 test count as the current baseline.
+
+Report:
+
+- Total tests.
+- Passed tests.
+- Failed tests.
+- Skipped tests.
+- Newly added tests.
+- Positive integration results.
+- Negative integration results.
+- Existing known warnings.
+- New warnings.
+- Unresolved failures.
+
+Do not delete, weaken, skip, or suppress existing tests to obtain successful results.
+
+Do not alter unrelated assertions to accommodate a security regression.
+
+Investigate failures and repair them only within the authorized scope.
+
+If an unresolved regression remains, do not mark Prompt 12 complete.
+
+---
+
+## 22. STEP S — DOCUMENTATION AND VERIFICATION EVIDENCE
+
+Create or update the following documentation under:
+
+`docs/database-completion/stage-03/`
+
+Use equivalent existing repository-standard paths where justified.
+
+### A. PUBLIC Privilege Audit
+
+`public-privilege-audit.md`
+
+Include:
+
+- Initial privilege inventory.
+- Implicit default privileges.
+- Explicit PUBLIC grants.
+- Effective runtime access.
+- Application-owned objects.
+- Provider-managed objects.
+- Extension-owned objects.
+- Required privileges.
+- Unnecessary privileges.
+- Security findings.
+- Remediation results.
+- Remaining exceptions.
+
+### B. Default Privilege Security Contract
+
+`default-privilege-security-contract.md`
+
+Include:
+
+- Actual object-creation identities.
+- Global default privileges.
+- Schema-specific default privileges.
+- Future object policies.
+- Required explicit grants.
+- Function execution defaults.
+- Migration compatibility.
+- Verified future-object behavior.
+- PostgreSQL version considerations.
+- Hosted provider limitations.
+
+### C. Privileged Function Inventory
+
+`privileged-function-inventory.md`
+
+Include:
+
+- Exact schema-qualified function signatures.
+- Function owners.
+- Execution modes.
+- Execution privileges.
+- search_path configuration.
+- Referenced objects.
+- Dynamic SQL findings.
+- Intended callers.
+- RLS interactions.
+- Implementation status.
+- Verification status.
+
+### D. Privileged Function Security Contract
+
+`privileged-function-security-contract.md`
+
+Include:
+
+- Approved SECURITY DEFINER usage.
+- Required ownership boundaries.
+- Required EXECUTE restrictions.
+- Trusted search_path requirements.
+- Object qualification requirements.
+- Dynamic SQL requirements.
+- Authorization boundaries.
+- Indirect execution restrictions.
+- Future function creation requirements.
+- Failure-handling expectations.
+
+### E. PUBLIC and Privileged Function Verification Evidence
+
+`public-and-privileged-function-verification.md`
+
+Include:
+
+- Positive verification.
+- Negative verification.
+- Effective privilege inspection.
+- Default privilege verification.
+- Function execution verification.
+- Search path verification.
+- Ownership verification.
+- Migration compatibility.
+- Actual PostgreSQL evidence.
+- Remaining limitations.
+
+### F. Prompt 12 Completion Report
+
+`prompt-12-report.md`
+
+Include the full implementation and verification report.
+
+Do not modify previous completion reports to hide unresolved findings.
+
+---
+
+## 23. MANDATORY PROMPT 13 HANDOFF
+
+Prepare a comprehensive handoff for:
+
+PROMPT 13/40 — DATABASE PRIVILEGE VERIFICATION
+
+Prompt 13 will perform the final integrated verification and closure assessment for Stage 03.
+
+The handoff must include:
+
+- Final database role architecture.
+- Final ownership architecture.
+- Final role membership relationships.
+- Runtime connection identity.
+- Migration connection identity.
+- Worker identities, where applicable.
+- Direct runtime privileges.
+- Effective runtime privileges.
+- Final application object privilege matrix.
+- Remaining PUBLIC privileges and their justifications.
+- Final default privilege configuration.
+- Actual object-creation identities.
+- Complete privileged function inventory.
+- Remaining SECURITY DEFINER functions and their justifications.
+- Final privileged function ownership.
+- Final function execution grants.
+- Final search_path configuration.
+- Indirect privilege path findings.
+- Provider-managed boundaries.
+- Extension-managed boundaries.
+- Positive verification evidence.
+- Negative verification evidence.
+- Migration compatibility evidence.
+- Required final Stage 03 verification scenarios.
+- Unresolved issues.
+- Production-specific verification dependencies.
+- Work deferred to Stage 04.
+
+Clearly distinguish verified facts from unverified assumptions.
+
+Do not execute Prompt 13.
+
+Do not declare Stage 03 complete.
+
+Do not begin Stage 04 — RLS & API Integration.
+
+---
+
+## 24. MANDATORY COMPLETION REPORT
+
+At the end of Prompt 12, provide a comprehensive evidence-based report with the following sections:
+
+1. Executive summary.
+2. Prompt 10 and Prompt 11 prerequisite verification.
+3. Initial repository and working-tree state.
+4. Previous security architecture reviewed.
+5. Initial PUBLIC privilege inventory.
+6. PUBLIC privilege classification.
+7. PUBLIC privilege remediation.
+8. Retained PUBLIC privileges and justifications.
+9. Initial default privilege findings.
+10. Final default privilege policy.
+11. Future-object verification results.
+12. Complete privileged function inventory.
+13. SECURITY DEFINER necessity assessment.
+14. Function ownership changes.
+15. Function execution privilege changes.
+16. search_path hardening.
+17. Object resolution hardening.
+18. Dynamic SQL findings and remediation.
+19. Existing RLS interaction findings.
+20. Indirect privilege path verification.
+21. Provider-managed boundaries.
+22. Extension-managed boundaries.
+23. Positive PostgreSQL integration results.
+24. Negative PUBLIC privilege verification.
+25. Negative privileged function verification.
+26. Effective privilege audit.
+27. Migration compatibility results.
+28. Full automated regression results.
+29. All quality gate results.
+30. Exact commands executed and their outcomes.
+31. Files created.
+32. Files modified.
+33. New forward-only migrations, if applicable.
+34. Database environments used.
+35. Environment isolation evidence.
+36. Temporary resources created and removed.
+37. Security guarantees established.
+38. Unresolved issues and limitations.
+39. Production verification status.
+40. Final Git and working-tree state.
+41. Prompt 13 readiness decision.
+
+Classify every material result as one of:
+
+- IMPLEMENTED.
+- LOCALLY VERIFIED.
+- DOCUMENTED.
+- DEFERRED.
+- BLOCKED.
+- NOT VERIFIED.
+- NOT APPLICABLE, with justification.
+
+Do not invent evidence.
+
+Do not report unexecuted checks as passed.
+
+Do not report provider-managed security guarantees as locally verified when they depend on hosted provider behavior.
+
+Do not claim complete database security or production readiness.
+
+---
+
+## 25. COMPLETION ACCEPTANCE CRITERIA
+
+Prompt 12 may be marked COMPLETE WITHIN VERIFIED LOCAL SCOPE only if:
+
+- Prompt 10 prerequisites have been verified.
+- Prompt 11 prerequisites have been verified.
+- The relevant PUBLIC privilege inventory is complete.
+- Unauthorized PUBLIC access within the authorized scope has been removed.
+- Retained PUBLIC privileges have explicit justifications or appropriate documented external verification dependencies.
+- Required application functionality remains intact.
+- Required runtime privileges remain minimal.
+- Default privilege policies have been correctly established.
+- Actual object-creation identities have been verified.
+- Future application objects do not receive unintended privileges.
+- The privileged function inventory is complete.
+- Remaining SECURITY DEFINER functions have evidence-based justifications.
+- Unauthorized privileged function execution is prevented.
+- Privileged function ownership satisfies the approved architecture.
+- Required search_path hardening is implemented.
+- Unsafe privileged object resolution within scope is remediated.
+- Unsafe privileged dynamic SQL within scope is remediated.
+- Required positive PostgreSQL integration tests have passed.
+- Required negative PostgreSQL integration tests have passed.
+- No essential runtime security invariant has been weakened.
+- Migration compatibility remains verified.
+- Existing migration safety guarantees remain intact.
+- Full regression and quality gates have passed.
+- Required documentation is complete.
+- A precise Prompt 13 handoff is available.
+- Production and protected databases remain untouched.
+- Provider-managed roles and objects remain untouched.
+- Historical migration files remain unchanged.
+- The unresolved historical fingerprint exception remains preserved.
+- No out-of-scope Stage 04 implementation has been performed.
+
+A documented security vulnerability is not equivalent to a remediated vulnerability.
+
+A failed authorization test cannot be classified as passed merely because the intended privilege policy is documented.
+
+Any unresolved issue that invalidates an essential Prompt 12 security guarantee must block completion.
+
+If any mandatory acceptance criterion fails, do not mark Prompt 12 complete.
+
+---
+
+## 26. REQUIRED FINAL STATUS
+
+If every mandatory local acceptance criterion passes, end the report with:
+
+PROMPT 12/40 — COMPLETE WITHIN VERIFIED LOCAL SCOPE
+
+STAGE 03/10 — DATABASE ROLES & LEAST PRIVILEGE — IN PROGRESS
+
+DATABASE ROLE ARCHITECTURE — ESTABLISHED
+
+RUNTIME LEAST-PRIVILEGE HARDENING — VERIFIED LOCALLY
+
+RUNTIME AND MIGRATION IDENTITY SEPARATION — VERIFIED LOCALLY
+
+APPLICATION-OWNED PUBLIC PRIVILEGE HARDENING — VERIFIED LOCALLY
+
+DEFAULT PRIVILEGE SECURITY POLICY — VERIFIED LOCALLY
+
+FUTURE APPLICATION OBJECT PRIVILEGES — VERIFIED LOCALLY
+
+PRIVILEGED FUNCTION INVENTORY — COMPLETE WITHIN VERIFIED LOCAL SCOPE
+
+SECURITY DEFINER EXECUTION BOUNDARIES — VERIFIED WITHIN PROMPT 12 SCOPE
+
+PRIVILEGED FUNCTION SEARCH_PATH HARDENING — VERIFIED LOCALLY
+
+UNAUTHORIZED PRIVILEGED FUNCTION EXECUTION — REJECTED WITHIN VERIFIED SCOPE
+
+PROVIDER-MANAGED ROLES AND OBJECTS — UNCHANGED
+
+MIGRATION COMPATIBILITY — VERIFIED LOCALLY
+
+FINAL DATABASE PRIVILEGE VERIFICATION — PENDING PROMPT 13
+
+COMPREHENSIVE RLS AND API INTEGRATION — PENDING STAGE 04
+
+HISTORICAL MIGRATION FINGERPRINT — PROVENANCE UNRESOLVED
+
+AFFECTED HISTORICAL DATABASE UPGRADE — NOT APPROVED
+
+PRODUCTION DATABASE READINESS — NOT APPROVED
+
+PRODUCTION VERIFICATION — 0/19
+
+READY FOR PROMPT 13/40 — DATABASE PRIVILEGE VERIFICATION
+
+Otherwise, end with:
+
+PROMPT 12/40 — NOT COMPLETE
+
+List:
+
+- Exact failed acceptance criteria.
+- Supporting evidence.
+- Security impact.
+- Unresolved blockers.
+- Required corrective actions.
+- Whether manual user intervention is required.
+
+Do not declare Stage 03 complete.
+
+Do not begin Prompt 13.
+
+Do not begin Stage 04.
+
+Finally, provide a concise Arabic summary explaining:
+
+- What was implemented.
+- Which unnecessary PUBLIC privileges were removed.
+- Which default privileges were hardened.
+- Which privileged functions were reviewed and hardened.
+- Whether unauthorized execution paths were rejected.
+- Whether the application continues to operate using restricted credentials.
+- What was verified using real PostgreSQL integration tests.
+- What remains unresolved.
+- Whether Prompt 12 is complete.
+- Whether Prompt 13 is ready.
+- Whether manual user intervention is required.
+
+Begin by verifying Prompt 10 and Prompt 11 prerequisites, then execute Prompt 12 only.

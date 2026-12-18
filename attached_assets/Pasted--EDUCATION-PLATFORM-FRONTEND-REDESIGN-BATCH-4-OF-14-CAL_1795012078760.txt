@@ -1,0 +1,2074 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 4 OF 14
+# CALENDAR + NOTIFICATIONS + COMMUNICATIONS + FILES + GLOBAL SEARCH + USER EXPERIENCE
+
+You are now receiving the approved visual references for:
+
+**Frontend Redesign — Batch 4/14**
+
+This batch continues directly from:
+
+- the approved Campus visual identity,
+- Batch 1 application foundation,
+- Batch 2 academic operations,
+- Batch 3 institutional/admin surfaces.
+
+The product should now feel increasingly unified.
+
+This prompt is intentionally DESCRIPTIVE.
+
+It defines:
+
+- visual direction,
+- product experience,
+- hierarchy,
+- responsiveness,
+- interaction expectations,
+- consistency requirements,
+- and the intended quality bar.
+
+It deliberately does NOT prescribe:
+
+- exact source files,
+- exact route names,
+- exact React components,
+- exact CSS implementation,
+- exact state architecture,
+- exact API wiring,
+- exact backend implementation,
+- or exact technical steps.
+
+Inspect the actual current repository and decide the best implementation approach yourself.
+
+Use:
+
+**the attached visual references for design intent**
++
+**the existing application for functional truth**
++
+**your own senior frontend/product judgment for the final result.**
+
+---
+
+# 1. BATCH 4 SCOPE
+
+This batch visually covers six areas:
+
+1. Calendar & Events
+2. Notifications
+3. Messages / Communication
+4. Files
+5. Global Search
+6. User Experience / Appearance Preferences
+
+For each area there is:
+
+- Desktop reference
+- Mobile reference
+
+There are approximately:
+
+**12 primary visual references**
+
+plus the overall Batch 4 board.
+
+The board gives overall direction.
+
+The individual images should be used as the detailed visual references.
+
+---
+
+# 2. CRITICAL FUNCTIONAL RULE
+
+Some Batch 4 concept images may show functionality that does not necessarily exist in the current application.
+
+This is especially important for:
+
+- direct messaging,
+- global search,
+- generic file manager,
+- appearance/theme settings,
+- font-size controls,
+- display-density controls.
+
+DO NOT assume these exist simply because they are shown visually.
+
+Before implementing each screen:
+
+inspect the real repository.
+
+For each concept determine whether it is:
+
+A. Existing functionality that needs redesign  
+B. Existing functionality that can be presented differently  
+C. Existing backend capability without a strong frontend  
+D. A purely visual concept  
+E. A genuinely missing product feature
+
+For A–C:
+
+implement/refine appropriately.
+
+For D:
+
+adapt or omit as needed.
+
+For E:
+
+DO NOT silently create a new backend/domain feature during this frontend redesign batch.
+
+Report it clearly at the end.
+
+---
+
+# 3. GLOBAL VISUAL LANGUAGE
+
+Batch 4 must remain unmistakably part of Campus Education Platform.
+
+Continue the established identity:
+
+- deep academic emerald,
+- premium teal,
+- selective academic gold,
+- pale jade/blue-white backgrounds,
+- translucent white materials,
+- iOS-inspired glass surfaces,
+- subtle shadows,
+- rounded geometry,
+- professional Arabic typography,
+- clean English typography,
+- premium institutional tone.
+
+The interface should feel:
+
+- sophisticated,
+- calm,
+- trustworthy,
+- modern,
+- organized,
+- highly usable.
+
+Avoid:
+
+- generic admin templates,
+- neon colors,
+- excessive gradients,
+- childish design,
+- dense enterprise gray UI,
+- excessive glass blur,
+- unnecessary decorative imagery.
+
+---
+
+# 4. PRIMARY COLOR SYSTEM
+
+Continue the approved Campus default palette.
+
+Approximate visual family:
+
+Deep Emerald:
+`#0B4D42`
+
+Primary Emerald:
+`#0E7A6A`
+
+Supporting Teal/Aqua:
+approved Campus secondary family
+
+Academic Gold:
+approximately `#D4A76A`
+
+Light Canvas:
+cool white / pale jade / soft blue-white
+
+Semantic colors:
+
+Success:
+green
+
+Warning:
+amber
+
+Danger:
+coral/red
+
+Information:
+blue
+
+Do not alter the established brand system during this batch.
+
+---
+
+# 5. GLASS STYLE
+
+Batch 4 strongly uses glass surfaces.
+
+The desired glass quality is:
+
+- clean,
+- bright,
+- slightly translucent,
+- layered,
+- elegant,
+- readable,
+- refined.
+
+Use:
+
+- subtle blur,
+- semi-transparent white,
+- thin cool borders,
+- soft ambient shadows,
+- slight jade/blue tint,
+- restrained highlights.
+
+Do not turn every small list row into an expensive blurred layer.
+
+The visual material should remain performant.
+
+---
+
+# 6. APP SHELL
+
+All Batch 4 desktop screens should continue using the shared desktop shell already established.
+
+Preserve:
+
+- Campus/institution branding,
+- sidebar,
+- user context,
+- notification access,
+- role/capability navigation,
+- top utility region,
+- content canvas.
+
+Do not create separate shells for:
+
+- Calendar,
+- Files,
+- Search,
+- Messages.
+
+All belong to the same product.
+
+---
+
+# 7. MOBILE SHELL
+
+Continue the mobile design system from previous batches.
+
+Preserve:
+
+- compact top navigation,
+- mobile bottom navigation,
+- safe-area support,
+- touch-friendly controls,
+- premium material treatment,
+- role-aware navigation,
+- RTL/LTR.
+
+Batch 4 mobile screens should feel native and focused.
+
+---
+
+# 8. PAGE HEADER LANGUAGE
+
+Operational desktop pages should use compact high-quality page headers.
+
+Typical composition:
+
+- page title,
+- concise subtitle,
+- contextual primary action,
+- optional filter/search controls,
+- subtle academic visual accent.
+
+Do not create oversized hero banners.
+
+---
+
+# 9. CALENDAR & EVENTS — DESKTOP
+
+The Calendar reference presents a premium month/event workspace.
+
+The visual composition includes:
+
+- page title,
+- contextual description,
+- New Event action where authorized,
+- category filters,
+- month navigation,
+- calendar panel,
+- upcoming-events panel,
+- event type/status cues.
+
+The interface should make it immediately easy to answer:
+
+- What is happening today?
+- What is coming next?
+- What important academic dates exist?
+- What events require attention?
+
+---
+
+# 10. CALENDAR VISUAL STRUCTURE
+
+The desktop calendar should feel lighter and more elegant than a generic business calendar.
+
+The calendar grid should use:
+
+- generous whitespace,
+- subtle borders,
+- clear selected/current date,
+- calm typography,
+- gentle event markers.
+
+Avoid heavy boxed gridlines.
+
+The calendar is an academic planning surface, not a spreadsheet.
+
+---
+
+# 11. EVENT CATEGORIES
+
+The concept shows category filters such as:
+
+- All
+- Academic
+- Exams
+- Important
+- Activities
+
+These are illustrative.
+
+Use the application’s ACTUAL event types/statuses.
+
+Do not invent event taxonomy merely to copy the screenshot.
+
+If current event types differ:
+
+adapt the visual design to those real categories.
+
+---
+
+# 12. EVENT COLORS
+
+Use subtle category colors.
+
+Examples conceptually:
+
+Academic:
+emerald/teal
+
+Exam:
+soft violet/blue
+
+Deadline:
+warm amber
+
+Activity:
+soft aqua
+
+Institution event:
+brand emerald
+
+These are visual suggestions only.
+
+Do not create permanent domain semantics from presentation color.
+
+---
+
+# 13. UPCOMING EVENTS PANEL
+
+The desktop concept includes a right-side upcoming-events list.
+
+This is an excellent visual pattern when real data supports it.
+
+Use it to show:
+
+- event title,
+- date,
+- type,
+- short contextual information.
+
+Do not overload the list.
+
+The most relevant upcoming events should be scannable immediately.
+
+---
+
+# 14. CALENDAR — MOBILE
+
+The mobile calendar reference focuses on:
+
+- page title,
+- month navigation,
+- compact month grid,
+- selected date,
+- upcoming event list,
+- optional create action.
+
+This is a good native-mobile direction.
+
+Do not squeeze the full desktop layout into the phone.
+
+Calendar should feel:
+
+- light,
+- touch-friendly,
+- easy to navigate.
+
+---
+
+# 15. MOBILE EVENT DETAILS
+
+When more event detail is needed, prefer a:
+
+- sheet,
+- dedicated detail screen,
+- or existing mobile interaction pattern.
+
+Do not force tiny text inside calendar cells.
+
+---
+
+# 16. HOLIDAYS / TIMETABLE / ASSIGNMENTS / ASSESSMENTS RELATION
+
+The existing product may have several date-owning domains.
+
+Examples:
+
+- calendar events,
+- holidays,
+- timetable sessions,
+- assignment deadlines,
+- assessment dates.
+
+Do NOT duplicate domain data just to make one visual calendar.
+
+Inspect the existing architecture.
+
+If a unified read model already exists:
+
+use it appropriately.
+
+If it does not:
+
+do not invent a new synchronization system during this visual batch.
+
+---
+
+# 17. NOTIFICATIONS — DESKTOP
+
+The Notifications reference visually expands the notification experience.
+
+It presents:
+
+- page title,
+- notification filters,
+- All / Unread / Important-style navigation,
+- notification rows/cards,
+- unread markers,
+- timestamps,
+- contextual icons.
+
+The page should feel clean and highly scannable.
+
+---
+
+# 18. IMPORTANT — BATCH 1 NOTIFICATION WORK
+
+Notifications may already have been redesigned in Batch 1.
+
+Do NOT unnecessarily rebuild the same screen again.
+
+Treat this Batch 4 reference as:
+
+- refinement,
+- extended visual reference,
+- additional state guidance,
+- mobile/detail consistency.
+
+If the Batch 1 implementation already satisfies this direction:
+
+preserve it.
+
+Only improve what genuinely needs improvement.
+
+---
+
+# 19. NOTIFICATION HIERARCHY
+
+Each notification should clearly expose:
+
+1. What happened?
+2. Which domain does it belong to?
+3. When did it happen?
+4. Is it unread?
+5. Can the user navigate somewhere?
+
+Use type icons only when real notification type exists.
+
+---
+
+# 20. NOTIFICATION FILTERS
+
+The visual reference may imply:
+
+- All
+- Unread
+- Important
+
+Use only real filter behavior.
+
+If the actual API supports only:
+
+- All
+- Unread
+
+do not create a fake Important filter.
+
+The design can be adapted.
+
+---
+
+# 21. NOTIFICATION ROW DESIGN
+
+Unread notification:
+
+- slightly stronger surface,
+- clear unread indicator,
+- stronger title weight.
+
+Read notification:
+
+- calmer neutral surface.
+
+Do not use aggressive colors.
+
+---
+
+# 22. NOTIFICATIONS — MOBILE
+
+The mobile notification experience should remain:
+
+- fast,
+- simple,
+- touch-friendly.
+
+Use:
+
+- compact filter tabs,
+- clean list,
+- visible unread indicator,
+- easy navigation to target resource.
+
+Avoid nested excessive cards.
+
+---
+
+# 23. COMMUNICATIONS / MESSAGES — DESKTOP
+
+The Messages reference visually represents institution communication.
+
+However:
+
+DO NOT assume the application currently contains direct messaging.
+
+Inspect the repository first.
+
+Possible real communication domains may include:
+
+- Announcements,
+- Notifications,
+- Support,
+- institutional communication.
+
+If direct messaging exists:
+
+use this visual direction.
+
+If direct messaging does NOT exist:
+
+DO NOT build a chat backend simply to reproduce this image.
+
+---
+
+# 24. IF DIRECT MESSAGING EXISTS
+
+If a real messages/conversations system is already present, the visual direction should be:
+
+Desktop split layout:
+
+Left/side:
+- conversation list,
+- recent contacts/conversations,
+- unread indication,
+- search if functional.
+
+Main:
+- active conversation,
+- message bubbles,
+- timestamp,
+- composer,
+- attachment action only if supported.
+
+Keep the interface calm and professional.
+
+This is institutional messaging, not a social-media messenger.
+
+---
+
+# 25. MESSAGE BUBBLES
+
+Use a restrained message style.
+
+Own message:
+subtle brand-tinted bubble.
+
+Other message:
+neutral translucent surface.
+
+Avoid highly saturated chat colors.
+
+Timestamps should remain subtle.
+
+---
+
+# 26. MESSAGE COMPOSER
+
+If messaging exists, composer should be:
+
+- compact,
+- rounded,
+- accessible,
+- clearly actionable.
+
+Only show:
+
+- attachment,
+- emoji,
+- voice,
+
+if those functions genuinely exist.
+
+Do not put decorative dead icons in the composer.
+
+---
+
+# 27. IF DIRECT MESSAGING DOES NOT EXIST
+
+If the repository has no messaging domain:
+
+do not fabricate it.
+
+Instead:
+
+- keep existing communication features,
+- report `Messages` as a concept not currently source-backed,
+- do not implement a fake page,
+- do not create placeholder chat data.
+
+This is extremely important.
+
+---
+
+# 28. MESSAGES — MOBILE
+
+If real messaging exists, mobile should feel like a native messaging interface.
+
+Use:
+
+- conversation list,
+- clear avatars/initials,
+- last-message preview,
+- timestamps,
+- unread indicator,
+- focused conversation screen.
+
+Do not attempt a desktop split layout on a phone.
+
+---
+
+# 29. FILES — DESKTOP
+
+The Files concept represents a centralized file-management experience.
+
+Again:
+
+inspect repository functionality first.
+
+The existing platform already has file/storage capabilities associated with domains such as:
+
+- content,
+- assignments,
+- support,
+- attachments,
+- reports/exports.
+
+Do NOT automatically create a Google Drive-like global file system if the application does not have one.
+
+---
+
+# 30. IF A CENTRAL FILE SURFACE EXISTS
+
+If there is a real centralized file surface, use the visual direction shown:
+
+- page title,
+- Upload/Add File action,
+- filter tabs,
+- folders/resources,
+- file cards,
+- file type icon,
+- file name,
+- size,
+- contextual menu.
+
+The interface should feel like a curated academic file library.
+
+---
+
+# 31. FILE TYPE VISUAL LANGUAGE
+
+Use subtle type-specific accents.
+
+Examples:
+
+Folder:
+academic gold
+
+PDF:
+red/coral
+
+Presentation:
+orange
+
+Document:
+blue
+
+Spreadsheet:
+green
+
+Media:
+blue/teal
+
+Archive:
+neutral/gold
+
+External link:
+information blue
+
+Do not create a rainbow interface.
+
+---
+
+# 32. FILE CARDS
+
+Desktop file cards should show only useful metadata.
+
+Typical hierarchy:
+
+- icon,
+- name,
+- type,
+- size or item count,
+- contextual actions.
+
+Avoid clutter.
+
+---
+
+# 33. FILES — MOBILE
+
+The mobile concept presents files as a clean vertical list.
+
+This is generally better than a tiny grid.
+
+Use:
+
+- file/folder icon,
+- file name,
+- metadata,
+- compact action menu,
+- add/upload action when authorized.
+
+---
+
+# 34. IF GLOBAL FILES DO NOT EXIST
+
+If the repository only has domain-specific files:
+
+do not invent a new generic file repository.
+
+Instead:
+
+report that:
+
+`Central Files workspace is not currently source-backed.`
+
+Possible future enhancement can be noted.
+
+Do not silently change product architecture.
+
+---
+
+# 35. GLOBAL SEARCH — DESKTOP
+
+The Global Search reference represents a command-like search across the platform.
+
+This is a powerful concept but must be handled carefully.
+
+Before implementing:
+
+verify whether the application has a true cross-domain search API or search infrastructure.
+
+Do not simulate global search with incomplete client-side data.
+
+---
+
+# 36. GLOBAL SEARCH VISUAL DIRECTION
+
+If real global search exists:
+
+Desktop should use:
+
+- prominent search field,
+- clean results surface,
+- categories,
+- result type,
+- title,
+- short context,
+- optional category filters.
+
+Potential categories may include source-backed domains such as:
+
+- users,
+- content,
+- assignments,
+- assessments,
+- calendar.
+
+Use only real searchable domains.
+
+---
+
+# 37. SEARCH RESULT DESIGN
+
+Each result should expose:
+
+- type icon,
+- title,
+- contextual subtitle,
+- optional status,
+- destination.
+
+Results should be easy to scan.
+
+Avoid showing too much content.
+
+---
+
+# 38. SEARCH FILTERS / CATEGORIES
+
+The concept shows large category cards.
+
+These can be useful when backed by real search categories.
+
+But:
+
+do not create fake result counts.
+
+Do not hardcode category counts.
+
+Do not expose categories the user lacks permission to search.
+
+---
+
+# 39. SEARCH AUTHORIZATION
+
+Global search must obey exactly the same authorization as the underlying resources.
+
+Search must NOT become an authorization bypass.
+
+A user must never discover:
+
+- private grades,
+- another student’s attendance,
+- restricted Support cases,
+- private files,
+- unauthorized assessments,
+- other-tenant users
+
+merely through search results.
+
+---
+
+# 40. IF GLOBAL SEARCH DOES NOT EXIST
+
+Do NOT implement a fake search bar that only looks functional.
+
+If no canonical global-search backend exists:
+
+- do not create it during this frontend batch,
+- preserve any existing local/module searches,
+- report global search as a missing product capability,
+- optionally create only visual readiness where appropriate if it does not expose a dead control.
+
+A dead search interface is worse than no search interface.
+
+---
+
+# 41. GLOBAL SEARCH — MOBILE
+
+If source-backed, mobile search should feel fast and focused.
+
+Use:
+
+- full-width search field,
+- category shortcuts,
+- recent/suggested results if genuinely available,
+- simple vertical result list.
+
+Avoid displaying excessive metadata.
+
+---
+
+# 42. USER EXPERIENCE / APPEARANCE — DESKTOP
+
+The User Experience reference represents preferences such as:
+
+- appearance,
+- language,
+- font size,
+- display density.
+
+This is a conceptual UX/settings screen.
+
+Inspect the actual application before implementing.
+
+Some of these may already exist.
+
+Some may not.
+
+---
+
+# 43. APPEARANCE MODES
+
+The concept includes:
+
+- Light
+- Dark
+- System
+
+IMPORTANT:
+
+The approved redesign program is currently LIGHT-FIRST.
+
+Do NOT implement Dark Mode solely because it appears in the concept image unless the current repository already supports it or the user has explicitly approved it.
+
+If Dark Mode does not exist:
+
+do not create it in this batch.
+
+You may structure design tokens cleanly for future support.
+
+---
+
+# 44. LANGUAGE
+
+Language selection is source-backed.
+
+The product supports:
+
+- Arabic
+- English.
+
+The UX preferences screen may provide an elegant access point to the existing locale system.
+
+Preserve:
+
+- Arabic RTL,
+- English LTR,
+- locale persistence,
+- existing localization architecture.
+
+---
+
+# 45. FONT SIZE
+
+The concept shows text-size controls.
+
+Do not create application-specific font scaling unless the product currently supports it.
+
+The interface must already work with:
+
+- browser zoom,
+- OS text scaling,
+- accessibility text size.
+
+If app-level font-size preference does not exist:
+
+do not invent persistent preference behavior.
+
+---
+
+# 46. DISPLAY DENSITY
+
+The concept includes density modes such as:
+
+- Comfortable
+- Medium
+- Compact
+
+Again:
+
+only implement if real product preference architecture exists or if this can be safely supported without breaking current scope.
+
+Do not add a complex user-preference persistence system merely to match a concept.
+
+---
+
+# 47. USER EXPERIENCE — MOBILE
+
+The mobile UX reference behaves like a native preference page.
+
+Use:
+
+- grouped sections,
+- simple option cards,
+- clear selection,
+- large touch targets,
+- minimal clutter.
+
+Actual available preferences should determine the screen content.
+
+---
+
+# 48. BATCH 4 FUNCTIONAL MAPPING RULE
+
+For every reference:
+
+first answer internally:
+
+**Does the product actually support this feature?**
+
+Then proceed.
+
+Use the following behavior:
+
+Existing:
+redesign.
+
+Partial:
+improve the existing surface.
+
+Backend exists, UI weak:
+build the UI.
+
+Concept only:
+do not create unsupported product scope.
+
+---
+
+# 49. DO NOT CREATE FAKE PAGES
+
+Do not create a page that:
+
+- has static demo data,
+- has buttons that do nothing,
+- contains placeholder conversations,
+- contains fake files,
+- contains fake search results,
+- contains fake user preferences.
+
+Every production UI control should map to real behavior.
+
+---
+
+# 50. CALENDAR IS REAL FUNCTIONALITY
+
+The Calendar/Event feature is known to be a real product area.
+
+The Batch 4 reference should therefore be taken seriously as a strong visual target.
+
+Focus particularly on:
+
+- desktop calendar usability,
+- event filtering,
+- upcoming events,
+- mobile date navigation,
+- create/edit actions,
+- RTL.
+
+---
+
+# 51. NOTIFICATIONS ARE REAL FUNCTIONALITY
+
+Notifications are also a real product area.
+
+Use this batch to ensure the notification experience is fully consistent with the matured Campus design language.
+
+Do not introduce duplicate notification architecture.
+
+---
+
+# 52. COMMUNICATIONS MAY OVERLAP WITH BATCH 3
+
+Batch 3 already included communication/announcements concepts.
+
+Do not duplicate pages unnecessarily.
+
+If the existing implementation already maps communication into:
+
+- Announcements,
+- Notifications,
+- Support,
+
+continue using those.
+
+Batch 4 messaging visuals should only affect a genuine messaging domain if one exists.
+
+---
+
+# 53. FILES MAY OVERLAP WITH CONTENT
+
+Learning Content from Batch 2 already presents academic resources.
+
+Do not duplicate Content into a second file system merely because Batch 4 contains a Files concept.
+
+Determine whether:
+
+- centralized file management exists,
+- or Content already owns the appropriate academic library experience.
+
+Maintain clear domain ownership.
+
+---
+
+# 54. GLOBAL SEARCH MAY INTERACT WITH APP SHELL
+
+The concept image shows search prominently.
+
+If genuine global search exists:
+
+integrate it elegantly with the App Shell.
+
+Possible interaction:
+
+- top search field,
+- command/search page,
+- mobile search screen.
+
+If it does not:
+
+do not leave a fake search bar in AppShell.
+
+---
+
+# 55. CONSISTENT FILTER LANGUAGE
+
+Reuse the same filters/segmented controls established in previous batches.
+
+Selected state:
+
+- brand emerald,
+- clear contrast,
+- refined material.
+
+Unselected:
+
+- pale glass,
+- muted text,
+- thin border.
+
+Do not create new filter styles.
+
+---
+
+# 56. CONSISTENT SEARCH FIELD
+
+Where real search exists, use one shared visual pattern.
+
+Characteristics:
+
+- rounded,
+- translucent surface,
+- consistent icon,
+- calm placeholder,
+- clear focus ring,
+- proper RTL/LTR icon placement.
+
+---
+
+# 57. CONSISTENT FILE / RESOURCE ICONS
+
+Reuse the icon system.
+
+Do not create an entirely new icon family for file types.
+
+Use consistent container geometry and sizing.
+
+---
+
+# 58. CONSISTENT LIST ROWS
+
+Notifications, messages, files, and search results can share a family resemblance.
+
+A good Campus list row may include:
+
+- small icon/avatar,
+- title,
+- metadata,
+- status/context,
+- trailing action.
+
+But adapt based on feature.
+
+Do not force identical rows everywhere.
+
+---
+
+# 59. INFORMATION DENSITY
+
+Calendar:
+moderate density.
+
+Notifications:
+compact list.
+
+Messages:
+conversation density.
+
+Files:
+compact resource browser.
+
+Search:
+high scanability.
+
+Preferences:
+low-density grouped settings.
+
+Use context-appropriate density.
+
+---
+
+# 60. MOBILE DESIGN PHILOSOPHY
+
+Batch 4 mobile screens should feel especially native.
+
+Use:
+
+- short page titles,
+- full-width content,
+- grouped cards,
+- bottom sheets where appropriate,
+- large touch targets,
+- clear back behavior,
+- minimal ornamental content.
+
+Avoid desktop-like sidebars or tables on phones.
+
+---
+
+# 61. TABLET EXPERIENCE
+
+Tablet is important.
+
+Calendar may use a richer grid.
+
+Files may use:
+
+- 2-column grid,
+- or split layout.
+
+Search may show categories + results together.
+
+Preferences may use two-pane navigation.
+
+Use intelligent breakpoint behavior.
+
+---
+
+# 62. ARABIC RTL
+
+Batch 4 includes several interaction-heavy surfaces.
+
+Explicitly verify RTL for:
+
+Calendar:
+- month navigation,
+- weekday order,
+- arrows.
+
+Notifications:
+- list alignment,
+- timestamps,
+- unread indicator.
+
+Messaging:
+- bubbles,
+- conversation list,
+- composer.
+
+Files:
+- file names,
+- overflow menus.
+
+Search:
+- category cards,
+- result rows.
+
+Preferences:
+- selectors,
+- chevrons,
+- segmented controls.
+
+Arabic must feel intentionally designed.
+
+---
+
+# 63. ENGLISH LTR
+
+The same interfaces must remain excellent in English.
+
+Do not rely on fixed right-aligned positioning.
+
+Use logical layout.
+
+---
+
+# 64. DATE FORMATTING
+
+Calendar and Notifications depend strongly on dates.
+
+Use existing:
+
+- localization,
+- institution timezone,
+- formatting architecture.
+
+Do not use screenshot dates.
+
+Do not use client timezone incorrectly if institution timezone is canonical.
+
+---
+
+# 65. FILE NAMES
+
+File names may contain:
+
+- Arabic,
+- English,
+- mixed text,
+- long strings.
+
+Use correct bidi behavior.
+
+Do not allow long names to break cards.
+
+Use:
+
+- truncation,
+- tooltip/detail,
+- wrapping where appropriate.
+
+---
+
+# 66. MESSAGE TEXT
+
+If messaging is real:
+
+support:
+
+- long Arabic messages,
+- English,
+- mixed bidi text,
+- URLs,
+- timestamps.
+
+Message bubble widths should remain readable.
+
+---
+
+# 67. SEARCH RESULT TEXT
+
+Search should handle:
+
+- long titles,
+- Arabic/English mixed strings,
+- technical identifiers,
+- filenames.
+
+Use careful truncation.
+
+---
+
+# 68. EMPTY STATES
+
+Create/refine high-quality empty states.
+
+Examples conceptually:
+
+Calendar:
+No events.
+
+Notifications:
+You’re all caught up.
+
+Messages:
+No conversations.
+
+Files:
+No files.
+
+Search:
+No results.
+
+Preferences:
+usually not an empty state.
+
+Use actual localization.
+
+Do not over-illustrate.
+
+---
+
+# 69. LOADING STATES
+
+Use geometry-aware skeletons.
+
+Calendar:
+calendar/event panel skeleton.
+
+Notifications:
+list-row skeleton.
+
+Messages:
+conversation/message skeleton if real.
+
+Files:
+grid/list skeleton.
+
+Search:
+result skeleton.
+
+Preferences:
+setting-row skeleton only if data is async.
+
+---
+
+# 70. ERROR STATES
+
+Use consistent Campus error surfaces.
+
+Include:
+
+- clear message,
+- subtle danger styling,
+- retry where safe.
+
+Avoid full-page dramatic error screens unless truly necessary.
+
+---
+
+# 71. PERMISSION STATES
+
+The user must not see actions they cannot perform.
+
+Examples:
+
+Create Event
+Upload File
+Start Conversation
+Change global institution preference
+
+must remain capability-aware.
+
+Visual redesign cannot override authorization.
+
+---
+
+# 72. PRIVACY
+
+Batch 4 features may expose sensitive information.
+
+Ensure:
+
+Notifications:
+only current user audience.
+
+Messages:
+only authorized conversations.
+
+Files:
+resource-authorized.
+
+Search:
+only authorized resources.
+
+Calendar:
+only events the user may see.
+
+Never preload private data merely to hide it visually.
+
+---
+
+# 73. FILE SECURITY
+
+If Files is source-backed:
+
+object existence does not grant authority.
+
+Do not expose:
+
+- raw private object paths,
+- signed URLs persistently,
+- other users' files.
+
+Keep existing file authorization model.
+
+---
+
+# 74. SEARCH SECURITY
+
+If search is source-backed:
+
+search results must respect server-side authorization.
+
+Do not implement a global client-side index of private data.
+
+---
+
+# 75. MESSAGING SECURITY
+
+If direct messaging exists:
+
+conversation membership/authorization must remain server-owned.
+
+A conversation ID is not authorization.
+
+Do not expose other tenant conversations.
+
+---
+
+# 76. USER PREFERENCES
+
+Personal user preferences must not be confused with institution-wide settings.
+
+Separate:
+
+User preference:
+language, personal UI options where real.
+
+Institution setting:
+branding, timezone, supported locales, feature configuration.
+
+Do not blur these scopes.
+
+---
+
+# 77. DESIGN SYSTEM REUSE
+
+By Batch 4, the design system should already contain substantial reusable patterns.
+
+Reuse them.
+
+Examples may include:
+
+- AppShell,
+- glass panels,
+- page headers,
+- buttons,
+- segmented controls,
+- badges,
+- search fields,
+- list rows,
+- cards,
+- skeletons,
+- empty states,
+- dialogs,
+- sheets.
+
+Do not clone new versions unnecessarily.
+
+---
+
+# 78. DO NOT FORK COMPONENT STYLES
+
+Avoid:
+
+CalendarSearchField
+NotificationSearchField
+FileSearchField
+GlobalSearchInput
+
+if they are visually the same primitive.
+
+Use common components when appropriate.
+
+---
+
+# 79. GOLD ACCENT
+
+Gold can be used for:
+
+- important calendar dates,
+- premium folder icon,
+- high-priority notification,
+- select academic markers.
+
+Do not overuse it.
+
+---
+
+# 80. MOTION
+
+Batch 4 may use subtle motion for:
+
+- month transition,
+- tab selection,
+- opening event sheet,
+- message composer,
+- search results appearing,
+- preference selection.
+
+Keep movement fast and restrained.
+
+Respect reduced motion.
+
+---
+
+# 81. ACCESSIBILITY
+
+Maintain strong accessibility.
+
+Calendar:
+keyboard/date semantics where feasible.
+
+Notifications:
+list/link semantics.
+
+Messages:
+composer labeling.
+
+Files:
+file action labels.
+
+Search:
+search semantics and keyboard behavior.
+
+Preferences:
+radio/select/toggle semantics.
+
+Never sacrifice accessibility for glass aesthetics.
+
+---
+
+# 82. TOUCH TARGETS
+
+Mobile:
+
+- minimum comfortable tap areas,
+- no tiny overflow menus,
+- enough spacing around date controls,
+- easy file actions,
+- clear send button.
+
+---
+
+# 83. COLOR CONTRAST
+
+Glass surfaces must retain text contrast.
+
+Particularly check:
+
+- muted metadata,
+- gold text,
+- placeholder text,
+- disabled controls.
+
+Do not use overly transparent text.
+
+---
+
+# 84. PERFORMANCE
+
+Batch 4 can easily become heavy due to:
+
+- calendar,
+- files,
+- search,
+- glass,
+- messaging.
+
+Avoid:
+
+- unnecessary huge images,
+- full-screen blur stacks,
+- unnecessary animation,
+- expensive filtering on every render,
+- loading thousands of results.
+
+Use real product architecture efficiently.
+
+---
+
+# 85. SEARCH PERFORMANCE
+
+If global search exists:
+
+prefer server-side bounded search.
+
+Do not load entire datasets into the browser.
+
+Debounce appropriately if current architecture permits.
+
+But technical implementation decisions remain yours.
+
+---
+
+# 86. FILE PERFORMANCE
+
+Do not render enormous file collections unbounded.
+
+Use existing pagination/bounds if present.
+
+Do not preload file contents.
+
+---
+
+# 87. CALENDAR PERFORMANCE
+
+Avoid refetching all historical events for every interaction.
+
+Use the application’s actual calendar query strategy.
+
+Do not rewrite domain logic merely for visual design.
+
+---
+
+# 88. NO NEW LARGE DEPENDENCIES JUST FOR UI
+
+Do not add a new:
+
+- calendar framework,
+- file manager framework,
+- chat framework,
+- command palette framework,
+- theme framework
+
+unless absolutely necessary and justified.
+
+Prefer existing project capabilities.
+
+---
+
+# 89. DO NOT INVENT DARK MODE
+
+The concept shows appearance modes.
+
+Current approved visual direction is LIGHT-FIRST.
+
+Unless actual repository support exists:
+
+Dark Mode remains future-ready, not automatically required.
+
+---
+
+# 90. DO NOT INVENT FONT-SIZE STORAGE
+
+If the application does not have a user preferences model for font size:
+
+do not invent one.
+
+Accessibility through browser/OS scaling remains important.
+
+---
+
+# 91. DO NOT INVENT DENSITY SETTINGS
+
+Likewise, do not add persistence for UI density solely because the concept shows it.
+
+If useful, report as future enhancement.
+
+---
+
+# 92. DO NOT INVENT GLOBAL FILE MANAGER
+
+This deserves repetition.
+
+A domain-specific storage architecture does not automatically mean the user should have a global file-manager product.
+
+Only build it if the current repository/source supports it.
+
+---
+
+# 93. DO NOT INVENT MESSAGING
+
+Announcements + Notifications + Support do not automatically equal Direct Messaging.
+
+Do not create a chat feature during frontend redesign.
+
+---
+
+# 94. DO NOT INVENT GLOBAL SEARCH
+
+Module-specific searches do not automatically equal Global Search.
+
+Do not present a fake global search experience without canonical search functionality.
+
+---
+
+# 95. VISUAL DIFFERENCES ARE ALLOWED
+
+If one or more references depict unsupported functionality:
+
+your final Batch 4 implementation may contain fewer actual screens than the 12 visual references.
+
+That is acceptable.
+
+The goal is not to fake the screenshots.
+
+The goal is to make the REAL product better.
+
+---
+
+# 96. IF A REFERENCE IS NOT SOURCE-BACKED
+
+At completion, report:
+
+REFERENCE:
+<name>
+
+STATUS:
+NOT SOURCE-BACKED
+
+REAL PRODUCT MAPPING:
+<what exists instead>
+
+ACTION:
+<adapted / omitted / future enhancement>
+
+Do not hide the mismatch.
+
+---
+
+# 97. REFERENCE ORDER
+
+Use the attached images in this order:
+
+## DESKTOP
+
+1. Desktop Calendar & Events
+2. Desktop Notifications
+3. Desktop Messages
+4. Desktop Files
+5. Desktop Global Search
+6. Desktop User Experience / Appearance
+
+## MOBILE
+
+7. Mobile Calendar & Events
+8. Mobile Notifications
+9. Mobile Messages
+10. Mobile Files
+11. Mobile Global Search
+12. Mobile User Experience
+
+The Batch 4 overview board may also be included as general visual context.
+
+---
+
+# 98. VISUAL ESSENCE PER AREA
+
+### Calendar
+Time, planning, academic organization.
+
+### Notifications
+Awareness and action.
+
+### Messages
+Focused institutional conversation — only if real.
+
+### Files
+Structured access to resources — only if real.
+
+### Search
+Fast discovery across authorized information — only if real.
+
+### User Experience
+Personal comfort, localization, and appearance preferences — only where real.
+
+---
+
+# 99. EXPECTED QUALITY
+
+Every implemented Batch 4 surface should feel:
+
+- polished,
+- production-ready,
+- consistent,
+- responsive,
+- accessible,
+- localized,
+- secure,
+- intentional.
+
+The visual quality should meet or exceed the reference images.
+
+Generated mockups may contain visual artifacts.
+
+Do not reproduce those artifacts.
+
+---
+
+# 100. CREATIVE FREEDOM
+
+You are encouraged to improve:
+
+- layout,
+- hierarchy,
+- density,
+- mobile composition,
+- tablet behavior,
+- accessibility,
+- filtering,
+- search presentation,
+- empty states,
+- controls,
+- responsiveness.
+
+Do not treat the images as rigid blueprints.
+
+Treat them as an approved art direction.
+
+---
+
+# 101. FUNCTIONAL TRUTH
+
+Whenever there is conflict:
+
+**Repository functionality wins.**
+
+Examples:
+
+Image shows Messages.
+No messages module exists.
+→ Do not build fake chat.
+
+Image shows Global Search.
+No search backend exists.
+→ Do not build fake search.
+
+Image shows Dark Mode.
+No dark mode exists.
+→ Do not implement automatically.
+
+Image shows generic Files.
+Storage is domain-specific.
+→ Do not invent global drive.
+
+---
+
+# 102. VISUAL TRUTH
+
+Where real functionality exists and can be represented in several ways:
+
+the approved references and Campus identity guide the visual decision.
+
+Maintain:
+
+- emerald identity,
+- gold accents,
+- glass materials,
+- academic tone,
+- rounded surfaces,
+- premium whitespace,
+- native-feeling mobile UX.
+
+---
+
+# 103. RESPONSIBILITY
+
+You are responsible for inspecting the current repository and determining:
+
+- which Batch 4 concepts already exist,
+- which current routes/components map to them,
+- which have already been redesigned,
+- which are partial,
+- which are not source-backed,
+- which reusable components should be used,
+- how responsive behavior should work,
+- what UI differences are necessary.
+
+Do not require the user to tell you implementation details that can be determined from the codebase.
+
+---
+
+# 104. BATCH 4 SUCCESS CONDITION
+
+Batch 4 is successful if:
+
+- Calendar becomes premium and highly usable.
+- Notifications remain polished and consistent.
+- Any existing communication surface is visually improved.
+- Existing file/resource surfaces are improved without creating fake architecture.
+- Search is improved only to the extent real search functionality exists.
+- User preferences are improved only to the extent actual preferences exist.
+- Desktop/tablet/mobile quality remains high.
+- Arabic and English remain polished.
+- No fake feature is introduced.
+- No data/security behavior is weakened.
+
+---
+
+# 105. EXPECTED PRODUCT FEEL AFTER BATCH 4
+
+At this point in the redesign, the product should begin to feel broad and mature.
+
+A user should be able to navigate through:
+
+- academic work,
+- administration,
+- reporting,
+- communication,
+- calendar,
+- notifications,
+
+without any major visual inconsistency.
+
+Campus should now feel much closer to a finished commercial education operating system.
+
+---
+
+# FINAL INSTRUCTION
+
+Proceed with:
+
+**Frontend Redesign — Batch 4/14**
+
+using the attached desktop and mobile references.
+
+Continue the exact visual language established in Batches 1–3.
+
+Do not blindly implement conceptual features that are not actually supported by the current product.
+
+Use the existing repository as functional authority.
+
+Use the images as visual authority.
+
+Use senior product and frontend judgment to bridge the two.
+
+At completion, provide a concise summary containing:
+
+- which Batch 4 concepts were actually source-backed,
+- which screens were redesigned,
+- which concepts were adapted,
+- which concepts were omitted because they are not implemented,
+- important UX improvements,
+- mobile/tablet improvements,
+- meaningful differences from the mockups,
+- any future product capabilities discovered,
+- and whether Batch 4 is ready for review.
+
+Do not automatically begin Batch 5.

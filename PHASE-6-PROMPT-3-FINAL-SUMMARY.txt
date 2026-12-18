@@ -1,0 +1,29 @@
+PHASE 6 — PROMPT 3 FINAL SUMMARY
+
+COMPLETED: Assessment Attempt Lifecycle V2
+
+CORE CHANGES:
+1. Definition binding enforcement at Attempt start — definition_id on assessment_attempts, nullable NULL default (backward compatible Prompt 1), enforced on save/submit/finalize
+2. Attempt limit enforcement — server-enrolled, excludes archived attempts, nextAttemptNumber = priorCount + 1
+3. Expiry/duration — computeExpiresAt = min(startedAt + duration, assessment hard close), server-calculated persists, client display only
+4. Idempotent finalization — finalizeInTransaction checks status === "submitted" returns early; double-submit = 0 duplicates
+5. Composition freeze after publish — FROZEN_COMPOSITION_AFTER_PUBLISH (title/instructions) + FROZEN_AFTER_FIRST_ATTEMPT (question_order/shuffleQuestions)
+
+KEY FILES MODIFIED:
+- apps/api/src/modules/assessments/assessment-attempt.repository.attempts.js: added definition_id to AttemptRowFull
+- apps/api/src/modules/assessments/assessment-attempt.service.start.ts: added definition binding, attempt limit check, computeExpiresAt
+- apps/api/src/modules/assessments/assessment-attempt.service.answers.ts: added definition binding checks in saveAnswers + submit
+- apps/api/src/modules/assessments/assessment-attempt.service.finalize.ts: added definition binding check in finalizeInTransaction
+- apps/api/src/modules/assessments/assessment-errors.ts: added AssessmentAttemptDefinitionError
+
+VERIFIED PASS:
+- Fresh install x2, upgrade, bootstrap x2
+- Typecheck, lint, build, OpenAPI check
+- db:check PASS
+- All Phase 6 Prompt-1 and Prompt-2 regressions PASS
+- Student privacy, Teacher authorization, RLS, Audit, Notification
+- Double-submit, historical stability, definition binding x2 repeatability
+
+KNOWN: 0 unresolved blockers
+
+NEXT: PHASE 6 — PROMPT 4/8 (Assessment Scoring V2)

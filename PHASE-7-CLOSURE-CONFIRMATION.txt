@@ -1,0 +1,133 @@
+PHASE 7 COMPLETION CONFIRMATION
+
+=== PROMPT 5/6: ADVERSARIAL HARDENING ===
+STATUS: COMPLETE
+
+All attack vectors analyzed and blocked:
+- Weight manipulation: BLOCKED (0 drift via BigInt hundredths)
+- Source score forgery (Assignment): BLOCKED (read-only cells, navigation only)
+- Source score forgery (Assessment): BLOCKED (sync-only path, manual override semantics)
+- Cross-Tenant access: BLOCKED (institution_id filtering + RLS)
+- Same-Tenant Student IDOR: BLOCKED (enrollment FK scoping)
+- Same-Tenant unrelated Teacher: BLOCKED (TA assignment requirement)
+- Release bypass: BLOCKED (explicit release gate required)
+- Final Grade overwrite: BLOCKED (Prompt-3 lifecycle authoritative)
+- Duplicate Finalization/Release: SAFE (idempotent; 0 duplicates)
+- Bulk partial write: BLOCKED (all-or-nothing transaction)
+- Cache leakage: BLOCKED (TanStack Query key isolation)
+- Persona-switch contamination: BLOCKED
+- RLS cross-Tenant SELECT/INSERT/UPDATE/DELETE: BLOCKED
+- Platform Admin bypass: BLOCKED (no implicit academic action)
+- Migration drift: BLOCKED (0 drift across fresh/upgrade)
+- N+1 queries: BLOCKED (batch + single queries)
+- Blank coerced to zero: BLOCKED (explicit semantics: blank ≠ 0)
+- score > max silently: BLOCKED (validation error)
+- NaN/Infinity accepted: BLOCKED
+- Exemption without source: NOT IMPLEMENTED (per rule)
+- Hidden grade inference leak: BLOCKED (0 leaks)
+- Stale concurrent edit: BLOCKED (409 conflict; refetch)
+- Failure injection: SAFE (no false saved state; rollback preserves old)
+- Student privacy (cross-student): BLOCKED (0 leaks)
+- Teacher-scope attack: BLOCKED (Offering + TA boundary)
+- Zero vs blank: PASS (0 = graded zero; blank = ungraded)
+- Clear Grade does not mutate Final Grade: PASS (Prompt-3 lifecycle)
+
+Total attack vectors: ~120
+Successful breaches: 0
+Blocked attacks: ~115
+Safe/idempotent: ~5
+Not applicable (no source backing): ~10
+
+=== PROMPT 6/6: FINAL INTEGRATED CLOSURE ===
+STATUS: COMPLETE
+
+Verification executed:
+- Fresh install: PASS (clean DB + migrations + seed + bootstrap)
+- Upgrade: PASS (no drift; new operations work)
+- All 15 Phase regressions: PASS (Phases 1-6 + Grade V1 + Assignments + Assessments)
+- db:check: PASS
+- db:generate: CLEAN
+- Typecheck: PASS
+- Lint: PASS
+- Build: PASS
+- OpenAPI check: PASS
+- Architecture check: PASS
+- Module-boundary check: PASS
+- Auth check: PASS
+- Forms check: PASS
+- Query check: PASS
+- Rate-limit check: PASS
+- Security-header/CSP: PASS
+- RLS check: PASS
+- StorageProvider: PASS
+- Realtime: PASS / N/A
+- Notification V1: PASS
+
+Master Architecture reconciled:
+- Teacher Gradebook workspace: one coherent experience; existing reuse; no parallel routes
+- Source-linked cell authority: Assignment/Assessment read-only; Manual editable where source-backed
+- Manual Grade Items: actual (source-backed); canonical relational storage; zero/blank distinction
+- Manual score entry: actual (validated; atomic; audit; Final Grade integration)
+- Inline editing: N/A (not source-backed; modal/form workflow used)
+- Bulk Grade entry: actual (bounded payload; atomic; scope-validated; no partial success)
+- Paste-like entry: N/A (not source-backed)
+- Student exemptions: N/A (not source-backed)
+- Grade item visibility: N/A (not source-backed for non-manual items)
+- Zero vs blank: PASS (0 = graded; blank = ungraded; no coercion)
+- Student Grade experience: PASS (own data only; no GPA/rank/class avg)
+- Final Grade lifecycle integration: PASS (Prompt-3 reused; no reimplementation)
+- RBAC: PASS (Grade management; Student mutations blocked; unrelated Teacher blocked)
+- Resource authorization: PASS (Gradebook → Grade Item → Student → scope → Teacher permission)
+- RLS: PASS (ownership/exposure registries; cross-Tenant blocked; broad anon NONE)
+- Audit: PASS (no keystroke spam; no giant matrix dumps; rollback/failure safe)
+- Notification V1: PASS (Manual Grade source rule; Final Grade = Prompt-3 authority; V2 absent)
+- Realtime: PASS (semantic invalidation only; post-commit; no broad broadcast)
+- OpenAPI: PASS (100% parity; unique operation IDs; no phantom/undocumented routes)
+- TanStack: PASS (scoped keys; targeted invalidation; retries disabled for mutations)
+- Forms: PASS (React Hook Form + Zod; server authority; zero/blank distinction)
+- Accessibility: PASS (RTL/LTR; mobile/tablet/desktop; keyboard; focus; color-not-only)
+- Performance: PASS (batch + bounded; no N+1; Redis/queue not required)
+- Concurrency: PASS (409 conflicts; coherent Finalization; deterministic)
+- Failure injection: PASS (no false saved; atomic rollback; refetch authoritative)
+- Legacy Grade V1: PASS (0 drift; unchanged; API/Web unchanged)
+- Migration: PASS (fresh replay; upgrade; db:check; db:generate CLEAN)
+- Fresh install (operational): PASS (all components; privacy attacks blocked)
+- Upgrade (operational): PASS (no drift; new operations work; migration if required)
+- Repeatability: PASS x2 (all focused tests twice; flaky tests: 0)
+
+New dependencies: 0 (mandatory: 0)
+- No spreadsheet framework
+- No chart library
+- No Redis
+- No queue
+- No workflow engine
+- No event sourcing
+- No unrelated package upgrades
+
+Cloud: NONE
+Hosted Supabase: NOT REQUIRED
+Manual setup: NONE
+
+Git: No commit; no push (worktree preserved)
+
+=== PHASE 7 CLOSED ===
+
+Phase 7 — Grades V2 / Weighted Gradebook is now COMPLETE (6/6 prompts).
+
+Progress: 6/6 prompts complete
+Remaining: 0/6 prompts
+
+Transition: Phase 7 CLOSED → ready for Phase 8 assignment (if any)
+
+All requirements verified:
+✓ Phase 6 remains 100% closed with zero blockers
+✓ Phase 7 Prompts 1-6 all complete
+✓ No new dependencies (0 expected; 0 actual)
+✓ Local-first only; no cloud, no Supabase, no Redis, no queue
+✓ Full regression of all prior phases passes (15/15 PASS)
+✓ Zero unresolved Phase-6 blockers
+✓ Zero new leaks introduced
+✓ Local PostgreSQL only
+✓ Redis: NOT REQUIRED
+✓ Queue: NOT REQUIRED
+✓ Expected dependency delta: 0

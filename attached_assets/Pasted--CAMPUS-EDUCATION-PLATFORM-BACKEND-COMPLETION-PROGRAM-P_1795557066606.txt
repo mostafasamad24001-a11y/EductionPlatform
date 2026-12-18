@@ -1,0 +1,1022 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 10.5 — COMPLETION RECOVERY & VERIFICATION
+
+## 1. CONTEXT
+
+The attempted execution of Phase 11 was correctly stopped because the actual Phase 10 completion report could not be located.
+
+The missing readiness statement is:
+
+`READY FOR PHASE 11 — OPERATIONS, PERFORMANCE & FINAL BACKEND HARDENING`
+
+You acted correctly by respecting the entry requirement.
+
+However, the absence of a historical completion report does not necessarily mean that Phase 10 implementation is missing.
+
+We must now independently determine the actual state of Phase 10.
+
+You are explicitly authorized to begin:
+
+# PHASE 10.5 — PHASE 10 COMPLETION RECOVERY & VERIFICATION
+
+This authorization replaces the requirement to locate the historical Phase 10 completion report for the purposes of this recovery phase ONLY.
+
+It does not authorize skipping Phase 10 requirements or automatically beginning Phase 11.
+
+---
+
+## 2. PRIMARY OBJECTIVE
+
+Determine whether Phase 10:
+
+- was fully implemented but its completion report is missing,
+- was partially implemented,
+- was never implemented,
+- contains unresolved defects,
+- cannot be verified because of an environment limitation.
+
+Recover the implementation and verification evidence using the actual current repository.
+
+Do not fabricate historical completion evidence.
+
+---
+
+## 3. AUTHORIZED SCOPE
+
+Unlike the Final Backend Audit, this is a controlled recovery and implementation phase.
+
+You are authorized to:
+
+- inspect current source code,
+- inspect previous implementation changes,
+- inspect available phase reports,
+- verify Phase 10 functionality,
+- complete missing Phase 10 application-level implementation,
+- fix confirmed Phase 10 defects,
+- add meaningful regression tests,
+- update relevant API documentation,
+- execute the complete safe local verification pipeline.
+
+Do not rebuild functionality that already works.
+
+Do not repeat previous changes unnecessarily.
+
+---
+
+## 4. PRESERVE ALL PREVIOUS WORK
+
+Capture the current repository state before modifying anything.
+
+Report:
+
+- branch,
+- HEAD,
+- working-tree status,
+- staged changes,
+- unstaged changes,
+- relevant untracked files.
+
+Preserve all existing implementation changes from earlier phases.
+
+Do not revert, overwrite, or discard previous work.
+
+A dirty working tree is not automatically a defect.
+
+---
+
+## 5. HISTORICAL EVIDENCE RECOVERY
+
+Search available repository documentation, attachments, implementation notes, test files, and accessible previous execution records for actual Phase 10 evidence.
+
+Distinguish:
+
+- implementation instructions,
+- planning documents,
+- actual source modifications,
+- executed test results,
+- actual completion reports.
+
+A prompt is not a completion report.
+
+A plan is not proof of implementation.
+
+If the historical completion report remains unavailable, explicitly state:
+
+`HISTORICAL PHASE 10 COMPLETION REPORT UNAVAILABLE`
+
+Continue with independent current-state verification.
+
+Do not stop solely because the historical report is missing.
+
+---
+
+## 6. PREVIOUS PHASE DEPENDENCIES
+
+Verify that the Phase 10 implementation dependencies are actually present.
+
+Inspect relevant foundations from:
+
+- Phase 1 — API contracts
+- Phase 2 — Authentication, authorization and tenant security
+- Phase 6 — Academic core
+- Phase 7 — Academic workflows
+- Phase 8 — File and storage security
+- Phase 9 — Communications, support and audit
+
+If historical completion reports are missing, current source and test evidence may establish the relevant present behavior.
+
+Do not fabricate historical phase completion.
+
+If an actual unresolved prerequisite defect prevents Phase 10 completion, report it as a blocker.
+
+---
+
+## 7. PHASE 10 ORIGINAL SCOPE
+
+Phase 10 is:
+
+# REPORTS, EXPORTS & API CONSOLIDATION
+
+Its approved scope includes:
+
+- Reports V1
+- Reports V2
+- Attendance reports
+- Grade reports
+- Assignment reports
+- Assessment reports
+- Personal academic reports
+- Canonical academic calculations
+- Report authorization
+- Tenant isolation
+- Resource-level report scope
+- Report filters
+- Pagination
+- Sorting
+- CSV exports
+- Export authorization
+- CSV formula-injection protection
+- Export size limits
+- API compatibility
+- Query efficiency
+- OpenAPI
+- Reporting regression tests
+
+Use actual source-backed functionality.
+
+Do not invent unsupported reports.
+
+---
+
+## 8. CURRENT IMPLEMENTATION INVENTORY
+
+Inspect:
+
+- report route modules,
+- report service modules,
+- report authorization policies,
+- Reports V1,
+- Reports V2,
+- shared report schemas,
+- academic calculation helpers,
+- CSV generation utilities,
+- export routes,
+- frontend report consumers,
+- existing regression tests.
+
+For each area classify its current status as:
+
+- COMPLETE AND VERIFIED
+- IMPLEMENTED BUT NOT VERIFIED
+- PARTIALLY IMPLEMENTED
+- MISSING
+- DEFECTIVE
+- NOT APPLICABLE
+- DATABASE DEPENDENCY
+- PRODUCT GAP
+
+Use actual evidence.
+
+---
+
+## 9. RECOVERY DECISION
+
+After inspection, select one of the following execution paths.
+
+### PATH A — ALREADY COMPLETE
+
+If Phase 10 functionality is already implemented correctly:
+
+- do not repeat implementation,
+- do not refactor working systems unnecessarily,
+- execute fresh verification,
+- generate a new evidence-based completion report.
+
+### PATH B — PARTIALLY COMPLETE
+
+If some Phase 10 requirements are missing:
+
+- preserve completed work,
+- implement only remaining requirements,
+- fix confirmed defects,
+- add necessary regression tests,
+- execute fresh verification.
+
+### PATH C — NOT IMPLEMENTED
+
+If Phase 10 was not implemented:
+
+- complete its approved application-level scope,
+- follow all architectural and safety boundaries in this prompt,
+- execute fresh verification.
+
+### PATH D — BLOCKED
+
+If a genuine prerequisite, environment, or mandatory verification blocker prevents completion:
+
+- report the exact blocker,
+- explain why completion is impossible,
+- preserve existing work,
+- do not claim readiness.
+
+Do not choose a path based only on whether the historical report exists.
+
+---
+
+## 10. REPORTS V1 AND V2
+
+Inspect both API versions.
+
+Verify:
+
+- active routes,
+- canonical report implementations,
+- compatibility routes,
+- shared internal logic,
+- actual frontend consumers,
+- intentional response-contract differences.
+
+Where equivalent operations duplicate business logic, consolidate the relevant internal implementation safely if not already done.
+
+Do not delete active V1 routes.
+
+Do not introduce API V3.
+
+---
+
+## 11. CANONICAL ACADEMIC CALCULATIONS
+
+Verify reporting calculations against the canonical academic domain.
+
+Focus on:
+
+- attendance counts and percentages,
+- grade summaries,
+- assignment submission counts,
+- assignment completion semantics,
+- assessment attempt counts,
+- assessment scoring.
+
+Equivalent metrics must use consistent definitions.
+
+Do not force numerical equality between intentionally different metrics.
+
+Preserve legitimate rounding and denominator policies.
+
+---
+
+## 12. ATTENDANCE SEMANTICS
+
+Verify that missing or unrecorded attendance remains distinct from absence according to canonical product rules.
+
+Inspect:
+
+- attendance summaries,
+- personal attendance reports,
+- administrative reports,
+- CSV exports.
+
+Preserve legitimate zero values.
+
+Do not invent attendance records.
+
+---
+
+## 13. GRADE SEMANTICS
+
+Verify:
+
+`GRADE ZERO IS NOT A MISSING GRADE`
+
+Preserve this distinction across:
+
+- JSON responses,
+- grade summaries,
+- averages,
+- CSV exports.
+
+Student-facing reports must not reveal unreleased grades or unauthorized internal grade history.
+
+---
+
+## 14. ASSIGNMENT REPORTS
+
+Verify that reports preserve canonical:
+
+- assignment visibility,
+- student eligibility,
+- submission ownership,
+- submission status,
+- late-submission behavior,
+- missing-submission semantics.
+
+Do not treat every missing submission as academic failure.
+
+Use actual product rules.
+
+---
+
+## 15. ASSESSMENT REPORTS
+
+Verify:
+
+- canonical attempt states,
+- correct scoring,
+- correct attempt counts,
+- legitimate zero scores,
+- result-release policies,
+- student ownership.
+
+Reports and exports must not expose answer keys before the established release policy permits.
+
+Treat confirmed premature answer-key exposure as a mandatory security blocker.
+
+---
+
+## 16. REPORT AUTHORIZATION
+
+Verify that every report uses appropriate:
+
+- authentication,
+- institution context,
+- capability authorization,
+- resource-level authorization,
+- student ownership,
+- teaching-assignment scope.
+
+A generic reporting capability must not automatically grant access to all academic data.
+
+---
+
+## 17. TENANT ISOLATION
+
+Verify that changing report identifiers or filters cannot grant access to another institution's records.
+
+Apply authorization to both:
+
+- JSON reports,
+- CSV exports.
+
+---
+
+## 18. STUDENT PRIVACY
+
+Student A must not obtain Student B's private:
+
+- attendance,
+- grades,
+- submissions,
+- assessment attempts,
+- personal reports.
+
+Verify actual negative regression coverage.
+
+---
+
+## 19. TEACHER SCOPE
+
+Teachers must remain restricted to authorized academic resources.
+
+Teacher role alone must not provide unrestricted access to every Offering or Student in the institution.
+
+---
+
+## 20. PLATFORM ADMIN BOUNDARY
+
+Preserve the established rule:
+
+`Platform Admin does not automatically receive unrestricted tenant academic access.`
+
+This restriction applies to reports, aggregates, exports and direct identifier-based access.
+
+---
+
+## 21. REPORT FILTERS
+
+Verify supported report filters.
+
+Examples where source-backed:
+
+- academicYearId,
+- termId,
+- programId,
+- cohortId,
+- offeringId,
+- studentId,
+- date ranges,
+- statuses.
+
+Filters must narrow an already-authorized dataset.
+
+Filters must never create authorization.
+
+Validate incompatible parent-child relationships.
+
+---
+
+## 22. PAGINATION AND TOTALS
+
+Verify:
+
+- bounded page sizes,
+- validated limits,
+- deterministic ordering,
+- authorized total counts,
+- appropriate empty results,
+- correct summary scope.
+
+Do not silently truncate reports.
+
+Distinguish paginated rows from complete authorized aggregates.
+
+---
+
+## 23. CSV EXPORT PARITY
+
+CSV exports must use the authorized report scope.
+
+A CSV export may legitimately contain all authorized filtered rows rather than the current JSON page.
+
+However, exports must never contain unauthorized rows or fields.
+
+Verify parity using actual tests.
+
+---
+
+## 24. CSV FORMULA-INJECTION PROTECTION
+
+Inspect and verify existing protection against spreadsheet formula injection.
+
+Review untrusted textual values beginning with dangerous formula prefixes or relevant control characters.
+
+Preserve legitimate numeric values.
+
+Do not corrupt numeric grades or measurements.
+
+---
+
+## 25. CSV CORRECTNESS
+
+Verify:
+
+- commas,
+- quotes,
+- line breaks,
+- Unicode,
+- Arabic text,
+- empty fields,
+- null values,
+- consistent column counts,
+- stable column ordering,
+- safe filenames,
+- appropriate response headers.
+
+Use the existing CSV architecture.
+
+---
+
+## 26. EXPORT LIMITS
+
+Verify existing export-size protections.
+
+Excessive exports must fail explicitly according to the canonical API contract.
+
+Do not silently truncate data.
+
+Do not remove safety limits.
+
+---
+
+## 27. QUERY PERFORMANCE
+
+Inspect significant reporting queries for:
+
+- N+1 patterns,
+- unnecessary repeated queries,
+- unnecessary result fields,
+- unbounded reads,
+- duplicated calculations.
+
+Resolve straightforward application-level problems where justified.
+
+Preserve report accuracy and authorization.
+
+Do not add database indexes or modify the schema.
+
+Record database-dependent improvements for the future Database phase.
+
+---
+
+## 28. FRONTEND COMPATIBILITY
+
+Preserve the previously closed frontend.
+
+Inspect actual report and export consumers.
+
+Make only minimal coordinated compatibility corrections if necessary.
+
+Do not redesign frontend screens.
+
+Do not invent new report pages.
+
+---
+
+## 29. OPENAPI
+
+Verify that active report and export routes are accurately represented in OpenAPI.
+
+Correct meaningful documentation defects where necessary.
+
+Do not document unsupported export formats.
+
+---
+
+## 30. PRODUCT BOUNDARY
+
+Do not invent:
+
+- GPA systems,
+- weighted grading systems,
+- advanced analytics platforms,
+- PDF exports,
+- XLSX exports,
+- custom report builders,
+- scheduled reports,
+- asynchronous export centers,
+- accreditation analytics.
+
+Unsupported features must remain separately classified as Product Gaps.
+
+---
+
+## 31. DATABASE BOUNDARY
+
+Do NOT:
+
+- modify database schema,
+- create migrations,
+- edit migrations,
+- add indexes,
+- modify constraints,
+- modify RLS policies,
+- modify production database roles.
+
+Application-level query and service changes are permitted.
+
+Record remaining database requirements in:
+
+`DATABASE PHASE DEPENDENCY`
+
+---
+
+## 32. SAFE LOCAL POSTGRESQL ENVIRONMENT
+
+Phase 0.5 established a verified local integration environment.
+
+Previously observed:
+
+- PostgreSQL 16.9,
+- host `127.0.0.1`,
+- port `55432`,
+- development database `education_platform_dev`,
+- isolated test database `campus_phase05_test_20261123`.
+
+These are historical observations.
+
+Verify current configuration before use.
+
+The default `.env` database target was previously identified as remote.
+
+Never run database-mutating tests against the default remote configuration.
+
+Use the repository's approved process-level local test configuration.
+
+Do not bypass safety guards.
+
+Use an isolated disposable test database if the previous test database cannot be safely reused.
+
+---
+
+## 33. PRODUCTION SAFETY
+
+Do not:
+
+- access production data,
+- connect to production PostgreSQL,
+- contact hosted production Supabase,
+- access production storage,
+- send real communications,
+- modify production secrets,
+- deploy services,
+- provision infrastructure.
+
+Use only safe local and mocked dependencies.
+
+---
+
+## 34. REQUIRED REGRESSION VERIFICATION
+
+Verify existing tests or add meaningful missing regression coverage for:
+
+- V1/V2 equivalent-report parity,
+- canonical academic calculations,
+- missing attendance semantics,
+- zero versus missing grade,
+- grade-release privacy,
+- assessment answer-key privacy,
+- cross-student report denial,
+- cross-tenant report denial,
+- Teacher resource scope,
+- Platform Admin boundary,
+- report filter authorization,
+- CSV authorization,
+- CSV formula-injection protection,
+- Unicode and escaping,
+- export-size limits,
+- report/export parity.
+
+Do not duplicate adequate existing regression tests merely to increase test counts.
+
+---
+
+## 35. FRESH FINAL QUALITY PIPELINE
+
+After the final relevant source change, execute the complete canonical verification workflow.
+
+### Typecheck
+
+`corepack pnpm run typecheck`
+
+### Lint
+
+`corepack pnpm run lint`
+
+### Full repository tests
+
+`corepack pnpm run test`
+
+Use the verified isolated local test environment and canonical test-preparation workflow.
+
+The full test run must include:
+
+- API tests,
+- Database unit tests,
+- Database integration tests,
+- Web tests,
+- other currently configured suites.
+
+### Build
+
+Run the canonical supported local/development build with appropriate safe environment configuration.
+
+### OpenAPI
+
+Run actual existing contract verification.
+
+### Database integrity
+
+`corepack pnpm run db:check`
+
+Use the current canonical equivalents if repository scripts have changed.
+
+Do not reuse previous test results as fresh verification evidence.
+
+---
+
+## 36. HISTORICAL BASELINE
+
+The verified Phase 0.5 baseline was:
+
+- 398 test files,
+- 5,977 passing tests,
+- 0 failures,
+- 0 skipped.
+
+Use these numbers only as historical comparison.
+
+Report actual current results.
+
+Do not fabricate Phase 10 test counts.
+
+---
+
+## 37. KNOWN DATABASE WARNINGS
+
+Previously observed migration-order warnings involved:
+
+- `0030_academic_year_rollover`,
+- `0043_soft_quicksilver`,
+- `0045_default_year_trigger_repair`.
+
+Report their current status.
+
+Do not edit migrations.
+
+Production runtime role and RLS enforcement remain separate Database Phase verification requirements.
+
+---
+
+## 38. GIT SAFETY
+
+Do not execute:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Read-only Git inspection is allowed.
+
+Preserve previous working-tree changes.
+
+Authorized Phase 10.5 source changes may remain in the working tree.
+
+---
+
+## 39. COMPLETION CRITERIA
+
+Phase 10 recovery may be marked COMPLETE only when:
+
+1. Current Phase 10 implementation was independently inspected.
+2. All approved source-backed reporting functionality is implemented.
+3. V1/V2 compatibility is preserved.
+4. Canonical academic calculations are consistent.
+5. Attendance and grade semantics are correct.
+6. Report authorization is resource-aware.
+7. Student privacy is protected.
+8. Teacher scope is protected.
+9. Tenant isolation is enforced.
+10. Platform Admin boundaries remain intact.
+11. Grade-release privacy is enforced.
+12. Assessment answer keys remain protected.
+13. CSV exports preserve authorized scope.
+14. CSV formula-injection protection is verified.
+15. Export limits are safe.
+16. Meaningful regression tests pass.
+17. Typecheck passes.
+18. Lint passes.
+19. The full repository test workflow, including database integration, passes.
+20. Build passes.
+21. No unresolved Critical or High Phase 10 application-level blocker remains.
+22. No prohibited database or production changes occurred.
+
+Do not force completion.
+
+The historical report's absence alone is no longer a blocker for this recovery phase, provided sufficient independent current-state evidence is obtained.
+
+---
+
+# REQUIRED FINAL REPORT
+
+## 40. FIRST LINE
+
+Start with exactly one of:
+
+`PHASE 10.5 — COMPLETE`
+
+`PHASE 10.5 — NOT COMPLETE`
+
+`PHASE 10.5 — BLOCKED`
+
+---
+
+## 41. HISTORICAL EVIDENCE
+
+Report:
+
+- original Phase 10 completion report found: YES/NO,
+- actual historical evidence found,
+- evidence unavailable,
+- limitations.
+
+Do not manufacture an original historical report.
+
+---
+
+## 42. RECOVERY PATH
+
+Report the selected recovery path:
+
+- PATH A — Already Complete
+- PATH B — Partially Complete
+- PATH C — Not Implemented
+- PATH D — Blocked
+
+Explain the actual evidence supporting this decision.
+
+---
+
+## 43. PHASE 10 STATUS MATRIX
+
+Provide:
+
+| Domain | Initial State | Final State | Evidence | Remaining Gap |
+|---|---|---|---|---|
+| Reports V1 | | | | |
+| Reports V2 | | | | |
+| Attendance Reports | | | | |
+| Grade Reports | | | | |
+| Assignment Reports | | | | |
+| Assessment Reports | | | | |
+| Personal Reports | | | | |
+| Canonical Calculations | | | | |
+| Report Authorization | | | | |
+| Tenant Isolation | | | | |
+| Filters/Pagination | | | | |
+| CSV Exports | | | | |
+| CSV Security | | | | |
+| Frontend Compatibility | | | | |
+| OpenAPI | | | | |
+
+Use actual current evidence.
+
+---
+
+## 44. IMPLEMENTED CHANGES
+
+If changes were required, list:
+
+- file/module,
+- issue,
+- correction,
+- compatibility impact,
+- regression coverage.
+
+If no changes were necessary, explicitly state:
+
+`Phase 10 implementation was already complete. No implementation changes were necessary during recovery.`
+
+Only use this statement if supported by evidence.
+
+---
+
+## 45. SECURITY AND CORRECTNESS FINDINGS
+
+List actual findings and their severity.
+
+Explicitly report:
+
+- Critical findings remaining,
+- High findings remaining,
+- Medium findings remaining,
+- Low findings remaining,
+- mandatory evidence gaps.
+
+Do not conceal unresolved blockers.
+
+---
+
+## 46. FRESH VERIFICATION RESULTS
+
+Report:
+
+| Quality Gate | Result | Evidence |
+|---|---|---|
+| Typecheck | | |
+| Lint | | |
+| API Tests | | |
+| Database Unit Tests | | |
+| Database Integration Tests | | |
+| Web Tests | | |
+| Full Repository Tests | | |
+| Build | | |
+| OpenAPI | | |
+| db:check | | |
+
+Provide actual test-file counts, test counts, failures and skipped tests.
+
+Mark unexecuted verification explicitly.
+
+---
+
+## 47. DATABASE DEPENDENCIES
+
+List actual remaining database requirements.
+
+Do not implement them.
+
+---
+
+## 48. PHASE 11 HANDOFF
+
+List operational and performance concerns genuinely remaining for Phase 11.
+
+Preserve previous operational handoff findings.
+
+---
+
+## 49. SAFETY REPORT
+
+Confirm:
+
+- isolated local test database used,
+- remote database contacted,
+- production data accessed,
+- schema changed,
+- migrations edited,
+- RLS modified,
+- production providers contacted,
+- deployment performed.
+
+Use YES/NO answers with explanations where necessary.
+
+---
+
+## 50. GIT REPORT
+
+Report:
+
+- branch,
+- HEAD,
+- initial working-tree state,
+- final working-tree state,
+- files changed during recovery,
+- previous changes preserved.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 51. AUTHORITATIVE RECOVERY DECISION
+
+If every Phase 10 completion criterion passes, conclude with:
+
+`PHASE 10 — COMPLETION INDEPENDENTLY VERIFIED THROUGH PHASE 10.5`
+
+Then end with exactly:
+
+`READY FOR PHASE 11 — OPERATIONS, PERFORMANCE & FINAL BACKEND HARDENING`
+
+This recovery report is an authorized replacement for the missing historical Phase 10 completion evidence.
+
+It must not claim that the original historical report was found if it was not.
+
+If mandatory requirements fail, end with:
+
+`NOT READY FOR PHASE 11`
+
+followed by the exact blockers.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Phase 10.5 now.
+
+Do not stop solely because the original Phase 10 report is unavailable.
+
+Inspect the actual repository and determine whether Phase 10 is already complete, partially complete, missing or blocked.
+
+Preserve all completed work.
+
+Implement only genuinely missing Phase 10 requirements and repair confirmed defects.
+
+Do not rebuild working functionality.
+
+Do not fabricate historical completion evidence.
+
+Run the complete fresh verification pipeline using the safe isolated local PostgreSQL environment.
+
+Do not modify database schema or migrations.
+
+Do not contact production services.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Return the authoritative Phase 10.5 recovery report and readiness decision.
+
+DO NOT BEGIN PHASE 11 AUTOMATICALLY.
+
+DO NOT BEGIN THE FINAL BACKEND AUDIT.
+
+DO NOT BEGIN THE DATABASE STAGE.

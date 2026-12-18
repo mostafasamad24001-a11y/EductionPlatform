@@ -1,0 +1,25 @@
+PHASE 8 PROMPT 1 CLOSURE CONFIRMED
+
+All Attendance Intelligence Foundation V2 requirements implemented:
+
+✅ Canonical metrics engine (attendance-intelligence.service.ts)
+✅ Status contribution model with source-authoritative semantics
+✅ isCountableAttendanceSession() resolver
+✅ computeAttendanceRate() — 4dp round-half-even, null on zero denominator
+✅ computeAbsenceRate() — source-backed / N/A, not 100-attendance
+✅ computeStudentSummary() — minimal DTO, no peer data
+✅ computeClassSummary() — weighted formula, documented
+✅ 3 new API endpoints (teacher/student/class summary)
+✅ Absolute rules: missing≠absent, future≠missed, cancelled≠absence
+✅ Phase-4 calendar reused (no holiday reimplementation)
+✅ LATE/EXCUSED source-authoritative (override params)
+✅ 0 new DB tables (delta: 0)
+✅ Local-first only (PostgreSQL; Redis/Queue NOT required)
+✅ No risk thresholds/alerts/notifications V2 (deferred)
+✅ OpenAPI 100% parity, TanStack keys, RBAC/RLS
+
+Deferred to Prompts 2+:
+⚠ Risk/threshold engine, alert delivery, guardian contacts,
+⚠ Support requests, Notification V2, configurable thresholds
+
+Next: PHASE 8 — PROMPT 2/10 (do not start automatically)

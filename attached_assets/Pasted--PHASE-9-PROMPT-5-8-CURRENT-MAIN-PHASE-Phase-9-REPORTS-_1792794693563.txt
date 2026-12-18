@@ -1,0 +1,6416 @@
+نكمل الآن:
+
+PHASE 9 — PROMPT 5/~8
+
+CURRENT MAIN PHASE:
+Phase 9 — REPORTS V2 + EXPORTS
+
+COMPLETED:
+Prompt 1/~8 — Reports V2 Foundation
+Prompt 2/~8 — Attendance Reports V2
+Prompt 3/~8 — Grades / Gradebook Reports V2
+Prompt 4/~8 — Assignments + Assessments + Academic Progress Reports V2
+
+CURRENT:
+Prompt 5/~8 — Export Foundation
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+3 Prompts في Phase 9.
+
+الخطة المتبقية:
+
+Prompt 6/~8
+EXPORT OPERATIONS
++
+LARGE DATASETS
++
+ASYNC EXPORTS WHERE SOURCE-BACKED
++
+EXPORT HISTORY / DOWNLOAD LIFECYCLE / RETENTION / RETRIES / JOB STATE
+
+Prompt 7/~8
+PHASE-9 ADVERSARIAL HARDENING
+
+Prompt 8/~8
+FINAL 100% INTEGRATED PHASE-9 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after Prompt 4.
+
+Do NOT rebuild:
+
+Reports V2 Foundation
+Attendance Reports V2
+Grade Reports V2
+Assignment Reports V2
+Assessment Reports V2
+Academic Progress Reports if source-backed
+Storage
+Notification architecture
+
+Inspect repository state first.
+
+Do NOT assume exact:
+
+file names
+route names
+migration IDs
+table names
+permissions
+schemas
+report keys
+test counts
+
+from this prompt.
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+
+هذا البرومبت الآن ينقلنا لأول مرة من:
+
+REPORT VIEW
+
+إلى:
+
+EXPORT RENDERING
+
+
+لكن أهم قاعدة:
+
+EXPORT
+≠
+SECOND REPORT ENGINE
+
+
+يعني لا نريد:
+
+Web Report SQL
+و
+CSV SQL
+و
+XLSX SQL
+و
+PDF SQL
+
+كل واحد يحسب البيانات بطريقة مختلفة.
+
+
+نريد:
+
+CANONICAL REPORT SERVICE
+        │
+        ├── Web DTO
+        ├── CSV Renderer
+        ├── XLSX Renderer
+        └── PDF Renderer
+
+حسب الـformats التي يدعمها المصدر فعليًا.
+
+
+إذا Attendance Report يقول:
+
+82.35%
+
+فالـCSV والـXLSX والـPDF يجب أن يعكسوا نفس الحقيقة canonical، وليس كل Export يعيد الحساب.
+
+
+إذا Grade Report Student-safe يخفي:
+
+unreleased Grade
+
+فالـExport الخاص بالـStudent يجب أن يخفيه أيضًا.
+
+لا يوجد:
+
+"Export has more data because it runs on backend."
+
+
+والـExport authorization يجب أن يكون:
+
+REPORT AUTHORIZATION
++
+SAME FILTER AUTHORIZATION
++
+SAME RESOURCE SCOPE
++
+SAME AUDIENCE PROJECTION
+
+ثم rendering.
+
+
+أيضًا:
+
+DOWNLOAD
+≠
+PUBLIC FILE URL
+
+
+والـExports قد تحتوي بيانات أكاديمية حساسة جدًا.
+
+لذلك:
+
+NO PUBLIC STORAGE
+NO PERMANENT SIGNED URL
+NO GUESSABLE PATH
+NO CROSS-TENANT DOWNLOAD
+NO PEER DOWNLOAD
+NO EXPORT-ID ENUMERATION
+
+
+Prompt 5 يبني:
+
+safe bounded synchronous export foundation
+
+أما:
+
+large background export jobs
+async processing
+export history
+retention
+retry
+expired-download lifecycle
+job queue semantics
+
+فتكون في Prompt 6 فقط إذا source-backed.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 9 — REPORTS V2 + EXPORTS
+
+PROMPT 5 OF APPROXIMATELY 8
+
+EXPORT FOUNDATION
++
+MASTER-ARCHITECTURE EXPORT REQUIREMENT AUDIT
++
+REPORTS-V2 EXPORT RECONCILIATION
++
+CANONICAL REPORT → EXPORT PIPELINE
++
+NO SECOND REPORT QUERY PATH
++
+NO SECOND AUTHORIZATION PATH
++
+NO SECOND FORMULA PATH
++
+FORMAT CAPABILITY MATRIX
++
+REPORT-SPECIFIC EXPORT ELIGIBILITY
++
+CSV EXPORT WHERE SOURCE-BACKED
++
+XLSX EXPORT WHERE SOURCE-BACKED
++
+PDF REPORT EXPORT WHERE SOURCE-BACKED
++
+SYNCHRONOUS BOUNDED EXPORT FOUNDATION
++
+EXPORT AUTHORIZATION
++
+EXPORT FILTER PARITY
++
+EXPORT RESOURCE-SCOPE PARITY
++
+EXPORT AUDIENCE-PROJECTION PARITY
++
+EXPORT COLUMN PROJECTION
++
+EXPORT COLUMN ORDER
++
+EXPORT FIELD PRIVACY
++
+EXPORT METADATA
++
+SAFE FILENAMES
++
+SAFE CONTENT-DISPOSITION
++
+CONTENT-TYPE
++
+CONTENT-LENGTH WHERE PRACTICAL
++
+UTF-8
++
+BOM DECISION FOR CSV SOURCE-FIRST
++
+CSV FORMULA-INJECTION DEFENSE
++
+CSV DELIMITER / QUOTING
++
+CSV NEWLINE HANDLING
++
+XLSX CELL-INJECTION DEFENSE
++
+XLSX TYPE PRESERVATION
++
+XLSX SHEET NAME SAFETY
++
+XLSX COLUMN WIDTH / FORMATTING
++
+XLSX DATE / NUMBER / PERCENTAGE FORMATS
++
+PDF SAFE RENDERING
++
+PDF TEXT WRAPPING
++
+PDF PAGE BREAKS
++
+PDF TABLE PAGINATION
++
+PDF RTL / LTR
++
+PDF ARABIC / ENGLISH TEXT
++
+PDF NUMBER / DATE / PERCENTAGE FORMATTING
++
+PDF NO HTML / SCRIPT EXECUTION
++
+NO UNRELEASED DATA LEAK
++
+NO PEER DATA LEAK
++
+NO PRIVATE FILE URL LEAK
++
+NO ANSWER-KEY LEAK
++
+NO INTERNAL SUPPORT DATA LEAK
++
+NO AUTHORIZATION BYPASS
++
+NO CLIENT-CONTROLLED COLUMN ESCALATION
++
+NO CLIENT-CONTROLLED AUDIENCE ESCALATION
++
+NO CLIENT-CONTROLLED TENANT
++
+STREAMING / BOUNDED MEMORY FOUNDATION
++
+SYNCHRONOUS EXPORT SIZE LIMIT
++
+ROW LIMIT
++
+CELL LIMIT
++
+COLUMN LIMIT
++
+STRING LENGTH LIMIT WHERE NEEDED
++
+NO LIMIT=ALL REPORT HACK
++
+NO WHOLE-TENANT MEMORY LOAD
++
+NO GIANT BUFFER WHERE A STREAM IS PRACTICAL
++
+ASYNC DECISION DEFERRED TO PROMPT 6 WHERE NEEDED
++
+PRIVATE DOWNLOAD RESPONSE
++
+NO PUBLIC STORAGE
++
+NO PERMANENT SIGNED URL
++
+AUDIT POLICY SOURCE-FIRST
++
+RATE LIMIT
++
+ABUSE CONTROL
++
+API
++
+OPENAPI
++
+SHARED CONTRACTS
++
+WEB EXPORT ACTIONS
++
+DOWNLOAD UX
++
+ACCESSIBILITY
++
+RTL / LTR
++
+RESPONSIVE
++
+CACHE / BROWSER STORAGE PRIVACY
++
+ERROR PRIVACY
++
+LOG PRIVACY
++
+RLS
++
+RBAC
++
+FAILURE INJECTION
++
+CONCURRENCY
++
+PERFORMANCE
++
+FRESH INSTALL
++
+LEGACY UPGRADE
++
+FULL REGRESSION
++
+LOCAL-FIRST ONLY
++
+NO CLOUD
++
+NO COMMIT / PUSH
+
+
+Continue from the repository after successful completion of:
+
+PHASE 0 — LOCAL-FIRST FOUNDATION
+COMPLETE
+
+PHASE 1 — SECURITY / DATA FOUNDATION
+COMPLETE
+
+PHASE 2 — CORE ARCHITECTURE + SECURITY
+COMPLETE
+
+PHASE 3 — INSTITUTION CONFIGURATION + PLATFORM OPERATIONS
+COMPLETE
+
+PHASE 4 — ACADEMIC LIFECYCLE + CALENDAR
+CLOSED
+
+PHASE 5 — ASSIGNMENTS V2 + GENERALIZED STORAGE
+CLOSED
+
+PHASE 6 — ASSESSMENTS V2 + QUESTION BANK
+CLOSED
+
+PHASE 7 — GRADES V2 / WEIGHTED GRADEBOOK
+CLOSED
+
+PHASE 8 — ATTENDANCE INTELLIGENCE + NOTIFICATIONS V2 + SUPPORT
+CLOSED
+
+PHASE 9 — PROMPT 1
+REPORTS V2 FOUNDATION
+COMPLETE
+
+PHASE 9 — PROMPT 2
+ATTENDANCE REPORTS V2
+COMPLETE
+
+PHASE 9 — PROMPT 3
+GRADES / GRADEBOOK REPORTS V2
+COMPLETE
+
+PHASE 9 — PROMPT 4
+ASSIGNMENTS + ASSESSMENTS + ACADEMIC PROGRESS REPORTS V2
+COMPLETE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 9 — Reports V2 + Exports
+
+CURRENT PROMPT:
+5 of approximately 8
+
+PHASE 9 COMPLETED BEFORE THIS PROMPT:
+4 / ~8
+
+PHASE 9 REMAINING AFTER SUCCESS:
+~3 / ~8
+
+Do not begin Prompt 6 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Build the safe canonical export foundation for the source-backed Reports V2 system.
+
+By the end of this Prompt, the application must have one authoritative export pipeline that:
+
+1. starts from an authenticated actor;
+2. resolves an existing canonical Report definition;
+3. reuses existing Report authorization;
+4. reuses existing resource authorization;
+5. reuses the exact Report filters;
+6. reuses the exact Report audience projection;
+7. obtains canonical Report data through the same Report/domain service;
+8. renders only the fields that actor is authorized to see;
+9. supports only source-backed formats;
+10. uses safe filenames;
+11. uses correct content headers;
+12. prevents spreadsheet formula injection;
+13. preserves numeric/date semantics;
+14. supports Arabic/English correctly where applicable;
+15. remains private;
+16. is bounded for synchronous operation;
+17. does not become a memory/CPU DoS path;
+18. does not expose peer/cross-Tenant data;
+19. does not leak unreleased Grade/Assessment data;
+20. does not leak answer keys;
+21. does not leak signed/private file URLs;
+22. does not introduce a second report calculation path;
+23. does not require cloud;
+24. does not require Redis/queue;
+25. does not implement full async export operations yet.
+
+
+================================================================
+ABSOLUTE EXPORT RULE
+================================================================
+
+EXPORT
+=
+AUTHORIZED RENDERING OF CANONICAL REPORT DATA
+
+NOT:
+
+NEW QUERY + NEW FORMULA + NEW AUTHORIZATION.
+
+
+Correct:
+
+ACTOR
+  │
+  ▼
+REPORT AUTHORIZATION
+  │
+  ▼
+CANONICAL REPORT SERVICE
+  │
+  ▼
+ROLE-SAFE EXPORT PROJECTION
+  │
+  ├── CSV
+  ├── XLSX
+  └── PDF
+
+
+Wrong:
+
+EXPORT ENDPOINT
+  │
+  ▼
+SELECT * FROM...
+  │
+  ▼
+NEW FORMULAS
+  │
+  ▼
+FILE
+
+
+================================================================
+SECOND ABSOLUTE RULE
+================================================================
+
+WEB REPORT AND EXPORT MUST AGREE.
+
+For identical:
+
+actor
+tenant
+persona
+Academic Year
+resource scope
+filters
+committed source state
+
+the exported dataset must represent the same canonical report facts as the Web report.
+
+Formatting may differ.
+
+Business semantics may not.
+
+
+================================================================
+THIRD ABSOLUTE RULE
+================================================================
+
+EXPORT MUST NOT ESCALATE VISIBILITY.
+
+If Student Web Report cannot see:
+
+unreleased Grade
+hidden Grade Item
+unreleased Assessment score
+answer key
+peer Student data
+Teacher internal field
+
+then Student Export cannot see them either.
+
+
+================================================================
+FOURTH ABSOLUTE RULE
+================================================================
+
+EXPORT REQUEST FORMAT DOES NOT GRANT MORE DATA.
+
+`format=xlsx`
+does not unlock more columns.
+
+`format=pdf`
+does not unlock full rows.
+
+`includeAll=true`
+must not exist as a generic privilege bypass.
+
+
+================================================================
+FIFTH ABSOLUTE RULE
+================================================================
+
+NO `pageSize=all`.
+
+Do not implement Export by changing normal Report pagination to unlimited.
+
+Export must use a dedicated, bounded canonical extraction path that shares report semantics.
+
+
+================================================================
+SIXTH ABSOLUTE RULE
+================================================================
+
+SYNCHRONOUS EXPORTS MUST BE BOUNDED.
+
+If the export exceeds safe synchronous limits:
+
+do NOT:
+
+load millions of rows into memory
+raise arbitrary huge limit
+disable limits
+
+Instead:
+
+return source-appropriate "too large / async required" behavior.
+
+Prompt 6 will handle async/larger workflows where source-backed.
+
+
+================================================================
+SEVENTH ABSOLUTE RULE
+================================================================
+
+NO PUBLIC EXPORT STORAGE.
+
+For Prompt 5, prefer direct authenticated download/stream.
+
+If temporary local materialization is genuinely needed:
+
+- private temp location
+- unpredictable server-generated file
+- ownership bound
+- cleanup guaranteed
+- never public URL.
+
+Do not store exports permanently.
+
+
+================================================================
+EIGHTH ABSOLUTE RULE
+================================================================
+
+SPREADSHEET EXPORTS ARE AN INJECTION SURFACE.
+
+Values beginning with spreadsheet formula prefixes must never execute formulas accidentally.
+
+Handle at least applicable:
+
+=
++
+-
+@
+tab/CR/LF formula tricks
+leading whitespace before formula markers
+
+according to robust CSV/XLSX safety policy.
+
+
+================================================================
+NINTH ABSOLUTE RULE
+================================================================
+
+PDF RENDERING MUST NOT BECOME AN HTML EXECUTION ENGINE.
+
+Do not permit:
+
+remote arbitrary HTML
+script
+iframe
+javascript URL
+external resource injection
+
+through report data.
+
+
+================================================================
+TENTH ABSOLUTE RULE
+================================================================
+
+DO NOT IMPLEMENT FULL ASYNC EXPORT JOB SYSTEM NOW.
+
+Prompt 5:
+bounded synchronous foundation.
+
+Prompt 6:
+large datasets / async jobs / history / retention / download lifecycle
+ONLY where source-backed.
+
+
+================================================================
+PART A — RE-READ MASTER ARCHITECTURE
+================================================================
+
+1. Re-open authoritative source.
+
+2. Search:
+
+export
+exports
+download
+CSV
+Excel
+XLSX
+PDF
+print
+report file
+spreadsheet
+download report
+export grades
+export attendance
+export assignments
+export assessments
+report card.
+
+3. Search operational terms:
+
+large report
+background
+async
+job
+history
+retention
+expires
+download link
+generated report
+scheduled report
+email report.
+
+4. Search audience:
+
+Student
+Teacher
+Admin
+Platform Admin.
+
+5. Search privacy/security:
+
+authorization
+RLS
+tenant
+private
+audit
+download.
+
+6. Extract actual format requirements.
+
+7. Do not assume all Reports support all formats.
+
+8. Build:
+
+REPORT KEY
+→ ALLOWED FORMATS
+→ AUDIENCE
+→ SYNC/ASYNC EXPECTATION
+→ SOURCE REQUIREMENT.
+
+
+================================================================
+PART B — AUDIT EXISTING EXPORT CODE
+================================================================
+
+9. Search repository for:
+
+csv
+xlsx
+excel
+pdf
+download
+export
+print
+blob
+content-disposition
+stream
+attachment.
+
+10. Inspect legacy Reports V1 exports.
+
+11. Gradebook download.
+
+12. Attendance downloads.
+
+13. Assignment downloads.
+
+14. Assessment downloads.
+
+15. any CSV helpers.
+
+16. any PDF libraries.
+
+17. any spreadsheet libraries.
+
+18. any browser-only export implementations.
+
+19. any server export endpoints.
+
+20. any private storage use.
+
+21. any temporary-file handling.
+
+22. any tests.
+
+23. classify:
+
+REUSE
+REPLACE_WITH_CANONICAL_EXPORT
+KEEP_LEGACY_COMPATIBILITY
+SECURITY_DEFECT
+UNUSED.
+
+
+================================================================
+PART C — FORMAT CAPABILITY MATRIX
+================================================================
+
+24. For each canonical Report from Prompts 1–4 determine source-backed formats.
+
+Example shape only:
+
+REPORT KEY | CSV | XLSX | PDF
+
+25. Do NOT automatically enable all formats.
+
+26. Attendance may support some formats.
+
+27. Grade reports may support some.
+
+28. Assignment reports.
+
+29. Assessment reports.
+
+30. Academic Progress / N/A.
+
+31. Student report formats may differ from staff formats if source says.
+
+32. Persist registry statically unless source requires DB configuration.
+
+
+================================================================
+PART D — EXPORT REGISTRY INTEGRATION
+================================================================
+
+33. Extend existing Report Definition safely.
+
+Potential metadata:
+
+allowedExportFormats
+maxSyncRows
+exportColumns/projection identifier
+PDF capability
+sheet label key.
+
+34. Keep typed.
+
+35. No SQL.
+
+36. No raw function from client.
+
+37. No user-defined arbitrary format.
+
+
+================================================================
+PART E — CANONICAL EXPORT EXECUTION PIPELINE
+================================================================
+
+Implement equivalent of:
+
+38. authenticate actor.
+
+39. resolve tenant/persona.
+
+40. resolve report key.
+
+41. resolve format.
+
+42. confirm format allowed for Report.
+
+43. authorize report.
+
+44. validate filters.
+
+45. authorize filter resources.
+
+46. resolve actor-safe report projection.
+
+47. evaluate bounded export size.
+
+48. fetch canonical report rows via Report service.
+
+49. render format.
+
+50. return private download response.
+
+51. audit only if source policy requires.
+
+
+================================================================
+PART F — SAME REPORT SERVICE
+================================================================
+
+52. Export must invoke existing canonical Report service/query layer.
+
+53. No parallel SQL module.
+
+54. No export-only Attendance calculation.
+
+55. No export-only Grade calculation.
+
+56. No export-only Assignment status calculation.
+
+57. No export-only Assessment Attempt selection.
+
+58. No export-only Academic Progress formula.
+
+
+================================================================
+PART G — EXPORT-SPECIFIC DATASET INTERFACE
+================================================================
+
+Normal Web Report pagination may differ from Export extraction.
+
+59. It is acceptable to expose a canonical internal iteration/batch method.
+
+60. It must share:
+
+same authorization
+same filters
+same row projection
+same semantic calculations.
+
+61. It may iterate batches.
+
+62. Do not reuse client page size.
+
+63. Do not expose internal unbounded query publicly.
+
+
+================================================================
+PART H — EXPORT COLUMNS
+================================================================
+
+64. Each Report/format has an allowlisted column set.
+
+65. Column definitions server-owned.
+
+66. Include:
+
+key
+label
+value accessor from safe Report row
+type
+format behavior.
+
+67. Do not let client ask for arbitrary ORM columns.
+
+
+================================================================
+PART I — CLIENT-SELECTABLE COLUMNS
+================================================================
+
+68. Search source.
+
+69. If not source-backed:
+do NOT support arbitrary selected columns.
+
+70. Export fixed safe schema.
+
+71. If source explicitly allows choosing columns:
+only from report-defined safe allowlist.
+
+72. no hidden/server-only columns.
+
+
+================================================================
+PART J — COLUMN ORDER
+================================================================
+
+73. Deterministic.
+
+74. same export repeated with same Report version:
+stable ordering.
+
+75. use source/design conventions.
+
+76. no database column-order dependence.
+
+
+================================================================
+PART K — COLUMN LABELS
+================================================================
+
+77. Reuse i18n/report labels where practical.
+
+78. Avoid exposing internal property names.
+
+79. Language/locale policy source-backed.
+
+80. Full localization Phase 10 remains later.
+
+
+================================================================
+PART L — EXPORT LANGUAGE
+================================================================
+
+81. Determine whether export should use:
+
+user locale
+application locale
+institution locale
+explicit supported locale
+
+from actual architecture.
+
+82. Do not trust arbitrary locale causing template/path injection.
+
+83. Validate supported locales.
+
+84. Arabic/English minimum only if current product source requires.
+
+
+================================================================
+PART M — EXPORT TIMEZONE
+================================================================
+
+85. Use same Report timezone semantics.
+
+86. Dates in Export must match Web meaning.
+
+87. Institution timezone where canonical.
+
+88. no server-local timezone.
+
+89. no Baghdad hardcode.
+
+
+================================================================
+PART N — DATE FORMAT
+================================================================
+
+90. Define per format.
+
+CSV:
+91. stable human-readable or ISO-like source decision.
+
+XLSX:
+92. actual date cells where supported.
+
+PDF:
+93. localized readable display.
+
+94. Do not shift date-only values through timezone.
+
+
+================================================================
+PART O — NUMBER FORMAT
+================================================================
+
+95. Numeric values must remain numeric where format supports.
+
+96. do not export "82.35%" as ambiguous 82.35 vs 0.8235 without clear convention.
+
+97. Use explicit format behavior.
+
+98. Preserve zero.
+
+99. preserve null/no-data distinct.
+
+
+================================================================
+PART P — PERCENTAGE SEMANTICS
+================================================================
+
+100. Web 82.35% and Export represent same semantic value.
+
+101. XLSX may use numeric fraction + percent format OR numeric percentage according to chosen canonical convention.
+
+102. Tests must verify no ×100 / ÷100 error.
+
+
+================================================================
+PART Q — DECIMAL PRECISION
+================================================================
+
+103. Grade/Attendance decimal precision must not change in Export.
+
+104. no float drift.
+
+105. no export-only rounding.
+
+106. presentation rounding same source rules.
+
+
+================================================================
+PART R — ZERO / NULL / MISSING
+================================================================
+
+107. zero exports as zero.
+
+108. missing exports as blank/explicit status according to report schema.
+
+109. pending remains pending.
+
+110. excluded remains excluded.
+
+111. unreleased remains hidden, not "0".
+
+
+================================================================
+PART S — CSV SUPPORT DECISION
+================================================================
+
+If source-backed:
+
+112. implement server-generated CSV.
+
+113. UTF-8.
+
+114. determine BOM policy based on interoperability/source/current conventions.
+
+115. stable delimiter.
+
+116. quoted values.
+
+117. CR/LF handling.
+
+118. embedded delimiter.
+
+119. embedded quotes.
+
+120. multiline fields.
+
+121. null.
+
+122. zero.
+
+123. Unicode Arabic.
+
+
+================================================================
+PART T — CSV FORMULA INJECTION
+================================================================
+
+124. Protect string cells beginning with dangerous formula markers.
+
+125. Include cases with leading whitespace/control characters.
+
+126. Examples to test:
+
+=1+1
++SUM(...)
+-1+1
+@cmd
+\t=...
+\r=...
+" =..."
+"+..."
+
+127. Use a deliberate sanitization strategy.
+
+128. Do not alter genuine numeric negative values incorrectly.
+
+129. Distinguish typed numeric cells from untrusted strings.
+
+
+================================================================
+PART U — CSV FORMULA SAFETY POLICY
+================================================================
+
+130. Apply sanitization only to textual cells.
+
+131. Numeric 0/-5 remain numeric text output as intended.
+
+132. User-generated names/titles cannot become formulas.
+
+133. Document behavior.
+
+
+================================================================
+PART V — CSV HEADER INJECTION
+================================================================
+
+134. Headers server-defined.
+
+135. never derived raw from user input.
+
+136. safe.
+
+
+================================================================
+PART W — CSV FILENAME
+================================================================
+
+137. server-generated.
+
+138. sanitized.
+
+139. deterministic enough to understand.
+
+140. include report name/date context if useful.
+
+141. no user path fragments.
+
+142. no `../`.
+
+143. no slash/backslash.
+
+144. no control characters.
+
+145. length bounded.
+
+146. extension fixed by format.
+
+
+================================================================
+PART X — XLSX SOURCE AUDIT
+================================================================
+
+147. If XLSX is not source-backed:
+do not add dependency.
+
+148. If source-backed:
+choose the smallest well-maintained package already present if available.
+
+149. If package absent:
+add only one justified dependency.
+
+150. No unrelated spreadsheet framework.
+
+
+================================================================
+PART Y — XLSX WORKBOOK STRUCTURE
+================================================================
+
+If source-backed:
+
+151. one or more sheets only as actual report requires.
+
+152. no arbitrary sheet creation.
+
+153. stable sheet order.
+
+154. safe names.
+
+155. max sheet-name length.
+
+156. invalid characters sanitized.
+
+157. duplicate sheet names resolved safely.
+
+
+================================================================
+PART Z — XLSX CELL TYPES
+================================================================
+
+158. text as text.
+
+159. numeric as numeric.
+
+160. dates as date if library supports consistently.
+
+161. booleans / N/A.
+
+162. no automatic formula generation from user strings.
+
+163. null blank.
+
+164. statuses text.
+
+
+================================================================
+PART AA — XLSX FORMULA INJECTION
+================================================================
+
+165. Untrusted string must not be written as executable formula.
+
+166. Never write user value with formula cell type.
+
+167. Test:
+
+=HYPERLINK(...)
+=WEBSERVICE(...)
+=CMD(...)
++...
+-...
+@...
+
+168. Negative numeric values must remain legitimate numbers when typed numeric.
+
+
+================================================================
+PART AB — XLSX HYPERLINKS
+================================================================
+
+169. Search source.
+
+170. If no hyperlink requirement:
+do not add.
+
+171. If internal deep links included:
+validate/sanitize.
+
+172. no `javascript:`.
+
+173. no private signed URLs.
+
+
+================================================================
+PART AC — XLSX STYLE
+================================================================
+
+174. Keep professional but lightweight.
+
+175. header row.
+
+176. basic number/date formatting.
+
+177. reasonable widths.
+
+178. freeze panes/filter only if useful/source.
+
+179. Do not overengineer branding.
+
+
+================================================================
+PART AD — XLSX LARGE MEMORY
+================================================================
+
+180. Evaluate library memory behavior.
+
+181. Sync Export row limit must be conservative.
+
+182. If beyond safe limit:
+Prompt 6 async path.
+
+183. no 100k+ row workbook blindly in memory unless proven safe/source-required.
+
+
+================================================================
+PART AE — PDF SOURCE AUDIT
+================================================================
+
+184. Determine if PDF export is actually required.
+
+185. If absent:
+do not add PDF library.
+
+186. If source-backed:
+reuse existing PDF generation capability if safe.
+
+187. Avoid browser screenshot hacks unless project already uses a safe canonical renderer and source requires visual fidelity.
+
+
+================================================================
+PART AF — PDF ARCHITECTURE
+================================================================
+
+Prefer deterministic server rendering from safe structured report data.
+
+188. No arbitrary HTML from user.
+
+189. No remote URL rendering.
+
+190. No browser navigation to arbitrary page.
+
+191. No shell command injection.
+
+
+================================================================
+PART AG — PDF CONTENT
+================================================================
+
+192. Report title.
+
+193. effective academic context.
+
+194. filters summary.
+
+195. generated timestamp.
+
+196. summary metrics.
+
+197. rows/table.
+
+198. pagination/page numbers where useful.
+
+199. source-backed footer/branding only.
+
+
+================================================================
+PART AH — PDF PRIVACY
+================================================================
+
+200. PDF uses same audience-safe Report projection.
+
+201. Student PDF no hidden grades.
+
+202. no answer keys.
+
+203. no peer data.
+
+204. no private file URLs.
+
+205. no internal provider metadata.
+
+
+================================================================
+PART AI — PDF TEXT SAFETY
+================================================================
+
+206. Escape/render text safely.
+
+207. no raw HTML execution.
+
+208. support long Student names.
+
+209. long Assignment/Assessment titles.
+
+210. line wrapping.
+
+211. large words/URLs.
+
+212. no layout explosion.
+
+
+================================================================
+PART AJ — PDF RTL
+================================================================
+
+213. Arabic text should render correctly using existing supported fonts/assets if available.
+
+214. Do NOT redistribute or expose font files externally.
+
+215. Use repository-approved fonts.
+
+216. RTL alignment.
+
+217. mixed Arabic/English.
+
+218. numerals.
+
+219. punctuation.
+
+220. table direction.
+
+
+================================================================
+PART AK — PDF PAGE BREAKS
+================================================================
+
+221. no row cut impossibly when avoidable.
+
+222. repeated table headers where renderer supports.
+
+223. multi-page report.
+
+224. footer/page number optional/source.
+
+225. summary stays readable.
+
+
+================================================================
+PART AL — PDF MEMORY / SIZE
+================================================================
+
+226. bounded sync rows.
+
+227. bounded text.
+
+228. avoid embedding giant images.
+
+229. Reports currently primarily text/data.
+
+230. no attachments embedded unless source explicitly requires.
+
+
+================================================================
+PART AM — PDF REMOTE RESOURCE BLOCK
+================================================================
+
+231. Do not fetch arbitrary images/URLs from Report content.
+
+232. no SSRF.
+
+233. no localhost/internal-network fetch.
+
+234. no data URL from user without validation.
+
+235. Prefer no external network resources.
+
+
+================================================================
+PART AN — FORMAT-SPECIFIC DEPENDENCIES
+================================================================
+
+236. Add dependency only if actual source-backed format needs it.
+
+237. CSV may require none.
+
+238. XLSX dependency only if XLSX required.
+
+239. PDF dependency only if PDF required.
+
+240. Document why.
+
+241. No unrelated upgrades.
+
+
+================================================================
+PART AO — EXPORT REQUEST SCHEMA
+================================================================
+
+242. reportKey.
+
+243. format.
+
+244. same canonical filters as Report.
+
+245. locale / only if source-backed.
+
+246. no actorId.
+
+247. no tenant authority.
+
+248. no includeHidden.
+
+249. no includeUnreleased.
+
+250. no includePeers.
+
+251. no arbitrary columns.
+
+252. no raw SQL.
+
+
+================================================================
+PART AP — EXPORT FORMAT VALIDATION
+================================================================
+
+253. format enum.
+
+254. unsupported format rejected.
+
+255. format not allowed for report rejected.
+
+256. source-safe error.
+
+
+================================================================
+PART AQ — EXPORT AUTHORIZATION
+================================================================
+
+257. invoke same Report authorization.
+
+258. same Academic Year validation.
+
+259. same Offering scope.
+
+260. same Student population.
+
+261. same Teacher scope.
+
+262. same Admin tenant scope.
+
+263. same Platform Admin boundary.
+
+
+================================================================
+PART AR — STUDENT EXPORT PRIVACY
+================================================================
+
+264. Student export own data only.
+
+265. no peer.
+
+266. no staff-only columns.
+
+267. no unreleased Grade.
+
+268. no unreleased Assessment result.
+
+269. no answer keys.
+
+
+================================================================
+PART AS — TEACHER EXPORT SCOPE
+================================================================
+
+270. managed resources only.
+
+271. cannot export broader Cohort than authorized.
+
+272. cannot pass Student IDs outside scope.
+
+273. no whole-tenant export via export route.
+
+
+================================================================
+PART AT — TENANT ADMIN EXPORT
+================================================================
+
+274. tenant only.
+
+275. cross-Tenant filters blocked.
+
+276. report-specific permission.
+
+
+================================================================
+PART AU — PLATFORM ADMIN
+================================================================
+
+277. no implicit tenant academic export.
+
+278. no "export all institutions" hidden switch.
+
+279. separate platform operational export only if source explicitly requires.
+
+280. otherwise block.
+
+
+================================================================
+PART AV — EXPORT PROJECTION
+================================================================
+
+281. Reuse audience-safe Report row DTO OR dedicated export projection derived from same safe model.
+
+282. Dedicated projection may change labels/order.
+
+283. It must not add hidden fields.
+
+284. Staff export may legitimately have more fields than Student export only through explicit audience definition.
+
+
+================================================================
+PART AW — EXPORT SUMMARY
+================================================================
+
+285. Determine whether file includes summary.
+
+286. CSV might be rows only.
+
+287. XLSX may include summary sheet / source.
+
+288. PDF may include summary.
+
+289. Do not invent layout requirements.
+
+290. If summary exported:
+same canonical Report summary.
+
+
+================================================================
+PART AX — EXPORT FILTER METADATA
+================================================================
+
+291. Include applied filters where useful.
+
+292. Do not leak internal IDs unnecessarily.
+
+293. labels should be authorized.
+
+294. no hidden resource names.
+
+
+================================================================
+PART AY — FILE METADATA
+================================================================
+
+295. Report name.
+
+296. generatedAt.
+
+297. effective Academic Year.
+
+298. timezone.
+
+299. actor name / N/A.
+
+300. Institution name / source-backed.
+
+301. Do not include private actor email unless source requires.
+
+
+================================================================
+PART AZ — SAFE FILENAME GENERATOR
+================================================================
+
+302. Centralize.
+
+303. server-generated.
+
+304. bounded length.
+
+305. ASCII-safe fallback if needed.
+
+306. Unicode supported carefully.
+
+307. strip path separators.
+
+308. strip control characters.
+
+309. reserved Windows filename safety if downloads may be saved there.
+
+310. correct extension.
+
+
+================================================================
+PART BA — CONTENT-DISPOSITION
+================================================================
+
+311. `attachment`.
+
+312. safe `filename`.
+
+313. RFC-compatible UTF-8 filename handling where current framework supports.
+
+314. no CRLF injection.
+
+315. no user raw header values.
+
+
+================================================================
+PART BB — CONTENT-TYPE
+================================================================
+
+316. CSV exact MIME.
+
+317. XLSX exact MIME.
+
+318. PDF exact MIME.
+
+319. no `text/html` for data file.
+
+
+================================================================
+PART BC — NOSNIFF / SECURITY HEADERS
+================================================================
+
+320. Ensure existing security headers remain.
+
+321. `X-Content-Type-Options: nosniff` if current API policy uses.
+
+322. private/no-store cache behavior for sensitive exports.
+
+
+================================================================
+PART BD — DOWNLOAD RESPONSE
+================================================================
+
+323. Authenticated request.
+
+324. stream/body response.
+
+325. no public URL.
+
+326. no public bucket.
+
+327. no permanent link.
+
+328. no bearer token in filename/query.
+
+
+================================================================
+PART BE — BROWSER DOWNLOAD UX
+================================================================
+
+329. Web triggers authenticated download using existing API/auth architecture.
+
+330. Do not expose access token in URL.
+
+331. Handle HttpOnly refresh architecture correctly.
+
+332. Blob/object URL may be temporary client-side.
+
+333. Revoke object URL after use.
+
+334. Do not persist blob.
+
+
+================================================================
+PART BF — CLIENT MEMORY
+================================================================
+
+335. For bounded synchronous export, client blob size limit practical.
+
+336. If large:
+server should refuse sync and Prompt 6 handles async.
+
+337. no giant browser memory crash.
+
+
+================================================================
+PART BG — SYNC EXPORT LIMITS
+================================================================
+
+Define explicit server bounds based on actual report complexity.
+
+Potential limits:
+
+338. max rows.
+
+339. max columns.
+
+340. max estimated cells.
+
+341. max report date range.
+
+342. max string length per cell where needed.
+
+343. max total generated size if measurable.
+
+344. do not invent absurdly high values.
+
+
+================================================================
+PART BH — FORMAT-SPECIFIC LIMITS
+================================================================
+
+345. CSV may allow more rows than XLSX/PDF.
+
+346. PDF likely lower.
+
+347. Report Definition can declare safe sync limits.
+
+348. source/performance tests determine.
+
+
+================================================================
+PART BI — TOO-LARGE RESPONSE
+================================================================
+
+349. Use canonical error.
+
+Examples conceptual:
+
+EXPORT_TOO_LARGE
+EXPORT_REQUIRES_ASYNC
+
+350. Do not silently truncate unless source explicitly wants truncation.
+
+351. Do not return incomplete file pretending complete.
+
+
+================================================================
+PART BJ — PRE-FLIGHT COUNT
+================================================================
+
+352. Avoid fully generating then discovering too large.
+
+353. Use authorized count/estimate where practical.
+
+354. Must use same filter semantics.
+
+355. no count privacy leak beyond actor's authorized Report.
+
+
+================================================================
+PART BK — STREAMING CSV
+================================================================
+
+If source-backed and framework supports:
+
+356. Stream rows in batches rather than giant in-memory string.
+
+357. Maintain canonical order.
+
+358. handle backpressure.
+
+359. errors before headers vs mid-stream carefully.
+
+360. If streaming complexity exceeds current need, safe bounded buffer acceptable for small sync limit.
+
+361. Choose evidence-based approach.
+
+
+================================================================
+PART BL — XLSX STREAMING / MEMORY
+================================================================
+
+362. Use streaming workbook writer only if library supports and needed.
+
+363. Otherwise enforce conservative row limit.
+
+364. no unbounded workbook.
+
+
+================================================================
+PART BM — PDF BOUNDED RENDER
+================================================================
+
+365. bounded rows.
+
+366. bounded pages.
+
+367. no hidden truncation.
+
+368. too large → async/later behavior.
+
+
+================================================================
+PART BN — EXPORT ORDERING
+================================================================
+
+369. Same canonical sort as requested Report.
+
+370. stable tie-break.
+
+371. Export all bounded rows in that order.
+
+372. no page-order reordering.
+
+
+================================================================
+PART BO — EXPORT PAGINATION SEMANTICS
+================================================================
+
+373. Export should represent full bounded filtered dataset, not only current Web page, if source says Export Report.
+
+374. But must not use `pageSize=all`.
+
+375. internally iterate batches.
+
+376. If source says export current page only:
+implement exact source.
+
+377. Document semantics.
+
+
+================================================================
+PART BP — EXPORT FILTER PARITY
+================================================================
+
+378. Same Academic Year.
+
+379. Program.
+
+380. Level.
+
+381. Cohort.
+
+382. Offering.
+
+383. Student.
+
+384. date range.
+
+385. status.
+
+386. risk.
+
+387. Grade category/item.
+
+388. Assignment/Assessment status.
+
+389. Any source-backed filter.
+
+390. Web and Export parity tests.
+
+
+================================================================
+PART BQ — ATTENDANCE EXPORT
+================================================================
+
+If source-backed:
+
+391. Use Prompt-2 canonical Attendance Report service.
+
+392. same numerator.
+
+393. same denominator.
+
+394. same risk.
+
+395. same missing-record semantics.
+
+396. same date range.
+
+397. no export-only formula.
+
+
+================================================================
+PART BR — GRADE EXPORT
+================================================================
+
+If source-backed:
+
+398. Use Prompt-3 canonical Grade Report.
+
+399. zero.
+
+400. missing.
+
+401. pending.
+
+402. excluded.
+
+403. finalized.
+
+404. released.
+
+405. Student visibility.
+
+406. no current recomputation of historical finalized Grade.
+
+
+================================================================
+PART BS — ASSIGNMENT EXPORT
+================================================================
+
+If source-backed:
+
+407. Prompt-4 Assignment Report.
+
+408. due state.
+
+409. submission state.
+
+410. late state.
+
+411. Grade state.
+
+412. no private attachment URL.
+
+
+================================================================
+PART BT — ASSESSMENT EXPORT
+================================================================
+
+If source-backed:
+
+413. Prompt-4 Assessment Report.
+
+414. Attempt state.
+
+415. effective Attempt semantics.
+
+416. scoring state.
+
+417. release.
+
+418. no answer key.
+
+419. no correct answer.
+
+
+================================================================
+PART BU — ACADEMIC PROGRESS EXPORT
+================================================================
+
+Only if Progress report itself source-backed and export source-backed.
+
+420. Compose same canonical progress projection.
+
+421. no synthetic export-only score.
+
+
+================================================================
+PART BV — PRIVATE FILE URL LEAK
+================================================================
+
+422. Search exported fields for:
+
+signedUrl
+storageKey
+objectKey
+localPath
+downloadUrl
+privateUrl.
+
+423. None should appear unless explicit source-safe export requirement.
+
+424. Default 0.
+
+
+================================================================
+PART BW — AUTH / TOKEN LEAK
+================================================================
+
+425. no auth subject.
+
+426. no session ID.
+
+427. no access token.
+
+428. no refresh token.
+
+429. no CSRF secret.
+
+430. no provider tokens.
+
+
+================================================================
+PART BX — SUPPORT DATA LEAK
+================================================================
+
+431. Academic exports must not include Support cases/internal notes.
+
+432. no Notification delivery metadata.
+
+
+================================================================
+PART BY — AUDIT POLICY
+================================================================
+
+433. Search source for Export audit.
+
+434. If source-backed:
+record minimal successful export action.
+
+435. actor.
+
+436. report key.
+
+437. format.
+
+438. tenant.
+
+439. timestamp.
+
+440. maybe filter fingerprint, not full sensitive payload.
+
+441. Do not log exported rows.
+
+442. failed export audit semantics source-first.
+
+443. no giant Audit payload.
+
+
+================================================================
+PART BZ — AUDIT ≠ EXPORT HISTORY
+================================================================
+
+444. Audit log is security/operational evidence.
+
+445. It is not user-facing export job history.
+
+446. Prompt 6 decides export history if source-backed.
+
+
+================================================================
+PART CA — RATE LIMIT
+================================================================
+
+447. Exports are expensive.
+
+448. Use stricter limits than normal Report reads if appropriate.
+
+449. per actor.
+
+450. per tenant.
+
+451. maybe per report/format.
+
+452. source/project convention.
+
+453. prevent repeated PDF/XLSX CPU abuse.
+
+454. legitimate Teacher/Admin use remains practical.
+
+
+================================================================
+PART CB — EXPORT CONCURRENCY LIMIT
+================================================================
+
+455. Consider bounded concurrent sync exports per actor/process.
+
+456. Do not add Redis semaphore.
+
+457. local in-process protection only if safe and architecture already supports it.
+
+458. Prefer rate-limit + size bounds if enough.
+
+
+================================================================
+PART CC — ABUSE TESTS
+================================================================
+
+459. Rapid export x20.
+
+460. giant row request.
+
+461. repeated PDF generation.
+
+462. many concurrent XLSX.
+
+463. ensure bounded.
+
+
+================================================================
+PART CD — API ROUTE DESIGN
+================================================================
+
+Follow actual Reports API conventions.
+
+Possible conceptual:
+
+POST /api/v1/reports/:reportKey/export
+
+or:
+
+GET /api/v1/reports/:reportKey/export?format=...
+
+464. Use project style.
+
+465. Export request is read-only generation but may use POST for structured filters.
+
+466. Do not let HTTP method semantics create auth gap.
+
+
+================================================================
+PART CE — EXPORT ROUTE
+================================================================
+
+467. authenticate.
+
+468. validate.
+
+469. authorize.
+
+470. enforce format capability.
+
+471. enforce size.
+
+472. generate.
+
+473. return file.
+
+474. no public temp URL.
+
+
+================================================================
+PART CF — REQUEST BODY
+================================================================
+
+475. reuse same Report filter schemas.
+
+476. format typed.
+
+477. locale typed / N/A.
+
+478. no server-owned fields.
+
+479. no arbitrary filename.
+
+480. no arbitrary output path.
+
+
+================================================================
+PART CG — RESPONSE CONTRACT
+================================================================
+
+481. Binary/stream.
+
+482. correct headers.
+
+483. error response remains JSON before file generation starts where possible.
+
+484. OpenAPI accurately documents binary content.
+
+
+================================================================
+PART CH — MID-STREAM FAILURE
+================================================================
+
+485. Streaming export may fail after headers.
+
+486. Avoid pretending success.
+
+487. log safe failure.
+
+488. cleanup resources.
+
+489. no temp-file leak.
+
+490. no retry duplication side effects because export is read-only.
+
+
+================================================================
+PART CI — TEMP FILE POLICY
+================================================================
+
+If renderer requires temp file:
+
+491. use OS/private temp directory.
+
+492. server-generated random filename.
+
+493. no client filename path.
+
+494. restrictive permissions where feasible.
+
+495. cleanup in success.
+
+496. cleanup on failure.
+
+497. cleanup on aborted request.
+
+498. no persistent temp garbage.
+
+499. tests.
+
+
+================================================================
+PART CJ — TEMP FILE SYMLINK / PATH DEFENSE
+================================================================
+
+500. no predictable path collisions.
+
+501. no follow-user-path.
+
+502. no path traversal.
+
+503. no symlink target overwrite.
+
+504. prefer library temp primitives.
+
+
+================================================================
+PART CK — DOWNLOAD ABORT
+================================================================
+
+505. Client aborts.
+
+506. renderer/stream cleanup.
+
+507. temp file cleanup.
+
+508. no dangling DB context.
+
+509. no permanent artifacts.
+
+
+================================================================
+PART CL — REQUEST CANCELLATION
+================================================================
+
+510. If framework supports abort signal:
+stop expensive generation when connection gone.
+
+511. no need to invent complex worker cancellation now.
+
+
+================================================================
+PART CM — OPENAPI
+================================================================
+
+512. export endpoint.
+
+513. report key enum.
+
+514. format enum.
+
+515. filters.
+
+516. success content types.
+
+517. error schemas.
+
+518. 400.
+
+519. 401.
+
+520. 403.
+
+521. 404.
+
+522. 413/422 / actual convention for too large.
+
+523. 429.
+
+524. 500.
+
+525. binary response docs.
+
+526. operation IDs unique.
+
+
+================================================================
+PART CN — SHARED SCHEMAS
+================================================================
+
+527. Export format enum.
+
+528. export request.
+
+529. Report filters reused.
+
+530. export capability metadata.
+
+531. export error codes if shared.
+
+532. no raw binary schema in shared if unnecessary.
+
+
+================================================================
+PART CO — REPORT CATALOG / CAPABILITY
+================================================================
+
+533. Web needs to know allowed formats.
+
+534. expose through existing Report definition/catalog.
+
+535. only formats actor/report actually supports.
+
+536. do not show PDF button when server doesn't support PDF.
+
+
+================================================================
+PART CP — WEB EXPORT ACTIONS
+================================================================
+
+537. Add Export action only to source-backed Reports.
+
+538. Format menu if >1 format.
+
+539. direct single action if one format.
+
+540. no fake disabled future formats unless design/source explicitly wants.
+
+
+================================================================
+PART CQ — WEB AUTHORIZATION
+================================================================
+
+541. Button visibility is convenience only.
+
+542. server remains authority.
+
+543. Direct export API attack still blocked.
+
+
+================================================================
+PART CR — DOWNLOAD UX
+================================================================
+
+544. loading/progress state appropriate.
+
+545. prevent accidental double-click storm.
+
+546. allow retry after failure.
+
+547. clear too-large message.
+
+548. no generic "something went wrong" if known export-specific error can be safely explained.
+
+
+================================================================
+PART CS — TOO-LARGE UX
+================================================================
+
+549. If synchronous size exceeded:
+
+show safe message such as:
+
+"This report is too large for immediate export."
+
+550. Do not promise background Export until Prompt 6 actually implements it.
+
+551. If Prompt 6 future capability not yet present:
+do not display fake "we'll email you".
+
+
+================================================================
+PART CT — FORMAT LABELS
+================================================================
+
+552. CSV.
+
+553. Excel/XLSX.
+
+554. PDF.
+
+555. localized label keys where current i18n supports.
+
+556. full localization later.
+
+
+================================================================
+PART CU — MOBILE DOWNLOAD
+================================================================
+
+557. Export action works on mobile Web/PWA.
+
+558. no hover-only action.
+
+559. accessible menu.
+
+560. large files bounded.
+
+
+================================================================
+PART CV — TABLET / DESKTOP
+================================================================
+
+561. accessible Export controls.
+
+562. no layout break.
+
+
+================================================================
+PART CW — ACCESSIBILITY
+================================================================
+
+563. Export button accessible name.
+
+564. format menu keyboard navigation.
+
+565. generation state announced.
+
+566. success/failure text.
+
+567. no icon-only unlabeled action.
+
+
+================================================================
+PART CX — RTL / LTR
+================================================================
+
+568. format menu.
+
+569. filename display if shown.
+
+570. Arabic report title.
+
+571. Download status.
+
+572. PDF layout.
+
+573. spreadsheet headers.
+
+574. mixed-language data.
+
+
+================================================================
+PART CY — BROWSER STORAGE
+================================================================
+
+575. Do not persist generated file in localStorage/sessionStorage.
+
+576. temporary Blob object URL only.
+
+577. revoke.
+
+
+================================================================
+PART CZ — SERVICE WORKER
+================================================================
+
+578. Sensitive export responses must not be cached offline publicly/indefinitely.
+
+579. ensure export route excluded from generic API caching.
+
+580. no stored private PDF/CSV in PWA cache unless explicit secure offline feature exists later.
+
+
+================================================================
+PART DA — HTTP CACHE
+================================================================
+
+581. `Cache-Control: private/no-store` or project-equivalent for sensitive exports.
+
+582. no CDN caching.
+
+583. no shared proxy caching.
+
+
+================================================================
+PART DB — CORS / DOWNLOAD
+================================================================
+
+584. preserve current API CORS.
+
+585. no wildcard credentials.
+
+586. expose Content-Disposition header if cross-origin frontend legitimately needs filename and current setup requires it.
+
+587. only safe headers.
+
+
+================================================================
+PART DC — CSV ENCODING TESTS
+================================================================
+
+588. Arabic.
+
+589. English.
+
+590. emoji / Unicode.
+
+591. comma.
+
+592. quotes.
+
+593. newline.
+
+594. empty.
+
+595. zero.
+
+596. formula strings.
+
+597. Excel interoperability if relevant.
+
+
+================================================================
+PART DD — XLSX TESTS
+================================================================
+
+If source-backed:
+
+598. Arabic text.
+
+599. English.
+
+600. numeric 0.
+
+601. negative numeric.
+
+602. percentage.
+
+603. date.
+
+604. blank.
+
+605. long text.
+
+606. formula-like untrusted string.
+
+607. sheet names.
+
+608. file opens successfully.
+
+
+================================================================
+PART DE — PDF TESTS
+================================================================
+
+If source-backed:
+
+609. one page.
+
+610. multi-page.
+
+611. Arabic.
+
+612. English.
+
+613. mixed.
+
+614. long table.
+
+615. long name.
+
+616. zero/null.
+
+617. percentages.
+
+618. dates.
+
+619. no script execution.
+
+620. no external request.
+
+621. no data truncation within sync limit.
+
+
+================================================================
+PART DF — REPORT / EXPORT PARITY TESTS
+================================================================
+
+For each supported Report/format:
+
+622. same actor.
+
+623. same filters.
+
+624. same source state.
+
+625. Web safe rows.
+
+626. Export safe rows.
+
+627. values equal semantically.
+
+628. row count equal full bounded filtered dataset.
+
+629. sort equal.
+
+630. visibility equal.
+
+
+================================================================
+PART DG — ATTENDANCE PARITY
+================================================================
+
+If exported:
+
+631. eligible Sessions.
+
+632. Present.
+
+633. Absent.
+
+634. Late.
+
+635. Excused.
+
+636. rate.
+
+637. risk.
+
+638. no-data.
+
+639. exact Prompt-2 semantics.
+
+
+================================================================
+PART DH — GRADE PARITY
+================================================================
+
+If exported:
+
+640. zero.
+
+641. missing.
+
+642. pending.
+
+643. excluded.
+
+644. category contribution.
+
+645. current Grade.
+
+646. finalized Grade.
+
+647. release visibility.
+
+648. exact Prompt-3 semantics.
+
+
+================================================================
+PART DI — ASSIGNMENT PARITY
+================================================================
+
+649. due.
+
+650. late.
+
+651. submitted.
+
+652. pending grading.
+
+653. Grade state.
+
+654. exact Prompt-4 semantics.
+
+
+================================================================
+PART DJ — ASSESSMENT PARITY
+================================================================
+
+655. Attempt status.
+
+656. effective Attempt.
+
+657. score.
+
+658. grading state.
+
+659. release state.
+
+660. answer-key absence.
+
+661. exact Prompt-4 semantics.
+
+
+================================================================
+PART DK — STUDENT EXPORT ATTACK MATRIX
+================================================================
+
+662. Student A Report.
+
+663. Student A Export.
+
+664. forged studentId=B.
+
+665. blocked.
+
+666. includeHidden.
+
+667. blocked.
+
+668. includeUnreleased.
+
+669. blocked.
+
+670. includeAnswerKey.
+
+671. blocked.
+
+672. arbitrary columns.
+
+673. blocked.
+
+
+================================================================
+PART DL — TEACHER EXPORT ATTACK MATRIX
+================================================================
+
+674. Teacher Offering A.
+
+675. export A allowed.
+
+676. Offering B same Tenant.
+
+677. blocked.
+
+678. Cohort broader than scope.
+
+679. no expansion.
+
+680. studentId outside scope.
+
+681. blocked.
+
+
+================================================================
+PART DM — ADMIN EXPORT ATTACK MATRIX
+================================================================
+
+682. own tenant.
+
+683. cross-Tenant resource.
+
+684. blocked.
+
+685. forged tenantId.
+
+686. ignored/rejected.
+
+
+================================================================
+PART DN — PLATFORM ADMIN EXPORT MATRIX
+================================================================
+
+687. Platform Admin.
+
+688. tenant Attendance export.
+
+689. Grade export.
+
+690. Assignment export.
+
+691. Assessment export.
+
+692. blocked unless explicit source-backed platform report.
+
+
+================================================================
+PART DO — FORMAT ESCALATION ATTACK
+================================================================
+
+693. Report allows CSV only.
+
+694. request PDF.
+
+695. reject.
+
+696. report allows staff XLSX but Student only PDF / if source.
+
+697. enforce actor capability if such distinction exists.
+
+
+================================================================
+PART DP — COLUMN ESCALATION ATTACK
+================================================================
+
+698. request:
+
+email
+phone
+internalNote
+authSubject
+correctAnswer
+answerKey
+unreleasedScore
+storageKey
+signedUrl
+providerMetadata.
+
+699. None exported unless explicitly valid source-backed field.
+
+
+================================================================
+PART DQ — FILENAME HEADER INJECTION
+================================================================
+
+700. report title includes CR/LF.
+
+701. slash.
+
+702. quote.
+
+703. Unicode.
+
+704. `../`.
+
+705. header remains safe.
+
+
+================================================================
+PART DR — CSV INJECTION ADVERSARIAL TEST
+================================================================
+
+706. Student name:
+`=HYPERLINK("http://evil")`
+
+707. Assignment title:
+`+SUM(1,1)`
+
+708. Assessment:
+`@cmd`
+
+709. leading tab.
+
+710. leading space before formula.
+
+711. safe output.
+
+
+================================================================
+PART DS — XLSX INJECTION ADVERSARIAL TEST
+================================================================
+
+712. same string cases.
+
+713. verify cells are text, not formulas.
+
+
+================================================================
+PART DT — PDF INJECTION / SSRF TEST
+================================================================
+
+714. user title with HTML.
+
+715. `<script>`.
+
+716. `<img src=http://127.0.0.1>`.
+
+717. `file:///etc/passwd`.
+
+718. javascript URL.
+
+719. no execution/request.
+
+
+================================================================
+PART DU — LARGE STRING ABUSE
+================================================================
+
+720. 1MB Student name/title-like field if validation bypass fixture.
+
+721. renderer must not explode.
+
+722. apply sensible truncation/error only according to existing field limits.
+
+723. do not silently corrupt normal legitimate content.
+
+
+================================================================
+PART DV — ROW COUNT ABUSE
+================================================================
+
+724. request beyond sync limit.
+
+725. reject before expensive full generation where possible.
+
+726. no partial file.
+
+
+================================================================
+PART DW — CONCURRENT EXPORT
+================================================================
+
+727. same export x10.
+
+728. read-only.
+
+729. no duplicate persistent state.
+
+730. bounded CPU/memory.
+
+731. all outputs semantically correct.
+
+
+================================================================
+PART DX — SOURCE MUTATION DURING EXPORT
+================================================================
+
+732. Attendance/Grade/Submission/Attempt changes while Export generates.
+
+733. Export should represent a coherent committed read where current Report architecture supports transaction snapshot.
+
+734. no impossible mixed summary/rows.
+
+735. exact consistency level documented.
+
+
+================================================================
+PART DY — EXPORT AND RELEASE RACE
+================================================================
+
+736. Student starts export before Grade/Assessment release.
+
+737. release commits during generation.
+
+738. Student file must follow one coherent visibility boundary.
+
+739. no unreleased data leak.
+
+
+================================================================
+PART DZ — PERMISSION REMOVAL RACE
+================================================================
+
+740. Teacher starts Export.
+
+741. permission removed concurrently.
+
+742. Define semantics according to request-time transaction/auth model.
+
+743. no later public URL that remains accessible indefinitely.
+
+744. Since sync direct response:
+request-time authorization is canonical.
+
+
+================================================================
+PART EA — FAILURE INJECTION: REPORT FETCH
+================================================================
+
+745. report service throws.
+
+746. no file generated.
+
+747. safe JSON error.
+
+748. no temp file leak.
+
+
+================================================================
+PART EB — FAILURE INJECTION: CSV
+================================================================
+
+749. renderer error.
+
+750. cleanup.
+
+751. no corrupted success response if failure detected before send.
+
+
+================================================================
+PART EC — FAILURE INJECTION: XLSX
+================================================================
+
+752. workbook write fails.
+
+753. temp/stream cleanup.
+
+754. no permanent artifact.
+
+
+================================================================
+PART ED — FAILURE INJECTION: PDF
+================================================================
+
+755. renderer failure.
+
+756. temp cleanup.
+
+757. no external fallback.
+
+758. no sensitive stack trace.
+
+
+================================================================
+PART EE — FAILURE INJECTION: CLIENT ABORT
+================================================================
+
+759. request aborted.
+
+760. stream stops where feasible.
+
+761. DB cursor/transaction released.
+
+762. temp file removed.
+
+763. memory released.
+
+
+================================================================
+PART EF — DB CONTEXT
+================================================================
+
+764. export uses existing transaction-local tenant context.
+
+765. no context leak after streaming.
+
+766. test Tenant A export then B same connection pool.
+
+767. no A data.
+
+
+================================================================
+PART EG — RLS
+================================================================
+
+768. no special export DB role.
+
+769. no bypass RLS for "export all".
+
+770. canonical domain RLS preserved.
+
+771. direct DB tests remain.
+
+
+================================================================
+PART EH — RLS + BATCHING
+================================================================
+
+772. internal export batches must maintain correct tenant context.
+
+773. no batch with mixed tenants.
+
+774. no cursor reused across tenant context.
+
+
+================================================================
+PART EI — AUDIT SECURITY
+================================================================
+
+If Export audit exists:
+
+775. no full filters if sensitive.
+
+776. no file content.
+
+777. no Student Grade rows.
+
+778. no answer payload.
+
+779. no signed URLs.
+
+780. no tokens.
+
+
+================================================================
+PART EJ — LOG PRIVACY
+================================================================
+
+781. Do not log file bytes.
+
+782. no CSV content.
+
+783. no Grade rows.
+
+784. no Attendance rows.
+
+785. no Student answer data.
+
+786. no private filenames if they include sensitive info beyond safe generated report name.
+
+787. no tokens.
+
+
+================================================================
+PART EK — ERROR PRIVACY
+================================================================
+
+788. unsupported format safe.
+
+789. inaccessible resource safe.
+
+790. too-large safe.
+
+791. renderer failure safe.
+
+792. no SQL.
+
+793. no stack.
+
+794. no file path.
+
+795. no internal renderer command.
+
+
+================================================================
+PART EL — NO SHELL COMMANDS
+================================================================
+
+796. Avoid shelling out to office/PDF conversion tools unless repository already has a trusted architecture and source absolutely requires.
+
+797. Prefer library-based rendering.
+
+798. No user data in shell command.
+
+
+================================================================
+PART EM — NO LIBREOFFICE SERVER DEPENDENCY
+================================================================
+
+799. Do not require developer/user machine GUI tools.
+
+800. Export generation should be application-controlled.
+
+
+================================================================
+PART EN — PERFORMANCE BASELINE
+================================================================
+
+Measure representative:
+
+801. 100 rows.
+
+802. 1,000 rows.
+
+803. sync maximum.
+
+804. CSV.
+
+805. XLSX / N/A.
+
+806. PDF / N/A.
+
+807. memory.
+
+808. time.
+
+809. file size.
+
+810. Do not hardcode unrealistic performance guarantees.
+
+
+================================================================
+PART EO — MEMORY SAFETY
+================================================================
+
+811. No whole-dataset duplication multiple times.
+
+812. avoid:
+
+rows array
++
+mapped rows array
++
+string copy
++
+Buffer copy
+
+for large sync export when stream possible.
+
+813. Keep bounded.
+
+
+================================================================
+PART EP — QUERY COUNT
+================================================================
+
+814. Export batching must not introduce N+1.
+
+815. canonical report service batch queries remain bounded.
+
+816. no per-row DB lookup during rendering.
+
+
+================================================================
+PART EQ — RENDERER PURITY
+================================================================
+
+817. Renderer receives safe typed values.
+
+818. Renderer does not query DB.
+
+819. Renderer does not authorize.
+
+820. Renderer does not call domain services.
+
+821. Clear separation:
+
+data acquisition
+vs
+format rendering.
+
+
+================================================================
+PART ER — FORMATTER PURITY
+================================================================
+
+822. Date/number formatting receives explicit locale/timezone.
+
+823. no global process timezone dependency.
+
+824. deterministic tests.
+
+
+================================================================
+PART ES — EXPORT SERVICE ARCHITECTURE
+================================================================
+
+Conceptually:
+
+825. ExportService.
+
+826. ReportDataProvider / existing report execution service.
+
+827. format renderer registry.
+
+828. safe filename builder.
+
+829. limit checker.
+
+830. response metadata builder.
+
+831. audit hook / N/A.
+
+Do not create unnecessary abstractions beyond actual codebase conventions.
+
+
+================================================================
+PART ET — RENDERER REGISTRY
+================================================================
+
+If multiple formats:
+
+832. format → renderer.
+
+833. typed.
+
+834. no dynamic module path from input.
+
+835. unknown format rejected.
+
+
+================================================================
+PART EU — CSV RENDERER
+================================================================
+
+836. pure.
+
+837. no DB.
+
+838. safe strings.
+
+839. deterministic columns.
+
+
+================================================================
+PART EV — XLSX RENDERER
+================================================================
+
+840. pure.
+
+841. safe cell types.
+
+842. deterministic sheet.
+
+843. no formula execution.
+
+
+================================================================
+PART EW — PDF RENDERER
+================================================================
+
+844. pure structured rendering.
+
+845. no network.
+
+846. no arbitrary HTML.
+
+847. deterministic.
+
+
+================================================================
+PART EX — EXPORT CAPABILITY DISCOVERY
+================================================================
+
+848. Web receives capabilities from Report definition/catalog.
+
+849. do not hardcode mismatched buttons separately.
+
+
+================================================================
+PART EY — NO EXPORT IF REPORT N/A
+================================================================
+
+850. A Report that is not source-backed cannot have Export.
+
+851. no hidden export-only report.
+
+
+================================================================
+PART EZ — NO DIRECT DOMAIN EXPORT BYPASS
+================================================================
+
+852. Do not create separate:
+
+/attendance/export
+/grades/export
+/assignments/export
+
+with independent logic unless current architecture strongly requires route aliases.
+
+853. If legacy endpoints exist:
+adapt them internally to canonical Export service.
+
+
+================================================================
+PART FA — LEGACY EXPORT COMPATIBILITY
+================================================================
+
+854. Audit legacy URLs/contracts.
+
+855. Preserve where necessary.
+
+856. route to canonical service.
+
+857. deprecate unsafe duplicates only with tests.
+
+858. no silent break.
+
+
+================================================================
+PART FB — LEGACY CLIENTS
+================================================================
+
+859. Existing frontend export action.
+
+860. API tests.
+
+861. downstream contract.
+
+862. preserve compatible headers/filename where needed.
+
+
+================================================================
+PART FC — EXPORT AUDIENCE PARITY
+================================================================
+
+863. Student Web DTO safe fields.
+
+864. Student Export fields subset/equal safe.
+
+865. Teacher Web/report safe fields.
+
+866. Teacher Export no broader authority.
+
+867. Admin same.
+
+
+================================================================
+PART FD — NO ADMIN DTO REUSE FOR STUDENT
+================================================================
+
+868. Do not fetch staff Report DTO then strip columns in renderer unless stripping is guaranteed by canonical server projection and tests.
+
+869. Prefer audience-safe data before rendering.
+
+
+================================================================
+PART FE — SUMMARY PRIVACY
+================================================================
+
+870. Student Export summary cannot reveal peer aggregate unless Web Report allows.
+
+871. PDF summary same.
+
+872. XLSX same.
+
+873. CSV if includes summary same.
+
+
+================================================================
+PART FF — EXPORT FILTER LABEL LOOKUPS
+================================================================
+
+874. Labels for filters must come from authorized resources.
+
+875. no global lookup by ID leaking foreign Tenant names.
+
+
+================================================================
+PART FG — DELETED/ARCHIVED RESOURCE
+================================================================
+
+876. Historical Export still resolves canonical historical report semantics.
+
+877. filename/filter label should not query unrelated replacement resource.
+
+878. safe fallback if label unavailable.
+
+
+================================================================
+PART FH — CLOSED ACADEMIC YEAR
+================================================================
+
+879. Historical exports source-backed.
+
+880. no current-year substitution.
+
+881. finalized Grades stable.
+
+882. Attendance history stable.
+
+883. archived Assignment/Assessment history stable.
+
+
+================================================================
+PART FI — ROLLOVER
+================================================================
+
+884. Year N export remains Year N.
+
+885. Year N+1 separate.
+
+886. no copied history.
+
+
+================================================================
+PART FJ — LOCALIZATION FOUNDATION
+================================================================
+
+887. Use existing i18n keys.
+
+888. No full Phase-10 localization sweep.
+
+889. Missing translation fallback safe.
+
+890. Export data meaning remains exact.
+
+
+================================================================
+PART FK — CSV LOCALE
+================================================================
+
+891. Avoid locale-specific decimal separator ambiguity if interoperability requires stable machine-readable CSV.
+
+892. Source/product decision.
+
+893. Do not confuse delimiter with locale decimal separator.
+
+
+================================================================
+PART FL — XLSX LOCALE
+================================================================
+
+894. numeric cells should remain numeric.
+
+895. Excel displays format based workbook formatting.
+
+896. labels localized.
+
+
+================================================================
+PART FM — PDF LOCALE
+================================================================
+
+897. human-readable localized labels.
+
+898. dates/numbers consistent with Web/report locale policy.
+
+
+================================================================
+PART FN — ACCESSIBILITY OF GENERATED FILES
+================================================================
+
+899. CSV inherently data-focused.
+
+900. XLSX headers clear.
+
+901. PDF title/headings where renderer can support semantic accessibility, but do not overpromise full PDF/UA compliance unless source requires.
+
+902. Web Export controls accessible.
+
+
+================================================================
+PART FO — FILE SIZE HEADERS
+================================================================
+
+903. Content-Length if buffer/file known.
+
+904. streaming may omit.
+
+905. no incorrect length.
+
+
+================================================================
+PART FP — CHECKSUM
+================================================================
+
+906. Search source.
+
+907. If no requirement:
+do not add.
+
+
+================================================================
+PART FQ — ENCRYPTED EXPORT
+================================================================
+
+908. Search source.
+
+909. If absent:
+do not implement password-protected Excel/PDF.
+
+
+================================================================
+PART FR — WATERMARK
+================================================================
+
+910. Search source.
+
+911. If absent:
+do not add.
+
+
+================================================================
+PART FS — DIGITAL SIGNATURE
+================================================================
+
+912. Search source.
+
+913. If absent:
+do not add.
+
+
+================================================================
+PART FT — EXPORT EMAIL DELIVERY
+================================================================
+
+914. Not Prompt 5.
+
+915. no email attachment.
+
+916. no notification with export.
+
+917. Prompt 6/later only if source-backed.
+
+
+================================================================
+PART FU — SCHEDULED EXPORT
+================================================================
+
+918. not Prompt 5.
+
+919. no scheduler integration.
+
+
+================================================================
+PART FV — EXPORT HISTORY
+================================================================
+
+920. not Prompt 5 unless source explicitly requires a minimal persisted state even for sync export.
+
+921. Default:
+none.
+
+
+================================================================
+PART FW — STORAGE INTEGRATION
+================================================================
+
+922. Prompt 5 direct download should avoid generalized Storage if unnecessary.
+
+923. If renderer requires temp files:
+temp filesystem only.
+
+924. Do not upload generated exports into private Storage by default.
+
+925. Prompt 6 may persist generated async files if source-backed.
+
+
+================================================================
+PART FX — EXPORT RETENTION
+================================================================
+
+926. no persistent file means no retention policy now.
+
+927. temp cleanup immediate.
+
+928. Prompt 6 handles persisted export retention if needed.
+
+
+================================================================
+PART FY — EXPORT ID
+================================================================
+
+929. Sync direct export does not require persistent export ID.
+
+930. Do not invent ExportJob table now.
+
+
+================================================================
+PART FZ — DATABASE MIGRATION
+================================================================
+
+931. Expected migration:
+0.
+
+932. Static capability metadata/code only.
+
+933. If dependency only:
+no DB migration.
+
+934. No ExportJob table now.
+
+935. No ExportFile table now.
+
+936. No export history table now.
+
+937. No retention table now.
+
+938. No empty migration.
+
+
+================================================================
+PART GA — FRESH INSTALL
+================================================================
+
+939. clean PostgreSQL.
+
+940. full migrations.
+
+941. seed/bootstrap.
+
+942. Reports 1–4 functional.
+
+943. supported Export formats.
+
+944. Student Export.
+
+945. Teacher Export.
+
+946. Admin Export.
+
+947. cross-Tenant attack.
+
+948. Platform Admin boundary.
+
+949. formula-injection tests.
+
+950. PDF/XLSX tests where applicable.
+
+951. Web download.
+
+952. no cloud.
+
+
+================================================================
+PART GB — LEGACY UPGRADE
+================================================================
+
+953. representative existing DB.
+
+954. no source data changes.
+
+955. legacy Reports remain.
+
+956. legacy exports preserved/routed where applicable.
+
+957. no generated persistent files.
+
+958. no export history rows.
+
+959. no notifications.
+
+960. no migration recalculation.
+
+
+================================================================
+PART GC — BOOTSTRAP
+================================================================
+
+961. x2.
+
+962. export capability static.
+
+963. no generated files.
+
+964. no DB rows.
+
+965. no external calls.
+
+
+================================================================
+PART GD — TESTS: UNIT
+================================================================
+
+966. format validation.
+
+967. capability matrix.
+
+968. safe filename.
+
+969. header builder.
+
+970. CSV escaping.
+
+971. CSV formula injection.
+
+972. XLSX cell typing / N/A.
+
+973. XLSX formula safety / N/A.
+
+974. PDF text safety / N/A.
+
+975. limit checker.
+
+976. locale/timezone formatter.
+
+
+================================================================
+PART GE — TESTS: INTEGRATION
+================================================================
+
+977. Student export.
+
+978. Teacher scope.
+
+979. Admin scope.
+
+980. Platform Admin.
+
+981. Report/Export parity.
+
+982. too-large.
+
+983. unsupported format.
+
+984. invalid filters.
+
+985. cross-Tenant.
+
+986. aborted request.
+
+
+================================================================
+PART GF — TESTS: WEB
+================================================================
+
+987. Export button only allowed reports.
+
+988. format options.
+
+989. successful download.
+
+990. too-large error.
+
+991. 403.
+
+992. 429.
+
+993. double-click prevention.
+
+994. object URL cleanup.
+
+995. mobile.
+
+996. RTL.
+
+
+================================================================
+PART GG — TESTS: SECURITY
+================================================================
+
+997. CSV injection.
+
+998. XLSX injection.
+
+999. PDF injection.
+
+1000. filename header injection.
+
+1001. path traversal.
+
+1002. arbitrary columns.
+
+1003. includeHidden.
+
+1004. includeUnreleased.
+
+1005. includeAnswerKey.
+
+1006. forged tenant.
+
+1007. peer Student.
+
+1008. Teacher out-of-scope.
+
+1009. Platform Admin.
+
+
+================================================================
+PART GH — TESTS: PERFORMANCE
+================================================================
+
+1010. 100 rows.
+
+1011. 1,000 rows.
+
+1012. max sync rows.
+
+1013. max+1 rejected.
+
+1014. memory bounded.
+
+1015. no N+1.
+
+1016. renderer-specific benchmarks.
+
+
+================================================================
+PART GI — TESTS: FAILURE INJECTION
+================================================================
+
+1017. Report load failure.
+
+1018. CSV render failure.
+
+1019. XLSX render failure / N/A.
+
+1020. PDF render failure / N/A.
+
+1021. temp write failure / N/A.
+
+1022. client abort.
+
+1023. cleanup.
+
+1024. no sensitive error.
+
+
+================================================================
+PART GJ — REPORT/EXPORT PARITY MATRIX
+================================================================
+
+For every supported combination:
+
+1025. Attendance + CSV.
+
+1026. Attendance + XLSX / N/A.
+
+1027. Attendance + PDF / N/A.
+
+1028. Grades + CSV / N/A.
+
+1029. Grades + XLSX / N/A.
+
+1030. Grades + PDF / N/A.
+
+1031. Assignments + CSV / N/A.
+
+1032. Assignments + XLSX / N/A.
+
+1033. Assignments + PDF / N/A.
+
+1034. Assessments + CSV / N/A.
+
+1035. Assessments + XLSX / N/A.
+
+1036. Assessments + PDF / N/A.
+
+1037. Academic Progress + formats / N/A.
+
+Only source-backed combinations.
+
+
+================================================================
+PART GK — FULL REGRESSION
+================================================================
+
+1038. Phase 1.
+
+1039. Phase 2.
+
+1040. Phase 3.
+
+1041. Phase 4.
+
+1042. Phase 5.
+
+1043. Phase 6.
+
+1044. Phase 7.
+
+1045. Phase 8.
+
+1046. Phase 9 Prompt 1.
+
+1047. Prompt 2.
+
+1048. Prompt 3.
+
+1049. Prompt 4.
+
+1050. Auth.
+
+1051. Academic Structure.
+
+1052. Calendar.
+
+1053. Attendance.
+
+1054. Grades.
+
+1055. Assignments.
+
+1056. Assessments.
+
+1057. Storage.
+
+1058. Notifications.
+
+1059. Support.
+
+1060. Audit.
+
+1061. Platform Admin.
+
+1062. Reports V1.
+
+1063. Dashboard.
+
+
+================================================================
+PART GL — QUALITY GATES
+================================================================
+
+1064. Master Architecture Export Audit:
+PASS.
+
+1065. Export Capability Matrix:
+PASS.
+
+1066. Canonical Report Reuse:
+PASS.
+
+1067. Authorization Parity:
+PASS.
+
+1068. Filter Parity:
+PASS.
+
+1069. Projection Parity:
+PASS.
+
+1070. CSV:
+PASS / N/A.
+
+1071. CSV Injection:
+PASS / N/A.
+
+1072. XLSX:
+PASS / N/A.
+
+1073. XLSX Injection:
+PASS / N/A.
+
+1074. PDF:
+PASS / N/A.
+
+1075. PDF Security:
+PASS / N/A.
+
+1076. Arabic/RTL:
+PASS / N/A.
+
+1077. Filename Safety:
+PASS.
+
+1078. Headers:
+PASS.
+
+1079. Private Download:
+PASS.
+
+1080. Size Limits:
+PASS.
+
+1081. Memory Safety:
+PASS.
+
+1082. Student Privacy:
+PASS.
+
+1083. Teacher Scope:
+PASS.
+
+1084. Admin Scope:
+PASS.
+
+1085. Platform Admin:
+PASS.
+
+1086. Attendance Export Parity:
+PASS / N/A.
+
+1087. Grade Export Parity:
+PASS / N/A.
+
+1088. Assignment Export Parity:
+PASS / N/A.
+
+1089. Assessment Export Parity:
+PASS / N/A.
+
+1090. Academic Progress Export:
+PASS / N/A.
+
+1091. RLS:
+PASS.
+
+1092. API:
+PASS.
+
+1093. OpenAPI:
+PASS.
+
+1094. Web:
+PASS.
+
+1095. Accessibility:
+PASS.
+
+1096. Rate Limit:
+PASS.
+
+1097. Failure Injection:
+PASS.
+
+1098. Concurrency:
+PASS.
+
+1099. Performance:
+PASS.
+
+1100. Fresh Install:
+PASS.
+
+1101. Upgrade:
+PASS.
+
+1102. Typecheck:
+PASS.
+
+1103. Lint:
+PASS.
+
+1104. Build:
+PASS.
+
+1105. Architecture:
+PASS.
+
+1106. Module Boundaries:
+PASS.
+
+1107. Security Headers:
+PASS.
+
+1108. db:check:
+PASS.
+
+1109. db:generate:
+CLEAN.
+
+
+================================================================
+PART GM — REPEATABILITY
+================================================================
+
+Run critical gates twice:
+
+1110. Student Export Privacy:
+PASS x2.
+
+1111. Teacher Export Scope:
+PASS x2.
+
+1112. Cross-Tenant:
+PASS x2.
+
+1113. Platform Admin:
+PASS x2.
+
+1114. Report/Export Parity:
+PASS x2.
+
+1115. CSV Injection:
+<PASS x2 / N/A>.
+
+1116. XLSX Injection:
+<PASS x2 / N/A>.
+
+1117. PDF Security:
+<PASS x2 / N/A>.
+
+1118. Filename Safety:
+PASS x2.
+
+1119. Too-Large Limit:
+PASS x2.
+
+1120. Tenant Switch:
+PASS x2.
+
+1121. Persona Switch:
+PASS x2.
+
+1122. Pooled Context:
+PASS x2.
+
+1123. Local Verify:
+PASS x2.
+
+1124. Bootstrap:
+PASS x2.
+
+1125. Fresh Install:
+PASS.
+
+1126. Upgrade:
+PASS.
+
+1127. Flaky Tests:
+0.
+
+
+================================================================
+STRICT OUT OF SCOPE
+================================================================
+
+DO NOT IMPLEMENT NOW:
+
+1128. ExportJob database model.
+
+1129. async worker.
+
+1130. job queue.
+
+1131. Redis.
+
+1132. BullMQ.
+
+1133. SQS.
+
+1134. background report processor.
+
+1135. export history center.
+
+1136. persisted downloadable Export list.
+
+1137. long-term Export retention.
+
+1138. scheduled exports.
+
+1139. emailed exports.
+
+1140. recurring exports.
+
+1141. export Notification.
+
+1142. async retry.
+
+1143. resumable export job.
+
+1144. export cancellation jobs.
+
+1145. cloud object storage for exports.
+
+1146. public signed Export URL.
+
+1147. custom Report builder.
+
+1148. arbitrary columns.
+
+1149. custom formulas.
+
+1150. pivot builder.
+
+1151. analytics warehouse.
+
+1152. chart/image exports unless explicitly required.
+
+1153. password-protected Excel/PDF unless source requires.
+
+1154. digital signatures.
+
+1155. watermark unless source requires.
+
+1156. cloud deployment.
+
+1157. hosted Supabase.
+
+1158. Capacitor export-specific work.
+
+1159. full localization Phase 10.
+
+
+================================================================
+DEPENDENCY POLICY
+================================================================
+
+1160. Expected runtime dependency delta:
+
+0 if only CSV source-backed.
+
+Potentially:
+1 XLSX dependency if XLSX source-backed and none exists.
+1 PDF dependency if PDF source-backed and none exists.
+
+1161. Do not add libraries for unsupported formats.
+
+1162. Prefer existing dependencies.
+
+1163. No:
+
+Redis
+queue
+warehouse SDK
+headless browser
+
+unless PDF source/repository already legitimately requires and safely uses one.
+
+1164. Avoid heavy Chromium/Puppeteer addition unless source truly requires browser-based PDF and no safer existing renderer exists.
+
+1165. No unrelated upgrades.
+
+1166. No lockfile churn beyond actual dependency need.
+
+
+================================================================
+DOCUMENTATION
+================================================================
+
+Update living docs minimally with ACTUAL state.
+
+Record:
+
+1167. source-backed formats:
+<actual>
+
+1168. Report → Export architecture:
+<actual>
+
+1169. Export endpoint:
+<actual>
+
+1170. canonical Report data reuse:
+<actual>
+
+1171. Attendance export:
+<actual / N/A>
+
+1172. Grade export:
+<actual / N/A>
+
+1173. Assignment export:
+<actual / N/A>
+
+1174. Assessment export:
+<actual / N/A>
+
+1175. Academic Progress:
+<actual / N/A>
+
+1176. CSV:
+<actual / N/A>
+
+1177. XLSX:
+<actual / N/A>
+
+1178. PDF:
+<actual / N/A>
+
+1179. sync row limits:
+<actual>
+
+1180. format-specific limits:
+<actual>
+
+1181. CSV injection strategy:
+<actual / N/A>
+
+1182. XLSX injection strategy:
+<actual / N/A>
+
+1183. PDF safety:
+<actual / N/A>
+
+1184. filename strategy:
+<actual>
+
+1185. private download:
+<actual>
+
+1186. temp-file policy:
+<actual / N/A>
+
+1187. Audit:
+<actual / N/A>
+
+1188. async exports:
+DEFERRED TO PROMPT 6 WHERE SOURCE-BACKED
+
+Do not create giant standalone implementation-report file.
+
+
+================================================================
+GIT BOUNDARY
+================================================================
+
+1189. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1190. Preserve unrelated worktree changes.
+
+
+================================================================
+FAILURE POLICY
+================================================================
+
+Do NOT obtain green status by:
+
+1191. querying domain tables directly from Export when canonical Report service exists.
+
+1192. reimplementing Attendance formula.
+
+1193. reimplementing Grade weights.
+
+1194. reimplementing Assignment late semantics.
+
+1195. reimplementing Assessment Attempt selection.
+
+1196. bypassing Report authorization.
+
+1197. using Admin projection for Student then hiding columns client-side.
+
+1198. allowing `includeHidden=true`.
+
+1199. allowing arbitrary columns.
+
+1200. allowing arbitrary tenantId.
+
+1201. exposing unreleased Grade.
+
+1202. exposing unreleased Assessment result.
+
+1203. exporting answer keys.
+
+1204. exporting private signed URLs.
+
+1205. exporting Storage keys.
+
+1206. using `pageSize=all`.
+
+1207. loading entire tenant dataset into memory.
+
+1208. silently truncating large Export.
+
+1209. generating formula-active CSV.
+
+1210. generating formula-active XLSX.
+
+1211. using arbitrary HTML-to-PDF.
+
+1212. allowing PDF SSRF.
+
+1213. using user filename in response headers without sanitization.
+
+1214. storing sync Export publicly.
+
+1215. creating permanent signed links.
+
+1216. adding ExportJob table early.
+
+1217. adding Redis.
+
+1218. adding queue.
+
+1219. adding async workers.
+
+1220. inventing export history.
+
+1221. inventing scheduled exports.
+
+1222. adding cloud.
+
+1223. requiring manual setup.
+
+1224. weakening RLS.
+
+1225. logging file contents.
+
+1226. committing/pushing.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Master Architecture Export requirements re-read
+[ ] formats identified
+[ ] Reports supporting each format identified
+[ ] sync/async requirements identified
+[ ] unsupported formats marked N/A
+[ ] no invented Export feature
+
+REPORT INTEGRATION
+[ ] Prompt-1 foundation reused
+[ ] Prompt-2 Attendance Report reused
+[ ] Prompt-3 Grade Report reused
+[ ] Prompt-4 Assignment Report reused
+[ ] Prompt-4 Assessment Report reused
+[ ] Progress reused / N/A
+[ ] duplicate query path 0
+[ ] duplicate formula path 0
+
+CAPABILITY MATRIX
+[ ] report keys
+[ ] allowed formats
+[ ] audience
+[ ] format validation
+[ ] Web capabilities match server
+[ ] unsupported format blocked
+
+AUTHORIZATION
+[ ] same Report authorization
+[ ] same resource scope
+[ ] same Academic Year
+[ ] same filters
+[ ] same Student population
+[ ] Student own scope
+[ ] Teacher managed resource
+[ ] Admin tenant
+[ ] Platform Admin boundary
+
+PROJECTION
+[ ] role-safe rows
+[ ] Student safe
+[ ] staff safe
+[ ] no hidden fields
+[ ] no arbitrary columns
+[ ] deterministic column order
+
+ATTENDANCE
+[ ] export / N/A
+[ ] numerator parity
+[ ] denominator parity
+[ ] status parity
+[ ] risk parity
+[ ] no-data parity
+[ ] no duplicate formula
+
+GRADES
+[ ] export / N/A
+[ ] zero parity
+[ ] missing parity
+[ ] pending parity
+[ ] excluded parity
+[ ] finalized parity
+[ ] release privacy
+[ ] no duplicate calculation
+
+ASSIGNMENTS
+[ ] export / N/A
+[ ] due parity
+[ ] late parity
+[ ] submission state parity
+[ ] Grade state parity
+[ ] no private URLs
+
+ASSESSMENTS
+[ ] export / N/A
+[ ] Attempt state parity
+[ ] Attempt selection parity
+[ ] score parity
+[ ] release parity
+[ ] answer-key leak 0
+[ ] correct-answer leak 0
+
+ACADEMIC PROGRESS
+[ ] export / N/A
+[ ] canonical components reused
+[ ] synthetic formula 0 unless source
+
+CSV
+[ ] source-backed / N/A
+[ ] UTF-8
+[ ] delimiter
+[ ] quoting
+[ ] embedded newline
+[ ] embedded quote
+[ ] null
+[ ] zero
+[ ] Arabic
+[ ] formula injection blocked
+[ ] header injection blocked
+
+XLSX
+[ ] source-backed / N/A
+[ ] safe dependency
+[ ] text cell safety
+[ ] numeric cells
+[ ] dates
+[ ] percentages
+[ ] null
+[ ] formula injection blocked
+[ ] safe sheet names
+[ ] memory bound
+
+PDF
+[ ] source-backed / N/A
+[ ] safe renderer
+[ ] no arbitrary HTML
+[ ] no external network
+[ ] SSRF blocked
+[ ] Arabic
+[ ] RTL
+[ ] mixed text
+[ ] pagination
+[ ] long rows
+[ ] privacy
+[ ] size bound
+
+FILENAMES
+[ ] server-generated
+[ ] path separators removed
+[ ] CRLF removed
+[ ] control chars safe
+[ ] length bounded
+[ ] extension fixed
+[ ] UTF-8 header safe
+
+HEADERS
+[ ] Content-Type
+[ ] Content-Disposition
+[ ] nosniff / existing policy
+[ ] private/no-store
+[ ] no token
+[ ] no CRLF injection
+
+SYNC LIMITS
+[ ] max rows
+[ ] max cells / N/A
+[ ] format-specific limits
+[ ] max+1 rejected
+[ ] no silent truncation
+[ ] no `pageSize=all`
+[ ] no unlimited memory
+
+STREAMING
+[ ] CSV streaming / bounded buffer decision
+[ ] backpressure / N/A
+[ ] XLSX streaming / bounded decision
+[ ] PDF bounded
+[ ] client abort cleanup
+
+TEMP FILES
+[ ] not needed / or private
+[ ] random path
+[ ] no client path
+[ ] cleanup success
+[ ] cleanup failure
+[ ] cleanup abort
+[ ] traversal blocked
+[ ] symlink attack blocked
+
+PRIVATE DOWNLOAD
+[ ] authenticated response
+[ ] no public URL
+[ ] no public Storage
+[ ] no permanent signed URL
+[ ] no access token in URL
+[ ] object URL revoked client-side
+
+AUDIT
+[ ] source-backed / N/A
+[ ] minimal metadata
+[ ] no row content
+[ ] no private data
+[ ] Audit != Export history
+
+RATE LIMIT
+[ ] actor limits
+[ ] heavy format limits
+[ ] PDF abuse bounded
+[ ] XLSX abuse bounded
+[ ] practical staff use
+
+API
+[ ] Export route
+[ ] auth
+[ ] format validation
+[ ] Report filters reused
+[ ] size validation
+[ ] private binary response
+[ ] no public link
+[ ] no async fake behavior
+
+OPENAPI
+[ ] report key
+[ ] format
+[ ] filters
+[ ] binary content types
+[ ] errors
+[ ] operation ID unique
+[ ] undocumented 0
+[ ] phantom 0
+
+SHARED
+[ ] Export format enum
+[ ] request schema
+[ ] capability metadata
+[ ] no duplicate Report filters
+
+WEB
+[ ] Export action
+[ ] only allowed Reports
+[ ] format menu
+[ ] loading
+[ ] success
+[ ] failure
+[ ] too-large
+[ ] double-click safe
+[ ] object URL cleanup
+[ ] mobile
+[ ] RTL
+[ ] accessibility
+
+CACHE / STORAGE
+[ ] Export response not service-worker cached
+[ ] no localStorage
+[ ] no sessionStorage
+[ ] no persistent blob
+[ ] no public CDN cache
+
+RLS
+[ ] no Export bypass role
+[ ] canonical RLS preserved
+[ ] internal batches tenant-safe
+[ ] pooled context safe
+[ ] rollback safe
+
+SECURITY
+[ ] peer Export IDOR blocked
+[ ] Teacher out-of-scope blocked
+[ ] Admin cross-Tenant blocked
+[ ] Platform Admin blocked
+[ ] includeHidden blocked
+[ ] includeUnreleased blocked
+[ ] includeAnswerKey blocked
+[ ] arbitrary columns blocked
+[ ] forged tenant blocked
+[ ] filename injection blocked
+[ ] CSV injection blocked
+[ ] XLSX injection blocked
+[ ] PDF injection/SSRF blocked
+
+PRIVACY
+[ ] no unreleased Grade
+[ ] no unreleased Assessment score
+[ ] no answer keys
+[ ] no correct answers
+[ ] no Storage keys
+[ ] no signed URLs
+[ ] no contacts unless report explicitly permits
+[ ] no tokens
+[ ] no Support internals
+
+ERROR PRIVACY
+[ ] unsupported format safe
+[ ] inaccessible Report safe
+[ ] cross-Tenant safe
+[ ] too-large safe
+[ ] renderer failure safe
+[ ] no SQL
+[ ] no stack
+[ ] no temp path
+
+LOGGING
+[ ] no file contents
+[ ] no CSV rows
+[ ] no Grade rows
+[ ] no Attendance rows
+[ ] no answers
+[ ] no tokens
+
+PARITY
+[ ] Web vs CSV
+[ ] Web vs XLSX / N/A
+[ ] Web vs PDF / N/A
+[ ] same filters
+[ ] same rows
+[ ] same sort
+[ ] same visibility
+[ ] same canonical values
+
+FAILURE INJECTION
+[ ] Report fetch failure
+[ ] CSV failure
+[ ] XLSX failure / N/A
+[ ] PDF failure / N/A
+[ ] temp failure / N/A
+[ ] client abort
+[ ] cleanup
+[ ] no persistent state
+
+CONCURRENCY
+[ ] same Export x10
+[ ] bounded resources
+[ ] read-only
+[ ] source mutation during Export coherent
+[ ] release race safe
+[ ] permission race semantics documented
+
+PERFORMANCE
+[ ] 100 rows
+[ ] 1,000 rows
+[ ] max sync rows
+[ ] max+1 blocked
+[ ] memory bounded
+[ ] no N+1
+[ ] no per-row DB lookups
+[ ] file size measured
+[ ] renderer performance reasonable
+
+MIGRATION
+[ ] expected 0
+[ ] no ExportJob
+[ ] no ExportFile
+[ ] no Export history
+[ ] no retention table
+[ ] no empty migration
+[ ] db:check
+[ ] db:generate CLEAN
+
+FRESH INSTALL
+[ ] clean DB
+[ ] reports work
+[ ] supported exports
+[ ] Student export
+[ ] Teacher export
+[ ] Admin export
+[ ] cross-Tenant
+[ ] Platform Admin
+[ ] injection security
+[ ] Web
+[ ] OpenAPI
+[ ] PASS
+
+UPGRADE
+[ ] source data unchanged
+[ ] Reports V1 preserved
+[ ] legacy export compatibility
+[ ] persistent export rows 0
+[ ] generated file leftovers 0
+[ ] Notifications 0
+[ ] PASS
+
+BOOTSTRAP
+[ ] PASS x2
+[ ] generated files 0
+[ ] DB export rows 0
+[ ] external calls 0
+
+REGRESSION
+[ ] Phase 1 green
+[ ] Phase 2 green
+[ ] Phase 3 green
+[ ] Phase 4 green
+[ ] Phase 5 green
+[ ] Phase 6 green
+[ ] Phase 7 green
+[ ] Phase 8 green
+[ ] Phase 9 Prompt 1 green
+[ ] Prompt 2 green
+[ ] Prompt 3 green
+[ ] Prompt 4 green
+[ ] Auth green
+[ ] Academic Structure green
+[ ] Calendar green
+[ ] Attendance green
+[ ] Grades green
+[ ] Assignments green
+[ ] Assessments green
+[ ] Storage green
+[ ] Notifications green
+[ ] Support green
+[ ] Audit green
+[ ] Platform Admin green
+[ ] Reports V1 green
+[ ] Dashboard green
+
+QUALITY
+[ ] Source audit green
+[ ] Capability matrix green
+[ ] Canonical Report reuse green
+[ ] Authorization parity green
+[ ] Filter parity green
+[ ] Projection parity green
+[ ] CSV green / N/A
+[ ] XLSX green / N/A
+[ ] PDF green / N/A
+[ ] Injection security green
+[ ] Filename green
+[ ] Headers green
+[ ] Private download green
+[ ] Size limits green
+[ ] Memory green
+[ ] RLS green
+[ ] API green
+[ ] OpenAPI green
+[ ] Web green
+[ ] Accessibility green
+[ ] Failure Injection green
+[ ] Concurrency green
+[ ] Performance green
+[ ] Fresh Install green
+[ ] Upgrade green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] Rate Limit green
+[ ] Security Headers green
+[ ] db:check green
+[ ] db:generate CLEAN
+
+REPEATABILITY
+[ ] Student Export Privacy PASS x2
+[ ] Teacher Scope PASS x2
+[ ] Cross-Tenant PASS x2
+[ ] Platform Admin PASS x2
+[ ] Report/Export Parity PASS x2
+[ ] CSV Injection PASS x2 / N/A
+[ ] XLSX Injection PASS x2 / N/A
+[ ] PDF Security PASS x2 / N/A
+[ ] Filename Safety PASS x2
+[ ] Too-Large PASS x2
+[ ] Pooled Context PASS x2
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+DEPENDENCIES
+[ ] only source-backed format dependencies
+[ ] no Redis
+[ ] no queue
+[ ] no warehouse
+[ ] no unrelated package upgrades
+
+EXTERNAL
+[ ] cloud NONE
+[ ] hosted Supabase NOT REQUIRED
+[ ] public Storage NONE
+[ ] external BI NONE
+[ ] manual setup NONE
+
+GIT
+[ ] no commit
+[ ] no push
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+The final sync Export architecture should conceptually be:
+
+
+                   AUTHENTICATED ACTOR
+                           │
+                           ▼
+                   REPORT DEFINITION
+                           │
+                           ▼
+                EXPORT FORMAT CAPABILITY
+                           │
+                           ▼
+                  REPORT AUTHORIZATION
+                           │
+                           ▼
+                 RESOURCE AUTHORIZATION
+                           │
+                           ▼
+                    FILTER VALIDATION
+                           │
+                           ▼
+                 FILTER AUTHORIZATION
+                           │
+                           ▼
+              CANONICAL REPORT READ SERVICE
+                           │
+                           ▼
+                ROLE-SAFE EXPORT DATASET
+                           │
+            ┌──────────────┼──────────────┐
+            ▼              ▼              ▼
+           CSV            XLSX            PDF
+          / N/A          / N/A          / N/A
+            │              │              │
+            └──────────────┼──────────────┘
+                           ▼
+                  PRIVATE DOWNLOAD RESPONSE
+
+
+Never:
+
+
+EXPORT
+  │
+  ▼
+RAW DOMAIN TABLES
+  │
+  ▼
+EXPORT-ONLY FORMULA
+
+
+Never:
+
+
+STUDENT EXPORT
+  │
+  ▼
+STAFF REPORT DTO
+  │
+  ▼
+"hide columns later"
+
+
+Instead:
+
+
+STUDENT REPORT PROJECTION
+       │
+       ▼
+STUDENT EXPORT
+
+
+Authorization parity:
+
+
+WEB REPORT AUTH
+      =
+EXPORT AUTH
+
+
+Filter parity:
+
+
+WEB FILTER
+      =
+EXPORT FILTER
+
+
+Attendance:
+
+
+CANONICAL ATTENDANCE REPORT
+          │
+          ├── WEB
+          ├── CSV
+          ├── XLSX
+          └── PDF
+
+
+Grades:
+
+
+CANONICAL GRADE REPORT
+          │
+          ├── WEB
+          ├── CSV
+          ├── XLSX
+          └── PDF
+
+
+Assignments:
+
+
+CANONICAL ASSIGNMENT REPORT
+          │
+          ├── WEB
+          └── EXPORT
+
+
+Assessments:
+
+
+CANONICAL ASSESSMENT REPORT
+          │
+          ├── WEB
+          └── EXPORT
+
+
+Sensitive lifecycle:
+
+
+UNRELEASED GRADE
+       │
+       X
+STUDENT WEB REPORT
+       │
+       X
+STUDENT EXPORT
+
+
+UNRELEASED ASSESSMENT RESULT
+       │
+       X
+STUDENT EXPORT
+
+
+ANSWER KEY
+       │
+       X
+STUDENT EXPORT
+
+
+Sync size boundary:
+
+
+AUTHORIZED REPORT
+      │
+      ▼
+ESTIMATE / COUNT
+      │
+      ├── SAFE SIZE
+      │      │
+      │      ▼
+      │   SYNC EXPORT
+      │
+      └── TOO LARGE
+             │
+             ▼
+       SAFE TOO-LARGE ERROR
+             │
+             ▼
+       PROMPT 6 LATER
+       IF ASYNC IS SOURCE-BACKED
+
+
+Never:
+
+
+TOO LARGE
+  │
+  ▼
+DISABLE LIMIT
+  │
+  ▼
+LOAD EVERYTHING
+
+
+Download privacy:
+
+
+EXPORT FILE
+    │
+    ▼
+AUTHENTICATED RESPONSE
+
+
+Not:
+
+
+EXPORT FILE
+    │
+    ▼
+PUBLIC URL
+
+
+Spreadsheet safety:
+
+
+UNTRUSTED STRING
+      │
+      ▼
+FORMULA-SAFE ENCODING
+      │
+      ▼
+CSV/XLSX TEXT CELL
+
+
+PDF safety:
+
+
+TYPED REPORT DATA
+      │
+      ▼
+SAFE PDF RENDERER
+      │
+      X
+ARBITRARY HTML / URL / SCRIPT
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a separate giant implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+PASS values
+source requirements
+supported formats
+file names
+route names
+dependencies
+migration IDs
+row limits
+test counts
+
+Use approximately this format:
+
+
+PHASE 9 — PROMPT 5: COMPLETE
+
+Export Foundation:
+PASS
+
+
+Master Architecture Export Audit:
+PASS
+
+Source-backed exportable Reports:
+<actual>
+
+Supported formats:
+<actual>
+
+CSV:
+<YES / N/A>
+
+XLSX:
+<YES / N/A>
+
+PDF:
+<YES / N/A>
+
+Async Export:
+DEFERRED TO PROMPT 6 / NOT SOURCE-BACKED
+
+
+Canonical Report Reuse:
+PASS
+
+Report execution service:
+<actual>
+
+Duplicate Export query paths:
+0
+
+Duplicate Attendance formula:
+0
+
+Duplicate Grade formula:
+0
+
+Duplicate Assignment lifecycle:
+0
+
+Duplicate Assessment scoring:
+0
+
+
+Export Capability Matrix:
+PASS
+
+Report keys:
+<actual>
+
+Format mappings:
+<actual>
+
+Audience restrictions:
+<actual>
+
+Unsupported-format behavior:
+<actual>
+
+
+Authorization:
+PASS
+
+Student:
+<actual>
+
+Teacher:
+<actual>
+
+Tenant Admin:
+<actual>
+
+Platform Admin:
+<actual>
+
+Cross-Tenant:
+BLOCKED
+
+Filter authorization:
+REUSED
+
+Resource authorization:
+REUSED
+
+
+Projection Parity:
+PASS
+
+Student Export broader than Student Web Report:
+NO
+
+Teacher Export broader than Teacher Report:
+NO
+
+Admin Export broader than Admin Report:
+NO
+
+Hidden-field escalation:
+0
+
+
+Attendance Export:
+<PASS / N/A>
+
+Formats:
+<actual>
+
+Metric parity:
+PASS / N/A
+
+Risk parity:
+PASS / N/A
+
+Missing-record parity:
+PASS / N/A
+
+
+Grade Export:
+<PASS / N/A>
+
+Formats:
+<actual>
+
+Zero parity:
+PASS / N/A
+
+Missing parity:
+PASS / N/A
+
+Pending parity:
+PASS / N/A
+
+Finalized parity:
+PASS / N/A
+
+Release privacy:
+PASS / N/A
+
+
+Assignment Export:
+<PASS / N/A>
+
+Formats:
+<actual>
+
+Due/Late parity:
+PASS / N/A
+
+Submission-state parity:
+PASS / N/A
+
+Private file URLs:
+0
+
+
+Assessment Export:
+<PASS / N/A>
+
+Formats:
+<actual>
+
+Attempt-state parity:
+PASS / N/A
+
+Attempt-selection parity:
+PASS / N/A
+
+Release privacy:
+PASS / N/A
+
+Answer-key fields:
+0
+
+Correct-answer fields:
+0
+
+
+Academic Progress Export:
+<PASS / N/A>
+
+Synthetic Export formula:
+NONE
+
+
+CSV:
+<PASS / N/A>
+
+Encoding:
+<actual>
+
+BOM:
+<actual / N/A>
+
+Delimiter:
+<actual>
+
+Quoting:
+PASS
+
+Embedded newline:
+PASS
+
+Embedded quotes:
+PASS
+
+Arabic:
+PASS
+
+Zero:
+PASS
+
+Null:
+PASS
+
+Formula Injection:
+BLOCKED
+
+
+XLSX:
+<PASS / N/A>
+
+Dependency:
+<actual / NONE>
+
+Numeric cells:
+PASS / N/A
+
+Dates:
+PASS / N/A
+
+Percentages:
+PASS / N/A
+
+Arabic:
+PASS / N/A
+
+Safe sheet names:
+PASS / N/A
+
+Formula Injection:
+BLOCKED / N/A
+
+Memory Limit:
+<actual / N/A>
+
+
+PDF:
+<PASS / N/A>
+
+Renderer:
+<actual / NONE>
+
+Arabic:
+<PASS / N/A>
+
+RTL:
+<PASS / N/A>
+
+Multi-page:
+<PASS / N/A>
+
+Long rows:
+<PASS / N/A>
+
+Remote Resource Loading:
+BLOCKED / N/A
+
+Script Execution:
+BLOCKED / N/A
+
+SSRF:
+BLOCKED / N/A
+
+Max Sync Size:
+<actual / N/A>
+
+
+Filenames:
+PASS
+
+Generator:
+<actual>
+
+Path Traversal:
+BLOCKED
+
+CRLF:
+BLOCKED
+
+Control Characters:
+SAFE
+
+Length:
+<actual>
+
+Extension:
+SERVER-CONTROLLED
+
+
+Headers:
+PASS
+
+Content-Type:
+<actual>
+
+Content-Disposition:
+PASS
+
+Filename UTF-8:
+<actual>
+
+Cache-Control:
+<actual>
+
+Nosniff:
+<actual>
+
+
+Private Download:
+PASS
+
+Public URL:
+NONE
+
+Public Storage:
+NONE
+
+Permanent Signed URL:
+NONE
+
+Access Token in URL:
+NONE
+
+Browser object URL cleanup:
+PASS
+
+
+Sync Limits:
+PASS
+
+CSV row limit:
+<actual / N/A>
+
+XLSX row limit:
+<actual / N/A>
+
+PDF row/page limit:
+<actual / N/A>
+
+Cell limit:
+<actual / N/A>
+
+Too-large response:
+<actual>
+
+Silent truncation:
+NO
+
+pageSize=all:
+NONE
+
+
+Streaming / Memory:
+PASS
+
+CSV:
+<stream / bounded buffer / N/A>
+
+XLSX:
+<stream / bounded workbook / N/A>
+
+PDF:
+<bounded / N/A>
+
+Known unbounded buffers:
+0
+
+Per-row DB query:
+0
+
+
+Temp Files:
+<PASS / NOT REQUIRED>
+
+Location:
+<actual / N/A>
+
+Randomized:
+<actual / N/A>
+
+Cleanup success:
+<PASS / N/A>
+
+Cleanup failure:
+<PASS / N/A>
+
+Cleanup abort:
+<PASS / N/A>
+
+Path traversal:
+<BLOCKED / N/A>
+
+
+Audit:
+<PASS / N/A>
+
+Policy:
+<actual>
+
+Rows logged:
+0
+
+Sensitive filter payload logged:
+<actual>
+
+Export History:
+NOT IMPLEMENTED YET / NOT SOURCE-BACKED
+
+
+Rate Limit:
+PASS
+
+Policy:
+<actual>
+
+Heavy-format protection:
+<actual>
+
+
+API:
+PASS
+
+Export routes:
+<actual>
+
+Method:
+<actual>
+
+Format validation:
+PASS
+
+Report filter reuse:
+PASS
+
+Authorization reuse:
+PASS
+
+Binary response:
+PASS
+
+Public download links:
+0
+
+
+OpenAPI:
+PASS
+
+Documented routes:
+<actual>
+
+Supported content types:
+<actual>
+
+Errors:
+<actual>
+
+Undocumented:
+0
+
+Phantom:
+0
+
+Operation IDs:
+UNIQUE
+
+
+Shared Contracts:
+PASS
+
+Export format:
+<actual>
+
+Request schema:
+<actual>
+
+Capabilities:
+<actual>
+
+Duplicate filter schemas:
+0
+
+
+Web:
+PASS
+
+Export action:
+<actual>
+
+Format menu:
+<actual>
+
+Unauthorized format buttons:
+0
+
+Loading:
+PASS
+
+Success:
+PASS
+
+Failure:
+PASS
+
+Too-large:
+PASS
+
+Double-click:
+SAFE
+
+Mobile:
+PASS
+
+RTL:
+PASS
+
+Accessibility:
+PASS
+
+
+Security:
+PASS
+
+Student peer Export:
+BLOCKED
+
+Teacher out-of-scope:
+BLOCKED
+
+Admin cross-Tenant:
+BLOCKED
+
+Platform Admin:
+BLOCKED
+
+includeHidden:
+BLOCKED
+
+includeUnreleased:
+BLOCKED
+
+includeAnswerKey:
+BLOCKED
+
+Arbitrary columns:
+BLOCKED
+
+Forged tenant:
+BLOCKED
+
+Filename injection:
+BLOCKED
+
+CSV injection:
+<BLOCKED / N/A>
+
+XLSX injection:
+<BLOCKED / N/A>
+
+PDF injection:
+<BLOCKED / N/A>
+
+PDF SSRF:
+<BLOCKED / N/A>
+
+
+Privacy:
+PASS
+
+Unreleased Grade leaks:
+0
+
+Unreleased Assessment leaks:
+0
+
+Answer-key leaks:
+0
+
+Correct-answer leaks:
+0
+
+Storage-key leaks:
+0
+
+Signed-URL leaks:
+0
+
+Support-internal leaks:
+0
+
+Auth-token leaks:
+0
+
+
+RLS:
+PASS
+
+Export bypass role:
+NONE
+
+Canonical domain RLS:
+PRESERVED
+
+Cross-Tenant:
+BLOCKED
+
+Missing Context:
+SAFE
+
+Pooled Context:
+PASS
+
+Batch tenant-context leaks:
+0
+
+
+Failure Injection:
+PASS
+
+Report Fetch:
+SAFE
+
+CSV Renderer:
+<SAFE / N/A>
+
+XLSX Renderer:
+<SAFE / N/A>
+
+PDF Renderer:
+<SAFE / N/A>
+
+Client Abort:
+SAFE
+
+Temp Cleanup:
+<PASS / N/A>
+
+Partial sensitive file:
+0
+
+
+Concurrency:
+PASS
+
+Same Export x10:
+PASS
+
+Persistent duplicates:
+0
+
+Source-mutation consistency:
+<actual>
+
+Release-race leak:
+0
+
+Permission-race behavior:
+<actual>
+
+
+Performance:
+PASS
+
+100-row:
+<actual>
+
+1,000-row:
+<actual>
+
+Max sync:
+<actual>
+
+Max+1:
+BLOCKED
+
+Peak memory:
+<actual / measured evidence>
+
+N+1:
+0
+
+File sizes:
+<actual>
+
+
+Migration required:
+NO / <actual>
+
+Previous latest:
+<actual>
+
+New migration:
+<NONE / actual>
+
+ExportJob table:
+NONE
+
+ExportFile table:
+NONE
+
+Export History table:
+NONE
+
+Retention table:
+NONE
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Legacy Upgrade:
+PASS
+
+Source-data drift:
+0
+
+Reports V1:
+PASS
+
+Legacy Export compatibility:
+<actual>
+
+Generated persistent files:
+0
+
+Export history rows:
+0
+
+Notification side effects:
+0
+
+
+Fresh Install:
+PASS
+
+CSV:
+<PASS / N/A>
+
+XLSX:
+<PASS / N/A>
+
+PDF:
+<PASS / N/A>
+
+Student:
+PASS
+
+Teacher:
+PASS
+
+Admin:
+PASS
+
+Cross-Tenant:
+PASS
+
+Platform Admin:
+PASS
+
+Injection Security:
+PASS
+
+Web:
+PASS
+
+OpenAPI:
+PASS
+
+
+Bootstrap:
+PASS x2
+
+Generated files:
+0
+
+Export DB rows:
+0
+
+External calls:
+0
+
+
+Phase-9 Prompt-4 regression:
+PASS
+
+Phase-9 Prompt-3 regression:
+PASS
+
+Phase-9 Prompt-2 regression:
+PASS
+
+Phase-9 Prompt-1 regression:
+PASS
+
+Phase-8 regression:
+PASS
+
+Phase-7 regression:
+PASS
+
+Phase-6 regression:
+PASS
+
+Phase-5 regression:
+PASS
+
+Phase-4 regression:
+PASS
+
+Phase-3 regression:
+PASS
+
+Phase-2 regression:
+PASS
+
+Phase-1 regression:
+PASS
+
+Reports V1 regression:
+PASS
+
+Dashboard regression:
+PASS
+
+
+Focused Export Capability:
+<actual>
+
+Focused Report/Export Parity:
+<actual>
+
+Focused CSV:
+<actual / N/A>
+
+Focused CSV Injection:
+<actual / N/A>
+
+Focused XLSX:
+<actual / N/A>
+
+Focused XLSX Injection:
+<actual / N/A>
+
+Focused PDF:
+<actual / N/A>
+
+Focused PDF Security:
+<actual / N/A>
+
+Focused Filename:
+<actual>
+
+Focused Headers:
+<actual>
+
+Focused Authorization:
+<actual>
+
+Focused Privacy:
+<actual>
+
+Focused RLS:
+<actual>
+
+Focused Too-Large:
+<actual>
+
+Focused Memory:
+<actual>
+
+Focused Failure Injection:
+<actual>
+
+Focused Concurrency:
+<actual>
+
+Focused Performance:
+<actual>
+
+Focused Fresh Install:
+<actual>
+
+Focused Upgrade:
+<actual>
+
+
+API:
+<actual tests/files>
+
+DB/Security:
+<actual tests/files>
+
+Web:
+<actual tests/files>
+
+Shared/Domain:
+<actual tests/files>
+
+Export-specific:
+<actual tests/files>
+
+TOTAL:
+<actual>
+
+
+Typecheck:
+PASS
+
+Lint:
+PASS
+
+Build:
+PASS
+
+OpenAPI:
+PASS
+
+Architecture:
+PASS
+
+Module Boundaries:
+PASS
+
+Auth:
+PASS
+
+Queries:
+PASS
+
+Rate Limit:
+PASS
+
+Security Headers:
+PASS
+
+RLS:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Repeatability:
+PASS
+
+Student Export Privacy:
+PASS x2
+
+Teacher Export Scope:
+PASS x2
+
+Cross-Tenant:
+PASS x2
+
+Platform Admin:
+PASS x2
+
+Report/Export Parity:
+PASS x2
+
+CSV Injection:
+<PASS x2 / N/A>
+
+XLSX Injection:
+<PASS x2 / N/A>
+
+PDF Security:
+<PASS x2 / N/A>
+
+Filename Safety:
+PASS x2
+
+Too-Large:
+PASS x2
+
+Pooled Context:
+PASS x2
+
+Local Verify:
+PASS x2
+
+Bootstrap:
+PASS x2
+
+Fresh Install:
+PASS
+
+Upgrade:
+PASS
+
+Flaky Tests:
+0
+
+
+New Dependencies:
+<actual>
+
+CSV Library:
+<actual / NOT REQUIRED>
+
+XLSX Library:
+<actual / NOT REQUIRED>
+
+PDF Library:
+<actual / NOT REQUIRED>
+
+Redis:
+NOT REQUIRED
+
+Queue:
+NOT REQUIRED
+
+
+Cloud:
+NONE
+
+Hosted Supabase:
+NOT REQUIRED
+
+Public Storage:
+NONE
+
+External BI:
+NONE
+
+Manual Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-9 Prompt-5 blockers:
+0
+
+
+NEXT:
+PHASE 9 — PROMPT 6/~8
+
+EXPORT OPERATIONS
++
+LARGE DATASETS
++
+ASYNC EXPORTS / EXPORT JOBS / HISTORY / RETENTION / DOWNLOAD LIFECYCLE
+ONLY WHERE SOURCE-BACKED
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 9 — PROMPT 6 OF APPROXIMATELY 8
+
+EXPORT OPERATIONS V2
++
+MASTER-ARCHITECTURE LARGE-EXPORT / ASYNC-EXPORT SOURCE AUDIT
++
+SYNC-TO-ASYNC BOUNDARY
++
+EXPORT JOB MODEL ONLY WHERE SOURCE-BACKED
++
+EXPORT REQUEST DEDUPE / IDEMPOTENCY
++
+EXPORT JOB STATE MACHINE
++
+QUEUED / RUNNING / COMPLETED / FAILED / EXPIRED / CANCELLED ONLY WHERE SOURCE-BACKED
++
+LOCAL DURABLE PROCESSING
++
+NO CLOUD QUEUE
++
+NO REDIS
++
+DB-CLAIM / LEASE WHERE NEEDED
++
+EXPORT HISTORY WHERE SOURCE-BACKED
++
+PRIVATE GENERATED FILE STORAGE
++
+DOWNLOAD AUTHORIZATION
++
+OWNERSHIP
++
+RETENTION
++
+EXPIRY
++
+CLEANUP
++
+RETRY SEMANTICS
++
+FAILURE RECOVERY
++
+ABORT / CANCELLATION
++
+NO DUPLICATE GENERATION
++
+NO PUBLIC LINKS
++
+NO PERMANENT SIGNED URL
++
+REPORT AUTHORIZATION REVALIDATION
++
+RESOURCE AUTHORIZATION REVALIDATION
++
+SOURCE DATA CHANGE SEMANTICS
++
+SNAPSHOT VS LIVE EXPORT DECISION
++
+LARGE CSV STREAMING
++
+LARGE XLSX HANDLING
++
+LARGE PDF LIMIT / ASYNC DECISION
++
+DOWNLOAD RANGE / STREAMING WHERE USEFUL
++
+RATE LIMIT
++
+QUOTAS WHERE SOURCE-BACKED
++
+AUDIT
++
+NOTIFICATION OF COMPLETION ONLY WHERE SOURCE-BACKED
++
+WEB EXPORT HISTORY / STATUS UI ONLY WHERE SOURCE-BACKED
++
+SECURITY
++
+CONCURRENCY
++
+CRASH RECOVERY
++
+PERFORMANCE
++
+LOCAL-FIRST
++
+NO PRODUCTION CLOUD
+
+
+The central decision in Prompt 6 must first be:
+
+DOES THE MASTER ARCHITECTURE ACTUALLY REQUIRE PERSISTED / ASYNC EXPORT OPERATIONS?
+
+If NO:
+
+do not invent ExportJob infrastructure.
+
+Instead:
+harden the bounded synchronous Prompt-5 model and explicitly mark async/history/retention as NOT SOURCE-BACKED.
+
+If YES:
+
+build the smallest durable provider-neutral local architecture necessary.
+
+Do not assume:
+
+Redis
+BullMQ
+SQS
+Kafka
+cloud workers
+public object storage
+
+are needed.
+
+Do not begin Phase 9 Prompt 6 automatically.

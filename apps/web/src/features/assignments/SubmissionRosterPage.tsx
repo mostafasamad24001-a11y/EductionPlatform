@@ -1,0 +1,10 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useParams } from "react-router";
+import { useAssignmentRoster } from "./use-assignment-submissions";
+import { formatInstitutionDateTime } from "./assignment-time";
+export function SubmissionRosterPage() { const { t } = useTranslation("assignments"); const { assignmentId = "" } = useParams(); const [offset, setOffset] = useState(0); const query = useAssignmentRoster(assignmentId, { limit: 50, offset });
+  if (query.isPending) return <p>{t("roster.loading")}</p>; if (!query.data) return <p role="alert">{t("roster.loadError")}</p>;
+  return <div className="campus-page assignment-detail"><Link to={`/assignments/manage/${assignmentId}`}><span aria-hidden="true" className="directional-arrow">←</span>{" "}{t("roster.backToAssignment")}</Link><div className="campus-page-heading"><div><h1>{t("roster.title")}</h1><p dir="auto">{query.data.assignment.title}</p></div></div>
+    <div className="space-y-3">{query.data.entries.map((entry) => <article key={entry.offeringEnrollmentId} className="rounded border bg-white p-4"><div className="flex justify-between"><strong dir="auto">{entry.student.displayName ?? t("roster.unnamedStudent")}</strong><span>{entry.eligibility === "current" ? t("roster.current") : t("roster.historical")}</span></div>{entry.submission ? <><p dir="auto" className="mt-2 whitespace-pre-wrap">{entry.submission.textContent}</p><p className="mt-2 text-sm text-gray-600">{t("roster.submittedAt", { date: formatInstitutionDateTime(entry.submission.submittedAt, query.data.institutionTimezone) })}{entry.submission.isLate ? ` · ${t("roster.late")}` : ""}</p></> : <p className="mt-2 text-gray-600">{t("roster.notSubmitted")}</p>}</article>)}</div>
+    <div className="flex gap-3"><button disabled={!offset} onClick={() => setOffset(Math.max(0, offset - 50))}>{t("management.previous")}</button><button disabled={!query.data.hasMore} onClick={() => setOffset(offset + 50)}>{t("management.next")}</button></div></div>; }

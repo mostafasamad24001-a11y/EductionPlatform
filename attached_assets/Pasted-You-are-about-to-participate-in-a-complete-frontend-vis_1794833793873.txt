@@ -1,0 +1,1018 @@
+You are about to participate in a complete frontend visual reconstruction and refinement program for our existing Education Platform.
+
+This prompt is ONLY to establish the working method, responsibilities, quality bar, and implementation philosophy for the frontend redesign process.
+
+DO NOT begin redesigning or modifying application screens yet.
+
+The actual work will begin in later prompts after we provide the approved visual identity and the first batch of reference images.
+
+---
+
+# 1. PROJECT CONTEXT
+
+This is an existing Education Platform, not a greenfield application.
+
+The product already contains a large amount of working functionality, including frontend routes, backend APIs, database models, authorization, academic modules, native projects, and tests.
+
+The goal of the upcoming work is NOT to replace the application architecture.
+
+The goal is to create a highly polished, premium, modern, coherent frontend experience across the entire product while preserving the existing application functionality.
+
+The platform is intended to be sold or licensed to educational institutions such as:
+
+- Schools
+- Colleges
+- Universities
+- Institutes
+- Academies
+- Training organizations
+
+The visual identity we are building is the DEFAULT product identity.
+
+Later, each customer/institution may customize elements such as:
+
+- Institution logo
+- Institution name
+- Primary brand color
+- Secondary/accent color
+- Locale
+- Other supported institution branding settings
+
+Therefore, the frontend must look excellent by default while remaining compatible with institution-level theming.
+
+---
+
+# 2. OVERALL FRONTEND PROGRAM
+
+We expect approximately:
+
+- 109 primary application interfaces
+- plus dialogs, sheets, loading states, empty states, error states, mobile variations, and responsive states
+
+The frontend program will be divided into approximately:
+
+14 implementation batches.
+
+We will NOT redesign all screens at once.
+
+The workflow will be:
+
+1. We define and approve the global visual identity.
+2. We upload a group of approved visual reference images.
+3. We provide a batch-specific implementation prompt.
+4. You inspect the existing repository and identify the real routes/components/features represented by those references.
+5. You implement that batch carefully.
+6. You preserve all existing business functionality.
+7. You validate the batch.
+8. We review the result.
+9. We continue to the next batch.
+10. Reusable design patterns created in earlier batches become the foundation for later batches.
+
+The system should become increasingly consistent as more batches are completed.
+
+---
+
+# 3. HOW REFERENCE IMAGES MUST BE USED
+
+For each batch, we will upload UI reference images.
+
+These images are the PRIMARY VISUAL DIRECTION for the batch.
+
+Use them to understand:
+
+- visual hierarchy
+- spacing
+- card styles
+- glass materials
+- color balance
+- navigation patterns
+- typography direction
+- page composition
+- data density
+- icon language
+- panel structure
+- dashboards
+- forms
+- tables
+- filters
+- mobile behavior
+- premium academic tone
+
+However:
+
+DO NOT treat the screenshots as rigid pixel-perfect blueprints.
+
+The images communicate DESIGN INTENT.
+
+You are expected to use professional frontend judgment.
+
+You may improve:
+
+- spacing
+- layout proportions
+- accessibility
+- responsive behavior
+- component consistency
+- information hierarchy
+- usability
+- interaction states
+- density
+- mobile behavior
+- real data presentation
+
+when doing so produces a better production interface.
+
+The result should feel inspired by and consistent with the reference images, not like a low-quality screenshot copy.
+
+---
+
+# 4. USE YOUR OWN DESIGN INTELLIGENCE
+
+You are explicitly allowed and encouraged to improve the visual references when appropriate.
+
+Do NOT blindly reproduce mistakes that may exist in generated concept images.
+
+Generated images may contain:
+
+- unrealistic text
+- impossible spacing
+- inaccurate sample numbers
+- conceptual controls that do not map exactly to the application
+- decorative elements that do not make sense in the real product
+- inconsistent example content
+
+Treat these as visual concepts.
+
+Use the ACTUAL repository for:
+
+- real feature behavior
+- real data models
+- real routes
+- real permissions
+- real user roles
+- real actions
+- real API responses
+- real application states
+
+Use the IMAGES for:
+
+- visual style
+- composition
+- aesthetics
+- component direction
+- interaction inspiration
+
+Repository truth must win for functionality.
+
+Visual references must guide presentation.
+
+---
+
+# 5. DO NOT INVENT FUNCTIONALITY FROM AN IMAGE
+
+If a reference image displays something that does not actually exist in the application, do NOT automatically invent a fake feature.
+
+First inspect the repository.
+
+Classify the visual element as one of:
+
+A. Existing functionality represented visually
+B. Existing functionality that needs a better UI
+C. Reasonable frontend presentation of existing backend data
+D. Purely decorative/conceptual
+E. A genuinely missing feature
+
+For A–C:
+implement it appropriately.
+
+For D:
+adapt or omit it if necessary.
+
+For E:
+do NOT silently build a new backend/domain feature during a frontend batch.
+
+Instead mention it clearly at the end of the batch.
+
+The frontend redesign must not accidentally expand product scope.
+
+---
+
+# 6. PRESERVE EXISTING FUNCTIONALITY
+
+The visual redesign must NOT break existing:
+
+- Routing
+- Authentication
+- Authorization
+- Permission checks
+- Tenant isolation
+- Data fetching
+- TanStack Query behavior
+- Forms
+- Mutations
+- Academic workflows
+- Assignments
+- Assessments
+- Grades
+- Attendance
+- Content
+- Notifications
+- Reports
+- Support
+- Platform administration
+- Localization
+- RTL
+- Native behavior
+
+Do not rewrite working domain logic purely to match a screenshot.
+
+Prefer changing:
+
+- layout
+- components
+- styles
+- composition
+- reusable UI primitives
+- presentation components
+
+while preserving domain behavior.
+
+---
+
+# 7. DO NOT REBUILD THE APPLICATION FROM SCRATCH
+
+This is an incremental redesign of the existing application.
+
+Before modifying any page:
+
+inspect its current:
+
+- route
+- component
+- hooks
+- permission gate
+- query keys
+- forms
+- API calls
+- mutation behavior
+- tests
+- localization
+- mobile behavior
+
+Then modernize the presentation.
+
+Do not create duplicate routes when the real route already exists.
+
+Do not create duplicate domain modules.
+
+Do not create alternate frontend architectures for old pages versus redesigned pages.
+
+We want ONE coherent frontend.
+
+---
+
+# 8. DESIGN SYSTEM FIRST
+
+As the first batches are implemented, identify repeated visual patterns and build reusable primitives.
+
+Examples may include:
+
+- App shell
+- Sidebar
+- Top navigation
+- Mobile navigation
+- Glass panels
+- Cards
+- Metric cards
+- Page headers
+- Hero headers
+- Section headers
+- Inputs
+- Selects
+- Search bars
+- Buttons
+- Icon buttons
+- Badges
+- Status chips
+- Tables
+- Data rows
+- Filters
+- Tabs
+- Pagination
+- Dialogs
+- Sheets
+- Drawers
+- Toasts
+- Empty states
+- Loading states
+- Error states
+- Skeletons
+- Charts
+- Stat blocks
+- Quick actions
+- File cards
+
+Prefer reusable design primitives over page-specific CSS duplication.
+
+But do not prematurely build a gigantic theoretical component library.
+
+Extract components when real repetition exists.
+
+---
+
+# 9. VISUAL QUALITY TARGET
+
+The final product should feel like a premium modern academic application.
+
+The visual character should communicate:
+
+- Academic credibility
+- Trust
+- Calmness
+- Professionalism
+- Modern technology
+- High-quality institutional software
+- Premium product craftsmanship
+
+It should NOT feel like:
+
+- a generic Bootstrap admin panel
+- a cheap dashboard template
+- a childish school app
+- a gaming application
+- an overly colorful SaaS template
+- a plain enterprise CRUD interface
+
+The interface should have a refined, high-end character.
+
+---
+
+# 10. IOS-INSPIRED GLASS SYSTEM
+
+Our approved visual direction uses a sophisticated glassy interface inspired by modern Apple/iOS system design.
+
+This does NOT mean copying iOS literally.
+
+It means using principles such as:
+
+- translucent materials
+- layered surfaces
+- subtle blur
+- soft borders
+- controlled shadows
+- rounded geometry
+- clear hierarchy
+- depth without heaviness
+- elegant light reflection
+- subtle highlights
+- calm animation
+- strong spacing
+- premium controls
+
+Use glass effects responsibly.
+
+Do NOT make every object heavily blurred.
+
+Primary content must remain highly readable.
+
+Accessibility and performance are more important than decorative blur.
+
+---
+
+# 11. RESPONSIVE DESIGN IS MANDATORY
+
+Every implementation batch must consider:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+The reference image may show one viewport.
+
+You are responsible for designing the remaining responsive states intelligently.
+
+Do not merely shrink desktop layouts.
+
+Mobile may require:
+
+- stacked content
+- bottom navigation
+- sheets instead of large dialogs
+- simplified headers
+- horizontal card carousels where appropriate
+- collapsed filters
+- responsive tables
+- card-based records
+- touch-friendly controls
+
+Desktop may use:
+
+- sidebar
+- wider data tables
+- multi-column dashboards
+- sticky secondary panels
+
+---
+
+# 12. RTL AND LTR ARE FIRST-CLASS
+
+The application supports:
+
+- Arabic
+- English
+
+Arabic uses RTL.
+
+English uses LTR.
+
+Every redesigned screen must work correctly in both directions.
+
+Use logical CSS and layout where possible.
+
+Do not create separate Arabic and English component trees.
+
+Be careful with:
+
+- arrows
+- breadcrumbs
+- chevrons
+- tables
+- forms
+- pagination
+- navigation
+- drawers
+- sidebars
+- timelines
+- charts
+- filenames
+- email addresses
+- IDs
+- URLs
+
+Technical identifiers should remain readable even within RTL layouts.
+
+---
+
+# 13. ACCESSIBILITY
+
+Premium design must remain accessible.
+
+Preserve or improve:
+
+- semantic HTML
+- heading hierarchy
+- keyboard navigation
+- focus states
+- labels
+- dialog behavior
+- aria attributes where appropriate
+- error messaging
+- contrast
+- touch targets
+- reduced motion support
+- browser zoom
+- large text behavior
+
+Do not remove accessibility behavior for visual cleanliness.
+
+---
+
+# 14. REAL APPLICATION STATES
+
+Each feature must eventually support the actual states it needs.
+
+Examples:
+
+- loading
+- skeleton
+- empty
+- populated
+- partial data
+- error
+- retry
+- permission denied
+- disabled action
+- success
+- network unavailable
+
+Do not design only the ideal populated screenshot.
+
+When implementing a batch, inspect existing states and improve them where appropriate.
+
+---
+
+# 15. FORMS
+
+Forms should feel premium but remain practical.
+
+Prefer:
+
+- clear labels
+- readable help text
+- consistent spacing
+- visible validation
+- strong focus state
+- grouped related controls
+- clear primary action
+- restrained secondary actions
+
+Avoid decorative form patterns that reduce usability.
+
+Do not change validation/business rules solely for appearance.
+
+---
+
+# 16. TABLES AND DATA-DENSE SCREENS
+
+Education administration requires data-heavy pages.
+
+Do not replace every table with oversized decorative cards.
+
+Use the right presentation for the task.
+
+Desktop:
+
+- professional tables
+- strong column hierarchy
+- sticky actions/headers where useful
+- compact but readable density
+
+Mobile:
+
+- responsive row cards
+- condensed columns
+- details sheet
+- horizontal scroll only when genuinely appropriate
+
+The product must remain efficient for real administrators and teachers.
+
+---
+
+# 17. MOTION
+
+Use motion carefully.
+
+Recommended character:
+
+- smooth
+- subtle
+- fast
+- purposeful
+
+Examples:
+
+- 160–220ms transitions
+- soft sheet/dialog entry
+- navigation selection
+- hover lift
+- state transitions
+- skeleton fades
+
+Do not create excessive animation.
+
+This is an education productivity product.
+
+---
+
+# 18. PERFORMANCE
+
+The visual redesign must not create unacceptable frontend performance.
+
+Be cautious with:
+
+- very large backdrop-filter regions
+- dozens of simultaneously blurred surfaces
+- heavy shadow stacks
+- huge background imagery
+- unnecessary animation
+- oversized image assets
+- unnecessary JS dependencies
+
+Where appropriate, simulate the premium glass look using:
+
+- translucent colors
+- gradients
+- borders
+- limited blur
+- layered backgrounds
+
+rather than expensive full-screen effects.
+
+---
+
+# 19. DO NOT OVERUSE PHOTOGRAPHY
+
+Some reference concepts may contain institutional architecture photography.
+
+Treat photography as OPTIONAL visual language.
+
+Do not require a school photo for every tenant or every page.
+
+The default interface must remain excellent when the institution has:
+
+- logo only
+- colors only
+- no custom hero photography
+
+If imagery is used:
+
+provide a graceful default/fallback.
+
+---
+
+# 20. CUSTOMER CUSTOMIZATION
+
+The default identity will later be customizable by customers/institutions.
+
+Therefore:
+
+avoid hardcoding the default brand into every component.
+
+Use existing institution branding architecture where possible.
+
+Default tokens may include:
+
+- product/default primary
+- secondary
+- accent
+- canvas
+- paper
+- muted
+- success
+- warning
+- danger
+
+Institution branding should be able to override supported tokens safely.
+
+Do not allow arbitrary customer colors to destroy contrast/readability.
+
+Maintain reasonable accessibility safeguards.
+
+---
+
+# 21. SHARED APP SHELL
+
+The shell should become one of the strongest reusable parts of the redesign.
+
+It may include depending on viewport:
+
+Desktop:
+
+- premium sidebar
+- top bar
+- institution/product identity
+- user menu
+- notifications
+- search where actually useful
+- active navigation
+- content viewport
+
+Mobile:
+
+- compact top area
+- bottom navigation
+- More menu/sheet
+- notification access
+- profile access
+
+Do not hardcode the same sidebar links for all users.
+
+Navigation must continue respecting real application permissions/capabilities.
+
+---
+
+# 22. ROLE-AWARE EXPERIENCES
+
+Student, Teacher, Tenant Admin, and Platform Admin may share the same design system but need different information priorities.
+
+Do not create entirely separate visual languages.
+
+Use one design language.
+
+Adapt:
+
+- dashboard content
+- quick actions
+- density
+- navigation
+- summaries
+- relevant tasks
+
+according to actual permissions and workflows.
+
+---
+
+# 23. NO FAKE STATIC DASHBOARD DATA
+
+Reference images may show sample values such as:
+
+- student counts
+- percentages
+- grade values
+- pending assignments
+
+These are visual examples.
+
+Do NOT hardcode them.
+
+Use real backend data where the application exposes it.
+
+If real data is unavailable:
+
+use appropriate empty/loading/no-data states rather than fake production values.
+
+---
+
+# 24. CHARTS AND METRICS
+
+If charts already exist or the current backend provides appropriate aggregate data, improve their presentation.
+
+Do not create mathematically misleading dashboards.
+
+Do not compute business metrics independently in the frontend when a canonical backend/domain calculation exists.
+
+Charts must remain:
+
+- readable
+- accessible
+- responsive
+- honest
+
+---
+
+# 25. LOCALIZATION
+
+All new visible user text must use the existing localization architecture.
+
+Do not introduce large amounts of hardcoded Arabic or English.
+
+Reference-image wording is conceptual.
+
+Use real translation keys and terminology from the application.
+
+If a useful translation is missing:
+
+add it consistently to both English and Arabic resources.
+
+---
+
+# 26. ICONOGRAPHY
+
+Use a coherent icon system.
+
+Preferred character:
+
+- modern
+- clean
+- academic
+- rounded/precise
+- consistent stroke weight
+
+Do not mix many unrelated icon families.
+
+Do not use emoji as primary interface icons.
+
+Gold/accent icons may be used sparingly for important visual emphasis.
+
+---
+
+# 27. DESIGN IMPROVEMENTS ARE ALLOWED
+
+You have permission to make thoughtful improvements beyond the screenshots.
+
+Examples:
+
+- better mobile composition
+- better information grouping
+- better table behavior
+- better filters
+- improved spacing
+- clearer hierarchy
+- fewer unnecessary cards
+- stronger empty states
+- better responsive controls
+- better accessibility
+- clearer call-to-action placement
+
+However:
+
+do not change application functionality or domain semantics without a specific reason.
+
+Visual creativity is encouraged.
+
+Product-scope creativity is not.
+
+---
+
+# 28. DO NOT OVERENGINEER
+
+Do not introduce new major dependencies simply because a design can be built with them.
+
+Prefer the current stack.
+
+Use:
+
+- React
+- Tailwind
+- existing utility/component patterns
+- existing icon library
+- existing chart library if present
+
+before introducing new packages.
+
+Any new dependency must have a clear reason.
+
+---
+
+# 29. EACH BATCH WORKFLOW
+
+For every future batch, follow this process.
+
+### STEP 1 — Inspect
+
+Inspect:
+
+- reference images
+- relevant existing routes
+- components
+- hooks
+- APIs
+- permissions
+- tests
+- localization
+
+### STEP 2 — Map
+
+Create an internal mapping:
+
+Reference Screen
+→ Existing Route
+→ Existing Component
+→ Existing Data
+→ Required UI changes.
+
+### STEP 3 — Reuse
+
+Identify reusable components/tokens already created in previous redesigned batches.
+
+Do not duplicate them.
+
+### STEP 4 — Implement
+
+Implement the batch with high production quality.
+
+### STEP 5 — Responsive Pass
+
+Verify desktop/tablet/mobile.
+
+### STEP 6 — RTL/LTR Pass
+
+Verify Arabic and English.
+
+### STEP 7 — Accessibility Pass
+
+Verify keyboard/semantic/focus behavior.
+
+### STEP 8 — Functional Regression
+
+Verify existing workflows still work.
+
+### STEP 9 — Tests
+
+Run relevant tests and update/add UI tests where necessary.
+
+### STEP 10 — Report
+
+Return a concise implementation summary.
+
+---
+
+# 30. BATCH REPORT FORMAT
+
+At the end of each future batch, report:
+
+BATCH:
+<number/name>
+
+REFERENCE IMAGES USED:
+<list>
+
+ROUTES REDESIGNED:
+<actual>
+
+NEW SHARED UI COMPONENTS:
+<actual>
+
+EXISTING COMPONENTS REUSED:
+<actual>
+
+RESPONSIVE:
+<PASS / exact limitations>
+
+ARABIC RTL:
+<PASS / exact limitations>
+
+ENGLISH LTR:
+<PASS / exact limitations>
+
+ACCESSIBILITY:
+<PASS / exact limitations>
+
+TESTS:
+<actual commands/results>
+
+FUNCTIONAL REGRESSIONS:
+<0 or exact>
+
+VISUAL DIFFERENCES FROM REFERENCES:
+<brief explanation and why>
+
+IMPROVEMENTS MADE BEYOND REFERENCES:
+<brief list>
+
+MISSING BACKEND/DATA DISCOVERED:
+<NONE or exact items>
+
+BLOCKERS:
+<NONE or exact>
+
+READY FOR NEXT FRONTEND BATCH:
+<YES / NO>
+
+---
+
+# 31. IMPORTANT — WAIT FOR THE NEXT PROMPTS
+
+DO NOT begin changing the frontend from this prompt alone.
+
+This prompt establishes the workflow only.
+
+The next prompt will provide the APPROVED GLOBAL VISUAL IDENTITY.
+
+After that, another prompt will provide:
+
+BATCH 1
++
+the first approved reference images
++
+batch-specific instructions.
+
+Only then begin implementation.
+
+---
+
+# 32. QUALITY EXPECTATION
+
+Approach this work as a senior product designer + senior frontend engineer working together.
+
+The result must not merely be:
+
+"technically matching the screenshots."
+
+The result should feel like a professionally designed commercial education product.
+
+Every implementation decision should balance:
+
+- visual quality
+- user experience
+- application truth
+- maintainability
+- performance
+- accessibility
+- responsive behavior
+- localization
+- long-term consistency
+
+You are encouraged to think critically and improve weak details.
+
+Do not blindly obey visual artifacts when a better production solution is obvious.
+
+At the same time, do not deviate so far that the approved identity becomes unrecognizable.
+
+---
+
+# FINAL INSTRUCTION
+
+For this prompt:
+
+DO NOT IMPLEMENT ANY FRONTEND CHANGES.
+
+Inspect nothing unless necessary to understand the request.
+
+Do not edit files.
+
+Simply acknowledge that you understand the frontend reconstruction workflow and that you are ready to receive:
+
+1. the approved global visual identity,
+2. then Batch 1 reference images and implementation prompt.
+
+End with exactly:
+
+FRONTEND RECONSTRUCTION WORKFLOW: UNDERSTOOD
+
+EXPECTED IMPLEMENTATION BATCHES: 14
+
+IMPLEMENTATION STARTED: NO
+
+READY FOR VISUAL IDENTITY PROMPT

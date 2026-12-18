@@ -1,0 +1,2188 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM — MASTER PLAN V1
+
+# STAGE 02/10 — MIGRATION INTEGRITY & UPGRADE SAFETY
+# PROMPT 06/40 — UNKNOWN MIGRATION FINGERPRINT INVESTIGATION
+
+**Target cumulative progress after successful completion: 15%.**
+
+---
+
+# SECTION A — AUTHORIZATION AND OBJECTIVES
+
+## 1. ENTRY REQUIREMENT
+
+Before beginning, read the actual persistent completion report for Prompt 05:
+
+`docs/database-completion/stage-02/prompt-05-report.md`
+
+Verify that it concluded with:
+
+`PROMPT 05/40 — COMPLETE`
+
+`READY FOR PROMPT 06/40 — UNKNOWN MIGRATION FINGERPRINT INVESTIGATION`
+
+Also review the actual:
+
+- Migration Chain Audit.
+- Complete Migration Catalog.
+- Migration Reconciliation Matrix.
+- Migration Risk Register.
+- Database Architecture Contract.
+- Database Environment Contract.
+- Findings Register.
+- Dependency Ledger.
+- Production Verification Ledger.
+
+Use the canonical documentation paths established by previous prompts.
+
+Do not treat implementation instructions as evidence of execution.
+
+If mandatory Prompt 05 requirements remain unresolved, STOP and report the exact blockers.
+
+Do not fabricate missing completion evidence.
+
+---
+
+## 2. AUTHORIZATION
+
+You are now authorized to perform a focused forensic investigation of the unidentified historical migration fingerprint and associated migration-history irregularities.
+
+This prompt authorizes:
+
+- Read-only repository inspection.
+- Read-only local Git history inspection.
+- Historical migration file inspection.
+- Migration fingerprint calculation.
+- Historical documentation inspection.
+- Existing migration alias inspection.
+- Read-only local PostgreSQL catalog inspection.
+- Read-only migration ledger inspection.
+- Source-to-ledger reconciliation.
+- Non-mutating forensic verification.
+- Evidence-based classification.
+- Migration safety recommendations.
+- Persistent investigation documentation.
+
+This prompt does NOT authorize migration history repair.
+
+Do not modify the existing database or migration source.
+
+---
+
+## 3. PRIMARY OBJECTIVE
+
+Determine the provenance, significance, and potential upgrade impact of the unidentified migration ledger entry.
+
+The investigation must answer:
+
+1. Does the unidentified entry still exist?
+2. What is its exact technical identity?
+3. Can it be matched to current migration content?
+4. Can it be matched to historical migration content?
+5. Is it related to a documented migration alias?
+6. Is it related to the numbering gap involving 0034?
+7. Does it represent a removed or replaced historical migration?
+8. Does it represent historical tooling behavior?
+9. Does it indicate actual schema inconsistency?
+10. How does the current migration runner handle it?
+11. Does it block fresh database installation?
+12. Does it block upgrading the affected historical database?
+13. What evidence is required before approving remediation?
+
+Do not force a definitive provenance conclusion if the available evidence is insufficient.
+
+An accurately documented unresolved historical entry is preferable to an invented explanation.
+
+---
+
+## 4. PRIMARY FINDINGS
+
+This prompt primarily investigates:
+
+`DB-MIG-002 — Additional Unidentified Migration Fingerprint`
+
+It also contributes to:
+
+- DB-MIG-001 — Migration ordering and numbering anomalies.
+- DB-SCHEMA-001 — SQL-owned schema exceptions.
+- DB-DEP-01 — Migration integrity and upgrade safety.
+
+Do not mark these findings resolved prematurely.
+
+---
+
+## 5. STAGE 02 BOUNDARY
+
+Stage 02 contains:
+
+- Prompt 05 — Migration Chain & Journal Audit.
+- Prompt 06 — Unknown Migration Fingerprint Investigation.
+- Prompt 07 — Fresh Database Migration Verification.
+- Prompt 08 — Existing Database Upgrade Verification.
+- Prompt 09 — Migration Safety Hardening & Documentation.
+
+Execute only Prompt 06.
+
+Do not begin fresh installation or historical upgrade execution.
+
+Do not implement migration-runner corrections.
+
+---
+
+# SECTION B — KNOWN HISTORICAL EVIDENCE
+
+## 6. MIGRATION HISTORY BASELINE
+
+The Database Discovery & Audit historically reported:
+
+| Item | Historical Count |
+|---|---:|
+| Canonical SQL Migration Files | 47 |
+| Migration Journal Entries | 47 |
+| Migration Snapshots | 35 |
+| Recognized Development Ledger Entries | 47 |
+| Unidentified Development Ledger Entries | 1 |
+| Total Development Ledger Entries | 48 |
+
+The known development database was:
+
+`education_platform_dev`
+
+The historically observed local PostgreSQL environment was:
+
+- PostgreSQL 16.9.
+- Host: `127.0.0.1`.
+- Port: `55432`.
+
+These are historical observations.
+
+Use the actual current evidence established during Prompts 01–05.
+
+Do not assume the counts or environment remain unchanged.
+
+---
+
+## 7. KNOWN NUMBERING GAP
+
+The current migration history was previously reported to transition from:
+
+`0033_assignment_attachments`
+
+to:
+
+`0035_teacher_feedback`
+
+No current canonical migration numbered 0034 was identified.
+
+The unidentified ledger fingerprint might or might not relate to this numbering gap.
+
+There is currently no established evidence proving that relationship.
+
+You must investigate these as distinct observations until evidence establishes a connection.
+
+---
+
+## 8. KNOWN HISTORICAL ALIAS
+
+The discovery audit reported an existing recognized historical migration alias associated with:
+
+`0041_notification_retry_scheduling`
+
+Inspect the actual alias implementation and recognized fingerprints.
+
+Do not automatically classify the unidentified fingerprint as another alias of migration 0041.
+
+Do not add aliases during this prompt.
+
+---
+
+## 9. MIGRATION ORDERING WARNINGS
+
+Preserve the existing observations involving:
+
+- `0029_kindly_aurora`
+- `0030_academic_year_rollover`
+- `0042_support_requests`
+- `0043_soft_quicksilver`
+- `0044_audit_check_phase8`
+- `0045_default_year_trigger_repair`
+
+Use the actual Prompt 05 findings to determine whether any of these anomalies are relevant to the unidentified ledger record.
+
+Do not assume that timestamp irregularities caused the additional fingerprint.
+
+---
+
+# SECTION C — STARTING STATE AND SAFETY
+
+## 10. CAPTURE REPOSITORY STATE
+
+Before investigating, capture:
+
+- Repository root.
+- Current branch.
+- Current HEAD.
+- Working-tree status.
+- Staged changes.
+- Unstaged changes.
+- Relevant untracked files.
+- Existing migration documentation.
+- Existing historical audit evidence.
+
+Preserve all previous work.
+
+Do not revert or overwrite changes.
+
+---
+
+## 11. LOCAL DATABASE SAFETY
+
+Reconfirm the actual local PostgreSQL environment.
+
+Use only an explicitly verified local connection.
+
+The default `.env` historically contained a remote database URL.
+
+Never rely on that unverified default configuration.
+
+Before connecting, verify:
+
+- Local server identity.
+- Expected host and port.
+- Expected database name.
+- Authorized database purpose.
+- Read-only inspection capability.
+
+Do not print database credentials or complete connection strings.
+
+---
+
+## 12. READ-ONLY DEVELOPMENT DATABASE ACCESS
+
+The existing development database is not disposable.
+
+You may inspect only relevant migration ledger and system catalog metadata using read-only operations.
+
+Do not inspect real user or academic business records.
+
+Do not:
+
+- Apply migrations.
+- Insert migration records.
+- Update migration records.
+- Delete migration records.
+- Change migration timestamps.
+- Change schema objects.
+- Change roles.
+- Change grants.
+- Reset the database.
+
+Do not create experimental historical states in the development database.
+
+---
+
+## 13. PRODUCTION ACCESS PROHIBITION
+
+Do not connect to:
+
+- Hosted Supabase.
+- Production PostgreSQL.
+- Remote development databases.
+- Remote staging databases.
+- Unverified database endpoints.
+
+The actual production migration history remains a future production verification requirement.
+
+Do not request production credentials.
+
+---
+
+# SECTION D — IDENTIFY THE UNKNOWN LEDGER ENTRY
+
+## 14. LOCATE THE MIGRATION LEDGER
+
+Use the actual migration ledger structure identified during Prompt 05.
+
+Inspect:
+
+- Ledger schema.
+- Ledger table.
+- Primary key.
+- Fingerprint column.
+- Timestamp column.
+- Other relevant technical metadata.
+
+Do not assume default Drizzle behavior if the repository uses a customized migration ledger.
+
+---
+
+## 15. CURRENT LEDGER INVENTORY
+
+Using authorized read-only local database access where available, establish actual:
+
+- Total ledger entry count.
+- Recognized current fingerprints.
+- Recognized historical aliases.
+- Unidentified fingerprints.
+- Duplicate fingerprints.
+- Ambiguous matches.
+- Recorded timestamps.
+
+Compare against Prompt 05 and historical discovery evidence.
+
+Do not report historical counts as freshly observed counts.
+
+---
+
+## 16. UNKNOWN ENTRY IDENTIFICATION
+
+For each unidentified ledger record, capture available non-secret metadata:
+
+- Ledger record identifier.
+- Complete stored fingerprint.
+- Fingerprint length.
+- Fingerprint format.
+- Recorded timestamp.
+- Relative ledger position.
+- Recognized preceding entries.
+- Recognized following entries.
+- Matching classification.
+
+Do not infer execution chronology solely from ledger identifiers or timestamps.
+
+Determine what those fields actually represent.
+
+---
+
+## 17. FINGERPRINT FORMAT VALIDATION
+
+Determine whether the unidentified fingerprint conforms to the format used by the current migration runner.
+
+Inspect:
+
+- Hash algorithm.
+- Expected digest length.
+- Character format.
+- Encoding.
+- Input-byte treatment.
+
+A syntactically valid SHA-256 fingerprint does not prove that the underlying migration was legitimate or that it was actually applied.
+
+Do not confuse format validity with provenance.
+
+---
+
+## 18. MULTIPLE UNKNOWN ENTRIES
+
+If the current ledger contains more than one unidentified entry, expand the investigation accordingly.
+
+Do not limit the report to the originally observed single fingerprint.
+
+For each unidentified record:
+
+- Assign a stable investigation identifier.
+- Preserve its metadata.
+- Investigate provenance independently.
+- Classify its upgrade implications.
+
+Do not automatically group unrelated entries together.
+
+---
+
+## 19. UNAVAILABLE LEDGER EVIDENCE
+
+If the historical development database is no longer available:
+
+- Preserve the original observed facts.
+- Identify any fingerprint previously recorded in persistent audit documentation.
+- Continue source and Git history investigation where possible.
+- Explicitly classify current runtime ledger inspection as NOT VERIFIED.
+
+Do not fabricate the unidentified fingerprint.
+
+Do not create an artificial ledger record and represent it as the historical original.
+
+---
+
+# SECTION E — CURRENT SOURCE RECONCILIATION
+
+## 20. CANONICAL FINGERPRINT METHOD
+
+Inspect the exact migration hashing implementation.
+
+Verify whether hashing uses:
+
+- Raw file bytes.
+- UTF-8 decoded strings.
+- Normalized content.
+- Complete SQL content.
+- Individual SQL statements.
+- Journal metadata.
+- Other source-backed inputs.
+
+Use the exact implementation when calculating canonical fingerprints.
+
+Do not change file content to reproduce a hash.
+
+---
+
+## 21. CURRENT MIGRATION HASH RECONCILIATION
+
+Calculate fingerprints for all current canonical SQL migration files.
+
+Compare them against:
+
+- The unidentified ledger fingerprint.
+- Recognized ledger fingerprints.
+- Existing documented alias fingerprints.
+
+Classify each comparison as:
+
+- EXACT MATCH.
+- RECOGNIZED HISTORICAL ALIAS.
+- NO MATCH.
+- AMBIGUOUS.
+- NOT VERIFIED.
+
+Use reproducible calculations.
+
+---
+
+## 22. NONCANONICAL LOCAL MIGRATION ARTIFACTS
+
+Inspect relevant existing repository files that may preserve historical migration content.
+
+Potential locations include:
+
+- Old migration directories.
+- Archived SQL files.
+- Existing migration backups.
+- Historical documentation.
+- Previously generated migration artifacts.
+- Authorized local development archives.
+
+Do not execute any discovered SQL file.
+
+Do not promote a backup file into the canonical migration chain.
+
+Avoid scanning unrelated user files, secret files, or private records.
+
+---
+
+## 23. FILE ENCODING AND LINE ENDINGS
+
+Investigate whether historical file encoding differences could explain the fingerprint.
+
+Where justified, calculate diagnostic hashes for:
+
+- LF line endings.
+- CRLF line endings.
+- UTF-8 byte-order marks.
+- Other historically supported encoding representations.
+
+Keep diagnostic hashes separate from canonical runner hashes.
+
+A matching normalized variant may establish a content-representation relationship.
+
+It does not automatically establish that the corresponding migration was applied or that its database effects match the current schema.
+
+Do not rewrite original files.
+
+---
+
+## 24. DUPLICATE SQL CONTENT
+
+Check whether different migration filenames contain identical SQL content.
+
+Determine whether the runner's identity mechanism distinguishes them appropriately.
+
+Document any actual duplicate-content condition.
+
+Do not invent duplicate migrations.
+
+---
+
+## 25. HISTORICAL ALIAS RECONCILIATION
+
+Review the complete existing historical alias map.
+
+For every recognized alias document:
+
+- Current canonical migration.
+- Historical identifier where available.
+- Historical fingerprint.
+- Recognition logic.
+- Supporting source evidence.
+- Existing verification coverage.
+
+Determine whether the unidentified entry is already covered by a legitimate alias.
+
+Do not add or modify aliases.
+
+---
+
+# SECTION F — GIT HISTORY FORENSICS
+
+## 26. LOCAL GIT HISTORY SCOPE
+
+Inspect only currently available local Git history.
+
+Relevant sources may include:
+
+- Current branch history.
+- Existing local branches.
+- Existing remote-tracking references.
+- Local tags.
+- Available local reflog references where appropriate.
+- Relevant historical migration-path changes.
+
+Do not fetch or pull from a remote repository.
+
+Do not change branches.
+
+Do not modify Git state.
+
+---
+
+## 27. MIGRATION FILE HISTORY
+
+Investigate historical changes affecting:
+
+`packages/database/drizzle/`
+
+Identify:
+
+- Added migrations.
+- Removed migrations.
+- Renamed migrations.
+- Modified historical migrations.
+- Replaced migration content.
+- Journal changes.
+- Snapshot changes.
+- Historical alias changes.
+
+Use read-only Git inspection.
+
+Do not restore historical files into the working tree.
+
+---
+
+## 28. HISTORICAL BLOB FINGERPRINTS
+
+Where available, inspect historical migration file contents directly from Git objects.
+
+Calculate fingerprints using the actual migration runner algorithm.
+
+Compare them to the unidentified ledger fingerprint.
+
+Do not require checkout of an older commit.
+
+Record:
+
+- Matching historical commit.
+- Historical file path.
+- Historical file content identity.
+- Fingerprint.
+- Relationship to the current migration chain.
+
+Do not claim a match without exact reproducible evidence.
+
+---
+
+## 29. HASH INVESTIGATION BOUNDARY
+
+Do not attempt arbitrary brute-force reconstruction of unknown SQL content.
+
+The goal is evidence-based historical investigation.
+
+Search only reasonable existing artifacts and historically plausible file representations.
+
+If no available artifact matches, record the provenance as unresolved.
+
+Do not invent a migration body merely to explain a historical fingerprint.
+
+---
+
+## 30. REMOVED OR RENAMED MIGRATIONS
+
+If a historical migration is identified as removed, renamed, or replaced, determine:
+
+- Original filename.
+- Historical journal position.
+- Historical content.
+- Historical fingerprint.
+- Relevant commit history.
+- Subsequent replacement, if any.
+- Whether the replacement is semantically equivalent.
+- Whether the replacement is byte-identical.
+- Whether the current runner recognizes the historical content.
+
+Do not treat a rename and a content change as equivalent events.
+
+---
+
+## 31. HISTORICAL JOURNAL RECONSTRUCTION
+
+Inspect relevant historical journal versions.
+
+Identify whether they previously included:
+
+- Different migration tags.
+- Different journal positions.
+- Different timestamps.
+- An entry numbered 0034.
+- Additional migrations.
+- Removed migrations.
+- Renamed entries.
+
+Where historical files are available, reconstruct the actual historical journal state for investigation purposes only.
+
+Do not modify the canonical journal.
+
+Do not create a synthetic historical state and describe it as a recovered original.
+
+---
+
+# SECTION G — INVESTIGATE MIGRATION 0034
+
+## 32. NUMBERING GAP VERIFICATION
+
+Confirm the actual current transition between migrations 0033 and 0035.
+
+Check whether any canonical current:
+
+- SQL file.
+- Journal entry.
+- Snapshot.
+- Source reference.
+- Historical alias.
+
+uses the identifier 0034.
+
+Record actual evidence.
+
+---
+
+## 33. HISTORICAL 0034 SEARCH
+
+Investigate whether migration 0034 previously existed in:
+
+- Local Git history.
+- Historical journal versions.
+- Historical snapshots.
+- Migration-related documentation.
+- Existing archived migration artifacts.
+- Historical implementation reports.
+
+Do not search unrelated private files.
+
+Do not fabricate the purpose of migration 0034.
+
+---
+
+## 34. HISTORICAL 0034 CONTENT
+
+If a historical migration 0034 is discovered, inspect:
+
+- Exact filename.
+- Actual SQL content.
+- Affected database objects.
+- Original journal metadata.
+- Calculated fingerprint.
+- Later changes.
+- Possible replacement or superseding migrations.
+
+Compare its exact fingerprint to the unidentified ledger record.
+
+A filename match alone is insufficient.
+
+---
+
+## 35. POSSIBLE RELATIONSHIP CLASSIFICATION
+
+Classify the relationship between migration 0034 and the unidentified fingerprint as exactly one of:
+
+### CONFIRMED RELATIONSHIP
+
+An exact historical artifact and fingerprint match establishes the relationship.
+
+### SUPPORTED BUT NOT CONFIRMED
+
+Meaningful evidence suggests a relationship, but the original fingerprint or artifact cannot be fully verified.
+
+### CONFIRMED UNRELATED
+
+Available evidence establishes that the unidentified fingerprint represents different migration content.
+
+### NO EVIDENCE OF RELATIONSHIP
+
+No meaningful evidence currently connects the unidentified fingerprint to migration 0034.
+
+### UNVERIFIABLE
+
+Required historical evidence is unavailable.
+
+Do not upgrade an inference into a confirmed result.
+
+---
+
+## 36. NO AUTOMATIC NUMBERING REPAIR
+
+Do not:
+
+- Create an empty migration 0034.
+- Renumber migration 0035.
+- Rename subsequent migrations.
+- Insert a synthetic journal entry.
+- Modify historical timestamps.
+- Generate placeholder snapshots.
+- Add a fake compatibility migration.
+
+A numbering gap can be harmless when the canonical runner uses a complete and consistent journal.
+
+Its significance must be established from actual execution semantics.
+
+---
+
+# SECTION H — HISTORICAL DOCUMENTATION INVESTIGATION
+
+## 37. EXISTING PROJECT REPORTS
+
+Inspect relevant available historical documentation.
+
+Potential evidence may include:
+
+- Migration implementation reports.
+- Backend completion reports.
+- Database security reports.
+- Academic rollover reports.
+- Notification migration reports.
+- Historical schema audits.
+- Backup and restore reports.
+- Prior migration verification logs.
+
+Distinguish actual execution reports from implementation prompts.
+
+---
+
+## 38. MIGRATION PROVENANCE TIMELINE
+
+Construct a timeline where supported by actual evidence.
+
+Include:
+
+- First observed canonical migration chain.
+- Relevant historical migration additions.
+- Relevant journal changes.
+- Relevant migration removals or renames.
+- Historical alias introduction.
+- First documented observation of the unidentified fingerprint.
+- Current migration chain.
+
+Label unavailable dates or historical events accurately.
+
+Do not invent an execution timestamp from a file modification date.
+
+---
+
+## 39. CONFLICTING HISTORICAL EVIDENCE
+
+If historical reports disagree with current source or ledger evidence:
+
+- Preserve both observations.
+- Identify their dates and repository states.
+- Explain the conflict.
+- Identify which evidence is stronger.
+- Document remaining uncertainty.
+
+Do not silently discard inconvenient evidence.
+
+---
+
+# SECTION I — SCHEMA IMPACT INVESTIGATION
+
+## 40. IDENTIFY POTENTIALLY AFFECTED OBJECTS
+
+If the unidentified fingerprint is matched to actual historical SQL content, inspect which objects that content affects.
+
+Potential objects include:
+
+- Tables.
+- Columns.
+- Constraints.
+- Indexes.
+- RLS policies.
+- Functions.
+- Triggers.
+- Roles.
+- Grants.
+- Reference data.
+
+Use actual recovered SQL.
+
+Do not speculate about affected objects when the underlying migration remains unknown.
+
+---
+
+## 41. READ-ONLY SCHEMA METADATA COMPARISON
+
+Where a legitimate historical migration artifact is recovered, compare its expected object changes with safely observed local catalog metadata.
+
+Inspect relevant:
+
+- Table existence.
+- Column definitions.
+- Constraints.
+- Indexes.
+- Function definitions.
+- Trigger definitions.
+- Policy definitions.
+
+Do not inspect business records.
+
+Do not modify database objects to make the observed schema match the historical artifact.
+
+---
+
+## 42. SCHEMA EFFECT LIMITATION
+
+The existence of an unknown ledger record does not independently prove:
+
+- The corresponding SQL executed.
+- Every statement completed successfully.
+- The current schema is corrupted.
+- The historical migration was malicious.
+- The ledger entry can safely be deleted.
+
+Likewise, matching current schema metadata does not prove that a historical migration had no data-related effects.
+
+Preserve these distinctions.
+
+---
+
+## 43. REPLACEMENT MIGRATION ANALYSIS
+
+If historical SQL was superseded by a current migration, evaluate whether the replacement:
+
+- Produces equivalent schema effects.
+- Preserves constraints.
+- Preserves security policies.
+- Preserves existing-data semantics.
+- Introduces different data transformations.
+- Requires a particular historical prerequisite.
+
+Use source-level evidence.
+
+Actual upgrade behavior must be verified later in isolated environments.
+
+---
+
+## 44. SQL-OWNED TABLE PRESERVATION
+
+Determine whether any recovered historical migration affects:
+
+- `attendance_alerts`
+- `attendance_risk_policies`
+
+Preserve their intentional SQL ownership.
+
+Do not classify their absence from Drizzle as evidence of unidentified migration corruption.
+
+---
+
+# SECTION J — CURRENT RUNNER BEHAVIOR
+
+## 45. UNKNOWN FINGERPRINT HANDLING
+
+Use the actual migration runner analysis from Prompt 05.
+
+Determine whether an unidentified ledger fingerprint causes:
+
+- Explicit rejection.
+- Warning and continuation.
+- Silent continuation.
+- Automatic reconciliation.
+- Another source-backed behavior.
+
+Identify the exact code responsible.
+
+Do not infer behavior solely from previous successful fresh installations.
+
+---
+
+## 46. AFFECTED DATABASE UPGRADE RISK
+
+Evaluate the possible consequences of attempting an upgrade on the affected historical development database.
+
+Consider:
+
+- Unknown previously executed schema changes.
+- Duplicate semantic changes.
+- Missing historical prerequisites.
+- Inconsistent ledger assumptions.
+- Silent application of incompatible pending migrations.
+- Failure to distinguish unsupported historical states.
+
+Do not execute such an upgrade.
+
+Where safety cannot be established, classify the affected database as requiring additional migration approval.
+
+---
+
+## 47. CLEAN DATABASE INSTALLATION RISK
+
+Determine whether the unidentified ledger record necessarily affects installation on a newly created empty database.
+
+Distinguish:
+
+- Current canonical migration-chain integrity.
+- Existing historical ledger discrepancies.
+- Newly created database behavior.
+- Upgrade compatibility of an affected database.
+
+An unidentified record in one development database does not automatically invalidate the current migration chain.
+
+However, fresh installation must still be independently verified during Prompt 07.
+
+---
+
+## 48. PENDING MIGRATION SAFETY
+
+Evaluate whether the current runner can reliably identify pending migrations when the ledger contains:
+
+- Unknown fingerprints.
+- Historical aliases.
+- Duplicate fingerprints.
+- Missing earlier migrations.
+- Later migrations applied unexpectedly.
+- Replaced historical content.
+
+Use source evidence and existing tests.
+
+Do not mutate the actual historical ledger.
+
+Record isolated verification scenarios for later prompts.
+
+---
+
+## 49. FAIL-CLOSED REQUIREMENTS
+
+Identify whether the future migration runner should reject or otherwise safely handle:
+
+- Unsupported unknown ledger states.
+- Ambiguous historical matches.
+- Unexpected migration history.
+- Incompatible migration ordering.
+
+Do not implement a policy during Prompt 06.
+
+Recommend the appropriate behavior for Prompt 09 based on actual evidence.
+
+The proposed policy must preserve explicitly recognized legitimate historical states.
+
+---
+
+# SECTION K — PROVENANCE AND RISK CLASSIFICATION
+
+## 50. PROVENANCE CLASSIFICATION
+
+For each unidentified fingerprint, assign exactly one primary classification:
+
+### A — EXACT CURRENT MIGRATION MATCH
+
+The stored fingerprint matches a current canonical migration.
+
+### B — EXACT RECOGNIZED HISTORICAL ALIAS
+
+The fingerprint matches an existing documented and recognized historical alias.
+
+### C — EXACT RECOVERED HISTORICAL MIGRATION
+
+An available historical SQL artifact reproduces the fingerprint exactly.
+
+### D — HISTORICAL CONTENT VARIANT MATCH
+
+A reproducible historical representation or encoding variant explains the fingerprint, but compatibility still requires verification.
+
+### E — PARTIALLY SUPPORTED HISTORICAL PROVENANCE
+
+Evidence suggests an origin but does not establish a complete match.
+
+### F — UNRESOLVED UNKNOWN FINGERPRINT
+
+No sufficient supporting historical artifact was identified.
+
+### G — CURRENT ENTRY UNAVAILABLE
+
+The historical observation exists, but the current record cannot be inspected or independently reconstructed.
+
+Explain the evidence supporting the selected classification.
+
+---
+
+## 51. MIGRATION HISTORY SAFETY CLASSIFICATION
+
+Separately classify the affected historical database as:
+
+- VERIFIED COMPATIBLE.
+- COMPATIBILITY REQUIRES ISOLATED VERIFICATION.
+- UNSUPPORTED HISTORICAL STATE.
+- UPGRADE BLOCKED.
+- NOT VERIFIED.
+
+Do not assign VERIFIED COMPATIBLE solely because fingerprint provenance was established.
+
+A successful isolated upgrade test may still be required.
+
+---
+
+## 52. EVIDENCE QUALITY
+
+For each major conclusion identify whether it is supported by:
+
+- Exact fingerprint match.
+- Current source evidence.
+- Historical Git artifact.
+- Historical journal artifact.
+- Observed local ledger metadata.
+- Observed local schema metadata.
+- Existing test evidence.
+- Historical documentation.
+- Inference.
+- Unavailable evidence.
+
+Do not combine these categories into an unsupported definitive conclusion.
+
+---
+
+## 53. SEVERITY ASSESSMENT
+
+Reassess DB-MIG-002 using actual investigation results.
+
+Potential classifications include:
+
+- CRITICAL.
+- HIGH.
+- MEDIUM.
+- LOW.
+- INFORMATIONAL.
+
+Escalate if evidence establishes meaningful risk of data loss, schema corruption, unsafe production upgrade, or silent migration incompatibility.
+
+Do not escalate solely because a record remains unidentified.
+
+An unresolved historical state may block upgrading the affected database without necessarily blocking local fresh-installation work.
+
+---
+
+## 54. ADDITIONAL FINDINGS
+
+If actual evidence identifies new migration issues, record stable finding identifiers.
+
+For each include:
+
+- Severity.
+- Evidence.
+- Actual or potential impact.
+- Affected migration or runner component.
+- Required verification.
+- Responsible future prompt.
+- Production-blocking status.
+
+Do not renumber existing findings.
+
+Do not manufacture additional findings.
+
+---
+
+# SECTION L — REMEDIATION OPTIONS
+
+## 55. NO AUTOMATIC REMEDIATION
+
+This prompt must not execute any remediation.
+
+You must evaluate possible corrective approaches only.
+
+Do not modify:
+
+- Migration ledger.
+- Migration runner.
+- Migration SQL files.
+- Migration journal.
+- Migration snapshots.
+- Existing database schema.
+
+Implementation authority belongs to later prompts.
+
+---
+
+## 56. OPTION A — DOCUMENTED HISTORICAL ALIAS
+
+If an exact historical migration is identified, evaluate whether a carefully verified historical alias could be appropriate.
+
+Requirements may include:
+
+- Exact historical artifact.
+- Exact fingerprint match.
+- Demonstrated semantic compatibility.
+- No loss of historical evidence.
+- Explicit compatibility tests.
+- Safe runner behavior.
+
+Do not recommend an alias merely to make the unknown-record warning disappear.
+
+Do not implement it now.
+
+---
+
+## 57. OPTION B — FORWARD COMPATIBILITY MIGRATION
+
+If recovered historical schema changes require reconciliation, evaluate whether a forward-only corrective migration is appropriate.
+
+Requirements may include:
+
+- Known historical object state.
+- Current desired object state.
+- Existing-data compatibility.
+- Explicit preflight.
+- Fresh-installation verification.
+- Historical-upgrade verification.
+- Recovery strategy.
+
+Do not create the migration.
+
+---
+
+## 58. OPTION C — MIGRATION RUNNER HARDENING
+
+If the current runner handles unsupported unknown ledger states unsafely, evaluate a future targeted runner correction.
+
+Potential requirements:
+
+- Explicit unknown-state detection.
+- Clear diagnostic output.
+- Prevention of unsupported upgrades.
+- Verified historical alias handling.
+- Reproducible migration identity.
+- Safe retry behavior.
+- Preservation of existing ledger history.
+
+Do not modify the runner during this prompt.
+
+---
+
+## 59. OPTION D — PRESERVE UNRESOLVED HISTORY
+
+If the unidentified fingerprint cannot be traced, recommend a safe unresolved-history classification.
+
+At minimum consider:
+
+- Preserving the ledger record.
+- Recording the unsupported historical state.
+- Prohibiting upgrades on the affected database until sufficient evidence exists.
+- Continuing fresh-installation verification on independent disposable databases.
+- Testing supported historical upgrade states separately.
+- Preserving production migration verification as an unresolved requirement.
+
+Do not treat unresolved provenance as resolved merely because a workaround exists.
+
+---
+
+## 60. PROHIBITED REMEDIATION STRATEGIES
+
+Do not recommend or execute:
+
+- Blind deletion of the unknown ledger row.
+- Blind replacement of its fingerprint.
+- Fabrication of migration 0034.
+- Renumbering historical migrations.
+- Rewriting applied migrations to obtain matching hashes.
+- Disabling migration history validation.
+- Marking all migrations applied without evidence.
+- Resetting the existing development database to hide the discrepancy.
+- Ignoring unknown production migration history.
+
+Any extraordinary historical repair would require separate explicit authorization and a verified recovery strategy.
+
+---
+
+## 61. RECOMMENDED STRATEGY
+
+Select the most appropriate future strategy based on the investigation.
+
+Explain:
+
+- Why it is supported by evidence.
+- Which alternatives were rejected.
+- What remains uncertain.
+- Which implementation prompt should address it.
+- Which tests must pass.
+- Whether production verification is required.
+- Whether user approval is required.
+
+Do not execute the selected strategy now.
+
+---
+
+# SECTION M — PREPARE FUTURE VERIFICATION
+
+## 62. PROMPT 07 FRESH INSTALLATION HANDOFF
+
+Prepare the required verification inputs for:
+
+`Prompt 07 — Fresh Database Migration Verification`
+
+Include:
+
+- Actual canonical migration chain.
+- Actual expected migration count.
+- Expected recognized fingerprints.
+- Expected clean ledger behavior.
+- Required schema verification.
+- Required SQL-owned exceptions.
+- Required security objects.
+- Required repeated-execution behavior.
+- Safety boundary preventing access to the affected historical database.
+
+Do not execute the fresh installation during Prompt 06.
+
+---
+
+## 63. CLEAN MIGRATION LEDGER EXPECTATION
+
+Document the expected migration ledger behavior for a new empty disposable database.
+
+If the canonical migration chain remains at 47 migrations, verify whether the expected clean ledger should contain 47 recognized records after successful application.
+
+Use the actual runner contract.
+
+Do not assume the unknown historical record should appear in a fresh database.
+
+Do not create it merely to reproduce the development discrepancy.
+
+---
+
+## 64. PROMPT 08 HISTORICAL UPGRADE HANDOFF
+
+Prepare requirements for:
+
+`Prompt 08 — Existing Database Upgrade Verification`
+
+Identify:
+
+- Supported historical checkpoints.
+- Actual historical migration artifacts where available.
+- Synthetic data requirements.
+- Recognized alias scenarios.
+- Unknown-ledger rejection scenarios.
+- Out-of-order historical states.
+- Duplicate-execution scenarios.
+- Interrupted migration scenarios.
+- Existing-data preservation requirements.
+
+Clearly distinguish recovered historical states from constructed negative test fixtures.
+
+---
+
+## 65. SYNTHETIC UNKNOWN-LEDGER TEST
+
+Recommend an isolated negative test scenario for the future migration runner verification.
+
+Such a test may use a synthetic unknown fingerprint to verify safe behavior.
+
+However:
+
+- It must run only in an authorized disposable environment.
+- It must not modify the historical development database.
+- It must be explicitly labeled synthetic.
+- It must not be represented as recovered historical evidence.
+
+Do not execute this test during Prompt 06.
+
+---
+
+## 66. PROMPT 09 HARDENING HANDOFF
+
+Prepare implementation requirements for:
+
+`Prompt 09 — Migration Safety Hardening & Documentation`
+
+Include:
+
+- Confirmed runner defects.
+- Unsupported ledger behavior.
+- Alias requirements where justified.
+- Required validation improvements.
+- Required migration safety tests.
+- Historical evidence preservation.
+- Upgrade-blocking conditions.
+- Operational documentation requirements.
+
+Do not begin implementation.
+
+---
+
+## 67. AFFECTED DATABASE QUARANTINE
+
+If the historical development database cannot safely be approved for upgrades, record a clear operational restriction:
+
+`DO NOT APPLY NEW MIGRATIONS TO THE AFFECTED HISTORICAL DATABASE UNTIL ITS MIGRATION COMPATIBILITY IS ESTABLISHED.`
+
+This restriction is a documented safety condition.
+
+Do not modify database privileges or forcibly disconnect existing authorized development processes.
+
+---
+
+# SECTION N — PERSISTENT DOCUMENTATION
+
+## 68. FORENSIC INVESTIGATION REPORT
+
+Create:
+
+`docs/database-completion/stage-02/unknown-migration-fingerprint-investigation.md`
+
+Include:
+
+- Historical observations.
+- Actual current ledger evidence.
+- Unidentified fingerprint metadata.
+- Current migration comparisons.
+- Historical Git investigation.
+- Historical journal investigation.
+- Migration 0034 investigation.
+- Alias investigation.
+- Relevant schema metadata comparison.
+- Provenance classification.
+- Upgrade implications.
+- Recommended future strategy.
+- Verification limitations.
+
+Do not include credentials.
+
+---
+
+## 69. FINGERPRINT EVIDENCE MATRIX
+
+Create or include a persistent matrix:
+
+| Evidence Source | Artifact | Calculated Fingerprint | Exact Match | Evidence Quality | Conclusion |
+|---|---|---|---|---|---|
+
+Include relevant:
+
+- Current canonical migration files.
+- Historical migration files.
+- Existing aliases.
+- Historical journal references.
+- Diagnostic encoding variants where examined.
+
+Do not report nonexistent artifacts.
+
+---
+
+## 70. HISTORICAL PROVENANCE TIMELINE
+
+Create or include:
+
+`docs/database-completion/stage-02/migration-provenance-timeline.md`
+
+Record relevant historical events supported by actual evidence.
+
+Label:
+
+- Confirmed historical facts.
+- Historical report observations.
+- Inferred relationships.
+- Unverified events.
+- Unavailable historical evidence.
+
+Do not invent missing history.
+
+---
+
+## 71. MIGRATION COMPATIBILITY MATRIX
+
+Document:
+
+| Database State | Known History | Compatibility Status | Required Verification | Upgrade Authorization |
+|---|---|---|---|---|
+| Fresh Disposable Database | | | | |
+| Clean Recognized Migration Ledger | | | | |
+| Recognized Historical Alias State | | | | |
+| Affected Development Database | | | | |
+| Synthetic Unknown Ledger State | | | | |
+| Future Production Database | | | | |
+
+Do not approve an affected historical upgrade without sufficient evidence.
+
+---
+
+## 72. UPDATE MIGRATION RISK REGISTER
+
+Update:
+
+`docs/database-completion/stage-02/migration-risk-register.md`
+
+Record:
+
+- Actual unidentified fingerprint classification.
+- Migration 0034 relationship.
+- Confirmed defects.
+- Remaining verification gaps.
+- Recommended remediation options.
+- Upgrade restrictions.
+
+Preserve previous findings.
+
+---
+
+## 73. UPDATE FINDINGS REGISTER
+
+Update:
+
+`docs/database-completion/findings-register.md`
+
+Preserve and update:
+
+- DB-MIG-001.
+- DB-MIG-002.
+- DB-SCHEMA-001.
+
+Record any additional actual findings.
+
+If provenance remains unknown, DB-MIG-002 must remain open.
+
+---
+
+## 74. UPDATE DEPENDENCY LEDGER
+
+Update:
+
+`docs/database-completion/dependency-ledger.md`
+
+Record new evidence concerning:
+
+`DB-DEP-01 — Migration Integrity & Upgrade Safety`
+
+Distinguish:
+
+- Source inspection completed.
+- Provenance investigated.
+- Provenance confirmed.
+- Provenance unresolved.
+- Fresh installation pending.
+- Historical upgrade pending.
+- Runner hardening pending.
+- Production verification pending.
+
+Do not close the dependency prematurely.
+
+---
+
+## 75. UPDATE PRODUCTION VERIFICATION LEDGER
+
+Preserve requirements for future:
+
+- Hosted migration ledger inspection.
+- Production fingerprint reconciliation.
+- Historical migration compatibility.
+- Verification of recognized aliases.
+- Detection of unsupported migration history.
+- Existing-data preflight.
+- Backup and recovery approval.
+- Production migration authorization.
+
+Do not contact production.
+
+---
+
+## 76. UPDATE MASTER CHECKLIST
+
+Update:
+
+`docs/database-completion/master-checklist.md`
+
+Record actual Prompt 06 status.
+
+Do not mark Prompts 07–09 complete.
+
+Do not mark Stage 02 complete.
+
+---
+
+## 77. UPDATE PROGRESS TRACKER
+
+Only if every mandatory Prompt 06 investigation requirement passes, record:
+
+- Completed prompts: 6/40.
+- Remaining prompts: 34/40.
+- Cumulative progress: 15%.
+- Completed stages: 1/10.
+- Current stage: Stage 02.
+- Stage 02 completed prompts: 2/5.
+- Next prompt: 07/40.
+
+If blocked or incomplete, preserve the last verified progress.
+
+---
+
+# SECTION O — SAFETY AND PRESERVATION
+
+## 78. NO MIGRATION SOURCE CHANGES
+
+Do not:
+
+- Create migrations.
+- Edit migrations.
+- Delete migrations.
+- Rename migrations.
+- Change journal entries.
+- Change migration timestamps.
+- Regenerate snapshots.
+- Add migration aliases.
+- Replace historical fingerprints.
+
+Documentation changes are authorized.
+
+Migration source changes are not.
+
+---
+
+## 79. NO DATABASE MUTATION
+
+Do not:
+
+- Execute migrations.
+- Modify migration ledger records.
+- Modify existing data.
+- Create database constraints.
+- Change indexes.
+- Change roles.
+- Change grants.
+- Change RLS.
+- Change functions.
+- Change triggers.
+- Reset databases.
+- Restore databases.
+
+All database inspection must remain read-only.
+
+---
+
+## 80. NO PRODUCT SOURCE CHANGES
+
+Preserve:
+
+- Frontend source.
+- Backend business logic.
+- Authentication.
+- Authorization.
+- Shared contracts.
+- Database schema source.
+- Migration runner implementation.
+- Existing automated tests.
+- Dependencies.
+
+Record implementation requirements for later prompts.
+
+---
+
+## 81. NO FULL ROOT TEST EXECUTION
+
+Prompt 06 is a targeted forensic investigation.
+
+Do not execute the full repository test workflow.
+
+Do not execute database-mutating migration integration tests.
+
+Where an existing static check is useful and verified non-mutating, it may be executed.
+
+Report its actual scope and result.
+
+Do not reuse Stage 01 test results as fresh Prompt 06 evidence.
+
+---
+
+## 82. GIT SAFETY
+
+Read-only local Git history inspection is permitted.
+
+Do not execute:
+
+- git add
+- git commit
+- git push
+- git pull
+- git fetch
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout
+- git restore
+- Git garbage collection or history rewriting.
+
+Do not modify Git references.
+
+Do not change branches.
+
+Preserve all previous work.
+
+---
+
+## 83. SECRET AND PRIVACY PROTECTION
+
+Do not expose:
+
+- Full database URLs.
+- Passwords.
+- JWT secrets.
+- Supabase keys.
+- Provider credentials.
+- Real user data.
+- Academic records.
+- Private files.
+
+Keep the investigation limited to relevant migration artifacts and database metadata.
+
+Migration fingerprints may be documented as technical evidence.
+
+---
+
+## 84. USER INTERVENTION POLICY
+
+Do not require the user to create or configure Supabase.
+
+Do not request production credentials.
+
+If a required historical artifact cannot be located, identify the exact missing artifact.
+
+If the absence of that artifact does not prevent safe independent local fresh-installation verification, document the limitation and preserve the affected-database upgrade restriction.
+
+Request user intervention only when genuinely necessary.
+
+---
+
+# SECTION P — COMPLETION CRITERIA
+
+## 85. MANDATORY INVESTIGATION REQUIREMENTS
+
+Prompt 06 may be marked COMPLETE only when:
+
+1. Actual Prompt 05 completion evidence was verified.
+2. Current repository state was captured.
+3. Available migration ledger evidence was inspected safely.
+4. The unidentified fingerprint was recorded if available.
+5. The actual fingerprint algorithm was verified.
+6. Current canonical migration fingerprints were reconciled.
+7. Recognized historical aliases were inspected.
+8. Relevant available Git history was investigated.
+9. Relevant available historical migration artifacts were inspected.
+10. Historical journal evidence was investigated.
+11. The migration 0034 numbering gap was verified.
+12. Any relationship between migration 0034 and the unknown fingerprint was accurately classified.
+13. Unsupported historical assumptions were avoided.
+14. Available relevant schema metadata was analyzed where applicable.
+15. Actual runner behavior toward unknown entries was documented.
+16. Fresh-installation implications were assessed.
+17. Affected historical database upgrade implications were assessed.
+18. Provenance was classified using evidence.
+19. Remaining uncertainty was explicitly recorded.
+20. Future remediation options were evaluated.
+21. Prompt 07 prerequisites were established.
+22. Prompt 08 verification requirements were documented.
+23. Prompt 09 implementation requirements were documented.
+24. Unsafe affected-database upgrades remain prohibited.
+25. No migration source was modified.
+26. No database ledger was modified.
+27. No database schema or records were modified.
+28. No production service was contacted.
+29. No credentials were exposed.
+30. Persistent investigation documentation exists.
+31. The actual Prompt 06 completion report exists.
+32. Progress tracking is accurate.
+
+An unresolved historical fingerprint does not automatically mean that the investigation itself failed.
+
+Prompt 06 may be COMPLETE with unresolved provenance only if:
+
+- All reasonably available relevant evidence has been investigated.
+- The unresolved state is accurately documented.
+- The affected database is not incorrectly approved for upgrades.
+- Independent clean-database verification can safely proceed.
+- No unresolved prerequisite prevents Prompt 07.
+
+This does not resolve DB-MIG-002.
+
+If essential investigation or safety evidence is unavailable, mark the prompt NOT COMPLETE or BLOCKED.
+
+---
+
+# SECTION Q — REQUIRED FINAL REPORT
+
+## 86. FIRST LINE
+
+Start with exactly one of:
+
+`PROMPT 06/40 — COMPLETE`
+
+`PROMPT 06/40 — NOT COMPLETE`
+
+`PROMPT 06/40 — BLOCKED`
+
+---
+
+## 87. EXECUTIVE SUMMARY
+
+Report:
+
+- Investigation outcome.
+- Current unidentified fingerprint status.
+- Provenance classification.
+- Migration 0034 relationship.
+- Actual evidence quality.
+- Affected database compatibility.
+- Clean installation implications.
+- Required remediation.
+- Remaining blockers.
+- User intervention requirement.
+- Readiness for Prompt 07.
+
+---
+
+## 88. MIGRATION LEDGER REPORT
+
+Provide:
+
+| Item | Historical Observation | Current Verified State |
+|---|---:|---|
+| Canonical Migration Files | 47 | |
+| Journal Entries | 47 | |
+| Recognized Ledger Entries | 47 | |
+| Unidentified Ledger Entries | 1 | |
+| Total Ledger Entries | 48 | |
+| Historical Aliases | | |
+
+Clearly mark unavailable runtime evidence.
+
+---
+
+## 89. UNKNOWN FINGERPRINT REPORT
+
+For each unidentified record provide:
+
+- Exact fingerprint if available.
+- Ledger identifier.
+- Recorded timestamp.
+- Observed source.
+- Format validation.
+- Current migration match result.
+- Historical migration match result.
+- Alias match result.
+- Provenance classification.
+- Confidence and limitations.
+
+Do not fabricate unavailable metadata.
+
+---
+
+## 90. HISTORICAL SEARCH REPORT
+
+Provide:
+
+| Evidence Source | Inspected | Actual Result | Supporting Evidence | Limitation |
+|---|---|---|---|---|
+| Current Migration Files | | | | |
+| Current Journal | | | | |
+| Current Snapshots | | | | |
+| Existing Alias Definitions | | | | |
+| Local Git History | | | | |
+| Historical Migration Files | | | | |
+| Historical Journals | | | | |
+| Historical Snapshots | | | | |
+| Existing Project Reports | | | | |
+| Relevant Local Archives | | | | |
+
+Use actual findings.
+
+---
+
+## 91. MIGRATION 0034 REPORT
+
+Report separately:
+
+- Whether migration 0034 currently exists.
+- Whether historical evidence of migration 0034 was found.
+- Whether exact SQL content was recovered.
+- Whether its fingerprint was calculated.
+- Whether that fingerprint matches the unknown ledger entry.
+- Whether a replacement or rename was established.
+- Final relationship classification.
+
+Explicitly state when a connection remains unproven.
+
+---
+
+## 92. SCHEMA IMPACT REPORT
+
+If historical SQL was recovered, report:
+
+- Affected tables.
+- Affected columns.
+- Affected constraints.
+- Affected indexes.
+- Affected security objects.
+- Observed local schema evidence.
+- Remaining semantic compatibility questions.
+
+If no historical SQL was recovered, state that its actual schema impact remains unknown.
+
+Do not infer specific schema changes from the fingerprint alone.
+
+---
+
+## 93. RUNNER BEHAVIOR REPORT
+
+Report current source-backed handling of:
+
+| Scenario | Current Behavior | Existing Test Evidence | Required Future Verification |
+|---|---|---|---|
+| Exact Recognized Fingerprint | | | |
+| Recognized Historical Alias | | | |
+| Unknown Fingerprint | | | |
+| Duplicate Fingerprint | | | |
+| Missing Earlier Migration | | | |
+| Out-of-Order History | | | |
+| Clean Empty Database | | | |
+
+Clearly distinguish source inference from executed runtime evidence.
+
+---
+
+## 94. PROVENANCE VERDICT
+
+Provide exactly one primary provenance classification for each unidentified record:
+
+- A — Exact Current Migration Match.
+- B — Exact Recognized Historical Alias.
+- C — Exact Recovered Historical Migration.
+- D — Historical Content Variant Match.
+- E — Partially Supported Historical Provenance.
+- F — Unresolved Unknown Fingerprint.
+- G — Current Entry Unavailable.
+
+Explain why the chosen classification is justified.
+
+---
+
+## 95. COMPATIBILITY AND RISK REPORT
+
+Provide:
+
+| Database State | Compatibility Classification | Remaining Requirement | Upgrade Allowed |
+|---|---|---|---|
+| Fresh Disposable Database | | | |
+| Recognized Current Ledger | | | |
+| Recognized Historical Alias State | | | |
+| Affected Development Database | | | |
+| Future Production Database | | | |
+
+Do not approve upgrades without the required evidence.
+
+---
+
+## 96. REMEDIATION OPTIONS REPORT
+
+Provide:
+
+| Option | Evidence Supporting It | Risks | Recommendation | Assigned Prompt |
+|---|---|---|---|---|
+| Documented Historical Alias | | | | |
+| Forward Compatibility Migration | | | | |
+| Runner Hardening | | | | |
+| Preserve Unresolved History | | | | |
+
+Select the recommended future strategy.
+
+Do not execute it.
+
+---
+
+## 97. FINDINGS STATUS
+
+Report current:
+
+- DB-MIG-001 status.
+- DB-MIG-002 status.
+- DB-SCHEMA-001 status.
+- DB-DEP-01 status.
+- Additional actual migration findings.
+
+For each identify:
+
+- Severity.
+- Evidence.
+- Implementation status.
+- Remaining verification.
+- Production-blocking implications.
+
+---
+
+## 98. FUTURE PROMPT HANDOFF
+
+Provide:
+
+| Prompt | Required Work | Current Evidence | Safety Restriction |
+|---|---|---|---|
+| 07 — Fresh Database Migration Verification | | | |
+| 08 — Existing Database Upgrade Verification | | | |
+| 09 — Migration Safety Hardening & Documentation | | | |
+
+Do not execute these prompts.
+
+---
+
+## 99. DOCUMENTATION DELIVERABLES
+
+List exact paths for:
+
+- Unknown Migration Fingerprint Investigation.
+- Fingerprint Evidence Matrix.
+- Migration Provenance Timeline.
+- Migration Compatibility Matrix.
+- Updated Migration Risk Register.
+- Updated Findings Register.
+- Updated Dependency Ledger.
+- Updated Production Verification Ledger.
+- Updated Master Checklist.
+- Updated Progress Tracker.
+- Prompt 06 completion report.
+
+Report actual document status.
+
+---
+
+## 100. COMMAND AND VERIFICATION REPORT
+
+List actual executed commands and calculations.
+
+Include:
+
+- Purpose.
+- Source or resource inspected.
+- Read-only or mutating classification.
+- Exit status where applicable.
+- Actual result.
+- Relevant limitations.
+
+Do not expose credentials.
+
+Do not report planned commands as executed.
+
+---
+
+## 101. SAFETY REPORT
+
+Confirm:
+
+- Frontend source modified? YES/NO.
+- Backend business logic modified? YES/NO.
+- Migration runner modified? YES/NO.
+- Migration SQL files modified? YES/NO.
+- Migration journal modified? YES/NO.
+- Migration snapshots modified? YES/NO.
+- Migration ledger modified? YES/NO.
+- Database schema modified? YES/NO.
+- Database records modified? YES/NO.
+- Database roles modified? YES/NO.
+- RLS modified? YES/NO.
+- Migrations executed? YES/NO.
+- Local read-only database inspection performed? YES/NO.
+- Read-only Git history inspection performed? YES/NO.
+- Git references modified? YES/NO.
+- Remote database contacted? YES/NO.
+- Supabase contacted? YES/NO.
+- Production data accessed? YES/NO.
+- Credentials exposed? YES/NO.
+- Documentation modified? YES/NO.
+- Deployment performed? YES/NO.
+
+Expected authorized changes are documentation only.
+
+Report actual behavior honestly.
+
+---
+
+## 102. GIT REPORT
+
+Report:
+
+- Initial branch.
+- Final branch.
+- Initial HEAD.
+- Final HEAD.
+- Initial working-tree state.
+- Final working-tree state.
+- Authorized documentation changes.
+- Unexpected differences.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 103. PERSISTENT COMPLETION REPORT
+
+Save the actual Prompt 06 report to:
+
+`docs/database-completion/stage-02/prompt-06-report.md`
+
+Verify that the report contains:
+
+- Actual investigation evidence.
+- Actual provenance classification.
+- Migration 0034 relationship.
+- Affected-database upgrade restrictions.
+- Recommended future strategy.
+- Remaining blockers.
+- Final readiness decision.
+
+Do not save an empty template.
+
+---
+
+## 104. PROGRAM PROGRESS
+
+If successful, report:
+
+| Metric | Status |
+|---|---|
+| Completed Prompts | 6/40 |
+| Remaining Prompts | 34/40 |
+| Cumulative Progress | 15% |
+| Completed Stages | 1/10 |
+| Current Stage | 02/10 |
+| Stage 02 Progress | 2/5 — 40% |
+| Next Prompt | 07/40 |
+| Migration Integrity | IN PROGRESS |
+| Database Implementation | IN PROGRESS |
+| Production Readiness | NOT APPROVED |
+
+If unsuccessful, preserve the previous verified progress.
+
+---
+
+## 105. FINAL READINESS DECISION
+
+If all mandatory Prompt 06 investigation and safety requirements pass, conclude with:
+
+`PROMPT 06/40 — COMPLETE`
+
+`READY FOR PROMPT 07/40 — FRESH DATABASE MIGRATION VERIFICATION`
+
+If the original fingerprint remains unidentified but independent fresh-installation verification can safely proceed, additionally include:
+
+`HISTORICAL MIGRATION FINGERPRINT — PROVENANCE UNRESOLVED`
+
+`AFFECTED HISTORICAL DATABASE UPGRADE — NOT APPROVED`
+
+Place these status statements before the final readiness line.
+
+If mandatory requirements fail, conclude with:
+
+`NOT READY FOR PROMPT 07/40`
+
+followed by the exact blockers and required recovery actions.
+
+Do not begin Prompt 07 automatically.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Prompt 06 now.
+
+Verify actual Prompt 05 completion evidence.
+
+Perform a focused forensic investigation of the unidentified historical migration fingerprint.
+
+Inspect the current migration ledger using strictly read-only local access where available.
+
+Reconcile current canonical migration fingerprints, recognized historical aliases, relevant historical Git artifacts, migration journals, snapshots, existing documentation and available historical migration content.
+
+Investigate the migration 0034 numbering gap independently.
+
+Do not assume that the unidentified fingerprint corresponds to migration 0034.
+
+Establish its provenance only when supported by reproducible evidence.
+
+If its provenance cannot be established, explicitly preserve the unresolved classification.
+
+Evaluate current runner behavior, historical upgrade risk, clean-database installation implications, and future remediation requirements.
+
+Do not approve upgrades of an affected historical database without sufficient compatibility evidence.
+
+Do not fabricate migration history.
+
+Do not create migration 0034.
+
+Do not delete the unidentified ledger record.
+
+Do not replace historical fingerprints.
+
+Do not modify migration SQL.
+
+Do not modify the migration journal.
+
+Do not regenerate snapshots.
+
+Do not modify the migration runner.
+
+Do not modify database schema.
+
+Do not modify database roles or policies.
+
+Do not modify existing database records.
+
+Do not apply migrations.
+
+Do not execute a fresh database installation.
+
+Do not execute historical upgrades.
+
+Do not access production databases.
+
+Do not contact Supabase.
+
+Do not request production credentials.
+
+Do not modify frontend or backend product source.
+
+Do not expose credentials.
+
+Do not perform Git mutation.
+
+Do not deploy.
+
+Create persistent forensic documentation, evidence matrices, compatibility classifications, risk updates and the actual Prompt 06 completion report.
+
+Update progress only after verified completion.
+
+Prepare the required handoff for Prompts 07–09.
+
+Return the complete evidence-based investigation report.
+
+STOP AFTER PROMPT 06.
+
+DO NOT BEGIN PROMPT 07.
+
+DO NOT REPAIR MIGRATION HISTORY.
+
+DO NOT DECLARE DB-MIG-002 RESOLVED WITHOUT EVIDENCE.
+
+DO NOT DECLARE STAGE 02 COMPLETE.
+
+DO NOT CLAIM PRODUCTION READINESS.

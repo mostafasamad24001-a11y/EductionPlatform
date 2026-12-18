@@ -1,0 +1,180 @@
+# Release Hardening V1 - Phase 3 (RELEASE-HARDENING-PLAN.md A44, A45, A52, A53)
+# Updated by Prompt 2 (Master Architecture Phase 0): the local environment
+# contract is now split by database - DATABASE_URL is the development target,
+# TEST_DATABASE_URL is a *different* disposable test target - so CI provisions
+# two databases on the ephemeral service instead of sharing one.
+#
+# Validation only. This workflow never deploys, never publishes, and never
+# runs a migration or system-catalog seed against anything except the
+# ephemeral service databases. It never reads repository secrets. All test
+# values are test-only placeholders (plan A44, A80); no demo users or tenant
+# data are seeded.
+#
+# The `tests` job shares one disposable PostgreSQL service between the API and
+# database suites, so the database unit and integration suites run after API
+# tests, sequentially (plan A45 - the same order as the root test command).
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static - typecheck, lint, build, schema
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATABASE_URL: postgresql://postgres@127.0.0.1:5432/app_dev
+      DATABASE_MIGRATION_URL: postgresql://postgres@127.0.0.1:5432/app_dev
+      TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:5432/app_test
+      DB_TEST_CONFIRMATION: development
+      # Static CI builds the local-first shell only; production config is
+      # validated separately and requires user-owned hosted provider settings.
+      VITE_AUTH_MODE: local
+      VITE_BUILD_TARGET: development
+      VITE_API_BASE_URL: /api/v1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node (pinned by .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable Corepack (pnpm pinned by packageManager)
+        run: corepack enable
+
+      - name: Show toolchain versions
+        run: |
+          node --version
+          pnpm --version
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Materialize root .env (test-only values, plan section 44)
+        run: |
+          {
+            echo "DATABASE_URL=$DATABASE_URL"
+            echo "DATABASE_MIGRATION_URL=$DATABASE_MIGRATION_URL"
+            echo "TEST_DATABASE_URL=$TEST_DATABASE_URL"
+            echo "DB_TEST_CONFIRMATION=$DB_TEST_CONFIRMATION"
+          } > .env
+
+      - name: All workspaces - Typecheck
+        run: pnpm run typecheck
+
+      - name: All workspaces - Lint
+        run: pnpm run lint
+
+      - name: All workspaces - Build (dependency order)
+        run: pnpm run build
+
+      - name: Database - Schema check (db:check)
+        run: pnpm run db:check
+
+      - name: Database - Schema drift gate (db:generate must create nothing)
+        run: |
+          pnpm run db:generate
+          git diff --exit-code -- packages/database/drizzle
+          if [ -n "$(git status --porcelain -- packages/database/drizzle)" ]; then
+            echo "Unexpected new file(s) under packages/database/drizzle:"
+            git status --porcelain -- packages/database/drizzle
+            exit 1
+          fi
+
+      - name: Working tree drift gate (tracked files unchanged)
+        run: git diff --exit-code
+
+      - name: Dependency audit (reporting only, plan section 31)
+        continue-on-error: true
+        run: pnpm audit
+
+  tests:
+    name: Tests - API -> DB -> Web (isolated PostgreSQL 18)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d app_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/app_dev
+      DATABASE_MIGRATION_URL: postgresql://postgres:postgres@localhost:5432/app_dev
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/app_test
+      DB_TEST_CONFIRMATION: development
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node (pinned by .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable Corepack (pnpm pinned by packageManager)
+        run: corepack enable
+
+      - name: Show toolchain versions
+        run: |
+          node --version
+          pnpm --version
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Materialize root .env (two-database contract, plan section 44)
+        run: |
+          {
+            echo "DATABASE_URL=$DATABASE_URL"
+            echo "DATABASE_MIGRATION_URL=$DATABASE_MIGRATION_URL"
+            echo "TEST_DATABASE_URL=$TEST_DATABASE_URL"
+            echo "DB_TEST_CONFIRMATION=$DB_TEST_CONFIRMATION"
+          } > .env
+
+      - name: Build shared and database workspace packages
+        run: pnpm run build:packages
+
+      - name: Database - Validate the local environment contract
+        run: pnpm run local:env:check
+
+      - name: Database - Provision the development database (create + auth schema)
+        run: |
+          pnpm --filter @education-template/database run local:db:prepare
+          pnpm run db:migrate
+
+      - name: Database - Prepare ephemeral test database (provision, migrate, system seed)
+        run: pnpm run test:prepare
+
+      - name: API - Full test suite
+        run: pnpm --filter @education-template/api run test
+
+      - name: Database - Unit test suite (after API)
+        run: pnpm --filter @education-template/database run test
+
+      - name: Database - Integration test suite (after API; shared service database)
+        run: pnpm --filter @education-template/database run db:test
+
+      - name: Web - Full test suite
+        run: pnpm --filter @education-template/web run test

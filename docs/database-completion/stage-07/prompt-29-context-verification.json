@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-12-18T17:51:04.705Z",
+  "results": [
+    {
+      "profile": "medium",
+      "dbName": "p29_medium",
+      "errors": [],
+      "clusterIdentity": {
+        "current_user": "p10_cluster_admin",
+        "port": 55449,
+        "role_name": "p10_cluster_admin"
+      },
+      "roleFlags": [
+        {
+          "rolname": "education_platform_authenticated",
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcanlogin": false,
+          "rolinherit": true
+        },
+        {
+          "rolname": "education_platform_restricted",
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcanlogin": false,
+          "rolinherit": true
+        },
+        {
+          "rolname": "education_platform_runtime",
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcanlogin": true,
+          "rolinherit": false
+        },
+        {
+          "rolname": "p10_cluster_admin",
+          "rolsuper": true,
+          "rolbypassrls": true,
+          "rolcanlogin": true,
+          "rolinherit": true
+        }
+      ],
+      "adminCounts": {
+        "own": 10,
+        "other": 10
+      },
+      "restricted": {
+        "context": {
+          "current_user": "education_platform_authenticated",
+          "session_user": "p10_cluster_admin",
+          "role_setting": "education_platform_authenticated",
+          "row_security": "on",
+          "institution_id": "d4754e11-112c-4368-bd81-0e9f5cadd624",
+          "membership_id": "c84e6290-c33f-4e17-bf29-485f78dc868c",
+          "tenant_source": "validated",
+          "request_jwt_claims": "{\"role\":\"authenticated\",\"sub\":\"3a673927-c5ca-487e-a139-0934f799eee1\"}"
+        },
+        "gradeEntries": {
+          "own": 10,
+          "otherTenant": 0
+        },
+        "contentItems": {
+          "own": 60,
+          "otherTenant": 0
+        }
+      },
+      "rlsEnforced": true
+    },
+    {
+      "profile": "large",
+      "dbName": "p29_large",
+      "errors": [],
+      "clusterIdentity": {
+        "current_user": "p10_cluster_admin",
+        "port": 55449,
+        "role_name": "p10_cluster_admin"
+      },
+      "roleFlags": [
+        {
+          "rolname": "education_platform_authenticated",
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcanlogin": false,
+          "rolinherit": true
+        },
+        {
+          "rolname": "education_platform_restricted",
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcanlogin": false,
+          "rolinherit": true
+        },
+        {
+          "rolname": "education_platform_runtime",
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcanlogin": true,
+          "rolinherit": false
+        },
+        {
+          "rolname": "p10_cluster_admin",
+          "rolsuper": true,
+          "rolbypassrls": true,
+          "rolcanlogin": true,
+          "rolinherit": true
+        }
+      ],
+      "adminCounts": {
+        "own": 10,
+        "other": 10
+      },
+      "restricted": {
+        "context": {
+          "current_user": "education_platform_authenticated",
+          "session_user": "p10_cluster_admin",
+          "role_setting": "education_platform_authenticated",
+          "row_security": "on",
+          "institution_id": "9e0683b9-404f-488b-b653-30aa0ea34f9a",
+          "membership_id": "d21c29f2-3218-4f0b-b26d-10769935a87a",
+          "tenant_source": "validated",
+          "request_jwt_claims": "{\"role\":\"authenticated\",\"sub\":\"d63821d1-0e48-42d0-b512-356d993ae667\"}"
+        },
+        "gradeEntries": {
+          "own": 10,
+          "otherTenant": 0
+        },
+        "contentItems": {
+          "own": 120,
+          "otherTenant": 0
+        }
+      },
+      "rlsEnforced": true
+    }
+  ]
+}

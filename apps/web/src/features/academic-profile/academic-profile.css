@@ -1,0 +1,38 @@
+.academic-profile-page { --profile-emerald: #0b6c5c; gap: 1.15rem; }
+.academic-profile-identity {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+  border: 1px solid color-mix(in srgb, var(--profile-emerald) 16%, var(--border-subtle));
+  border-radius: 1.3rem; background: linear-gradient(115deg, color-mix(in srgb, var(--profile-emerald) 7%, var(--app-paper)), color-mix(in srgb, var(--app-paper) 91%, #e6f1ed));
+  padding: clamp(1.1rem, 3vw, 1.6rem); box-shadow: inset 0 1px white, 0 9px 26px rgb(20 67 57 / 5%);
+}
+.academic-profile-identity-copy { min-width: 0; }
+.academic-profile-kicker { color: var(--text-secondary); font-size: .68rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.academic-profile-identity h2, .academic-profile-section-heading h2 { margin: .28rem 0 0; color: var(--text-primary); font-size: 1.15rem; font-weight: 730; }
+.academic-profile-role { border: 1px solid #c8e2d4; border-radius: 99px; background: #e7f3eb; padding: .35rem .65rem; color: #286448; font-size: .7rem; font-weight: 700; }
+.academic-profile-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.academic-profile-link { display: grid; min-width: 0; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .75rem; border: 1px solid color-mix(in srgb, var(--border-subtle) 84%, white); border-radius: 1.05rem; background: color-mix(in srgb, var(--surface-glass) 95%, white); padding: .9rem; color: var(--text-primary); text-decoration: none; box-shadow: inset 0 1px white; transition: transform 170ms ease, border-color 170ms ease; }
+.academic-profile-link:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--profile-emerald) 27%, var(--border-subtle)); }
+.academic-profile-link-icon { display: grid; width: 2.7rem; height: 2.7rem; place-items: center; border: 1px solid #d4e5df; border-radius: .9rem; background: #edf5f1; color: var(--profile-emerald); }
+.academic-profile-link > span:nth-child(2) { display: grid; min-width: 0; gap: .18rem; }
+.academic-profile-link strong { font-size: .82rem; }
+.academic-profile-link small { color: var(--text-secondary); font-size: .7rem; line-height: 1.4; }
+.academic-profile-arrow { color: var(--profile-emerald); }
+.academic-profile-results { border: 1px solid var(--border-subtle); border-radius: 1.25rem; background: color-mix(in srgb, var(--surface-glass) 95%, white); padding: clamp(1rem, 2.4vw, 1.4rem); box-shadow: inset 0 1px white; }
+.academic-profile-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.academic-profile-section-heading h2 { font-size: 1.05rem; }
+.academic-profile-section-heading > a { display: inline-flex; align-items: center; gap: .35rem; color: var(--profile-emerald); font-size: .76rem; font-weight: 700; text-decoration: none; }
+.academic-profile-grade-list { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.academic-profile-grade-list a { display: grid; min-height: 3.8rem; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: .7rem; border: 1px solid color-mix(in srgb, var(--border-subtle) 75%, white); border-radius: .95rem; background: color-mix(in srgb, var(--app-paper) 88%, var(--app-soft)); padding: .6rem .75rem; color: var(--text-primary); text-decoration: none; }
+.academic-profile-grade-list a:hover { border-color: color-mix(in srgb, var(--profile-emerald) 28%, var(--border-subtle)); }
+.academic-profile-grade-mark { display: grid; width: 2.35rem; height: 2.35rem; place-items: center; border-radius: .75rem; background: #eaf3ef; color: var(--profile-emerald); }
+.academic-profile-grade-name { overflow: hidden; font-size: .82rem; font-weight: 670; text-overflow: ellipsis; white-space: nowrap; }
+.academic-profile-grade-value { display: grid; justify-items: end; gap: .1rem; }
+.academic-profile-grade-value strong { color: var(--text-primary); font-size: .77rem; font-variant-numeric: tabular-nums; }
+.academic-profile-grade-value small, .academic-profile-empty { color: var(--text-secondary); font-size: .72rem; }
+.academic-profile-empty { margin: 0; border: 1px dashed var(--border-subtle); border-radius: .9rem; padding: 1.1rem; text-align: center; }
+.academic-profile-skeleton { height: 8rem; border: 1px solid var(--border-subtle); border-radius: 1.25rem; background: linear-gradient(100deg, var(--app-soft) 20%, var(--app-paper) 42%, var(--app-soft) 62%); background-size: 220% 100%; animation: campus-shimmer 1.45s ease-in-out infinite; }
+.academic-profile-skeleton-short { height: 13rem; }
+.academic-profile-grade-skeletons { display: grid; gap: .55rem; }
+.academic-profile-grade-skeletons i { height: 3.8rem; border-radius: .9rem; background: var(--app-soft); }
+@media (max-width: 767px) { .academic-profile-links { grid-template-columns: 1fr; } .academic-profile-link { min-height: 4rem; } .academic-profile-grade-list a { grid-template-columns: auto minmax(0,1fr) auto; } .academic-profile-grade-list a > svg:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { .academic-profile-link, .academic-profile-skeleton { animation: none; transition: none; } }

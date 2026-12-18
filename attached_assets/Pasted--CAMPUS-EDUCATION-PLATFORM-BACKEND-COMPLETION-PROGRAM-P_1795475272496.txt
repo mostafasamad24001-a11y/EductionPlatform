@@ -1,0 +1,1850 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 2 OF 11
+# AUTHENTICATION + AUTHORIZATION + TENANT SECURITY HARDENING
+
+You are now authorized to begin:
+
+# PHASE 2 — AUTHENTICATION, AUTHORIZATION & TENANT SECURITY HARDENING
+
+Phase 0 and Phase 0.5 established a verified baseline.
+
+Phase 1 should already have completed the Backend Foundation & API Contract Cleanup.
+
+Before modifying anything:
+
+Read the ACTUAL Phase 1 result.
+
+Proceed only if it ended with:
+
+`READY FOR PHASE 2 — AUTHENTICATION, AUTHORIZATION & TENANT SECURITY HARDENING`
+
+If Phase 1 contains an unresolved blocker that explicitly prevents Phase 2:
+
+STOP.
+
+Do not bypass it.
+
+---
+
+# 1. PRIMARY OBJECTIVE
+
+Phase 2 is the main APPLICATION-LEVEL security hardening phase.
+
+The goal is to verify and strengthen:
+
+1. Authentication
+2. Session/token handling
+3. Supabase identity verification
+4. Local development authentication boundaries
+5. Tenant context
+6. Institution memberships
+7. RBAC
+8. Capabilities/permissions
+9. Resource-level authorization
+10. Platform Admin isolation
+11. Cross-user isolation
+12. Cross-tenant isolation
+13. IDOR resistance
+14. CSRF
+15. CORS
+16. Sensitive endpoint rate limits
+17. Error/privacy behavior
+18. Security regression tests
+
+Do NOT rebuild the authentication system.
+
+Do NOT replace the existing authorization architecture unless a proven Critical flaw makes a targeted architectural correction necessary.
+
+---
+
+# 2. CURRENT SECURITY ARCHITECTURE TO PRESERVE
+
+The existing Campus backend already has substantial security architecture.
+
+Known concepts include:
+
+- Supabase JWT verification
+- JWKS-based token verification
+- application-user identity mapping
+- institution context
+- active membership checks
+- roles
+- capabilities/permissions
+- separate Platform Admin routes
+- application-level tenant authorization
+- CSRF protection for relevant cookie-based local session flows
+- CORS allow-list behavior
+- request logging/redaction
+- audit logging
+- rate limiting
+- local development authentication mode
+
+Preserve working architecture.
+
+Improve weaknesses instead of replacing the entire model.
+
+---
+
+# 3. DATABASE SECURITY BOUNDARY
+
+The dedicated Database phase comes later.
+
+Phase 2 MUST NOT:
+
+- redesign RLS policies,
+- edit migrations,
+- add schema fields,
+- change database roles,
+- alter ownership,
+- change indexes,
+- change constraints,
+- apply new database migrations.
+
+Application-level authorization IS in scope.
+
+PostgreSQL RLS runtime verification is primarily a future Database-phase responsibility.
+
+If Phase 2 finds that a security improvement requires DB changes:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Do not implement that DB portion now.
+
+---
+
+# 4. IMPORTANT RLS LIMITATION
+
+The local test environment successfully exercised existing RLS-related tests.
+
+However:
+
+the local test connection uses an elevated local database role.
+
+Therefore:
+
+DO NOT claim that production RLS enforcement is proven.
+
+Phase 2 may verify that application requests consistently establish and enforce tenant/resource authorization.
+
+But the future Database phase must still validate:
+
+- production DB connection role,
+- BYPASSRLS behavior,
+- table ownership,
+- FORCE ROW LEVEL SECURITY where relevant,
+- request-to-DB tenant context,
+- actual production policy enforcement.
+
+Keep these responsibilities separate.
+
+---
+
+# 5. SAFE TEST ENVIRONMENT
+
+Use the safe local PostgreSQL procedure established in Phase 0.5.
+
+Never run DB-backed security tests against:
+
+- remote `.env` database target,
+- hosted production Supabase,
+- shared database,
+- production data.
+
+Before DB-mutating test runs:
+
+confirm the target remains:
+
+- loopback-local,
+- isolated,
+- test-only.
+
+---
+
+# 6. START WITH A SECURITY MAP
+
+Before editing code, inspect the current actual implementation.
+
+Build an internal security map covering:
+
+### Authentication
+request → token/cookie → verifier → application user
+
+### Tenant
+authenticated user → institution context → membership
+
+### Authorization
+membership/Platform Admin → role → capabilities → resource policy
+
+### Data
+authorized service → query → PostgreSQL
+
+### Files
+request → owning resource → authorization → storage provider
+
+Do not change anything until the current flow is understood.
+
+---
+
+# 7. AUTHENTICATION ENTRY POINTS
+
+Inventory actual authentication-related backend entry points.
+
+Classify:
+
+- login
+- logout
+- refresh/session
+- user provisioning
+- invitation acceptance
+- provider identity linking
+- password reset callbacks if backend-managed
+- OAuth callbacks if backend-managed
+- local development auth
+- hosted Supabase authentication
+- authenticated API middleware/hooks
+
+Do not create missing product flows automatically.
+
+---
+
+# 8. SUPABASE JWT VERIFICATION
+
+Inspect the actual hosted authentication verifier.
+
+Verify correct handling of:
+
+- token signature
+- JWKS
+- issuer
+- audience
+- expiration
+- subject/user ID
+- malformed JWT
+- unknown key ID
+- invalid signature
+- expired token
+- incorrect issuer
+- incorrect audience
+
+Preserve the current provider architecture.
+
+---
+
+# 9. JWT ALGORITHM SAFETY
+
+Ensure verification does not trust token-controlled algorithm selection unsafely.
+
+Use the provider/library's approved verification behavior.
+
+Do not write custom cryptography.
+
+---
+
+# 10. JWKS HANDLING
+
+Inspect:
+
+- key retrieval
+- caching
+- rotation behavior
+- provider failure handling
+- timeout behavior
+
+Do not introduce an overly complex caching layer unless necessary.
+
+Do not contact production merely for this phase if existing mocks/tests are sufficient.
+
+---
+
+# 11. IDENTITY MAPPING
+
+Verify the backend maps external identity to application user using stable provider identity.
+
+Do NOT silently change identity matching to:
+
+`email = identity`
+
+unless product architecture explicitly requires it.
+
+Email alone should not implicitly merge accounts.
+
+---
+
+# 12. ACCOUNT PROVISIONING
+
+Inspect first-login/provisioning behavior.
+
+Verify:
+
+- user creation/linking is authorized
+- institution membership is not inferred incorrectly
+- invitation claims cannot be reused improperly
+- tenant membership is explicit
+- provider identity cannot attach to another person's application user
+
+Add targeted tests if gaps exist.
+
+---
+
+# 13. INVITATION SECURITY
+
+Audit invitation workflows.
+
+Verify, where applicable:
+
+- token is sufficiently unguessable
+- expiry is enforced
+- one-time use is enforced where intended
+- invitation is tenant-scoped
+- intended email/user restrictions are enforced if part of product semantics
+- accepted invitation cannot be replayed
+- revoked invitation cannot be used
+- role/membership cannot be escalated by modifying client input
+
+Do not redesign invitation product behavior.
+
+---
+
+# 14. LOCAL AUTH MODE
+
+The existing local authentication mode is development-only.
+
+Audit its environmental guardrails.
+
+Ensure it cannot accidentally become a production authentication path.
+
+Verify restrictions such as:
+
+- development build/environment
+- loopback/local expectations where applicable
+- test/local secrets
+- explicit auth mode
+
+If a production-like environment could enable it accidentally:
+
+harden the guard.
+
+---
+
+# 15. LOCAL DEMO PASSWORD BEHAVIOR
+
+If local/demo auth intentionally accepts simplified credentials:
+
+preserve that only within the explicit safe local-development boundary.
+
+Do NOT convert this into production password authentication.
+
+Tests must verify the environment boundary.
+
+---
+
+# 16. AUTH_MODE NAMING / SAFETY
+
+Inspect any potentially confusing modes such as:
+
+`AUTH_MODE=none`
+
+If the name does not match actual behavior:
+
+do not casually rename configuration and break deployments.
+
+Instead:
+
+- verify actual semantics
+- improve validation/documentation or safer internal handling
+- add tests preventing accidental public access
+
+Do not assume "none" means unprotected.
+
+---
+
+# 17. ACCESS TOKEN LIFETIME
+
+Inspect actual token/session semantics.
+
+Verify:
+
+- expiration is respected
+- expired tokens fail correctly
+- malformed tokens fail correctly
+- no unsafe infinite session assumption exists
+
+Do not invent token durations.
+
+---
+
+# 18. REFRESH / SESSION ARCHITECTURE
+
+If the backend manages refresh/session cookies:
+
+audit:
+
+- rotation
+- invalidation
+- logout
+- replay behavior
+- cookie security
+- expiry
+- multi-session behavior
+
+If hosted Supabase owns refresh behavior:
+
+do not duplicate it server-side unnecessarily.
+
+---
+
+# 19. COOKIE SECURITY
+
+For any server-issued auth/session cookie inspect:
+
+- `HttpOnly`
+- `Secure`
+- `SameSite`
+- path
+- domain
+- expiration
+
+Use environment-aware safe defaults.
+
+Do not break local development unnecessarily.
+
+---
+
+# 20. LOGOUT
+
+Verify logout behavior according to the actual auth architecture.
+
+Check:
+
+- local session invalidation
+- cookie clearing
+- server state if present
+- frontend expectations
+
+Do not pretend a stateless access token can be globally revoked if no revocation infrastructure exists.
+
+---
+
+# 21. CSRF
+
+Audit CSRF protection for cookie-authenticated state-changing operations.
+
+Verify:
+
+- CSRF applies where cookies authenticate mutation requests
+- read-only GET routes are not unnecessarily burdened
+- Bearer-token APIs are treated according to actual threat model
+- token/header validation cannot be trivially bypassed
+
+Preserve existing architecture where correct.
+
+---
+
+# 22. CSRF TESTS
+
+Add/strengthen tests for representative:
+
+- valid request
+- missing token/header
+- invalid token/header
+- safe method behavior
+- local cookie session mutation
+
+Do not create security theater.
+
+---
+
+# 23. CORS
+
+Audit the current CORS architecture.
+
+Verify:
+
+- no unrestricted wildcard with credentials
+- allowed origins are explicitly configured
+- malformed environment configuration fails safely
+- local development remains usable
+- production configuration does not silently fall back to dangerous origins
+
+Do not hardcode production domains.
+
+---
+
+# 24. CORS TESTS
+
+Test representative behavior where existing tooling allows:
+
+- allowed origin
+- disallowed origin
+- credentials behavior
+- preflight behavior
+
+Do not contact external production domains.
+
+---
+
+# 25. TENANT CONTEXT
+
+Deeply inspect how institution/tenant context is established.
+
+Determine whether context comes from:
+
+- route
+- membership
+- header
+- active institution
+- token claims
+- combination
+
+Verify the user cannot simply supply another tenant identifier and gain access.
+
+---
+
+# 26. MEMBERSHIP VALIDATION
+
+Institution-scoped API access should require the correct active membership unless a narrowly defined platform operation explicitly differs.
+
+Verify:
+
+- membership exists
+- membership belongs to authenticated user
+- membership belongs to requested institution
+- status is active/allowed
+- role/capabilities come from canonical backend data
+
+---
+
+# 27. DISABLED / INACTIVE MEMBERSHIPS
+
+Verify inactive/suspended/revoked memberships cannot continue accessing tenant APIs through stale client state.
+
+Add tests where needed.
+
+---
+
+# 28. TENANT SWITCHING
+
+If a user belongs to multiple institutions:
+
+audit tenant switching/context resolution.
+
+Ensure:
+
+- context does not leak across requests
+- cached authorization state is not incorrectly reused
+- role from Tenant A cannot authorize Tenant B
+
+---
+
+# 29. RBAC
+
+Inspect the canonical role and permission architecture.
+
+Verify roles resolve to capabilities consistently.
+
+Do not introduce a parallel RBAC engine.
+
+---
+
+# 30. PERMISSION CATALOG
+
+The project already has a shared permission/capability catalog.
+
+Audit:
+
+- duplicate strings
+- misspelled permissions
+- checks bypassing canonical constants
+- routes with hand-written inconsistent capability names
+
+Normalize to canonical definitions where safe.
+
+---
+
+# 31. PERMISSION ≠ RESOURCE AUTHORIZATION
+
+A user having:
+
+`grades.read`
+
+must not necessarily mean:
+
+read every grade in the institution.
+
+Deeply review the distinction between:
+
+### capability
+
+and:
+
+### resource scope
+
+This is one of the most important goals of Phase 2.
+
+---
+
+# 32. RESOURCE-LEVEL AUTHORIZATION
+
+Audit high-risk resources:
+
+- users
+- institution memberships
+- academic enrollments
+- offerings
+- teaching assignments
+- attendance
+- assignments
+- submissions
+- assessments
+- attempts
+- grades
+- files
+- reports
+- support cases
+- audit records
+
+Verify the backend checks both:
+
+1. the user has the appropriate capability,
+2. the specific requested resource is within their authorized scope.
+
+---
+
+# 33. STUDENT AUTHORIZATION
+
+Audit that Students generally cannot access:
+
+- other students' grades
+- other students' assessment attempts
+- other students' assignment submissions
+- other students' attendance
+- unrelated support cases
+- admin/member data
+- private files belonging to unauthorized resources
+
+Use actual product rules.
+
+---
+
+# 34. TEACHER AUTHORIZATION
+
+Audit that Teachers are limited to their authorized teaching context.
+
+Verify access is tied to actual:
+
+- offering
+- teaching assignment
+- course/context
+
+rather than simply:
+
+`role = teacher`.
+
+Do not assume every Teacher can access every student.
+
+---
+
+# 35. ADMIN AUTHORIZATION
+
+Tenant Admin may have broad institution-level capabilities, but those must still be scoped to their institution.
+
+Verify no cross-tenant authority exists.
+
+---
+
+# 36. PLATFORM ADMIN BOUNDARY
+
+This is CRITICAL.
+
+The intended rule remains:
+
+# PLATFORM ADMIN DOES NOT AUTOMATICALLY RECEIVE TENANT ACADEMIC ACCESS.
+
+Audit actual route/service behavior.
+
+Platform Admin may legitimately manage platform-level concepts such as:
+
+- institutions
+- platform users
+- platform operations
+
+But should not automatically gain access to:
+
+- student grades
+- assessment attempts
+- attendance
+- submissions
+- private learning data
+
+inside arbitrary institutions merely due to platform-admin status.
+
+If current code permits this implicitly:
+
+classify it HIGH or CRITICAL depending on exposure and fix it.
+
+---
+
+# 37. NO IMPLICIT IMPERSONATION
+
+If impersonation does not exist as a deliberate audited feature:
+
+do not implement it.
+
+Do not allow Platform Admin to become a tenant member implicitly.
+
+---
+
+# 38. CROSS-TENANT IDOR AUDIT
+
+Review routes accepting IDs.
+
+Examples:
+
+`/institutions/:institutionId/...`
+
+or:
+
+`/:resourceId`
+
+Ensure a user from Institution A cannot access Institution B resources by guessing/changing IDs.
+
+Use automated local tests rather than destructive probing.
+
+---
+
+# 39. CROSS-USER IDOR
+
+Review user-owned resources.
+
+Verify:
+
+- student A cannot request student B's record
+- support requester A cannot request B's ticket
+- submission owner checks exist
+- private file ownership is enforced
+
+---
+
+# 40. PARENT/CHILD RESOURCE CONSISTENCY
+
+Where routes contain multiple IDs, such as:
+
+institution + offering + assignment
+
+verify they actually belong together.
+
+Do not trust each ID independently.
+
+Prevent mismatched-parent attacks.
+
+---
+
+# 41. FILE AUTHORIZATION
+
+Phase 8 will deeply harden storage.
+
+But Phase 2 should verify the critical authorization principle:
+
+# OBJECT KEY OR FILE ID ALONE MUST NOT GRANT ACCESS.
+
+Ensure protected file routes resolve authorization through the owning domain/resource.
+
+Defer storage-provider hardening to Phase 8.
+
+---
+
+# 42. REPORT AUTHORIZATION
+
+Verify report filters do not broaden access.
+
+Examples:
+
+A teacher cannot change:
+
+`studentId`, `offeringId`, or tenant filters
+
+to access unrelated data unless authorized.
+
+Full report consolidation remains Phase 10.
+
+---
+
+# 43. SUPPORT PRIVACY
+
+Verify:
+
+- requester sees own allowed support data
+- staff sees allowed cases
+- internal notes are staff-only
+- attachment authorization follows support-case permissions
+
+Full support hardening remains Phase 9.
+
+---
+
+# 44. AUDIT LOG ACCESS
+
+Audit who can read Audit Log data.
+
+Audit metadata may contain sensitive operational information.
+
+Ensure unauthorized users cannot query it.
+
+---
+
+# 45. MASS ASSIGNMENT
+
+Inspect important create/update handlers.
+
+Look for patterns such as:
+
+`update(dataFromRequestBody)`
+
+where users might modify fields they should never control.
+
+Examples:
+
+- tenant ID
+- user ID
+- role
+- createdBy
+- status
+- grade owner
+- authorization metadata
+
+Use allow-listed validated DTOs.
+
+---
+
+# 46. SERVER-CONTROLLED FIELDS
+
+Ensure client requests cannot arbitrarily set server-owned fields.
+
+Potential examples:
+
+- `institutionId` derived from context where appropriate
+- `createdBy`
+- system audit metadata
+- internal flags
+- privilege-bearing fields
+
+Use actual domain semantics.
+
+---
+
+# 47. AUTHORIZATION ORDER
+
+Prefer security checks before revealing resource details where possible.
+
+Avoid patterns that leak whether another tenant's resource exists.
+
+Use appropriate:
+
+- 403
+- 404
+
+based on existing security/product conventions.
+
+Do not globally change semantics without reason.
+
+---
+
+# 48. ERROR PRIVACY
+
+Security failures must not reveal:
+
+- whether another tenant has a particular user
+- secret metadata
+- token validation internals
+- provider payloads
+- database details
+
+Preserve useful debugging in server logs without exposing it to clients.
+
+---
+
+# 49. LOG REDACTION
+
+Verify logs redact sensitive fields such as:
+
+- Authorization
+- cookies
+- access tokens
+- refresh tokens
+- passwords
+- provider secrets
+
+Extend redaction if genuine gaps are found.
+
+---
+
+# 50. AUTH ERROR LOGGING
+
+Do not log entire invalid tokens.
+
+Log enough context for operations without leaking credentials.
+
+---
+
+# 51. RATE LIMITING
+
+Audit current rate limits, especially for:
+
+- auth/local login endpoints
+- invitation acceptance
+- password/reset-related routes if backend-managed
+- support creation
+- file upload/initiation
+- exports
+- sensitive platform operations
+
+Do not apply arbitrary limits without considering legitimate workflows.
+
+---
+
+# 52. MULTI-INSTANCE RATE LIMITING
+
+The discovery audit identified that some rate-limit state is process-local.
+
+Do NOT introduce Redis automatically in Phase 2.
+
+Classify multi-instance coordination as:
+
+`PHASE 11 / PROVIDER OR INFRASTRUCTURE DEPENDENCY`
+
+unless a simple existing shared mechanism already exists.
+
+Phase 2 should ensure single-instance logic is correct and sensitive routes are appropriately covered.
+
+---
+
+# 53. RATE-LIMIT FAILURE MODE
+
+Ensure rate-limit infrastructure does not accidentally block all valid requests due to malformed config.
+
+Test representative behavior.
+
+---
+
+# 54. BRUTE FORCE
+
+Do not perform brute-force testing.
+
+Use unit/integration tests for rate-limit/auth behavior.
+
+---
+
+# 55. REQUEST BODY LIMITS
+
+Inspect security-sensitive routes for unreasonable payload sizes.
+
+File upload limits may be handled elsewhere.
+
+Do not change established product upload limits casually.
+
+Record deeper file work for Phase 8.
+
+---
+
+# 56. OPEN REDIRECTS
+
+Inspect auth/invitation/OAuth-style callback flows for redirect parameters.
+
+Ensure user-controlled redirect destinations cannot send users to arbitrary hostile domains if server-side redirect logic exists.
+
+---
+
+# 57. SSRF
+
+Inspect whether authenticated APIs cause the server to fetch arbitrary user-supplied URLs.
+
+If yes:
+
+audit allow-listing/protocol restrictions.
+
+Do not expand into unrelated external-link product behavior.
+
+---
+
+# 58. SQL INJECTION
+
+Drizzle parameterization should normally protect query values.
+
+Still inspect:
+
+- raw SQL
+- dynamic filters
+- dynamic ordering
+- interpolated identifiers
+
+Fix genuine unsafe query construction.
+
+Do not rewrite safe ORM queries.
+
+---
+
+# 59. CUSTOM CRYPTO
+
+Search for custom:
+
+- token signing
+- encryption
+- hashing
+- random token generation
+
+Prefer trusted libraries.
+
+Flag homemade cryptography.
+
+Do not redesign production encryption without explicit need.
+
+---
+
+# 60. LOCAL PASSWORD HASHING
+
+If local or application-managed production password hashing exists:
+
+audit algorithm and verification.
+
+If production auth is Supabase-managed:
+
+do not build another password store.
+
+---
+
+# 61. INVITATION TOKEN STORAGE
+
+If invitation tokens are stored:
+
+inspect whether sensitive reusable tokens are stored safely according to existing architecture.
+
+If improving this requires schema change:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`.
+
+---
+
+# 62. CSRF VS BEARER
+
+Do not apply CSRF mechanically to every API.
+
+Understand:
+
+- cookie-authenticated flows
+- bearer-authenticated flows
+
+Protect according to actual browser threat model.
+
+---
+
+# 63. FEATURE FLAGS VS AUTHORIZATION
+
+Audit server feature flags.
+
+Ensure:
+
+`feature enabled`
+
+does NOT mean:
+
+`user authorized`.
+
+A route must still perform its normal capability/resource checks.
+
+---
+
+# 64. CLIENT-SUPPLIED ROLE
+
+Search for routes trusting role/permission values from client input.
+
+Authorization must derive from canonical server state.
+
+Never trust:
+
+- frontend navigation role
+- request body role claim
+- arbitrary client capability arrays
+
+for access decisions.
+
+---
+
+# 65. FRONTEND HIDING IS NOT SECURITY
+
+Do not treat hidden frontend buttons as authorization.
+
+Every sensitive backend operation must independently enforce authorization.
+
+---
+
+# 66. CACHE SECURITY
+
+If backend caches authorization-sensitive results:
+
+ensure keys include appropriate:
+
+- tenant
+- user
+- relevant scope
+
+Do not expose cross-user/cross-tenant cached results.
+
+If no backend cache exists:
+
+do not create one.
+
+---
+
+# 67. REALTIME SECURITY
+
+If SSE/realtime subscriptions are authenticated:
+
+verify tenant/user boundaries.
+
+Realtime events must not leak another tenant's data.
+
+Full distributed realtime architecture is not Phase 2.
+
+---
+
+# 68. AUDIT SECURITY EVENTS
+
+Where current audit architecture supports it, ensure important security-sensitive actions are audited appropriately.
+
+Examples may include:
+
+- membership changes
+- role changes
+- invitation acceptance
+- privileged platform operations
+
+Do not generate excessive noisy audit events.
+
+Full Audit hardening remains Phase 9.
+
+---
+
+# 69. DO NOT ALTER BUSINESS LOGIC UNNECESSARILY
+
+A security check may restrict access.
+
+It should not change:
+
+- scoring
+- attendance calculations
+- academic lifecycle
+- report calculations
+
+unless security exposure is directly involved.
+
+---
+
+# 70. TEST STRATEGY
+
+Phase 2 must add meaningful security regression coverage where gaps are found.
+
+Prioritize tests over assumptions.
+
+---
+
+# 71. AUTH TESTS
+
+Ensure representative tests cover:
+
+- missing auth
+- malformed token
+- expired token
+- invalid signature
+- wrong issuer/audience where practical
+- valid token
+- unknown/unlinked identity
+- local-auth environment boundary
+
+Use local/test keys/providers.
+
+---
+
+# 72. MEMBERSHIP TESTS
+
+Test:
+
+- active membership accepted
+- missing membership denied
+- inactive/revoked membership denied
+- wrong tenant denied
+
+---
+
+# 73. RBAC TESTS
+
+Test representative:
+
+- permission allowed
+- permission denied
+- role alone does not bypass missing resource scope
+- canonical capability definitions
+
+---
+
+# 74. CROSS-TENANT TESTS
+
+Add/strengthen DB-backed integration tests for representative high-risk domains.
+
+At minimum verify several meaningful cases, not just one generic route.
+
+Potential examples:
+
+- user/member
+- academic offering
+- grade
+- attendance
+- support
+- file
+
+Use actual source-backed architecture.
+
+---
+
+# 75. STUDENT PRIVACY TESTS
+
+Test representative scenarios where Student A requests Student B's private academic data.
+
+Expected result:
+
+denied according to canonical API semantics.
+
+---
+
+# 76. TEACHER SCOPE TESTS
+
+Test that a Teacher assigned to Offering A cannot access protected Offering B academic resources merely because they are a teacher.
+
+---
+
+# 77. PLATFORM ADMIN TESTS
+
+Test explicitly:
+
+Platform Admin platform operations → allowed where appropriate.
+
+Platform Admin arbitrary tenant academic data without tenant authorization → denied.
+
+This boundary must have regression coverage.
+
+---
+
+# 78. PARENT RESOURCE TESTS
+
+Where nested IDs exist:
+
+test mismatched parent/child IDs.
+
+Example pattern:
+
+valid assignment ID + wrong offering ID
+
+must not leak/access the resource.
+
+---
+
+# 79. MASS ASSIGNMENT TESTS
+
+For any fixed mass-assignment issue:
+
+test that protected fields sent by client are rejected or ignored according to intended semantics.
+
+---
+
+# 80. CSRF TESTS
+
+Run/update representative CSRF regression tests if relevant.
+
+---
+
+# 81. CORS TESTS
+
+Use existing Fastify injection/unit tooling where practical.
+
+Do not require external browser/network infrastructure.
+
+---
+
+# 82. RATE LIMIT TESTS
+
+Use deterministic tests.
+
+Avoid sleeping for long windows where possible.
+
+Do not create flaky timing tests.
+
+---
+
+# 83. SECURITY TEST DATABASE
+
+Use the safe isolated PostgreSQL configuration established in Phase 0.5.
+
+Never use default remote `.env` target.
+
+---
+
+# 84. NO PRODUCTION PROVIDER CONTACT
+
+Do NOT contact:
+
+- real Supabase Auth
+- real Supabase Storage
+- real OAuth
+- real email/SMS
+- production DB
+
+Use mocks/local test infrastructure.
+
+---
+
+# 85. DATABASE CHANGES
+
+If a security issue cannot be fully fixed without database work:
+
+implement the strongest safe application-level protection possible if appropriate.
+
+Then record the remaining requirement under:
+
+`DATABASE PHASE DEPENDENCY`.
+
+Do not modify schema/migrations.
+
+---
+
+# 86. SECURITY FINDING SEVERITY
+
+Classify findings:
+
+### CRITICAL
+Direct auth bypass, cross-tenant data exposure, privilege escalation, secret exposure.
+
+### HIGH
+Major resource authorization weakness or dangerous production auth configuration.
+
+### MEDIUM
+Defense-in-depth weakness, missing important negative test, limited rate-limit issue.
+
+### LOW
+Hardening/clarity/maintenance.
+
+Do not inflate severity.
+
+---
+
+# 87. SECURITY FINDING IDS
+
+Use IDs:
+
+`SEC-001`
+`SEC-002`
+`SEC-003`
+
+For each:
+
+- severity
+- affected area
+- evidence
+- exploit scenario at a high safe level
+- fix
+- test added
+- database dependency
+- provider dependency
+
+Do not provide offensive exploitation instructions.
+
+---
+
+# 88. IMMEDIATE CRITICAL DEFECT POLICY
+
+If you discover a genuine Critical vulnerability in local source:
+
+fix it during Phase 2.
+
+Do not defer an application-level Critical auth bypass merely because later phases exist.
+
+Then add regression tests.
+
+---
+
+# 89. PHASE 1 COMPATIBILITY
+
+Do not undo Phase 1 contract improvements.
+
+If a security fix requires changing a contract:
+
+coordinate it safely with current frontend/tests.
+
+---
+
+# 90. OPENAPI
+
+Update OpenAPI authorization/security metadata when touched routes require corrections.
+
+Do not expose internal auth implementation details.
+
+---
+
+# 91. DOCUMENTATION
+
+Update existing developer/security comments/docs only where needed to prevent dangerous configuration mistakes.
+
+Do not create large redundant documentation.
+
+---
+
+# 92. AUTH_MODE SAFETY DOCUMENTATION
+
+If local/test auth modes are potentially confusing, ensure source-level configuration guidance clearly distinguishes:
+
+- local development
+- test
+- hosted/production
+
+without exposing secret values.
+
+---
+
+# 93. ENV VALIDATION
+
+Strengthen server config validation if a dangerous auth/CORS configuration could otherwise launch successfully.
+
+Do not redesign the entire environment system.
+
+---
+
+# 94. FAIL CLOSED
+
+Where security configuration is invalid:
+
+prefer failing startup over silently disabling protection.
+
+Do not break legitimate local development.
+
+---
+
+# 95. TEST AFTER EVERY SECURITY CLUSTER
+
+Run targeted tests while implementing:
+
+- auth
+- tenant context
+- RBAC
+- resource policies
+- CSRF/CORS
+
+Do not wait until the end to discover broad breakage.
+
+---
+
+# 96. FINAL FULL TEST RUN
+
+After the final Phase 2 code change:
+
+run the complete canonical repository test workflow using the safe local isolated test DB.
+
+Do not reuse Phase 1 results.
+
+---
+
+# 97. FINAL TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or current canonical equivalent.
+
+Must PASS.
+
+---
+
+# 98. FINAL LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+Must PASS.
+
+---
+
+# 99. FINAL BUILD
+
+Run the canonical build using the same safe development-target configuration established previously.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 100. DB CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current equivalent.
+
+Do not edit migration warnings during Phase 2.
+
+---
+
+# 101. EXPECTED MIGRATION WARNINGS
+
+Known warnings currently involve:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+Carry them forward unless new evidence changes their status.
+
+---
+
+# 102. NO GIT MUTATION
+
+Unless separately authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Source edits for Phase 2 may remain in the working tree.
+
+---
+
+# 103. NO DEPLOYMENT
+
+Do not modify:
+
+- Render
+- Cloudflare
+- hosted Supabase
+- DNS
+- production secrets
+- OAuth consoles
+
+in Phase 2.
+
+---
+
+# 104. DEFERRED ITEMS
+
+Maintain a clear ledger for findings outside Phase 2:
+
+### Phase 3
+Background jobs/retry scheduler.
+
+### Phase 4
+Production delivery providers.
+
+### Phase 5
+Calendar/Holidays.
+
+### Phase 6
+Academic core.
+
+### Phase 7
+Academic workflows.
+
+### Phase 8
+Deep file/storage security.
+
+### Phase 9
+Support/Audit/communications.
+
+### Phase 10
+Reports.
+
+### Phase 11
+Distributed rate limiting/operations/performance.
+
+### DATABASE PHASE
+RLS runtime role, schema/constraint/index work.
+
+### PRODUCT GAP
+Unsupported new product capabilities.
+
+---
+
+# 105. PHASE 2 SUCCESS CRITERIA
+
+Phase 2 may be marked COMPLETE only if:
+
+1. Hosted auth verification architecture is reviewed and safe.
+2. Local auth cannot accidentally become production auth.
+3. Tenant context is consistently validated.
+4. Membership checks are enforced.
+5. RBAC uses canonical capabilities.
+6. High-risk resource authorization is reviewed.
+7. Representative IDOR/cross-user tests exist and pass.
+8. Cross-tenant regression tests exist and pass.
+9. Student privacy is protected.
+10. Teacher scope is protected.
+11. Platform Admin boundary is explicitly tested and protected.
+12. CSRF remains correct for relevant flows.
+13. CORS configuration is safe.
+14. Sensitive route rate limiting is reviewed.
+15. Logs do not leak credentials.
+16. No Critical/High application-level security finding remains unresolved.
+17. No database schema/migration changes were made.
+18. Typecheck passes.
+19. Lint passes.
+20. Full test suite passes after final changes.
+21. Build passes.
+
+---
+
+# 106. REQUIRED FINAL RESPONSE — FIRST LINE
+
+First line must be exactly:
+
+`PHASE 2 — COMPLETE`
+
+or:
+
+`PHASE 2 — NOT COMPLETE`
+
+---
+
+# 107. REQUIRED FINAL RESPONSE — STARTING STATE
+
+Report:
+
+### Starting state
+- Phase 1 readiness consumed
+- branch
+- starting HEAD
+- working-tree state
+- safe local DB strategy
+
+---
+
+# 108. REQUIRED FINAL RESPONSE — SECURITY ARCHITECTURE
+
+Report actual final status for:
+
+### Authentication
+- hosted auth
+- local auth
+- token validation
+
+### Tenant context
+- membership
+- tenant resolution
+
+### Authorization
+- roles
+- capabilities
+- resource policies
+
+### Platform Admin
+- boundary status
+
+### Browser security
+- CSRF
+- CORS
+
+### Operational security
+- rate limits
+- logging redaction
+
+Use concise evidence.
+
+---
+
+# 109. REQUIRED FINAL RESPONSE — SECURITY FINDINGS
+
+List all meaningful Phase 2 findings:
+
+`SEC-XXX`
+
+Include:
+
+- severity
+- issue
+- affected domain
+- fix
+- test coverage
+- deferred dependency if any
+
+Also explicitly state:
+
+`Critical findings remaining: N`
+
+`High findings remaining: N`
+
+---
+
+# 110. REQUIRED FINAL RESPONSE — RESOURCE AUTHORIZATION
+
+Report review status for:
+
+- users/memberships
+- academic resources
+- attendance
+- assignments/submissions
+- assessments/attempts
+- grades
+- files
+- support
+- reports
+- audit
+
+Use:
+
+- VERIFIED
+- HARDENED
+- DEFERRED TO LATER PHASE
+
+with explanation.
+
+---
+
+# 111. REQUIRED FINAL RESPONSE — TESTS
+
+Report fresh:
+
+### Typecheck
+command + PASS/FAIL
+
+### Lint
+command + PASS/FAIL
+
+### Security/targeted tests
+files/tests + result
+
+### Full test suite
+files/tests + result
+
+### Build
+command/config + PASS/FAIL
+
+### db:check
+PASS/FAIL + known warnings
+
+Never reuse old test counts without running them after final changes.
+
+---
+
+# 112. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Confirm:
+
+- DB tests used loopback-local isolated test DB
+- remote DB contacted? YES/NO
+- production data touched? YES/NO
+- schema changed? YES/NO
+- migrations edited? YES/NO
+
+---
+
+# 113. REQUIRED FINAL RESPONSE — DATABASE PHASE HANDOFF
+
+List security items that remain for the later Database phase.
+
+At minimum consider whether these remain open:
+
+- production connection role
+- RLS enforcement under production role
+- request-to-DB context
+- BYPASSRLS/table ownership
+- migration-order warnings
+
+Do not solve them here.
+
+---
+
+# 114. REQUIRED FINAL RESPONSE — DEFERRED SECURITY/INFRA ITEMS
+
+List items intentionally deferred to:
+
+- Phase 8
+- Phase 11
+- Database Phase
+- Provider/Production verification
+
+Do not classify them as Phase 2 failures if application-level security is already sound.
+
+---
+
+# 115. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree state
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 116. PHASE 3 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 3 — BACKGROUND JOBS & RELIABLE NOTIFICATION PROCESSING`
+
+or:
+
+`NOT READY FOR PHASE 3`
+
+If NOT READY:
+
+list only exact Phase 2 blockers.
+
+DO NOT begin Phase 3 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 2 now.
+
+Read the Phase 1 result first.
+
+Inspect the actual authentication and authorization architecture before editing.
+
+Preserve the existing Supabase/Fastify/RBAC design where it is sound.
+
+Strengthen application-level tenant and resource authorization.
+
+Protect the Platform Admin boundary.
+
+Add meaningful negative security regression tests.
+
+Use only the safe local isolated PostgreSQL test environment.
+
+Do not modify database schema, migrations, or production RLS.
+
+Do not contact production providers.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+After the final source change, rerun the complete quality pipeline.
+
+Return the required Phase 2 report and stop at the Phase 3 readiness decision.
+
+DO NOT BEGIN PHASE 3.

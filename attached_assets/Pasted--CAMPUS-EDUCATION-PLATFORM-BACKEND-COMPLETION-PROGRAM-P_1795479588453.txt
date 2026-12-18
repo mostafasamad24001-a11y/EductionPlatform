@@ -1,0 +1,1517 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 4 OF 11
+# NOTIFICATION DELIVERY PROVIDERS
+
+You are now authorized to begin:
+
+# PHASE 4 — NOTIFICATION DELIVERY PROVIDERS
+
+Phase 3 should already have completed:
+
+- reliable background worker execution,
+- retry processing,
+- leasing/claiming,
+- reminder scheduler runtime where applicable,
+- graceful shutdown,
+- bounded retry behavior.
+
+Phase 4 now focuses on:
+
+# THE DELIVERY PROVIDER LAYER
+
+The objective is to turn the existing delivery abstraction into a production-capable, provider-neutral architecture WITHOUT requiring real production credentials for local verification.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before changing anything:
+
+Read the ACTUAL Phase 3 result.
+
+Proceed only if it ended with:
+
+`READY FOR PHASE 4 — NOTIFICATION DELIVERY PROVIDERS`
+
+If Phase 3 has unresolved blockers:
+
+STOP.
+
+Do not bypass them.
+
+---
+
+# 2. PRIMARY OBJECTIVE
+
+Phase 4 must inspect and complete the architecture for approved external notification delivery channels.
+
+Focus on:
+
+1. provider interfaces
+2. provider adapters
+3. provider selection
+4. configuration
+5. provider error mapping
+6. delivery status
+7. retry compatibility
+8. timeouts
+9. idempotency/deduplication interaction
+10. logging/redaction
+11. test providers
+12. production readiness boundaries
+
+Do NOT build unsupported communication products.
+
+---
+
+# 3. PRODUCT SCOPE
+
+The Backend Discovery Audit found that:
+
+- in-app notifications exist,
+- external delivery provider implementations were not proven production-ready,
+- email/SMS-like providers appeared to be development/test oriented,
+- real push notification infrastructure was not established.
+
+Therefore:
+
+Do NOT assume every channel must be built.
+
+First determine which channels are actually source-backed and approved by the current product.
+
+---
+
+# 4. CHANNEL CLASSIFICATION
+
+Inspect the current repository and classify each channel as:
+
+### SOURCE-BACKED + SHOULD BE PRODUCTION-CAPABLE
+
+### TEST/DEVELOPMENT ONLY
+
+### PARTIAL
+
+### NOT IMPLEMENTED / PRODUCT GAP
+
+Potential channels may include:
+
+- in-app
+- email
+- SMS
+- mobile push
+
+Use actual repository evidence.
+
+Do not invent channels.
+
+---
+
+# 5. IN-APP NOTIFICATIONS
+
+In-app notification delivery is NOT an external provider.
+
+Preserve it as the canonical internal notification record/read-state system.
+
+Do not route ordinary in-app notifications through an unnecessary external provider adapter.
+
+---
+
+# 6. PUSH NOTIFICATIONS
+
+Do NOT implement mobile push merely because the mobile app exists.
+
+If there is no source-backed:
+
+- device token registration
+- device ownership
+- APNs/FCM provider
+- push payload model
+
+classify push as:
+
+`PRODUCT/PROVIDER GAP`
+
+and defer it.
+
+Do not create a half-complete push architecture.
+
+---
+
+# 7. SMS
+
+Likewise:
+
+If SMS is not an approved source-backed channel:
+
+do not add Twilio or another provider simply because a stub exists.
+
+Report it accurately.
+
+---
+
+# 8. EMAIL
+
+If email is the primary approved external channel:
+
+make it the focus of this phase.
+
+Inspect current email abstractions and actual uses.
+
+Potential uses may include:
+
+- notifications
+- invitation-related communication
+- password/auth provider communication
+- support notifications
+
+Do not duplicate mail that Supabase Auth itself owns.
+
+---
+
+# 9. SUPABASE AUTH EMAIL BOUNDARY
+
+If Supabase owns:
+
+- password reset
+- email verification
+- auth emails
+
+do not rebuild these flows in the Campus API unless the existing architecture explicitly requires it.
+
+Separate:
+
+### authentication email
+
+from:
+
+### application notification email
+
+---
+
+# 10. START WITH CURRENT PROVIDER INVENTORY
+
+Inspect actual provider-related code.
+
+Identify:
+
+- interfaces
+- adapters
+- fake providers
+- console providers
+- local/test providers
+- environment selection
+- delivery result type
+- error type
+- retry integration
+- tests
+
+Do not modify architecture until this map is understood.
+
+---
+
+# 11. PROVIDER-NEUTRAL DOMAIN
+
+The notification domain must not depend directly on one vendor SDK throughout the codebase.
+
+Provider-specific code should remain behind a narrow adapter boundary.
+
+The domain should express concepts such as:
+
+- send
+- success
+- temporary failure
+- permanent failure
+- provider message ID where applicable
+
+not vendor-specific APIs.
+
+---
+
+# 12. DO NOT OVER-ABSTRACT
+
+Do not create a massive generic messaging framework.
+
+The abstraction should support the actual approved channels.
+
+Keep it minimal.
+
+---
+
+# 13. PROVIDER SELECTION
+
+Inspect how the active provider is selected.
+
+Prefer explicit configuration such as a canonical provider key.
+
+Examples conceptually:
+
+`EMAIL_PROVIDER`
+
+Use repository conventions.
+
+Do not hardcode provider choice in domain services.
+
+---
+
+# 14. FAIL CLOSED ON INVALID PROVIDER
+
+If configuration requests an unsupported provider:
+
+do not silently fall back to fake/console mode in production-like environments.
+
+Fail startup or configuration validation safely.
+
+Local/test environments may intentionally select fake providers.
+
+---
+
+# 15. NO FAKE PRODUCTION DELIVERY
+
+Critical rule:
+
+A provider that only:
+
+- logs to console
+- stores messages in memory
+- returns fake success
+
+must never be presented as production delivery.
+
+Name/configure it clearly as:
+
+- fake
+- test
+- local
+- console
+
+according to current conventions.
+
+---
+
+# 16. PRODUCTION ENVIRONMENT SAFETY
+
+Ensure production-like configuration cannot accidentally select a fake provider without an explicit deliberate setting.
+
+If current config allows that silently:
+
+harden it.
+
+---
+
+# 17. CREDENTIAL HANDLING
+
+Provider credentials must come from server-side environment/configuration.
+
+Never:
+
+- hardcode credentials
+- expose them to web client
+- log them
+- return them through health endpoints
+- include them in error responses
+
+---
+
+# 18. CONFIG VALIDATION
+
+Validate required provider configuration.
+
+Potential categories:
+
+- API key
+- sender/from identity
+- endpoint/region if needed
+- timeout
+- provider mode
+
+Only validate fields actually required by the chosen provider.
+
+---
+
+# 19. SECRET VALUES
+
+Final reports may include:
+
+- environment variable names
+
+but NEVER values.
+
+---
+
+# 20. PROVIDER SDK
+
+Before adding any new dependency:
+
+check whether an SDK/client already exists.
+
+Prefer an existing dependency or simple safe HTTP client if current architecture supports it.
+
+Do not add a large SDK unnecessarily.
+
+---
+
+# 21. DEPENDENCY ADDITIONS
+
+If a production provider requires a new package:
+
+add only the minimal necessary supported package.
+
+Do not upgrade unrelated dependencies.
+
+Document:
+
+- package added
+- purpose
+- version
+
+---
+
+# 22. PROVIDER HTTP TIMEOUTS
+
+External provider calls must not hang indefinitely.
+
+Ensure explicit or library-level reasonable timeout behavior exists.
+
+Do not hardcode an extremely long timeout.
+
+---
+
+# 23. ABORT / CANCELLATION
+
+If current HTTP/provider client supports abort signals:
+
+use them appropriately.
+
+Do not over-engineer cancellation if SDK does not support it cleanly.
+
+---
+
+# 24. DELIVERY RESULT CONTRACT
+
+Establish a clean provider result contract.
+
+Conceptually include:
+
+### success
+- accepted/sent
+- optional provider message ID
+
+### retryable failure
+- temporary outage
+- provider throttling
+- timeout
+
+### terminal failure
+- invalid destination
+- rejected request
+- invalid provider configuration where appropriate
+
+Use actual architecture.
+
+---
+
+# 25. DO NOT LEAK PROVIDER ERROR BODIES
+
+Provider error responses may contain sensitive or implementation-specific data.
+
+Map them into safe internal error categories.
+
+Detailed raw provider responses may be logged only if safely redacted and appropriate.
+
+---
+
+# 26. RETRY INTEGRATION
+
+Phase 3 already established retry processing.
+
+Phase 4 must ensure provider errors integrate correctly with that system.
+
+Examples conceptually:
+
+temporary provider failure
+→ retry
+
+invalid permanent destination
+→ terminal failure
+
+Do not make every provider error retryable.
+
+---
+
+# 27. RATE-LIMIT RESPONSE
+
+If the provider signals throttling:
+
+preserve retry-safe behavior.
+
+If a `Retry-After` mechanism exists and current architecture supports it safely:
+
+use it.
+
+Do not build complex scheduling unrelated to existing retry model.
+
+---
+
+# 28. PROVIDER MESSAGE ID
+
+If provider returns an external message ID:
+
+store/use it only if the existing data model already supports such metadata.
+
+Do NOT add a DB column in Phase 4.
+
+If persistence is important but schema lacks support:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+---
+
+# 29. IDEMPOTENCY
+
+Inspect whether the selected provider supports idempotency keys.
+
+If the existing delivery attempt has a stable unique identifier and the provider supports safe idempotency:
+
+use it if it can be done without schema changes.
+
+Do not claim exact-once delivery.
+
+---
+
+# 30. DUPLICATE DELIVERY
+
+Phase 3 retry semantics may produce at-least-once behavior.
+
+Phase 4 should minimize duplicate external delivery where possible.
+
+Do not promise impossible exactly-once semantics.
+
+---
+
+# 31. EMAIL ADDRESS VALIDATION
+
+Use canonical application/domain validation.
+
+Do not implement arbitrary complex regex beyond necessary standards.
+
+Provider rejection must still be handled safely.
+
+---
+
+# 32. EMAIL CONTENT
+
+Inspect how application emails are constructed.
+
+Determine whether current architecture uses:
+
+- plain text
+- HTML
+- templates
+- inline strings
+
+Do not redesign all communication templates in this phase unless necessary.
+
+---
+
+# 33. TEMPLATE SAFETY
+
+If HTML emails exist:
+
+ensure dynamic content is safely escaped according to the template system.
+
+Do not allow untrusted user HTML to become email HTML unintentionally.
+
+---
+
+# 34. EMAIL HEADER INJECTION
+
+Ensure user-controlled input cannot inject:
+
+- headers
+- recipients
+- sender
+- subject line breaks
+
+where raw email headers are constructed.
+
+Prefer provider SDK/API structured fields.
+
+---
+
+# 35. FROM ADDRESS
+
+The sender identity must come from configuration.
+
+Do not let ordinary users control the From address.
+
+---
+
+# 36. REPLY-TO
+
+If Reply-To is supported:
+
+validate and restrict it according to actual product needs.
+
+Do not add it unnecessarily.
+
+---
+
+# 37. RECIPIENT PRIVACY
+
+When sending to multiple users:
+
+avoid exposing recipient email addresses to one another unintentionally.
+
+Prefer individual provider requests or BCC-safe architecture where appropriate.
+
+Use existing notification-recipient model.
+
+---
+
+# 38. BATCH SEND
+
+Do not introduce bulk provider batching unless the repository/provider architecture requires it.
+
+Correctness and recipient privacy are more important than premature optimization.
+
+---
+
+# 39. TENANT BRANDING
+
+If emails already support institution branding:
+
+preserve it.
+
+If not:
+
+do not introduce a full email branding engine now.
+
+Potential future enhancement can be recorded.
+
+---
+
+# 40. LOCAL DEVELOPMENT PROVIDER
+
+Maintain a safe local provider.
+
+It should allow developers/tests to inspect delivery behavior without real external communications.
+
+Possible behavior:
+
+- capture messages in memory
+- write safe structured log
+- fake deterministic result
+
+Do not expose private content unnecessarily.
+
+---
+
+# 41. TEST PROVIDER
+
+Tests should use deterministic fake providers.
+
+The fake should allow simulation of:
+
+- success
+- retryable failure
+- permanent failure
+- timeout if useful
+
+without network access.
+
+---
+
+# 42. TEST PROVIDER STATE
+
+Avoid global mutable test provider state that leaks between tests.
+
+Reset/isolate per test where practical.
+
+---
+
+# 43. PROVIDER FACTORY
+
+If current architecture uses a factory/registry:
+
+harden and reuse it.
+
+Do not create a second provider-selection mechanism.
+
+---
+
+# 44. CHANNEL ROUTING
+
+If notifications can choose channels:
+
+inspect routing rules.
+
+Channel selection should be server/domain controlled.
+
+Do not allow a client to arbitrarily request privileged external delivery channels unless product semantics explicitly permit it.
+
+---
+
+# 45. USER PREFERENCES
+
+If notification preferences exist:
+
+respect them.
+
+If they do not exist:
+
+do not invent a preference system.
+
+Record as product gap only if relevant.
+
+---
+
+# 46. REQUIRED DELIVERY VS OPTIONAL DELIVERY
+
+Do not invent semantics.
+
+If external email is best-effort:
+
+keep it best-effort.
+
+If a workflow truly requires successful delivery before completion:
+
+verify current product contract.
+
+Do not block academic operations because email delivery failed unless explicitly intended.
+
+---
+
+# 47. AUDITABILITY
+
+Where current audit architecture supports it, provider delivery changes/status may be logged appropriately.
+
+Do not put full message content into audit metadata.
+
+---
+
+# 48. LOGGING
+
+Log useful operational fields such as:
+
+- channel
+- provider
+- delivery attempt ID
+- tenant
+- success/failure class
+- provider message ID if safe
+
+Do not log:
+
+- credentials
+- full tokens
+- complete private message body by default
+
+---
+
+# 49. PII
+
+Email addresses and phone numbers are personal data.
+
+Do not scatter them through logs.
+
+Mask/redact where practical.
+
+---
+
+# 50. METRICS
+
+Do not add a full metrics system here.
+
+Phase 11 handles broader observability.
+
+Structured delivery logs are sufficient unless current metrics infrastructure already exists.
+
+---
+
+# 51. HEALTH
+
+Do not call external providers on every health check.
+
+Health endpoints should not cause real email/SMS delivery.
+
+Provider configuration readiness may be reported safely without secret values if the current architecture supports it.
+
+---
+
+# 52. PROVIDER STARTUP CHECKS
+
+Do not require a live provider network call merely to boot the API unless absolutely necessary.
+
+Configuration validation should generally be local.
+
+---
+
+# 53. NETWORK FAILURE
+
+Provider adapters should handle:
+
+- DNS/network errors
+- timeout
+- connection reset
+
+and map them to retryable failure where appropriate.
+
+---
+
+# 54. PROVIDER 4XX
+
+Do not treat every 4xx equally.
+
+Map according to provider semantics.
+
+Examples:
+
+- invalid recipient may be terminal
+- rate limit may be retryable
+- invalid API key is configuration failure
+
+Use actual provider behavior/documentation available in installed SDK/source.
+
+Do not guess silently.
+
+---
+
+# 55. PROVIDER 5XX
+
+Usually retryable, subject to provider semantics.
+
+Ensure retry integration does not create tight loops.
+
+---
+
+# 56. INVALID CREDENTIALS
+
+If credentials are invalid:
+
+do not retry indefinitely.
+
+Classify as configuration/terminal provider failure.
+
+---
+
+# 57. PROVIDER DISABLED
+
+If no production provider is configured in development:
+
+the system should make that state explicit.
+
+Do not pretend successful external delivery occurred.
+
+---
+
+# 58. PROVIDER NOT CONFIGURED
+
+Choose behavior based on environment:
+
+### local/test
+fake provider may be acceptable.
+
+### production-like
+missing required provider config should fail clearly or explicitly disable the channel.
+
+Do not silently discard messages.
+
+---
+
+# 59. DEAD-LETTER BEHAVIOR
+
+Phase 3 may already have terminal failure state.
+
+Use it.
+
+Do not create a second dead-letter system unless needed.
+
+---
+
+# 60. DELIVERY HISTORY
+
+Preserve existing delivery-attempt/history model.
+
+Do not duplicate history storage.
+
+---
+
+# 61. MANUAL RETRY
+
+If manual retry API exists:
+
+ensure it respects:
+
+- authorization
+- terminal/retry state
+- duplicate safety
+
+If none exists:
+
+do not add one unless required by current product.
+
+---
+
+# 62. ADMIN PROVIDER TEST BUTTON
+
+Do NOT add "Send test email" endpoint just because it is convenient unless there is already an approved admin UX/workflow.
+
+Avoid creating new privileged operational endpoints unnecessarily.
+
+---
+
+# 63. CONFIGURATION ENDPOINTS
+
+Do not expose provider secrets through institution settings.
+
+Provider credentials are server/infrastructure configuration unless the current product explicitly supports tenant-owned credentials.
+
+---
+
+# 64. MULTI-TENANT PROVIDER MODEL
+
+Determine whether providers are:
+
+### platform-wide
+
+or
+
+### tenant-specific
+
+Use actual repository architecture.
+
+Do not invent tenant-specific provider credentials if they do not already exist.
+
+---
+
+# 65. TENANT-SPECIFIC SENDER
+
+If institutions can configure sender identity using existing settings:
+
+validate that this is source-backed and safe.
+
+Do not allow arbitrary spoofing.
+
+---
+
+# 66. HTML/TEXT FALLBACK
+
+If email is supported:
+
+prefer supporting a sensible plain-text alternative if current template architecture allows.
+
+Do not make this a blocker if the established provider/template system is HTML-only and safe.
+
+---
+
+# 67. UNICODE / RTL
+
+Ensure Arabic notification/email content remains valid Unicode.
+
+Do not corrupt RTL text.
+
+No frontend visual redesign is required.
+
+---
+
+# 68. SUBJECT LENGTH / PAYLOAD LIMITS
+
+Use reasonable limits where provider/domain requires them.
+
+Do not arbitrarily truncate critical information without explicit behavior.
+
+---
+
+# 69. LARGE CONTENT
+
+Do not send huge academic content or files directly in email bodies.
+
+Use secure application links if existing product semantics support that.
+
+Do not expose signed/private URLs permanently.
+
+---
+
+# 70. FILE ATTACHMENTS
+
+Do NOT implement email attachments automatically.
+
+If no source-backed requirement exists:
+
+defer.
+
+Attachment delivery significantly changes security and provider behavior.
+
+---
+
+# 71. SECURE LINKS
+
+If emails include links:
+
+use configured application base URL.
+
+Do not hardcode localhost or production domain.
+
+Validate redirect/deep-link behavior against current product contracts.
+
+---
+
+# 72. SIGNED LINKS
+
+Do not create custom signed-link security unless already part of the system.
+
+Auth/password reset links owned by Supabase should stay with Supabase.
+
+---
+
+# 73. PHISHING-SENSITIVE CONTENT
+
+Avoid including secrets or raw credentials in application emails.
+
+Do not email passwords.
+
+---
+
+# 74. PROVIDER ABSTRACTION TESTS
+
+Add tests confirming domain services depend on provider interface, not concrete vendor.
+
+Do not over-test TypeScript wiring.
+
+---
+
+# 75. CONFIG TESTS
+
+Test representative provider configuration cases:
+
+- valid local/test provider
+- unsupported provider
+- production mode missing required provider config
+- malformed numeric timeout if added
+
+Use deterministic config injection.
+
+---
+
+# 76. SUCCESS TEST
+
+Provider adapter:
+
+valid request
+→ successful provider response
+→ success result
+→ delivery attempt becomes successful through Phase 3 pipeline.
+
+---
+
+# 77. RETRYABLE FAILURE TEST
+
+Simulate a provider temporary failure.
+
+Verify:
+
+provider result
+→ retryable classification
+→ Phase 3 retry system schedules retry.
+
+---
+
+# 78. TERMINAL FAILURE TEST
+
+Simulate invalid destination/permanent provider rejection.
+
+Verify:
+
+→ terminal failure
+→ no endless retry.
+
+---
+
+# 79. TIMEOUT TEST
+
+Simulate provider timeout without real waiting if possible.
+
+Verify retryable failure classification.
+
+---
+
+# 80. CONFIG FAILURE TEST
+
+Invalid credentials/config simulation should not produce an endless retry storm.
+
+---
+
+# 81. DUPLICATE TEST
+
+Where idempotency/delivery-attempt identity applies:
+
+verify retry does not create duplicate canonical notification records.
+
+---
+
+# 82. RECIPIENT PRIVACY TEST
+
+If sending multi-recipient notifications:
+
+verify one recipient does not receive another user's email address or private data.
+
+---
+
+# 83. NO REAL NETWORK IN TESTS
+
+Phase 4 tests must NOT contact real provider networks.
+
+Use:
+
+- mock HTTP
+- fake SDK
+- local adapter
+
+according to current architecture.
+
+---
+
+# 84. OPTIONAL MANUAL PROVIDER VERIFICATION
+
+Do NOT send a real provider message unless the user separately authorizes real provider configuration/testing.
+
+Phase 4 can close based on adapter/test correctness.
+
+---
+
+# 85. PROVIDER PRODUCTION VERIFICATION
+
+If real credentials are unavailable:
+
+classify:
+
+`PROVIDER DEPENDENCY — PRODUCTION DELIVERY NOT LIVE-VERIFIED`
+
+This does not automatically block Phase 4 if code architecture is complete.
+
+---
+
+# 86. DATABASE SCHEMA
+
+Do NOT create schema changes to store additional provider metadata.
+
+If needed:
+
+record for Database Phase.
+
+---
+
+# 87. KNOWN DATABASE HANDOFF
+
+Continue carrying forward:
+
+- migration ordering warnings
+- production RLS role verification
+- production DB connection-role verification
+
+Do not touch them.
+
+---
+
+# 88. PHASE 5 BOUNDARY
+
+Do not begin:
+
+- Calendar APIs
+- Holidays
+- scheduling UI/backend completion
+
+in Phase 4.
+
+Those belong to Phase 5.
+
+---
+
+# 89. PHASE 9 BOUNDARY
+
+Full notification-domain business hardening, announcements/support/audit consolidation remains Phase 9.
+
+Phase 4 focuses specifically on external delivery provider architecture.
+
+---
+
+# 90. PHASE 11 BOUNDARY
+
+Defer:
+
+- provider metrics dashboards
+- distributed tracing
+- centralized secrets manager implementation
+- sophisticated monitoring
+
+to Phase 11/production infrastructure.
+
+---
+
+# 91. TARGETED TESTS
+
+During implementation run targeted tests for:
+
+- provider selection
+- adapter success/failure
+- retry mapping
+- config validation
+- notification worker integration
+
+---
+
+# 92. FULL TEST RUN
+
+After the final Phase 4 change:
+
+run the complete canonical repository test suite against the safe local isolated PostgreSQL test DB.
+
+Do not reuse prior results.
+
+---
+
+# 93. TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or current canonical equivalent.
+
+Must PASS.
+
+---
+
+# 94. LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+Must PASS.
+
+---
+
+# 95. BUILD
+
+Run canonical supported local/development build.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 96. DB CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current equivalent.
+
+Known migration warnings may remain.
+
+---
+
+# 97. NO PRODUCTION PROVIDER CONTACT
+
+Unless explicitly authorized separately:
+
+- no real email
+- no SMS
+- no push
+- no OAuth provider changes
+- no Supabase production change
+
+---
+
+# 98. GIT SAFETY
+
+Unless explicitly authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Source edits may remain in the working tree.
+
+---
+
+# 99. PHASE 4 SUCCESS CRITERIA
+
+Phase 4 may be marked COMPLETE only if:
+
+1. Existing provider architecture was fully inspected.
+2. Supported channels are clearly classified.
+3. Fake/local providers cannot masquerade as production providers.
+4. Production-capable provider abstraction exists for approved channels.
+5. Provider configuration is validated.
+6. Credentials stay server-side and secret.
+7. Provider calls have safe timeout behavior.
+8. Failures map into retryable vs terminal categories correctly.
+9. Phase 3 retry processing integrates correctly.
+10. No endless retry occurs for permanent/configuration failures.
+11. Recipient privacy is preserved.
+12. Logs do not expose credentials/private content unnecessarily.
+13. Tests use no real provider network.
+14. No unsupported push/SMS product was invented.
+15. No DB schema/migration change occurred.
+16. Typecheck passes.
+17. Lint passes.
+18. Full tests pass.
+19. Build passes.
+20. No Critical/High Phase 4 defect remains.
+
+---
+
+# 100. REQUIRED FINAL RESPONSE — FIRST LINE
+
+First line exactly:
+
+`PHASE 4 — COMPLETE`
+
+or:
+
+`PHASE 4 — NOT COMPLETE`
+
+---
+
+# 101. REQUIRED FINAL RESPONSE — STARTING STATE
+
+Report:
+
+### Starting state
+- Phase 3 readiness consumed
+- branch
+- starting HEAD
+- working-tree state
+- local test DB strategy
+
+---
+
+# 102. REQUIRED FINAL RESPONSE — CHANNEL MATRIX
+
+Provide:
+
+| Channel | Previous State | Final State | Production-Capable Code | Live Provider Verified |
+|---|---|---|---|---|
+
+Use actual channels found.
+
+Do not invent push/SMS support.
+
+---
+
+# 103. REQUIRED FINAL RESPONSE — PROVIDER ARCHITECTURE
+
+Report:
+
+- provider interface
+- adapters
+- provider selection
+- configuration
+- timeout
+- success result
+- retryable failure
+- permanent failure
+- local/test provider
+
+---
+
+# 104. REQUIRED FINAL RESPONSE — IMPLEMENTED CHANGES
+
+For each meaningful change:
+
+- module/file
+- previous issue
+- implementation
+- compatibility impact
+
+---
+
+# 105. REQUIRED FINAL RESPONSE — SECURITY & PRIVACY
+
+Report:
+
+- secret handling
+- log redaction
+- recipient privacy
+- HTML/template safety if relevant
+- header injection protection if relevant
+
+---
+
+# 106. REQUIRED FINAL RESPONSE — RETRY INTEGRATION
+
+Report how provider outcomes map into Phase 3:
+
+- success
+- retryable
+- terminal
+
+State clearly whether exact-once delivery is claimed.
+
+Expected:
+
+Do NOT claim exactly-once unless truly proven.
+
+---
+
+# 107. REQUIRED FINAL RESPONSE — TESTS
+
+Report fresh:
+
+### Provider targeted tests
+- files/tests
+- PASS/FAIL
+
+### Typecheck
+- PASS/FAIL
+
+### Lint
+- PASS/FAIL
+
+### Full repository tests
+- files
+- tests
+- passed
+- failed
+- skipped
+
+### Build
+- PASS/FAIL
+
+### db:check
+- PASS/FAIL + known warnings
+
+---
+
+# 108. REQUIRED FINAL RESPONSE — PROVIDER DEPENDENCIES
+
+Create:
+
+### Provider Dependencies
+
+List what remains for real production activation.
+
+Examples if applicable:
+
+- provider account
+- server API key
+- verified sender/domain
+- production environment variables
+
+Do not expose values.
+
+---
+
+# 109. REQUIRED FINAL RESPONSE — PRODUCT GAPS
+
+Explicitly list channels/features intentionally NOT built.
+
+Examples:
+
+- push
+- SMS
+- tenant-owned provider credentials
+
+only if actually unsupported.
+
+---
+
+# 110. REQUIRED FINAL RESPONSE — DATABASE PHASE HANDOFF
+
+List any provider-related persistence requirement that would need database work later.
+
+Do not implement it.
+
+---
+
+# 111. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Confirm:
+
+- loopback-local test DB used
+- remote DB contacted? YES/NO
+- production data touched? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+
+---
+
+# 112. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree state
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 113. PHASE 5 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 5 — CALENDAR, HOLIDAYS & SCHEDULING COMPLETION`
+
+or:
+
+`NOT READY FOR PHASE 5`
+
+If NOT READY:
+
+list only exact Phase 4 blockers.
+
+DO NOT begin Phase 5 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 4 now.
+
+Read the ACTUAL Phase 3 result first.
+
+Inspect the current notification delivery provider architecture before changing code.
+
+Complete only source-backed delivery channels.
+
+Keep local/test providers explicit and safe.
+
+Do not invent push/SMS capabilities.
+
+Do not require live production credentials to validate code.
+
+Integrate provider outcomes correctly with the Phase 3 retry system.
+
+Use the safe local isolated PostgreSQL test environment.
+
+Do not modify database schema or migrations.
+
+Do not contact production providers.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Run the complete fresh quality pipeline after the final source change.
+
+Return the required Phase 4 report and stop at the Phase 5 readiness decision.
+
+DO NOT BEGIN PHASE 5.

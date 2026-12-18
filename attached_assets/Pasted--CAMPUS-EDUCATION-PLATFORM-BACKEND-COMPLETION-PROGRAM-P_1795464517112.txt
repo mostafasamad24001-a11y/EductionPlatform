@@ -1,0 +1,1155 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 0.5
+# LOCAL POSTGRESQL TEST ENVIRONMENT + FULL INTEGRATION BASELINE
+
+Phase 0 has completed.
+
+Its final decision was:
+
+`NOT READY FOR PHASE 1`
+
+The exact blocker was:
+
+A safe isolated PostgreSQL environment was not available, so the database-dependent backend integration tests could not be executed.
+
+Phase 0 otherwise established a strong baseline:
+
+- Typecheck: PASS
+- Lint: PASS
+- Optimized build: PASS
+- 97 safe API test files passed
+- 2,010 safe API tests passed
+- 5 database unit-test files passed
+- 88 database unit tests passed
+- Total safe tests passed: 2,098
+- No source changes were made
+- No database changes were made
+- No Git mutation was performed
+
+The only Phase 1 blocker is therefore:
+
+# WE NEED A SAFE LOCAL POSTGRESQL DEVELOPMENT + TEST ENVIRONMENT AND A FULL INTEGRATION TEST BASELINE.
+
+This phase is specifically authorized to establish that LOCAL TEST INFRASTRUCTURE.
+
+It is NOT the future Database Completion phase.
+
+---
+
+# 1. PRIMARY OBJECTIVE
+
+Establish a safe local PostgreSQL environment that allows the repository's existing database-dependent integration tests to run without any risk to:
+
+- production,
+- hosted Supabase,
+- shared development databases,
+- user data,
+- remote infrastructure.
+
+Then execute the previously blocked integration tests and establish the complete backend baseline.
+
+If successful, this phase should end with:
+
+`READY FOR PHASE 1 — BACKEND FOUNDATION & API CONTRACT CLEANUP`
+
+---
+
+# 2. CRITICAL SCOPE DISTINCTION
+
+This phase MAY:
+
+- inspect documented local PostgreSQL setup,
+- use an already installed local PostgreSQL server,
+- use a repository-supported local container setup if one exists,
+- create LOCAL disposable databases,
+- run EXISTING migrations against those LOCAL disposable databases,
+- seed only EXISTING test/system-role data required by the test harness,
+- run the existing integration test suites,
+- delete/recreate disposable LOCAL TEST DATABASES if the repository's canonical test tooling requires it.
+
+This phase MUST NOT:
+
+- redesign the schema,
+- author new migrations,
+- edit existing migrations,
+- change RLS policies,
+- change production schema,
+- connect to production PostgreSQL,
+- connect to hosted production Supabase,
+- migrate remote data,
+- alter product database architecture.
+
+This is test-environment setup, not Database development.
+
+---
+
+# 3. CURRENT PHASE 0 FINDINGS TO PRESERVE
+
+Phase 0 reported:
+
+- Current branch: `main`
+- Current HEAD at that time: `53379f7`
+- Working tree was clean
+- Current Node runtime: `24.22.3`
+- `.nvmrc`: `24.16.0`
+- Current pnpm runtime: `10.26.1`
+- `package.json`: `pnpm@9.15.4`
+
+Do NOT assume those values are still unchanged.
+
+Reinspect the current repository state first.
+
+The Node/pnpm version differences were not blocking.
+
+Do not change tool versions during this phase unless absolutely necessary for the repository's documented setup.
+
+---
+
+# 4. CURRENT TEST BLOCKER
+
+The previous environment check found:
+
+- current `DATABASE_URL` was not a loopback-local PostgreSQL target,
+- `TEST_DATABASE_URL` was missing,
+- `DB_TEST_CONFIRMATION` was missing.
+
+The project expects integration tests to use:
+
+- a LOCAL isolated test database,
+- distinct from the development database,
+- and explicit confirmation such as:
+
+`DB_TEST_CONFIRMATION=development`
+
+according to the current repository's safety contract.
+
+Verify the actual current code/configuration again.
+
+Do not rely only on this summary.
+
+---
+
+# 5. SAFETY PRINCIPLE
+
+Before executing ANY database-mutating command:
+
+prove that the target hostname is local.
+
+Acceptable local targets may include:
+
+- `localhost`
+- `127.0.0.1`
+- `::1`
+- repository-supported local container hostname that cannot resolve to production infrastructure
+
+Use the repository's existing safety logic whenever possible.
+
+If there is any ambiguity:
+
+STOP.
+
+Never guess.
+
+---
+
+# 6. NEVER USE THE EXISTING REMOTE DATABASE_URL FOR TESTS
+
+Do NOT point integration tests at the currently configured remote/non-loopback `DATABASE_URL`.
+
+Do NOT temporarily overwrite it with a production or shared URL.
+
+Do NOT clone production data.
+
+Do NOT use hosted Supabase as the test database.
+
+---
+
+# 7. INSPECT EXISTING LOCAL DATABASE DOCUMENTATION
+
+Before installing or creating anything, inspect the repository for:
+
+- README instructions,
+- development docs,
+- Docker Compose files,
+- PostgreSQL scripts,
+- test setup scripts,
+- database package scripts,
+- CI database setup,
+- `.env.example`,
+- test environment helpers.
+
+Determine the repository's intended local PostgreSQL workflow.
+
+Prefer existing repository-supported infrastructure.
+
+---
+
+# 8. CHECK WHAT IS ALREADY AVAILABLE
+
+Determine whether the environment already has:
+
+- PostgreSQL client
+- PostgreSQL server
+- Docker
+- Docker Compose / `docker compose`
+- repository-supported container services
+
+Use read-only version/status checks first.
+
+Do not install system software unless absolutely necessary.
+
+---
+
+# 9. PREFERRED SETUP ORDER
+
+Use this priority:
+
+### OPTION A — EXISTING LOCAL POSTGRESQL
+
+If a healthy local PostgreSQL server is already installed and usable:
+
+prefer it.
+
+### OPTION B — REPOSITORY-SUPPORTED CONTAINER
+
+If the repository already includes a safe PostgreSQL Docker/Compose setup:
+
+use it.
+
+### OPTION C — MINIMAL LOCAL CONTAINER
+
+Only if no repository setup exists and Docker is available, a minimal isolated PostgreSQL container may be used for this test environment.
+
+Do not introduce new repository files merely to run the container.
+
+### OPTION D — BLOCKED
+
+If no safe local PostgreSQL environment can be established without installing/changing system infrastructure:
+
+stop and report exactly what the user must install/configure.
+
+Do not improvise with a remote database.
+
+---
+
+# 10. DO NOT MODIFY TRACKED CONFIGURATION
+
+Prefer temporary process-level environment variables.
+
+Do NOT modify tracked:
+
+- `.env`
+- package scripts
+- CI files
+- Docker files
+- source configuration
+
+simply to execute the tests.
+
+If the repository expects a local ignored environment file and one already exists:
+
+use it only if safe.
+
+Do not print secret values.
+
+---
+
+# 11. LOCAL DATABASE NAMES
+
+Create clearly disposable LOCAL databases.
+
+Use descriptive names such as:
+
+- `campus_local_dev`
+- `campus_local_test`
+
+or use the exact naming convention already prescribed by the repository.
+
+The important rule is:
+
+# DEVELOPMENT DATABASE AND TEST DATABASE MUST NOT BE THE SAME DATABASE.
+
+---
+
+# 12. DATABASE USER
+
+Use a local-only PostgreSQL user appropriate for development/testing.
+
+Do not reuse production credentials.
+
+Do not expose the password in the final response.
+
+---
+
+# 13. DATABASE URL SAFETY VERIFICATION
+
+Before continuing, report internally:
+
+### Development DB
+- local? YES/NO
+- database name
+- hostname
+- port
+
+### Test DB
+- local? YES/NO
+- database name
+- hostname
+- port
+
+Do NOT print passwords.
+
+Both must be:
+
+`LOCAL = YES`
+
+before destructive test preparation is allowed.
+
+---
+
+# 14. TEST DATABASE MUST BE DISPOSABLE
+
+The test harness may:
+
+- create schema,
+- run migrations,
+- seed roles,
+- truncate,
+- reset,
+- recreate data.
+
+Therefore the target must contain NO user data.
+
+Confirm this before execution.
+
+---
+
+# 15. MIGRATION SAFETY
+
+Phase 0 found migration-order warnings related to:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+Do NOT edit these migrations.
+
+Do NOT suppress the warnings.
+
+Before applying migrations locally:
+
+inspect how the repository orders migrations and whether applying them to a brand-new empty local test DB is expected to be safe.
+
+If the existing canonical migration tooling successfully creates a fresh database:
+
+continue.
+
+If migrations fail because of an actual migration-chain defect:
+
+record it as a baseline blocker.
+
+Do not repair the chain in Phase 0.5 unless separately authorized.
+
+---
+
+# 16. EXISTING CANONICAL DATABASE SETUP
+
+Use the project's existing commands wherever possible.
+
+Potential scripts discovered in Phase 0 included:
+
+- `pnpm run db:check`
+- test preparation invoked by the full test workflow
+- database integration-test scripts
+
+Inspect actual scripts first.
+
+Do not invent migration commands if the package provides canonical ones.
+
+---
+
+# 17. SET UP DEVELOPMENT DB ONLY IF REQUIRED
+
+The primary purpose is integration testing.
+
+If the test harness only requires `TEST_DATABASE_URL`, do not unnecessarily initialize a separate development database.
+
+However, if repository safety/startup checks require both:
+
+configure two separate local databases.
+
+---
+
+# 18. TEST ENVIRONMENT VARIABLES
+
+Set the required test variables at process/environment level.
+
+Based on Phase 0, expected examples include:
+
+- `TEST_DATABASE_URL`
+- `DB_TEST_CONFIRMATION=development`
+
+Use actual current repository requirements.
+
+Do not invent extra variables.
+
+---
+
+# 19. AUTH MODE
+
+If integration tests require API auth mode configuration:
+
+use the repository's supported local/test mode.
+
+Do not weaken protected routes by setting an unsafe production-like bypass.
+
+If local auth uses:
+
+`AUTH_MODE=local`
+
+and requires a local test secret:
+
+use test-only configuration.
+
+Do not print secret values.
+
+---
+
+# 20. FIRST DATABASE SAFETY CHECK
+
+Before running any test preparation:
+
+run the repository's built-in safety validation if one exists.
+
+It should confirm the database target is safe.
+
+If it refuses the target:
+
+do not bypass the protection.
+
+Fix the local test environment configuration instead.
+
+---
+
+# 21. DATABASE MIGRATION CHECK
+
+Run:
+
+the canonical migration integrity/check command.
+
+Phase 0 used:
+
+`pnpm run db:check`
+
+Re-run the actual current command.
+
+Record:
+
+- PASS/FAIL
+- warnings
+
+Do NOT treat previously known timestamp/order warnings as automatically new failures.
+
+---
+
+# 22. PREPARE THE TEST DATABASE
+
+Once local isolation has been proven:
+
+use the repository's canonical test-preparation workflow.
+
+It may:
+
+- create/reset test schema,
+- apply migrations,
+- seed system roles/permissions.
+
+Do not manually seed arbitrary product data unless the canonical test harness requires it.
+
+---
+
+# 23. RUN DATABASE PACKAGE INTEGRATION TESTS
+
+Run:
+
+the canonical database integration test command.
+
+Phase 0 identified:
+
+`pnpm --filter @education-template/database run db:test`
+
+Verify the current script.
+
+Record actual:
+
+- test files
+- tests
+- passed
+- failed
+- skipped
+- duration if readily available
+
+---
+
+# 24. RUN PREVIOUSLY EXCLUDED API DATABASE TESTS
+
+Phase 0 excluded 81 DB-dependent API test files.
+
+Now run those previously blocked suites against the isolated test database.
+
+Prefer the canonical full API test command when safe.
+
+Record:
+
+- files
+- tests
+- passed
+- failed
+- skipped
+
+---
+
+# 25. RUN THE FULL API TEST SUITE
+
+After the DB-dependent subset can execute successfully, run the complete canonical API test suite:
+
+`pnpm --filter @education-template/api run test`
+
+or the actual current equivalent.
+
+Do not exclude DB tests this time.
+
+Record complete results.
+
+---
+
+# 26. RUN FULL PROJECT TEST SUITE
+
+If test preparation is now proven safe against the local disposable test database:
+
+run the canonical root test:
+
+`pnpm run test`
+
+or current equivalent.
+
+This is important because Phase 0 could not execute it.
+
+Record actual:
+
+- test files
+- tests
+- pass/fail/skipped.
+
+---
+
+# 27. TEST DATABASE STATE AFTER TESTS
+
+Determine how the test runner leaves the local test database.
+
+If the canonical workflow cleans it automatically:
+
+record that.
+
+If it leaves disposable test data:
+
+that is acceptable locally.
+
+Do not manually perform destructive cleanup unless necessary.
+
+Do not touch any remote database.
+
+---
+
+# 28. DATABASE FAILURES ARE BASELINE EVIDENCE
+
+If integration tests fail:
+
+DO NOT FIX CODE YET.
+
+Phase 0.5 is still baseline establishment.
+
+Capture:
+
+- failing file
+- failing test
+- concise error
+- likely category
+
+Classify:
+
+### BACKEND CODE DEFECT
+
+### MIGRATION/SCHEMA DEFECT
+
+### TEST ENVIRONMENT DEFECT
+
+### TEST ASSUMPTION DEFECT
+
+### UNKNOWN
+
+Do not modify source.
+
+---
+
+# 29. MIGRATION FAILURES
+
+If a fresh local empty test database cannot be migrated using the canonical current migration chain:
+
+this is a significant baseline issue.
+
+Report:
+
+`MIGRATION BASELINE BLOCKER`
+
+Do not repair migration history during Phase 0.5.
+
+This would need a dedicated recovery decision.
+
+---
+
+# 30. RLS TESTS
+
+If existing integration tests exercise RLS/database isolation:
+
+run them as part of the canonical suite.
+
+Do NOT create new RLS tests in Phase 0.5.
+
+Report current evidence only.
+
+A future Database phase will perform deeper RLS verification.
+
+---
+
+# 31. TENANT ISOLATION TESTS
+
+Pay special attention to existing DB-backed tests for:
+
+- cross-tenant access,
+- membership scope,
+- resource ownership,
+- Platform Admin boundaries.
+
+Report actual pass/fail.
+
+Do not redesign authorization.
+
+---
+
+# 32. ACADEMIC INTEGRATION TESTS
+
+Record current results for DB-dependent tests covering:
+
+- academic years
+- terms
+- programs
+- levels
+- cohorts
+- subjects
+- offerings
+- enrollments
+- teaching assignments
+- rollover.
+
+---
+
+# 33. WORKFLOW INTEGRATION TESTS
+
+Record DB-backed results for:
+
+- attendance
+- assignments
+- submissions
+- assessments
+- attempts
+- grading
+- results.
+
+---
+
+# 34. FILE / STORAGE INTEGRATION TESTS
+
+Run only tests that use:
+
+- local test provider,
+- mock provider,
+- isolated test storage.
+
+Do not contact production Supabase Storage.
+
+If a suite requires remote provider credentials:
+
+classify:
+
+`PROVIDER-DEPENDENT — NOT VERIFIED`
+
+---
+
+# 35. NOTIFICATION / SUPPORT / REPORT INTEGRATION
+
+Run current DB-backed tests for:
+
+- notifications
+- retries
+- announcements
+- support cases
+- support privacy
+- reports
+- CSV
+- audit
+
+where safe.
+
+---
+
+# 36. NO REAL EMAIL/SMS/PUSH
+
+Ensure integration tests do not send actual:
+
+- email
+- SMS
+- push.
+
+They must use existing test/mock adapters.
+
+If not safe:
+
+do not run that provider-specific test.
+
+---
+
+# 37. API STARTUP WITH LOCAL DB
+
+Once the local development/test DB setup is proven safe, if possible start the API with LOCAL configuration.
+
+Do not use hosted production auth/provider settings.
+
+Verify:
+
+- API boots
+- DB connection succeeds
+- migrations expected by runtime are satisfied
+- no immediate fatal errors.
+
+---
+
+# 38. HEALTH
+
+Request:
+
+`GET /api/v1/health`
+
+and if safe with the local DB:
+
+`GET /api/v1/health/ready`
+
+Record actual HTTP/status result.
+
+The readiness endpoint may now be allowed because the target is local.
+
+---
+
+# 39. DO NOT TOUCH PRODUCTION
+
+At no point may this phase:
+
+- read production data,
+- write production data,
+- run migrations remotely,
+- reset remote DB,
+- probe production RLS,
+- contact production providers.
+
+This rule overrides convenience.
+
+---
+
+# 40. RE-RUN BASELINE QUALITY CHECKS
+
+After the safe local environment is established—but without changing source—re-run:
+
+### Typecheck
+
+`pnpm run typecheck`
+
+### Lint
+
+`pnpm run lint`
+
+### Build
+
+Using the same safe local/development build environment proven in Phase 0.
+
+This confirms local DB environment setup did not alter repository behavior.
+
+---
+
+# 41. BUILD VARIABLES
+
+Phase 0 succeeded with development-target frontend build variables equivalent to:
+
+- `VITE_AUTH_MODE=local`
+- `VITE_BUILD_TARGET=development`
+- `VITE_API_BASE_URL=/api/v1`
+
+Use current CI/repository definitions rather than blindly copying these values.
+
+Do not contact hosted auth.
+
+---
+
+# 42. TOOLCHAIN VERSION DIFFERENCE
+
+Phase 0 found:
+
+Runtime Node ≠ `.nvmrc`
+
+Runtime pnpm ≠ `packageManager`
+
+Do not make this a blocker unless tests/build behave differently.
+
+Record it as an environment reproducibility note.
+
+Do not upgrade/downgrade during this phase without necessity.
+
+---
+
+# 43. SOURCE MODIFICATION PROHIBITED
+
+Do NOT edit application source even if tests fail.
+
+This phase determines baseline truth.
+
+Source fixes begin only after readiness is established or a dedicated baseline-recovery phase is authorized.
+
+---
+
+# 44. TRACKED FILES MUST REMAIN UNCHANGED
+
+At the end, compare Git status to the initial state.
+
+Local databases, Docker volumes, ignored logs or build output are acceptable if they are outside tracked source.
+
+Do not commit them.
+
+---
+
+# 45. GIT SAFETY
+
+Do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Read-only Git commands only.
+
+---
+
+# 46. PHASE 1 READINESS RULE
+
+Mark:
+
+`READY FOR PHASE 1`
+
+only if:
+
+1. a safe isolated local test DB was established,
+2. canonical migrations/test preparation can run against it,
+3. DB integration suites were actually executed,
+4. no Critical/High pre-existing backend baseline defect remains that would invalidate Phase 1 comparisons,
+5. typecheck passes,
+6. lint passes,
+7. build passes.
+
+Individual Medium/Low test gaps may be carried forward if clearly understood and not foundational.
+
+---
+
+# 47. IF TESTS FAIL
+
+Not every failed integration test automatically blocks Phase 1.
+
+Classify failures by severity.
+
+If failures represent known isolated domain issues that later phases are designed to fix:
+
+Phase 1 may still be possible.
+
+But if failures show foundational problems in:
+
+- migrations,
+- shared API contracts,
+- auth foundation,
+- tenant isolation,
+- test database reproducibility,
+
+return:
+
+`NOT READY FOR PHASE 1`
+
+with exact blockers.
+
+---
+
+# 48. REQUIRED FINAL RESPONSE — FIRST LINE
+
+First line exactly:
+
+`PHASE 0.5 — COMPLETE`
+
+or:
+
+`PHASE 0.5 — NOT COMPLETE`
+
+---
+
+# 49. REQUIRED FINAL RESPONSE — LOCAL DB SETUP
+
+Report:
+
+### Local PostgreSQL environment
+
+- method used:
+  - existing PostgreSQL
+  - repository container
+  - temporary Docker container
+- PostgreSQL version
+- development DB local? YES/NO
+- test DB local? YES/NO
+- DB host
+- DB names
+
+Do NOT print passwords.
+
+---
+
+# 50. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Report:
+
+- production/remote database contacted? YES/NO
+- remote migration executed? YES/NO
+- production data read/written? YES/NO
+
+Expected answers:
+
+NO / NO / NO
+
+---
+
+# 51. REQUIRED FINAL RESPONSE — MIGRATIONS
+
+Report:
+
+### Migration baseline
+- canonical command
+- PASS/FAIL
+- migrations applied successfully to fresh local test DB? YES/NO
+- existing migration warnings
+- baseline blockers
+
+Do not hide the previously observed ordering warnings.
+
+---
+
+# 52. REQUIRED FINAL RESPONSE — DATABASE TESTS
+
+Report actual:
+
+### Database integration tests
+
+- command
+- files
+- tests
+- passed
+- failed
+- skipped
+
+---
+
+# 53. REQUIRED FINAL RESPONSE — API TESTS
+
+Report:
+
+### API integration/full tests
+
+- commands
+- files
+- tests
+- passed
+- failed
+- skipped
+
+Clearly distinguish:
+
+- full API run
+- full root/project run
+
+if both occur.
+
+---
+
+# 54. REQUIRED FINAL RESPONSE — DOMAIN COVERAGE
+
+Provide concise DB-backed verification status for:
+
+- Auth/RBAC
+- tenant isolation
+- academic structure
+- rollover
+- attendance
+- assignments/submissions
+- assessments/attempts
+- grades
+- content/files
+- notifications
+- support
+- reports
+- audit
+
+Use actual test evidence.
+
+---
+
+# 55. REQUIRED FINAL RESPONSE — API STARTUP
+
+Report:
+
+- local API startup PASS/FAIL/not attempted
+- `/health`
+- `/health/ready`
+
+---
+
+# 56. REQUIRED FINAL RESPONSE — QUALITY GATES
+
+Report fresh:
+
+### Typecheck
+PASS/FAIL
+
+### Lint
+PASS/FAIL
+
+### Build
+PASS/FAIL
+
+### db:check
+PASS/FAIL + warnings
+
+---
+
+# 57. REQUIRED FINAL RESPONSE — BASELINE FAILURES
+
+If any integration tests fail:
+
+provide IDs:
+
+`BASE-INT-001`
+`BASE-INT-002`
+
+For each:
+
+- severity
+- domain
+- failing test
+- concise evidence
+- likely category
+- blocks Phase 1? YES/NO
+
+---
+
+# 58. REQUIRED FINAL RESPONSE — DATABASE PHASE HANDOFF
+
+Carry forward:
+
+- migration-order warnings,
+- RLS runtime verification,
+- connection-role verification,
+- schema/index/constraint issues discovered.
+
+Do not solve them.
+
+---
+
+# 59. REQUIRED FINAL RESPONSE — ENVIRONMENT NOTES
+
+Report:
+
+- Node version mismatch
+- pnpm version mismatch
+- local PostgreSQL requirements
+- any provider checks still unavailable
+
+These do not automatically block Phase 1.
+
+---
+
+# 60. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree state
+- tracked files changed? YES/NO
+- untracked/ignored local artifacts if relevant
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 61. FINAL DECISION
+
+End with exactly one:
+
+`READY FOR PHASE 1 — BACKEND FOUNDATION & API CONTRACT CLEANUP`
+
+or:
+
+`NOT READY FOR PHASE 1`
+
+If NOT READY:
+
+list only the specific blockers.
+
+Do NOT begin Phase 1.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 0.5 now.
+
+First inspect the repository's intended local PostgreSQL/testing setup.
+
+Establish a LOCAL and ISOLATED PostgreSQL test environment using the safest repository-supported method available.
+
+Never use the remote DATABASE_URL.
+
+Run canonical migrations only against the disposable local database.
+
+Execute the previously blocked database/API integration tests.
+
+Then rerun the complete backend quality baseline.
+
+Do not modify source code.
+
+Do not modify existing migration files.
+
+Do not contact production providers.
+
+Do not perform Git mutation.
+
+Return the complete evidence-based result and stop at the Phase 1 readiness decision.

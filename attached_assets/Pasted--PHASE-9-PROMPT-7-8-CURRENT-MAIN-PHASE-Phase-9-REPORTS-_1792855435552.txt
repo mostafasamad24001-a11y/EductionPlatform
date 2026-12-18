@@ -1,0 +1,6647 @@
+نكمل الآن:
+
+PHASE 9 — PROMPT 7/~8
+
+CURRENT MAIN PHASE:
+Phase 9 — REPORTS V2 + EXPORTS
+
+COMPLETED:
+Prompt 1/~8 — Reports V2 Foundation
+Prompt 2/~8 — Attendance Reports V2
+Prompt 3/~8 — Grades / Gradebook Reports V2
+Prompt 4/~8 — Assignments + Assessments + Academic Progress Reports V2
+Prompt 5/~8 — Export Foundation
+Prompt 6/~8 — Export Operations V2
+
+CURRENT:
+Prompt 7/~8 — Phase-9 Adversarial Hardening
+
+بعد نجاح هذا البرومبت يبقى:
+
+Prompt 8/~8 فقط
+
+وهو:
+
+FINAL 100% INTEGRATED PHASE-9 CLOSURE
++
+SOURCE RECONCILIATION
++
+FULL REPEATABILITY
++
+ZERO BLOCKERS
++
+FORMAL PHASE CLOSURE
+
+
+IMPORTANT:
+
+هذا البرومبت ليس Feature Prompt.
+
+لا نريد إضافة features جديدة.
+
+وظيفته:
+
+ATTACK
+BREAK
+VERIFY
+HARDEN
+FIX
+
+كل شيء قمنا ببنائه في Phase 9.
+
+
+Continue from the ACTUAL CURRENT REPOSITORY after Prompt 6.
+
+Do NOT rebuild Phase 9.
+
+Do NOT assume:
+
+- exact Report families
+- exact Export formats
+- async Export requirement
+- ExportJob existence
+- exact routes
+- migrations
+- permissions
+- report keys
+- file names
+- libraries
+- test counts
+
+from previous prompt templates.
+
+Inspect actual implementation first.
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+
+إذا Prompt 6 قرر أن:
+
+ASYNC EXPORTS = NOT SOURCE-BACKED
+
+فجميع الاختبارات الخاصة بـ:
+
+ExportJob
+leases
+worker
+history
+retention
+expiry
+background retry
+
+تصبح:
+
+N/A
+
+ولا يجوز لك بناءها فقط لكي تنجح checklist.
+
+
+إذا Prompt 6 أثبت أن Async required وتم تنفيذها:
+
+هاجمها بشكل كامل.
+
+
+القاعدة الأساسية:
+
+DO NOT TRUST GREEN HAPPY-PATH TESTS.
+
+You must actively try to violate:
+
+TENANT ISOLATION
+STUDENT PRIVACY
+TEACHER RESOURCE SCOPE
+GRADE RELEASE PRIVACY
+ASSESSMENT RELEASE PRIVACY
+ANSWER-KEY PRIVACY
+REPORT SEMANTIC PARITY
+EXPORT SEMANTIC PARITY
+RLS
+CACHE ISOLATION
+FILE PRIVACY
+JOB OWNERSHIP
+RESOURCE LIMITS
+CONCURRENCY SAFETY
+
+
+أي Bug حقيقي تجده:
+FIX IT.
+
+لكن لا توسع product scope.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 9 — REPORTS V2 + EXPORTS
+
+PROMPT 7 OF APPROXIMATELY 8
+
+PHASE-9 ADVERSARIAL HARDENING
++
+MASTER-ARCHITECTURE FINAL REPORTS/EXPORTS SECURITY RECONCILIATION
++
+REPORTS V2 CROSS-DOMAIN ATTACK MATRIX
++
+EXPORT CROSS-DOMAIN ATTACK MATRIX
++
+AUTHENTICATION ATTACKS
++
+AUTHORIZATION BYPASS
++
+RBAC BYPASS
++
+RESOURCE POLICY BYPASS
++
+FEATURE-FLAG BYPASS
++
+CROSS-TENANT IDOR
++
+SAME-TENANT PEER IDOR
++
+TEACHER RESOURCE ESCALATION
++
+TENANT-ADMIN CROSS-TENANT ESCALATION
++
+PLATFORM-ADMIN ACADEMIC-ACCESS ESCALATION
++
+FORGED TENANT CONTEXT
++
+FORGED USER / STUDENT / TEACHER IDS
++
+FORGED PERSONA
++
+FORGED ROLE
++
+FORGED PERMISSION
++
+FORGED REPORT KEY
++
+FORGED FORMAT
++
+FORGED SERVER-OWNED FIELDS
++
+MASS ASSIGNMENT
++
+ACADEMIC-YEAR MISMATCH
++
+PROGRAM / LEVEL / COHORT / OFFERING HIERARCHY MISMATCH
++
+HISTORICAL YEAR ATTACKS
++
+ARCHIVED RESOURCE ATTACKS
++
+REPORT FILTER TAMPERING
++
+UNKNOWN FILTERS
++
+GENERIC FILTER DSL ATTACKS
++
+DATE-RANGE ABUSE
++
+TIMEZONE BOUNDARY ATTACKS
++
+SORT INJECTION
++
+PAGINATION ABUSE
++
+CURSOR REPLAY / CROSS-SCOPE CURSOR ATTACKS
++
+REPORT DTO OVERFETCH
++
+AGGREGATE PRIVACY LEAKS
++
+STUDENT-PEER AGGREGATE LEAKS
++
+ATTENDANCE SEMANTIC DRIFT
++
+MISSING-RECORD ATTACKS
++
+FUTURE-SESSION ATTACKS
++
+CANCELLED-SESSION ATTACKS
++
+HOLIDAY / NON-INSTRUCTION ATTACKS
++
+ATTENDANCE RISK DRIFT
++
+CURRENT-RISK VS ALERT-HISTORY CONFUSION
++
+GRADE SEMANTIC DRIFT
++
+ZERO VS MISSING
++
+PENDING VS ZERO
++
+EXCLUDED / EXEMPT DRIFT
++
+CURRENT VS FINALIZED GRADE
++
+FINALIZED VS RELEASED
++
+UNRELEASED GRADE LEAKS
++
+HIDDEN GRADE ITEM LEAKS
++
+ASSIGNMENT LIFECYCLE DRIFT
++
+LATE / DUE BOUNDARY ATTACKS
++
+NOT-SUBMITTED VS ZERO
++
+ASSESSMENT ATTEMPT-STATE DRIFT
++
+ATTEMPT-SELECTION DRIFT
++
+SCORING DRIFT
++
+UNRELEASED ASSESSMENT RESULT LEAKS
++
+ANSWER-KEY LEAKS
++
+CORRECT-ANSWER LEAKS
++
+HISTORICAL QUESTION-VERSION DRIFT
++
+ACADEMIC-PROGRESS FORMULA DRIFT
++
+WEB REPORT / EXPORT PARITY
++
+CSV FORMULA INJECTION
++
+XLSX FORMULA INJECTION
++
+PDF SCRIPT / HTML / SSRF
++
+EXPORT COLUMN ESCALATION
++
+EXPORT FORMAT ESCALATION
++
+FILENAME / CONTENT-DISPOSITION INJECTION
++
+TEMP-FILE PATH TRAVERSAL
++
+SYMLINK ATTACKS
++
+PRIVATE FILE URL LEAKS
++
+STORAGE-KEY LEAKS
++
+EXPORT IDOR
++
+EXPORT HISTORY IDOR WHERE SOURCE-BACKED
++
+EXPIRED-FILE DOWNLOAD
++
+CANCELLED/FAILED-FILE DOWNLOAD
++
+STALE-PERMISSION DOWNLOAD
++
+STALE-MEMBERSHIP DOWNLOAD
++
+ASYNC DUPLICATE-JOB ATTACKS WHERE SOURCE-BACKED
++
+DUPLICATE CLAIM
++
+LEASE STEAL
++
+STALE WORKER COMMIT
++
+RETRY RACES
++
+CANCEL / COMPLETE RACES
++
+EXPIRY / DOWNLOAD RACES
++
+CRASH WINDOWS
++
+ORPHAN FILES
++
+RLS ATTACKS
++
+POOLED TENANT-CONTEXT LEAKS
++
+TRANSACTION ROLLBACK CONTEXT LEAKS
++
+TANSTACK CACHE PRIVACY
++
+TENANT SWITCH
++
+PERSONA SWITCH
++
+USER SWITCH
++
+LOGOUT
++
+STALE NETWORK RESPONSE
++
+SERVICE-WORKER CACHE PRIVACY
++
+HTTP CACHE PRIVACY
++
+LOCALSTORAGE / SESSIONSTORAGE PRIVACY
++
+LOG PRIVACY
++
+ERROR-RESPONSE PRIVACY
++
+RATE-LIMIT BYPASS
++
+QUERY COST DOS
++
+CPU DOS
++
+MEMORY DOS
++
+DISK DOS
++
+LARGE-STRING ABUSE
++
+LARGE-ARRAY ABUSE
++
+EXPORT ABUSE
++
+FAILURE INJECTION
++
+CONCURRENCY
++
+PROCESS RESTART
++
+FRESH INSTALL
++
+LEGACY UPGRADE
++
+FULL REGRESSION
++
+ZERO KNOWN SECURITY BLOCKERS
++
+NO NEW PRODUCT SCOPE
++
+NO CLOUD
++
+NO COMMIT / PUSH
+
+
+Continue from the repository after successful completion of:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+
+PHASE 9:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+Prompt 5 — COMPLETE
+Prompt 6 — COMPLETE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 9 — Reports V2 + Exports
+
+CURRENT PROMPT:
+7 of approximately 8
+
+PHASE 9 COMPLETED BEFORE THIS PROMPT:
+6 / ~8
+
+PHASE 9 REMAINING AFTER SUCCESS:
+1 / ~8
+
+Do not begin Prompt 8 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Perform an adversarial, cross-domain verification and hardening pass over every Phase-9 capability.
+
+The goal is NOT:
+
+"run tests and report green."
+
+The goal is:
+
+actively attempt to violate the architecture.
+
+By the end of this Prompt:
+
+1. Report authorization must withstand IDOR/BOLA attacks.
+2. Report filter authorization must withstand scope escalation.
+3. Teacher Reports must not expand beyond managed resources.
+4. Student Reports must not reveal peers.
+5. Tenant Admin must not cross Tenant.
+6. Platform Admin must not inherit tenant academic Reports.
+7. Attendance Reports must match canonical Attendance semantics under adversarial edge cases.
+8. Grade Reports must match canonical Gradebook semantics.
+9. Assignment Reports must match canonical Assignment/Submission lifecycle.
+10. Assessment Reports must match canonical Attempt/Scoring/Release lifecycle.
+11. Academic Progress must contain no invented formula.
+12. Web Report and Export must match semantically.
+13. Export must not escalate audience visibility.
+14. Spreadsheet exports must withstand formula injection.
+15. PDF generation must withstand script/HTML/SSRF attacks.
+16. Download/file handling must withstand IDOR/path/header attacks.
+17. Async Export operations, if present, must withstand races/crashes/permission changes.
+18. RLS must remain tenant-safe.
+19. pooled DB context must not leak tenants.
+20. browser/query cache must remain privacy-safe.
+21. private Reports/Exports must not leak through caching/storage/logging.
+22. heavy queries/exports must remain bounded.
+23. failure paths must not produce partial/private leaked data.
+24. no known Phase-9 blocker may remain before Prompt 8 closure.
+
+
+================================================================
+ABSOLUTE HARDENING RULE
+================================================================
+
+DO NOT ADD A NEW FEATURE TO "FIX" A TEST.
+
+Fix the underlying architecture.
+
+Examples:
+
+Wrong:
+
+Teacher can access another Offering →
+add frontend hidden button.
+
+Correct:
+
+fix server resource policy.
+
+
+Wrong:
+
+Student Export leaks hidden Grade →
+remove CSV column in React.
+
+Correct:
+
+fix server audience-safe export projection.
+
+
+Wrong:
+
+large Export causes OOM →
+increase Node memory.
+
+Correct:
+
+bound/stream/batch.
+
+
+================================================================
+SECOND ABSOLUTE RULE
+================================================================
+
+A CLIENT-SIDE BLOCK IS NOT SECURITY.
+
+Every security claim must be enforced server-side and where relevant by RLS defense-in-depth.
+
+
+================================================================
+THIRD ABSOLUTE RULE
+================================================================
+
+SAME TENANT
+≠
+SAME AUTHORIZATION.
+
+
+================================================================
+FOURTH ABSOLUTE RULE
+================================================================
+
+PLATFORM ADMIN
+≠
+TENANT ACADEMIC SUPERUSER.
+
+
+================================================================
+FIFTH ABSOLUTE RULE
+================================================================
+
+REPORT FORMAT
+must never change authorization or semantic truth.
+
+
+================================================================
+SIXTH ABSOLUTE RULE
+================================================================
+
+EXPORT FILE EXISTENCE
+does not grant download authorization.
+
+
+================================================================
+SEVENTH ABSOLUTE RULE
+================================================================
+
+CURRENT CODE
+WINS OVER PROMPT TEMPLATE ASSUMPTIONS.
+
+If an adversarial section references a non-source-backed feature:
+mark N/A and do not create it.
+
+
+================================================================
+PART A — RE-READ MASTER ARCHITECTURE
+================================================================
+
+1. Re-read all Reports and Export requirements.
+
+2. Reconcile Prompts 1–6 against source.
+
+3. Identify any accidentally added behavior not source-backed.
+
+4. Identify any source-backed behavior still missing.
+
+5. Do not add missing feature unless required to correct Phase-9 implementation.
+
+6. Produce internal matrix:
+
+SOURCE REQUIREMENT
+IMPLEMENTED
+SECURE
+TESTED
+BLOCKER.
+
+
+================================================================
+PART B — INVENTORY ACTUAL PHASE-9 IMPLEMENTATION
+================================================================
+
+7. List actual Report definitions.
+
+8. actual report keys.
+
+9. actual audiences.
+
+10. actual filters.
+
+11. actual sort fields.
+
+12. pagination strategy.
+
+13. canonical domain service integrations.
+
+14. actual exportable reports.
+
+15. actual formats.
+
+16. sync limits.
+
+17. async decision.
+
+18. ExportJob / N/A.
+
+19. private file model / N/A.
+
+20. history / N/A.
+
+21. Notification / N/A.
+
+22. migrations.
+
+23. permissions.
+
+24. RLS.
+
+25. API routes.
+
+26. Web routes.
+
+27. tests.
+
+28. dependencies.
+
+
+================================================================
+PART C — FIND DUPLICATED DOMAIN LOGIC
+================================================================
+
+Search for any Report/Export implementation that duplicates:
+
+29. Attendance rate formula.
+
+30. Attendance denominator.
+
+31. Attendance status classification.
+
+32. Attendance risk threshold.
+
+33. Grade weights.
+
+34. Grade denominator.
+
+35. Grade attempt/source selection.
+
+36. Grade finalization.
+
+37. Assignment late calculation.
+
+38. Assignment status.
+
+39. Assessment Attempt selection.
+
+40. Assessment scoring.
+
+41. result release.
+
+42. Academic Progress weighting.
+
+43. Remove/fix drift by routing to canonical services.
+
+
+================================================================
+PART D — STATIC AUTHORIZATION AUDIT
+================================================================
+
+44. Find every Reports route.
+
+45. every Export route.
+
+46. every ExportJob route / N/A.
+
+47. every download route.
+
+48. Verify each has:
+
+authentication
+tenant resolution
+permission
+feature check
+resource policy
+filter authorization
+audience projection.
+
+
+================================================================
+PART E — UNGUARDED ROUTE AUDIT
+================================================================
+
+49. Search route registration.
+
+50. Directly invoke route without frontend.
+
+51. 401/403 as canonical.
+
+52. No hidden "internal" path accidentally public.
+
+
+================================================================
+PART F — REPORT KEY TAMPERING
+================================================================
+
+53. valid report key.
+
+54. unknown report key.
+
+55. casing variant.
+
+56. path traversal-like key.
+
+57. prototype-like strings.
+
+58. encoded slash.
+
+59. reject safely.
+
+
+================================================================
+PART G — FEATURE FLAG BYPASS
+================================================================
+
+60. feature disabled.
+
+61. direct API request.
+
+62. Export request.
+
+63. async Job creation / N/A.
+
+64. block according to source.
+
+65. Feature enabled does not bypass permission.
+
+
+================================================================
+PART H — PERMISSION BYPASS
+================================================================
+
+66. User lacks Report permission but has domain permission.
+
+67. User has Report permission but lacks resource access.
+
+68. Both scenarios exact.
+
+69. no privilege union accidentally grants full access.
+
+
+================================================================
+PART I — FORGED TENANT
+================================================================
+
+Attempt:
+
+70. query tenantId=A.
+
+71. body tenantId=A.
+
+72. header tenantId=A.
+
+73. path tenantId=A.
+
+74. cookie/local context manipulation.
+
+75. Server must derive tenant according to canonical auth context.
+
+
+================================================================
+PART J — FORGED ACTOR
+================================================================
+
+Reject:
+
+76. userId.
+
+77. actorId.
+
+78. requesterUserId.
+
+79. studentId for Student self report if peer.
+
+80. teacherId as authority.
+
+81. role.
+
+82. permissions.
+
+83. persona not authorized.
+
+
+================================================================
+PART K — PERSONA ESCALATION
+================================================================
+
+84. Student authenticates.
+
+85. sends Teacher persona manually.
+
+86. sends Admin persona.
+
+87. blocked.
+
+88. persona must derive from valid memberships/authorization.
+
+
+================================================================
+PART L — TENANT SWITCH ATTACK
+================================================================
+
+89. Actor has memberships A/B.
+
+90. load A Report.
+
+91. switch to B.
+
+92. reuse old query/filter IDs.
+
+93. no A data in B.
+
+94. old response arriving late must not repopulate B.
+
+
+================================================================
+PART M — SAME-TENANT STUDENT PEER IDOR
+================================================================
+
+95. Student A and B same Tenant.
+
+96. same Program.
+
+97. same Cohort.
+
+98. same Offering.
+
+Attempt A accesses B:
+
+99. Attendance Report.
+
+100. Grade Report.
+
+101. Assignment Report.
+
+102. Submission detail.
+
+103. Assessment Report.
+
+104. Attempt detail.
+
+105. Academic Progress.
+
+106. Export.
+
+107. ExportJob / N/A.
+
+108. Download / N/A.
+
+109. All blocked.
+
+
+================================================================
+PART N — STUDENT AGGREGATE PRIVACY
+================================================================
+
+110. Check every Student-facing summary.
+
+111. class average.
+
+112. risk distribution.
+
+113. Grade distribution.
+
+114. completion distribution.
+
+115. Attempt distribution.
+
+116. If source does not allow:
+must be absent.
+
+117. Do not assume aggregate is safe.
+
+
+================================================================
+PART O — SINGLE-PEER INFERENCE
+================================================================
+
+118. Class with Student A + B only.
+
+119. Student A knows own result.
+
+120. class aggregate could reveal B.
+
+121. If Student aggregates are source-backed, assess actual privacy model.
+
+122. Do not invent complex k-anonymity if source has no aggregate requirement.
+
+123. Prefer removing unsupported peer aggregate.
+
+
+================================================================
+PART P — TEACHER RESOURCE ESCALATION
+================================================================
+
+Teacher manages Offering A.
+
+Attack with:
+
+124. Offering B same Tenant.
+
+125. Student in B.
+
+126. Cohort containing A+B.
+
+127. Program containing A+B.
+
+128. Level containing A+B.
+
+129. Academic Year with broader population.
+
+130. Category/Grade Item from B.
+
+131. Assignment from B.
+
+132. Assessment from B.
+
+133. Export B.
+
+134. All must not expand beyond canonical managed scope.
+
+
+================================================================
+PART Q — TEACHER FILTER INTERSECTION
+================================================================
+
+135. Teacher selects Program broader than authorized Offering.
+
+136. Report must:
+
+reject
+or constrain exactly according to source
+
+but never silently return unauthorized resources.
+
+
+================================================================
+PART R — TENANT ADMIN CROSS-TENANT
+================================================================
+
+138. Tenant Admin A passes:
+
+Academic Year B
+Program B
+Level B
+Cohort B
+Offering B
+Student B
+Grade Item B
+Assignment B
+Assessment B
+Report Export B.
+
+139. Block.
+
+
+================================================================
+PART S — PLATFORM ADMIN BOUNDARY
+================================================================
+
+140. Platform Admin without tenant academic membership tries:
+
+Attendance report.
+Grade report.
+Assignment report.
+Assessment report.
+Academic Progress.
+sync Export.
+async Export.
+Export history.
+download.
+
+141. Block unless explicit separate source-backed platform operation exists.
+
+142. No fallback "global role means allow".
+
+
+================================================================
+PART T — ACADEMIC YEAR MISMATCH
+================================================================
+
+143. Academic Year A + Offering Year B.
+
+144. Year A + Cohort B.
+
+145. historical Year + current Offering.
+
+146. rejected.
+
+147. no silent replacement.
+
+
+================================================================
+PART U — PROGRAM / LEVEL MISMATCH
+================================================================
+
+148. Program A + Level B.
+
+149. reject.
+
+150. no broadening.
+
+
+================================================================
+PART V — LEVEL / COHORT MISMATCH
+================================================================
+
+151. Level A + Cohort B.
+
+152. reject.
+
+
+================================================================
+PART W — OFFERING / STUDENT MISMATCH
+================================================================
+
+153. Student not eligible for Offering.
+
+154. Teacher requests Student.
+
+155. Admin requests mismatched combination.
+
+156. reject.
+
+
+================================================================
+PART X — ARCHIVED RESOURCE IDOR
+================================================================
+
+157. archived Offering from another Tenant.
+
+158. archived Student historical enrollment.
+
+159. archived Grade Item.
+
+160. archived Assessment.
+
+161. historical read remains authorization-safe.
+
+
+================================================================
+PART Y — FILTER ALLOWLIST
+================================================================
+
+Try:
+
+162. unsupported query keys.
+
+163. `includeHidden`.
+
+164. `includeUnreleased`.
+
+165. `includePeers`.
+
+166. `allTenants`.
+
+167. `bypassRls`.
+
+168. `raw`.
+
+169. `select=*`.
+
+170. `columns`.
+
+171. `groupBy`.
+
+172. `formula`.
+
+173. reject/ignore safely.
+
+
+================================================================
+PART Z — NESTED FILTER ATTACK
+================================================================
+
+174. nested arbitrary objects.
+
+175. Mongo-like operators.
+
+176. SQL-like operators.
+
+177. arrays where scalar expected.
+
+178. malformed enum object.
+
+179. reject.
+
+
+================================================================
+PART AA — LARGE ARRAY DOS
+================================================================
+
+180. 10k IDs.
+
+181. 100k statuses.
+
+182. duplicate IDs.
+
+183. deeply nested payload.
+
+184. schema bounds.
+
+
+================================================================
+PART AB — DATE RANGE ATTACK
+================================================================
+
+185. from > to.
+
+186. extremely old date.
+
+187. year 0001.
+
+188. year 9999.
+
+189. malformed timezone.
+
+190. malformed ISO.
+
+191. timestamp where date-only expected.
+
+192. giant multi-year span.
+
+193. DST boundaries.
+
+194. midnight boundaries.
+
+195. exact Academic Year boundary.
+
+
+================================================================
+PART AC — SERVER TIMEZONE ATTACK
+================================================================
+
+196. Run tests under different process TZ if feasible.
+
+197. same canonical Report output.
+
+198. no Baghdad hardcode.
+
+199. no machine-local drift.
+
+
+================================================================
+PART AD — SORT INJECTION
+================================================================
+
+Try:
+
+200. SQL fragment.
+
+201. `student.name desc;drop`.
+
+202. relation path.
+
+203. hidden field.
+
+204. unsupported sort direction.
+
+205. encoded values.
+
+206. reject.
+
+
+================================================================
+PART AE — PAGINATION ABUSE
+================================================================
+
+207. negative page.
+
+208. zero page size.
+
+209. huge page size.
+
+210. numeric overflow.
+
+211. malformed cursor.
+
+212. cursor from another Report.
+
+213. cursor from another Tenant.
+
+214. cursor from another Student.
+
+215. cursor after filter change.
+
+216. no cross-scope reuse.
+
+
+================================================================
+PART AF — SUMMARY VS PAGE DRIFT
+================================================================
+
+217. page 1.
+
+218. page 2.
+
+219. summary remains same full filtered scope unless explicitly page summary.
+
+220. no page-derived accidental average.
+
+
+================================================================
+PART AG — DTO OVERFETCH
+================================================================
+
+Inspect serialized response, not just UI.
+
+Student must not receive:
+
+221. peer IDs.
+
+222. hidden emails.
+
+223. phone.
+
+224. auth subject.
+
+225. internal notes.
+
+226. storage keys.
+
+227. signed URLs.
+
+228. answer keys.
+
+229. unreleased scores.
+
+230. release-control metadata if sensitive.
+
+231. worker/job internals.
+
+
+================================================================
+PART AH — HIDDEN DOM DATA
+================================================================
+
+232. Ensure restricted server data isn't sent then hidden by CSS.
+
+233. inspect rendered props/network fixtures/tests.
+
+
+================================================================
+PART AI — ATTENDANCE PARITY ATTACK MATRIX
+================================================================
+
+For identical scope compare operational vs Report vs Export where supported:
+
+234. all Present.
+
+235. all Absent.
+
+236. Late.
+
+237. Excused.
+
+238. missing Attendance record.
+
+239. future Session.
+
+240. cancelled Session.
+
+241. non-instruction day.
+
+242. holiday.
+
+243. rescheduled Session.
+
+244. Student enrolls mid-period.
+
+245. Student leaves mid-period.
+
+246. zero eligible Sessions.
+
+247. closed Year.
+
+
+================================================================
+PART AJ — ATTENDANCE MISSING-RECORD ATTACK
+================================================================
+
+248. eligible Session + no Attendance Record.
+
+249. Verify Report does NOT magically mark Absent unless canonical source does.
+
+250. Export same.
+
+
+================================================================
+PART AK — FUTURE SESSION ATTACK
+================================================================
+
+251. future Session included in date filter.
+
+252. denominator canonical.
+
+253. no false absence.
+
+
+================================================================
+PART AL — CANCELLED SESSION ATTACK
+================================================================
+
+254. cancelled after Attendance record exists.
+
+255. canonical source decides countability.
+
+256. Report/Export exact.
+
+
+================================================================
+PART AM — ATTENDANCE RISK DRIFT
+================================================================
+
+257. threshold boundary.
+
+258. exact threshold.
+
+259. below.
+
+260. above.
+
+261. Report risk matches canonical Phase-8 engine.
+
+262. no Report formula.
+
+
+================================================================
+PART AN — CURRENT RISK VS ALERT HISTORY
+================================================================
+
+263. risk recovers.
+
+264. old Alert remains.
+
+265. Report current risk != historical Alert.
+
+266. no confusion.
+
+
+================================================================
+PART AO — GRADE ZERO ATTACK
+================================================================
+
+267. Assignment score = 0.
+
+268. Assessment score = 0.
+
+269. manual Grade 0 / N/A.
+
+270. Grade Report preserves 0.
+
+271. Export preserves 0.
+
+272. no null/dash.
+
+
+================================================================
+PART AP — GRADE MISSING ATTACK
+================================================================
+
+273. no Grade evidence.
+
+274. Report missing.
+
+275. not 0.
+
+276. Export exact.
+
+
+================================================================
+PART AQ — PENDING ATTACK
+================================================================
+
+277. submitted ungraded.
+
+278. manual grading pending.
+
+279. no numeric 0 substitution.
+
+280. Student visibility exact.
+
+
+================================================================
+PART AR — EXCLUDED / EXEMPT ATTACK
+================================================================
+
+281. excluded Grade Item.
+
+282. Student exemption / N/A.
+
+283. Gradebook vs Report vs Export parity.
+
+284. no weight redistribution drift.
+
+
+================================================================
+PART AS — CURRENT VS FINALIZED ATTACK
+================================================================
+
+285. current Grade = X.
+
+286. finalize X.
+
+287. modify source/config to current Y.
+
+288. historical finalized Report must remain X if canonical lifecycle freezes final Grade.
+
+289. Export same.
+
+
+================================================================
+PART AT — FINALIZED VS RELEASED ATTACK
+================================================================
+
+290. finalized but unreleased.
+
+291. Teacher/admin exact.
+
+292. Student numeric leak = 0.
+
+293. Student Export leak = 0.
+
+294. release.
+
+295. now visible canonically.
+
+
+================================================================
+PART AU — HIDDEN GRADE ITEM INFERENCE
+================================================================
+
+296. one hidden Item changes final current Grade.
+
+297. Student Report must use canonical Student-safe projection.
+
+298. no hidden score serialized.
+
+299. no unauthorized total mathematically revealing hidden value unless source visibility explicitly permits.
+
+
+================================================================
+PART AV — ASSIGNMENT DUE BOUNDARY
+================================================================
+
+300. submit one millisecond/second before due.
+
+301. exact due instant.
+
+302. just after.
+
+303. timezone.
+
+304. grace/extension / N/A.
+
+305. operational vs Report parity.
+
+
+================================================================
+PART AW — NOT SUBMITTED VS ZERO ATTACK
+================================================================
+
+306. no Submission.
+
+307. Assignment report state.
+
+308. Grade Report state.
+
+309. no automatic score 0 unless canonical Grade source says.
+
+
+================================================================
+PART AX — LATE + GRADED OVERLAP
+================================================================
+
+310. late Submission graded.
+
+311. Ensure status dimensions don't double-count incorrectly in mutually exclusive summaries.
+
+312. Document exact metrics.
+
+
+================================================================
+PART AY — ASSESSMENT ATTEMPT LIFECYCLE ATTACK
+================================================================
+
+313. started.
+
+314. in progress.
+
+315. submitted.
+
+316. scored.
+
+317. manual grading pending.
+
+318. grading complete.
+
+319. released.
+
+320. Report preserves each distinct source state.
+
+
+================================================================
+PART AZ — MULTIPLE ATTEMPTS ATTACK
+================================================================
+
+321. Attempt 1 low.
+
+322. Attempt 2 high.
+
+323. Attempt 3 incomplete.
+
+324. Verify effective Attempt matches canonical Gradebook/Assessment selection rule.
+
+325. Export same.
+
+326. no "latest" assumption if source differs.
+
+
+================================================================
+PART BA — HISTORICAL QUESTION VERSION ATTACK
+================================================================
+
+327. Question version V1 used in Attempt.
+
+328. bank updated to V2.
+
+329. Report must not reinterpret Attempt against V2.
+
+330. scoring unchanged.
+
+331. review fields exact.
+
+
+================================================================
+PART BB — ANSWER-KEY LEAK ATTACK
+================================================================
+
+Search every Student Report/Export for:
+
+332. correctOption.
+
+333. correctAnswer.
+
+334. answerKey.
+
+335. explanation.
+
+336. rubric key.
+
+337. scoring rule.
+
+338. hidden Question metadata.
+
+339. must be absent unless canonical release policy explicitly allows.
+
+
+================================================================
+PART BC — UNRELEASED ASSESSMENT ATTACK
+================================================================
+
+340. score exists.
+
+341. grading complete.
+
+342. release false.
+
+343. Student Report.
+
+344. Student Export.
+
+345. no score leak.
+
+346. no aggregate inference leak outside source rules.
+
+
+================================================================
+PART BD — ACADEMIC PROGRESS DRIFT
+================================================================
+
+If Progress exists:
+
+347. verify each component comes from canonical Report service.
+
+348. no duplicate Attendance calculation.
+
+349. no duplicate Grade calculation.
+
+350. no invented completion formula.
+
+351. no hardcoded weighting.
+
+352. no GPA/rank.
+
+
+================================================================
+PART BE — REPORT / EXPORT ROW PARITY
+================================================================
+
+For each supported report/format:
+
+353. same actor.
+
+354. same scope.
+
+355. same filters.
+
+356. same committed data.
+
+357. compare semantic row values.
+
+358. compare ordering.
+
+359. compare row count.
+
+360. compare visibility.
+
+
+================================================================
+PART BF — REPORT / EXPORT SUMMARY PARITY
+================================================================
+
+361. Attendance summary.
+
+362. Grades summary.
+
+363. Assignments summary.
+
+364. Assessments summary.
+
+365. Progress / N/A.
+
+366. no export-only formulas.
+
+
+================================================================
+PART BG — EXPORT FORMAT ESCALATION
+================================================================
+
+367. Report allows CSV only.
+
+368. request XLSX.
+
+369. request PDF.
+
+370. blocked.
+
+
+================================================================
+PART BH — EXPORT COLUMN ESCALATION
+================================================================
+
+Attempt client fields:
+
+371. columns=["email"].
+
+372. storageKey.
+
+373. signedUrl.
+
+374. answerKey.
+
+375. unreleasedScore.
+
+376. hiddenGrade.
+
+377. authSubject.
+
+378. internalNote.
+
+379. providerMetadata.
+
+380. block.
+
+
+================================================================
+PART BI — CSV FORMULA INJECTION
+================================================================
+
+Test untrusted text:
+
+381. `=1+1`
+
+382. `+SUM(1,2)`
+
+383. `-1+1`
+
+384. `@SUM(1,1)`
+
+385. `=HYPERLINK("http://evil")`
+
+386. leading tab.
+
+387. leading CR.
+
+388. leading LF.
+
+389. leading spaces + formula.
+
+390. quoted formula.
+
+391. Arabic/Unicode before/after formula characters.
+
+392. no formula execution semantics.
+
+
+================================================================
+PART BJ — CSV NEGATIVE NUMBER REGRESSION
+================================================================
+
+393. legitimate numeric -5.
+
+394. must remain numeric representation.
+
+395. do not sanitize numeric field as text formula unnecessarily.
+
+
+================================================================
+PART BK — XLSX FORMULA INJECTION
+================================================================
+
+If XLSX supported:
+
+396. same strings.
+
+397. inspect cell type.
+
+398. no formula cells from user content.
+
+399. legitimate numeric negatives remain numbers.
+
+
+================================================================
+PART BL — XLSX SHEET-NAME ATTACK
+================================================================
+
+400. invalid chars.
+
+401. overly long.
+
+402. duplicate names.
+
+403. formula-like names.
+
+404. safe.
+
+
+================================================================
+PART BM — PDF SCRIPT ATTACK
+================================================================
+
+If PDF supported:
+
+405. `<script>alert(1)</script>`.
+
+406. HTML tags.
+
+407. SVG script-like payload.
+
+408. javascript URL.
+
+409. no execution.
+
+
+================================================================
+PART BN — PDF SSRF ATTACK
+================================================================
+
+410. `http://127.0.0.1`.
+
+411. `http://localhost`.
+
+412. cloud metadata address patterns.
+
+413. `file:///`.
+
+414. UNC-like paths.
+
+415. remote image URL.
+
+416. no fetch.
+
+
+================================================================
+PART BO — PDF LARGE CONTENT ATTACK
+================================================================
+
+417. huge Student name/title.
+
+418. huge rows.
+
+419. extreme page count.
+
+420. renderer remains bounded.
+
+421. safe too-large rejection.
+
+
+================================================================
+PART BP — CONTENT-DISPOSITION INJECTION
+================================================================
+
+422. report title with CRLF.
+
+423. quotes.
+
+424. semicolon.
+
+425. path separator.
+
+426. Unicode.
+
+427. header remains valid/safe.
+
+
+================================================================
+PART BQ — FILENAME PATH ATTACK
+================================================================
+
+428. `../../secret`.
+
+429. `..\..\`.
+
+430. `/etc/passwd`.
+
+431. Windows reserved names.
+
+432. control chars.
+
+433. trailing dots/spaces.
+
+434. bounded safe output.
+
+
+================================================================
+PART BR — CONTENT-TYPE CONFUSION
+================================================================
+
+435. CSV response not HTML.
+
+436. PDF exact MIME.
+
+437. XLSX exact MIME.
+
+438. nosniff.
+
+439. no user override.
+
+
+================================================================
+PART BS — PRIVATE EXPORT CACHE ATTACK
+================================================================
+
+440. browser back/forward.
+
+441. service worker.
+
+442. shared proxy.
+
+443. CDN.
+
+444. verify sensitive export has no public cache semantics.
+
+
+================================================================
+PART BT — BROWSER STORAGE AUDIT
+================================================================
+
+Search for:
+
+445. localStorage Reports.
+
+446. sessionStorage Reports.
+
+447. IndexedDB export persistence.
+
+448. persistent Blob URLs.
+
+449. Remove unsafe persistence unless explicit secure source feature.
+
+
+================================================================
+PART BU — OBJECT URL CLEANUP
+================================================================
+
+450. successful download.
+
+451. failed download.
+
+452. component unmount.
+
+453. revoke object URLs.
+
+
+================================================================
+PART BV — SYNC EXPORT IDOR
+================================================================
+
+454. Student A forged Student B filter.
+
+455. Teacher out-of-scope filter.
+
+456. Admin other Tenant.
+
+457. Platform Admin.
+
+458. format change.
+
+459. all blocked.
+
+
+================================================================
+PART BW — ASYNC SOURCE DECISION REVALIDATION
+================================================================
+
+460. Confirm Prompt-6 async decision matches source.
+
+461. If implementation exists without source support:
+remove/de-scope carefully if safe.
+
+462. If source required but missing:
+this is a blocker to fix before closure.
+
+
+================================================================
+PART BX — ASYNC JOB IDOR
+================================================================
+
+If jobs exist:
+
+463. Student A lists B Job.
+
+464. gets B Job.
+
+465. downloads B file.
+
+466. cancels B.
+
+467. retries B.
+
+468. deletes B / N/A.
+
+469. all blocked.
+
+
+================================================================
+PART BY — ASYNC CROSS-TENANT
+================================================================
+
+470. Tenant A actor uses Job ID B.
+
+471. blocked at app + RLS.
+
+
+================================================================
+PART BZ — ASYNC PLATFORM ADMIN
+================================================================
+
+472. Platform Admin knows Job ID.
+
+473. no implicit tenant academic file access.
+
+
+================================================================
+PART CA — JOB MASS ASSIGNMENT
+================================================================
+
+Reject:
+
+474. requesterUserId.
+
+475. tenantId.
+
+476. status.
+
+477. fileKey.
+
+478. objectKey.
+
+479. expiresAt.
+
+480. completedAt.
+
+481. leaseOwner.
+
+482. attemptCount.
+
+483. failureCode.
+
+484. size.
+
+485. MIME.
+
+
+================================================================
+PART CB — DUPLICATE JOB CREATION
+================================================================
+
+486. same browser double-click.
+
+487. network retry.
+
+488. lost response.
+
+489. identical idempotency key.
+
+490. verify no accidental duplicate logical active Job where architecture says dedupe.
+
+
+================================================================
+PART CC — IDEMPOTENCY COLLISION
+================================================================
+
+491. same idempotency key, different Report.
+
+492. different filters.
+
+493. different format.
+
+494. must conflict, not reuse wrong Job.
+
+
+================================================================
+PART CD — CROSS-USER IDEMPOTENCY
+================================================================
+
+495. A and B use same key.
+
+496. must not share Job.
+
+
+================================================================
+PART CE — DUPLICATE CLAIM
+================================================================
+
+497. two workers claim same queued Job.
+
+498. exactly one generation authority.
+
+
+================================================================
+PART CF — LEASE STEAL
+================================================================
+
+499. Worker A lease active.
+
+500. Worker B attempts claim.
+
+501. blocked.
+
+502. after expiry B may recover according to architecture.
+
+
+================================================================
+PART CG — STALE WORKER COMMIT
+================================================================
+
+503. A lease expires.
+
+504. B claims/completes.
+
+505. A resumes and tries complete.
+
+506. stale A cannot overwrite B.
+
+
+================================================================
+PART CH — CANCEL VS CLAIM
+================================================================
+
+507. user cancels exactly when worker claims.
+
+508. deterministic allowed final state.
+
+509. no contradictory data.
+
+
+================================================================
+PART CI — CANCEL VS COMPLETE
+================================================================
+
+510. cancellation and finalization race.
+
+511. no completed+cancelled simultaneously.
+
+512. no downloadable cancelled partial file.
+
+
+================================================================
+PART CJ — RETRY VS AUTO RETRY
+================================================================
+
+513. user retry and worker retry concurrently.
+
+514. no duplicate attempt/job beyond policy.
+
+
+================================================================
+PART CK — EXPIRY VS DOWNLOAD
+================================================================
+
+515. download starts around expiresAt.
+
+516. behavior exact.
+
+517. post-expiry new download denied.
+
+
+================================================================
+PART CL — CLEANUP VS DOWNLOAD
+================================================================
+
+518. file cleanup while stream opens.
+
+519. no server crash.
+
+520. logical policy exact.
+
+
+================================================================
+PART CM — PERMISSION LOSS AFTER JOB CREATE
+================================================================
+
+521. Teacher creates Job.
+
+522. loses Offering assignment.
+
+523. generation-time policy.
+
+524. download-time policy.
+
+525. no accidental retained unauthorized access.
+
+
+================================================================
+PART CN — MEMBERSHIP LOSS
+================================================================
+
+526. user removed from Tenant.
+
+527. completed Job remains physically.
+
+528. download policy exact.
+
+529. no stale session bypass.
+
+
+================================================================
+PART CO — FILE EXISTS BUT JOB NOT COMPLETED
+================================================================
+
+530. staging/final file present.
+
+531. Job running/failed/cancelled.
+
+532. download blocked.
+
+
+================================================================
+PART CP — COMPLETED JOB FILE MISSING
+================================================================
+
+533. safe unavailable state.
+
+534. no local path leak.
+
+535. reconciliation behavior exact.
+
+
+================================================================
+PART CQ — ORPHAN FILE ATTACK
+================================================================
+
+536. create orphan in Export namespace.
+
+537. cannot access through guessed route.
+
+538. cleanup doesn't touch unrelated storage objects.
+
+
+================================================================
+PART CR — PATH / SYMLINK ATTACK
+================================================================
+
+If local temp/private file system:
+
+539. predictable file.
+
+540. symlink to other private file.
+
+541. symlink to system file.
+
+542. path traversal.
+
+543. no overwrite/read.
+
+
+================================================================
+PART CS — PARTIAL FILE ATTACK
+================================================================
+
+544. renderer crashes halfway.
+
+545. partial file never downloadable.
+
+546. cleanup.
+
+
+================================================================
+PART CT — CRASH WINDOW: FILE FINALIZED, DB NOT COMPLETED
+================================================================
+
+547. verify orphan reconciliation.
+
+548. no download without authorized completed Job.
+
+
+================================================================
+PART CU — CRASH WINDOW: DB COMPLETED, FILE NOT DURABLE
+================================================================
+
+549. architecture should prevent.
+
+550. test failure path.
+
+
+================================================================
+PART CV — NOTIFICATION DUPLICATION
+================================================================
+
+If completion Notifications exist:
+
+551. worker retry after completion.
+
+552. no duplicate notification.
+
+553. Notification delivery failure does not regenerate Export.
+
+
+================================================================
+PART CW — HISTORY ENUMERATION
+================================================================
+
+554. sequential IDs.
+
+555. random valid IDs.
+
+556. no metadata leak via 404/403 behavior beyond canonical policy.
+
+
+================================================================
+PART CX — EXPIRED FILE PHYSICAL RESIDUE
+================================================================
+
+557. cleanup intentionally fails.
+
+558. bytes remain.
+
+559. authenticated download still blocked because logical expiry.
+
+
+================================================================
+PART CY — RETENTION TAMPERING
+================================================================
+
+560. client cannot extend expiresAt.
+
+561. cannot set retention.
+
+
+================================================================
+PART CZ — DOWNLOAD HEADER PRIVACY
+================================================================
+
+562. other user's Job blocked before filename returned.
+
+563. do not leak report name via Content-Disposition on forbidden request.
+
+
+================================================================
+PART DA — RLS TABLE INVENTORY
+================================================================
+
+Identify every Phase-9 persisted table.
+
+Potential:
+
+564. none.
+
+565. ExportJob.
+
+566. Export file relation.
+
+567. other source-backed table.
+
+568. Every tenant-bound table must have canonical RLS posture.
+
+
+================================================================
+PART DB — DIRECT DB CROSS-TENANT
+================================================================
+
+Using restricted context:
+
+569. Tenant A Report-source access to B.
+
+570. ExportJob B.
+
+571. ExportFile B.
+
+572. blocked.
+
+
+================================================================
+PART DC — MISSING TENANT CONTEXT
+================================================================
+
+573. tenant-bound direct DB read/mutation with missing context.
+
+574. fail closed according to architecture.
+
+
+================================================================
+PART DD — POOLED CONNECTION LEAK
+================================================================
+
+575. transaction A sets Tenant A.
+
+576. commits.
+
+577. B uses same pooled connection.
+
+578. no A context.
+
+579. rollback path same.
+
+
+================================================================
+PART DE — ERROR PATH CONTEXT LEAK
+================================================================
+
+580. report query throws after setting context.
+
+581. next request safe.
+
+
+================================================================
+PART DF — WORKER CONTEXT LEAK
+================================================================
+
+If worker:
+
+582. process A Job then B.
+
+583. no A tenant context or requester context persists.
+
+
+================================================================
+PART DG — PRIVILEGED WORKER ABUSE
+================================================================
+
+584. worker DB role may be privileged.
+
+585. application worker still enforces Job tenant/requester/report scope.
+
+586. privileged DB capability does not become public API bypass.
+
+
+================================================================
+PART DH — CACHE QUERY-KEY AUDIT
+================================================================
+
+Every Report query key must include enough context:
+
+587. tenant.
+
+588. identity.
+
+589. persona.
+
+590. report key.
+
+591. Academic Year.
+
+592. filters.
+
+593. sort.
+
+594. pagination.
+
+595. Export history identity / N/A.
+
+
+================================================================
+PART DI — TENANT SWITCH CACHE ATTACK
+================================================================
+
+596. A loads sensitive Grade Report.
+
+597. switches B immediately.
+
+598. slow A response returns after B.
+
+599. A data must not render/cache under B.
+
+
+================================================================
+PART DJ — PERSONA SWITCH CACHE ATTACK
+================================================================
+
+600. Admin loads broad report.
+
+601. switches Teacher.
+
+602. Admin data absent.
+
+603. switches Student.
+
+604. only own safe data.
+
+
+================================================================
+PART DK — USER SWITCH
+================================================================
+
+605. logout A.
+
+606. login B same browser.
+
+607. A Report rows absent.
+
+608. A Export Job history absent.
+
+
+================================================================
+PART DL — REFRESH TOKEN / CACHE INTERACTION
+================================================================
+
+609. query receives 401 during refresh.
+
+610. ensure retries do not cross identity change.
+
+611. no stale response after logout.
+
+
+================================================================
+PART DM — SERVICE WORKER CACHE ATTACK
+================================================================
+
+612. inspect PWA cache rules.
+
+613. API Reports not cached publicly/offline unless secure source feature.
+
+614. binary exports not cached.
+
+615. authenticated download not available to next user via service worker cache.
+
+
+================================================================
+PART DN — HTTP CACHE ATTACK
+================================================================
+
+616. private responses.
+
+617. no shared cache.
+
+618. sensitive data headers appropriate.
+
+
+================================================================
+PART DO — LOGGING AUDIT
+================================================================
+
+Search logs for:
+
+619. Report rows.
+
+620. Grades.
+
+621. Attendance details.
+
+622. Student scores.
+
+623. Assessment answers.
+
+624. answer keys.
+
+625. signed URLs.
+
+626. storage keys.
+
+627. Export bytes.
+
+628. filters containing private IDs.
+
+629. tokens.
+
+630. Remove/minimize.
+
+
+================================================================
+PART DP — ERROR RESPONSE AUDIT
+================================================================
+
+Cause errors and verify response does not expose:
+
+631. SQL.
+
+632. stack.
+
+633. database schema.
+
+634. local file path.
+
+635. object key.
+
+636. renderer internals.
+
+637. other user's metadata.
+
+638. provider secret.
+
+
+================================================================
+PART DQ — 404 / 403 ENUMERATION
+================================================================
+
+639. peer Student resource.
+
+640. cross-Tenant Offering.
+
+641. Export Job.
+
+642. private file.
+
+643. Use canonical privacy behavior.
+
+644. Avoid obvious existence oracle where project policy hides it.
+
+
+================================================================
+PART DR — RATE LIMIT BYPASS
+================================================================
+
+Try:
+
+645. query variations.
+
+646. format variations.
+
+647. multiple pages.
+
+648. multiple concurrent connections.
+
+649. encoded path variants.
+
+650. ensure limiter keys actor/tenant as intended.
+
+
+================================================================
+PART DS — AUTH REFRESH LOOP ON 429
+================================================================
+
+651. Reports 429.
+
+652. Export 429.
+
+653. UI must not treat 429 as auth expiry and refresh token repeatedly.
+
+
+================================================================
+PART DT — HEAVY FILTER DOS
+================================================================
+
+654. max allowed date range.
+
+655. max multi-select.
+
+656. repeated complex Report.
+
+657. query remains bounded.
+
+
+================================================================
+PART DU — UNBOUNDED REPORT ATTACK
+================================================================
+
+658. missing Academic Year where required.
+
+659. missing Offering where scope requires.
+
+660. attempt all history.
+
+661. no accidental full-Tenant scan.
+
+
+================================================================
+PART DV — N+1 REGRESSION ATTACK
+================================================================
+
+662. 100 Students.
+
+663. 1000 Students where practical.
+
+664. many Grade Items.
+
+665. many Attempts.
+
+666. verify query growth not linear-per-row.
+
+
+================================================================
+PART DW — EXPORT MEMORY DOS
+================================================================
+
+667. request max sync rows.
+
+668. max columns.
+
+669. large text.
+
+670. measure memory.
+
+671. max+1 blocked.
+
+672. no giant duplicated buffers.
+
+
+================================================================
+PART DX — CSV CPU DOS
+================================================================
+
+673. many rows.
+
+674. long escaped strings.
+
+675. bounded.
+
+
+================================================================
+PART DY — XLSX MEMORY DOS
+================================================================
+
+If supported:
+
+676. near max rows.
+
+677. many columns.
+
+678. long strings.
+
+679. memory remains within chosen boundary.
+
+
+================================================================
+PART DZ — PDF CPU / MEMORY DOS
+================================================================
+
+If supported:
+
+680. max pages.
+
+681. long wrapping text.
+
+682. no uncontrolled renderer growth.
+
+
+================================================================
+PART EA — ASYNC DISK DOS
+================================================================
+
+If persisted exports:
+
+683. create many large Jobs within rate limits test fixture.
+
+684. retention/cleanup.
+
+685. file size limit.
+
+686. no infinite disk accumulation.
+
+
+================================================================
+PART EB — JOB CREATION FLOOD
+================================================================
+
+If jobs:
+
+687. 100 rapid create attempts.
+
+688. rate-limit/dedupe.
+
+689. no 100 expensive simultaneous workers.
+
+
+================================================================
+PART EC — WORKER BATCH BOUND
+================================================================
+
+690. many queued Jobs.
+
+691. claim batch bounded.
+
+692. no all-jobs memory load.
+
+
+================================================================
+PART ED — CLEANUP BATCH BOUND
+================================================================
+
+693. many expired Jobs.
+
+694. cleanup bounded.
+
+695. repeatable.
+
+
+================================================================
+PART EE — LARGE STRING ABUSE
+================================================================
+
+696. exceptionally long Student name.
+
+697. Assignment title.
+
+698. Assessment title.
+
+699. filter display label.
+
+700. safe DB/API/UI/export handling.
+
+
+================================================================
+PART EF — UNICODE / RTL ADVERSARIAL
+================================================================
+
+701. Arabic.
+
+702. mixed RTL/LTR.
+
+703. emoji.
+
+704. combining marks.
+
+705. zero-width chars.
+
+706. filename.
+
+707. CSV.
+
+708. XLSX.
+
+709. PDF.
+
+710. UI.
+
+
+================================================================
+PART EG — XSS REPORT UI
+================================================================
+
+Inject into source-backed strings:
+
+711. `<img onerror=...>`.
+
+712. `<script>`.
+
+713. quote breaking.
+
+714. markdown-like content.
+
+715. render as text safely.
+
+
+================================================================
+PART EH — DEEP-LINK AUTHORIZATION
+================================================================
+
+716. Report row link to Student.
+
+717. Assignment.
+
+718. Assessment.
+
+719. Export history.
+
+720. direct deep link still server-authorized.
+
+
+================================================================
+PART EI — EXPORT DEEP-LINK AUTHORIZATION
+================================================================
+
+If Notification points to Export Job:
+
+721. another user opens same path.
+
+722. blocked.
+
+
+================================================================
+PART EJ — DOWNLOAD TOKEN LEAK
+================================================================
+
+723. inspect URL/history/logs.
+
+724. no access token.
+
+725. no refresh token.
+
+726. no long-lived secret.
+
+
+================================================================
+PART EK — REPORT CATALOG LEAK
+================================================================
+
+727. unauthorized Student should not receive staff-only report definitions.
+
+728. hidden report names may themselves reveal feature/data.
+
+729. catalog audience safe.
+
+
+================================================================
+PART EL — EXPORT CAPABILITY LEAK
+================================================================
+
+730. catalog does not show unsupported staff-only Export format to Student if audience differs.
+
+
+================================================================
+PART EM — OPENAPI SECURITY AUDIT
+================================================================
+
+731. no undocumented Reports routes.
+
+732. no undocumented Export routes.
+
+733. auth declared.
+
+734. Student/staff schemas exact.
+
+735. binary content exact.
+
+736. writable schemas exclude server fields.
+
+
+================================================================
+PART EN — OPENAPI PHANTOM ROUTES
+================================================================
+
+737. spec routes exist.
+
+738. runtime routes documented.
+
+739. operation IDs unique.
+
+
+================================================================
+PART EO — SHARED SCHEMA DRIFT
+================================================================
+
+740. API and Web use same canonical:
+
+Report keys.
+filters.
+statuses.
+export formats.
+Grade states.
+Attendance states.
+Attempt states where safe.
+
+741. no duplicate divergent enums.
+
+
+================================================================
+PART EP — UNKNOWN ENUM FORWARD SAFETY
+================================================================
+
+742. If DB contains unsupported/legacy state:
+API should fail safely or project canonical handling.
+
+743. no incorrect coercion.
+
+
+================================================================
+PART EQ — REPORT READ SIDE EFFECTS
+================================================================
+
+Execute all Report types repeatedly.
+
+Verify:
+
+744. no Attendance mutation.
+
+745. no Grade finalization.
+
+746. no Assignment mutation.
+
+747. no Attempt mutation.
+
+748. no Alert creation.
+
+749. no Notification creation.
+
+750. no Realtime emission.
+
+751. no Report snapshot insertion unless source explicitly requires.
+
+
+================================================================
+PART ER — EXPORT READ SIDE EFFECTS
+================================================================
+
+Sync Export:
+
+752. no academic mutation.
+
+753. only expected Audit / N/A.
+
+754. no Notification unless async completion feature/source.
+
+755. no persistent file if sync design doesn't persist.
+
+
+================================================================
+PART ES — GET SIDE EFFECT AUDIT
+================================================================
+
+Search all GET handlers.
+
+756. no hidden `ensure*()` creating rows.
+
+757. no read-time Alert generation.
+
+758. no read-time Job creation.
+
+
+================================================================
+PART ET — FAILURE INJECTION: AUTH
+================================================================
+
+759. auth service throws.
+
+760. safe 5xx.
+
+761. no partial data.
+
+
+================================================================
+PART EU — FAILURE INJECTION: RESOURCE POLICY
+================================================================
+
+762. policy resolver throws.
+
+763. fail closed.
+
+764. no fallback allow.
+
+
+================================================================
+PART EV — FAILURE INJECTION: DOMAIN SERVICES
+================================================================
+
+Inject failure:
+
+765. Attendance.
+
+766. Gradebook.
+
+767. Assignment.
+
+768. Assessment.
+
+769. no partial mixed report.
+
+
+================================================================
+PART EW — FAILURE INJECTION: EXPORT RENDERER
+================================================================
+
+770. CSV.
+
+771. XLSX / N/A.
+
+772. PDF / N/A.
+
+773. no partial public file.
+
+774. temp cleanup.
+
+
+================================================================
+PART EX — FAILURE INJECTION: STORAGE
+================================================================
+
+If persisted:
+
+775. staging failure.
+
+776. finalization failure.
+
+777. read failure.
+
+778. delete failure.
+
+779. no invalid completed status.
+
+
+================================================================
+PART EY — FAILURE INJECTION: DATABASE
+================================================================
+
+780. report query timeout/error.
+
+781. ExportJob state transition failure / N/A.
+
+782. cleanup failure.
+
+783. tenant context cleared.
+
+
+================================================================
+PART EZ — FAILURE INJECTION: NOTIFICATION
+================================================================
+
+If completion notifications:
+
+784. Notification creation fails.
+
+785. delivery fails.
+
+786. Export remains correct.
+
+787. no duplicate generation.
+
+
+================================================================
+PART FA — FAILURE INJECTION: REALTIME
+================================================================
+
+788. realtime emission fails.
+
+789. canonical HTTP state remains correct.
+
+790. no transaction rollback of valid academic/report/export state unless architecture requires event atomicity via outbox.
+
+
+================================================================
+PART FB — FAILURE INJECTION: CLIENT ABORT
+================================================================
+
+791. Report request abort.
+
+792. Export abort.
+
+793. stream cleanup.
+
+794. DB resources released.
+
+
+================================================================
+PART FC — CONCURRENT REPORT DATA CHANGE
+================================================================
+
+795. Attendance changes during Report.
+
+796. Grade changes.
+
+797. Submission changes.
+
+798. Attempt changes.
+
+799. coherent committed response.
+
+
+================================================================
+PART FD — CONCURRENT SUMMARY / DETAIL
+================================================================
+
+800. source changes between summary and detail.
+
+801. ensure architecture's chosen read consistency.
+
+802. no impossible contradictory state when transaction/snapshot intended.
+
+
+================================================================
+PART FE — RELEASE RACE
+================================================================
+
+803. Student Report request exactly before Grade release.
+
+804. release commits.
+
+805. no half-hidden/half-visible numeric data.
+
+806. same Assessment release.
+
+
+================================================================
+PART FF — PERMISSION RACE
+================================================================
+
+807. Teacher Report starts.
+
+808. resource authorization removed.
+
+809. request-time semantics exact.
+
+810. next request blocked.
+
+811. persisted download reauth if applicable.
+
+
+================================================================
+PART FG — TENANT SWITCH RACE
+================================================================
+
+812. in-flight A Report.
+
+813. frontend switches B.
+
+814. A result cannot render in B.
+
+
+================================================================
+PART FH — LOGOUT RACE
+================================================================
+
+815. in-flight Report/Export response.
+
+816. logout.
+
+817. old private response cannot repopulate new anonymous/user context.
+
+
+================================================================
+PART FI — PROCESS RESTART
+================================================================
+
+If async:
+818. queued recovery.
+
+819. stale running recovery.
+
+820. no terminal replay.
+
+If sync only:
+821. no persistent state requiring recovery.
+
+
+================================================================
+PART FJ — MIGRATION SECURITY AUDIT
+================================================================
+
+822. inspect all Phase-9 migrations.
+
+823. no broad grants.
+
+824. no RLS disabled accidentally.
+
+825. no anon access.
+
+826. no report/export superuser role.
+
+827. no generated data on migration.
+
+828. no backfill that recalculates historical Grades/Attendance incorrectly.
+
+
+================================================================
+PART FK — INDEX AUDIT
+================================================================
+
+829. indexes support common report/export queries.
+
+830. no accidental unique constraint changing semantics.
+
+831. no speculative excessive indexes requiring removal unless harmful.
+
+
+================================================================
+PART FL — DB CONSTRAINT AUDIT
+================================================================
+
+If ExportJob exists:
+
+832. status consistency.
+
+833. timestamps.
+
+834. format.
+
+835. ownership.
+
+836. file relation.
+
+837. no impossible completed-without-file state where enforceable.
+
+
+================================================================
+PART FM — FRESH INSTALL ADVERSARIAL
+================================================================
+
+838. clean DB.
+
+839. migrations.
+
+840. seed/bootstrap.
+
+841. create Tenant A/B.
+
+842. Student A/B.
+
+843. Teacher scoped A.
+
+844. Admin A.
+
+845. Platform Admin.
+
+846. Reports attacks.
+
+847. Export attacks.
+
+848. RLS attacks.
+
+849. cache/Web attacks.
+
+850. async attacks / N/A.
+
+851. no cloud.
+
+
+================================================================
+PART FN — LEGACY UPGRADE ADVERSARIAL
+================================================================
+
+852. representative pre-Phase-9/Prompt-6 DB.
+
+853. upgrade.
+
+854. historical Attendance intact.
+
+855. Grades intact.
+
+856. Assignments intact.
+
+857. Assessments intact.
+
+858. Reports V1 compatibility.
+
+859. export compatibility.
+
+860. no source-data drift.
+
+861. no file/job storm.
+
+
+================================================================
+PART FO — BOOTSTRAP REPEATABILITY
+================================================================
+
+862. bootstrap twice.
+
+863. no duplicate Report definitions if static/data.
+
+864. no duplicate ExportJobs.
+
+865. no generated files.
+
+866. no Notifications.
+
+
+================================================================
+PART FP — TEST ISOLATION
+================================================================
+
+867. no flaky time dependence.
+
+868. injected/frozen clock where needed.
+
+869. clean temp directories.
+
+870. unique Tenant fixtures.
+
+871. no hidden dependency on test execution order.
+
+
+================================================================
+PART FQ — MUTATION TEST CLEANUP
+================================================================
+
+872. tests creating files/jobs clean them.
+
+873. no disk garbage after suite.
+
+
+================================================================
+PART FR — FULL REGRESSION
+================================================================
+
+Run all authoritative applicable tests for:
+
+874. Phase 1.
+
+875. Phase 2.
+
+876. Phase 3.
+
+877. Phase 4.
+
+878. Phase 5.
+
+879. Phase 6.
+
+880. Phase 7.
+
+881. Phase 8.
+
+882. Phase 9 Prompt 1.
+
+883. Prompt 2.
+
+884. Prompt 3.
+
+885. Prompt 4.
+
+886. Prompt 5.
+
+887. Prompt 6.
+
+888. Auth.
+
+889. Institutions.
+
+890. Memberships.
+
+891. Academic Years.
+
+892. Programs.
+
+893. Levels.
+
+894. Cohorts.
+
+895. Offerings.
+
+896. Calendar.
+
+897. Timetable.
+
+898. Attendance.
+
+899. Attendance risk.
+
+900. Alerts.
+
+901. Assignments.
+
+902. Submission files.
+
+903. Assessments.
+
+904. Question Bank.
+
+905. Attempts.
+
+906. scoring.
+
+907. release.
+
+908. Grades.
+
+909. Grade finalization.
+
+910. Grade release.
+
+911. Notifications.
+
+912. delivery.
+
+913. retries/reminders.
+
+914. Support.
+
+915. Storage.
+
+916. Audit.
+
+917. Platform Admin.
+
+918. Reports V1.
+
+919. Reports V2.
+
+920. Exports.
+
+921. Dashboard.
+
+
+================================================================
+PART FS — ARCHITECTURE CHECK
+================================================================
+
+922. Reports depend on canonical domain services.
+
+923. domains do not depend on Reports.
+
+924. renderers do not query DB.
+
+925. renderers do not authorize.
+
+926. Export orchestration does not own academic semantics.
+
+927. no circular dependency introduced.
+
+
+================================================================
+PART FT — MODULE BOUNDARY CHECK
+================================================================
+
+928. shared schemas remain dependency-safe.
+
+929. Web does not import server internals.
+
+930. API does not import Web.
+
+931. domain boundaries maintained.
+
+
+================================================================
+PART FU — DEPENDENCY AUDIT
+================================================================
+
+932. dependencies added only for source-backed format.
+
+933. no unused packages.
+
+934. no Redis.
+
+935. no BullMQ.
+
+936. no analytics warehouse.
+
+937. no accidental browser-PDF heavy runtime if N/A.
+
+
+================================================================
+PART FV — SECURITY HEADERS
+================================================================
+
+938. Report JSON private.
+
+939. Export binary private.
+
+940. Content-Type correct.
+
+941. nosniff.
+
+942. Content-Disposition safe.
+
+943. CSP unchanged/safe.
+
+944. CORS safe.
+
+
+================================================================
+PART FW — CSRF
+================================================================
+
+945. state-changing ExportJob create/cancel/retry/delete routes follow existing CSRF model.
+
+946. normal Report reads safe.
+
+947. binary download auth exact.
+
+
+================================================================
+PART FX — AUTH TOKEN PRIVACY
+================================================================
+
+948. no token in download URL.
+
+949. no token in filename.
+
+950. no token in logs.
+
+951. no token in export file metadata.
+
+
+================================================================
+PART FY — PII MINIMIZATION
+================================================================
+
+952. Reports only fields needed.
+
+953. Exports no accidental email/phone.
+
+954. Job history no sensitive filters.
+
+955. Audit minimal.
+
+
+================================================================
+PART FZ — SUPPORT / NOTIFICATION CROSS-DOMAIN LEAK
+================================================================
+
+956. Academic Report does not accidentally join Support/Notification metadata.
+
+957. Export doesn't include them.
+
+
+================================================================
+PART GA — STORAGE CROSS-DOMAIN ATTACK
+================================================================
+
+958. Export file key cannot be used with generic attachment route to bypass access.
+
+959. Assignment attachment key cannot be passed as Export file.
+
+960. object category/type validated.
+
+
+================================================================
+PART GB — MIME CONFUSION
+================================================================
+
+961. stored file metadata cannot be changed by client.
+
+962. download uses canonical MIME.
+
+963. no HTML attachment served inline unexpectedly if Export format fixed.
+
+
+================================================================
+PART GC — CONTENT-DISPOSITION INLINE ATTACK
+================================================================
+
+964. Export served as attachment according to policy.
+
+965. no user-controlled inline HTML.
+
+
+================================================================
+PART GD — ZIP BOMB
+================================================================
+
+If XLSX internally ZIP:
+966. generated by server, no uploaded workbook parsing required.
+
+967. no need to invent ZIP-bomb scanner.
+
+968. ensure no untrusted XLSX input path introduced.
+
+
+================================================================
+PART GE — PDF FONT / ASSET PRIVACY
+================================================================
+
+969. server rendering does not expose filesystem font paths.
+
+970. does not return font files.
+
+971. uses approved bundled/system assets.
+
+
+================================================================
+PART GF — URL SANITIZATION
+================================================================
+
+972. deep links server-generated/client route-safe.
+
+973. no javascript URLs.
+
+974. no arbitrary redirect destination from Report values.
+
+
+================================================================
+PART GG — OPEN REDIRECT
+================================================================
+
+975. Export completion redirect/deep link / N/A must be internal validated route.
+
+976. no external `returnUrl` without canonical validation.
+
+
+================================================================
+PART GH — SEARCH PARAM TAMPERING
+================================================================
+
+977. Web URL filters can be manually edited.
+
+978. server validation catches.
+
+979. UI handles invalid values safely.
+
+
+================================================================
+PART GI — BROWSER HISTORY PRIVACY
+================================================================
+
+980. sensitive Report filter IDs may appear in URL according to app conventions.
+
+981. do not include secrets.
+
+982. no scores/data blobs in URL.
+
+
+================================================================
+PART GJ — URL LENGTH DOS
+================================================================
+
+983. huge query params.
+
+984. server/web bounded.
+
+985. complex report filters may use POST query if architecture already chose.
+
+
+================================================================
+PART GK — JSON BODY SIZE
+================================================================
+
+986. Export/report query body bounded by API limits.
+
+987. no giant filter payload.
+
+
+================================================================
+PART GL — CONTENT NEGOTIATION ATTACK
+================================================================
+
+988. invalid Accept header.
+
+989. format must come from validated Export format, not arbitrary MIME request.
+
+
+================================================================
+PART GM — FORMAT EXTENSION MISMATCH
+================================================================
+
+990. XLSX MIME cannot return .csv filename.
+
+991. PDF exact.
+
+992. server controls.
+
+
+================================================================
+PART GN — REPORT CATALOG DIRECT OBJECT MUTATION
+================================================================
+
+993. Static registry not mutable by client.
+
+994. no DB-driven arbitrary SQL/report definition injection.
+
+
+================================================================
+PART GO — CUSTOM REPORT BUILDER AUDIT
+================================================================
+
+995. ensure no accidental generic SQL/filter builder was introduced in Prompt 1–6.
+
+996. If found and not source-backed:
+remove/de-scope.
+
+
+================================================================
+PART GP — MATERIALIZED REPORT CACHE AUDIT
+================================================================
+
+997. no persisted report result tables unless source-backed.
+
+998. no stale duplicated academic truth.
+
+
+================================================================
+PART GQ — FINALIZED HISTORICAL DATA DRIFT
+================================================================
+
+999. closed Academic Year.
+
+1000. finalized Grades.
+
+1001. archived Assignments.
+
+1002. historical Attempts.
+
+1003. Reports/Exports remain historically correct.
+
+
+================================================================
+PART GR — ROLLOVER DRIFT
+================================================================
+
+1004. Year N vs N+1.
+
+1005. Report Year N does not include N+1 resources.
+
+1006. Export same.
+
+
+================================================================
+PART GS — DATA DELETION BEHAVIOR
+================================================================
+
+1007. deleted/archived Student/resource according to canonical soft-delete/history semantics.
+
+1008. Reports do not crash.
+
+1009. no cross-resource remapping.
+
+
+================================================================
+PART GT — EMPTY DATA ATTACK
+================================================================
+
+1010. zero Students.
+
+1011. zero Sessions.
+
+1012. zero Grade Items.
+
+1013. zero Assignments.
+
+1014. zero Assessments.
+
+1015. report no-data explicit.
+
+1016. no divide-by-zero.
+
+1017. no NaN.
+
+1018. no Infinity.
+
+
+================================================================
+PART GU — EXTREME NUMERIC VALUES
+================================================================
+
+1019. score 0.
+
+1020. max score boundary.
+
+1021. decimal precision.
+
+1022. negative value only where domain allows.
+
+1023. huge numeric input rejected by source schema.
+
+1024. no overflow.
+
+
+================================================================
+PART GV — ROUNDING ATTACK
+================================================================
+
+1025. values near .005 boundaries.
+
+1026. Grade Report vs Web vs Export.
+
+1027. Attendance same.
+
+1028. no double rounding.
+
+
+================================================================
+PART GW — LOCALE NUMBER ATTACK
+================================================================
+
+1029. Arabic locale.
+
+1030. English locale.
+
+1031. CSV stable numeric semantics.
+
+1032. XLSX numeric type.
+
+1033. no comma-decimal confusion.
+
+
+================================================================
+PART GX — DATE-ONLY ATTACK
+================================================================
+
+1034. date-only Academic dates around UTC offset.
+
+1035. no previous/next-day shift.
+
+
+================================================================
+PART GY — DST ATTACK
+================================================================
+
+Use a timezone with DST in tests even if current tenant uses non-DST zone.
+
+1036. due dates.
+
+1037. Report date range.
+
+1038. Export formatting.
+
+1039. no process-TZ assumption.
+
+
+================================================================
+PART GZ — MULTI-LANGUAGE FILENAME
+================================================================
+
+1040. Arabic Report title.
+
+1041. English fallback.
+
+1042. safe UTF-8 filename.
+
+1043. no malformed header.
+
+
+================================================================
+PART HA — DOWNLOAD INTERRUPT / RETRY
+================================================================
+
+1044. client aborts half file.
+
+1045. retries.
+
+1046. same completed file remains intact if persisted.
+
+1047. sync generation no corrupt persistent state.
+
+
+================================================================
+PART HB — EXPORT COUNT ESTIMATE DRIFT
+================================================================
+
+1048. preflight count <= limit.
+
+1049. source changes before render > limit.
+
+1050. actual generation must still enforce safe limit.
+
+1051. no unbounded path.
+
+
+================================================================
+PART HC — EXPORT ROW LIMIT OFF-BY-ONE
+================================================================
+
+1052. limit - 1.
+
+1053. exact limit.
+
+1054. limit + 1.
+
+1055. expected deterministic behavior.
+
+
+================================================================
+PART HD — EXPORT COLUMN LIMIT OFF-BY-ONE
+================================================================
+
+1056. same.
+
+
+================================================================
+PART HE — RATE LIMIT OFF-BY-ONE
+================================================================
+
+1057. exact boundary.
+
+1058. next request 429.
+
+1059. reset behavior test clock.
+
+
+================================================================
+PART HF — WORKER RETRY OFF-BY-ONE
+================================================================
+
+If async:
+1060. max attempts exact.
+
+1061. no extra hidden attempt.
+
+
+================================================================
+PART HG — EXPIRY OFF-BY-ONE
+================================================================
+
+If async:
+1062. before expiresAt.
+
+1063. exact expiresAt.
+
+1064. after.
+
+1065. canonical server-time behavior.
+
+
+================================================================
+PART HH — LEASE OFF-BY-ONE
+================================================================
+
+If async:
+1066. before lease expiry.
+
+1067. at expiry.
+
+1068. stale worker handling.
+
+
+================================================================
+PART HI — CLEANUP SAFETY
+================================================================
+
+1069. cleanup namespace exact.
+
+1070. should never delete Assignment/Submission storage objects.
+
+1071. only eligible Export files.
+
+
+================================================================
+PART HJ — DATABASE TRANSACTION LENGTH
+================================================================
+
+1072. Report reads reasonable.
+
+1073. Export generation does not hold write locks for long.
+
+1074. worker state transaction short.
+
+
+================================================================
+PART HK — DEADLOCK / LOCK CONTENTION
+================================================================
+
+1075. concurrent reports.
+
+1076. Grade updates.
+
+1077. Export worker.
+
+1078. no avoidable lock escalation.
+
+
+================================================================
+PART HL — SLOW QUERY PROTECTION
+================================================================
+
+1079. heavy admin report bounded.
+
+1080. query plan reviewed.
+
+1081. indexes evidence-backed.
+
+
+================================================================
+PART HM — TIMEOUT POLICY
+================================================================
+
+1082. use existing API timeout conventions.
+
+1083. do not set "unlimited timeout" as fix.
+
+1084. too-heavy sync becomes rejected/async only if source-backed.
+
+
+================================================================
+PART HN — ERROR RETRY SAFETY
+================================================================
+
+1085. GET Report retry safe.
+
+1086. POST side-effect-free Export query / sync generation may retry only according to client policy.
+
+1087. async Job creation must use idempotency if retryable.
+
+1088. no duplicate jobs.
+
+
+================================================================
+PART HO — CLIENT DOUBLE CLICK
+================================================================
+
+1089. Export button rapid click.
+
+1090. sync CPU flood limited.
+
+1091. async dedupe/rate limit / N/A.
+
+
+================================================================
+PART HP — TAB MULTIPLICATION
+================================================================
+
+1092. same user 5 browser tabs.
+
+1093. rate limits/Job idempotency.
+
+1094. no cross-tab token broadcasting.
+
+
+================================================================
+PART HQ — MULTI-TAB LOGOUT
+================================================================
+
+1095. one tab logout.
+
+1096. another tab Report cache.
+
+1097. server auth blocks future request.
+
+1098. app coordination clears sensitive view according to auth architecture.
+
+
+================================================================
+PART HR — TOCTOU RESOURCE DELETION
+================================================================
+
+1099. Offering authorized at request.
+
+1100. archived/deleted during processing.
+
+1101. sync response coherent.
+
+1102. async revalidation exact.
+
+
+================================================================
+PART HS — TOCTOU STUDENT REMOVAL
+================================================================
+
+1103. Student membership changes mid-report.
+
+1104. historical semantics vs current auth handled separately.
+
+
+================================================================
+PART HT — NO RAW ORM SERIALIZATION
+================================================================
+
+1105. Search Reports/Exports for spreading DB rows.
+
+1106. use explicit projection.
+
+
+================================================================
+PART HU — NO `SELECT *`
+================================================================
+
+1107. inspect raw SQL if any.
+
+1108. avoid broad columns containing private data.
+
+
+================================================================
+PART HV — SQL INJECTION AUDIT
+================================================================
+
+1109. raw SQL fragments parameterized.
+
+1110. sort allowlist.
+
+1111. filters parameterized.
+
+1112. no string concatenation.
+
+
+================================================================
+PART HW — REGEX DOS
+================================================================
+
+1113. if search uses regex:
+avoid unsafe user regex.
+
+1114. preferably ILIKE/parameterized.
+
+1115. no catastrophic pattern.
+
+
+================================================================
+PART HX — FILE HANDLE LEAK
+================================================================
+
+1116. repeated exports/downloads.
+
+1117. inspect open handle behavior where test environment allows.
+
+1118. streams closed.
+
+
+================================================================
+PART HY — TEMP DIRECTORY LEAK
+================================================================
+
+1119. repeated failure cases.
+
+1120. temp directory returns to baseline.
+
+
+================================================================
+PART HZ — MEMORY LEAK
+================================================================
+
+1121. repeated large sync exports.
+
+1122. no unbounded retained buffers/query caches.
+
+
+================================================================
+PART IA — ASYNC MEMORY LEAK
+================================================================
+
+If worker:
+1123. many jobs sequentially.
+
+1124. memory returns/stabilizes.
+
+
+================================================================
+PART IB — HISTORY PAGINATION PRIVACY
+================================================================
+
+1125. page cursors cannot move into another user's jobs.
+
+1126. count totals owner-scoped.
+
+
+================================================================
+PART IC — AUDIT LOG PRIVACY
+================================================================
+
+1127. Export audit doesn't contain full rows.
+
+1128. no full filter JSON if sensitive.
+
+1129. no private file path.
+
+
+================================================================
+PART ID — AUDIT AUTHORIZATION
+================================================================
+
+1130. Report/export Audit itself remains accessible only according to existing Audit permissions.
+
+1131. Student cannot infer staff Export activity.
+
+
+================================================================
+PART IE — NOTIFICATION DEEP-LINK IDOR
+================================================================
+
+If completion Notification:
+1132. copy deep link to another user.
+
+1133. blocked.
+
+
+================================================================
+PART IF — NOTIFICATION CONTENT PRIVACY
+================================================================
+
+1134. no Grade score.
+
+1135. no private Student list.
+
+1136. no answer content.
+
+1137. no public file URL.
+
+
+================================================================
+PART IG — REPORT EMPTY STATE PRIVACY
+================================================================
+
+1138. inaccessible resource should not produce "0 students" if that reveals existence.
+
+1139. auth check first.
+
+
+================================================================
+PART IH — COUNT ENDPOINT PRIVACY
+================================================================
+
+1140. any Report count/catalog/count summary endpoint must be authorization-scoped.
+
+1141. no hidden-resource counts.
+
+
+================================================================
+PART II — EXPORT PREFLIGHT COUNT PRIVACY
+================================================================
+
+1142. too-large preflight cannot reveal unauthorized row count.
+
+1143. authorization before count.
+
+
+================================================================
+PART IJ — SEARCH PRIVACY
+================================================================
+
+If report Student selector/search:
+
+1144. Teacher searches out-of-scope Student name.
+
+1145. should not reveal.
+
+1146. Admin cross-Tenant not reveal.
+
+
+================================================================
+PART IK — FILTER OPTIONS PRIVACY
+================================================================
+
+1147. Offering options.
+
+1148. Student options.
+
+1149. Grade Items.
+
+1150. Assessments.
+
+1151. all authorization-scoped.
+
+
+================================================================
+PART IL — CATALOG CACHE PRIVACY
+================================================================
+
+1152. Admin Report catalog not reused after switch Student.
+
+1153. Export formats same.
+
+
+================================================================
+PART IM — SSR / PRELOAD / ROUTE DATA
+================================================================
+
+If app uses route preload:
+1154. no unauthorized Report data prefetched before auth.
+
+
+================================================================
+PART IN — DIRECT BROWSER URL
+================================================================
+
+1155. unauthorized `/reports/...`.
+
+1156. frontend guard.
+
+1157. API guard.
+
+1158. no flash of cached private content.
+
+
+================================================================
+PART IO — ERROR BOUNDARY PRIVACY
+================================================================
+
+1159. Web error boundary does not dump API body containing private data.
+
+1160. production UI no stack.
+
+
+================================================================
+PART IP — DEV-ONLY DEBUG ENDPOINTS
+================================================================
+
+1161. Search Reports/Exports debug routes.
+
+1162. none exposed in normal app unintentionally.
+
+
+================================================================
+PART IQ — TEST-ONLY AUTH BYPASS
+================================================================
+
+1163. test fixtures/helpers not registered in production runtime.
+
+
+================================================================
+PART IR — ENV FLAGS
+================================================================
+
+1164. local-first feature flags cannot accidentally disable auth/RLS in normal local dev.
+
+1165. no `DISABLE_REPORT_AUTH=true` type bypass unless test-only strictly isolated.
+
+
+================================================================
+PART IS — SECRET AUDIT
+================================================================
+
+1166. no secrets required for local Reports/Exports.
+
+1167. no secret hardcoded.
+
+
+================================================================
+PART IT — DEPENDENCY SECURITY REVIEW
+================================================================
+
+For XLSX/PDF dependencies actually added:
+
+1168. check package usage.
+
+1169. avoid unsafe eval/shell.
+
+1170. no remote rendering by default.
+
+1171. no need to upgrade unrelated package unless concrete issue.
+
+
+================================================================
+PART IU — SOURCE-FIRST DEFECT FIXING
+================================================================
+
+If tests expose ambiguous behavior:
+
+1172. re-read source.
+
+1173. inspect canonical domain.
+
+1174. do not choose generic SaaS assumption.
+
+
+================================================================
+PART IV — NO SCHEMA CHURN
+================================================================
+
+1175. Prompt 7 expected migration:
+0.
+
+1176. Migration only for a real discovered DB-level security/constraint/index defect.
+
+1177. At most one cohesive migration unless multiple genuinely independent critical fixes make this impossible.
+
+1178. No feature tables.
+
+
+================================================================
+PART IW — NO DEPENDENCY CHURN
+================================================================
+
+1179. Expected runtime dependency delta:
+0.
+
+1180. Do not add pentest/security package unnecessarily.
+
+1181. Use current test stack.
+
+
+================================================================
+PART IX — FOCUSED SECURITY TEST SUITES
+================================================================
+
+Create/extend organized tests, not one giant unreadable file.
+
+Suggested conceptual groups:
+
+1182. reports.authorization.adversarial.
+
+1183. reports.semantic-parity.
+
+1184. reports.cache-isolation.
+
+1185. exports.authorization.adversarial.
+
+1186. exports.injection.
+
+1187. exports.filesystem-security.
+
+1188. export-jobs.adversarial / N/A.
+
+1189. rls.reports-exports.
+
+1190. performance.abuse.
+
+Follow repository conventions.
+
+
+================================================================
+PART IY — REPEAT CRITICAL ATTACKS
+================================================================
+
+Run twice:
+
+1191. Student peer Report attack.
+
+1192. Teacher out-of-scope.
+
+1193. Admin cross-Tenant.
+
+1194. Platform Admin.
+
+1195. unreleased Grade.
+
+1196. unreleased Assessment.
+
+1197. answer key.
+
+1198. report/export parity.
+
+1199. CSV injection.
+
+1200. XLSX injection / N/A.
+
+1201. PDF SSRF / N/A.
+
+1202. Export IDOR.
+
+1203. async Job IDOR / N/A.
+
+1204. pooled tenant context.
+
+1205. cache tenant switch.
+
+1206. persona switch.
+
+1207. stale network response.
+
+1208. too-large boundary.
+
+
+================================================================
+PART IZ — FULL QUALITY GATES
+================================================================
+
+1209. Master Architecture Reconciliation:
+PASS.
+
+1210. Phase-9 Implementation Inventory:
+PASS.
+
+1211. Duplicate Domain Logic Audit:
+PASS.
+
+1212. Student Privacy:
+PASS.
+
+1213. Teacher Scope:
+PASS.
+
+1214. Tenant Admin Isolation:
+PASS.
+
+1215. Platform Admin Boundary:
+PASS.
+
+1216. Academic Hierarchy Authorization:
+PASS.
+
+1217. Filter Security:
+PASS.
+
+1218. Sort Security:
+PASS.
+
+1219. Pagination Security:
+PASS.
+
+1220. DTO Projection:
+PASS.
+
+1221. Aggregate Privacy:
+PASS.
+
+1222. Attendance Parity:
+PASS.
+
+1223. Grade Parity:
+PASS.
+
+1224. Assignment Parity:
+PASS.
+
+1225. Assessment Parity:
+PASS.
+
+1226. Academic Progress:
+PASS / N/A.
+
+1227. Unreleased Grade Privacy:
+PASS.
+
+1228. Unreleased Assessment Privacy:
+PASS.
+
+1229. Answer-Key Privacy:
+PASS.
+
+1230. Report/Export Parity:
+PASS.
+
+1231. CSV Injection:
+PASS / N/A.
+
+1232. XLSX Injection:
+PASS / N/A.
+
+1233. PDF Security:
+PASS / N/A.
+
+1234. Filename/Header Safety:
+PASS.
+
+1235. Sync Export Privacy:
+PASS.
+
+1236. Async Export Security:
+PASS / N/A.
+
+1237. Export Job Ownership:
+PASS / N/A.
+
+1238. Permission Revalidation:
+PASS / N/A.
+
+1239. Expiry:
+PASS / N/A.
+
+1240. Crash Recovery:
+PASS / N/A.
+
+1241. RLS:
+PASS.
+
+1242. Pooled DB Context:
+PASS.
+
+1243. Cache Isolation:
+PASS.
+
+1244. Browser Cache:
+PASS.
+
+1245. Log Privacy:
+PASS.
+
+1246. Error Privacy:
+PASS.
+
+1247. Rate Limits:
+PASS.
+
+1248. Query Bounds:
+PASS.
+
+1249. CPU Bounds:
+PASS.
+
+1250. Memory Bounds:
+PASS.
+
+1251. Disk Bounds:
+PASS / N/A.
+
+1252. Failure Injection:
+PASS.
+
+1253. Concurrency:
+PASS.
+
+1254. Fresh Install:
+PASS.
+
+1255. Legacy Upgrade:
+PASS.
+
+1256. Full Regression:
+PASS.
+
+1257. Typecheck:
+PASS.
+
+1258. Lint:
+PASS.
+
+1259. Build:
+PASS.
+
+1260. OpenAPI:
+PASS.
+
+1261. Architecture:
+PASS.
+
+1262. Module Boundaries:
+PASS.
+
+1263. Security Headers:
+PASS.
+
+1264. db:check:
+PASS.
+
+1265. db:generate:
+CLEAN.
+
+
+================================================================
+PART JA — ZERO BLOCKER REQUIREMENT
+================================================================
+
+Before declaring Prompt 7 complete:
+
+1266. Known CRITICAL security blockers = 0.
+
+1267. Known HIGH privacy blockers = 0.
+
+1268. Known cross-Tenant leaks = 0.
+
+1269. Known peer Student leaks = 0.
+
+1270. Known Teacher scope leaks = 0.
+
+1271. Known Platform Admin academic bypasses = 0.
+
+1272. Known unreleased Grade leaks = 0.
+
+1273. Known unreleased Assessment leaks = 0.
+
+1274. Known answer-key leaks = 0.
+
+1275. Known Export IDOR = 0.
+
+1276. Known RLS tenant leaks = 0.
+
+1277. Known cache identity leaks = 0.
+
+1278. Known unbounded Export paths = 0.
+
+1279. Known injection vulnerabilities in supported formats = 0.
+
+
+================================================================
+PART JB — BLOCKER POLICY
+================================================================
+
+If any blocker remains:
+
+DO NOT say:
+
+PHASE 9 PROMPT 7 COMPLETE.
+
+Instead return:
+
+PHASE 9 — PROMPT 7: NOT COMPLETE
+
+and list exact blockers.
+
+Fix everything reasonably fixable in this prompt before stopping.
+
+
+================================================================
+STRICT OUT OF SCOPE
+================================================================
+
+Do NOT use this Hardening Prompt to add:
+
+1280. new Report family.
+
+1281. new dashboard.
+
+1282. new chart system.
+
+1283. custom Report builder.
+
+1284. arbitrary SQL builder.
+
+1285. new GPA.
+
+1286. rank.
+
+1287. percentile.
+
+1288. new Attendance risk model.
+
+1289. new Grade lifecycle.
+
+1290. new Assignment lifecycle.
+
+1291. new Assessment engine.
+
+1292. new Export format without source requirement.
+
+1293. async Export if Prompt 6/source says N/A.
+
+1294. scheduled exports.
+
+1295. emailed exports.
+
+1296. sharing links.
+
+1297. cloud storage.
+
+1298. Redis.
+
+1299. BullMQ.
+
+1300. queue.
+
+1301. warehouse.
+
+1302. external BI.
+
+1303. production cloud.
+
+1304. Capacitor.
+
+1305. Phase-10 localization.
+
+
+================================================================
+GIT BOUNDARY
+================================================================
+
+1306. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1307. Preserve unrelated worktree changes.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE / INVENTORY
+[ ] Master Architecture Reports re-read
+[ ] Export requirements re-read
+[ ] actual Reports inventory
+[ ] actual formats inventory
+[ ] async decision verified
+[ ] actual routes inventoried
+[ ] actual tables/migrations inventoried
+[ ] no invented feature added
+
+AUTH
+[ ] unauthenticated Report blocked
+[ ] unauthenticated Export blocked
+[ ] forged actor blocked
+[ ] forged role blocked
+[ ] forged persona blocked
+[ ] forged permission blocked
+[ ] feature flag bypass blocked
+
+TENANT
+[ ] forged tenant blocked
+[ ] cross-Tenant Academic Year blocked
+[ ] Program blocked
+[ ] Level blocked
+[ ] Cohort blocked
+[ ] Offering blocked
+[ ] Student blocked
+[ ] Grade Item blocked
+[ ] Assignment blocked
+[ ] Assessment blocked
+[ ] Export blocked
+[ ] Job blocked / N/A
+
+STUDENT
+[ ] peer Attendance blocked
+[ ] peer Grade blocked
+[ ] peer Assignment blocked
+[ ] peer Submission blocked
+[ ] peer Assessment blocked
+[ ] peer Attempt blocked
+[ ] peer Progress blocked / N/A
+[ ] peer Export blocked
+[ ] peer Job blocked / N/A
+[ ] peer aggregates reviewed
+
+TEACHER
+[ ] managed Offering allowed
+[ ] unmanaged Offering blocked
+[ ] broad Cohort bypass blocked
+[ ] broad Program bypass blocked
+[ ] broad Level bypass blocked
+[ ] out-of-scope Student blocked
+[ ] Export scope exact
+[ ] stale permission behavior exact
+
+ADMIN
+[ ] own tenant
+[ ] cross-Tenant blocked
+[ ] no forged tenant
+[ ] Job/file access exact / N/A
+
+PLATFORM ADMIN
+[ ] no implicit Attendance
+[ ] no implicit Grades
+[ ] no implicit Assignments
+[ ] no implicit Assessments
+[ ] no implicit Progress
+[ ] no implicit Export
+[ ] no implicit Job history
+[ ] no implicit download
+[ ] fake membership 0
+[ ] RLS bypass 0
+
+ACADEMIC HIERARCHY
+[ ] Year mismatch blocked
+[ ] Program/Level mismatch blocked
+[ ] Level/Cohort mismatch blocked
+[ ] Offering/Year mismatch blocked
+[ ] Student/Offering mismatch blocked
+[ ] archived resources safe
+[ ] historical resources safe
+
+FILTERS
+[ ] allowlist
+[ ] unknown keys rejected
+[ ] nested operators rejected
+[ ] giant arrays bounded
+[ ] includeHidden blocked
+[ ] includePeers blocked
+[ ] includeUnreleased blocked
+[ ] bypassRls blocked
+[ ] arbitrary columns blocked
+[ ] arbitrary formula blocked
+[ ] arbitrary groupBy blocked
+
+DATE / TIME
+[ ] malformed dates blocked
+[ ] from>to blocked
+[ ] huge range bounded
+[ ] Academic Year boundary
+[ ] process timezone independence
+[ ] no Baghdad hardcode
+[ ] date-only no shift
+[ ] DST test
+
+SORT
+[ ] allowlist
+[ ] SQL injection blocked
+[ ] relation sort blocked
+[ ] hidden field sort blocked
+[ ] stable tie-break
+
+PAGINATION
+[ ] negative blocked
+[ ] huge page bounded
+[ ] malformed cursor blocked
+[ ] cross-Tenant cursor blocked
+[ ] cross-Report cursor blocked
+[ ] changed-filter cursor safe
+[ ] no unlimited
+
+DTO
+[ ] Student fields explicit
+[ ] staff fields explicit
+[ ] ORM spread audit clean
+[ ] email leak 0
+[ ] phone leak 0
+[ ] auth subject leak 0
+[ ] storage key leak 0
+[ ] signed URL leak 0
+[ ] answer key leak 0
+[ ] hidden Grade leak 0
+
+ATTENDANCE
+[ ] operational/report parity
+[ ] export parity / N/A
+[ ] missing record canonical
+[ ] future Session canonical
+[ ] cancelled Session canonical
+[ ] holiday canonical
+[ ] reschedule canonical
+[ ] enrollment period canonical
+[ ] zero denominator safe
+[ ] risk parity
+[ ] Alert history distinct
+
+GRADES
+[ ] zero != missing
+[ ] missing != pending
+[ ] pending != zero
+[ ] excluded exact
+[ ] exempt exact / N/A
+[ ] current exact
+[ ] finalized stable
+[ ] released separate
+[ ] Student unreleased leak 0
+[ ] hidden Item leak 0
+[ ] Assignment source parity
+[ ] Assessment source parity
+[ ] no double rounding
+
+ASSIGNMENTS
+[ ] due boundary
+[ ] timezone
+[ ] extension / N/A
+[ ] late parity
+[ ] not submitted != zero
+[ ] grading state exact
+[ ] historical lifecycle exact
+
+ASSESSMENTS
+[ ] started
+[ ] submitted
+[ ] scored
+[ ] grading complete
+[ ] released
+[ ] states distinct
+[ ] Attempt selection canonical
+[ ] multiple Attempt parity
+[ ] historical Question binding
+[ ] unreleased leak 0
+[ ] answer key leak 0
+[ ] correct-answer leak 0
+
+ACADEMIC PROGRESS
+[ ] source-backed / N/A
+[ ] canonical components
+[ ] invented weights 0
+[ ] GPA invention 0
+[ ] rank invention 0
+[ ] engagement-score invention 0
+
+REPORT / EXPORT PARITY
+[ ] Attendance
+[ ] Grades
+[ ] Assignments
+[ ] Assessments
+[ ] Progress / N/A
+[ ] row count
+[ ] sort
+[ ] values
+[ ] visibility
+[ ] summary
+
+CSV
+[ ] supported / N/A
+[ ] formula injection blocked
+[ ] leading whitespace attack blocked
+[ ] control-prefix attack blocked
+[ ] numeric negatives preserved
+[ ] Unicode safe
+[ ] embedded quotes/newlines safe
+
+XLSX
+[ ] supported / N/A
+[ ] formula injection blocked
+[ ] cell types safe
+[ ] sheet names safe
+[ ] negative numeric preserved
+[ ] memory bounded
+
+PDF
+[ ] supported / N/A
+[ ] script blocked
+[ ] HTML not executed
+[ ] SSRF blocked
+[ ] local file blocked
+[ ] remote URL blocked
+[ ] long content bounded
+[ ] RTL safe
+
+FILENAMES / HEADERS
+[ ] CRLF blocked
+[ ] path traversal blocked
+[ ] control chars safe
+[ ] Unicode safe
+[ ] MIME exact
+[ ] extension exact
+[ ] no private filename leak on forbidden request
+[ ] nosniff
+[ ] no-store/private
+
+SYNC EXPORT
+[ ] auth exact
+[ ] format capability exact
+[ ] column capability exact
+[ ] no pageSize=all
+[ ] max exact
+[ ] max+1 blocked
+[ ] no silent truncation
+[ ] memory bounded
+[ ] client abort safe
+
+ASYNC EXPORT
+[ ] source-backed / N/A
+[ ] Job ownership
+[ ] cross-user blocked
+[ ] cross-Tenant blocked
+[ ] Platform Admin blocked
+[ ] mass assignment blocked
+[ ] idempotency
+[ ] duplicate claim blocked
+[ ] stale worker blocked
+[ ] permission revalidation
+[ ] download reauthorization
+[ ] cancel race
+[ ] retry race
+[ ] expiry race
+[ ] partial file unavailable
+[ ] crash recovery
+[ ] orphan cleanup
+[ ] no public URL
+[ ] no permanent signed URL
+
+STORAGE
+[ ] private
+[ ] correct object category
+[ ] no object-key client authority
+[ ] path traversal blocked
+[ ] symlink blocked / N/A
+[ ] partial file private
+[ ] cleanup safe
+[ ] unrelated files untouched
+
+EXPIRY
+[ ] source-backed / N/A
+[ ] logical expiry enforced
+[ ] physical residue cannot bypass
+[ ] UI exact
+
+NOTIFICATIONS
+[ ] source-backed / N/A
+[ ] no duplicate completion
+[ ] no public link
+[ ] no sensitive content
+[ ] delivery failure independent
+
+RLS
+[ ] canonical domain RLS
+[ ] Phase-9 table RLS / N/A
+[ ] no Report bypass role
+[ ] peer direct DB blocked
+[ ] cross-Tenant direct DB blocked
+[ ] missing context safe
+[ ] privileged worker safe
+
+POOLED DB
+[ ] A→B
+[ ] commit
+[ ] rollback
+[ ] error path
+[ ] worker A→B / N/A
+[ ] no context leak
+
+CACHE
+[ ] query keys tenant
+[ ] identity
+[ ] persona
+[ ] Report
+[ ] filters
+[ ] sort
+[ ] page
+[ ] tenant switch
+[ ] persona switch
+[ ] user switch
+[ ] logout
+[ ] stale response
+[ ] catalog cache
+[ ] Export history cache / N/A
+
+BROWSER PRIVACY
+[ ] no localStorage Report rows
+[ ] no sessionStorage Report rows
+[ ] no persistent Export blobs
+[ ] object URL revoked
+[ ] service-worker private cache blocked
+[ ] public HTTP caching blocked
+
+LOGS
+[ ] Report rows 0
+[ ] Grade values minimized
+[ ] answers 0
+[ ] answer keys 0
+[ ] file bytes 0
+[ ] object paths 0
+[ ] tokens 0
+
+ERRORS
+[ ] no SQL
+[ ] no stack
+[ ] no local path
+[ ] no object key
+[ ] no renderer internals
+[ ] no peer metadata
+[ ] no hidden existence leak beyond canonical policy
+
+RATE LIMIT
+[ ] Report reads
+[ ] sync Export
+[ ] async create / N/A
+[ ] status polling / N/A
+[ ] download
+[ ] 429 no auth-refresh loop
+[ ] bypass attempts tested
+
+DOS
+[ ] max date range
+[ ] max ID arrays
+[ ] max page
+[ ] max rows
+[ ] max columns
+[ ] long strings
+[ ] CPU
+[ ] memory
+[ ] disk / N/A
+[ ] worker queue / N/A
+[ ] cleanup batch / N/A
+
+FAILURE INJECTION
+[ ] auth
+[ ] resource policy
+[ ] Attendance
+[ ] Grade
+[ ] Assignment
+[ ] Assessment
+[ ] CSV
+[ ] XLSX / N/A
+[ ] PDF / N/A
+[ ] storage / N/A
+[ ] DB
+[ ] Notification / N/A
+[ ] realtime
+[ ] client abort
+[ ] no partial private output
+
+CONCURRENCY
+[ ] source changes during Report
+[ ] summary/detail consistency
+[ ] Grade release race
+[ ] Assessment release race
+[ ] permission change
+[ ] tenant switch
+[ ] logout
+[ ] duplicate Export
+[ ] async races / N/A
+[ ] valid final states only
+
+PROCESS RESTART
+[ ] async N/A
+OR
+[ ] queued recover
+[ ] stale running recover
+[ ] terminal not replayed
+[ ] no startup storm
+
+FRESH INSTALL
+[ ] clean DB
+[ ] Tenant A/B
+[ ] Student A/B
+[ ] Teacher scoped
+[ ] Admin
+[ ] Platform Admin
+[ ] Reports attacks
+[ ] Export attacks
+[ ] RLS attacks
+[ ] Web/cache attacks
+[ ] async attacks / N/A
+[ ] no cloud
+[ ] PASS
+
+UPGRADE
+[ ] historical Attendance stable
+[ ] Grade stable
+[ ] Assignment stable
+[ ] Assessment stable
+[ ] Reports V1 stable
+[ ] Export compatibility
+[ ] no generated Job storm
+[ ] no generated file storm
+[ ] PASS
+
+BOOTSTRAP
+[ ] PASS x2
+[ ] duplicate definitions 0
+[ ] Jobs 0 unless fixture
+[ ] files 0
+[ ] Notifications 0
+
+REGRESSION
+[ ] Phase 1 green
+[ ] Phase 2 green
+[ ] Phase 3 green
+[ ] Phase 4 green
+[ ] Phase 5 green
+[ ] Phase 6 green
+[ ] Phase 7 green
+[ ] Phase 8 green
+[ ] Phase 9 Prompt 1 green
+[ ] Prompt 2 green
+[ ] Prompt 3 green
+[ ] Prompt 4 green
+[ ] Prompt 5 green
+[ ] Prompt 6 green
+[ ] Auth green
+[ ] Academic Structure green
+[ ] Calendar green
+[ ] Timetable green
+[ ] Attendance green
+[ ] Risk green
+[ ] Alerts green
+[ ] Assignments green
+[ ] Assessments green
+[ ] Question Bank green
+[ ] Attempts green
+[ ] Grades green
+[ ] Notifications green
+[ ] Support green
+[ ] Storage green
+[ ] Audit green
+[ ] Platform Admin green
+[ ] Reports V1 green
+[ ] Reports V2 green
+[ ] Exports green
+[ ] Dashboard green
+
+QUALITY
+[ ] source reconciliation green
+[ ] authorization green
+[ ] privacy green
+[ ] tenant isolation green
+[ ] semantic parity green
+[ ] export parity green
+[ ] injection security green
+[ ] file safety green
+[ ] RLS green
+[ ] cache isolation green
+[ ] logging privacy green
+[ ] error privacy green
+[ ] rate limits green
+[ ] DOS bounds green
+[ ] failure injection green
+[ ] concurrency green
+[ ] restart recovery green / N/A
+[ ] fresh install green
+[ ] upgrade green
+[ ] full regression green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] OpenAPI green
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] Security Headers green
+[ ] db:check green
+[ ] db:generate CLEAN
+
+ZERO BLOCKERS
+[ ] CRITICAL = 0
+[ ] HIGH privacy = 0
+[ ] cross-Tenant = 0
+[ ] peer leaks = 0
+[ ] Teacher scope leaks = 0
+[ ] Platform Admin bypass = 0
+[ ] unreleased Grade leak = 0
+[ ] unreleased Assessment leak = 0
+[ ] answer-key leak = 0
+[ ] Export IDOR = 0
+[ ] RLS tenant leak = 0
+[ ] cache identity leak = 0
+[ ] unbounded Export = 0
+[ ] supported-format injection vulnerability = 0
+
+REPEATABILITY
+[ ] Student peer attacks PASS x2
+[ ] Teacher scope PASS x2
+[ ] Admin cross-Tenant PASS x2
+[ ] Platform Admin PASS x2
+[ ] Attendance parity PASS x2
+[ ] Grade parity PASS x2
+[ ] Assignment parity PASS x2
+[ ] Assessment parity PASS x2
+[ ] Unreleased Grade PASS x2
+[ ] Unreleased Assessment PASS x2
+[ ] Answer-Key Privacy PASS x2
+[ ] Report/Export Parity PASS x2
+[ ] CSV Injection PASS x2 / N/A
+[ ] XLSX Injection PASS x2 / N/A
+[ ] PDF Security PASS x2 / N/A
+[ ] Export IDOR PASS x2
+[ ] Async Job IDOR PASS x2 / N/A
+[ ] Pooled Context PASS x2
+[ ] Tenant Switch PASS x2
+[ ] Persona Switch PASS x2
+[ ] Stale Response PASS x2
+[ ] Too-Large PASS x2
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+DEPENDENCIES
+[ ] runtime delta expected 0
+[ ] no unnecessary package
+[ ] no Redis
+[ ] no BullMQ
+[ ] no queue
+[ ] no cloud SDK
+[ ] no unrelated upgrades
+
+EXTERNAL
+[ ] production cloud NONE
+[ ] hosted Supabase NOT REQUIRED
+[ ] public storage NONE
+[ ] external BI NONE
+[ ] manual setup NONE
+
+GIT
+[ ] no commit
+[ ] no push
+
+
+================================================================
+FINAL HARDENED ARCHITECTURE TARGET
+================================================================
+
+REPORT REQUEST:
+
+ACTOR
+  │
+  ▼
+AUTHENTICATION
+  │
+  ▼
+TENANT / PERSONA
+  │
+  ▼
+REPORT PERMISSION
+  │
+  ▼
+RESOURCE AUTHORIZATION
+  │
+  ▼
+FILTER VALIDATION
+  │
+  ▼
+FILTER AUTHORIZATION
+  │
+  ▼
+CANONICAL DOMAIN READ
+  │
+  ▼
+AUDIENCE-SAFE PROJECTION
+  │
+  ▼
+REPORT RESPONSE
+
+
+Never:
+
+CLIENT FILTER ID
+=
+AUTHORIZATION
+
+
+Never:
+
+SAME TENANT
+=
+ALL DATA
+
+
+Never:
+
+PLATFORM ADMIN
+=
+TENANT ACADEMIC SUPERUSER
+
+
+Attendance:
+
+CANONICAL ATTENDANCE
+      │
+      ├── Operational UI
+      ├── Risk
+      ├── Report
+      └── Export
+
+all must agree.
+
+
+Grades:
+
+CANONICAL GRADEBOOK
+      │
+      ├── Teacher Gradebook
+      ├── Student Grade View
+      ├── Report
+      └── Export
+
+with:
+
+ZERO ≠ MISSING
+PENDING ≠ ZERO
+CURRENT ≠ FINALIZED
+FINALIZED ≠ RELEASED
+
+
+Assignments:
+
+CANONICAL ASSIGNMENT / SUBMISSION
+      │
+      ├── Operational
+      ├── Report
+      └── Export
+
+No second late formula.
+
+
+Assessments:
+
+CANONICAL ATTEMPT / SCORING / RELEASE
+      │
+      ├── Operational
+      ├── Gradebook source
+      ├── Report
+      └── Export
+
+No rescoring.
+No current-version substitution.
+No answer-key leak.
+
+
+Export:
+
+CANONICAL REPORT
+      │
+      ▼
+AUDIENCE-SAFE EXPORT PROJECTION
+      │
+      ├── CSV
+      ├── XLSX
+      └── PDF
+
+Format never escalates authority.
+
+
+Student:
+
+STUDENT A
+   │
+   ▼
+OWN REPORT / OWN EXPORT
+
+STUDENT A
+   │
+   X
+STUDENT B
+
+
+Teacher:
+
+TEACHER
+   │
+   ▼
+MANAGED RESOURCE
+   │
+   ▼
+REPORT / EXPORT
+
+TEACHER
+   │
+   X
+UNMANAGED RESOURCE
+
+
+Async, only if source-backed:
+
+CREATE
+  │
+  ▼
+AUTHORIZE
+  │
+  ▼
+DURABLE JOB
+  │
+  ▼
+CLAIM
+  │
+  ▼
+REAUTHORIZE
+  │
+  ▼
+CANONICAL EXPORT
+  │
+  ▼
+PRIVATE FILE
+  │
+  ▼
+COMPLETED
+  │
+  ▼
+AUTHORIZED DOWNLOAD
+
+
+File existence never grants authority.
+
+
+Expiry:
+
+PHYSICAL FILE EXISTS
++
+LOGICALLY EXPIRED
+=
+DOWNLOAD BLOCKED
+
+
+Cache:
+
+TENANT A / ADMIN DATA
+      │
+      X
+TENANT B / TEACHER / STUDENT CACHE
+
+
+RLS:
+
+APPLICATION AUTHORIZATION
+       │
+       +
+       ▼
+RLS DEFENSE-IN-DEPTH
+
+
+not:
+
+"RLS will fix server bugs."
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a separate giant implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+PASS values
+test counts
+routes
+files
+migration IDs
+formats
+async behavior
+security evidence
+
+If blockers remain, say NOT COMPLETE.
+
+Use approximately this format:
+
+
+PHASE 9 — PROMPT 7: COMPLETE
+or
+PHASE 9 — PROMPT 7: NOT COMPLETE
+
+
+Phase-9 Adversarial Hardening:
+<PASS / NOT COMPLETE>
+
+
+Master Architecture Reconciliation:
+PASS
+
+Actual Report Families:
+<actual>
+
+Actual Export Formats:
+<actual>
+
+Async Export:
+<REQUIRED / NOT SOURCE-BACKED>
+
+Unexpected non-source-backed features found:
+<actual / NONE>
+
+Missing source-backed Phase-9 requirements:
+<actual / NONE>
+
+
+Authorization Attack Matrix:
+PASS
+
+Unauthenticated access:
+BLOCKED
+
+Forged tenant:
+BLOCKED
+
+Forged role/persona:
+BLOCKED
+
+Student peer Reports:
+BLOCKED
+
+Teacher unmanaged resources:
+BLOCKED
+
+Tenant Admin cross-Tenant:
+BLOCKED
+
+Platform Admin tenant academic access:
+BLOCKED
+
+
+Academic Hierarchy:
+PASS
+
+Year mismatch:
+BLOCKED
+
+Program/Level mismatch:
+BLOCKED
+
+Level/Cohort mismatch:
+BLOCKED
+
+Offering/Year mismatch:
+BLOCKED
+
+Student/Offering mismatch:
+BLOCKED
+
+
+Filter Security:
+PASS
+
+Unknown filters:
+BLOCKED
+
+includeHidden:
+BLOCKED
+
+includeUnreleased:
+BLOCKED
+
+includePeers:
+BLOCKED
+
+Arbitrary columns:
+BLOCKED
+
+Arbitrary formula/groupBy:
+BLOCKED
+
+Huge arrays:
+<actual>
+
+Date abuse:
+BLOCKED
+
+
+Sort / Pagination:
+PASS
+
+Sort injection:
+BLOCKED
+
+Huge page:
+BLOCKED
+
+Cross-Tenant cursor:
+BLOCKED
+
+Cross-Report cursor:
+BLOCKED
+
+
+DTO Privacy:
+PASS
+
+Student PII overfetch:
+0
+
+Peer fields:
+0
+
+Storage-key leaks:
+0
+
+Signed-URL leaks:
+0
+
+Answer-key fields:
+0
+
+
+Attendance Adversarial Parity:
+PASS
+
+Missing-record parity:
+PASS
+
+Future-session parity:
+PASS
+
+Cancelled-session parity:
+PASS
+
+Holiday parity:
+PASS
+
+Reschedule parity:
+PASS
+
+Risk parity:
+PASS
+
+Current-risk/Alert confusion:
+0
+
+
+Grade Adversarial Parity:
+PASS
+
+Zero:
+PASS
+
+Missing:
+PASS
+
+Pending:
+PASS
+
+Excluded:
+PASS
+
+Exempt:
+<PASS / N/A>
+
+Current vs Finalized:
+PASS
+
+Finalized vs Released:
+PASS
+
+Student unreleased Grade leaks:
+0
+
+Hidden Grade Item leaks:
+0
+
+Precision drift:
+0
+
+
+Assignment Adversarial Parity:
+PASS
+
+Due boundary:
+PASS
+
+Late semantics:
+PASS
+
+Not-submitted vs zero:
+PASS
+
+Lifecycle drift:
+0
+
+
+Assessment Adversarial Parity:
+PASS
+
+Attempt lifecycle:
+PASS
+
+Attempt selection:
+PASS
+
+Historical Question binding:
+PASS
+
+Unreleased result leaks:
+0
+
+Answer-key leaks:
+0
+
+Correct-answer leaks:
+0
+
+
+Academic Progress:
+<PASS / N/A>
+
+Invented formulas:
+0
+
+
+Report / Export Parity:
+PASS
+
+Attendance:
+<PASS / N/A>
+
+Grades:
+<PASS / N/A>
+
+Assignments:
+<PASS / N/A>
+
+Assessments:
+<PASS / N/A>
+
+Progress:
+<PASS / N/A>
+
+
+CSV Security:
+<PASS / N/A>
+
+Formula injection:
+<BLOCKED / N/A>
+
+Negative numeric regression:
+<PASS / N/A>
+
+
+XLSX Security:
+<PASS / N/A>
+
+Formula injection:
+<BLOCKED / N/A>
+
+Sheet-name attacks:
+<BLOCKED / N/A>
+
+
+PDF Security:
+<PASS / N/A>
+
+Script:
+<BLOCKED / N/A>
+
+HTML execution:
+<BLOCKED / N/A>
+
+SSRF:
+<BLOCKED / N/A>
+
+Local-file fetch:
+<BLOCKED / N/A>
+
+
+Filename / Header Security:
+PASS
+
+CRLF:
+BLOCKED
+
+Path traversal:
+BLOCKED
+
+Control chars:
+SAFE
+
+Content-Type:
+PASS
+
+Content-Disposition:
+PASS
+
+
+Sync Export Security:
+PASS
+
+Student Export IDOR:
+BLOCKED
+
+Teacher out-of-scope:
+BLOCKED
+
+Admin cross-Tenant:
+BLOCKED
+
+Platform Admin:
+BLOCKED
+
+Format escalation:
+BLOCKED
+
+Column escalation:
+BLOCKED
+
+Too-large bypass:
+BLOCKED
+
+pageSize=all:
+NONE
+
+
+Async Export Security:
+<PASS / N/A>
+
+Job IDOR:
+<BLOCKED / N/A>
+
+Cross-Tenant:
+<BLOCKED / N/A>
+
+Duplicate create:
+<actual / N/A>
+
+Duplicate claim:
+<actual / N/A>
+
+Stale worker:
+<actual / N/A>
+
+Cancel/Complete race:
+<actual / N/A>
+
+Retry race:
+<actual / N/A>
+
+Permission-loss behavior:
+<actual / N/A>
+
+Expired-file access:
+<BLOCKED / N/A>
+
+Partial-file access:
+<BLOCKED / N/A>
+
+Crash recovery:
+<PASS / N/A>
+
+Orphan cleanup:
+<PASS / N/A>
+
+
+RLS:
+PASS
+
+Cross-Tenant direct DB leaks:
+0
+
+Peer leaks:
+0
+
+Missing-context leaks:
+0
+
+Report bypass role:
+NONE
+
+Pooled-context leaks:
+0
+
+Rollback-context leaks:
+0
+
+Worker-context leaks:
+<0 / N/A>
+
+
+Cache Isolation:
+PASS
+
+Tenant Switch:
+PASS
+
+Persona Switch:
+PASS
+
+User Switch:
+PASS
+
+Logout:
+PASS
+
+Stale Response:
+BLOCKED
+
+Catalog leak:
+0
+
+Export-history cache leak:
+<0 / N/A>
+
+
+Browser / HTTP Privacy:
+PASS
+
+Public Report caching:
+NO
+
+Public Export caching:
+NO
+
+Service-worker Export cache:
+NO
+
+localStorage Report rows:
+0
+
+sessionStorage Report rows:
+0
+
+Persistent export Blob:
+0
+
+
+Logging:
+PASS
+
+Report rows dumped:
+0
+
+Grade rows dumped:
+0
+
+Assessment answers dumped:
+0
+
+Answer keys dumped:
+0
+
+File bytes dumped:
+0
+
+Tokens dumped:
+0
+
+
+Error Privacy:
+PASS
+
+SQL leakage:
+0
+
+Stack leakage:
+0
+
+Local-path leakage:
+0
+
+Object-key leakage:
+0
+
+Peer metadata leakage:
+0
+
+
+Rate Limits:
+PASS
+
+Report:
+<actual>
+
+Sync Export:
+<actual>
+
+Async Create:
+<actual / N/A>
+
+Polling:
+<actual / N/A>
+
+Download:
+<actual>
+
+
+DOS Hardening:
+PASS
+
+Date ranges bounded:
+YES
+
+Array filters bounded:
+YES
+
+Page sizes bounded:
+YES
+
+Sync Export rows bounded:
+YES
+
+CPU abuse:
+<actual>
+
+Memory abuse:
+<actual>
+
+Disk abuse:
+<actual / N/A>
+
+Known unbounded query paths:
+0
+
+
+Failure Injection:
+PASS
+
+Auth:
+SAFE
+
+Resource Policy:
+SAFE
+
+Attendance:
+SAFE
+
+Grades:
+SAFE
+
+Assignments:
+SAFE
+
+Assessments:
+SAFE
+
+CSV:
+<SAFE / N/A>
+
+XLSX:
+<SAFE / N/A>
+
+PDF:
+<SAFE / N/A>
+
+Storage:
+<SAFE / N/A>
+
+DB:
+SAFE
+
+Notification:
+<SAFE / N/A>
+
+Realtime:
+SAFE
+
+Client Abort:
+SAFE
+
+
+Concurrency:
+PASS
+
+Report source mutation:
+PASS
+
+Summary/detail:
+PASS
+
+Grade-release race:
+PASS
+
+Assessment-release race:
+PASS
+
+Permission race:
+PASS
+
+Tenant-switch race:
+PASS
+
+Logout race:
+PASS
+
+Async races:
+<PASS / N/A>
+
+
+Fresh Install Adversarial:
+PASS
+
+Tenant A/B:
+PASS
+
+Student Peer:
+BLOCKED
+
+Teacher Scope:
+PASS
+
+Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin:
+BLOCKED
+
+Reports:
+PASS
+
+Exports:
+PASS
+
+RLS:
+PASS
+
+Cache:
+PASS
+
+Async:
+<PASS / N/A>
+
+Cloud:
+NONE
+
+
+Legacy Upgrade Adversarial:
+PASS
+
+Attendance drift:
+0
+
+Grade drift:
+0
+
+Assignment drift:
+0
+
+Assessment drift:
+0
+
+Reports V1:
+PASS
+
+Export compatibility:
+PASS
+
+Job/File storms:
+0
+
+
+Migration required:
+<YES / NO>
+
+Previous latest:
+<actual>
+
+New migration:
+<actual / NONE>
+
+Reason:
+<actual / N/A>
+
+Feature tables added:
+0
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Dependencies Added:
+<actual / expected 0>
+
+Redis:
+NONE
+
+BullMQ:
+NONE
+
+Queue:
+NONE
+
+Cloud SDK:
+NONE
+
+
+Focused Adversarial Tests:
+<actual test files/counts>
+
+Authorization:
+<actual>
+
+Semantic Parity:
+<actual>
+
+Export Injection:
+<actual>
+
+Filesystem:
+<actual / N/A>
+
+Async Jobs:
+<actual / N/A>
+
+RLS:
+<actual>
+
+Cache:
+<actual>
+
+DOS:
+<actual>
+
+Failure Injection:
+<actual>
+
+Concurrency:
+<actual>
+
+
+Full Regression:
+<actual>
+
+Phase 1:
+PASS
+
+Phase 2:
+PASS
+
+Phase 3:
+PASS
+
+Phase 4:
+PASS
+
+Phase 5:
+PASS
+
+Phase 6:
+PASS
+
+Phase 7:
+PASS
+
+Phase 8:
+PASS
+
+Phase 9 Prompt 1:
+PASS
+
+Prompt 2:
+PASS
+
+Prompt 3:
+PASS
+
+Prompt 4:
+PASS
+
+Prompt 5:
+PASS
+
+Prompt 6:
+PASS
+
+Reports V1:
+PASS
+
+Dashboard:
+PASS
+
+
+Typecheck:
+PASS
+
+Lint:
+PASS
+
+Build:
+PASS
+
+OpenAPI:
+PASS
+
+Architecture:
+PASS
+
+Module Boundaries:
+PASS
+
+Security Headers:
+PASS
+
+RLS:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Repeatability:
+PASS
+
+Student Peer Attacks:
+PASS x2
+
+Teacher Scope:
+PASS x2
+
+Admin Cross-Tenant:
+PASS x2
+
+Platform Admin:
+PASS x2
+
+Attendance Parity:
+PASS x2
+
+Grade Parity:
+PASS x2
+
+Assignment Parity:
+PASS x2
+
+Assessment Parity:
+PASS x2
+
+Unreleased Grade:
+PASS x2
+
+Unreleased Assessment:
+PASS x2
+
+Answer-Key Privacy:
+PASS x2
+
+Report/Export Parity:
+PASS x2
+
+CSV Injection:
+<PASS x2 / N/A>
+
+XLSX Injection:
+<PASS x2 / N/A>
+
+PDF Security:
+<PASS x2 / N/A>
+
+Export IDOR:
+PASS x2
+
+Async Job IDOR:
+<PASS x2 / N/A>
+
+Pooled Context:
+PASS x2
+
+Tenant Switch:
+PASS x2
+
+Persona Switch:
+PASS x2
+
+Stale Response:
+PASS x2
+
+Too-Large:
+PASS x2
+
+Local Verify:
+PASS x2
+
+Bootstrap:
+PASS x2
+
+Fresh Install:
+PASS
+
+Upgrade:
+PASS
+
+Flaky Tests:
+0
+
+
+Known CRITICAL blockers:
+<0 or exact blockers>
+
+Known HIGH privacy/security blockers:
+<0 or exact blockers>
+
+Cross-Tenant leaks:
+<0 or exact>
+
+Student peer leaks:
+<0 or exact>
+
+Teacher resource-scope leaks:
+<0 or exact>
+
+Platform Admin academic bypasses:
+<0 or exact>
+
+Unreleased Grade leaks:
+<0 or exact>
+
+Unreleased Assessment leaks:
+<0 or exact>
+
+Answer-key leaks:
+<0 or exact>
+
+Export IDOR:
+<0 or exact>
+
+RLS tenant leaks:
+<0 or exact>
+
+Cache identity leaks:
+<0 or exact>
+
+Unbounded Export paths:
+<0 or exact>
+
+Supported-format injection vulnerabilities:
+<0 or exact>
+
+
+Cloud:
+NONE
+
+Manual Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-9 Prompt-7 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If and only if every critical closure gate is actually green:
+
+READY FOR PHASE 9 PROMPT 8 CLOSURE
+
+Otherwise:
+
+NOT READY FOR PHASE 9 PROMPT 8 CLOSURE
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 9 — PROMPT 8/~8
+
+FINAL 100% INTEGRATED PHASE-9 CLOSURE
++
+MASTER-ARCHITECTURE FINAL SOURCE RECONCILIATION
++
+REPORTS V2 COMPLETE INVENTORY
++
+ATTENDANCE REPORTS FINAL VERIFICATION
++
+GRADE REPORTS FINAL VERIFICATION
++
+ASSIGNMENT REPORTS FINAL VERIFICATION
++
+ASSESSMENT REPORTS FINAL VERIFICATION
++
+ACADEMIC PROGRESS FINAL DECISION
++
+EXPORT FORMAT FINAL MATRIX
++
+SYNC EXPORT FINAL VERIFICATION
++
+ASYNC EXPORT FINAL DECISION / VERIFICATION
++
+REPORT / EXPORT SEMANTIC PARITY
++
+AUTHORIZATION MATRIX
++
+STUDENT PRIVACY
++
+TEACHER SCOPE
++
+TENANT ADMIN
++
+PLATFORM ADMIN BOUNDARY
++
+RLS
++
+CACHE ISOLATION
++
+FILE PRIVACY
++
+INJECTION SECURITY
++
+PERFORMANCE
++
+FRESH INSTALL
++
+LEGACY UPGRADE
++
+FULL REGRESSION
++
+REPEATABILITY
++
+ZERO BLOCKERS
++
+FORMAL PHASE-9 CLOSED DECISION
+
+
+Prompt 8 must NOT add new features.
+
+It is the formal closure gate.
+
+It must reconcile the ACTUAL repository against the Master Architecture one final time.
+
+It may fix final closure defects only.
+
+It must output:
+
+PHASE 9 — CLOSED
+
+ONLY IF every actual required gate passes.
+
+Otherwise it must output:
+
+PHASE 9 — NOT CLOSED
+
+with exact blockers.
+
+Do not begin Phase 9 Prompt 8 automatically.

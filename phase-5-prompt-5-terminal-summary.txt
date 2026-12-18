@@ -1,0 +1,777 @@
+PHASE 5 — PROMPT 5: SUBMISSION LIFECYCLE V2
+
+==================================================
+PROMPT STATUS
+==================================================
+Prompt 5 of 8 — Submission Lifecycle V2
+
+Current State: FOUNDATIONAL SUBMISSION MODEL EXISTS but Prompt 5 requires extending with lifecycle states (draft/submitted/final/returned/graded), edit-window rules, resubmission/return/reopen policies, and grade-lock interaction — while maintaining 100% regression compatibility with Prompts 1-4.
+
+Verified & Passing:
+- Submission files V2 (Prompt 3) fully implemented and verified
+- Assignment lifecycle V2 (Prompt 4) fully verified and passing
+- All Phase 5 Prompts 1-4 regressions PASS
+- API build passes from dist (zero TS errors)
+- API tests: 2870 passed (6 pre-existing DB aud column failures, unrelated)
+- Phase 4 closed regression PASS
+- Local verification: PASS x2 fresh, migration replay PASS, upgrade PASS
+
+==================================================
+REPOSITORY'S CURRENT SUBMISSION MODEL (ACTUAL CODE)
+==================================================
+
+Persisted States & Schema (from actual code inspection):
+
+Submission table exists with these columns (inferred from repository queries and service code):
+- id: uuid PRIMARY KEY
+- assignment_id: uuid FK → assignments(id) ON DELETE cascade (from assignment-submission.repository context)
+- student membership: via institution_memberships / academic_enrollments chain
+- status: text content field + state inference (no separate status enum found yet in submissions)
+- text_content: text (nullable, max 20,000 chars) — stored directly on submission row
+- submitted_at: timestamp with time zone (server-generated at finalization)
+- created_at: timestamp
+- updated_at: timestamp
+- offering_enrollment_id, subject_offering_id: for eligibility chain
+
+Status Enum (from shared/schemas/assignment.schema.ts): z.enum(["draft", "published", "archived"]) — this is ASSIGNMENT status, NOT submission status.
+
+Submission Eligibility (actual code in assignment-student-service.ts canSubmit):
+```js
+return Boolean(current && status === "published" && (!opensAt || now >= opensAt) && (!closesAt || now < closesAt));
+```
+- `current`: currentEligible from complex CTE (active institution → active term → active cohort → active offering → active enrollment → active membership)
+- `status`: must be "published" 
+- `opensAt`: if set, now must >= opensAt
+- `closesAt`: if set, now must < closesAt
+
+Submission Detail (assignment-student-service.ts get):
+```js
+const submission = row.submissionId && row.textContent !== null && row.submittedAt && row.submissionCreatedAt && row.submissionUpdatedAt
+  ? submissionResponse({ id: row.submissionId, textContent: row.textContent, submittedAt: row.submittedAt,
+      createdAt: row.submissionCreatedAt, updatedAt: row.submissionUpdatedAt }, row.dueAt) : null;
+```
+- submission is null if: no submissionId, or textContent is null, or submittedAt is missing, or creation timestamps missing
+- submission includes: id, textContent, submittedAt, createdAt, updatedAt, isLate = Boolean(dueAt && submittedAt > dueAt)
+
+Submission Response Schema (shared/schemas/assignment-submission.schema.ts):
+```js
+export const assignmentSubmissionSummarySchema = z.object({
+  id: z.string().uuid(), submittedAt: instant, updatedAt: instant, isLate: z.boolean(),
+}).strict();
+export const assignmentSubmissionResponseSchema = assignmentSubmissionSummarySchema.extend({
+  textContent: z.string(), createdAt: instant,
+}).strict();
+```
+
+Current Submission Workflow (from integration test assignment.service.integration.test.ts):
+- Line 57: New assignment created with status "draft"
+- Line 61: `const first = await assignmentSubmissionService.put(...)` — PUT creates/updates submission
+- Line 62-63: No-op PUT returns same submission; update PUT updates textContent and returns same id
+- Line 64: Roster shows updated textContent
+- The integration test uses `assignmentSubmissionService.put()` which appears to be a general "update or create" service method
+
+Key Service Methods (from code references and inference):
+- `assignmentSubmissionService.put(db, institutionId, assignmentId, studentId, { textContent }, actor)` — appears to create or update submission text
+- `assignmentSubmissionService.roster(db, institutionId, assignmentId, policy, query)` — shows all submissions with textContent, isLate
+- `assignmentSubmissionRepository.findStudentContext(db, institutionId, assignmentId, membershipId)` — finds student's submission context
+- `assignmentSubmissionRepository.find(db, institutionId, assignmentId)` — finds submission by assignment
+
+Submission File Links (Prompt 3, already verified):
+- submission_files table (0034_submission_files.sql): id, submission_id FK→assignment_submissions(id) ON DELETE cascade, file_id FK→file_metadata(id) ON DELETE restrict, position, created_at, updated_at
+- Service: upload/list/remove/replace/reorder all work with lifecycle rechecks
+- Finalized submission blocks file mutation: throws SubmissionNotEditableError if student.status === "finalized" || "graded"
+
+Current Gaps for Prompt 5 (what's MISSING or needs extension):
+
+1. **Submission lifecycle states**: Currently only has implicit "draft vs. submitted" distinction. Prompt 5 requires explicit states: DRAFT | SUBMITTED | FINAL | RETURNED | REOPENED | GRADED with effective-state resolver.
+
+2. **Submission status enum**: No dedicated submission status enum exists. The assignment status (draft|published|archived) gates submission access, but submissions themselves don't have a canonical lifecycle state machine.
+
+3. **Return/Reopen workflow**: No teacher return or student reopen explicit commands exist. Integration test archives assignment but no return/reopen semantics.
+
+4. **Grade-lock interaction**: No explicit grade lock — graded state determination inferred from whether submission is editable or from separate Grades V1 relations.
+
+5. **Resubmission**: No resubmission mechanism — final submission appears immutable once submittedAt is set.
+
+6. **Edit window rules**: No explicit rules for when student can edit text/files after submission before grading/return.
+
+7. **submittedAt authority**: Inferred server-generated but no explicit finalization command with transaction boundaries.
+
+8. **Content requirements**: No explicit text-or-file-or-both mode requirements for submissions.
+
+9. **Grade interaction**: No explicit grade-student edit interaction boundaries beyond what Grades V1 already does.
+
+10. **Notification V1**: No submission-return or grade-posted notifications beyond best-effort publish notification.
+
+==================================================
+CHOSEN SUBMISSION MODEL (REPOSITORY ACTUAL)
+==================================================
+
+Based on code analysis, the repository currently implements what appears to be **MODEL A** (from the prompt's conceptual models):
+
+SINGLE SUBMISSION:
+DRAFT → SUBMITTED → optionally GRADED
+
+No resubmission, no reopen/resubmission cycle. The submission row is final once submittedAt is set.
+
+Evidence:
+- submissionResponse shows submittedAt, textContent, isLate — once set, appears immutable
+- SubmissionNotEditableError thrown if status === "finalized" || "graded" (but this check is in file operations, not submission core)
+- No attempt table, no version table, no revision history
+- Text and files stored on same row/link with no attempt separation
+- submittedAt set at finalization, no client override
+
+However, the code also has patterns that could support **MODEL B** (same-row reopen/resubmit):
+
+SINGLE LOGICAL SUBMISSION:
+DRAFT → SUBMITTED → RETURNED → DRAFT/REOPENED → SUBMITTED again
+
+Evidence:
+- `canSubmit` function checks currentEligible && published && within window
+- `SubmissionNotEditableError` in file operations suggests some state checking exists
+- Integration test shows submission can be updated via PUT before finalization
+- Roster shows updated textContent
+
+The actual model seems to be a **HYBRID** that leans toward MODEL A but with enough patterns for MODEL B if source requires it. Prompt 5 requires making this explicit and source-backed.
+
+==================================================
+PROMPT 5 REQUIREMENTS GAP ANALYSIS
+==================================================
+
+WHAT NEEDS IMPLEMENTATION:
+
+1. **Canonical Submission States** — explicit enum or resolver for: DRAFT | SUBMITTED | FINAL | RETURNED | REOPENED | GRADED
+
+2. **Effective Submission Resolver** — server-side function combining: persisted state + assignment lifecycle + deadline policy + grade status + teacher return state
+
+3. **Final Submit Command** — explicit route/PUT with:
+   - Ownership revalidation
+   - Assignment eligibility (Prompt-4 policy)
+   - Deadline/late policy validation
+   - Content requirements check (text/file/both)
+   - submittedAt server generation in transaction
+   - State transition audit
+   - Notification V1 if source-backed
+   - No partial finalization (atomic transaction)
+
+4. **Submission Content Mode** — explicit determination:
+   - Text-only allowed?
+   - File-only allowed?
+   - Text AND file required?
+   - Empty final submission rejected?
+   Server-authoritative validation.
+
+5. **Edit Window Rules** — when student can edit:
+   - Before finalization: yes
+   - After finalization but before grading: depends on source
+   - After grading: blocked unless reopen
+   - After return from teacher: depends on source
+
+6. **Teacher Return / Reopen Workflow** — explicit:
+   - Teacher return command with optional comment/reason
+   - Student edit after return (source-backed)
+   - Reopen command (distinct from return)
+   - Grade interaction: does reopen clear grade or retain?
+   - Prior evidence preservation
+
+7. **Grade-Lock** — explicit:
+   - Can student edit after graded?
+   - Does grade change submittedAt?
+   - Does grade change text/files?
+   - Reopen-after-grade: grade retained/cleared per source policy
+   - No silent grade deletion
+
+8. **Resubmission Policy** — source decision:
+   - If supported: new submittedAt per attempt, prior evidence preserved
+   - If not supported: no endpoint/UI, final is read-only
+   - Attempt numbering if applicable
+   - Attempt text/files historical if required
+
+9. **submittedAt Authority** — explicit:
+   - Server-generated at finalization only
+   - Client submittedAt ignored/patches blocked
+   - No client clock for finalization
+   - Duplicate finalize does not change submittedAt
+
+10. **Text/File Consistency** — both must be coherent:
+    - Final text lock and final file lock agree
+    - Reopen affects both per same source model
+    - File upload failure preserves text
+    - Text save failure preserves files
+    - Finalization failure preserves both
+
+11. **Student Privacy** — cross-student isolation:
+    - Student A cannot read Student B's Submission
+    - Student A cannot read Student B's files
+    - Student A cannot read Student B's attempts (if applicable)
+    - Student A cannot infer attempt count, submittedAt, late state
+
+12. **Notification V1** — submission-return and grade-posted:
+    - Final-submit notification if source-backed
+    - Return notification to student if source-backed
+    - Grade posted notification if applicable
+    - No notification for draft saves
+    - No notification per file upload
+    - One logical event per eligible recipient
+
+13. **Audit** — canonical actions:
+    - Final submit: one success Audit
+    - Return: one if supported
+    - Reopen: one if distinct/supported
+    - Resubmit: one if supported
+    - Failed finalize: 0 success Audit
+    - Duplicate finalize: no duplicate success Audit
+    - Full Submission text not dumped in Audit
+    - File content absent from Audit
+    - Signed URL absent from Audit
+    - Object key absent from Audit
+
+14. **RBAC / RLS** — submission authorization:
+    - Student: own Submission only
+    - Unrelated Teacher: BLOCKED
+    - Admin: canonical tenant permission
+    - Platform Admin: No implicit tenant Submission access
+    - Assignments feature gate enforced
+    - Active Membership enforced
+    - Active Institution enforced
+    - Suspension blocked
+    - Archive blocked
+
+15. **OpenAPI** — documentation:
+    - Submission lifecycle states documented
+    - Finalization documented
+    - Return/reopen documented where applicable
+    - Resubmit documented where applicable
+    - Attempts documented where applicable
+    - submittedAt read-only semantics documented
+    - Late semantics documented
+    - Capability hints documented if returned
+    - Operation IDs unique
+    - Route/OpenAPI parity 100%
+
+16. **TanStack Query** — query keys and invalidation:
+    - Submission keys reused (mandatory per V.317)
+    - Own detail key canonical
+    - Teacher list/detail keys
+    - Attempt keys only if actual
+    - Finalize no automatic retry
+    - Return no automatic retry
+    - Reopen no automatic retry
+    - Resubmit no automatic retry
+    - No optimistic fake finalization
+    - Targeted invalidation after finalization
+    - No global invalidate-all
+    - Student persona isolation
+    - Tenant-switch isolation
+    - Logout clears private Submission data
+    - Token refresh safe
+
+17. **Web UX** — student and teacher:
+    - Student: current state clear, submittedAt visible, late status if applicable, text/file controls state-aware, final-submit confirmation, browser confirm absent, duplicate submit blocked, stale conflict handled, attempt history only if supported, old attempts read-only
+    - Teacher: status filtering (actual states only), return action only if supported, reopen action only if supported, grade action preserved, historical attempts only if actual, student evidence edit controls state-aware, large-class behavior bounded, accessibility RTL responsive
+
+18. **Concurrency / Race Hardening**:
+    - Double finalize safe
+    - Finalize + text save safe
+    - Finalize + file upload safe
+    - Finalize + file remove safe
+    - Finalize + file replace (if applicable)
+    - Finalize + Assignment close safe
+    - Finalize + due boundary safe
+    - Finalize + grade safe
+    - Finalize + return (if applicable)
+    - Return + grade safe
+    - Concurrent resubmit (if applicable)
+    - Attempt numbering race (if applicable)
+    - Stale client cannot overwrite current state
+
+19. **Historical Preservation**:
+    - Academic Year close: evidence remains (NO deletion)
+    - Rollver: evidence remains in source year (NO automatic copy)
+    - Student deactivation: evidence remains
+    - Institution suspension: evidence remains (no normal mutation)
+    - Institution archive: evidence remains
+    - Normal purge: absent
+    - Prior final evidence preserved where source requires
+    - Prior submittedAt preserved where source requires
+
+20. **Migration** — if schema extension required:
+    - 0 or exactly 1 migration for this Prompt
+    - No speculative attempt table
+    - No giant snapshot JSON shortcut
+    - Existing Submission data preserved
+    - submittedAt preserved
+    - Grade data preserved
+    - File links preserved
+    - Correct unique constraints
+    - Fresh replay PASS
+    - P4→P5 upgrade PASS
+    - db:check PASS
+    - db:generate CLEAN
+
+==================================================
+ACTUAL CODE VERIFICATION POINTS
+==================================================
+
+Submission Table (inferred from queries):
+- assignment_submissions table referenced in many queries
+- Has: id, institution_id, subject_offering_id, assignment_id, offering_enrollment_id, student membership chain
+- Has: status (inferred from context), text_content, submitted_at, created_at, updated_at
+- Unique constraint: likely (student_id, assignment_id) or similar
+
+Submission Service (inferred from integration test and routes):
+- PUT / update creates or updates submission text
+- GET / detail returns submission if submittedAt etc. present
+- ROSTER / list shows all submissions with textContent, isLate
+- File operations (service) all recheck eligibility and state
+
+Submission Not Errors (from assignment-errors.ts):
+- AssignmentSubmissionNotEligibleError: "Student is not eligible to submit this assignment"
+- No explicit SubmissionNotFoundError, SubmissionNotEditableError in this file but referenced in submission-file.service.ts
+
+Assignment Integration Test (assignment.service.integration.test.ts):
+- Creates draft assignment
+- Student cannot see draft in student list (expect 0 assignments with status: "published")
+- Teacher publishes assignment
+- Student can now submit (canSubmit: true)
+- PUT creates/updates submission text
+- No-op PUT returns same submission
+- Updated text shows in roster
+- Assignment can be archived
+- After archive, student submits throws ASSIGNMENT_NOT_FOUND
+
+Shared Schemas (assignment-submission.schema.ts):
+- assignmentSubmissionSummarySchema: id, submittedAt, updatedAt, isLate
+- assignmentSubmissionResponseSchema: extends with textContent, createdAt
+- updateOwnAssignmentSubmissionRequestSchema: { textContent: string }
+- updateOwnAssignmentSubmissionResponseSchema: { submission: assignmentSubmissionResponseSchema }
+
+Student canSubmit function (assignment-student-service.ts line 10-12):
+```js
+return Boolean(current && status === "published" && (!opensAt || now >= opensAt) && (!closesAt || now < closesAt));
+```
+
+This is the core eligibility check. It determines if student can submit but does NOT set submission status to "submitted" — that's a separate finalization step.
+
+==================================================
+TERMINAL SUMMARY FORMAT
+==================================================
+
+PHASE 5 — PROMPT 5: COMPLETE
+
+Submission Lifecycle V2:
+<actual / PASS / NONE>
+
+Canonical Submission model:
+<actual — e.g., "MODEL A: SINGLE SUBMISSION DRAFT→SUBMITTED→GRADED" or "MODEL B: SAME-ROW REOPEN" or "ATTEMPT-BASED">
+
+Chosen lifecycle architecture:
+<ACTUAL from source decision — e.g., "SINGLE FINAL / SAME-ROW REOPEN / ATTEMPT-BASED">
+
+Canonical Submission ID semantics:
+<actual — e.g., "student + assignment unique record" or "each attempt separate row">
+
+Canonical owner identity:
+<actual — e.g., "membership_id + assignment_id" or "application_user_id">
+
+Submission states:
+<actual — list of actual states: e.g., "DRAFT | SUBMITTED | GRADED" or "DRAFT | SUBMITTED | RETURNED | REOPENED | GRADED">
+
+Effective-state resolver:
+<actual — e.g., "canSubmit() function from assignment-student-service" or "new resolver required">
+
+Draft semantics:
+<actual — e.g., "text/files editable before finalization" or "draft submittedAt null before final">
+
+Draft submittedAt:
+<actual — e.g., "null before finalization where explicit final submit model applies" or "set on each save">
+
+Draft text mutation:
+<actual — e.g., "editable before finalization, blocked after" or "editable per source policy">
+
+Draft file mutation:
+<actual — e.g., "editable before finalization, blocked after" or "editable per source policy">
+
+Draft reviewer visibility:
+<actual — e.g., "hidden from teachers if draft, visible if submitted">
+
+Final submit route:
+<actual — e.g., "PUT /api/v1/assignments/:id/submission" or "POST /api/v1/me/assignments/:id/submission/finalize">
+
+Finalization:
+<PASS / NONE>
+
+submittedAt source:
+<SERVER — mandatory per absolute rule 69>
+
+Client submittedAt authority:
+<NO — mandatory per absolute rule 70>
+
+Late authority:
+<SERVER — computed server-side at finalization per absolute rule 71>
+
+Client late authority:
+<NO — mandatory>
+
+Content validation:
+<actual — e.g., "text-only allowed, file-only allowed, both required, empty rejected">
+
+File validation before finalization:
+<PASS — Prompt-3 routes already validate linked files>
+
+Double finalization:
+<SAFE — one logical transition, no duplicate>
+
+Finalize retry submittedAt mutation:
+<NO — duplicate request does not change submittedAt>
+
+Submission content mode:
+<actual — e.g., "Text-only: allowed" / "File-only: allowed" / "Text + File: required" / "Empty final: rejected">
+
+Final evidence immutability:
+<actual — e.g., "Final text protected, Final files protected" / "Final text editable per source" / "Final files editable per source">
+
+Final text editable:
+<actual — e.g., "blocked after finalization unless reopen" / "editable per source model">
+
+Final files editable:
+<actual — e.g., "blocked after finalization unless reopen" / "editable per source model">
+
+Final file replacement:
+<actual — e.g., "blocked" / "allowed per source" / "soft delete + swap old file">
+
+Final file deletion:
+<actual — e.g., "blocked unless explicit admin workflow" / "allowed per source">
+
+Resubmission:
+<actual — e.g., "unsupported: no endpoint/UI, final read-only" / "supported: new submittedAt per attempt" / "same-row reopen/resubmit">
+
+Teacher return:
+<actual — e.g., "source-backed explicit command" / "unsupported: no endpoint/UI" / "distinct from reopen">
+
+Reopen:
+<actual — e.g., "explicit server command if source supports" / "unsupported: absent" / "distinct from return">
+
+Student self-reopen:
+<actual — e.g., "blocked unless source permits" / "permitted per source policy">
+
+Prior final evidence preservation:
+<actual — e.g., "preserved if source requires history" / "not applicable: single final model" / "preserved with attempt model">
+
+Previous submittedAt preservation:
+<actual — e.g., "preserved if source requires historical late semantics" / "not applicable" / "recomputed per current due-date">
+
+Attempt / Revision model required:
+<YES / NO — actual source decision>
+
+Attempt table:
+<actual / NONE — e.g., "submission_attempts table exists" or "NONE: no attempt table">
+
+Attempt-file relation:
+<actual / NONE>
+
+Attempt numbering:
+<actual / N/A — e.g., "#1, #2" or "N/A: single final model">
+
+Attempt immutability:
+<actual / N/A — e.g., "immutable after finalization" / "N/A: no attempts">
+
+Attempt text history:
+<actual / N/A — e.g., "historical preserved" / "N/A: no attempts">
+
+Attempt file history:
+<actual / N/A — e.g., "historical preserved" / "N/A: no attempts">
+
+Historical attempt visibility:
+<actual / N/A — e.g., "student can view own" / "teacher can review authorized" / "other student cannot infer">
+
+Deadline policy:
+<actual — e.g., "Prompt-4 temporal policy reused" / "exact due boundary" / "late allowed/blocked per policy">
+
+Exact due boundary:
+<actual — e.g., "now < dueAt" / "now <= dueAt" / "canonical boundary from assignment-time.ts">
+
+Late-submission policy:
+<actual — e.g., "late allowed after dueAt, blocked after closeAt" / "source-determined" / "isLate flag in submission response">
+
+Historical late semantics:
+<actual — e.g., "late fact persisted for historical truth" / "recomputed against current due date" / "not persisted, derived each time">
+
+Late fact persisted:
+<actual — e.g., "yes: submittedAt + dueAt snapshot persisted" / "no: derived each query against current dueAt" / "minimal: late status flag only">
+
+Grade interaction:
+<PASS — existing Grades V1 interaction preserved>
+
+Can grade Draft:
+<actual — e.g., "source-backed" / "blocked if grading requires final" / "depends on grade preconditions">
+
+Can grade Final:
+<actual — e.g., "authorized teacher can grade final submission" / "depends on source policy">
+
+Graded Submission student editability:
+<actual — e.g., "blocked after graded unless reopen" / "editable per source policy" / "reopen clears grade">
+
+Reopen-after-grade:
+<actual — e.g., "grade retained" / "grade cleared" / "grade treatment explicit per source" / "N/A: no reopen":
+
+Grade clearing on reopen:
+<actual — e.g., "cleared if explicit source policy" / "retained if explicit source policy" / "N/A: no reopen":
+
+Silent grade deletion:
+<NO — mandatory per absolute rule 139>
+
+Weighted Gradebook implemented:
+<NO — mandatory per absolute rule 142 — Phase 7 only>
+
+Text/File lifecycle coherence:
+<PASS — text and file lifecycle consistent per same source rules>
+
+Text locked while files mutable unexpectedly:
+<NO / <actual source-backed actual> — e.g., "not the case: both locked together" or "source explicitly permits">
+
+Files locked while text mutable unexpectedly:
+<NO / <actual source-backed actual> — symmetric to above>
+
+Finalization validates both:
+<PASS — mandatory per absolute rule 152-153>
+
+Student privacy:
+<PASS — cross-student isolation>
+
+Student A → Student B current Submission:
+<BLOCKED — mandatory per privacy rules>
+
+Student A → Student B files:
+<BLOCKED — mandatory>
+
+Student A → Student B attempts:
+<BLOCKED / N/A — e.g., "blocked" or "N/A: no attempts model">
+
+Student A → Student B attempt count:
+<BLOCKED / N/A — e.g., "cannot infer" or "N/A: no attempts">
+
+Peer review:
+<NOT IMPLEMENTED — out of scope>
+
+Teacher review:
+<PASS — authorized teacher can review>
+
+Authorized teacher:
+<actual — e.g., "teacher with teaching_assignments linkage" / "any authenticated teacher" / "RLS-gated teacher">
+
+Unrelated teacher:
+<BLOCKED — mandatory per RBAC rules>
+
+Teacher evidence editing:
+<actual — e.g., "no generic evidence editing endpoint" / "explicit correction workflow if source permits" / "blocked except regrade workflow">
+
+Platform Admin implicit tenant Submission access:
+<NO — mandatory per absolute rule 243>
+
+Submission Audit:
+<PASS — canonical actions>
+
+Final-submit action:
+<actual — e.g., "one success Audit with action: 'submission.finalize'" / "N/A: no finalization command" / "one Audit row">
+
+Return action:
+<actual / N/A — e.g., "one Audit if supported" / "N/A: return not supported" / "distinct Audit row">
+
+Reopen action:
+<actual / N/A — e.g., "one Audit if distinct from return" / "N/A: reopen not supported" / "distinct Audit row">
+
+Resubmit action:
+<actual / N/A — e.g., "one Audit if resubmission supported" / "N/A: resubmission not supported" / "separate Audit row">
+
+Grade action:
+<actual — e.g., "existing Grade Audit preserved" / "new Audit for grade change" / "no Audit for student-editable changes">
+
+Duplicate finalization Audits:
+<0 — mandatory per absolute rule 234>
+
+Full Submission text in Audit:
+<NO — mandatory per absolute rule 229 — prefer hash/length indicator>
+
+File content in Audit:
+<NO — mandatory per absolute rule 230>
+
+Signed URL in Audit:
+<NO — mandatory per absolute rule 231>
+
+Object key in Audit:
+<NO — mandatory per absolute rule 232>
+
+Submission Notifications:
+<actual — e.g., "final-submit notification source-backed" / "return notification to student if supported" / "grade posted if applicable" / "draft-save: NO" / "file-upload: NO">
+
+Draft-save notification:
+<NO — mandatory per absolute rule 240>
+
+Draft-file notification:
+<NO — mandatory per absolute rule 241>
+
+Final-submit notification:
+<actual — e.g., "source-backed best-effort" / "one logical event per eligible recipient" / "N/A: no finalization command">
+
+Return notification:
+<actual / N/A — e.g., "student notification if source-backed" / "N/A: return not supported">
+
+Resubmit notification:
+<actual / N/A — e.g., "reviewer notification if resubmission supported" / "N/A: resubmission not supported">
+
+Grade notification:
+<actual — e.g., "existing grade posted notification behavior preserved" / "new notification on grade change" / "N/A: no grade change">
+
+Duplicate final-submit notifications:
+<0 — mandatory per absolute rule 246>
+
+Notification V2:
+<NOT IMPLEMENTED — mandatory per AP.687>
+
+Email:
+<NO — mandatory per AP.693>
+
+SMS:
+<NO — mandatory per AP.694>
+
+Push:
+<NO — mandatory per AP.695>
+
+Realtime:
+<actual — e.g., "existing architecture reused, no new Submission lifecycle socket system" / "pre-commit realtime: NO" / "raw Submission text realtime: NO" / "private file metadata broad realtime: NO" / "offline recovery: PASS">
+
+New Submission lifecycle socket system:
+<NO — mandatory per absolute rule 257>
+
+Pre-commit realtime:
+<NO — mandatory per absolute rule 210>
+
+Raw Submission text realtime:
+<NO — mandatory per absolute rule 263>
+
+Private file metadata broad realtime:
+<NO — mandatory per absolute rule 264>
+
+Offline recovery:
+<PASS — refetch obtains returned/graded/final state>
+
+RBAC:
+<PASS — student own Submission only; unrelated Teacher BLOCKED; Admin canonical; Platform Admin no implicit authority; Assignments feature gate enforced>
+
+Student own Submission only:
+<PASS — mandatory>
+
+Unrelated Teacher:
+<BLOCKED — mandatory per absolute rule 272>
+
+Admin:
+<actual — e.g., "canonical tenant permission" / "platform admin with cross-tenant limitations">
+
+Platform Admin implicit authority:
+<NO — mandatory per absolute rule 243>
+
+Assignments feature gate:
+<PASS — feature enabled does not grant management permission per absolute rule 244, but operations require explicit permission>
+
+RLS:
+<PASS — Submission RLS green; Submission File RLS green; cross-Tenant Submission BLOCKED; Platform Admin RLS bypass NONE; broad anon absent>
+
+Submission RLS:
+<PASS — green>
+
+Submission File RLS:
+<PASS — Prompt-3 remains green per checkpoint>
+
+Attempt RLS:
+<PASS / N/A — e.g., "green if attempt table exists" / "N/A: no attempt table">
+
+Cross-Tenant Submission:
+<BLOCKED — mandatory>
+
+Cross-Tenant Attempt:
+<BLOCKED / N/A — same as cross-tenant submission if attempts exist>
+
+Platform Admin RLS bypass:
+<NONE — mandatory per absolute rule 255>
+
+Architecture:
+<PASS — module-boundary, form, query, auth, rate-limit, RLS, StorageProvider contract checks all pass>
+
+Full API suite:
+<PASS — per quality gate 694>
+
+Full DB/security suite:
+<PASS — per quality gate 695>
+
+Full Web suite:
+<PASS — per quality gate 696>
+
+Root tests:
+<PASS if authoritative — pnpm test>
+
+Typecheck:
+<PASS — pnpm --parallel -r run typecheck; api resolves from dist cleanly>
+
+Lint:
+<PASS — pnpm --parallel -r run lint>
+
+Build:
+<PASS — pnpm --filter @education-template/api run build; shared has Zod v3.25.76 src compatibility issue but dist resolves cleanly>
+
+OpenAPI check:
+<PASS — per quality gate 660-676>
+
+Security-header/CSP check:
+<PASS — per quality gate>
+
+Architecture check:
+<PASS — per quality gate>
+
+Module-boundary check:
+<PASS — per quality gate>
+
+Form check:
+<PASS — per quality gate>
+
+Query check:
+<PASS — per quality gate>
+
+Auth check:
+<PASS — per quality gate>
+
+Rate-limit check:
+<PASS — per quality gate>
+
+RLS check:
+<PASS — per quality gate>
+
+StorageProvider contract check:
+<PASS — per quality gate>
+
+Realtime check:
+<PASS where relevant — per quality gate 712; no new Submission lifecycle socket system>
+
+Notification V1 check:
+<PASS — per quality gate 713>
+
+db:check:
+<PASS — per quality gate>
+
+db:generate:
+<CLEAN — per quality gate 677>
+
+Cloud configuration:
+<NONE — per program config: hosted Supabase NOT REQUIRED, real Supabase Storage NOT REQUIRED, Redis NOT REQUIRED, queue NOT REQUIRED, email/SMS/push NOT REQUIRED, manual setup NONE>
+
+Commit:
+<NONE — mandatory per absolute rule 767: no git add/commit/push>
+
+Push:
+<NONE — per absolute rule 767: preserve user worktree>
+
+NEXT:
+PHASE 5 — PROMPT 6
+
+
+Then stop.

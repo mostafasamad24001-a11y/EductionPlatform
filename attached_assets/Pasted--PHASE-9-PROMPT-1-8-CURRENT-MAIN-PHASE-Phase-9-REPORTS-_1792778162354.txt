@@ -1,0 +1,7393 @@
+نبدأ الآن:
+
+PHASE 9 — PROMPT 1/~8
+
+CURRENT MAIN PHASE:
+Phase 9 — REPORTS V2 + EXPORTS
+
+PHASE 8:
+CLOSED
+
+CURRENT:
+Prompt 1/~8 — Reports V2 Foundation
+
+بعد هذا البرومبت يبقى تقريبًا:
+
+7 Prompts في Phase 9.
+
+
+الخطة الحالية التقريبية لـPhase 9:
+
+Prompt 1/~8
+REPORTS V2 FOUNDATION
++
+MASTER-ARCHITECTURE REPORT REQUIREMENT AUDIT
++
+CANONICAL REPORT READ MODELS
++
+AUTHORIZATION / FILTER / DATE-RANGE FOUNDATION
+
+Prompt 2/~8
+ATTENDANCE REPORTS V2
+
+Prompt 3/~8
+GRADES / GRADEBOOK REPORTS V2
+
+Prompt 4/~8
+ASSIGNMENTS + ASSESSMENTS + ACADEMIC PROGRESS REPORTS V2
+
+Prompt 5/~8
+EXPORT FOUNDATION
++
+CSV / XLSX / PDF WHERE SOURCE-BACKED
+
+Prompt 6/~8
+REPORT / EXPORT OPERATIONS
++
+LARGE DATASETS
++
+DOWNLOAD SECURITY
++
+HISTORY / ASYNC DECISION WHERE SOURCE-BACKED
+
+Prompt 7/~8
+PHASE-9 ADVERSARIAL HARDENING
+
+Prompt 8/~8
+FINAL 100% INTEGRATED PHASE-9 CLOSURE
+
+
+هذا البرومبت مهم جدًا لأن Reports من أكثر الأماكن التي يمكن أن يحصل بها:
+
+DUPLICATE BUSINESS LOGIC
++
+PRIVACY LEAKS
++
+CROSS-TENANT LEAKS
++
+WRONG AGGREGATION
++
+DIFFERENT NUMBERS BETWEEN UI AND REPORT
++
+UNBOUNDED QUERIES
++
+EXPORT SECURITY ISSUES
+
+
+لذلك القاعدة الأساسية من البداية:
+
+REPORTS DO NOT OWN A SECOND VERSION OF ACADEMIC TRUTH.
+
+
+يعني:
+
+Attendance Report
+يجب أن يقرأ نفس canonical Attendance semantics الموجودة بالفعل.
+
+Grade Report
+يجب أن يستخدم نفس canonical Gradebook calculation / final-grade semantics.
+
+Assignment Report
+لا يعيد حساب Submission lifecycle من نفسه.
+
+Assessment Report
+لا يعيد scoring.
+
+Report layer:
+
+READS
+PROJECTS
+FILTERS
+AGGREGATES
+FORMATS
+
+لكن لا يعيد تعريف Domain.
+
+
+وكذلك:
+
+REPORT
+≠
+DASHBOARD
+
+Dashboard يمكن أن يكون current high-level summary.
+
+Report هو:
+
+authorized
+filterable
+stable
+reproducible
+resource-scoped
+data read model
+
+حسب الـMaster Architecture.
+
+
+وأيضًا:
+
+REPORT
+≠
+EXPORT
+
+Prompt 1 يبني Report read foundation.
+
+الـExports ستأتي بعد ذلك.
+
+لا تقفز الآن مباشرة إلى:
+
+CSV
+Excel
+PDF
+
+إلا إذا كان هناك شيء صغير جدًا ضروري كـfoundation ولا يمكن فصل المعمارية بدونه.
+
+
+والقاعدة الأهم:
+
+REPORT AUTHORIZATION
+
+لا يمكن أن يكون:
+
+"المستخدم يستطيع رؤية صفحة Reports إذن يستطيع اختيار أي studentId أو offeringId."
+
+كل Report Query يجب أن يعيد التحقق من:
+
+Tenant
+Academic Year
+Program / Level / Cohort / Offering
+Teacher resource scope
+Student own scope
+Admin scope
+Feature availability
+
+على السيرفر.
+
+
+وكذلك:
+
+PLATFORM ADMIN
+
+لا يحصل على tenant academic reports بشكل ضمني.
+
+
+وكذلك:
+
+A FILTER IS NOT AUTHORIZATION.
+
+فلتر:
+
+offeringId=X
+
+لا يعني أن actor مخول لـX.
+
+أولًا authorization
+ثم reporting query.
+
+
+النص كامل من البداية إلى النهاية داخل كتلة واحدة قابلة للنسخ.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 9 — REPORTS V2 + EXPORTS
+
+PROMPT 1 OF APPROXIMATELY 8
+
+REPORTS V2 FOUNDATION
++
+MASTER-ARCHITECTURE REPORT REQUIREMENT AUDIT
++
+REPORTS V1 RECONCILIATION
++
+CANONICAL REPORT DEFINITION MODEL
++
+REPORT TYPE INVENTORY
++
+REPORT READ-MODEL ARCHITECTURE
++
+NO SECOND ACADEMIC SOURCE OF TRUTH
++
+TENANT AUTHORIZATION
++
+RESOURCE AUTHORIZATION
++
+TEACHER RESOURCE SCOPE
++
+STUDENT OWN-SCOPE DECISION
++
+ADMIN REPORT SCOPE
++
+PLATFORM-ADMIN BOUNDARY
++
+ACADEMIC-YEAR CONTEXT
++
+PROGRAM / LEVEL / COHORT / OFFERING CONTEXT
++
+TERM / PERIOD CONTEXT WHERE SOURCE-BACKED
++
+DATE RANGE MODEL
++
+TIMEZONE
++
+REPORT FILTER MODEL
++
+FILTER VALIDATION
++
+FILTER AUTHORIZATION
++
+SORTING
++
+PAGINATION
++
+COLUMN / FIELD PROJECTION
++
+SENSITIVE-FIELD MINIMIZATION
++
+REPORT SUMMARY METRICS
++
+DETAIL ROWS
++
+AGGREGATION FOUNDATION
++
+CANONICAL NUMERIC PRECISION
++
+ZERO / NULL / MISSING SEMANTICS
++
+CURRENT VS HISTORICAL DATA
++
+FINALIZED VS LIVE DATA DECISION
++
+REPORT VERSION / SNAPSHOT DECISION SOURCE-FIRST
++
+REPORT PRESETS / SAVED REPORTS DECISION SOURCE-FIRST
++
+REPORT GENERATION STATE DECISION SOURCE-FIRST
++
+SYNCHRONOUS READ FOUNDATION
++
+NO ASYNC JOB SYSTEM UNLESS SOURCE-BACKED
++
+NO EXPORT IMPLEMENTATION YET EXCEPT REQUIRED FOUNDATION
++
+NO CSV YET
++
+NO XLSX YET
++
+NO PDF YET
++
+RBAC
++
+RESOURCE POLICIES
++
+RLS DEFENSE-IN-DEPTH
++
+API
++
+OPENAPI
++
+SHARED ZOD
++
+TANSTACK QUERY
++
+REPORTS WEB FOUNDATION
++
+ACCESSIBILITY
++
+RTL / LTR
++
+RESPONSIVE
++
+RATE LIMIT
++
+QUERY COST LIMITS
++
+PERFORMANCE
++
+CONCURRENCY
++
+CONSISTENCY
++
+FRESH INSTALL
++
+LEGACY UPGRADE
++
+FULL REGRESSION
++
+LOCAL-FIRST ONLY
++
+NO CLOUD
++
+NO COMMIT / PUSH
+
+
+Continue from the repository after successful completion and closure of:
+
+PHASE 0 — LOCAL-FIRST FOUNDATION
+COMPLETE
+
+PHASE 1 — SUPABASE-COMPATIBLE SECURITY / DATA FOUNDATION
+8 / 8 COMPLETE
+
+PHASE 2 — CORE ARCHITECTURE LITERAL-PARITY + SECURITY
+9 / 9 COMPLETE
+
+PHASE 3 — INSTITUTION CONFIGURATION + PLATFORM OPERATIONS
+10 / 10 COMPLETE
+
+PHASE 4 — ACADEMIC LIFECYCLE + CALENDAR
+8 / 8 COMPLETE
+CLOSED
+
+PHASE 5 — ASSIGNMENTS V2 + GENERALIZED STORAGE
+8 / 8 COMPLETE
+CLOSED
+
+PHASE 6 — ASSESSMENTS V2 + QUESTION BANK
+8 / 8 COMPLETE
+CLOSED
+
+PHASE 7 — GRADES V2 / WEIGHTED GRADEBOOK
+6 / 6 COMPLETE
+CLOSED
+
+PHASE 8 — ATTENDANCE INTELLIGENCE + NOTIFICATIONS V2 + SUPPORT
+10 / 10 COMPLETE
+CLOSED
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+MASTER PROGRAM:
+13 main Phases
+
+COMPLETED MAIN PHASES:
+Phase 1
+Phase 2
+Phase 3
+Phase 4
+Phase 5
+Phase 6
+Phase 7
+Phase 8
+
+CURRENT MAIN PHASE:
+Phase 9 — Reports V2 + Exports
+
+CURRENT PROMPT:
+1 of approximately 8
+
+PHASE 9 COMPLETED BEFORE THIS PROMPT:
+0 / ~8
+
+PHASE 9 REMAINING AFTER SUCCESS:
+~7 / ~8
+
+Do not begin Prompt 2 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Build the canonical Reports V2 foundation without duplicating business logic from Attendance, Assignments, Assessments, Grades, Calendar, Notifications, Support, or any other source domain.
+
+By the end of this Prompt, the repository must have one authoritative answer for:
+
+1. What qualifies as a Report in this platform?
+2. Which report families are required by the Master Architecture?
+3. Which reports already exist in Reports V1?
+4. Which V1 pieces remain valid?
+5. Which V1 pieces must be upgraded/reconciled?
+6. Which report types are Phase-9 scope?
+7. Which report types belong to later phases or are not source-backed?
+8. Who may access each report?
+9. What tenant/resource scope applies to each report?
+10. What academic context applies?
+11. Which filters exist?
+12. Which filters are user-selectable?
+13. Which filters are server-derived?
+14. How date ranges work.
+15. How timezone affects dates/timestamps.
+16. How sorting works.
+17. How pagination works.
+18. Which rows/fields each role may see.
+19. Which aggregates may be shown.
+20. How zero/null/missing/pending states are represented.
+21. Whether reports are live reads or historical snapshots.
+22. Whether finalized academic data is reported differently from live data.
+23. Whether saved report presets exist.
+24. Whether report generation state exists.
+25. Whether large reports are synchronous or later asynchronous.
+26. How exports will later consume exactly the same report definitions/read models.
+27. How report queries remain bounded and performant.
+28. How Reports V2 avoid becoming a duplicate analytics database.
+29. How future Phase-9 Prompts can add domain-specific reports without redesigning the foundation.
+
+
+================================================================
+ABSOLUTE REPORTING RULE
+================================================================
+
+REPORTS MUST NOT BECOME A SECOND SOURCE OF TRUTH.
+
+Examples:
+
+Attendance Report
+must use canonical Attendance metrics/risk semantics.
+
+Grade Report
+must use canonical Gradebook/Final Grade services/read models.
+
+Assignment Report
+must use canonical Assignment/Submission lifecycle.
+
+Assessment Report
+must use canonical Assessment/Attempt/Scoring/Release semantics.
+
+Do NOT copy business formulas into Reports.
+
+
+================================================================
+SECOND ABSOLUTE RULE
+================================================================
+
+A REPORT FILTER IS NOT AUTHORIZATION.
+
+Example:
+
+GET report?offeringId=B
+
+must not grant access to Offering B merely because the ID is syntactically valid.
+
+The server must:
+
+authenticate actor
+resolve tenant
+authorize resource scope
+validate filter
+then execute report query.
+
+
+================================================================
+THIRD ABSOLUTE RULE
+================================================================
+
+REPORTS ARE NOT EXPORTS.
+
+Prompt 1 builds canonical report query/read-model architecture.
+
+Do not implement CSV/XLSX/PDF generation yet unless a tiny shared interface is genuinely required to avoid later duplication.
+
+
+================================================================
+FOURTH ABSOLUTE RULE
+================================================================
+
+REPORTS ARE NOT DASHBOARD CARDS.
+
+Do not rewrite Dashboard.
+
+Reports may reuse canonical statistics but should not duplicate Dashboard-specific presentation state.
+
+
+================================================================
+FIFTH ABSOLUTE RULE
+================================================================
+
+PLATFORM ADMIN does not automatically receive tenant academic reports.
+
+Global operations role
+≠
+academic tenant membership.
+
+
+================================================================
+SIXTH ABSOLUTE RULE
+================================================================
+
+A Student must not gain peer data through:
+
+report query
+report filter
+aggregation
+group totals
+search
+pagination metadata
+export-preview metadata.
+
+
+================================================================
+SEVENTH ABSOLUTE RULE
+================================================================
+
+Do not persist report data merely because report queries exist.
+
+Default architecture should be live/canonical read models unless the Master Architecture explicitly requires snapshots/materialization/history.
+
+
+================================================================
+EIGHTH ABSOLUTE RULE
+================================================================
+
+Do not create a generic BI/query-builder engine.
+
+No arbitrary:
+
+table selection
+column SQL
+JOIN builder
+formula DSL
+custom SQL
+pivot DSL
+
+unless source explicitly requires.
+
+
+================================================================
+NINTH ABSOLUTE RULE
+================================================================
+
+All report values must have explicit semantics.
+
+Never make:
+
+missing
+zero
+not applicable
+not graded
+excluded
+pending
+unreleased
+
+collapse into the same number.
+
+
+================================================================
+TENTH ABSOLUTE RULE
+================================================================
+
+Hidden academic information must be absent from the serialized Report DTO.
+
+Do not send hidden data to Web and merely hide columns.
+
+
+================================================================
+PART A — RE-READ THE ORIGINAL MASTER ARCHITECTURE
+================================================================
+
+1. Open the authoritative original Master Architecture directly.
+
+2. Search at minimum:
+
+report
+reports
+reporting
+analytics
+attendance report
+grade report
+gradebook report
+assignment report
+assessment report
+student report
+academic report
+performance report
+progress report
+export
+CSV
+Excel
+XLSX
+PDF
+download
+print.
+
+3. Search contextual terms:
+
+filter
+date range
+Academic Year
+term
+semester
+period
+program
+level
+cohort
+offering
+class
+teacher
+student
+admin.
+
+4. Search privacy terms:
+
+RBAC
+RLS
+authorization
+role
+tenant
+institution.
+
+5. Search historical semantics:
+
+finalized
+released
+published
+snapshot
+history
+archived
+closed Academic Year.
+
+6. Search existing Reports V1 requirements.
+
+7. Extract every report requirement.
+
+8. Do not use generic educational-platform assumptions.
+
+9. Build a report-requirement matrix.
+
+10. For each source requirement record:
+
+source location
+report family
+audience
+scope
+filters
+fields
+aggregates
+history semantics
+export requirement
+phase assignment.
+
+
+================================================================
+PART B — CLASSIFY MASTER-ARCHITECTURE REPORT REQUIREMENTS
+================================================================
+
+11. Classify each report requirement as:
+
+PHASE_9_PROMPT_1_FOUNDATION
+PHASE_9_ATTENDANCE
+PHASE_9_GRADES
+PHASE_9_ASSIGNMENTS_ASSESSMENTS
+PHASE_9_EXPORTS
+PHASE_9_HARDENING
+LATER_PHASE
+NOT_SOURCE_BACKED.
+
+12. No source requirement should remain ambiguous.
+
+13. Do not implement later domain details prematurely.
+
+
+================================================================
+PART C — AUDIT REPORTS V1
+================================================================
+
+14. Search actual repository for:
+
+report
+reports
+analytics
+statistics
+summary
+export
+download
+csv
+xlsx
+pdf.
+
+15. Inspect DB schema.
+
+16. routes.
+
+17. services.
+
+18. repository/query code.
+
+19. shared schemas.
+
+20. Web routes.
+
+21. Dashboard.
+
+22. Admin pages.
+
+23. tests.
+
+24. permissions.
+
+25. OpenAPI.
+
+26. Determine exactly what “Reports V1” currently means.
+
+27. Do not assume Reports V1 is one module.
+
+28. Find scattered reporting logic.
+
+
+================================================================
+PART D — REPORTS V1 RECONCILIATION MATRIX
+================================================================
+
+For each existing report-like capability mark:
+
+29. KEEP_AS_CANONICAL.
+
+30. REUSE_SOURCE_QUERY.
+
+31. UPGRADE_TO_V2.
+
+32. DEPRECATE_DUPLICATE.
+
+33. DASHBOARD_ONLY_NOT_REPORT.
+
+34. LATER_PHASE.
+
+35. NOT_SOURCE_BACKED.
+
+36. SECURITY_BUG.
+
+37. PERFORMANCE_BUG.
+
+
+================================================================
+PART E — NO DESTRUCTIVE V1 REWRITE
+================================================================
+
+38. Preserve valid existing APIs where compatibility is required.
+
+39. Do not break Dashboard merely because Reports V2 is added.
+
+40. Do not delete Reports V1 route until proven redundant.
+
+41. If V1 route is unsafe/duplicate:
+route through canonical service where possible.
+
+42. Add compatibility tests.
+
+
+================================================================
+PART F — DEFINE REPORT
+================================================================
+
+Create a precise internal architectural definition.
+
+A Report should conceptually be:
+
+43. a named source-backed data view;
+
+44. scoped to an authenticated actor;
+
+45. tenant-aware;
+
+46. resource-aware;
+
+47. filterable only through approved filters;
+
+48. generated from canonical domain data;
+
+49. serialized through role-safe projection;
+
+50. reproducible for the same canonical state/filter context;
+
+51. suitable for Web presentation;
+
+52. later suitable for Export rendering.
+
+
+================================================================
+PART G — REPORT DEFINITION REGISTRY DECISION
+================================================================
+
+53. Determine whether a static typed Report Definition registry is useful.
+
+A Report Definition may contain:
+
+report key
+label/i18n key
+domain
+allowed audiences
+allowed filters
+allowed sorts
+columns/projection
+aggregate capabilities
+export capabilities later.
+
+54. Prefer static TypeScript/shared definitions if report types are product-defined.
+
+55. Do not create DB-managed report-definition tables unless source requires configurable custom reports.
+
+56. No arbitrary runtime SQL.
+
+
+================================================================
+PART H — REPORT KEYS
+================================================================
+
+57. Stable machine-readable keys.
+
+Examples only:
+
+attendance_overview
+student_attendance
+gradebook_summary
+
+but use source terms.
+
+58. No user-supplied arbitrary report key.
+
+59. Exhaustive validation.
+
+60. Unknown key → canonical not found/unsupported.
+
+
+================================================================
+PART I — REPORT FAMILY INVENTORY
+================================================================
+
+Determine source-backed families such as:
+
+61. Attendance.
+
+62. Grades.
+
+63. Assignments.
+
+64. Assessments.
+
+65. Student academic progress.
+
+66. Calendar/schedule / N/A.
+
+67. Content engagement / N/A.
+
+68. Notifications/support operational reports / N/A.
+
+69. Institution operational reporting / N/A.
+
+70. Do not add families simply because data exists.
+
+
+================================================================
+PART J — REPORT DOMAIN OWNERSHIP
+================================================================
+
+71. Reports module owns report composition/query orchestration.
+
+72. Attendance owns Attendance semantics.
+
+73. Grades owns weighted/final Grade semantics.
+
+74. Assignments owns Assignment/Submission state.
+
+75. Assessments owns Attempt/scoring/release state.
+
+76. Calendar owns effective calendar semantics.
+
+77. Support owns Case semantics.
+
+78. Reports must call canonical domain read services/helpers where possible.
+
+
+================================================================
+PART K — AVOID CIRCULAR DEPENDENCIES
+================================================================
+
+79. Do not make core domains depend on Reports.
+
+80. Direction should be:
+
+Reports
+→ domain read services/repositories
+
+not:
+
+domain
+→ Reports.
+
+
+================================================================
+PART L — REPORT AUTHORIZATION SERVICE
+================================================================
+
+81. Establish one canonical report authorization layer.
+
+82. It should answer:
+
+Can actor access report type?
+Which tenant?
+Which Academic Year?
+Which resources?
+Which fields?
+Which Student population?
+
+83. Do not duplicate auth in every SQL query.
+
+84. Domain/resource-specific checks may delegate to existing policy helpers.
+
+
+================================================================
+PART M — REPORT ACCESS VS DOMAIN ACCESS
+================================================================
+
+85. Report permission alone is not necessarily enough.
+
+Example:
+
+Teacher has `reports.view`
+but only manages Offering A.
+
+Teacher must not report Offering B.
+
+86. Combine:
+
+report capability
++
+resource scope.
+
+
+================================================================
+PART N — STUDENT REPORT ACCESS
+================================================================
+
+87. Determine source-backed Student reports.
+
+88. If Students may report/see own academic history:
+only own identity.
+
+89. No `studentId` override to peer.
+
+90. If Students have no Reports section:
+do not create one.
+
+
+================================================================
+PART O — TEACHER REPORT ACCESS
+================================================================
+
+91. Teacher reporting scope must derive from managed academic resources.
+
+92. Offering.
+
+93. Cohort.
+
+94. Course/section.
+
+95. Exact current architecture.
+
+96. Teaching one Offering does not grant tenant-wide reporting.
+
+
+================================================================
+PART P — TENANT ADMIN REPORT ACCESS
+================================================================
+
+97. Determine source permission.
+
+98. Admin may have broader tenant reports.
+
+99. Still Institution-scoped.
+
+100. No cross-Tenant.
+
+
+================================================================
+PART Q — PLATFORM ADMIN BOUNDARY
+================================================================
+
+101. Platform Admin does not automatically gain tenant academic report permission.
+
+102. If Master Architecture has platform-level operational reports:
+keep separate.
+
+103. Do not reuse tenant report endpoint with hidden global bypass.
+
+
+================================================================
+PART R — REPORT PERMISSIONS
+================================================================
+
+104. Audit existing permission catalog.
+
+105. Reuse existing report permission where semantically correct.
+
+106. Add minimal new permission only if source requires.
+
+107. Avoid one permission per report unless source design explicitly requires.
+
+108. Resource policy remains necessary.
+
+
+================================================================
+PART S — REPORT TENANT CONTEXT
+================================================================
+
+109. Tenant derived from canonical request/auth context.
+
+110. Do not trust `institutionId` in query/body as authority.
+
+111. If admin platform operation explicitly picks Institution:
+use separate authorization path.
+
+
+================================================================
+PART T — ACADEMIC YEAR CONTEXT
+================================================================
+
+112. Every academic report must have explicit Academic Year semantics.
+
+113. Determine whether current active Year default exists.
+
+114. Historical Year selection source-backed.
+
+115. Validate Year belongs to Institution.
+
+116. Teacher resource access in selected historical Year exact.
+
+117. Closed Year read semantics.
+
+
+================================================================
+PART U — ACTIVE YEAR DEFAULT
+================================================================
+
+118. If source uses current Year default:
+server may resolve.
+
+119. Client should still know effective Year.
+
+120. Response metadata should state effective context where useful.
+
+121. No hidden mismatch between UI and server.
+
+
+================================================================
+PART V — HISTORICAL ACADEMIC YEAR
+================================================================
+
+122. Reports must preserve historical data semantics.
+
+123. Do not reassign old rows to current Year.
+
+124. No rollover copy.
+
+125. Historical grades/attendance remain source-year scoped.
+
+
+================================================================
+PART W — TERM / SEMESTER / PERIOD DECISION
+================================================================
+
+126. Search source/current model.
+
+127. If canonical Term/Period exists:
+use.
+
+128. If absent:
+do not invent semester model.
+
+129. A date range does not equal term unless source maps it.
+
+
+================================================================
+PART X — PROGRAM / LEVEL / COHORT
+================================================================
+
+130. Determine which report families support each hierarchy filter.
+
+131. Validate same Institution/Year.
+
+132. Parent-child consistency.
+
+133. Level must belong selected Program if hierarchy requires.
+
+134. Cohort must belong correct context.
+
+135. Do not accept unrelated IDs.
+
+
+================================================================
+PART Y — OFFERING CONTEXT
+================================================================
+
+136. Offering is often the critical instructional resource.
+
+137. Validate Academic Year.
+
+138. Program/Level/Cohort consistency.
+
+139. Teacher scope.
+
+140. Student eligibility.
+
+141. No cross-year Offering ID.
+
+
+================================================================
+PART Z — STUDENT FILTER
+================================================================
+
+142. Student ID may be:
+
+server-derived for Student
+optional filter for Teacher/Admin
+
+according to source.
+
+143. Validate Student membership/enrollment.
+
+144. Do not allow report to become student-directory oracle.
+
+
+================================================================
+PART AA — DATE RANGE MODEL
+================================================================
+
+145. Establish one canonical date-range schema.
+
+146. `from`.
+
+147. `to`.
+
+148. inclusive/exclusive semantics explicit.
+
+149. date-only vs timestamp explicit.
+
+150. max range source/performance driven.
+
+151. from <= to.
+
+152. timezone semantics.
+
+
+================================================================
+PART AB — DATE RANGE DEFAULTS
+================================================================
+
+153. Determine per report.
+
+Possible:
+
+Academic Year bounds
+current term
+no date filter.
+
+154. Do not invent "last 30 days."
+
+
+================================================================
+PART AC — DATE-ONLY SEMANTICS
+================================================================
+
+155. Academic reporting commonly uses dates.
+
+156. Do not convert date-only to midnight in server timezone casually.
+
+157. Reuse Phase-4/Institution timezone conventions.
+
+
+================================================================
+PART AD — TIMESTAMP SEMANTICS
+================================================================
+
+158. For timestamp reports:
+store/query canonical instants.
+
+159. Convert display to Institution/user timezone as source says.
+
+160. Server timezone irrelevant.
+
+
+================================================================
+PART AE — TIMEZONE SOURCE
+================================================================
+
+161. Institution operational timezone is likely primary for institutional reports.
+
+162. User timezone only where source specifically requires personalized display.
+
+163. No Baghdad hardcode.
+
+164. Response may include timezone metadata.
+
+
+================================================================
+PART AF — REPORT FILTER SCHEMA
+================================================================
+
+Create source-driven reusable filter primitives.
+
+Potential:
+
+165. academicYearId.
+
+166. termId / N/A.
+
+167. programId.
+
+168. levelId.
+
+169. cohortId.
+
+170. offeringId.
+
+171. studentId.
+
+172. dateRange.
+
+173. status.
+
+174. category.
+
+175. teacherId / N/A.
+
+176. Report types allow only their own filters.
+
+
+================================================================
+PART AG — FILTER ALLOWLIST
+================================================================
+
+177. Unknown filter rejected.
+
+178. Do not accept arbitrary JSON filters.
+
+179. Do not accept SQL-like operators.
+
+180. No generic `{field, op, value}` reporting DSL.
+
+
+================================================================
+PART AH — FILTER AUTHORIZATION
+================================================================
+
+181. Validate every ID against authorized scope.
+
+182. If Teacher passes inaccessible Offering:
+403/404 exact project convention.
+
+183. If Student passes other studentId:
+blocked.
+
+184. If Admin passes other tenant:
+blocked.
+
+
+================================================================
+PART AI — FILTER CONSISTENCY
+================================================================
+
+185. selected Cohort must belong selected Level.
+
+186. selected Level to Program.
+
+187. Offering to Academic Year.
+
+188. Student to selected resource.
+
+189. Inconsistent combination rejected rather than silently broadening.
+
+
+================================================================
+PART AJ — FILTER NORMALIZATION
+================================================================
+
+190. trim strings.
+
+191. canonical IDs.
+
+192. explicit enum values.
+
+193. dates normalized.
+
+194. no duplicate array values if multi-select exists.
+
+195. bounded array length.
+
+
+================================================================
+PART AK — SORT MODEL
+================================================================
+
+196. Each Report Definition declares allowed sorts.
+
+197. sort field enum.
+
+198. direction enum.
+
+199. stable fallback/tie-break.
+
+200. no arbitrary column sort SQL interpolation.
+
+
+================================================================
+PART AL — DEFAULT SORT
+================================================================
+
+201. Report-specific.
+
+202. Student name / academic order / date / actual source.
+
+203. Stable.
+
+204. Do not rely on database incidental order.
+
+
+================================================================
+PART AM — PAGINATION MODEL
+================================================================
+
+205. Detail-row reports must paginate.
+
+206. Cursor or page consistent with repository.
+
+207. server max page size.
+
+208. no `limit=1000000`.
+
+209. summary-only reports may not require pagination.
+
+210. Response metadata consistent.
+
+
+================================================================
+PART AN — PAGINATION + AGGREGATES
+================================================================
+
+211. Overall summary metrics should describe full authorized filtered dataset.
+
+212. Not merely current page, unless explicitly labeled.
+
+213. Detail rows paginate independently.
+
+214. Avoid recomputing huge aggregates unnecessarily.
+
+
+================================================================
+PART AO — REPORT RESPONSE CONTRACT
+================================================================
+
+Define consistent structure only if it improves existing architecture.
+
+Possible concept:
+
+215. reportKey.
+
+216. effectiveContext.
+
+217. appliedFilters.
+
+218. summary.
+
+219. rows.
+
+220. pagination.
+
+221. generatedAt.
+
+222. timezone.
+
+223. column metadata / optional.
+
+224. Do not over-generalize if typed report DTOs are cleaner.
+
+
+================================================================
+PART AP — TYPED REPORT DTOs
+================================================================
+
+225. Prefer strong report-specific schemas.
+
+226. Avoid giant:
+
+Record<string, unknown>[]
+
+227. Export later can consume typed row projections.
+
+
+================================================================
+PART AQ — REPORT METADATA
+================================================================
+
+228. generatedAt server-owned.
+
+229. It means query generation instant, not data snapshot, unless snapshot semantics exist.
+
+230. Do not imply immutability.
+
+
+================================================================
+PART AR — LIVE REPORT VS SNAPSHOT
+================================================================
+
+231. Search source.
+
+232. Default likely live canonical read.
+
+233. If source requires historical frozen report:
+explicit snapshot model later/now only if clearly Phase-9 source-backed.
+
+234. Do not persist every report request.
+
+
+================================================================
+PART AS — FINALIZED DATA
+================================================================
+
+235. Grades may distinguish:
+
+current calculation
+finalized
+released.
+
+236. Attendance may remain current historical record.
+
+237. Reports must respect source lifecycle.
+
+238. No report-specific "final" flag invention.
+
+
+================================================================
+PART AT — RELEASE VISIBILITY
+================================================================
+
+239. Student Report must not expose unreleased Grade because Admin report can.
+
+240. Separate projection/audience semantics.
+
+241. Teacher/Admin may see internal states according to domain permissions.
+
+242. Do not reuse broad admin DTO for Student.
+
+
+================================================================
+PART AU — ZERO SEMANTICS
+================================================================
+
+243. zero must remain zero.
+
+244. Not `null`.
+
+245. Not omitted accidentally.
+
+
+================================================================
+PART AV — MISSING SEMANTICS
+================================================================
+
+246. no data ≠ zero.
+
+247. no grade ≠ 0%.
+
+248. no Attendance Session ≠ absent.
+
+249. no submission ≠ scored zero unless source says.
+
+
+================================================================
+PART AW — PENDING SEMANTICS
+================================================================
+
+250. submitted_ungraded.
+
+251. grading_pending.
+
+252. unreleased.
+
+253. pending attendance correction / N/A.
+
+254. Keep explicit where report requires.
+
+
+================================================================
+PART AX — EXCLUDED SEMANTICS
+================================================================
+
+255. excluded Grade Item.
+
+256. exempt Student / N/A.
+
+257. cancelled Attendance Session.
+
+258. invalid/archived activity.
+
+259. Report aggregates must use canonical inclusion rules.
+
+
+================================================================
+PART AY — NUMERIC PRECISION
+================================================================
+
+260. Reuse Grades V2 decimal-safe calculations.
+
+261. Do not reimplement weighted math using JS floating point casually.
+
+262. Attendance percentages use canonical precision rules.
+
+263. Round at display boundary only according to source.
+
+
+================================================================
+PART AZ — AGGREGATION FOUNDATION
+================================================================
+
+264. Reports may aggregate:
+
+count
+sum
+average
+percentage
+distribution
+
+only where source requires.
+
+265. Each aggregate must state denominator.
+
+266. No hidden denominator changes.
+
+
+================================================================
+PART BA — AVERAGE SEMANTICS
+================================================================
+
+267. What counts in average?
+
+268. missing rows?
+
+269. excluded rows?
+
+270. unreleased grades?
+
+271. Use canonical domain semantics.
+
+
+================================================================
+PART BB — GROUPING FOUNDATION
+================================================================
+
+272. Some reports may group by:
+
+Student
+Offering
+Cohort
+Level
+Program
+date
+status
+
+only source-backed.
+
+273. No generic group-by DSL.
+
+
+================================================================
+PART BC — PRIVACY IN AGGREGATES
+================================================================
+
+274. Aggregation can leak peer information.
+
+275. Student should not receive class average/distribution unless source explicitly allows.
+
+276. Small-group disclosure considerations source-driven.
+
+277. Do not assume anonymized aggregate is always safe.
+
+
+================================================================
+PART BD — FIELD PROJECTION
+================================================================
+
+278. Define allowlisted fields per audience.
+
+279. Student.
+
+280. Teacher.
+
+281. Admin.
+
+282. Platform-level report / N/A.
+
+283. No generic entity serialization.
+
+
+================================================================
+PART BE — REQUESTER DATA MINIMIZATION
+================================================================
+
+284. Reports involving Students should expose:
+
+ID/reference
+display name
+academic context
+
+only as required.
+
+285. No personal contact info by default.
+
+286. No unrelated profile fields.
+
+
+================================================================
+PART BF — ATTENDANCE PRIVACY FIELDS
+================================================================
+
+287. Student own detailed Attendance / source.
+
+288. Teacher class roster data / source.
+
+289. Admin broader data / source.
+
+290. Do not expose private Support/Notification data in academic report.
+
+
+================================================================
+PART BG — GRADE PRIVACY FIELDS
+================================================================
+
+291. Student own grades only.
+
+292. Teacher managed resources.
+
+293. Admin tenant.
+
+294. No peer Grade leaks.
+
+295. unreleased state rules preserved.
+
+
+================================================================
+PART BH — REPORT SEARCH
+================================================================
+
+296. Determine whether report rows support text search.
+
+297. If absent:
+do not add generic search.
+
+298. If Student-name filtering exists for staff:
+server scope first.
+
+299. Search not authorization.
+
+
+================================================================
+PART BI — SAVED REPORT / PRESET AUDIT
+================================================================
+
+300. Search source for:
+
+saved report
+report preset
+saved filters
+favorite report.
+
+301. If absent:
+do not implement.
+
+302. If source-backed:
+determine scope/user ownership.
+
+303. likely later Prompt if operationally larger.
+
+
+================================================================
+PART BJ — CUSTOM REPORT BUILDER AUDIT
+================================================================
+
+304. Search source.
+
+305. If absent:
+explicitly N/A.
+
+306. Do not build arbitrary column/filter builder.
+
+
+================================================================
+PART BK — REPORT TEMPLATE AUDIT
+================================================================
+
+307. If source calls defined reports "templates":
+use source language.
+
+308. Do not conflate with export template.
+
+
+================================================================
+PART BL — REPORT GENERATION JOB AUDIT
+================================================================
+
+309. Search source for asynchronous report generation.
+
+310. If absent:
+do not build worker/job infrastructure.
+
+311. Prompt 1 uses synchronous bounded reads.
+
+312. Large export async decision belongs later export prompt if required.
+
+
+================================================================
+PART BM — MATERIALIZED VIEW DECISION
+================================================================
+
+313. Do not create materialized views by default.
+
+314. Use normal indexed queries/read services.
+
+315. Only add materialized projection if source/performance evidence proves needed.
+
+316. Materialized state risks drift.
+
+
+================================================================
+PART BN — REPORT CACHE DECISION
+================================================================
+
+317. TanStack client cache is not report source of truth.
+
+318. Server response caching only if existing architecture/source supports.
+
+319. Do not persist report result cache in DB now.
+
+
+================================================================
+PART BO — CURRENT DATA CONSISTENCY
+================================================================
+
+320. Report query should see committed canonical data.
+
+321. It does not need serializable historical snapshot unless source says.
+
+322. State response semantics must be documented.
+
+
+================================================================
+PART BP — MULTI-QUERY REPORT CONSISTENCY
+================================================================
+
+323. If a Report computes summary + rows with multiple SQL queries:
+consider transaction/read consistency.
+
+324. Avoid summary saying 100 rows while page metadata says 99 due race when easily avoidable.
+
+325. Use one transaction/read snapshot where appropriate.
+
+
+================================================================
+PART BQ — REPORT TRANSACTION MODE
+================================================================
+
+326. Read-only transaction where architecture allows.
+
+327. No mutation.
+
+328. no Audit write for ordinary read.
+
+329. no Notification.
+
+330. no Realtime emit.
+
+
+================================================================
+PART BR — GET SIDE-EFFECT RULE
+================================================================
+
+331. Reports GET endpoints are side-effect free.
+
+332. They must not:
+
+create snapshots
+create export rows
+mark viewed
+generate Notification
+update lastViewed
+run background work.
+
+Unless explicit source feature exists later.
+
+
+================================================================
+PART BS — REPORT AUDIT POLICY
+================================================================
+
+333. Ordinary report views usually should not flood Audit.
+
+334. Search source.
+
+335. If highly sensitive report views must be audited:
+implement only source requirement.
+
+336. Export audit belongs later export prompt likely.
+
+
+================================================================
+PART BT — REPORT RATE LIMIT
+================================================================
+
+337. Reports can be expensive.
+
+338. Use existing rate-limit infrastructure.
+
+339. Staff legitimate use must remain practical.
+
+340. Different limits may be needed for heavy report endpoints.
+
+341. Do not make Student report a DOS vector.
+
+
+================================================================
+PART BU — QUERY COST CONTROLS
+================================================================
+
+342. max date range where appropriate.
+
+343. max page size.
+
+344. max multi-select filters.
+
+345. no unbounded joins.
+
+346. no arbitrary sorting.
+
+347. no "all years/all students/all activities" by default if source doesn't require.
+
+
+================================================================
+PART BV — BOUNDED ACADEMIC YEAR
+================================================================
+
+348. Prefer explicit one Academic Year per academic report unless source requires cross-year comparison.
+
+349. Cross-year reports belong separate source-backed report type.
+
+350. Do not create expensive accidental all-history query.
+
+
+================================================================
+PART BW — CROSS-YEAR REPORT AUDIT
+================================================================
+
+351. Search source.
+
+352. If required:
+defer to correct Phase-9 prompt.
+
+353. If not:
+single-Year context.
+
+
+================================================================
+PART BX — COMPARISON REPORT AUDIT
+================================================================
+
+354. Search source for comparative reports:
+
+year-over-year
+cohort comparison
+class comparison.
+
+355. Do not invent.
+
+
+================================================================
+PART BY — REPORT ERROR MODEL
+================================================================
+
+356. Reuse canonical API errors.
+
+Potential concepts only:
+
+REPORT_NOT_FOUND
+REPORT_FORBIDDEN
+REPORT_FILTER_INVALID
+REPORT_SCOPE_INVALID
+REPORT_RANGE_TOO_LARGE.
+
+357. Do not leak inaccessible resource existence.
+
+358. no SQL details.
+
+
+================================================================
+PART BZ — REPORT SERVICE ARCHITECTURE
+================================================================
+
+359. Consider one Reports module with:
+
+definition registry
+authorization resolver
+filter parser
+report-family services.
+
+360. Do not create one god class with giant switch if modular design can remain clear.
+
+361. Domain report services can be separated.
+
+
+================================================================
+PART CA — REPORT QUERY CONTEXT TYPE
+================================================================
+
+362. Actor.
+
+363. tenant.
+
+364. persona.
+
+365. Academic Year.
+
+366. authorized resource scopes.
+
+367. timezone.
+
+368. feature flags.
+
+369. Never caller-provided privilege.
+
+
+================================================================
+PART CB — REPORT DEFINITION TYPE
+================================================================
+
+If registry used, typed fields may include:
+
+370. key.
+
+371. domain.
+
+372. audience.
+
+373. filters.
+
+374. sorts.
+
+375. pagination support.
+
+376. summary capability.
+
+377. detail capability.
+
+378. later export formats metadata only where source-backed.
+
+379. No SQL stored in registry.
+
+
+================================================================
+PART CC — REPORT EXECUTION PIPELINE
+================================================================
+
+Conceptually:
+
+AUTH
+↓
+RESOLVE REPORT DEFINITION
+↓
+RESOLVE TENANT / PERSONA
+↓
+AUTHORIZE REPORT
+↓
+VALIDATE FILTERS
+↓
+AUTHORIZE FILTER RESOURCES
+↓
+BUILD CANONICAL READ CONTEXT
+↓
+QUERY DOMAIN READ MODEL
+↓
+ROLE-SAFE PROJECTION
+↓
+RETURN TYPED REPORT DTO
+
+380. Implement actual equivalent.
+
+
+================================================================
+PART CD — AUTHORIZATION BEFORE HEAVY QUERY
+================================================================
+
+381. Do not execute expensive report query then decide actor not allowed.
+
+382. Resource auth first.
+
+
+================================================================
+PART CE — ROW-LEVEL AUTHORIZATION
+================================================================
+
+383. Query itself should constrain to actor's authorized scope.
+
+384. Avoid loading tenant-wide rows then filtering application memory.
+
+
+================================================================
+PART CF — REPORT RLS
+================================================================
+
+385. Reports V2 should read canonical tenant-owned domain tables under established DB context.
+
+386. RLS remains defense-in-depth.
+
+387. Do not create broad `reports_reader` RLS bypass role casually.
+
+
+================================================================
+PART CG — PRIVILEGED BACKEND PATH
+================================================================
+
+388. If canonical backend uses privileged DB role:
+application resource authorization must remain exact.
+
+389. Do not treat privilege as academic access.
+
+
+================================================================
+PART CH — PLATFORM ADMIN DB CONTEXT
+================================================================
+
+390. Platform Admin endpoint must not set arbitrary tenant context and call tenant Reports unless explicit operation.
+
+391. no hidden bypass.
+
+
+================================================================
+PART CI — REPORT-SPECIFIC TABLE DECISION
+================================================================
+
+392. Ideally no new report data tables in Prompt 1.
+
+393. Static registry requires no migration.
+
+394. New tables only if source requires saved presets/snapshots already in foundation.
+
+395. Migration expected:
+0.
+
+396. Maximum:
+1 only with strong source justification.
+
+397. No empty migration.
+
+
+================================================================
+PART CJ — REPORT PRESET TABLE IF SOURCE-BACKED
+================================================================
+
+Only if explicitly required.
+
+398. user ownership.
+
+399. tenant scope.
+
+400. report key.
+
+401. validated filter payload.
+
+402. name.
+
+403. createdAt.
+
+404. no arbitrary SQL.
+
+405. RLS.
+
+406. quota/limit if source.
+
+
+================================================================
+PART CK — FILTER PAYLOAD PERSISTENCE
+================================================================
+
+If presets exist.
+
+407. Persist only canonical validated filter schema.
+
+408. Version if report schema evolves.
+
+409. Do not persist raw URL/query string blindly.
+
+
+================================================================
+PART CL — NO REPORT RESULT TABLE
+================================================================
+
+410. Unless source explicitly requires snapshots:
+do not create `report_results`.
+
+411. no giant JSON report history.
+
+
+================================================================
+PART CM — NO GENERIC ANALYTICS EVENT PIPELINE
+================================================================
+
+412. Do not introduce event warehouse.
+
+413. no OLAP database.
+
+414. no ClickHouse.
+
+415. no BigQuery.
+
+416. no analytics SDK.
+
+417. Reports read canonical PostgreSQL/domain state.
+
+
+================================================================
+PART CN — API ROUTE DESIGN
+================================================================
+
+Determine actual convention.
+
+Possible:
+
+GET /api/v1/reports
+GET /api/v1/reports/:reportKey
+
+or typed routes.
+
+418. Use repository style.
+
+419. Do not expose generic SQL-like query endpoint.
+
+420. Public routes only for source-backed report discovery/execution.
+
+
+================================================================
+PART CO — REPORT CATALOG ENDPOINT DECISION
+================================================================
+
+421. Determine if Web needs server-provided list of available reports.
+
+422. If static frontend + shared registry can safely resolve:
+may not need endpoint.
+
+423. If role/feature-driven catalog needed:
+server returns actor-authorized report definitions only.
+
+424. No unavailable report names leaking if sensitive.
+
+
+================================================================
+PART CP — REPORT CATALOG DTO
+================================================================
+
+If implemented:
+
+425. key.
+
+426. display/i18n key.
+
+427. category.
+
+428. supported filters.
+
+429. maybe allowed export formats later.
+
+430. No permission implementation details.
+
+
+================================================================
+PART CQ — REPORT EXECUTION REQUEST
+================================================================
+
+431. GET query params for bounded reads or POST query if filter complexity warrants.
+
+432. Read operation semantics must remain side-effect free.
+
+433. Do not use POST merely to mutate nothing unless existing API standards permit complex query bodies.
+
+434. Pick consistent architecture.
+
+
+================================================================
+PART CR — REQUEST SIZE
+================================================================
+
+435. Bound query/body.
+
+436. filter arrays limited.
+
+437. malformed nested payload rejected.
+
+
+================================================================
+PART CS — REPORT RESPONSE SIZE
+================================================================
+
+438. Detail rows paginated.
+
+439. summary bounded.
+
+440. no thousands of rows in one normal response.
+
+441. Export later handles large extraction if source requires.
+
+
+================================================================
+PART CT — OPENAPI FOUNDATION
+================================================================
+
+442. Report definition/catalog schemas.
+
+443. filters.
+
+444. date range.
+
+445. sorting.
+
+446. pagination.
+
+447. typed report response.
+
+448. authorization/errors.
+
+449. no export endpoints yet unless source insists.
+
+
+================================================================
+PART CU — OPENAPI SERVER-OWNED FIELDS
+================================================================
+
+450. actor.
+
+451. tenant.
+
+452. authorization scope.
+
+453. generatedAt.
+
+454. effective context.
+
+455. not writable.
+
+
+================================================================
+PART CV — SHARED ZOD
+================================================================
+
+456. report key enum/schema.
+
+457. academic context.
+
+458. date range.
+
+459. pagination.
+
+460. sort.
+
+461. base filters.
+
+462. report-specific filter schemas.
+
+463. DTO schemas where shared.
+
+
+================================================================
+PART CW — TANSTACK FOUNDATION
+================================================================
+
+464. Query keys must include:
+
+tenant
+identity/persona
+report key
+Academic Year
+effective filters
+sort
+pagination.
+
+465. No global `["report"]` key.
+
+
+================================================================
+PART CX — FILTER SERIALIZATION
+================================================================
+
+466. Stable normalized filter object.
+
+467. avoid semantically identical filters yielding chaotic keys.
+
+468. date strings canonical.
+
+469. remove undefined safely.
+
+
+================================================================
+PART CY — REPORT CACHE PRIVACY
+================================================================
+
+470. Tenant A → B.
+
+471. Teacher → Student persona.
+
+472. Admin → Teacher.
+
+473. logout.
+
+474. different user login.
+
+475. no report data reuse.
+
+
+================================================================
+PART CZ — QUERY STALE TIME
+================================================================
+
+476. Reports represent live data.
+
+477. Choose reasonable existing defaults.
+
+478. Do not make hours-long stale academic data accidentally.
+
+479. Refetch after relevant mutation according to feature architecture.
+
+
+================================================================
+PART DA — INVALIDATION FOUNDATION
+================================================================
+
+480. Reports should invalidate after canonical source mutations only where necessary.
+
+481. Do not connect every mutation to every report manually if keys can be logically scoped.
+
+482. Later prompts can refine.
+
+
+================================================================
+PART DB — REPORT WEB ENTRY
+================================================================
+
+483. Inspect existing navigation.
+
+484. Reports entry already exists / upgrade it.
+
+485. If source requires Reports page and none exists:
+add foundation.
+
+486. role-aware.
+
+487. feature-aware.
+
+
+================================================================
+PART DC — REPORTS HOME
+================================================================
+
+488. Show only authorized/source-backed report families.
+
+489. No cards for future reports.
+
+490. Do not expose export actions before exports exist.
+
+491. Good empty state.
+
+
+================================================================
+PART DD — REPORT VIEW FOUNDATION
+================================================================
+
+492. Header/title.
+
+493. effective Academic Year/context.
+
+494. filters.
+
+495. apply/reset.
+
+496. loading.
+
+497. error.
+
+498. summary region.
+
+499. detail table/list.
+
+500. pagination.
+
+501. no domain-specific overbuild yet.
+
+
+================================================================
+PART DE — FILTER APPLY SEMANTICS
+================================================================
+
+502. Decide immediate query vs Apply button according to current UX/design system.
+
+503. Heavy reports may benefit explicit Apply.
+
+504. Avoid firing query on every keystroke unnecessarily.
+
+
+================================================================
+PART DF — URL STATE
+================================================================
+
+505. If app convention uses URL query params:
+serialize safe report filters.
+
+506. Do not put sensitive data unnecessarily.
+
+507. tenant remains context, not trusted URL authority.
+
+
+================================================================
+PART DG — TABLE FOUNDATION
+================================================================
+
+508. Reuse existing table/data-grid components if suitable.
+
+509. Do not add large table dependency without need.
+
+510. headers accessible.
+
+511. responsive fallback.
+
+512. pagination.
+
+
+================================================================
+PART DH — MOBILE REPORT UX
+================================================================
+
+513. Reports should not require huge desktop table only.
+
+514. Use horizontal scroll/card/condensed rows according to design system.
+
+515. Preserve field labels.
+
+516. no data hidden solely because mobile.
+
+
+================================================================
+PART DI — RTL
+================================================================
+
+517. Report filters.
+
+518. date ranges.
+
+519. numbers.
+
+520. percentages.
+
+521. student names.
+
+522. tables.
+
+523. pagination.
+
+524. mixed Arabic/English.
+
+
+================================================================
+PART DJ — ACCESSIBILITY
+================================================================
+
+525. filter labels.
+
+526. report headings.
+
+527. table headers.
+
+528. summary metrics text.
+
+529. loading status.
+
+530. errors.
+
+531. pagination labels.
+
+532. no color-only meaning.
+
+
+================================================================
+PART DK — REPORT LOADING
+================================================================
+
+533. Skeleton/spinner according to design system.
+
+534. Preserve prior results only if current query behavior consistent.
+
+535. Avoid stale wrong-filter data appearing as new result.
+
+
+================================================================
+PART DL — EMPTY RESULT
+================================================================
+
+536. Empty dataset is valid.
+
+537. Do not show 0 averages if denominator empty unless source says.
+
+538. clear "no records match filters" state.
+
+
+================================================================
+PART DM — FILTER ERROR UX
+================================================================
+
+539. invalid date range.
+
+540. inaccessible resource.
+
+541. stale/deleted Offering.
+
+542. safe message.
+
+543. no peer information.
+
+
+================================================================
+PART DN — SUMMARY CARD SEMANTICS
+================================================================
+
+544. Do not add generic KPI cards now.
+
+545. Source/domain-specific summary will be added in later prompts.
+
+546. Foundation should support typed summary objects.
+
+
+================================================================
+PART DO — COLUMN VISIBILITY DECISION
+================================================================
+
+547. If source requires user-selectable columns:
+audit.
+
+548. If absent:
+do not implement.
+
+549. No generic column builder.
+
+
+================================================================
+PART DP — COLUMN ORDER
+================================================================
+
+550. static report definition.
+
+551. consistent export ordering later.
+
+552. no user persistence unless source.
+
+
+================================================================
+PART DQ — PRINT VIEW DECISION
+================================================================
+
+553. Search source.
+
+554. If "print" belongs PDF export later:
+defer.
+
+555. Do not implement browser print now unless explicit requirement.
+
+
+================================================================
+PART DR — REPORT DOWNLOAD DECISION
+================================================================
+
+556. No download in Prompt 1.
+
+557. If current Reports V1 has download button:
+audit.
+
+558. Do not break valid V1.
+
+559. Route through later export implementation when upgraded.
+
+
+================================================================
+PART DS — REPORT URL SECURITY
+================================================================
+
+560. `reportKey`.
+
+561. filter IDs.
+
+562. date ranges.
+
+563. query params.
+
+564. Treat all untrusted.
+
+
+================================================================
+PART DT — IDOR ATTACK FOUNDATION
+================================================================
+
+565. Teacher passes other Offering ID.
+
+566. Student passes peer ID.
+
+567. Admin passes Tenant B resource.
+
+568. Platform Admin passes tenant academic resource.
+
+569. blocked.
+
+
+================================================================
+PART DU — SAME-TENANT PEER REPORT PRIVACY
+================================================================
+
+570. Student A/B same Offering.
+
+571. Any Student report route must bind A to self.
+
+572. B data absent.
+
+573. Aggregate peer information only if source permits.
+
+
+================================================================
+PART DV — TEACHER RESOURCE ATTACK
+================================================================
+
+574. Teacher A offering A.
+
+575. report offering B.
+
+576. direct Offering ID.
+
+577. Cohort containing B.
+
+578. studentId from B.
+
+579. blocked.
+
+
+================================================================
+PART DW — TENANT ADMIN CROSS-TENANT
+================================================================
+
+580. Admin A report Tenant B resource.
+
+581. blocked.
+
+
+================================================================
+PART DX — PLATFORM ADMIN ATTACK
+================================================================
+
+582. global role.
+
+583. tenant academic report.
+
+584. blocked unless explicit platform report.
+
+
+================================================================
+PART DY — FILTER ID COLLISION
+================================================================
+
+585. same-looking IDs/names across tenants.
+
+586. query must use actual tenant ownership, not labels.
+
+
+================================================================
+PART DZ — ACADEMIC HIERARCHY MISMATCH
+================================================================
+
+587. Program A + Level from Program B.
+
+588. Cohort from wrong Year.
+
+589. Offering from wrong Cohort.
+
+590. reject exact inconsistency.
+
+
+================================================================
+PART EA — DATE RANGE ABUSE
+================================================================
+
+591. from > to.
+
+592. huge multi-year range.
+
+593. invalid date.
+
+594. timestamp when date-only expected.
+
+595. timezone-offset confusion.
+
+596. safe validation.
+
+
+================================================================
+PART EB — PAGINATION ABUSE
+================================================================
+
+597. negative page.
+
+598. huge page size.
+
+599. malformed cursor.
+
+600. stale cursor.
+
+601. cursor from different report/filter.
+
+602. cross-Tenant cursor.
+
+603. no leak.
+
+
+================================================================
+PART EC — SORT INJECTION
+================================================================
+
+604. SQL fragment.
+
+605. unknown field.
+
+606. nested key.
+
+607. unsupported direction.
+
+608. reject.
+
+
+================================================================
+PART ED — FILTER INJECTION
+================================================================
+
+609. unknown fields.
+
+610. object operator.
+
+611. regex-like expensive value.
+
+612. SQL wildcard abuse.
+
+613. giant arrays.
+
+614. bounded/parameterized.
+
+
+================================================================
+PART EE — XSS
+================================================================
+
+615. Report title labels static.
+
+616. Student name.
+
+617. activity title.
+
+618. category label.
+
+619. report row source strings.
+
+620. safe rendering.
+
+
+================================================================
+PART EF — ERROR PRIVACY
+================================================================
+
+621. inaccessible Student.
+
+622. nonexistent Student.
+
+623. cross-Tenant Student.
+
+624. response should not leak private distinctions beyond existing convention.
+
+
+================================================================
+PART EG — RATE LIMIT TEST
+================================================================
+
+625. rapid report refresh.
+
+626. bounded.
+
+627. legitimate filter changes workable.
+
+628. no easy heavy-query DOS.
+
+
+================================================================
+PART EH — DB QUERY AUTH ORDER
+================================================================
+
+629. Verify query builder includes authorized tenant/resource filters before execution.
+
+630. no full tenant load into Node for Teacher.
+
+
+================================================================
+PART EI — N+1 AUDIT
+================================================================
+
+631. Report rows must not query:
+
+Student
+Offering
+Grade
+Attendance
+
+one-by-one.
+
+632. Use joins/batches/canonical batch services.
+
+
+================================================================
+PART EJ — REPORT QUERY COUNT
+================================================================
+
+633. Focused representative tests record bounded query count if infrastructure supports.
+
+634. Do not overfit exact count if implementation differences legitimate.
+
+
+================================================================
+PART EK — ATTENDANCE CANONICAL SERVICE REUSE
+================================================================
+
+635. Identify actual service/helper from Phase 8.
+
+636. Reports later must consume it or equivalent canonical DB semantics.
+
+637. Document integration boundary.
+
+638. Do not yet build full Attendance Report if P2 owns it.
+
+
+================================================================
+PART EL — GRADE CANONICAL SERVICE REUSE
+================================================================
+
+639. Identify Gradebook calculation service/read model.
+
+640. finalization/release service.
+
+641. report layer must not duplicate formulas.
+
+642. Document P3 integration.
+
+
+================================================================
+PART EM — ASSIGNMENT CANONICAL SERVICE REUSE
+================================================================
+
+643. identify Assignment lifecycle/projection.
+
+644. submission state.
+
+645. due dates.
+
+646. report later reuses.
+
+
+================================================================
+PART EN — ASSESSMENT CANONICAL SERVICE REUSE
+================================================================
+
+647. Assessment composition.
+
+648. Attempt lifecycle.
+
+649. scoring.
+
+650. release.
+
+651. report later reuses.
+
+
+================================================================
+PART EO — STUDENT POPULATION RESOLVER
+================================================================
+
+652. Reporting commonly needs list of authorized Students.
+
+653. Reuse academic enrollment/membership services.
+
+654. Centralize population resolution where helpful.
+
+655. Inputs:
+
+Academic Year
+Offering/Cohort/etc.
+actor scope.
+
+656. No global User table scans.
+
+
+================================================================
+PART EP — STUDENT POPULATION AUTHORIZATION
+================================================================
+
+657. Teacher receives only students within managed resource.
+
+658. Admin tenant.
+
+659. Student self.
+
+660. Platform Admin none unless source.
+
+
+================================================================
+PART EQ — INACTIVE / WITHDRAWN STUDENT SEMANTICS
+================================================================
+
+661. Source audit.
+
+662. Reports may include historical withdrawn Students depending period.
+
+663. Do not automatically exclude based only on current active membership.
+
+664. Historical academic evidence must remain.
+
+
+================================================================
+PART ER — ROSTER HISTORY
+================================================================
+
+665. If Offering enrollment history exists:
+reports must use appropriate historical semantics.
+
+666. Do not use current roster for old Grade/Attendance history blindly.
+
+
+================================================================
+PART ES — DELETED/ARCHIVED ACADEMIC RESOURCES
+================================================================
+
+667. Historical report should still resolve stable labels/IDs where architecture preserves them.
+
+668. Do not crash.
+
+669. No cross-resource fallback.
+
+
+================================================================
+PART ET — REPORT LABEL HISTORY
+================================================================
+
+670. Decide whether current display name vs historical snapshot.
+
+671. Reuse domain semantics.
+
+672. Do not snapshot all names automatically.
+
+
+================================================================
+PART EU — REPORT GENERATED AT
+================================================================
+
+673. Server clock.
+
+674. no client authority.
+
+675. include timezone semantics.
+
+
+================================================================
+PART EV — REPORT DATA AS-OF AUDIT
+================================================================
+
+676. Search source for "as of".
+
+677. If absent:
+no arbitrary historical-time travel.
+
+678. generatedAt does not mean asOf snapshot.
+
+
+================================================================
+PART EW — REPORT COMPARISON TO DASHBOARD
+================================================================
+
+679. Identify Dashboard metrics that overlap future Reports.
+
+680. Ensure Dashboard may call same canonical read helper eventually.
+
+681. Do not refactor Dashboard unless needed to remove proven duplicated wrong formula.
+
+
+================================================================
+PART EX — REPORTS V1 SECURITY AUDIT
+================================================================
+
+682. Existing V1 endpoints:
+
+tenant auth
+resource auth
+pagination
+field projection
+date range.
+
+683. Fix critical issues if discovered.
+
+684. Do not wait until later Prompt for serious leak.
+
+
+================================================================
+PART EY — REPORTS V1 NUMERIC AUDIT
+================================================================
+
+685. Check existing totals/averages.
+
+686. If they duplicate outdated formula:
+route to canonical service.
+
+687. Preserve compatibility.
+
+
+================================================================
+PART EZ — REPORTS V1 OPENAPI AUDIT
+================================================================
+
+688. documented?
+
+689. runtime schema?
+
+690. role scope?
+
+691. classify.
+
+
+================================================================
+PART FA — REPORTS V1 WEB AUDIT
+================================================================
+
+692. existing Reports page.
+
+693. broken routes.
+
+694. duplicate dashboards.
+
+695. filters.
+
+696. upgrade foundation carefully.
+
+
+================================================================
+PART FB — REPORT DISCOVERY UX
+================================================================
+
+697. If source-backed catalog:
+group by report family.
+
+698. Show only authorized.
+
+699. No disabled cards advertising inaccessible sensitive reports unless UX/source calls for them.
+
+
+================================================================
+PART FC — FEATURE FLAG INTEGRATION
+================================================================
+
+700. Report catalog must respect domain feature availability.
+
+701. Feature enabled ≠ permission.
+
+702. Permission ≠ feature enabled.
+
+703. both apply.
+
+
+================================================================
+PART FD — REPORT TYPE FEATURE DEPENDENCY
+================================================================
+
+704. Attendance Report unavailable if Attendance feature disabled.
+
+705. Grade report according to Grades feature.
+
+706. Assignments/Assessments likewise.
+
+707. Existing history visibility source-backed.
+
+
+================================================================
+PART FE — CLOSED YEAR REPORT ACCESS
+================================================================
+
+708. Read-only reporting of history likely allowed by source.
+
+709. mutation not relevant.
+
+710. do not block historical report simply because Year closed unless source says.
+
+
+================================================================
+PART FF — INSTITUTION SUSPEND/ARCHIVE REPORT ACCESS
+================================================================
+
+711. Determine source.
+
+712. historical read may differ from active operations.
+
+713. no assumption.
+
+714. test.
+
+
+================================================================
+PART FG — REPORT CATALOG PERMISSION REMOVAL
+================================================================
+
+715. staff sees report.
+
+716. permission removed.
+
+717. catalog refetch hides.
+
+718. direct API now blocked.
+
+719. stale page cannot execute.
+
+
+================================================================
+PART FH — REPORT CACHE PERMISSION REMOVAL
+================================================================
+
+720. privileged report previously cached.
+
+721. persona/permission changes.
+
+722. no unauthorized continued visibility.
+
+723. invalidate/clear appropriately.
+
+
+================================================================
+PART FI — DIRECT URL ATTACK
+================================================================
+
+724. Unauthorized actor navigates `/reports/...`.
+
+725. Web guard.
+
+726. API guard.
+
+727. no private stale content.
+
+
+================================================================
+PART FJ — REPORT RESPONSE PROJECTION
+================================================================
+
+728. Do not serialize ORM entities directly.
+
+729. Explicit DTO mapping.
+
+730. Especially avoid:
+
+emails
+phone
+auth IDs
+internal flags
+provider data
+private notes.
+
+
+================================================================
+PART FK — SERVER-ONLY METADATA
+================================================================
+
+731. Query plan details.
+
+732. internal permission scope.
+
+733. raw DB IDs not needed.
+
+734. never exposed.
+
+
+================================================================
+PART FL — REPORT SUMMARY / DETAIL SEPARATION
+================================================================
+
+735. summary calculations can be endpoint same response.
+
+736. detail rows separate/paginated if more efficient.
+
+737. Decide source/UI architecture.
+
+738. Avoid duplicate query logic.
+
+
+================================================================
+PART FM — REPORT COUNT SEMANTICS
+================================================================
+
+739. `totalRows` refers authorized filtered rows.
+
+740. not entire tenant.
+
+741. no peer count leak to Student.
+
+
+================================================================
+PART FN — ROW IDENTIFIERS
+================================================================
+
+742. Stable row ID where needed for React.
+
+743. Do not create security-sensitive compound IDs exposed unnecessarily.
+
+744. IDs not authorization.
+
+
+================================================================
+PART FO — DOWNLOAD PLACEHOLDERS
+================================================================
+
+745. Do not add fake export buttons.
+
+746. If source UI already has:
+disable/remove only if compatibility safe, or leave V1 behavior until export prompt.
+
+747. Document.
+
+
+================================================================
+PART FP — EXPORT INTERFACE FOUNDATION
+================================================================
+
+748. It may be useful for report service to return a canonical typed dataset contract reusable by later export renderer.
+
+749. But do not implement export files.
+
+750. Avoid making report rows UI-specific.
+
+
+================================================================
+PART FQ — EXPORT AUTHORIZATION FUTURE-PROOFING
+================================================================
+
+751. Later exports must call same report authorization/read model.
+
+752. Do not design an export service that bypasses reports.
+
+
+================================================================
+PART FR — EXPORT ROW LIMIT FUTURE-PROOFING
+================================================================
+
+753. Normal API pagination does not determine eventual export size.
+
+754. Leave clean separation.
+
+755. No giant `pageSize=all` trick for exports.
+
+
+================================================================
+PART FS — REPORT TEST CLOCK
+================================================================
+
+756. Date-sensitive reports use existing clock abstraction where applicable.
+
+757. Tests deterministic.
+
+758. no real current-date flakiness.
+
+
+================================================================
+PART FT — TIMEZONE TESTS
+================================================================
+
+759. server UTC.
+
+760. Institution timezone non-UTC.
+
+761. boundary date.
+
+762. date filters correct.
+
+763. no Baghdad hardcode.
+
+
+================================================================
+PART FU — DST TESTS
+================================================================
+
+If timestamp date range/report source requires.
+
+764. DST zone.
+
+765. day boundary.
+
+766. no duplicate/missing time span due naive arithmetic.
+
+
+================================================================
+PART FV — ACADEMIC YEAR BOUNDARY TESTS
+================================================================
+
+767. first day.
+
+768. last day.
+
+769. next Year.
+
+770. date range cannot accidentally include next Year if report scoped to one Year unless source says.
+
+
+================================================================
+PART FW — YEAR ROLLOVER REGRESSION
+================================================================
+
+771. Old Year reports still old data.
+
+772. new Year empty/new data.
+
+773. no copying history.
+
+
+================================================================
+PART FX — REPORT READ-ONLY PROOF
+================================================================
+
+774. execute report x10.
+
+775. compare DB before/after.
+
+776. no state change.
+
+777. no Audit spam.
+
+778. no Notification.
+
+779. no Realtime.
+
+780. no generated snapshot rows unless source-backed.
+
+
+================================================================
+PART FY — CONCURRENT SOURCE MUTATION
+================================================================
+
+781. Source Grade/Attendance changes during report query.
+
+782. Report should return one valid committed view.
+
+783. No partial corrupt aggregation.
+
+784. Use transaction snapshot where required.
+
+
+================================================================
+PART FZ — REPORT REQUEST IDEMPOTENCY
+================================================================
+
+785. same GET/query x10.
+
+786. same result for same committed data/context.
+
+787. no generated persistent duplicates.
+
+
+================================================================
+PART GA — FAILURE INJECTION
+================================================================
+
+788. auth service failure.
+
+789. resource authorization failure.
+
+790. DB query failure.
+
+791. domain service failure.
+
+792. filter validation failure.
+
+793. serialization failure.
+
+794. No partial sensitive response.
+
+795. no side effects.
+
+
+================================================================
+PART GB — TRANSACTION FAILURE
+================================================================
+
+796. Read transaction rolls back/aborts safely.
+
+797. DB context cleared.
+
+798. next tenant request safe.
+
+
+================================================================
+PART GC — POOLED CONTEXT REPORT TEST
+================================================================
+
+799. Report Tenant A.
+
+800. then B same connection pool.
+
+801. no A rows.
+
+802. rollback A.
+
+803. B remains clean.
+
+
+================================================================
+PART GD — DIRECT RLS REPORT DATA TEST
+================================================================
+
+804. Existing domain tables remain protected.
+
+805. Reports Foundation should not disable RLS.
+
+806. no new broad report-view DB policy.
+
+
+================================================================
+PART GE — REPORT PRESET RLS
+================================================================
+
+Only if source-backed.
+
+807. own preset.
+
+808. peer preset.
+
+809. cross-Tenant.
+
+810. staff/admin exact policy.
+
+
+================================================================
+PART GF — REPORT PERFORMANCE BASELINE
+================================================================
+
+811. Establish benchmark-style focused tests for foundation.
+
+812. Do not claim absolute milliseconds as universal unless current project uses performance thresholds.
+
+813. Verify bounded query count and indexability.
+
+
+================================================================
+PART GG — REPRESENTATIVE FIXTURE
+================================================================
+
+814. At least one tenant with representative:
+
+Programs
+Levels
+Cohorts
+Offerings
+Students
+Attendance
+Assignments
+Assessments
+Grades.
+
+815. Enough data to catch N+1.
+
+816. Keep tests reasonably fast.
+
+
+================================================================
+PART GH — 1000-STUDENT SCENARIO
+================================================================
+
+If test runtime practical.
+
+817. Generate representative population.
+
+818. Report foundation authorization/filter pipeline.
+
+819. ensure not one query per Student.
+
+820. detail paginated.
+
+
+================================================================
+PART GI — EXPLAIN PLAN
+================================================================
+
+821. Where relevant inspect academic context/resource/filter query plans.
+
+822. Add index only if a real common query requires it.
+
+823. Do not add speculative indexes everywhere.
+
+
+================================================================
+PART GJ — REPORT QUERY INDEX AUDIT
+================================================================
+
+824. Existing domain indexes may already cover:
+
+tenant + Year
+Offering
+Student
+createdAt/date
+status.
+
+825. Document gaps.
+
+
+================================================================
+PART GK — MIGRATION DECISION
+================================================================
+
+826. Expected:
+NO migration.
+
+827. If only code/read models:
+0.
+
+828. If one source-backed persisted foundation absolutely required:
+1 cohesive migration maximum.
+
+829. no empty migration.
+
+
+================================================================
+PART GL — MIGRATION SAFETY
+================================================================
+
+If migration exists.
+
+830. no report generation during migration.
+
+831. no exports.
+
+832. no external files.
+
+833. no historical data rewrite.
+
+834. RLS.
+
+835. fresh replay.
+
+836. upgrade.
+
+
+================================================================
+PART GM — LEGACY UPGRADE
+================================================================
+
+837. Representative Phase-8-closed DB.
+
+838. Apply Prompt-1 schema if any.
+
+839. existing Reports V1 still works or intentionally routes through V2.
+
+840. Attendance unchanged.
+
+841. Grades unchanged.
+
+842. Assignments unchanged.
+
+843. Assessments unchanged.
+
+844. no fabricated report rows.
+
+
+================================================================
+PART GN — FRESH INSTALL
+================================================================
+
+845. Clean PostgreSQL.
+
+846. migrations.
+
+847. seed/bootstrap.
+
+848. report module boots.
+
+849. no cloud.
+
+850. catalog / N/A.
+
+851. basic authorized report execution foundation.
+
+852. unauthorized tests.
+
+853. filters.
+
+854. pagination.
+
+855. OpenAPI.
+
+
+================================================================
+PART GO — BOOTSTRAP
+================================================================
+
+856. x2.
+
+857. no duplicate report definitions if DB-backed.
+
+858. static registry no mutation.
+
+859. no report rows created.
+
+860. no exports created.
+
+861. no external calls.
+
+
+================================================================
+PART GP — REPORT FOUNDATION SMOKE
+================================================================
+
+Create at least source-backed minimal smoke using one existing report/read model or foundation probe.
+
+862. Student actor.
+
+863. Teacher actor.
+
+864. Admin actor.
+
+865. cross-Tenant actor.
+
+866. Platform Admin.
+
+867. Academic Year context.
+
+868. valid resource filter.
+
+869. invalid resource filter.
+
+870. date range.
+
+871. pagination.
+
+872. sort.
+
+873. no side effects.
+
+
+================================================================
+PART GQ — STUDENT ATTACK MATRIX
+================================================================
+
+874. own report / source-backed.
+
+875. peer studentId.
+
+876. peer Offering row.
+
+877. same Cohort.
+
+878. same Institution.
+
+879. cross-Tenant.
+
+880. blocked as required.
+
+
+================================================================
+PART GR — TEACHER ATTACK MATRIX
+================================================================
+
+881. managed Offering.
+
+882. unmanaged Offering same tenant.
+
+883. Student in unmanaged Offering.
+
+884. Cohort broader than teacher scope.
+
+885. Program-wide report request.
+
+886. exact policy.
+
+
+================================================================
+PART GS — ADMIN ATTACK MATRIX
+================================================================
+
+887. own tenant.
+
+888. cross-Tenant.
+
+889. archived Institution/source contexts.
+
+890. exact policy.
+
+
+================================================================
+PART GT — PLATFORM ADMIN MATRIX
+================================================================
+
+891. report catalog.
+
+892. tenant academic report.
+
+893. Platform operational report / N/A.
+
+894. no implicit tenant report.
+
+
+================================================================
+PART GU — RLS MATRIX
+================================================================
+
+895. no report-specific broad bypass.
+
+896. existing domain row isolation remains.
+
+897. pooled DB context.
+
+898. missing context.
+
+899. rollback context.
+
+
+================================================================
+PART GV — OPENAPI MATRIX
+================================================================
+
+900. catalog / N/A.
+
+901. report execution.
+
+902. filter schemas.
+
+903. pagination.
+
+904. sort.
+
+905. typed responses.
+
+906. unauthorized/error contracts.
+
+907. no export endpoints yet.
+
+
+================================================================
+PART GW — TANSTACK MATRIX
+================================================================
+
+908. report key.
+
+909. tenant.
+
+910. Academic Year.
+
+911. filter.
+
+912. sort.
+
+913. page/cursor.
+
+914. persona.
+
+915. identity.
+
+916. no collisions.
+
+
+================================================================
+PART GX — WEB MATRIX
+================================================================
+
+917. Reports entry.
+
+918. authorized catalog.
+
+919. report route.
+
+920. filters.
+
+921. apply/reset.
+
+922. summary region.
+
+923. detail rows.
+
+924. pagination.
+
+925. errors.
+
+926. empty.
+
+927. loading.
+
+928. mobile.
+
+929. RTL.
+
+930. accessibility.
+
+
+================================================================
+PART GY — REPORT CATALOG SECURITY
+================================================================
+
+If catalog exists.
+
+931. Student sees Student-allowed reports only.
+
+932. Teacher sees source-approved reports.
+
+933. feature-disabled reports absent.
+
+934. no internal Platform report names.
+
+
+================================================================
+PART GZ — DEEP LINK REPORT SECURITY
+================================================================
+
+935. User enters direct report key URL.
+
+936. server authorization still exact.
+
+937. frontend catalog hiding is not authority.
+
+
+================================================================
+PART HA — INVALID REPORT KEY
+================================================================
+
+938. random.
+
+939. huge.
+
+940. encoded.
+
+941. SQL-ish.
+
+942. safe not found/validation.
+
+
+================================================================
+PART HB — UNKNOWN FILTER KEY
+================================================================
+
+943. rejected.
+
+944. no silent acceptance.
+
+945. protects future accidental mass assignment.
+
+
+================================================================
+PART HC — FILTER RESOURCE DELETION RACE
+================================================================
+
+946. Offering valid while form loaded.
+
+947. deleted/archived before query.
+
+948. safe error/empty source behavior.
+
+949. no fallback to broader scope.
+
+
+================================================================
+PART HD — FILTER AUTH RACE
+================================================================
+
+950. Teacher loses Offering assignment.
+
+951. old report page submits.
+
+952. server blocks/refetches.
+
+
+================================================================
+PART HE — REPORT ROW PRIVACY
+================================================================
+
+953. Inspect network response.
+
+954. ensure no hidden peer/PII fields.
+
+955. no email.
+
+956. no phone.
+
+957. no auth subject.
+
+958. no internal DB metadata.
+
+
+================================================================
+PART HF — REPORT SUMMARY PRIVACY
+================================================================
+
+959. Student report summary must not reveal peer class totals unless source allows.
+
+960. no `classCount` accidental leak.
+
+961. no aggregate hidden denominator.
+
+
+================================================================
+PART HG — SUPPORT/NOTIFICATION REPORT SEPARATION
+================================================================
+
+962. Do not add Support/Notification operational report unless source requires.
+
+963. Their data should not appear in academic reports.
+
+
+================================================================
+PART HH — REPORT V2 ROUTE NAMESPACE
+================================================================
+
+964. Use existing `/api/v1` conventions.
+
+965. avoid `/api/v2` merely because name is Reports V2, unless whole API version architecture says so.
+
+
+================================================================
+PART HI — NO EXPORT BY PAGINATION HACK
+================================================================
+
+966. Do not support:
+
+limit=all
+pageSize=-1
+download=true
+
+to dump full report.
+
+967. Exports later use dedicated safe path.
+
+
+================================================================
+PART HJ — NO BROWSER-ONLY REPORT CALCULATION
+================================================================
+
+968. Web must not fetch raw rows and calculate authoritative totals.
+
+969. server reports return canonical summary.
+
+
+================================================================
+PART HK — NO DUPLICATE DATE FILTER LOGIC
+================================================================
+
+970. Shared date-range parser.
+
+971. report-specific allowed ranges.
+
+972. no per-component inconsistent parsing.
+
+
+================================================================
+PART HL — NO DUPLICATE ACADEMIC CONTEXT LOGIC
+================================================================
+
+973. Reuse existing Academic Year/context resolvers.
+
+974. no Reports-specific tenant/year selection logic that disagrees with app.
+
+
+================================================================
+PART HM — NO DUPLICATE STUDENT NAME RESOLVER
+================================================================
+
+975. Reuse current User/profile projection.
+
+976. no extra student PII.
+
+
+================================================================
+PART HN — REPORT FIELD LABELS
+================================================================
+
+977. Use existing terminology/i18n keys where practical.
+
+978. Full translation sweep deferred Phase 10.
+
+979. no hardcoded inconsistent role/domain terms.
+
+
+================================================================
+PART HO — REPORT ERROR BOUNDARY
+================================================================
+
+980. Report page failure should not crash entire app.
+
+981. reuse route/component error boundaries.
+
+982. no sensitive error details.
+
+
+================================================================
+PART HP — SUSPENSE / LAZY ROUTE
+================================================================
+
+983. Follow current Web architecture.
+
+984. Reports can be lazy-loaded if route patterns use it.
+
+985. No performance regression loading heavy report code globally.
+
+
+================================================================
+PART HQ — REPORT TABLE CELL RENDERING
+================================================================
+
+986. Safe text.
+
+987. dates localized.
+
+988. percentages formatted.
+
+989. status accessible.
+
+990. no raw JSON.
+
+
+================================================================
+PART HR — DECIMAL SERIALIZATION
+================================================================
+
+991. Decide string/number based current canonical API conventions.
+
+992. Avoid precision loss.
+
+993. Web formatting only presentation.
+
+
+================================================================
+PART HS — NULL SERIALIZATION
+================================================================
+
+994. Explicit.
+
+995. Do not coerce null to 0.
+
+996. OpenAPI matches.
+
+
+================================================================
+PART HT — ROW COUNT INTEGER
+================================================================
+
+997. safe integer.
+
+998. no string drift unless DB count convention intentionally strings and schema normalizes.
+
+
+================================================================
+PART HU — REPORT SORT NUMERIC FIELDS
+================================================================
+
+999. server sort semantics exact.
+
+1000. null ordering defined where relevant.
+
+1001. no client pretending different sort.
+
+
+================================================================
+PART HV — REPORT FILTER LABEL LOOKUPS
+================================================================
+
+1002. Web needs names for selected Offering/Cohort.
+
+1003. Use authorized option endpoints/current academic selectors.
+
+1004. Do not fetch global directory.
+
+
+================================================================
+PART HW — FILTER OPTIONS AUTHORIZATION
+================================================================
+
+1005. Teacher filter selector only managed resources.
+
+1006. Admin tenant.
+
+1007. Student self/no selector as applicable.
+
+
+================================================================
+PART HX — REPORT OPTION CACHE
+================================================================
+
+1008. tenant/persona scoped.
+
+1009. no cross-Tenant option leakage.
+
+
+================================================================
+PART HY — REPORT CURRENT CONTEXT CHANGE
+================================================================
+
+1010. User changes Academic Year.
+
+1011. report query key changes.
+
+1012. old result not shown as new Year.
+
+1013. filters invalid for new Year reset/revalidated.
+
+
+================================================================
+PART HZ — REPORT TENANT SWITCH
+================================================================
+
+1014. Tenant A report loaded.
+
+1015. switch B.
+
+1016. A data cleared.
+
+1017. stale A request cannot populate B.
+
+1018. filter IDs reset.
+
+
+================================================================
+PART IA — REPORT PERSONA SWITCH
+================================================================
+
+1019. Admin broad report loaded.
+
+1020. switch Teacher persona.
+
+1021. broad Admin result not reused.
+
+1022. teacher query reauthorized.
+
+
+================================================================
+PART IB — REPORT LOGOUT
+================================================================
+
+1023. private report cache cleared.
+
+1024. login another user.
+
+1025. previous report data absent.
+
+
+================================================================
+PART IC — REPORT STALE RESPONSE
+================================================================
+
+1026. slow report A.
+
+1027. change filters/report/context.
+
+1028. A response arrives.
+
+1029. TanStack key/isolation prevents display as current result.
+
+
+================================================================
+PART ID — REPORT ABORTS
+================================================================
+
+1030. Use query cancellation where current app architecture supports.
+
+1031. no requirement to build custom cancellation framework.
+
+
+================================================================
+PART IE — REPORT HTTP CACHE HEADERS
+================================================================
+
+1032. Sensitive academic reports must not become publicly cacheable.
+
+1033. Reuse API security/caching policy.
+
+1034. no CDN public caching.
+
+
+================================================================
+PART IF — SERVICE-WORKER PRIVACY
+================================================================
+
+1035. If PWA service worker exists:
+ensure academic Report API not cached insecurely.
+
+1036. Reuse existing sensitive-API exclusion.
+
+1037. no offline peer report persistence unless explicitly designed later.
+
+
+================================================================
+PART IG — BROWSER STORAGE PRIVACY
+================================================================
+
+1038. Do not persist Report rows in localStorage/sessionStorage.
+
+1039. Query cache memory only per existing architecture.
+
+1040. no sensitive report filter/result persistence.
+
+
+================================================================
+PART IH — LOG PRIVACY
+================================================================
+
+1041. Do not log report rows.
+
+1042. Student names in full query logs minimized.
+
+1043. no grades/attendance bodies.
+
+1044. no exported payloads now.
+
+
+================================================================
+PART II — REPORT ACCESS LOG AUDIT
+================================================================
+
+1045. If request logger logs URL query params:
+ensure filters do not include sensitive freeform data.
+
+1046. studentId may be identifier; follow current safe logging policy.
+
+
+================================================================
+PART IJ — CONTENT SECURITY POLICY
+================================================================
+
+1047. no new external scripts.
+
+1048. no chart package/CDN.
+
+1049. no CSP weakening.
+
+
+================================================================
+PART IK — CHARTS DECISION
+================================================================
+
+1050. Do not add charts in Prompt 1 unless Report foundation source explicitly requires visualizations.
+
+1051. Domain report prompts can add source-backed visualization later.
+
+1052. No chart library dependency now.
+
+
+================================================================
+PART IL — REPORTS V2 MODULE LOCATION
+================================================================
+
+1053. Follow monorepo conventions.
+
+Potential actual placement:
+
+apps/api/src/modules/reports
+apps/web/src/features/reports
+packages/shared/...
+
+but inspect repository first.
+
+1054. Do not force these exact paths if project differs.
+
+
+================================================================
+PART IM — SHARED TYPES
+================================================================
+
+1055. Put cross-app contracts where existing shared package conventions say.
+
+1056. Do not import API internals into Web.
+
+
+================================================================
+PART IN — API MODULE BOUNDARY
+================================================================
+
+1057. Reports may consume domain public services.
+
+1058. Do not directly reach private internals if module boundary forbids.
+
+1059. If necessary expose narrow read service from domain.
+
+
+================================================================
+PART IO — NO RAW SQL SPRAWL
+================================================================
+
+1060. Complex report queries may require SQL.
+
+1061. Keep report-specific query code centralized.
+
+1062. parameterized.
+
+1063. typed.
+
+1064. no string interpolation.
+
+
+================================================================
+PART IP — DRIZZLE / ORM
+================================================================
+
+1065. Use actual repository patterns.
+
+1066. Raw SQL only when justified for aggregate performance.
+
+1067. tests.
+
+
+================================================================
+PART IQ — REPORT UNIT TESTS
+================================================================
+
+1068. filter schema.
+
+1069. date range.
+
+1070. sorting allowlist.
+
+1071. report registry.
+
+1072. projection.
+
+1073. null/zero semantics.
+
+1074. authorization helper.
+
+
+================================================================
+PART IR — REPORT INTEGRATION TESTS
+================================================================
+
+1075. Student.
+
+1076. Teacher.
+
+1077. Admin.
+
+1078. cross-Tenant.
+
+1079. Platform Admin.
+
+1080. Academic Year.
+
+1081. resource scope.
+
+1082. pagination.
+
+1083. no side effects.
+
+
+================================================================
+PART IS — REPORT WEB TESTS
+================================================================
+
+1084. authorized report list.
+
+1085. unauthorized hidden/direct route.
+
+1086. filters.
+
+1087. invalid filters.
+
+1088. loading.
+
+1089. empty.
+
+1090. errors.
+
+1091. pagination.
+
+1092. tenant switch.
+
+1093. persona switch.
+
+
+================================================================
+PART IT — OPENAPI TESTS
+================================================================
+
+1094. report routes parity.
+
+1095. schema validation.
+
+1096. operation ID uniqueness.
+
+1097. no export routes.
+
+
+================================================================
+PART IU — RLS REGRESSION
+================================================================
+
+1098. full RLS suite.
+
+1099. Reports do not introduce bypass.
+
+
+================================================================
+PART IV — PERFORMANCE TESTS
+================================================================
+
+1100. foundation query.
+
+1101. authorized scope.
+
+1102. pagination.
+
+1103. common filters.
+
+1104. no N+1.
+
+
+================================================================
+PART IW — REPORT V1 REGRESSION
+================================================================
+
+1105. Existing V1 tests pass.
+
+1106. Dashboard tests pass.
+
+1107. no numbers change without deliberate canonical bug fix.
+
+
+================================================================
+PART IX — PHASE-8 REGRESSION
+================================================================
+
+1108. Attendance metrics.
+
+1109. Attendance risk.
+
+1110. Alerts.
+
+1111. Notification.
+
+1112. Support.
+
+1113. no report code mutation regressions.
+
+
+================================================================
+PART IY — GRADE REGRESSION
+================================================================
+
+1114. Grade calculations.
+
+1115. finalization.
+
+1116. release visibility.
+
+1117. no report helper changes formula.
+
+
+================================================================
+PART IZ — ASSIGNMENT REGRESSION
+================================================================
+
+1118. Assignment lifecycle.
+
+1119. submissions.
+
+1120. attachments.
+
+
+================================================================
+PART JA — ASSESSMENT REGRESSION
+================================================================
+
+1121. Attempts.
+
+1122. scoring.
+
+1123. release.
+
+
+================================================================
+PART JB — CALENDAR REGRESSION
+================================================================
+
+1124. Academic Year/date handling.
+
+1125. no timezone regression.
+
+
+================================================================
+PART JC — REPORT FOUNDATION SECURITY TESTS
+================================================================
+
+1126. IDOR.
+
+1127. BOLA.
+
+1128. cross-Tenant.
+
+1129. peer.
+
+1130. Teacher out-of-scope.
+
+1131. Platform Admin boundary.
+
+1132. mass assignment/filter injection.
+
+1133. pagination abuse.
+
+
+================================================================
+PART JD — MASS ASSIGNMENT
+================================================================
+
+Report request must not accept/obey privileged fields such as:
+
+1134. tenantId authority.
+
+1135. actorId.
+
+1136. role.
+
+1137. permission.
+
+1138. authorizedStudentIds.
+
+1139. allTenants.
+
+1140. bypassRls.
+
+1141. includeHidden.
+
+1142. includeUnreleased.
+
+1143. impersonateUser.
+
+All server-owned.
+
+
+================================================================
+PART JE — HIDDEN FLAG ATTACK
+================================================================
+
+1144. `includeHidden=true`.
+
+1145. `includeInternal=true`.
+
+1146. `includeUnreleased=true`.
+
+1147. reject unless a specific source-backed authorized report defines a legitimate explicit option.
+
+1148. Do not generic hidden flags.
+
+
+================================================================
+PART JF — COLUMN ATTACK
+================================================================
+
+1149. `columns=["email","passwordHash"]`.
+
+1150. no arbitrary columns input.
+
+
+================================================================
+PART JG — GROUP-BY ATTACK
+================================================================
+
+1151. no arbitrary DB field group-by.
+
+
+================================================================
+PART JH — FORMULA ATTACK
+================================================================
+
+1152. no user formula string.
+
+1153. no eval.
+
+1154. no expression parser.
+
+
+================================================================
+PART JI — EXPORT ATTACK SURFACE ABSENT
+================================================================
+
+1155. no `format=csv`.
+
+1156. no `download=true`.
+
+1157. no file path.
+
+1158. no arbitrary filename.
+
+Until export prompt.
+
+
+================================================================
+PART JJ — MIGRATION CHAIN
+================================================================
+
+1159. Identify actual latest Phase-8 migration.
+
+1160. If Prompt-1 migration none:
+leave chain untouched.
+
+1161. db:check.
+
+1162. db:generate.
+
+1163. no drift.
+
+
+================================================================
+PART JK — FRESH INSTALL FULL SMOKE
+================================================================
+
+1164. clean DB.
+
+1165. migrations.
+
+1166. seed/bootstrap.
+
+1167. source-domain representative data.
+
+1168. Reports foundation.
+
+1169. authorization.
+
+1170. filters.
+
+1171. pagination.
+
+1172. Web build.
+
+1173. PASS.
+
+
+================================================================
+PART JL — LEGACY UPGRADE SMOKE
+================================================================
+
+1174. Phase-8 closed database.
+
+1175. Prompt-1 migration / none.
+
+1176. V1 Reports.
+
+1177. V2 foundation.
+
+1178. no data mutation.
+
+1179. PASS.
+
+
+================================================================
+PART JM — BOOTSTRAP REPEATABILITY
+================================================================
+
+1180. x2.
+
+1181. no report-state duplicates.
+
+1182. no external work.
+
+1183. PASS.
+
+
+================================================================
+PART JN — FULL REGRESSION
+================================================================
+
+1184. Phase 1:
+PASS.
+
+1185. Phase 2:
+PASS.
+
+1186. Phase 3:
+PASS.
+
+1187. Phase 4 CLOSED:
+PASS.
+
+1188. Phase 5 CLOSED:
+PASS.
+
+1189. Phase 6 CLOSED:
+PASS.
+
+1190. Phase 7 CLOSED:
+PASS.
+
+1191. Phase 8 CLOSED:
+PASS.
+
+1192. Auth:
+PASS.
+
+1193. Institutions:
+PASS.
+
+1194. Memberships:
+PASS.
+
+1195. Academic Structure:
+PASS.
+
+1196. Timetable:
+PASS.
+
+1197. Calendar:
+PASS.
+
+1198. Attendance:
+PASS.
+
+1199. Assignments:
+PASS.
+
+1200. Assessments:
+PASS.
+
+1201. Grades:
+PASS.
+
+1202. Content:
+PASS.
+
+1203. Notifications:
+PASS.
+
+1204. Support:
+PASS.
+
+1205. Audit:
+PASS.
+
+1206. Storage:
+PASS.
+
+1207. Platform Admin:
+PASS.
+
+1208. Reports V1:
+PASS.
+
+1209. Dashboard:
+PASS.
+
+
+================================================================
+PART JO — QUALITY GATES
+================================================================
+
+1210. Master Architecture Report Audit:
+PASS.
+
+1211. Reports V1 Audit:
+PASS.
+
+1212. Report Definition Foundation:
+PASS.
+
+1213. Authorization Foundation:
+PASS.
+
+1214. Resource Scope:
+PASS.
+
+1215. Academic Context:
+PASS.
+
+1216. Date Range:
+PASS.
+
+1217. Filter Validation:
+PASS.
+
+1218. Filter Authorization:
+PASS.
+
+1219. Sorting:
+PASS.
+
+1220. Pagination:
+PASS.
+
+1221. Projection:
+PASS.
+
+1222. Zero/Null Semantics:
+PASS.
+
+1223. Precision:
+PASS.
+
+1224. Live/Snapshot Decision:
+PASS.
+
+1225. V1 Reconciliation:
+PASS.
+
+1226. API:
+PASS.
+
+1227. OpenAPI:
+PASS.
+
+1228. Shared Schemas:
+PASS.
+
+1229. TanStack:
+PASS.
+
+1230. Web Foundation:
+PASS.
+
+1231. Accessibility:
+PASS.
+
+1232. RTL:
+PASS.
+
+1233. Security:
+PASS.
+
+1234. Cross-Tenant:
+PASS.
+
+1235. Teacher Scope:
+PASS.
+
+1236. Student Peer Privacy:
+PASS.
+
+1237. Platform Admin:
+PASS.
+
+1238. RLS:
+PASS.
+
+1239. Pooled Context:
+PASS.
+
+1240. Read-Only Proof:
+PASS.
+
+1241. Failure Injection:
+PASS.
+
+1242. Performance:
+PASS.
+
+1243. Migration:
+PASS.
+
+1244. Fresh Install:
+PASS.
+
+1245. Upgrade:
+PASS.
+
+1246. Full API:
+PASS.
+
+1247. Full DB/Security:
+PASS.
+
+1248. Full Web:
+PASS.
+
+1249. Typecheck:
+PASS.
+
+1250. Lint:
+PASS.
+
+1251. Build:
+PASS.
+
+1252. Architecture:
+PASS.
+
+1253. Module Boundaries:
+PASS.
+
+1254. Rate Limit:
+PASS.
+
+1255. Security Headers:
+PASS.
+
+1256. db:check:
+PASS.
+
+1257. db:generate:
+CLEAN.
+
+
+================================================================
+PART JP — REPEATABILITY
+================================================================
+
+1258. Report Auth:
+PASS x2.
+
+1259. Cross-Tenant:
+PASS x2.
+
+1260. Teacher Scope:
+PASS x2.
+
+1261. Student Peer Privacy:
+PASS x2.
+
+1262. Filter Authorization:
+PASS x2.
+
+1263. Tenant Switch Cache:
+PASS x2.
+
+1264. Persona Switch:
+PASS x2.
+
+1265. Pooled Context:
+PASS x2.
+
+1266. Read-Only Proof:
+PASS x2.
+
+1267. Local Verify:
+PASS x2.
+
+1268. Bootstrap:
+PASS x2.
+
+1269. Fresh Install:
+PASS.
+
+1270. Upgrade:
+PASS.
+
+1271. Flaky Tests:
+0.
+
+
+================================================================
+PART JQ — STRICT OUT OF SCOPE
+================================================================
+
+DO NOT IMPLEMENT NOW unless the Master Architecture makes one unavoidable for foundation correctness:
+
+1272. full Attendance Reports V2.
+
+1273. full Grade Reports V2.
+
+1274. full Assignment Reports V2.
+
+1275. full Assessment Reports V2.
+
+1276. report export files.
+
+1277. CSV generation.
+
+1278. XLSX generation.
+
+1279. PDF generation.
+
+1280. browser print workflow.
+
+1281. export download center.
+
+1282. export history.
+
+1283. async export jobs.
+
+1284. scheduled reports.
+
+1285. emailed reports.
+
+1286. report subscriptions.
+
+1287. scheduled PDF emails.
+
+1288. custom report builder.
+
+1289. arbitrary SQL report builder.
+
+1290. formula builder.
+
+1291. pivot builder.
+
+1292. drag-and-drop fields.
+
+1293. BI dashboard.
+
+1294. chart designer.
+
+1295. data warehouse.
+
+1296. ClickHouse.
+
+1297. BigQuery.
+
+1298. Snowflake.
+
+1299. Elasticsearch.
+
+1300. Redis.
+
+1301. queue.
+
+1302. report scheduler.
+
+1303. background workers.
+
+1304. real cloud storage.
+
+1305. full localization.
+
+1306. Capacitor work.
+
+1307. production deployment.
+
+
+================================================================
+PART JR — DEPENDENCY POLICY
+================================================================
+
+1308. Expected runtime dependency delta:
+0.
+
+1309. Reuse React.
+
+1310. TanStack Query.
+
+1311. Zod.
+
+1312. Drizzle/PostgreSQL.
+
+1313. existing date/time library.
+
+1314. existing table/design-system components.
+
+1315. no chart library.
+
+1316. no XLSX library yet.
+
+1317. no PDF library yet.
+
+1318. no CSV library necessary.
+
+1319. no analytics SDK.
+
+1320. no Redis.
+
+1321. no queue.
+
+1322. no data warehouse SDK.
+
+1323. no unrelated upgrades.
+
+1324. no unrelated lockfile churn.
+
+
+================================================================
+PART JS — DOCUMENTATION
+================================================================
+
+1325. Update living architecture docs minimally.
+
+Record actual:
+
+Reports V2 definition:
+<actual>
+
+Report families required:
+<actual>
+
+Reports V1:
+<actual>
+
+V1 retained:
+<actual>
+
+V1 upgraded:
+<actual>
+
+Report registry:
+<actual>
+
+Authorization model:
+<actual>
+
+Student scope:
+<actual>
+
+Teacher scope:
+<actual>
+
+Admin scope:
+<actual>
+
+Platform Admin:
+<actual>
+
+Academic Year semantics:
+<actual>
+
+Term/Period:
+<actual / N/A>
+
+Filters:
+<actual>
+
+Date range:
+<actual>
+
+Timezone:
+<actual>
+
+Sorting:
+<actual>
+
+Pagination:
+<actual>
+
+Live vs snapshot:
+<actual>
+
+Saved presets:
+<actual / N/A>
+
+Async generation:
+<actual / NOT REQUIRED>
+
+Exports:
+DEFERRED TO LATER PHASE-9 PROMPTS
+
+Canonical domain reuse:
+<actual>
+
+No second source of truth:
+YES
+
+Do not create a giant standalone implementation-report file.
+
+
+================================================================
+PART JT — GIT BOUNDARY
+================================================================
+
+1326. Do not run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1327. Preserve unrelated worktree changes.
+
+
+================================================================
+PART JU — FAILURE POLICY
+================================================================
+
+Do NOT obtain green status by:
+
+1328. inventing reports not in source.
+
+1329. inventing semester/term model.
+
+1330. inventing cross-year reports.
+
+1331. letting report filters become authorization.
+
+1332. trusting client tenantId.
+
+1333. trusting client studentId for Student self-report.
+
+1334. letting Teacher report entire tenant.
+
+1335. letting Platform Admin report tenant academics implicitly.
+
+1336. loading all tenant rows and filtering in Node.
+
+1337. returning hidden fields then hiding Web columns.
+
+1338. duplicating Grade formulas.
+
+1339. duplicating Attendance formulas.
+
+1340. duplicating Assignment state logic.
+
+1341. duplicating Assessment scoring.
+
+1342. coercing null to zero.
+
+1343. conflating pending with zero.
+
+1344. conflating excluded with missing.
+
+1345. using JS float math for canonical weighted Grades.
+
+1346. adding report result tables without source.
+
+1347. adding materialized views without evidence.
+
+1348. building custom SQL/report builder.
+
+1349. adding arbitrary group-by.
+
+1350. accepting arbitrary column names.
+
+1351. implementing exports by `limit=all`.
+
+1352. adding CSV now.
+
+1353. adding Excel now.
+
+1354. adding PDF now.
+
+1355. adding async worker now.
+
+1356. adding Redis.
+
+1357. adding queue.
+
+1358. connecting cloud.
+
+1359. requiring manual setup.
+
+1360. disabling RLS for reporting.
+
+1361. adding broad `reports_reader` bypass.
+
+1362. using Dashboard data as report source if Dashboard itself is derived differently.
+
+1363. marking Report GET as side-effecting.
+
+1364. logging report rows.
+
+1365. public caching private academic reports.
+
+1366. committing/pushing.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+
+[ ] Master Architecture re-read directly
+[ ] report requirements extracted
+[ ] report families identified
+[ ] Reports V1 source requirements identified
+[ ] exports requirements separated
+[ ] later-phase requirements separated
+[ ] no invented reports
+
+
+REPORTS V1
+
+[ ] repository audited
+[ ] routes audited
+[ ] services audited
+[ ] Web audited
+[ ] OpenAPI audited
+[ ] permissions audited
+[ ] duplicate logic identified
+[ ] compatibility preserved
+[ ] critical security issues fixed
+
+
+REPORT DEFINITION
+
+[ ] canonical definition established
+[ ] report keys typed
+[ ] registry/static model decision
+[ ] no SQL in definitions
+[ ] no generic BI builder
+[ ] unknown report rejected
+
+
+DOMAIN OWNERSHIP
+
+[ ] Reports own query/projection
+[ ] Attendance remains attendance authority
+[ ] Grades remain grade authority
+[ ] Assignments remain assignment authority
+[ ] Assessments remain assessment authority
+[ ] Calendar remains date/event authority
+[ ] no second source of truth
+
+
+AUTHORIZATION
+
+[ ] canonical Reports authorization layer
+[ ] tenant context
+[ ] Academic Year
+[ ] feature availability
+[ ] report permission
+[ ] resource policy
+[ ] filter resource authorization
+[ ] authorization before heavy query
+
+
+STUDENT
+
+[ ] source-backed report access only
+[ ] own identity server-derived
+[ ] peer studentId blocked
+[ ] aggregate peer leaks reviewed
+[ ] cross-Tenant blocked
+
+
+TEACHER
+
+[ ] managed resources only
+[ ] unmanaged Offering blocked
+[ ] broader Cohort/Program bypass blocked
+[ ] student filter scope
+[ ] same tenant alone insufficient
+
+
+TENANT ADMIN
+
+[ ] exact source permission
+[ ] tenant-only
+[ ] cross-Tenant blocked
+
+
+PLATFORM ADMIN
+
+[ ] no implicit tenant academic reports
+[ ] platform report / N/A separate
+[ ] no fake membership
+[ ] no DB bypass
+
+
+ACADEMIC CONTEXT
+
+[ ] Academic Year explicit
+[ ] active default semantics
+[ ] historical Year
+[ ] closed Year
+[ ] Program
+[ ] Level
+[ ] Cohort
+[ ] Offering
+[ ] hierarchy validation
+[ ] term/period / N/A
+
+
+DATE RANGE
+
+[ ] shared schema
+[ ] from/to semantics
+[ ] bounds
+[ ] invalid range
+[ ] max range
+[ ] date-only correctness
+[ ] timezone
+[ ] server timezone irrelevant
+[ ] Baghdad hardcode 0
+
+
+FILTERS
+
+[ ] allowlist
+[ ] report-specific
+[ ] unknown keys rejected
+[ ] resource IDs authorized
+[ ] hierarchy consistency
+[ ] bounded arrays
+[ ] no generic field/op/value DSL
+
+
+SORTING
+
+[ ] report-specific allowlist
+[ ] stable default
+[ ] stable tie-break
+[ ] injection blocked
+
+
+PAGINATION
+
+[ ] bounded
+[ ] stable
+[ ] no unlimited limit
+[ ] cross-filter cursor safe
+[ ] cross-Tenant cursor safe
+[ ] full-dataset summary semantics exact
+
+
+REPORT DTO
+
+[ ] typed
+[ ] report key
+[ ] effective context
+[ ] filters
+[ ] summary
+[ ] rows
+[ ] pagination
+[ ] generatedAt
+[ ] timezone / N/A
+[ ] no ORM entity serialization
+
+
+PRIVACY
+
+[ ] field allowlists
+[ ] Student peer data absent
+[ ] Teacher scope exact
+[ ] PII minimized
+[ ] hidden Grades absent
+[ ] internal domain data absent
+[ ] no contacts
+[ ] no provider metadata
+
+
+ZERO / NULL / PENDING
+
+[ ] zero remains zero
+[ ] missing distinct
+[ ] pending distinct
+[ ] excluded distinct
+[ ] unreleased distinct
+[ ] no falsy bugs
+
+
+NUMERIC
+
+[ ] Attendance precision canonical
+[ ] Grade precision canonical
+[ ] no formula duplication
+[ ] no NaN
+[ ] no Infinity
+[ ] denominator semantics explicit
+
+
+LIVE / HISTORICAL
+
+[ ] live report decision
+[ ] snapshot / N/A
+[ ] historical Year
+[ ] finalized Grade semantics
+[ ] release semantics
+[ ] no silent current-state substitution
+
+
+SAVED REPORTS
+
+[ ] source-backed / N/A
+[ ] no custom builder
+[ ] no DB table if unnecessary
+
+
+ASYNC REPORTING
+
+[ ] source-backed / N/A
+[ ] no worker if unnecessary
+[ ] no job system
+[ ] no Redis
+[ ] no queue
+
+
+API
+
+[ ] route architecture
+[ ] auth
+[ ] resource policy
+[ ] typed filters
+[ ] sorting
+[ ] pagination
+[ ] side-effect-free reads
+[ ] no generic SQL endpoint
+[ ] no export endpoint yet
+
+
+OPENAPI
+
+[ ] report key
+[ ] filter schemas
+[ ] date range
+[ ] sort
+[ ] pagination
+[ ] response schemas
+[ ] auth/errors
+[ ] operation IDs unique
+[ ] undocumented public routes 0
+[ ] phantom routes 0
+[ ] runtime parity 100%
+
+
+SHARED ZOD
+
+[ ] report key
+[ ] academic context
+[ ] date range
+[ ] pagination
+[ ] sort
+[ ] report-specific filters
+[ ] shared DTOs where appropriate
+[ ] duplicate enums 0
+
+
+TANSTACK
+
+[ ] tenant key
+[ ] identity
+[ ] persona
+[ ] report key
+[ ] Academic Year
+[ ] filters
+[ ] sort
+[ ] pagination
+[ ] stable normalization
+[ ] tenant switch safe
+[ ] persona switch safe
+[ ] logout safe
+[ ] stale response safe
+
+
+WEB
+
+[ ] Reports entry
+[ ] authorized report discovery
+[ ] report view foundation
+[ ] filters
+[ ] apply/reset
+[ ] loading
+[ ] empty
+[ ] errors
+[ ] summary region
+[ ] rows
+[ ] pagination
+[ ] direct unauthorized route blocked
+[ ] no export fake UI
+
+
+RESPONSIVE
+
+[ ] mobile
+[ ] tablet
+[ ] desktop
+[ ] table overflow safe
+[ ] long labels safe
+
+
+ACCESSIBILITY
+
+[ ] report headings
+[ ] filter labels
+[ ] tables
+[ ] pagination
+[ ] loading
+[ ] errors
+[ ] no color-only meaning
+
+
+RTL / LTR
+
+[ ] Arabic
+[ ] English
+[ ] mixed student names
+[ ] dates
+[ ] numbers
+[ ] percentages
+[ ] pagination
+[ ] tables
+
+
+CACHE PRIVACY
+
+[ ] Tenant A→B
+[ ] Admin→Teacher
+[ ] Teacher→Student
+[ ] logout
+[ ] new user login
+[ ] late stale response
+[ ] no private report flash
+[ ] no browser storage persistence
+
+
+RLS
+
+[ ] no reporting bypass role
+[ ] canonical domain RLS preserved
+[ ] missing tenant context safe
+[ ] pooled context safe
+[ ] rollback context safe
+[ ] Platform Admin bypass 0
+
+
+GET SIDE EFFECTS
+
+[ ] report x10
+[ ] DB unchanged
+[ ] Audit spam 0
+[ ] Notification 0
+[ ] Realtime 0
+[ ] report-result rows 0
+
+
+RATE LIMIT
+
+[ ] report reads protected
+[ ] expensive refresh bounded
+[ ] legitimate workflows practical
+[ ] no auth-refresh loop
+
+
+QUERY COST
+
+[ ] page-size max
+[ ] date-range bounds
+[ ] filter array bounds
+[ ] no all-history accidental query
+[ ] no application-memory tenant filtering
+[ ] no N+1
+
+
+PERFORMANCE
+
+[ ] representative fixture
+[ ] Student population query bounded
+[ ] report page query bounded
+[ ] summary query bounded
+[ ] indexes audited
+[ ] query plan inspected where useful
+
+
+SECURITY ATTACKS
+
+[ ] Student peer IDOR
+[ ] Teacher unmanaged Offering
+[ ] Teacher broad Cohort bypass
+[ ] Admin cross-Tenant
+[ ] Platform Admin tenant report
+[ ] forged tenant
+[ ] malformed report key
+[ ] filter injection
+[ ] sort injection
+[ ] pagination abuse
+[ ] hidden flag attack
+[ ] arbitrary columns blocked
+[ ] arbitrary group-by blocked
+
+
+ERROR PRIVACY
+
+[ ] 400 safe
+[ ] 401 safe
+[ ] 403 safe
+[ ] 404 anti-enumeration semantics
+[ ] 429 safe
+[ ] 500 safe
+[ ] no SQL
+[ ] no stack
+[ ] no peer details
+
+
+XSS
+
+[ ] row text
+[ ] Student names
+[ ] source titles
+[ ] labels
+[ ] safe rendering
+
+
+LOGGING
+
+[ ] report rows not logged
+[ ] Grade values not dumped
+[ ] Attendance rows not dumped
+[ ] auth tokens 0
+[ ] PII minimized
+
+
+REPORTS V1 COMPATIBILITY
+
+[ ] V1 valid APIs preserved
+[ ] Dashboard unaffected
+[ ] existing clients/tests green
+[ ] duplicate authority removed/routed only where safe
+
+
+MIGRATION
+
+[ ] expected 0
+[ ] max 1 only if source-backed
+[ ] no empty migration
+[ ] no report-result table unless source
+[ ] no materialized view without evidence
+[ ] fresh replay
+[ ] upgrade
+[ ] db:check
+[ ] db:generate CLEAN
+
+
+FRESH INSTALL
+
+[ ] clean DB
+[ ] migrations
+[ ] seed/bootstrap
+[ ] report module
+[ ] Student auth
+[ ] Teacher auth
+[ ] Admin auth
+[ ] cross-Tenant attack
+[ ] Platform Admin boundary
+[ ] filters
+[ ] pagination
+[ ] Web
+[ ] OpenAPI
+[ ] PASS
+
+
+LEGACY UPGRADE
+
+[ ] Phase-8 closed fixture
+[ ] Reports V1 preserved
+[ ] canonical academic data unchanged
+[ ] fabricated report rows 0
+[ ] external side effects 0
+[ ] PASS
+
+
+BOOTSTRAP
+
+[ ] PASS x2
+[ ] report rows 0
+[ ] duplicate definitions 0
+[ ] external calls 0
+
+
+REGRESSION
+
+[ ] Phase 1 green
+[ ] Phase 2 green
+[ ] Phase 3 green
+[ ] Phase 4 CLOSED green
+[ ] Phase 5 CLOSED green
+[ ] Phase 6 CLOSED green
+[ ] Phase 7 CLOSED green
+[ ] Phase 8 CLOSED green
+[ ] Auth green
+[ ] Institutions green
+[ ] Memberships green
+[ ] Academic Structure green
+[ ] Timetable green
+[ ] Calendar green
+[ ] Attendance green
+[ ] Assignments green
+[ ] Assessments green
+[ ] Grades green
+[ ] Content green
+[ ] Notifications green
+[ ] Support green
+[ ] Audit green
+[ ] Storage green
+[ ] Platform Admin green
+[ ] Reports V1 green
+[ ] Dashboard green
+
+
+QUALITY
+
+[ ] Master Architecture Report Audit green
+[ ] Reports V1 Audit green
+[ ] Report Definition green
+[ ] Authorization green
+[ ] Resource Scope green
+[ ] Academic Context green
+[ ] Date Range green
+[ ] Filter Validation green
+[ ] Filter Authorization green
+[ ] Sorting green
+[ ] Pagination green
+[ ] Projection green
+[ ] Zero/Null green
+[ ] Precision green
+[ ] Live/Snapshot green
+[ ] V1 Reconciliation green
+[ ] API green
+[ ] OpenAPI green
+[ ] Shared Schemas green
+[ ] TanStack green
+[ ] Web Foundation green
+[ ] Accessibility green
+[ ] RTL green
+[ ] Security green
+[ ] Cross-Tenant green
+[ ] Teacher Scope green
+[ ] Student Peer Privacy green
+[ ] Platform Admin green
+[ ] RLS green
+[ ] Pooled Context green
+[ ] Read-Only Proof green
+[ ] Failure Injection green
+[ ] Performance green
+[ ] Migration green
+[ ] Fresh Install green
+[ ] Upgrade green
+[ ] Full API green
+[ ] Full DB/Security green
+[ ] Full Web green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] Rate Limit green
+[ ] Security Headers green
+[ ] db:check green
+[ ] db:generate CLEAN
+
+
+REPEATABILITY
+
+[ ] Report Auth PASS x2
+[ ] Cross-Tenant PASS x2
+[ ] Teacher Scope PASS x2
+[ ] Student Peer Privacy PASS x2
+[ ] Filter Authorization PASS x2
+[ ] Tenant Switch Cache PASS x2
+[ ] Persona Switch PASS x2
+[ ] Pooled Context PASS x2
+[ ] Read-Only Proof PASS x2
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+
+DEPENDENCIES
+
+[ ] expected runtime delta 0
+[ ] no chart dependency
+[ ] no XLSX dependency
+[ ] no PDF dependency
+[ ] no export library
+[ ] no analytics SDK
+[ ] no Redis
+[ ] no queue
+[ ] no data warehouse SDK
+[ ] no unrelated package churn
+
+
+EXTERNAL
+
+[ ] hosted Supabase NOT REQUIRED
+[ ] external BI service NOT REQUIRED
+[ ] external analytics NOT REQUIRED
+[ ] Redis NOT REQUIRED
+[ ] queue NOT REQUIRED
+[ ] cloud setup NONE
+[ ] manual setup NONE
+
+
+GIT
+
+[ ] no commit
+[ ] no push
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+The final Reports V2 foundation should conceptually become:
+
+
+                         AUTHENTICATED ACTOR
+                                  │
+                                  ▼
+                         REPORT DEFINITION
+                                  │
+                                  ▼
+                        TENANT / PERSONA
+                                  │
+                                  ▼
+                     REPORT AUTHORIZATION
+                                  │
+                                  ▼
+                       RESOURCE AUTHORIZATION
+                                  │
+                                  ▼
+                         FILTER VALIDATION
+                                  │
+                                  ▼
+                      FILTER AUTHORIZATION
+                                  │
+                                  ▼
+                    CANONICAL DOMAIN READ MODEL
+                                  │
+              ┌───────────────────┼───────────────────┐
+              ▼                   ▼                   ▼
+         ATTENDANCE            GRADES          ASSIGNMENTS /
+          DOMAIN               DOMAIN          ASSESSMENTS
+              │                   │                   │
+              └───────────────────┼───────────────────┘
+                                  ▼
+                         REPORT PROJECTION
+                                  │
+                      ┌───────────┴───────────┐
+                      ▼                       ▼
+                   SUMMARY                  ROWS
+                                              │
+                                              ▼
+                                          PAGINATION
+                                              │
+                                              ▼
+                                         REPORT DTO
+
+
+Reports do NOT calculate a second academic truth.
+
+
+Wrong:
+
+REPORT SQL
+   │
+   ▼
+NEW ATTENDANCE FORMULA
+
+
+Correct:
+
+REPORT
+   │
+   ▼
+CANONICAL ATTENDANCE SEMANTICS
+
+
+Wrong:
+
+REPORT
+   │
+   ▼
+REIMPLEMENT WEIGHTED GRADE
+
+
+Correct:
+
+REPORT
+   │
+   ▼
+GRADEBOOK V2 CALCULATION / FINAL GRADE AUTHORITY
+
+
+Authorization:
+
+
+REPORT PERMISSION
+       │
+       ▼
+RESOURCE SCOPE
+       │
+       ▼
+AUTHORIZED QUERY
+
+
+Not:
+
+
+VALID OFFERING ID
+       │
+       ▼
+AUTHORIZED
+
+
+For Teacher:
+
+
+TEACHER
+   │
+   ▼
+MANAGED OFFERINGS
+   │
+   ▼
+REPORT ROWS
+
+
+Not:
+
+
+TEACHER
+   │
+   ▼
+ENTIRE TENANT
+
+
+For Student:
+
+
+STUDENT
+   │
+   ▼
+OWN REPORT DATA
+
+
+Not:
+
+
+STUDENT
+   │
+   ▼
+studentId query param
+   │
+   ▼
+ANY STUDENT
+
+
+For Platform Admin:
+
+
+PLATFORM ADMIN
+      │
+      X
+TENANT ACADEMIC REPORTS
+
+unless Master Architecture explicitly defines a separate global report.
+
+
+Academic context:
+
+
+INSTITUTION
+    │
+    ▼
+ACADEMIC YEAR
+    │
+    ├── PROGRAM
+    │      │
+    │      ▼
+    │     LEVEL
+    │      │
+    │      ▼
+    │    COHORT
+    │
+    └── OFFERING
+
+
+Filters must remain internally consistent.
+
+
+Date reporting:
+
+
+SOURCE DATE/TIME
+       │
+       ▼
+CANONICAL DOMAIN SEMANTICS
+       │
+       ▼
+INSTITUTION TIMEZONE
+       │
+       ▼
+REPORT RANGE
+
+
+No Baghdad hardcode.
+
+
+Report response:
+
+
+{
+  report,
+  effectiveContext,
+  appliedFilters,
+  summary,
+  rows,
+  pagination,
+  generatedAt
+}
+
+
+or equivalent typed architecture.
+
+Not:
+
+{
+  rows: any[]
+}
+
+
+Missing semantics:
+
+
+0
+≠
+MISSING
+≠
+PENDING
+≠
+EXCLUDED
+≠
+UNRELEASED
+
+
+Cache:
+
+
+TENANT A REPORT CACHE
+        X
+TENANT B
+
+
+ADMIN REPORT
+        X
+TEACHER REPORT
+
+
+USER A
+        X
+USER B AFTER LOGOUT
+
+
+Export future architecture:
+
+
+CANONICAL REPORT SERVICE
+         │
+         ├──────────────► WEB REPORT
+         │
+         └──────────────► EXPORT RENDERER — LATER
+
+
+Not:
+
+
+WEB REPORT SQL
+
+and separately:
+
+EXPORT SQL
+
+
+This is essential.
+
+Phase 9 exports must eventually consume the SAME canonical report read models.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a separate implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT claim PASS unless actually verified.
+
+Use approximately this format:
+
+
+PHASE 9 — PROMPT 1: COMPLETE
+
+Reports V2 Foundation:
+PASS
+
+
+Master Architecture Report Audit:
+PASS
+
+Total report requirements found:
+<actual>
+
+Phase-9 report families:
+<actual>
+
+Later-phase report requirements:
+<actual>
+
+Not source-backed:
+<actual>
+
+
+Reports V1 Audit:
+PASS
+
+Existing report routes:
+<actual>
+
+Existing report services:
+<actual>
+
+Existing Web report surfaces:
+<actual>
+
+Existing report permissions:
+<actual>
+
+V1 retained:
+<actual>
+
+V1 upgraded:
+<actual>
+
+V1 deprecated:
+<actual>
+
+Duplicate report authority:
+0
+
+
+Report Definition Architecture:
+PASS
+
+Registry:
+<actual>
+
+Report keys:
+<actual>
+
+DB-managed definitions:
+<YES / NO>
+
+Arbitrary SQL:
+NO
+
+Custom report builder:
+NOT SOURCE-BACKED / <actual>
+
+
+Report Families:
+<actual>
+
+Attendance:
+<FOUNDATION / later Prompt 2 / N/A>
+
+Grades:
+<FOUNDATION / later Prompt 3 / N/A>
+
+Assignments:
+<FOUNDATION / later Prompt 4 / N/A>
+
+Assessments:
+<FOUNDATION / later Prompt 4 / N/A>
+
+Other:
+<actual / N/A>
+
+
+Authorization:
+PASS
+
+Canonical authorization service:
+<actual>
+
+Tenant:
+SERVER-DERIVED
+
+Academic Year:
+<actual>
+
+Feature flags:
+<actual>
+
+Report permission:
+<actual>
+
+Resource policies:
+<actual>
+
+Filter authorization:
+YES
+
+
+Student Scope:
+PASS
+
+Own-only reports:
+<actual>
+
+Peer studentId:
+BLOCKED
+
+Peer aggregate leak:
+<actual policy>
+
+Cross-Tenant:
+BLOCKED
+
+
+Teacher Scope:
+PASS
+
+Managed-resource resolver:
+<actual>
+
+Unmanaged Offering:
+BLOCKED
+
+Broad tenant report:
+BLOCKED
+
+Cross-Tenant:
+BLOCKED
+
+
+Tenant Admin:
+PASS
+
+Scope:
+<actual>
+
+Cross-Tenant:
+BLOCKED
+
+
+Platform Admin Boundary:
+PASS
+
+Implicit tenant academic reports:
+NO
+
+Explicit platform report:
+<actual / N/A>
+
+Fake membership:
+NO
+
+
+Academic Context:
+PASS
+
+Academic Year:
+<actual>
+
+Active default:
+<actual>
+
+Historical Years:
+<actual>
+
+Closed Year:
+<actual>
+
+Term/Period:
+<actual / N/A>
+
+Program:
+<actual>
+
+Level:
+<actual>
+
+Cohort:
+<actual>
+
+Offering:
+<actual>
+
+Hierarchy mismatch:
+BLOCKED
+
+
+Date Range:
+PASS
+
+Schema:
+<actual>
+
+Inclusive/exclusive:
+<actual>
+
+Max range:
+<actual>
+
+Timezone:
+<actual>
+
+Baghdad hardcode:
+NO
+
+Server-timezone dependency:
+NO
+
+
+Filters:
+PASS
+
+Base filters:
+<actual>
+
+Report-specific filter model:
+<actual>
+
+Unknown filters:
+REJECTED
+
+Arbitrary operators:
+NO
+
+Filter-resource authorization:
+YES
+
+Array bounds:
+<actual>
+
+
+Sorting:
+PASS
+
+Allowed fields:
+<actual>
+
+Directions:
+<actual>
+
+Default:
+<actual>
+
+Stable tie-break:
+<actual>
+
+Arbitrary SQL sort:
+BLOCKED
+
+
+Pagination:
+PASS
+
+Strategy:
+<actual>
+
+Default page size:
+<actual>
+
+Max page size:
+<actual>
+
+Unlimited:
+NO
+
+Stable:
+YES
+
+
+Report DTO:
+PASS
+
+Architecture:
+<actual>
+
+Typed rows:
+YES
+
+Summary:
+<actual>
+
+Effective context:
+<actual>
+
+generatedAt:
+SERVER
+
+ORM entity serialization:
+NO
+
+
+Zero / Missing / Pending:
+PASS
+
+Zero preserved:
+YES
+
+Missing != zero:
+YES
+
+Pending distinct:
+<actual>
+
+Excluded distinct:
+<actual>
+
+Unreleased distinct:
+<actual>
+
+
+Numeric Precision:
+PASS
+
+Attendance precision source:
+<actual>
+
+Grade precision source:
+<actual>
+
+Duplicate weighted formula:
+0
+
+NaN:
+0
+
+Infinity:
+0
+
+
+Live vs Snapshot:
+PASS
+
+Default:
+<actual>
+
+Snapshot reports:
+<actual / NOT SOURCE-BACKED>
+
+Persisted report results:
+<actual / NONE>
+
+Materialized views:
+<actual / NONE>
+
+
+Saved Reports / Presets:
+<actual / NOT SOURCE-BACKED>
+
+DB table:
+<actual / NONE>
+
+
+Async Report Generation:
+<actual / NOT SOURCE-BACKED>
+
+Worker:
+NONE
+
+Redis:
+NONE
+
+Queue:
+NONE
+
+
+Exports:
+DEFERRED
+
+CSV:
+NOT IMPLEMENTED YET
+
+XLSX:
+NOT IMPLEMENTED YET
+
+PDF:
+NOT IMPLEMENTED YET
+
+Pagination `all` bypass:
+NONE
+
+
+Canonical Domain Reuse:
+PASS
+
+Attendance integration boundary:
+<actual>
+
+Grade integration boundary:
+<actual>
+
+Assignment integration boundary:
+<actual>
+
+Assessment integration boundary:
+<actual>
+
+Second source of truth:
+NO
+
+
+API:
+PASS
+
+Report public routes:
+<actual>
+
+Catalog:
+<actual / N/A>
+
+Execution:
+<actual>
+
+GET side effects:
+0
+
+Generic SQL endpoint:
+NONE
+
+Export endpoints added:
+0
+
+
+OpenAPI:
+PASS
+
+Report routes documented:
+<actual>
+
+Undocumented public routes:
+0
+
+Phantom routes:
+0
+
+Operation IDs:
+UNIQUE
+
+Runtime/spec parity:
+100%
+
+Server-owned authority leaks:
+0
+
+
+Shared Zod:
+PASS
+
+Report key:
+<actual>
+
+Academic context:
+<actual>
+
+Date range:
+<actual>
+
+Filters:
+<actual>
+
+Sort:
+<actual>
+
+Pagination:
+<actual>
+
+Duplicate enum drift:
+0
+
+
+TanStack:
+PASS
+
+Query-key family:
+<actual>
+
+Tenant scoped:
+YES
+
+Identity scoped:
+YES
+
+Persona scoped:
+YES
+
+Report-key scoped:
+YES
+
+Academic-Year scoped:
+YES
+
+Filter scoped:
+YES
+
+Sort scoped:
+YES
+
+Pagination scoped:
+YES
+
+Tenant-switch leaks:
+0
+
+Persona-switch leaks:
+0
+
+Logout leaks:
+0
+
+Late stale-response leaks:
+0
+
+
+Web Foundation:
+PASS
+
+Reports entry:
+<actual>
+
+Report discovery:
+<actual>
+
+Report page:
+<actual>
+
+Filters:
+PASS
+
+Apply/reset:
+<actual>
+
+Summary region:
+PASS
+
+Rows:
+PASS
+
+Pagination:
+PASS
+
+Export fake UI:
+NONE
+
+
+Responsive:
+PASS
+
+Mobile:
+PASS
+
+Tablet:
+PASS
+
+Desktop:
+PASS
+
+
+Accessibility:
+PASS
+
+Filter labels:
+PASS
+
+Report headings:
+PASS
+
+Tables:
+PASS
+
+Pagination:
+PASS
+
+Errors:
+PASS
+
+No color-only semantics:
+YES
+
+
+RTL / LTR:
+PASS
+
+Arabic:
+PASS
+
+English:
+PASS
+
+Mixed:
+PASS
+
+Dates:
+PASS
+
+Numbers:
+PASS
+
+Percentages:
+PASS
+
+
+Security:
+PASS
+
+Student peer IDOR:
+BLOCKED
+
+Teacher unmanaged Offering:
+BLOCKED
+
+Admin cross-Tenant:
+BLOCKED
+
+Platform Admin implicit academic report:
+BLOCKED
+
+Forged tenant:
+BLOCKED
+
+Hidden flags:
+BLOCKED
+
+Arbitrary columns:
+BLOCKED
+
+Arbitrary group-by:
+BLOCKED
+
+
+RLS:
+PASS
+
+Report-specific broad bypass:
+NONE
+
+Canonical domain RLS preserved:
+YES
+
+Missing context:
+SAFE
+
+Pooled context:
+PASS
+
+Rollback context:
+PASS
+
+Platform Admin DB bypass:
+NONE
+
+
+Read-Only Proof:
+PASS
+
+Repeated report executions:
+<actual>
+
+DB mutations:
+0
+
+Notification side effects:
+0
+
+Realtime side effects:
+0
+
+Audit spam:
+0
+
+Report-result rows created:
+0
+
+
+Rate Limiting:
+PASS
+
+Report limits:
+<actual>
+
+Expensive-query protection:
+<actual>
+
+Legitimate use:
+PASS
+
+
+Performance:
+PASS
+
+Representative fixture:
+<actual>
+
+Common query count:
+<actual>
+
+N+1:
+0
+
+Unbounded reads:
+0
+
+Relevant indexes:
+<actual>
+
+Query-plan evidence:
+<actual / N/A>
+
+
+Migration required:
+YES / NO
+
+Previous latest migration:
+<actual>
+
+New migration:
+<actual / NONE>
+
+Final latest migration:
+<actual>
+
+Migration count:
+<0 or 1>
+
+Empty migration:
+NO
+
+Report-result table:
+<actual / NONE>
+
+Fresh replay:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Legacy Upgrade:
+PASS
+
+Phase-8 source data drift:
+0
+
+Reports V1 drift:
+<actual>
+
+Fabricated report data:
+0
+
+External side effects:
+0
+
+
+Fresh Install:
+PASS
+
+Report module:
+PASS
+
+Authorization:
+PASS
+
+Filters:
+PASS
+
+Pagination:
+PASS
+
+Student privacy:
+PASS
+
+Teacher scope:
+PASS
+
+Cross-Tenant:
+BLOCKED
+
+Platform Admin boundary:
+PASS
+
+Web:
+PASS
+
+OpenAPI:
+PASS
+
+
+Bootstrap:
+PASS x2
+
+Duplicate report definitions:
+0
+
+Report data rows created:
+0
+
+External calls:
+0
+
+
+Phase 8 regression:
+PASS
+
+Phase 7 regression:
+PASS
+
+Phase 6 regression:
+PASS
+
+Phase 5 regression:
+PASS
+
+Phase 4 regression:
+PASS
+
+Phase 3 regression:
+PASS
+
+Phase 2 regression:
+PASS
+
+Phase 1 regression:
+PASS
+
+Reports V1 regression:
+PASS
+
+Dashboard regression:
+PASS
+
+
+Focused Master Architecture Report Audit:
+<actual tests / evidence>
+
+Focused Reports V1 Audit:
+<actual>
+
+Focused Report Definitions:
+<actual>
+
+Focused Authorization:
+<actual>
+
+Focused Resource Scope:
+<actual>
+
+Focused Academic Context:
+<actual>
+
+Focused Date Range:
+<actual>
+
+Focused Filter Validation:
+<actual>
+
+Focused Filter Authorization:
+<actual>
+
+Focused Sorting:
+<actual>
+
+Focused Pagination:
+<actual>
+
+Focused Projection:
+<actual>
+
+Focused Zero/Null:
+<actual>
+
+Focused Precision:
+<actual>
+
+Focused Security:
+<actual>
+
+Focused Cross-Tenant:
+<actual>
+
+Focused Teacher Scope:
+<actual>
+
+Focused Student Privacy:
+<actual>
+
+Focused Platform Admin:
+<actual>
+
+Focused RLS:
+<actual>
+
+Focused Pooled Context:
+<actual>
+
+Focused Cache Isolation:
+<actual>
+
+Focused Read-Only:
+<actual>
+
+Focused Failure Injection:
+<actual>
+
+Focused Performance:
+<actual>
+
+Focused Migration:
+<actual>
+
+Focused Upgrade:
+<actual>
+
+Focused Fresh Install:
+<actual>
+
+
+API:
+<actual tests / files>
+
+DB / Security:
+<actual tests / files>
+
+Web:
+<actual tests / files>
+
+Shared / Domain:
+<actual tests / files>
+
+TOTAL:
+<actual tests / files>
+
+
+Typecheck:
+PASS
+
+Lint:
+PASS
+
+Build:
+PASS
+
+OpenAPI check:
+PASS
+
+Architecture check:
+PASS
+
+Module-boundary check:
+PASS
+
+Auth check:
+PASS
+
+Form check:
+PASS
+
+Query check:
+PASS
+
+Rate-limit check:
+PASS
+
+Security-header/CSP:
+PASS
+
+RLS check:
+PASS
+
+StorageProvider:
+PASS
+
+Realtime:
+PASS
+
+Notification V2:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Repeatability:
+PASS
+
+Report Auth:
+PASS x2
+
+Cross-Tenant:
+PASS x2
+
+Teacher Scope:
+PASS x2
+
+Student Peer Privacy:
+PASS x2
+
+Filter Authorization:
+PASS x2
+
+Tenant Switch Cache:
+PASS x2
+
+Persona Switch:
+PASS x2
+
+Pooled Context:
+PASS x2
+
+Read-Only Proof:
+PASS x2
+
+Local Verify:
+PASS x2
+
+Bootstrap:
+PASS x2
+
+Fresh Install:
+PASS
+
+Upgrade:
+PASS
+
+Flaky Tests:
+0
+
+
+New Dependencies:
+<actual / expected 0>
+
+Chart Library:
+NOT REQUIRED
+
+XLSX:
+NOT REQUIRED YET
+
+PDF:
+NOT REQUIRED YET
+
+CSV Library:
+NOT REQUIRED YET
+
+Analytics SDK:
+NOT REQUIRED
+
+Redis:
+NOT REQUIRED
+
+Queue:
+NOT REQUIRED
+
+Data Warehouse:
+NOT REQUIRED
+
+
+Cloud:
+NONE
+
+Hosted Supabase:
+NOT REQUIRED
+
+External BI:
+NONE
+
+Manual Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-9 Prompt-1 blockers:
+0
+
+
+NEXT:
+PHASE 9 — PROMPT 2/~8
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 9 — PROMPT 2 OF APPROXIMATELY 8
+
+ATTENDANCE REPORTS V2
++
+CANONICAL ATTENDANCE REPORT FAMILY
++
+MASTER-ARCHITECTURE ATTENDANCE-REPORT SOURCE AUDIT
++
+ATTENDANCE V1 / PHASE-8 INTELLIGENCE REUSE
++
+STUDENT ATTENDANCE REPORT
++
+TEACHER / OFFERING ATTENDANCE REPORT
++
+ADMIN ATTENDANCE REPORT
++
+PRESENT / ABSENT / LATE / EXCUSED STATUS SEMANTICS EXACTLY FROM SOURCE
++
+ELIGIBLE-SESSION DENOMINATOR
++
+CANCELLED / EXCLUDED SESSION HANDLING
++
+ATTENDANCE PERCENTAGE
++
+RISK / THRESHOLD PROJECTION
++
+ATTENDANCE ALERT PROJECTION WHERE SOURCE-BACKED
++
+ACADEMIC YEAR
++
+PROGRAM / LEVEL / COHORT / OFFERING
++
+DATE RANGE
++
+STUDENT FILTER
++
+SUMMARY METRICS
++
+DETAIL ROWS
++
+STATUS DISTRIBUTION WHERE SOURCE-BACKED
++
+RISK DISTRIBUTION WHERE SOURCE-BACKED
++
+LIVE / HISTORICAL SEMANTICS
++
+NO DUPLICATE ATTENDANCE FORMULA
++
+NO CLIENT CALCULATION AUTHORITY
++
+TEACHER RESOURCE SCOPE
++
+STUDENT OWN PRIVACY
++
+CROSS-TENANT
++
+RLS
++
+API
++
+OPENAPI
++
+TANSTACK
++
+WEB
++
+PERFORMANCE
++
+NO EXPORTS YET
++
+LOCAL-FIRST
+
+Prompt 2 must use the Reports V2 foundation from Prompt 1 and consume the canonical Attendance Intelligence semantics already completed in Phase 8.
+
+The central invariant is:
+
+ATTENDANCE REPORT
+=
+PROJECTION OF CANONICAL ATTENDANCE DATA
+
+not:
+
+A NEW ATTENDANCE CALCULATOR.
+
+It must prove that the Attendance percentage shown in:
+
+Attendance operational UI
+Attendance Risk
+Attendance Alert context
+Attendance Report
+
+cannot disagree because of duplicated formula logic.
+
+It must also handle historical roster/session semantics correctly and prevent a Teacher from using Reports to access Students outside their managed academic resources.
+
+Do not begin Phase 9 Prompt 2 automatically.

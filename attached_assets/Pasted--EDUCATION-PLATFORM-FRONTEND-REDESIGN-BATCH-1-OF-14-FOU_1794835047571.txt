@@ -1,0 +1,2195 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 1 OF 14
+# FOUNDATION + APP SHELL + LOGIN + ROLE-AWARE DASHBOARD + NOTIFICATIONS + ACADEMIC OVERVIEW
+
+You have already received:
+
+1. The complete frontend reconstruction workflow.
+2. The approved global visual identity for Campus Education Platform.
+
+You are now authorized to begin actual frontend implementation.
+
+This is:
+
+**FRONTEND REDESIGN — BATCH 1 OF 14**
+
+This batch is extremely important because it establishes the visual and structural foundation that all remaining frontend batches will reuse.
+
+Work at a very high product-design and frontend-engineering standard.
+
+Do not treat this as a superficial CSS pass.
+
+The goal is to transform the current working frontend into the beginning of a coherent premium academic product while preserving all existing functionality.
+
+---
+
+# 1. REFERENCE IMAGES
+
+I will upload EIGHT approved reference images with this prompt.
+
+Treat them in this order:
+
+### IMAGE 1
+Desktop App Shell / global desktop framework.
+
+### IMAGE 2
+Mobile App Shell / mobile navigation and mobile visual system.
+
+### IMAGE 3
+Login screen.
+
+### IMAGE 4
+Student Dashboard.
+
+### IMAGE 5
+Teacher Dashboard.
+
+### IMAGE 6
+Institution Admin Dashboard.
+
+### IMAGE 7
+Notifications screen.
+
+### IMAGE 8
+Academic Overview screen.
+
+These images are visual references.
+
+They are NOT literal functional specifications.
+
+Use the repository as the source of truth for functionality.
+
+Use the images as the source of truth for:
+
+- aesthetic direction
+- glass materials
+- spacing
+- proportions
+- layout inspiration
+- component language
+- premium academic character
+- information hierarchy
+- navigation appearance
+- responsive visual direction
+
+---
+
+# 2. IMPORTANT — INSPECT THE CURRENT REPOSITORY FIRST
+
+Before editing anything, inspect the actual current repository.
+
+At minimum inspect:
+
+- `apps/web/src/app/App.tsx`
+- `apps/web/src/app/AppShell.tsx`
+- `apps/web/src/app/navigation-model.ts`
+- `apps/web/src/styles/global.css`
+
+Authentication:
+
+- `apps/web/src/features/auth/LoginPage.tsx`
+- related Login tests
+- current auth adapter/provider
+- password recovery flow
+- localization resources
+
+Dashboard:
+
+- `apps/web/src/features/dashboard/DashboardPage.tsx`
+- all dashboard cards
+- dashboard tests
+- relevant existing domain hooks used by Dashboard
+
+Notifications:
+
+- `apps/web/src/features/notifications/NotificationListPage.tsx`
+- notification hooks
+- mutations
+- notification tests
+
+Academics:
+
+- `apps/web/src/features/academics/AcademicOverviewPage.tsx`
+- `AcademicPageHeader.tsx`
+- academic hooks/components
+- academic tests
+
+Branding:
+
+- institution branding hooks
+- branding tokens
+- institution logo handling
+- institution selector
+- institution configuration
+
+Localization:
+
+- Arabic resources
+- English resources
+- RTL system
+- language switcher
+
+Authorization:
+
+- capability hooks
+- permission guards
+- navigation resolution
+
+Native/responsive:
+
+- current mobile navigation behavior
+- native shell tests
+- safe-area behavior
+- bottom-navigation reservation logic
+
+Do not start implementation before understanding the current behavior.
+
+---
+
+# 3. CURRENT ROUTE MAPPING
+
+The references correspond primarily to these REAL application surfaces.
+
+## Login
+
+Current route:
+
+`/login`
+
+Current primary component:
+
+`LoginPage`
+
+Redesign the existing route.
+
+DO NOT create another login route.
+
+---
+
+## Main Dashboard
+
+Current route:
+
+`/`
+
+Current primary component:
+
+`DashboardPage`
+
+The current application uses ONE dashboard route.
+
+DO NOT create separate:
+
+- `/student/dashboard`
+- `/teacher/dashboard`
+- `/admin/dashboard`
+
+just to match the three reference images.
+
+Instead, build a sophisticated ROLE/CAPABILITY-AWARE Dashboard inside the existing architecture.
+
+Student, Teacher, and Institution Admin should experience different priorities while sharing the same design system and route architecture.
+
+---
+
+## Notifications
+
+Current effective route:
+
+`/academic/notifications`
+
+Current primary component:
+
+`NotificationListPage`
+
+Preserve real notification behavior.
+
+---
+
+## Academic Overview
+
+Current route:
+
+`/academic`
+
+Current component:
+
+`AcademicOverviewPage`
+
+Preserve its real purpose as the hub for:
+
+- Academic Years
+- Programs
+- Cohorts
+- Subjects
+- Subject Offerings
+
+---
+
+## Application Shell
+
+The current authenticated application uses:
+
+`AppShell`
+
+Preserve ONE authenticated shell.
+
+Redesign it responsively for desktop and mobile.
+
+---
+
+# 4. CORE OBJECTIVE OF BATCH 1
+
+When Batch 1 is complete, the application should have a strong reusable frontend foundation that immediately communicates:
+
+**Premium Academic Software**
+
+with:
+
+**iOS-inspired glass refinement**
++
+**Campus institutional identity**
++
+**excellent Arabic RTL**
++
+**professional English LTR**
++
+**responsive desktop/mobile behavior**
+
+Batch 1 should establish patterns that later batches can reuse without redesigning fundamentals again.
+
+---
+
+# 5. DO NOT REBUILD THE APPLICATION
+
+This is a visual and UX reconstruction of the EXISTING frontend.
+
+Do NOT:
+
+- rebuild auth architecture
+- rebuild routing
+- replace TanStack Query
+- create duplicate API clients
+- create duplicate navigation architecture
+- replace permission logic
+- replace institution branding
+- create new backend architecture
+- create new database tables
+- create migrations
+- create fake APIs
+
+Preserve domain behavior.
+
+---
+
+# 6. BATCH 1 DATABASE / BACKEND SCOPE
+
+Expected:
+
+**DATABASE CHANGES: 0**
+
+**MIGRATIONS: 0**
+
+**BACKEND DOMAIN CHANGES: ideally 0**
+
+This batch should be frontend-dominant.
+
+If you discover that a reference concept cannot be represented because backend data does not exist:
+
+DO NOT create the backend functionality automatically.
+
+Adapt the UI to existing functionality and report the missing data at the end.
+
+---
+
+# 7. DESIGN SYSTEM FOUNDATION
+
+Before or while redesigning these screens, improve the existing global design foundation.
+
+Do NOT create a second competing theme system.
+
+The repository already contains institution branding tokens such as:
+
+`--institution-brand-primary`
+
+`--institution-brand-primary-foreground`
+
+`--institution-brand-accent`
+
+`--institution-brand-accent-foreground`
+
+Reuse and expand the existing semantic architecture.
+
+The existing default brand direction is already approximately:
+
+Primary:
+`#276B70`
+
+Accent:
+`#D4A76A`
+
+These align with the approved visual identity.
+
+Preserve customer branding compatibility.
+
+---
+
+# 8. CREATE / REFINE SEMANTIC DESIGN TOKENS
+
+Where useful, formalize reusable semantic tokens for concepts such as:
+
+- app canvas
+- glass surface
+- glass elevated
+- paper
+- soft surface
+- subtle line
+- strong line
+- ink
+- muted text
+- brand primary
+- brand accent
+- success
+- warning
+- danger
+- information
+
+Do not hardcode dozens of page-specific colors.
+
+Institution branding must still override the intended brand dimensions safely.
+
+---
+
+# 9. GLASS IMPLEMENTATION
+
+Use the approved premium glass visual language.
+
+Implement glass intelligently.
+
+Recommended combination:
+
+- translucent light surfaces
+- subtle `backdrop-filter`
+- low-opacity borders
+- very soft shadows
+- subtle inner highlights
+- cool blue/jade surface tints
+- restrained gradients
+
+Do not apply expensive heavy blur to every element.
+
+A page containing 30 cards should not create 30 extremely expensive large blur layers.
+
+Use a combination of:
+
+- opacity
+- background gradients
+- borders
+- limited backdrop blur
+
+to achieve the look efficiently.
+
+---
+
+# 10. DEFAULT CAMPUS BRANDING
+
+The approved references show the default:
+
+**Campus Education Platform**
+
+identity.
+
+However:
+
+the application supports institution branding.
+
+Therefore:
+
+Campus should behave as the DEFAULT product identity.
+
+If an institution provides a custom logo/name/colors:
+
+the existing institution branding behavior should remain functional.
+
+Do not hardcode the Campus identity in a way that replaces tenant customization.
+
+---
+
+# 11. LOGO IMPLEMENTATION RULE
+
+The reference image contains the approved conceptual Campus logo.
+
+If the repository does NOT currently contain a dedicated production-quality version of that logo:
+
+DO NOT crop a low-resolution logo from the screenshot.
+
+DO NOT embed the entire screenshot as branding.
+
+Instead:
+
+- preserve the proper logo asset slot
+- use existing institution/default logo infrastructure
+- create a refined text/product lockup if needed
+- keep the design ready for a dedicated final Campus logo asset
+
+The application architecture is more important than tracing a generated raster logo.
+
+---
+
+# 12. APP SHELL — DESKTOP
+
+Use IMAGE 1 as the main desktop shell reference.
+
+Redesign `AppShell` to feel premium and spacious without becoming inefficient.
+
+Desktop target:
+
+- elegant glass sidebar
+- strong but restrained branding
+- permission-derived navigation
+- refined active route
+- premium top bar
+- institution context
+- user/account controls
+- notifications access where current architecture supports it
+- language access where appropriate
+- clean content canvas
+
+Keep the shell functional for data-heavy administration pages.
+
+Do NOT let decorative effects consume excessive screen width.
+
+---
+
+# 13. SIDEBAR
+
+The sidebar should visually follow IMAGE 1.
+
+Desired character:
+
+- premium frosted material
+- rounded outer container where appropriate
+- calm separation from main content
+- logo/institution identity near top
+- grouped navigation
+- clear active item
+- consistent iconography
+- readable labels
+- comfortable density
+
+However:
+
+DO NOT copy the exact screenshot menu labels blindly.
+
+The REAL navigation must continue coming from:
+
+`navigation-model.ts`
+
+and existing authorization/feature capability logic.
+
+No hardcoded admin sidebar.
+
+No hardcoded student sidebar.
+
+No navigation permission regression.
+
+---
+
+# 14. NAVIGATION ICONS
+
+The current navigation is heavily text-oriented.
+
+Improve navigation with a consistent icon system using the icon library already present in the repository if available.
+
+Do not introduce a second large icon package unnecessarily.
+
+Navigation icons should:
+
+- have consistent stroke
+- remain subtle
+- support RTL
+- not replace readable labels
+- have accessible naming through their surrounding links
+
+---
+
+# 15. ACTIVE NAVIGATION
+
+Use the approved emerald identity.
+
+Active state can use:
+
+- brand-tinted glass
+- emerald surface
+- subtle border
+- clear text contrast
+- small icon emphasis
+
+Avoid giant glow effects.
+
+---
+
+# 16. TOP BAR
+
+Create/refine a sophisticated top region.
+
+Potential existing elements should be preserved and visually integrated:
+
+- InstitutionSelector
+- user/profile/account context
+- language control
+- notifications
+- support/contact if currently surfaced
+
+IMAGE 1 includes a search field.
+
+IMPORTANT:
+
+Do NOT create a fake global search field that does nothing.
+
+If there is no real global search feature:
+
+either:
+
+- omit it,
+- or reserve the visual space with useful existing controls.
+
+Never add dead controls to match a concept image.
+
+---
+
+# 17. USER PROFILE AREA
+
+Style the current authenticated user area as a premium compact profile cluster.
+
+Use actual available data:
+
+- display name
+- email if appropriate
+- current membership/persona if already available
+- optional avatar fallback
+
+Do not invent profile photos.
+
+Use initials/fallbacks where needed.
+
+---
+
+# 18. INSTITUTION IDENTITY
+
+Integrate existing:
+
+- institution name
+- institution logo
+- institution branding
+
+into the shell elegantly.
+
+If no logo exists:
+
+use a graceful Campus/default fallback.
+
+No broken image placeholder.
+
+---
+
+# 19. MOBILE APP SHELL
+
+Use IMAGE 2 as the visual direction.
+
+Preserve current responsive/native architecture.
+
+The repository already has:
+
+- mobile top UI
+- permission-derived mobile navigation
+- mobile drawer
+- safe-area logic
+- native navigation coordination
+
+Do NOT replace these with a static mock.
+
+Redesign them.
+
+---
+
+# 20. MOBILE BOTTOM NAVIGATION
+
+The mobile bottom navigation is one of the signature components of this identity.
+
+Target:
+
+- floating/frosted surface
+- safe-area aware
+- 4 primary authorized destinations
+- More action
+- icon + short localized label
+- clear active state
+- large enough touch targets
+- excellent iOS-like polish
+
+Continue deriving destinations from the real navigation model.
+
+Do not hardcode routes that a user cannot access.
+
+---
+
+# 21. MOBILE MORE MENU
+
+Preserve the full secondary navigation through the existing drawer/menu behavior.
+
+Restyle it to match:
+
+- premium glass
+- grouped navigation
+- institution/account context
+- language
+- sign out
+- secondary routes
+
+Do not hide legitimate routes simply because they are not shown in IMAGE 2.
+
+---
+
+# 22. LOGIN SCREEN
+
+Use IMAGE 3 as the visual reference.
+
+Redesign the existing `/login` surface.
+
+Target:
+
+- premium academic environment
+- elegant composition
+- Campus/institution branding
+- refined glass login panel
+- Arabic/English language control
+- excellent inputs
+- strong primary CTA
+- password recovery link
+- responsive behavior
+- beautiful mobile version
+
+---
+
+# 23. LOGIN FUNCTIONALITY — DO NOT INVENT SOCIAL AUTH
+
+The reference image may visually contain provider/social-login concepts.
+
+CURRENT FUNCTIONALITY is authoritative.
+
+Do NOT add:
+
+- Google login
+- Apple login
+- Microsoft login
+- SSO provider
+- Remember Me behavior
+
+unless these already exist in the current real authentication architecture.
+
+Do not create decorative buttons that do nothing.
+
+Hosted login must preserve the current:
+
+- email
+- password
+- submit
+- password recovery
+- error behavior
+- loading behavior
+
+---
+
+# 24. LOCAL AUTH MODE
+
+The application also contains Local Development Authentication with persona options.
+
+Preserve it.
+
+Redesign the persona chooser so it uses the same premium login visual system.
+
+Do not remove local development authentication.
+
+Do not expose local personas in hosted production mode.
+
+---
+
+# 25. LOGIN SECURITY / ACCESSIBILITY
+
+Preserve:
+
+- accessible labels
+- keyboard submit
+- password autocomplete behavior
+- email autocomplete
+- disabled loading state
+- generic authentication errors
+- rate-limit message
+- network/server message
+- no password logging
+- no token logging
+
+Visual improvements must not damage auth security.
+
+---
+
+# 26. DASHBOARD ARCHITECTURE
+
+Use IMAGES 4, 5, and 6 as THREE visual persona references.
+
+But retain:
+
+ONE route:
+
+`/`
+
+ONE dashboard architecture:
+
+`DashboardPage`
+
+The dashboard should adapt according to REAL permissions and available user context.
+
+Do not fork into three unrelated page implementations unless small internal presentation components make sense.
+
+---
+
+# 27. STUDENT DASHBOARD
+
+IMAGE 4 communicates the student information priority.
+
+Target student experience should emphasize source-backed items such as:
+
+- welcome/context
+- assignments
+- today’s schedule
+- notifications
+- quick navigation
+- assessments if existing data can be reused
+- grades if existing data can be reused
+
+The existing dashboard already has:
+
+- WelcomeCard
+- MyAssignmentsCard
+- TodaySessionsCard
+- UnreadNotificationsCard
+- QuickLinksCard
+
+These are the baseline.
+
+Improve them significantly.
+
+---
+
+# 28. STUDENT DASHBOARD — OPTIONAL SOURCE-BACKED ENRICHMENT
+
+The image contains richer elements such as:
+
+- upcoming assessments
+- recent grades
+- summary indicators
+
+You MAY enrich the dashboard beyond the current five cards ONLY when:
+
+1. the required backend/API already exists,
+2. an existing bounded hook can be reused or a simple frontend hook can safely consume the existing endpoint,
+3. permission rules are clear,
+4. no backend/domain changes are required,
+5. no duplicate calculation is created.
+
+Examples:
+
+Existing assessment endpoints may support an Upcoming Assessments card.
+
+Existing student grades endpoints may support a Recent Grades card.
+
+If those conditions are satisfied:
+
+you are encouraged to add those high-value dashboard cards.
+
+If not:
+
+do not fake them.
+
+---
+
+# 29. NO FAKE STUDENT METRICS
+
+IMAGE 4 shows example values.
+
+Do NOT hardcode:
+
+- success rate
+- course count
+- grade values
+- assignment counts
+- exam counts
+
+Use real data.
+
+If there is no canonical aggregate:
+
+use a meaningful existing card instead.
+
+---
+
+# 30. TEACHER DASHBOARD
+
+Use IMAGE 5 for information-priority inspiration.
+
+Teacher dashboard should focus on actual teacher workflows such as:
+
+- today’s sessions
+- assignments requiring attention where source-backed
+- assessment management where source-backed
+- attendance actions
+- notifications
+- relevant quick links
+- managed academic work
+
+You may use existing permission-gated APIs.
+
+Do NOT build fake:
+
+- “class performance” percentages
+- analytics graphs
+- review counts
+
+unless canonical data already exists.
+
+---
+
+# 31. TEACHER DASHBOARD — ACTIONABILITY
+
+The teacher dashboard should feel more operational than the student dashboard.
+
+Prioritize:
+
+“What do I need to do today?”
+
+over decorative metrics.
+
+Use the real capabilities:
+
+- timetable
+- attendance
+- assignments
+- assessments
+- grades
+- reports
+- content
+
+according to current permissions.
+
+---
+
+# 32. INSTITUTION ADMIN DASHBOARD
+
+Use IMAGE 6 as visual direction.
+
+The Admin dashboard should prioritize institution operations.
+
+Examples of useful source-backed areas:
+
+- today’s sessions
+- quick academic navigation
+- institution settings
+- users/invitations
+- reports
+- announcements
+- audit
+- support
+- academic structure
+
+The image contains example institution totals and charts.
+
+Do NOT fabricate them.
+
+Only display totals/charts if an existing canonical endpoint actually supplies them.
+
+---
+
+# 33. DO NOT CREATE A DASHBOARD ANALYTICS BACKEND IN THIS BATCH
+
+This is critical.
+
+Do NOT add:
+
+- new Dashboard API
+- analytics database
+- aggregate tables
+- new report service
+
+merely to reproduce Images 4–6.
+
+The Dashboard historically intentionally reused domain APIs.
+
+Maintain that principle.
+
+---
+
+# 34. DASHBOARD CAPABILITY MODEL
+
+Continue using positive capability checks.
+
+Examples:
+
+- `timetable.read`
+- `attendance.read`
+- `assignments.read`
+- `assignments.submit`
+- `assignments.manage`
+- `assessments.read`
+- `assessments.take`
+- `assessments.manage`
+- `grades.read_own`
+- `grades.read_authorized`
+- `content.read`
+- `reports.read`
+- `notifications.read`
+- `users.manage`
+- `academics.read`
+
+Avoid brittle logic like:
+
+`if (role === "teacher")`
+
+when capabilities can express the requirement.
+
+Existing limited role-specific behavior may remain where the product genuinely requires persona distinction.
+
+---
+
+# 35. DASHBOARD COMPONENT SYSTEM
+
+Create/refine reusable dashboard primitives as real repetition emerges.
+
+Potential examples:
+
+- DashboardHero
+- MetricCard
+- ActionCard
+- ScheduleCard
+- DashboardSection
+- CompactList
+- NotificationSummary
+- QuickActionGrid
+- DashboardEmptyState
+- DashboardSkeleton
+
+Names are suggestions.
+
+Use repository conventions.
+
+Do not create useless abstraction layers.
+
+---
+
+# 36. DASHBOARD PARTIAL FAILURE
+
+Preserve the current good architecture:
+
+one dashboard card failing must NOT necessarily break the entire dashboard.
+
+Keep independent:
+
+- loading
+- error
+- empty
+
+states where appropriate.
+
+Improve them visually.
+
+---
+
+# 37. NOTIFICATIONS SCREEN
+
+Use IMAGE 7 as visual direction.
+
+The current `NotificationListPage` is functionally correct but visually minimal.
+
+This screen should receive a significant UI upgrade.
+
+Preserve current:
+
+- All tab
+- Unread tab
+- unread count
+- notification list
+- target links
+- mark read
+- mark all read
+- institution-aware timestamp formatting
+
+---
+
+# 38. NOTIFICATION PAGE LAYOUT
+
+A high-quality desktop composition may include:
+
+- premium compact page header
+- unread summary
+- All / Unread segmented control
+- Mark All Read
+- notification list
+- strong unread distinction
+- timestamps
+- category/type visual hints if real notification type information exists
+
+On mobile:
+
+- full-width list
+- touch-friendly rows
+- sticky/compact segmented control if useful
+- appropriate sheet/details behavior only if actually needed
+
+---
+
+# 39. NOTIFICATION CATEGORY FILTERS
+
+IMAGE 7 visually suggests multiple category filters.
+
+Do NOT invent filters if the real Notification API only supports:
+
+- all
+- unread
+
+Keep the actual functionality.
+
+If real notification types are present but not filterable through the API:
+
+you may visually display their type/category.
+
+Do not create client-side misleading filtering over incomplete paginated data.
+
+---
+
+# 40. NOTIFICATION READ STATE
+
+Unread state should be visually obvious but refined.
+
+Potential cues:
+
+- subtle tinted row
+- small unread indicator
+- stronger title weight
+
+Read items should remain clearly readable.
+
+Do not use excessively bright backgrounds.
+
+---
+
+# 41. NOTIFICATION ACCESSIBILITY
+
+Notification row must remain semantic and keyboard usable.
+
+Preserve:
+
+- links
+- buttons
+- timestamps
+- focus state
+- screen-reader clarity
+
+Do not create nested invalid interactive elements.
+
+---
+
+# 42. ACADEMIC OVERVIEW
+
+Use IMAGE 8 as visual inspiration.
+
+Current route:
+
+`/academic`
+
+Current architecture intentionally acts as a navigation hub.
+
+It currently links to:
+
+- Academic Years
+- Programs
+- Cohorts
+- Subjects
+- Subject Offerings
+
+Preserve those responsibilities.
+
+---
+
+# 43. ACADEMIC OVERVIEW — VERY IMPORTANT DATA RULE
+
+The current `AcademicOverviewPage` is explicitly documented as:
+
+**ZERO API queries by design**
+
+because it currently has no canonical aggregate metrics.
+
+IMAGE 8 contains example counts such as:
+
+- programs
+- stages
+- cohorts
+- offerings
+- student counts
+
+DO NOT hardcode them.
+
+DO NOT create new backend aggregate APIs in Batch 1.
+
+DO NOT silently fire five expensive list requests merely to reproduce decorative numbers.
+
+Unless the repository already contains a canonical cheap aggregate endpoint that this page can legitimately use:
+
+keep the page zero-query.
+
+---
+
+# 44. ACADEMIC OVERVIEW VISUAL SOLUTION
+
+Instead of fake metrics, interpret IMAGE 8 creatively.
+
+Build a premium navigation-centric academic hub using:
+
+- academic hero/header
+- current academic areas
+- beautiful module cards
+- concise descriptions
+- contextual icons
+- elegant layout
+- optional visual timeline/decorative structure ONLY if it does not imply fake data
+- quick paths
+
+It should look as premium as IMAGE 8 without lying about data.
+
+---
+
+# 45. ACADEMIC OVERVIEW CARDS
+
+The five current major areas should become strong academic module cards:
+
+1. Academic Years
+2. Programs
+3. Cohorts
+4. Subjects
+5. Subject Offerings
+
+Use the existing localized labels/descriptions.
+
+Cards should:
+
+- feel premium
+- be keyboard accessible
+- have icons
+- have subtle interaction
+- work RTL/LTR
+- work mobile
+- not rely on fake counts
+
+---
+
+# 46. ACADEMIC PAGE HEADER
+
+Improve `AcademicPageHeader` so it can become a reusable Batch-1 foundation for later academic screens.
+
+Preserve:
+
+- breadcrumbs
+- title
+- description
+- children/actions
+
+Improve:
+
+- visual hierarchy
+- RTL breadcrumb separator
+- responsive composition
+- glass/header treatment
+- optional icon/action placement if useful
+
+Do not over-specialize it to the Overview page.
+
+Later academic screens will reuse it.
+
+---
+
+# 47. GLOBAL REUSABLE COMPONENTS
+
+During this batch, identify components that deserve shared reuse.
+
+Potential areas:
+
+- GlassPanel
+- PageHero
+- PageHeader
+- MetricCard
+- SegmentedControl
+- PremiumButton
+- SurfaceCard
+- StatusBadge
+- Skeleton
+- EmptyState
+
+Do NOT create all of these automatically.
+
+Only create abstractions justified by actual Batch-1 usage and future obvious reuse.
+
+---
+
+# 48. EXISTING CSS
+
+The project already contains a substantial `global.css`.
+
+Do NOT append hundreds of random overrides without structure.
+
+Refactor carefully where necessary.
+
+Preserve working classes that later screens still use.
+
+Prefer:
+
+- semantic variables
+- coherent component classes
+- Tailwind utilities
+- clearly scoped global primitives
+
+Avoid giant specificity battles.
+
+---
+
+# 49. DO NOT BREAK OLD SCREENS
+
+Batch 1 establishes global styles, but most of the other ~100 screens have not yet been redesigned.
+
+Any global token/style change must preserve usability of those old screens until their batch arrives.
+
+This is critical.
+
+Do NOT create a global change that makes untouched pages unreadable or broken.
+
+The redesign will be incremental.
+
+---
+
+# 50. TRANSITION STRATEGY
+
+The application will temporarily contain:
+
+- redesigned Batch-1 screens
+- older screens awaiting later batches
+
+The design foundation should make older screens look slightly more coherent without requiring them to be fully redesigned yet.
+
+Avoid global changes that partially destroy existing page layouts.
+
+---
+
+# 51. RESPONSIVE REQUIREMENTS
+
+Batch 1 must be intentionally tested at representative widths.
+
+At minimum reason about/test:
+
+- 360px
+- 390px
+- 430px
+- 768px
+- 1024px
+- 1280px+
+- wide desktop
+
+Ensure:
+
+- no page-level horizontal overflow
+- mobile tabs remain reachable
+- top bar does not collide
+- cards stack correctly
+- Arabic text wraps correctly
+- buttons remain usable
+- dialogs/navigation remain accessible
+
+---
+
+# 52. DESKTOP DENSITY
+
+The concept images are visually luxurious.
+
+Production implementation must still preserve information efficiency.
+
+Do not make every card excessively tall.
+
+Admins and teachers need real productivity.
+
+Balance:
+
+premium spacing
++
+useful density.
+
+---
+
+# 53. MOBILE QUALITY
+
+Do not treat mobile as a compressed desktop screenshot.
+
+Use IMAGE 2 as inspiration.
+
+Mobile should feel almost native.
+
+Pay attention to:
+
+- safe areas
+- bottom-nav height
+- sticky/floating surfaces
+- card width
+- thumb reach
+- typography
+- form keyboard
+- touch targets
+
+---
+
+# 54. NATIVE / CAPACITOR SAFETY
+
+The same Web UI runs inside Capacitor.
+
+Do not introduce browser-only assumptions that break native.
+
+Preserve:
+
+- safe area
+- NativeNavigationCoordinator behavior
+- native back behavior
+- external links
+- responsive shell
+- bottom-navigation reservation
+
+Run relevant native-shell/static tests after AppShell changes.
+
+---
+
+# 55. RTL
+
+Arabic screenshots are the primary references for Batch 1.
+
+Arabic must be excellent.
+
+Explicitly test:
+
+- sidebar alignment
+- mobile navigation
+- hero text
+- profile cluster
+- notification rows
+- buttons
+- segmented controls
+- academic cards
+- breadcrumbs
+
+Then verify English LTR.
+
+---
+
+# 56. LOCALIZATION
+
+Do not copy the generated screenshot Arabic text directly into components.
+
+Use current translations.
+
+Add new translation keys only where genuine new UI labels are required.
+
+Every new user-facing string must exist in BOTH:
+
+- Arabic
+- English
+
+No hardcoded visible production strings.
+
+---
+
+# 57. ICON DIRECTION
+
+Directional icons must respect RTL where semantically necessary.
+
+Examples:
+
+- back
+- next
+- breadcrumbs
+- row disclosure
+
+Static semantic icons such as:
+
+- calendar
+- user
+- book
+
+do not need mirroring.
+
+---
+
+# 58. ACCESSIBILITY PASS
+
+Batch 1 must preserve/improve:
+
+- heading hierarchy
+- landmarks
+- nav labels
+- accessible forms
+- focus visibility
+- dialog/drawer focus
+- keyboard navigation
+- status/alert semantics
+- reduced motion
+- contrast
+- mobile touch size
+
+Do not hide focus rings for aesthetics.
+
+Style them beautifully.
+
+---
+
+# 59. MOTION
+
+Use restrained premium motion.
+
+Examples:
+
+- sidebar active transition
+- card hover
+- mobile drawer
+- sheet
+- segmented control
+- buttons
+
+Respect:
+
+`prefers-reduced-motion`.
+
+No large unnecessary parallax.
+
+---
+
+# 60. IMAGERY
+
+The references show beautiful academic architecture.
+
+Do NOT require that every tenant supplies such imagery.
+
+For production:
+
+- use institution hero imagery only if a supported real source exists,
+- otherwise use a high-quality abstract default academic/brand composition.
+
+Do not add a new image-upload backend in Batch 1.
+
+If no hero-image setting exists:
+
+prefer CSS/brand graphics over introducing an unsupported field.
+
+---
+
+# 61. NO REMOTE IMAGE DEPENDENCY
+
+Do not make core UI depend on arbitrary external image URLs.
+
+Avoid adding stock-image hotlinks.
+
+Production default visuals should ideally be local/static/CSS-generated or use existing asset architecture.
+
+---
+
+# 62. LOADING STATES
+
+Upgrade Batch-1 loading experiences.
+
+Particularly:
+
+- Dashboard cards
+- Notifications
+- auth actions
+- shell authorization/bootstrap states where relevant
+
+Use tasteful skeletons where appropriate.
+
+Do not create layout jumps.
+
+---
+
+# 63. EMPTY STATES
+
+Improve:
+
+- no assignments
+- no sessions
+- zero notifications
+- empty notification list
+- no available navigation edge cases
+
+Empty states should be useful and visually consistent.
+
+---
+
+# 64. ERROR STATES
+
+Improve error presentation while preserving real error handling.
+
+Do not turn:
+
+network error
+
+into:
+
+“no data”.
+
+These must remain different.
+
+Add retry actions only where existing query behavior safely supports them.
+
+---
+
+# 65. PERFORMANCE
+
+After implementation inspect:
+
+- CSS size
+- production JS chunks
+- render behavior
+- backdrop blur usage
+
+Do not add unnecessary packages.
+
+Do not add a giant UI framework.
+
+Do not add a second component library.
+
+---
+
+# 66. DEPENDENCIES
+
+Target:
+
+**NEW RUNTIME DEPENDENCIES: 0**
+
+Use existing project tools.
+
+If you believe one is absolutely necessary:
+
+do NOT install it silently.
+
+First determine whether the existing stack can accomplish the requirement.
+
+Prefer no dependency change.
+
+---
+
+# 67. TESTING — EXISTING TESTS MUST BE PRESERVED
+
+Update tests where markup changes legitimately require it.
+
+Do not weaken assertions simply to make redesign pass.
+
+Preserve tests for:
+
+- permission gating
+- routing
+- auth
+- Dashboard data
+- notification behavior
+- localization
+- mobile navigation
+- native shell
+- institution branding
+
+---
+
+# 68. ADD VISUAL/STRUCTURAL TEST COVERAGE WHERE VALUABLE
+
+Add targeted tests for important newly introduced UI logic such as:
+
+- capability-derived Dashboard variant
+- navigation rendering
+- mobile bottom nav
+- Dashboard source-backed cards
+- notification segmented control
+- Academic Overview accessibility
+
+Do not snapshot thousands of DOM lines.
+
+Test meaningful behavior.
+
+---
+
+# 69. BATCH 1 VALIDATION
+
+At the end run the ACTUAL relevant repository commands.
+
+At minimum use the canonical equivalents for:
+
+- Web typecheck
+- Web lint
+- Web tests relevant to changed areas
+- Web production build
+
+Also run broader Web tests if practical.
+
+Run shared/API tests only if this Batch changed contracts outside Web.
+
+Expected:
+
+API/domain behavior unchanged.
+
+---
+
+# 70. RECOMMENDED IMPLEMENTATION ORDER
+
+Follow approximately this order:
+
+### STEP A
+Inspect references and real code.
+
+### STEP B
+Refine design tokens/global visual foundation.
+
+### STEP C
+Create/reuse justified shared UI primitives.
+
+### STEP D
+Redesign Desktop AppShell.
+
+### STEP E
+Redesign Mobile AppShell + bottom navigation + drawer.
+
+### STEP F
+Redesign Login + local persona mode.
+
+### STEP G
+Redesign Dashboard foundation.
+
+### STEP H
+Implement source-backed Student dashboard presentation.
+
+### STEP I
+Implement source-backed Teacher presentation.
+
+### STEP J
+Implement source-backed Institution Admin presentation.
+
+### STEP K
+Redesign Notifications.
+
+### STEP L
+Redesign Academic Overview + AcademicPageHeader.
+
+### STEP M
+RTL/LTR + responsive + accessibility pass.
+
+### STEP N
+Regression/testing/build.
+
+---
+
+# 71. CREATIVITY AUTHORIZATION
+
+You are NOT required to reproduce the screenshots pixel-for-pixel.
+
+You are explicitly encouraged to improve them.
+
+Use senior product judgment.
+
+If a layout would work better with:
+
+- fewer cards
+- different card sizing
+- better visual rhythm
+- improved data density
+- different breakpoint composition
+- stronger typography
+- better action placement
+
+make the improvement.
+
+But the result must remain visibly part of the approved Campus visual identity.
+
+---
+
+# 72. REPOSITORY TRUTH > IMAGE FICTION
+
+Whenever the screenshot conflicts with actual functionality:
+
+REAL APPLICATION FUNCTIONALITY WINS.
+
+Examples:
+
+Image has social login.
+Repository does not.
+→ Do not add social login.
+
+Image has fake analytics.
+Repository has no canonical aggregate.
+→ Do not fake analytics.
+
+Image has a navigation item the user cannot access.
+→ Do not display it.
+
+Image omits a necessary production action.
+→ Keep the action and style it properly.
+
+---
+
+# 73. REFERENCE IMAGE TEXT IS NOT AUTHORITATIVE
+
+Generated screenshots may contain:
+
+- example institution names
+- example people
+- fake student totals
+- fake dates
+- illustrative grades
+- Arabic wording that differs from existing translations
+
+Do not copy those as hardcoded production values.
+
+Use real application data and translation resources.
+
+---
+
+# 74. BATCH 1 ACCEPTANCE CRITERIA — APP SHELL
+
+Batch 1 AppShell is accepted only if:
+
+- Desktop shell feels premium.
+- Mobile shell feels premium.
+- navigation remains capability-driven.
+- institution branding remains functional.
+- institution switching remains functional.
+- logout remains functional.
+- mobile drawer remains functional.
+- mobile bottom navigation remains functional.
+- no protected nav leaks.
+- RTL works.
+- LTR works.
+- native safe area remains correct.
+- no untouched route becomes unusable.
+
+---
+
+# 75. BATCH 1 ACCEPTANCE CRITERIA — LOGIN
+
+Accepted only if:
+
+- hosted email/password still works.
+- Local Auth persona mode still works.
+- forgot-password path remains.
+- loading/error states remain.
+- Arabic/English work.
+- responsive works.
+- no fake OAuth buttons.
+- no fake Remember Me.
+- no auth regression.
+
+---
+
+# 76. BATCH 1 ACCEPTANCE CRITERIA — DASHBOARD
+
+Accepted only if:
+
+- `/` remains canonical.
+- no duplicate persona dashboard routes.
+- data is real.
+- cards are permission/capability aware.
+- no fake metrics.
+- partial failure remains safe.
+- student experience is appropriate.
+- teacher experience is appropriate.
+- admin experience is appropriate.
+- dashboard looks substantially more premium than current implementation.
+
+---
+
+# 77. BATCH 1 ACCEPTANCE CRITERIA — NOTIFICATIONS
+
+Accepted only if:
+
+- real notification data is used.
+- All/Unread still work.
+- mark read works.
+- mark all read works.
+- target navigation works.
+- unread visual state is clear.
+- timestamps remain institution-aware.
+- responsive/RTL work.
+
+---
+
+# 78. BATCH 1 ACCEPTANCE CRITERIA — ACADEMIC OVERVIEW
+
+Accepted only if:
+
+- existing five academic areas remain reachable.
+- no fake aggregate data is introduced.
+- current zero-query architecture remains unless canonical aggregate data already exists.
+- page becomes significantly more premium.
+- AcademicPageHeader becomes more reusable.
+- Arabic/English work.
+- mobile works.
+
+---
+
+# 79. EXPECTED HIGH-VALUE RESULT
+
+At the end of this Batch, opening the application should immediately feel like the beginning of a redesigned premium commercial product.
+
+A user should notice improvement before opening any deep module.
+
+The foundational experience should establish:
+
+- brand
+- shell
+- navigation
+- dashboard
+- notification language
+- academic visual language
+
+for all remaining batches.
+
+---
+
+# 80. DO NOT REDESIGN OTHER MODULES YET
+
+Do not deeply redesign:
+
+- Timetable
+- Calendar
+- Attendance
+- Assignments
+- Assessments
+- Grades
+- Content
+- Reports
+- Support
+- Platform Admin
+- detailed Academic CRUD screens
+
+unless a tiny shared style adjustment is necessary for global compatibility.
+
+Those belong to later batches.
+
+Do not scope-creep.
+
+---
+
+# 81. DO NOT MODIFY BUSINESS LOGIC UNNECESSARILY
+
+This is frontend redesign work.
+
+Do not change business/domain behavior just because you noticed an unrelated optimization.
+
+If you discover unrelated issues:
+
+report them at the end.
+
+Do not fix them unless they directly block Batch 1.
+
+---
+
+# 82. GIT POLICY
+
+DO NOT run:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- destructive checkout
+- destructive restore
+
+The user will control source-control actions separately.
+
+Read-only Git inspection is allowed.
+
+---
+
+# 83. PRESERVE USER WORK
+
+Do not discard unrelated existing modifications.
+
+Before editing:
+
+inspect current worktree.
+
+After editing:
+
+report the actual changed files.
+
+---
+
+# 84. FINAL RESPONSE FORMAT
+
+At the end return a concise but precise implementation report.
+
+Use:
+
+FRONTEND REDESIGN — BATCH 1/14: COMPLETE
+
+or:
+
+FRONTEND REDESIGN — BATCH 1/14: NOT COMPLETE
+
+
+Then:
+
+REFERENCE IMAGES:
+8 received / <actual>
+
+
+IMPLEMENTED:
+
+Desktop App Shell:
+<PASS / exact>
+
+Mobile App Shell:
+<PASS / exact>
+
+Login:
+<PASS / exact>
+
+Student Dashboard:
+<PASS / exact>
+
+Teacher Dashboard:
+<PASS / exact>
+
+Institution Admin Dashboard:
+<PASS / exact>
+
+Notifications:
+<PASS / exact>
+
+Academic Overview:
+<PASS / exact>
+
+
+REAL ROUTES UPDATED:
+
+`/login`
+<status>
+
+`/`
+<status>
+
+`/academic/notifications`
+<status>
+
+`/academic`
+<status>
+
+
+APP SHELL:
+<actual summary>
+
+
+DESIGN SYSTEM FOUNDATION:
+<tokens/components created or refined>
+
+
+NEW SHARED UI COMPONENTS:
+<actual / NONE>
+
+
+EXISTING COMPONENTS REUSED:
+<actual>
+
+
+DASHBOARD:
+
+Single Dashboard Route Preserved:
+<YES / NO>
+
+Capability-Based:
+<YES / NO>
+
+New Source-Backed Cards:
+<actual / NONE>
+
+Fake Metrics Added:
+0
+
+
+AUTH:
+
+Hosted Email/Password Preserved:
+<YES / NO>
+
+Local Persona Auth Preserved:
+<YES / NO>
+
+Fake Social Auth Added:
+NO
+
+
+ACADEMIC OVERVIEW:
+
+Canonical Zero-Query Design:
+<PRESERVED / justified exact change>
+
+Fake Aggregate Metrics:
+0
+
+
+NOTIFICATIONS:
+
+All:
+<PASS / FAIL>
+
+Unread:
+<PASS / FAIL>
+
+Mark Read:
+<PASS / FAIL>
+
+Mark All Read:
+<PASS / FAIL>
+
+
+BRANDING:
+
+Institution Logo Override:
+<PASS / FAIL>
+
+Institution Primary Override:
+<PASS / FAIL>
+
+Institution Accent Override:
+<PASS / FAIL>
+
+Campus Default Fallback:
+<PASS / exact limitation>
+
+
+RESPONSIVE:
+
+360:
+<PASS / exact>
+
+390:
+<PASS / exact>
+
+430:
+<PASS / exact>
+
+768:
+<PASS / exact>
+
+1024:
+<PASS / exact>
+
+1280+:
+<PASS / exact>
+
+
+RTL ARABIC:
+<PASS / exact>
+
+LTR ENGLISH:
+<PASS / exact>
+
+
+ACCESSIBILITY:
+<PASS / exact>
+
+
+NATIVE/CAPACITOR SHELL SAFETY:
+<PASS / exact>
+
+
+WEB TYPECHECK:
+<actual>
+
+WEB LINT:
+<actual>
+
+TARGETED TESTS:
+<actual commands + counts>
+
+FULL WEB TESTS:
+<actual / not run + reason>
+
+WEB BUILD:
+<actual>
+
+
+NEW RUNTIME DEPENDENCIES:
+<0 / exact justified>
+
+
+DATABASE CHANGES:
+0
+
+MIGRATIONS:
+0
+
+BACKEND DOMAIN CHANGES:
+<0 / exact justified>
+
+
+CHANGED FILES:
+<actual concise list>
+
+
+FUNCTIONAL REGRESSIONS:
+<0 / exact>
+
+
+VISUAL DIFFERENCES FROM REFERENCES:
+<brief list + reasons>
+
+
+IMPROVEMENTS MADE BEYOND REFERENCES:
+<brief evidence-based list>
+
+
+MISSING BACKEND/DATA DISCOVERED:
+<NONE / exact>
+
+
+UNRELATED ISSUES DISCOVERED:
+<NONE / exact — not modified>
+
+
+BLOCKERS:
+<NONE / exact>
+
+
+GIT MUTATION:
+NONE
+
+COMMIT:
+NONE
+
+PUSH:
+NONE
+
+TAG:
+NONE
+
+
+If everything required passes:
+
+READY FOR FRONTEND BATCH 2
+
+Otherwise:
+
+NOT READY FOR FRONTEND BATCH 2
+
+
+Then stop.
+
+Do not begin Batch 2 automatically.

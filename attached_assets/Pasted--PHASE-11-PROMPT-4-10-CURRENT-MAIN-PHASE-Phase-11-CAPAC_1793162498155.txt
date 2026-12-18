@@ -1,0 +1,5407 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 11 — PROMPT 4/~10
+
+CURRENT MAIN PHASE:
+Phase 11 — CAPACITOR NATIVE COMPLETION
+
+COMPLETED:
+Prompt 1/~10 — Native Architecture Re-Audit + Capacitor Baseline + Web/Native Boundary + iOS/Android Project Health
+Prompt 2/~10 — Native App Shell + Safe Areas + Status Bar + Splash + Viewport + Keyboard Shell Integration
+Prompt 3/~10 — Native Auth + WebView Session + OAuth Callbacks + Deep Links + Session Restoration
+
+CURRENT:
+Prompt 4/~10 — NATIVE NAVIGATION + SYSTEM/HARDWARE BACK + EXTERNAL LINKS + GENERAL DEEP-LINK ROUTING
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+6 Prompts داخل Phase 11.
+
+المتبقي:
+
+Prompt 5/~10
+NATIVE FILES
++
+UPLOAD
++
+DOWNLOAD
++
+FILE PICKER
++
+CAMERA / PHOTOS WHERE SOURCE-BACKED
++
+SHARE
++
+PERMISSIONS
+
+Prompt 6/~10
+NATIVE NETWORK + APP LIFECYCLE
++
+BACKGROUND / FOREGROUND
++
+RESUME RECONCILIATION
++
+ASSESSMENT / FORM STATE PRESERVATION
+
+Prompt 7/~10
+PUSH NOTIFICATIONS
++
+DEVICE TOKEN LIFECYCLE
++
+NATIVE NOTIFICATION DEEP LINKS
++
+ONLY IF SOURCE-BACKED
+
+Prompt 8/~10
+NATIVE ACCESSIBILITY
++
+PHONE / TABLET
++
+TEXT SCALE
++
+ROTATION
++
+KEYBOARD
++
+ARABIC / ENGLISH
++
+RTL / LTR
+
+Prompt 9/~10
+PHASE-11 ADVERSARIAL NATIVE HARDENING
+
+Prompt 10/~10
+FINAL PHASE-11 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after successful completion of Phase 11 Prompt 3.
+
+Reuse the actual secure auth/deep-link foundations established in Prompt 3.
+
+Do NOT rebuild routing.
+
+Do NOT create a native navigation stack separate from React Router.
+
+Do NOT create iOS-only or Android-only copies of route screens.
+
+The target remains:
+
+ONE REACT ROUTER
++
+ONE ROUTE TREE
++
+ONE AUTHORIZATION MODEL
++
+NATIVE SYSTEM-NAVIGATION ADAPTERS
+
+
+This Prompt is focused on:
+
+ANDROID SYSTEM / HARDWARE BACK
++
+IOS NATIVE NAVIGATION EXPECTATIONS
++
+APP HISTORY
++
+MODAL / DRAWER / SHEET BACK PRIORITY
++
+ROOT EXIT POLICY
++
+SAFE EXTERNAL URL OPENING
++
+SYSTEM BROWSER
++
+MAILTO / TEL WHERE SOURCE-BACKED
++
+GENERAL RESOURCE DEEP LINKS
++
+UNIVERSAL LINKS / APP LINKS APP-SIDE ROUTING
++
+ROUTE RESTORATION
++
+FOCUS / STATE PRESERVATION
+
+
+It is NOT:
+
+files/download implementation
+camera
+push backend
+full lifecycle reconciliation
+production App Links/AASA hosting
+production release/signing.
+
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+THE MASTER ARCHITECTURE / ORIGINAL SOURCE IS AUTHORITATIVE.
+
+
+Do NOT assume exact:
+
+- React Router version
+- Android back-button API
+- App plugin usage
+- Browser plugin usage
+- route nesting
+- modal architecture
+- drawer architecture
+- bottom-sheet architecture
+- external-link domains
+- mailto/tel use
+- Universal Link domains
+- App Link domains
+- root route
+- authenticated landing route
+- logout route
+- unsaved-change guard
+- app-exit policy
+
+from this prompt.
+
+Inspect actual code first.
+
+
+أهم قاعدة:
+
+ANDROID BACK
+≠
+ALWAYS history.back()
+
+
+وكذلك:
+
+ANDROID BACK
+≠
+ALWAYS EXIT APP
+
+
+نريد priority واضحة:
+
+OPEN DIALOG?
+→ CLOSE DIALOG
+
+OPEN DRAWER?
+→ CLOSE DRAWER
+
+OPEN SHEET/POPOVER?
+→ CLOSE IT
+
+ROUTE HAS HISTORY?
+→ NAVIGATE BACK
+
+AT TRUE APP ROOT?
+→ APPLY SOURCE-BACKED EXIT POLICY
+
+
+وكذلك:
+
+NATIVE SYSTEM BACK
+يجب أن يستخدم نفس semantics للـWeb navigation.
+
+لا نريد:
+
+React Router history
++
+Native route stack
++
+manual screen IDs
+
+ثلاث أنظمة مختلفة.
+
+
+وكذلك:
+
+EXTERNAL LINK
+≠
+OPEN EVERYTHING
+
+
+كل URL يعتبر untrusted input.
+
+نحتاج:
+
+SAFE SCHEMES
++
+TRUSTED ROUTING
++
+SYSTEM BROWSER WHERE APPROPRIATE
+
+
+ولا نريد أن:
+
+javascript:
+data:
+file:
+intent:
+
+تفتح بشكل غير آمن.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 11 — CAPACITOR NATIVE COMPLETION
+
+PROMPT 4 OF APPROXIMATELY 10
+
+NATIVE NAVIGATION
++
+MASTER-ARCHITECTURE NAVIGATION RECONCILIATION
++
+PROMPT-3 DEEP-LINK FOUNDATION REUSE
++
+REACT ROUTER AS CANONICAL NAVIGATION
++
+ANDROID HARDWARE / SYSTEM BACK
++
+BACK PRIORITY
++
+DIALOG BACK
++
+DRAWER BACK
++
+BOTTOM SHEET BACK
++
+POPOVER / MENU BACK
++
+FORM BACK
++
+ASSESSMENT BACK
++
+ROUTE HISTORY
++
+ROOT EXIT POLICY
++
+APP EXIT SAFETY
++
+DOUBLE-BACK EXIT ONLY IF SOURCE-BACKED
++
+IOS NAVIGATION EXPECTATIONS
++
+IOS EDGE-SWIPE / WEB HISTORY COMPATIBILITY
++
+NO FAKE UINavigationController
++
+EXTERNAL LINKS
++
+SYSTEM BROWSER
++
+SAFE URL PARSING
++
+ALLOWLISTED SCHEMES
++
+HTTP / HTTPS
++
+MAILTO
++
+TEL
++
+SMS WHERE SOURCE-BACKED
++
+MAPS WHERE SOURCE-BACKED
++
+CUSTOM APP SCHEME
++
+UNIVERSAL LINKS
++
+ANDROID APP LINKS
++
+RESOURCE DEEP LINKS
++
+NOTIFICATION-LINK ROUTING FOUNDATION
++
+AUTH CALLBACK ROUTE SEPARATION
++
+COLD / WARM DEEP LINK
++
+ROUTE RESTORATION
++
+BROWSER HISTORY
++
+FOCUS RESTORATION
++
+SCROLL RESTORATION
++
+LIST → DETAIL → BACK
++
+TENANT / PERSONA / ACADEMIC YEAR CONTEXT
++
+UNSAVED STATE SAFETY
++
+ASSESSMENT SAFETY
++
+NO AUTHORIZATION BY URL
++
+NO DOMAIN CHANGES
++
+NO CLOUD
++
+NO PRODUCTION DOMAIN ASSOCIATION
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+
+PHASE 11:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+
+CURRENT:
+Prompt 4 — NATIVE NAVIGATION + BACK + EXTERNAL LINKS
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 11 — Capacitor Native Completion
+
+CURRENT PROMPT:
+4 of approximately 10
+
+PHASE 11 COMPLETED BEFORE THIS PROMPT:
+3 / ~10
+
+PHASE 11 REMAINING AFTER SUCCESS:
+~6 / ~10
+
+Do not begin Prompt 5 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Make the existing React Router application behave correctly under native iOS/Android navigation semantics without duplicating routing or weakening authorization.
+
+By the end of this Prompt:
+
+1. React Router must remain canonical.
+2. Android system back must behave intentionally.
+3. open overlays must close before route navigation where appropriate.
+4. route history must be respected.
+5. app root behavior must be source-backed and deterministic.
+6. iOS must not receive fake/native duplicate route stacks.
+7. external links must use safe URL handling.
+8. HTTP/HTTPS external links must open according to actual source/browser policy.
+9. unsupported schemes must be blocked.
+10. resource deep links must use the Prompt-3 secure parser/authorization path.
+11. Universal/App Links app-side routing must integrate with normal routing.
+12. auth callbacks must remain isolated from general deep links.
+13. route restoration must preserve valid state.
+14. list→detail→back context should remain usable.
+15. tenant/persona/Academic Year context must be revalidated.
+16. active Assessment flows must not be abandoned accidentally by native back.
+17. unsaved forms must follow existing application policy.
+18. back actions must remain keyboard/accessibility coherent.
+19. browser/PWA navigation must not regress.
+20. native navigation must not introduce extra authorization paths.
+
+
+================================================================
+ABSOLUTE RULE 1 — REACT ROUTER IS CANONICAL
+================================================================
+
+Do not create:
+
+native screen registry
+native screen stack
+manual route IDs
+UIViewController route mirror
+Android Fragment route mirror.
+
+
+================================================================
+ABSOLUTE RULE 2 — SYSTEM BACK IS AN INPUT
+================================================================
+
+Android back should feed canonical navigation behavior.
+
+It is not itself a route authority.
+
+
+================================================================
+ABSOLUTE RULE 3 — OVERLAY CLOSES BEFORE PAGE BACK
+================================================================
+
+Where actual UX/component semantics support:
+
+Dialog
+Drawer
+Sheet
+Menu
+Popover
+
+should close before navigating away.
+
+
+================================================================
+ABSOLUTE RULE 4 — DO NOT EXIT APP FROM NON-ROOT ROUTE
+================================================================
+
+Unless actual source defines exceptional behavior.
+
+Back from detail page should not terminate app.
+
+
+================================================================
+ABSOLUTE RULE 5 — ROOT EXIT POLICY MUST BE SOURCE-BACKED
+================================================================
+
+Possible policies:
+
+- let system default exit
+- explicit exitApp at root
+- double-back to exit
+
+Do not invent double-back merely because Android apps often use it.
+
+
+================================================================
+ABSOLUTE RULE 6 — IOS DOES NOT NEED ANDROID BACK EMULATION
+================================================================
+
+Do not inject Android-specific back behavior into iOS.
+
+iOS navigation remains Web route navigation plus actual platform gestures/links.
+
+
+================================================================
+ABSOLUTE RULE 7 — EXTERNAL LINKS ARE UNTRUSTED
+================================================================
+
+Parse every external URL strictly.
+
+Do not call native browser/open API with arbitrary unchecked string.
+
+
+================================================================
+ABSOLUTE RULE 8 — DEEP LINK IS NOT AUTHORIZATION
+================================================================
+
+Prompt-3 authorization pipeline remains mandatory.
+
+
+================================================================
+ABSOLUTE RULE 9 — AUTH CALLBACK ROUTES STAY SEPARATE
+================================================================
+
+General resource-link handler must not process OAuth state/code.
+
+OAuth callback handler must not accept arbitrary resource paths as trusted auth state.
+
+
+================================================================
+ABSOLUTE RULE 10 — BACK MUST NOT DESTROY DOMAIN STATE SILENTLY
+================================================================
+
+Especially:
+
+Assessment Attempt
+form drafts/current unsaved values
+Report filters
+Attendance editing state
+
+Follow existing app rules.
+
+
+================================================================
+PART A — PROMPT-3 FOUNDATION REUSE
+================================================================
+
+1. Read Prompt-3 deep-link/auth implementation.
+
+2. Identify canonical deep-link parser.
+
+3. identify callback parser.
+
+4. identify route navigation integration.
+
+5. identify pending deep-link handling.
+
+6. do not replace secure parser with new ad hoc implementation.
+
+
+================================================================
+PART B — MASTER ARCHITECTURE NAVIGATION RE-READ
+================================================================
+
+Re-read source for:
+
+7. native navigation.
+
+8. back behavior.
+
+9. mobile navigation.
+
+10. deep links.
+
+11. external links.
+
+12. browser behavior.
+
+13. Assessment navigation.
+
+14. unsaved forms.
+
+15. notifications.
+
+16. native phone/tablet.
+
+
+================================================================
+PART C — ROUTER INVENTORY
+================================================================
+
+Inspect actual:
+
+17. router creation.
+
+18. route tree.
+
+19. nested layouts.
+
+20. protected routes.
+
+21. 404.
+
+22. auth routes.
+
+23. dynamic resource routes.
+
+24. history API usage.
+
+25. navigate(-1) usage.
+
+26. custom back buttons.
+
+27. breadcrumbs.
+
+28. list/detail behavior.
+
+
+================================================================
+PART D — CURRENT BACK BUTTON INVENTORY
+================================================================
+
+Search:
+
+29. browser back buttons.
+
+30. `navigate(-1)`.
+
+31. explicit parent navigation.
+
+32. history length checks.
+
+33. window.history.back.
+
+34. native back listeners.
+
+35. App.exitApp.
+
+36. document/window popstate.
+
+37. custom Android handling.
+
+
+================================================================
+PART E — CANONICAL BACK STRATEGY
+================================================================
+
+Define/reuse one app-level strategy.
+
+Conceptually:
+
+SYSTEM BACK EVENT
+     │
+     ▼
+TOPMOST DISMISSIBLE UI?
+     │
+     ├── YES → DISMISS
+     │
+     └── NO
+           │
+           ▼
+ACTIVE ROUTE HAS SAFE HISTORY?
+           │
+      ┌────┴────┐
+      ▼         ▼
+     YES       NO
+      │         │
+      ▼         ▼
+ ROUTER BACK   ROOT POLICY
+
+
+Exact implementation must match actual router/overlay architecture.
+
+
+================================================================
+PART F — OVERLAY PRIORITY
+================================================================
+
+Establish actual priority.
+
+Typical candidate ordering:
+
+38. blocking modal/dialog.
+
+39. drawer.
+
+40. bottom sheet.
+
+41. popover/menu.
+
+42. route.
+
+But respect actual component layering.
+
+
+================================================================
+PART G — DIALOG BACK
+================================================================
+
+43. Android system back closes dismissible dialog.
+
+44. does not also navigate route.
+
+45. non-dismissible critical dialog follows actual product policy.
+
+46. destructive pending mutation should not be abandoned incorrectly.
+
+47. focus restoration from Phase 10 remains.
+
+
+================================================================
+PART H — DRAWER BACK
+================================================================
+
+48. mobile drawer open.
+
+49. system back closes drawer.
+
+50. route unchanged.
+
+51. focus returns appropriately.
+
+52. second back may navigate.
+
+
+================================================================
+PART I — BOTTOM SHEET BACK
+================================================================
+
+If actual:
+
+53. close first.
+
+54. no double route navigation.
+
+
+================================================================
+PART J — POPOVER/MENU BACK
+================================================================
+
+If actual component library handles Escape/back separately:
+
+55. preserve.
+
+56. do not attach global handler causing menu + page back simultaneously.
+
+
+================================================================
+PART K — TOAST
+================================================================
+
+Back should generally not dismiss toast as primary navigation layer unless actual UX library defines it.
+
+Do not create odd toast-back coupling.
+
+
+================================================================
+PART L — ROUTE BACK
+================================================================
+
+57. detail → previous list.
+
+58. nested page → parent/history.
+
+59. filter/page state preserved where current architecture supports.
+
+60. no arbitrary hardcoded Dashboard jump.
+
+
+================================================================
+PART M — SAFE HISTORY
+================================================================
+
+Do not assume browser `history.length > 1` always means prior history belongs to current app.
+
+Native WebView initial/history behavior may differ.
+
+Use actual router/history capabilities and app navigation tracking if needed.
+
+
+================================================================
+PART N — INTERNAL HISTORY TRACKING
+================================================================
+
+If required to distinguish app navigation from external/initial history:
+
+61. implement minimal internal navigation-state tracking.
+
+62. do not create second route stack.
+
+63. store route metadata only.
+
+64. no protected DTO.
+
+65. no auth secrets.
+
+
+================================================================
+PART O — DEEP-LINK ENTRY HISTORY
+================================================================
+
+If app launched directly to detail via deep link:
+
+66. Back must not navigate to meaningless blank/callback history.
+
+67. fallback parent/home route should be canonical and authorized.
+
+68. do not expose hidden parent.
+
+
+================================================================
+PART P — AUTH CALLBACK HISTORY
+================================================================
+
+Prompt 3 cleanup remains.
+
+69. callback should not become normal Back target.
+
+70. system back after login should not reprocess OAuth callback.
+
+
+================================================================
+PART Q — ROOT ROUTE IDENTIFICATION
+================================================================
+
+Determine actual authenticated root(s):
+
+71. Student.
+
+72. Teacher.
+
+73. Admin.
+
+74. Platform Admin.
+
+There may be role-specific landing routes.
+
+Do not assume `/` means root for every persona.
+
+
+================================================================
+PART R — ROOT BACK POLICY
+================================================================
+
+At actual root:
+
+75. use source-backed behavior.
+
+76. if exit app is correct:
+only Android native.
+
+77. do not exit on iOS/Web.
+
+78. do not exit from modal state.
+
+79. do not exit while auth callback pending.
+
+
+================================================================
+PART S — DOUBLE-BACK EXIT
+================================================================
+
+Only if authoritative source/current UX explicitly requires.
+
+If used:
+
+80. bounded short window.
+
+81. localized hint.
+
+82. no global toast spam.
+
+83. reset after navigation.
+
+84. no use on iOS/Web.
+
+Otherwise:
+do not implement.
+
+
+================================================================
+PART T — APP EXIT API
+================================================================
+
+Use actual supported Capacitor API if exit is required.
+
+Do not call browser close/window.close as native exit workaround.
+
+
+================================================================
+PART U — ANDROID BACK LISTENER
+================================================================
+
+If App plugin required:
+
+85. register once.
+
+86. clean up once.
+
+87. no per-route listener accumulation.
+
+88. route current state safely.
+
+89. no stale closure bugs.
+
+
+================================================================
+PART V — ANDROID BACK PRIORITY IMPLEMENTATION
+================================================================
+
+Handler should consult actual central overlay/navigation state.
+
+Do not query DOM with brittle selectors like:
+
+`.modal.open`
+
+if component state/library provides reliable API.
+
+
+================================================================
+PART W — NATIVE BACK + PENDING MUTATION
+================================================================
+
+90. if mutation pending:
+follow actual UI policy.
+
+91. do not cancel server write simply because user presses Back.
+
+92. avoid double-submit/retry.
+
+93. if navigation is blocked while critical mutation pending, provide safe UX.
+
+
+================================================================
+PART X — NATIVE BACK + FORM
+================================================================
+
+Use existing unsaved-form semantics.
+
+94. if app already warns:
+native back must invoke same guard.
+
+95. if app intentionally does not warn:
+do not build a new global blocker here unless source requires.
+
+
+================================================================
+PART Y — NATIVE BACK + ASSESSMENT
+================================================================
+
+Critical.
+
+96. active Attempt must not be accidentally abandoned.
+
+97. system back follows same leave-Attempt policy as in-app back/navigation.
+
+98. no new Attempt.
+
+99. no automatic submit.
+
+100. no answer loss caused by native-specific remount.
+
+
+================================================================
+PART Z — NATIVE BACK + AUTH
+================================================================
+
+101. login root.
+
+102. OAuth pending.
+
+103. callback processing.
+
+Do not exit/navigate into invalid callback state unexpectedly.
+
+
+================================================================
+PART AA — LOGOUT HISTORY
+================================================================
+
+After logout:
+
+104. Android back cannot reveal authenticated page.
+
+105. browser/PWA back remains guarded.
+
+106. cached DOM not restored as authorized.
+
+
+================================================================
+PART AB — PERSONA SWITCH HISTORY
+================================================================
+
+If Admin→Student invalidates current route:
+
+107. replace/navigate safely.
+
+108. Back cannot restore privileged page without guards re-evaluating.
+
+
+================================================================
+PART AC — TENANT SWITCH HISTORY
+================================================================
+
+Same principle.
+
+109. no stale Tenant detail.
+
+110. back route revalidates.
+
+
+================================================================
+PART AD — ACADEMIC YEAR HISTORY
+================================================================
+
+Year-specific list/detail navigation should preserve canonical context where actual design supports.
+
+No Native-specific Year override.
+
+
+================================================================
+PART AE — LIST → DETAIL → BACK
+================================================================
+
+Representative:
+
+111. Assignments.
+
+112. Assessments.
+
+113. Students/roster.
+
+114. Reports.
+
+115. Support.
+
+116. Notifications.
+
+Preserve:
+
+117. filters.
+
+118. pagination.
+
+119. sort.
+
+120. scroll position where existing architecture supports.
+
+
+================================================================
+PART AF — SCROLL RESTORATION
+================================================================
+
+Use current router/browser behavior.
+
+Do not invent expensive global scroll snapshot system unless required.
+
+At minimum avoid native back resetting every list to top due remount bug.
+
+
+================================================================
+PART AG — FOCUS RESTORATION
+================================================================
+
+When route back returns to list:
+
+121. restore originating control/item where current Phase-10 architecture supports.
+
+122. otherwise focus logical page context.
+
+Do not focus hidden/removed item.
+
+
+================================================================
+PART AH — IOS NAVIGATION MODEL
+================================================================
+
+Capacitor generally hosts a WebView.
+
+Do not create UINavigationController screen stack solely for Web routes.
+
+
+================================================================
+PART AI — IOS BACK UI
+================================================================
+
+In-app header Back button should remain canonical route navigation.
+
+Use existing React control.
+
+
+================================================================
+PART AJ — IOS EDGE-SWIPE
+================================================================
+
+Audit whether actual WebView/platform setup provides or does not provide native back swipe.
+
+Do NOT promise native interactive pop gesture unless actual architecture supports it.
+
+Do not build a fake gesture system unless source explicitly requires.
+
+
+================================================================
+PART AK — WEB SWIPE GESTURES
+================================================================
+
+If app already has route-swipe gestures:
+preserve them.
+
+Do not add a new global swipe-back gesture in this prompt unless source/current app has one.
+
+
+================================================================
+PART AL — IOS SYSTEM GESTURES
+================================================================
+
+Do not interfere with:
+
+home gesture
+system edge behavior
+text selection
+
+for fake navigation.
+
+
+================================================================
+PART AM — ANDROID PREDICTIVE BACK
+================================================================
+
+If current Android/Capacitor target exposes relevant behavior:
+audit compatibility.
+
+Do not claim full predictive-back animation support unless actual framework/version provides it.
+
+Correct semantic back behavior is priority.
+
+
+================================================================
+PART AN — BROWSER/PWA BACK
+================================================================
+
+123. browser Back remains normal.
+
+124. no Native listener running in Web.
+
+125. popstate not double-handled.
+
+
+================================================================
+PART AO — WEB ROUTE HISTORY REGRESSION
+================================================================
+
+126. internal links.
+
+127. Back.
+
+128. Forward.
+
+129. direct refresh.
+
+130. auth redirect.
+
+131. 404.
+
+
+================================================================
+PART AP — EXTERNAL LINK INVENTORY
+================================================================
+
+Search all product links:
+
+132. `<a href>`.
+
+133. window.open.
+
+134. location.href.
+
+135. Browser plugin.
+
+136. URL-opening utility.
+
+137. Support links.
+
+138. external documentation.
+
+139. provider links.
+
+140. mailto.
+
+141. tel.
+
+142. maps.
+
+143. file links.
+
+
+================================================================
+PART AQ — CLASSIFY LINK TYPES
+================================================================
+
+Each link should be classified:
+
+144. internal React route.
+
+145. authenticated API/file route.
+
+146. external HTTPS.
+
+147. OAuth/system browser.
+
+148. mailto.
+
+149. tel.
+
+150. other source-backed scheme.
+
+151. unsafe/unsupported.
+
+
+================================================================
+PART AR — INTERNAL LINKS
+================================================================
+
+Use React Router navigation/link.
+
+Do not launch system browser for internal app route.
+
+
+================================================================
+PART AS — EXTERNAL HTTPS
+================================================================
+
+Define one canonical helper/adapter.
+
+Native:
+system browser where source/UX requires.
+
+Web:
+normal anchor/window behavior.
+
+Do not fork content semantics.
+
+
+================================================================
+PART AT — SAFE URL PARSER
+================================================================
+
+Use `URL` parser with explicit scheme validation.
+
+Do not use prefix substring checks alone.
+
+
+================================================================
+PART AU — HTTPS POLICY
+================================================================
+
+Prefer HTTPS.
+
+Plain HTTP external links should be:
+
+152. source-reviewed.
+
+153. blocked or handled only if explicitly required/local dev.
+
+No arbitrary production HTTP.
+
+
+================================================================
+PART AV — UNSAFE SCHEMES
+================================================================
+
+Block by default:
+
+154. javascript:.
+
+155. data:.
+
+156. file:.
+
+157. vbscript:.
+
+158. blob: external launch unless internal code explicitly owns safe Blob flow.
+
+159. intent: unless actual Android source requirement and strict parser exists.
+
+
+================================================================
+PART AW — CUSTOM APPLICATION SCHEME
+================================================================
+
+Only canonical application schemes from Prompt 3 are allowed for internal callback/deep-link processing.
+
+Do not send them to external browser as arbitrary links.
+
+
+================================================================
+PART AX — MAILTO
+================================================================
+
+If source/product uses:
+
+160. allow `mailto:`.
+
+161. validate using URL/safe parser.
+
+162. no authorization data/secrets embedded.
+
+163. fallback if unavailable.
+
+Do not add if not used.
+
+
+================================================================
+PART AY — TEL
+================================================================
+
+If source-backed:
+
+164. allow.
+
+165. no automatic call.
+
+166. user action required.
+
+167. safe phone string handling.
+
+
+================================================================
+PART AZ — SMS
+================================================================
+
+Only if actual source uses.
+
+Do not invent.
+
+
+================================================================
+PART BA — MAP LINKS
+================================================================
+
+Only if actual product contains addresses/map action.
+
+Do not invent mapping feature.
+
+
+================================================================
+PART BB — TARGET=_BLANK
+================================================================
+
+Audit external anchors.
+
+168. `rel="noopener noreferrer"` where appropriate.
+
+169. native behavior not left to uncontrolled WebView pop-up.
+
+
+================================================================
+PART BC — WINDOW.OPEN
+================================================================
+
+170. audit.
+
+171. centralize external handling.
+
+172. prevent blank/unsupported WebView windows.
+
+
+================================================================
+PART BD — WEBVIEW EXTERNAL NAVIGATION
+================================================================
+
+External site should not accidentally replace the entire native app WebView unless source explicitly wants embedded browsing.
+
+Prefer system browser for general external URLs.
+
+
+================================================================
+PART BE — SYSTEM BROWSER ADAPTER
+================================================================
+
+If Browser plugin/current native solution used:
+
+173. one canonical function.
+
+174. validates URL first.
+
+175. opens approved scheme only.
+
+176. normalized error handling.
+
+177. no auth token query injection.
+
+
+================================================================
+PART BF — BROWSER PLUGIN CLOSE
+================================================================
+
+For ordinary external content:
+do not assume app can control user browser session.
+
+For OAuth:
+Prompt-3 transaction architecture remains.
+
+
+================================================================
+PART BG — EXTERNAL URL FAILURE
+================================================================
+
+If device cannot open URL:
+
+178. localized safe error.
+
+179. no raw native exception.
+
+
+================================================================
+PART BH — EXTERNAL LINK ACCESSIBILITY
+================================================================
+
+180. accessible label.
+
+181. indicate external behavior if current design convention uses it.
+
+182. keyboard/desktop Web still works.
+
+
+================================================================
+PART BI — EXTERNAL LINK RTL
+================================================================
+
+Arabic UI:
+URL display remains bidi-safe.
+
+No visual reordering corruption.
+
+
+================================================================
+PART BJ — GENERAL DEEP-LINK ROUTING
+================================================================
+
+Build on Prompt-3 strict parser.
+
+Supported links should map to canonical internal route descriptors.
+
+Do NOT pass raw URL string directly into `navigate()`.
+
+
+================================================================
+PART BK — ROUTE DESCRIPTOR
+================================================================
+
+If useful, canonical parse result may contain:
+
+183. route type.
+
+184. validated params.
+
+185. normalized path.
+
+186. context hints that still require auth validation.
+
+Do not include role grants.
+
+
+================================================================
+PART BL — RESOURCE LINK TYPES
+================================================================
+
+Audit actual links for:
+
+187. Assignment.
+
+188. Assessment.
+
+189. Grade/result.
+
+190. Attendance detail / if allowed.
+
+191. Report.
+
+192. Support case.
+
+193. Notification target.
+
+194. academic Offering.
+
+195. Calendar event.
+
+Only source-backed.
+
+
+================================================================
+PART BM — UNKNOWN RESOURCE LINK
+================================================================
+
+196. unsupported resource type → safe fallback.
+
+197. no generic dynamic database route.
+
+
+================================================================
+PART BN — MALFORMED RESOURCE ID
+================================================================
+
+198. route schema rejects.
+
+199. no crash.
+
+200. no raw backend error.
+
+
+================================================================
+PART BO — CROSS-TENANT DEEP LINK
+================================================================
+
+201. do not auto-switch without membership validation.
+
+202. API/resource auth.
+
+203. no data flash.
+
+
+================================================================
+PART BP — PEER STUDENT LINK
+================================================================
+
+Student opening peer Grade/result link:
+blocked/masked canonically.
+
+
+================================================================
+PART BQ — PLATFORM ADMIN RESOURCE LINK
+================================================================
+
+No implicit tenant-academic access.
+
+
+================================================================
+PART BR — UNRELEASED RESOURCE LINK
+================================================================
+
+204. unreleased Grade.
+
+205. unreleased Assessment result.
+
+206. hidden answer key.
+
+Blocked/hidden by normal resource rules.
+
+
+================================================================
+PART BS — DELETED RESOURCE LINK
+================================================================
+
+207. safe not found.
+
+208. parent navigation CTA if current UX supports.
+
+
+================================================================
+PART BT — ARCHIVED/HISTORICAL LINK
+================================================================
+
+209. authorized historical resources remain accessible according to source.
+
+210. correct Academic Year context.
+
+
+================================================================
+PART BU — GENERAL DEEP LINK COLD START
+================================================================
+
+Prompt 3 pipeline remains:
+
+incoming URL
+→ parse
+→ hold normalized safe intent
+→ auth bootstrap
+→ context validation
+→ route.
+
+
+================================================================
+PART BV — GENERAL DEEP LINK WARM APP
+================================================================
+
+211. close incompatible transient overlay if appropriate.
+
+212. route once.
+
+213. no duplicate navigation.
+
+
+================================================================
+PART BW — INITIAL URL + APP URL OPEN DUPLICATE
+================================================================
+
+Some platforms may expose same URL through startup and event paths.
+
+214. dedupe safely.
+
+215. no double route push.
+
+
+================================================================
+PART BX — DEEP LINK HISTORY
+================================================================
+
+Choose push/replace intentionally.
+
+Cold-start initial route may need replace semantics.
+
+Warm user-initiated incoming link may push according to actual UX.
+
+Do not create callback loops.
+
+
+================================================================
+PART BY — DEEP LINK + BOTTOM NAV
+================================================================
+
+If link lands on route whose parent is bottom-nav section:
+
+216. active item updates.
+
+217. Back semantics remain sensible.
+
+
+================================================================
+PART BZ — DEEP LINK + SIDEBAR
+================================================================
+
+218. active ancestor.
+
+219. role filtering.
+
+No hidden nav leak.
+
+
+================================================================
+PART CA — DEEP LINK + BREADCRUMB
+================================================================
+
+220. safe dynamic labels.
+
+221. no unauthorized metadata prefetch.
+
+
+================================================================
+PART CB — DEEP LINK + PAGE TITLE
+================================================================
+
+No hidden entity title before authorization.
+
+
+================================================================
+PART CC — DEEP LINK + FILTER STATE
+================================================================
+
+Only support query/filter parameters explicitly allowed.
+
+Do not blindly forward arbitrary query string.
+
+
+================================================================
+PART CD — QUERY ALLOWLIST
+================================================================
+
+For each route:
+parse only known params.
+
+Examples:
+
+page
+sort
+filter
+tab
+
+only where actual.
+
+Reject/ignore unknown safely.
+
+
+================================================================
+PART CE — TAB DEEP LINK
+================================================================
+
+If routes support `?tab=`:
+
+222. allow known tab IDs.
+
+223. canonical untranslated keys.
+
+224. role-safe.
+
+No arbitrary DOM selector.
+
+
+================================================================
+PART CF — RETURN PATH FROM EXTERNAL BROWSER
+================================================================
+
+Ordinary external browsing should not mutate app route.
+
+OAuth return is Prompt-3 special case.
+
+
+================================================================
+PART CG — NOTIFICATION ROUTING FOUNDATION
+================================================================
+
+Push implementation is Prompt 7.
+
+Now ensure generic notification target can later feed canonical secure route descriptor.
+
+No push provider logic yet.
+
+
+================================================================
+PART CH — NOTIFICATION TARGET SECURITY
+================================================================
+
+A notification target must not contain authority.
+
+225. resource ID only.
+
+226. route hint.
+
+227. normal auth.
+
+
+================================================================
+PART CI — IN-APP NOTIFICATIONS
+================================================================
+
+Existing Phase-8/10 notification deep links should use same canonical navigation helper where appropriate.
+
+Avoid separate Web/native routing behavior.
+
+
+================================================================
+PART CJ — UNSAVED FORM POLICY
+================================================================
+
+Audit actual current application.
+
+228. Does it have leave blocker?
+
+229. Which forms?
+
+230. Route changes?
+
+231. browser unload?
+
+Native back should integrate with same mechanism.
+
+
+================================================================
+PART CK — FORM BACK GUARD
+================================================================
+
+If actual guard exists:
+
+232. Android back invokes it.
+
+233. internal Back button invokes same.
+
+234. deep link navigation invokes same if appropriate.
+
+No separate confirmation copy.
+
+
+================================================================
+PART CL — FORM GUARD + LOGOUT
+================================================================
+
+Logout/session expiry should not be blocked indefinitely by unsaved-form guard.
+
+Security/session transition wins appropriately.
+
+
+================================================================
+PART CM — FORM GUARD + TENANT SWITCH
+================================================================
+
+Use canonical context switch policy.
+
+No stale unsaved form submitted to wrong tenant.
+
+
+================================================================
+PART CN — ASSESSMENT NAVIGATION GUARD
+================================================================
+
+Audit current Attempt leave policy.
+
+Native back must use same policy.
+
+235. active Attempt.
+
+236. pending save.
+
+237. submit confirmation.
+
+238. session expiry.
+
+239. deep-link interruption.
+
+
+================================================================
+PART CO — ASSESSMENT BACK TEST
+================================================================
+
+240. Question page.
+
+241. Android back.
+
+242. confirm/guard actual.
+
+243. Attempt still exists.
+
+244. answers preserved.
+
+245. no auto-submit.
+
+246. no second Attempt.
+
+
+================================================================
+PART CP — ASSESSMENT ROOT HISTORY
+================================================================
+
+Do not allow repeated browser history navigation to reopen stale pre-Attempt screens in a way that duplicates start.
+
+Route guards/server Attempt truth remain canonical.
+
+
+================================================================
+PART CQ — MODAL ROUTE PATTERNS
+================================================================
+
+If some dialogs are route-based:
+respect route history rather than only local overlay state.
+
+Inspect actual implementation.
+
+
+================================================================
+PART CR — DRAWER + ROUTE CHANGE
+================================================================
+
+On navigation:
+drawer closes.
+
+No invisible open overlay.
+
+
+================================================================
+PART CS — SHEET + ROUTE CHANGE
+================================================================
+
+Same.
+
+
+================================================================
+PART CT — POPOVER + ROUTE CHANGE
+================================================================
+
+Same.
+
+
+================================================================
+PART CU — ROUTE CHANGE + FOCUS
+================================================================
+
+Preserve Phase-10 semantics:
+
+247. new page h1/main focus.
+
+248. back restore where available.
+
+249. deep link arrival gives useful context.
+
+
+================================================================
+PART CV — ROUTE CHANGE + SCROLL
+================================================================
+
+250. normal forward navigation starts appropriately.
+
+251. browser/system back restores list context where supported.
+
+Do not globally scroll to top on every pop navigation.
+
+
+================================================================
+PART CW — ANDROID BACK + KEYBOARD
+================================================================
+
+System back may first dismiss soft keyboard at OS level depending platform.
+
+Do not create app route back from keyboard-dismiss event accidentally.
+
+Test actual behavior/mocks if possible.
+
+
+================================================================
+PART CX — ANDROID BACK + SELECT/POPOVER
+================================================================
+
+Component/native keyboard semantics may consume first back.
+
+Avoid double handling.
+
+
+================================================================
+PART CY — ANDROID BACK + FULLSCREEN DIALOG
+================================================================
+
+Close dialog, not app.
+
+
+================================================================
+PART CZ — ANDROID BACK + MOBILE DRAWER
+================================================================
+
+Close drawer, not route.
+
+
+================================================================
+PART DA — ANDROID BACK + ROOT
+================================================================
+
+Apply source policy only when:
+
+no overlay
+no internal route back
+auth state stable.
+
+
+================================================================
+PART DB — ANDROID BACK + LOGIN
+================================================================
+
+At signed-out root:
+use source-backed exit/system behavior.
+
+Do not navigate to stale private page.
+
+
+================================================================
+PART DC — ANDROID BACK + SESSION EXPIRED
+================================================================
+
+No protected history exposure.
+
+
+================================================================
+PART DD — ANDROID BACK + OAUTH CALLBACK ERROR
+================================================================
+
+Return safe login path, not raw callback history.
+
+
+================================================================
+PART DE — IOS EXTERNAL LINK
+================================================================
+
+Use system browser/appropriate app.
+
+Do not replace whole app WebView for ordinary external docs unless actual source wants that.
+
+
+================================================================
+PART DF — ANDROID EXTERNAL LINK
+================================================================
+
+Same.
+
+
+================================================================
+PART DG — EXTERNAL AUTH DOMAIN
+================================================================
+
+OAuth domains are handled by Prompt-3 secure OAuth launcher, not general external-link utility if transaction handling differs.
+
+
+================================================================
+PART DH — FILE DOWNLOAD LINKS
+================================================================
+
+Do not finalize here.
+
+Prompt 5 owns native file/download behavior.
+
+Ensure current external-link helper does not incorrectly open authenticated file endpoints in system browser without auth context.
+
+
+================================================================
+PART DI — INTERNAL API LINKS
+================================================================
+
+Do not open API endpoints as general external Web pages.
+
+
+================================================================
+PART DJ — SIGNED URL LINKS
+================================================================
+
+Prompt 5 handles file strategy.
+
+Do not log or expose signed URL in generic navigation history.
+
+
+================================================================
+PART DK — URL SANITIZATION
+================================================================
+
+Do not alter legitimate URL contents with unsafe regex.
+
+Parse, validate scheme/host/policy.
+
+
+================================================================
+PART DL — IDN / PUNYCODE
+================================================================
+
+If hostname allowlists exist:
+compare normalized parsed host.
+
+Do not use human-visible substring matching.
+
+
+================================================================
+PART DM — SUBDOMAIN ALLOWLIST
+================================================================
+
+`eviltrusted.com`
+must not match
+`trusted.com`.
+
+Use exact host or explicit subdomain policy.
+
+
+================================================================
+PART DN — PORTS
+================================================================
+
+Local dev ports may be allowed only by explicit dev config.
+
+Do not allow arbitrary production port.
+
+
+================================================================
+PART DO — EXTERNAL URL QUERY
+================================================================
+
+Do not append access tokens/session secrets.
+
+If source requires context query, use non-secret identifiers only.
+
+
+================================================================
+PART DP — EXTERNAL URL REFERRER
+================================================================
+
+Where browser behavior/config supports:
+avoid leaking sensitive callback/query context to external sites.
+
+Do not overengineer; ensure auth callback params cleaned before unrelated navigation.
+
+
+================================================================
+PART DQ — IN-APP BROWSER
+================================================================
+
+Do not introduce embedded in-app browser unless source/current architecture explicitly prefers it.
+
+System browser is safer default for general external web content.
+
+
+================================================================
+PART DR — BROWSER CLOSE API
+================================================================
+
+Do not call Browser.close for unrelated system browsing.
+
+OAuth flow may use according to actual plugin/platform semantics.
+
+
+================================================================
+PART DS — APP URL LISTENER
+================================================================
+
+Prompt-3 listener remains single.
+
+Prompt 4 should extend routing through existing service, not register a second general listener.
+
+
+================================================================
+PART DT — INITIAL URL
+================================================================
+
+Same canonical service.
+
+No duplicate initial-link subsystem.
+
+
+================================================================
+PART DU — URL EVENT DEDUP
+================================================================
+
+Maintain bounded dedupe by normalized event identity/time/transaction as appropriate.
+
+Do not permanently block legitimate repeated user opens of same resource link.
+
+
+================================================================
+PART DV — DEEP-LINK REPEAT
+================================================================
+
+User may intentionally open same Assignment link twice at different times.
+
+Dedupe only duplicate delivery event, not future valid use.
+
+
+================================================================
+PART DW — AUTH CALLBACK DEDUPE VS RESOURCE DEDUPE
+================================================================
+
+OAuth callback must be one-time by transaction.
+
+Resource deep link may be reusable.
+
+Keep semantics separate.
+
+
+================================================================
+PART DX — NAVIGATION TELEMETRY
+================================================================
+
+Do not add analytics/tracking in this prompt.
+
+
+================================================================
+PART DY — NAVIGATION LOGGING
+================================================================
+
+No logging sensitive route query values.
+
+Development debug only if necessary and non-sensitive.
+
+
+================================================================
+PART DZ — ROUTE ERROR UX
+================================================================
+
+Malformed/unsupported link:
+
+252. localized safe error/404.
+
+253. link to valid home/parent.
+
+254. no raw URL dump if sensitive.
+
+
+================================================================
+PART EA — OFFLINE DEEP LINK
+================================================================
+
+If app receives authorized resource link while offline:
+
+255. do not show stale private data from wrong context.
+
+256. preserve route intention safely if existing architecture supports.
+
+257. network UX from Prompt 5/6 later.
+
+Do not build offline queue now.
+
+
+================================================================
+PART EB — OFFLINE EXTERNAL LINK
+================================================================
+
+System browser may handle network error itself.
+
+No app crash.
+
+
+================================================================
+PART EC — ROUTE RESTORATION AFTER PROCESS DEATH
+================================================================
+
+Do not persist arbitrary protected route if architecture does not already.
+
+If current router/state restores last route:
+revalidate auth/context on startup.
+
+
+================================================================
+PART ED — LAST ROUTE PERSISTENCE
+================================================================
+
+If actual app persists route:
+
+258. no secrets.
+
+259. no raw callback URL.
+
+260. no unsafe tenant/persona authority.
+
+261. route reauthorized.
+
+
+================================================================
+PART EE — NO LAST ROUTE FEATURE
+================================================================
+
+If absent:
+do not invent merely for Native.
+
+
+================================================================
+PART EF — ACCESSIBILITY
+================================================================
+
+Native back behavior must not:
+
+262. strand focus.
+
+263. leave aria-modal background inert.
+
+264. leave closed drawer focus trap active.
+
+265. restore focus to deleted node.
+
+
+================================================================
+PART EG — FOCUS AFTER SYSTEM BACK
+================================================================
+
+266. overlay close → trigger/logical parent.
+
+267. detail→list → previous context where possible.
+
+268. root unchanged.
+
+
+================================================================
+PART EH — SCREEN READER
+================================================================
+
+No new duplicate navigation landmark.
+
+Native navigation adapter has no user-facing hidden semantics.
+
+
+================================================================
+PART EI — EXTERNAL LINK ACCESSIBLE NAME
+================================================================
+
+If icon-only:
+named.
+
+If visible label:
+avoid duplicate spoken label.
+
+
+================================================================
+PART EJ — RTL
+================================================================
+
+Back/forward visual direction remains Prompt-10 logic.
+
+Android system back semantic meaning does NOT reverse under RTL.
+
+It still means "navigate backward."
+
+Do not map Android Back to forward in RTL.
+
+
+================================================================
+PART EK — RTL CHEVRONS
+================================================================
+
+Visual in-app Back/Next icons mirror according to Phase-10.
+
+Underlying route history semantics unchanged.
+
+
+================================================================
+PART EL — ARABIC EXTERNAL LINKS
+================================================================
+
+Hostnames/URLs remain bidi-isolated where displayed.
+
+Opening uses canonical exact URL.
+
+
+================================================================
+PART EM — LOCALIZATION
+================================================================
+
+Any new native-navigation UX text must be translated:
+
+269. exit hint if actual.
+
+270. invalid link.
+
+271. cannot open link.
+
+272. navigation-block confirmation if existing pattern requires.
+
+English + Arabic.
+
+No new hardcoded UI string.
+
+
+================================================================
+PART EN — STATUS BAR / SHELL REGRESSION
+================================================================
+
+System-browser/open-link flow must not break Prompt-2 status bar/splash shell on app return.
+
+
+================================================================
+PART EO — AUTH REGRESSION
+================================================================
+
+External/deep-link handling must not interfere with Prompt-3 callback processing.
+
+
+================================================================
+PART EP — LINK CLASSIFICATION ORDER
+================================================================
+
+Conceptual:
+
+INCOMING URL
+    │
+    ├── AUTH CALLBACK?
+    │      └── Prompt-3 handler
+    │
+    ├── SUPPORTED APP RESOURCE LINK?
+    │      └── secure route handler
+    │
+    └── UNSUPPORTED
+           └── reject/safe fallback
+
+
+Do not classify based only on query parameter names.
+
+
+================================================================
+PART EQ — OUTGOING LINK CLASSIFICATION
+================================================================
+
+USER CLICKS URL
+    │
+    ├── INTERNAL APP ROUTE
+    │       └── React Router
+    │
+    ├── AUTH FLOW
+    │       └── OAuth launcher
+    │
+    ├── APPROVED EXTERNAL URL
+    │       └── system browser / platform handler
+    │
+    ├── MAILTO/TEL SOURCE-BACKED
+    │       └── OS handler
+    │
+    └── UNSAFE
+            └── block
+
+
+================================================================
+PART ER — BACK BUTTON ARCHITECTURE
+================================================================
+
+Prefer one central native navigation coordinator/adaptor.
+
+Do not put:
+
+App.addListener('backButton')
+
+in multiple page components.
+
+
+================================================================
+PART ES — OVERLAY REGISTRY
+================================================================
+
+If current UI library lacks a central overlay state:
+do not build a huge new system.
+
+Integrate minimally with existing drawer/dialog state owners.
+
+Back logic can delegate to existing close methods.
+
+
+================================================================
+PART ET — ROUTE METADATA
+================================================================
+
+If needed for root/fallback handling:
+reuse existing Prompt-4 route metadata.
+
+Do not duplicate role/nav definitions.
+
+
+================================================================
+PART EU — AUTHORIZED ROOT
+================================================================
+
+Use Prompt-4 role-aware landing route.
+
+Do not hardcode `/dashboard` if actual personas differ.
+
+
+================================================================
+PART EV — DEEP LINK FALLBACK ROUTE
+================================================================
+
+If target invalid/unauthorized:
+use existing canonical 403/404/parent/home semantics.
+
+Do not invent Native "link failed" screen unless needed.
+
+
+================================================================
+PART EW — APP EXIT UX
+================================================================
+
+No confirmation dialog for every root back unless source requires.
+
+Native convention/source decides.
+
+
+================================================================
+PART EX — BACK BUTTON THROTTLE
+================================================================
+
+Prevent duplicate rapid event handling if platform emits repeat events.
+
+Do not delay normal Back unnecessarily.
+
+
+================================================================
+PART EY — ROUTE TRANSITION PENDING
+================================================================
+
+If navigation/load in progress:
+rapid back should not corrupt route state.
+
+Use router canonical behavior.
+
+
+================================================================
+PART EZ — BACK DURING LAZY LOAD
+================================================================
+
+No blank app.
+
+Error/loading boundary from Prompt 5 remains.
+
+
+================================================================
+PART FA — BACK DURING REPORT FETCH
+================================================================
+
+Safe query cancellation/ignore.
+
+No domain mutation.
+
+
+================================================================
+PART FB — BACK DURING FILE UPLOAD
+================================================================
+
+Prompt 5 will harden upload lifecycle.
+
+For now:
+do not automatically cancel/duplicate upload from route back unless current app does so intentionally.
+
+
+================================================================
+PART FC — BACK DURING SUPPORT REPLY
+================================================================
+
+No duplicate mutation.
+
+Pending UI remains canonical.
+
+
+================================================================
+PART FD — BACK DURING ATTENDANCE SAVE
+================================================================
+
+No duplicate save.
+
+
+================================================================
+PART FE — BACK DURING GRADE RELEASE
+================================================================
+
+No duplicate release.
+
+
+================================================================
+PART FF — BROWSER FORWARD
+================================================================
+
+Web/PWA Forward must still work.
+
+Native history behavior must not clear history unnecessarily.
+
+
+================================================================
+PART FG — NATIVE APP RESUME AFTER SYSTEM BROWSER
+================================================================
+
+External browser return should preserve current app route.
+
+OAuth special return handled separately.
+
+
+================================================================
+PART FH — MULTI-WINDOW / TABLET
+================================================================
+
+Do not build multi-window routing support unless source requires.
+
+Ensure current responsive app does not rely on single fixed viewport assumptions.
+
+
+================================================================
+PART FI — ANDROID ACTIVITY RECREATION
+================================================================
+
+If OS recreates Activity:
+React app cold-start/session/deep-link path remains valid.
+
+Do not persist route stack in unsafe native globals.
+
+
+================================================================
+PART FJ — IOS PROCESS RECREATION
+================================================================
+
+Same canonical cold-start path.
+
+
+================================================================
+PART FK — CAPACITOR APP PLUGIN
+================================================================
+
+If already installed:
+reuse.
+
+If missing and actual Android back/general URL-open lifecycle requires it:
+add official compatible plugin only.
+
+Match current Capacitor major.
+
+
+================================================================
+PART FL — CAPACITOR BROWSER PLUGIN
+================================================================
+
+If external links need system browser and current repo lacks equivalent:
+official plugin may be added if actual platform/browser behavior proves necessary.
+
+Do not add if normal platform URL handling already suffices safely.
+
+
+================================================================
+PART FM — PLUGIN PERMISSIONS
+================================================================
+
+App/Browser-style navigation plugins should not require dangerous camera/storage permissions.
+
+Verify no permission creep.
+
+
+================================================================
+PART FN — IOS NATIVE CONFIG
+================================================================
+
+If general Universal Link/custom scheme app routing requires app-side changes:
+
+273. exact scheme/domain only.
+
+274. preserve Prompt-3 OAuth callback distinction.
+
+275. no broad URL scheme list.
+
+276. no unrelated permission.
+
+
+================================================================
+PART FO — ANDROID NATIVE CONFIG
+================================================================
+
+If general App Link/custom scheme routing requires:
+
+277. exact intent filter.
+
+278. categories.
+
+279. exported.
+
+280. host/path scope.
+
+281. no catch-all.
+
+
+================================================================
+PART FP — MULTIPLE INTENT FILTERS
+================================================================
+
+Avoid duplicate overlapping filters causing ambiguous delivery.
+
+Consolidate/review actual filters.
+
+
+================================================================
+PART FQ — UNIVERSAL LINK EXTERNAL VERIFICATION
+================================================================
+
+Do not claim end-to-end Universal Links verified without actual hosted association.
+
+Repository/app-side:
+PASS/DEFERRED EXTERNAL as appropriate.
+
+
+================================================================
+PART FR — APP LINK EXTERNAL VERIFICATION
+================================================================
+
+Same.
+
+
+================================================================
+PART FS — DEVELOPMENT DEEP LINKS
+================================================================
+
+Use test/local schemes/mocks safely.
+
+Do not broaden production domains.
+
+
+================================================================
+PART FT — URL HANDLER TESTABILITY
+================================================================
+
+Keep parser/router pure enough for unit tests where practical.
+
+Separate:
+
+URL parsing
+classification
+route descriptor
+side-effect navigation.
+
+
+================================================================
+PART FU — BACK HANDLER TESTABILITY
+================================================================
+
+Back-decision logic should be deterministic/testable where practical:
+
+overlay?
+canGoBack?
+root?
+exit?
+
+
+================================================================
+PART FV — BACK DECISION TABLE
+================================================================
+
+Test combinations:
+
+282. dialog open + route history.
+
+283. drawer open + route history.
+
+284. no overlay + history.
+
+285. no overlay + root.
+
+286. signed-out root.
+
+287. Assessment guard.
+
+288. unsaved form guard if actual.
+
+
+================================================================
+PART FW — DOUBLE EVENT TEST
+================================================================
+
+Two back events rapidly:
+should not both close overlay and pop route unexpectedly unless user truly pressed twice with valid timing.
+
+
+================================================================
+PART FX — BACK LISTENER CLEANUP TEST
+================================================================
+
+Navigate/remount app shell repeatedly.
+
+Listener count must remain one.
+
+
+================================================================
+PART FY — EXTERNAL LINK TEST MATRIX
+================================================================
+
+Test:
+
+289. valid HTTPS.
+
+290. valid HTTP local dev if allowed.
+
+291. javascript:.
+
+292. data:.
+
+293. file:.
+
+294. unsupported scheme.
+
+295. mailto source-backed.
+
+296. tel source-backed.
+
+297. malformed URL.
+
+298. huge URL.
+
+299. unicode hostname.
+
+300. trusted subdomain.
+
+301. evil suffix hostname.
+
+
+================================================================
+PART FZ — INTERNAL VS EXTERNAL TEST
+================================================================
+
+302. same-origin/current app route uses Router.
+
+303. external domain uses system browser.
+
+304. API route not mistaken for external content.
+
+
+================================================================
+PART GA — DEEP LINK TEST MATRIX
+================================================================
+
+305. cold valid.
+
+306. warm valid.
+
+307. duplicate event.
+
+308. unsupported scheme.
+
+309. wrong host.
+
+310. malformed path.
+
+311. encoded traversal-like path.
+
+312. valid Student own Assignment.
+
+313. Student peer Grade blocked.
+
+314. Teacher other Offering blocked.
+
+315. cross-Tenant resource blocked.
+
+316. Platform Admin tenant Grade blocked.
+
+317. deleted resource.
+
+318. historical authorized resource.
+
+
+================================================================
+PART GB — DEEP LINK HISTORY TESTS
+================================================================
+
+319. launch detail.
+
+320. Back.
+
+321. canonical fallback.
+
+322. warm deep link push.
+
+323. callback replace.
+
+324. no callback reprocessing.
+
+
+================================================================
+PART GC — BOTTOM NAV DEEP LINK TESTS
+================================================================
+
+If actual:
+
+325. link to nested route.
+
+326. correct active section.
+
+327. Back behavior.
+
+
+================================================================
+PART GD — SIDEBAR DEEP LINK TESTS
+================================================================
+
+328. correct parent active.
+
+329. no unauthorized parent item.
+
+
+================================================================
+PART GE — BREADCRUMB DEEP LINK TESTS
+================================================================
+
+330. labels.
+
+331. no unauthorized metadata.
+
+
+================================================================
+PART GF — PAGE TITLE TESTS
+================================================================
+
+332. authorized.
+
+333. unauthorized.
+
+334. cross-Tenant.
+
+No private flash.
+
+
+================================================================
+PART GG — BACK + FOCUS TESTS
+================================================================
+
+335. dialog.
+
+336. drawer.
+
+337. detail→list.
+
+338. deep-link detail→fallback.
+
+339. logout.
+
+
+================================================================
+PART GH — BACK + SCROLL TESTS
+================================================================
+
+340. long Assignment list.
+
+341. Report list.
+
+342. Support list.
+
+Preserve context where actual router supports.
+
+
+================================================================
+PART GI — BACK + FILTER TESTS
+================================================================
+
+343. filter.
+
+344. pagination.
+
+345. sort.
+
+346. detail.
+
+347. back.
+
+No unnecessary state loss.
+
+
+================================================================
+PART GJ — BACK + ASSESSMENT TESTS
+================================================================
+
+348. active Attempt.
+
+349. selected answers.
+
+350. timer.
+
+351. back event.
+
+352. policy enforced.
+
+353. no duplicate Attempt.
+
+
+================================================================
+PART GK — BACK + UNSAVED FORM TEST
+================================================================
+
+If actual guard:
+
+354. dirty form.
+
+355. Android back.
+
+356. cancel leave.
+
+357. confirm leave.
+
+358. same semantics as internal nav.
+
+
+================================================================
+PART GL — LOGOUT HISTORY TEST
+================================================================
+
+359. private detail.
+
+360. logout.
+
+361. Android back/browser back.
+
+362. no private render.
+
+
+================================================================
+PART GM — USER A→B HISTORY TEST
+================================================================
+
+363. A private page.
+
+364. logout.
+
+365. B login.
+
+366. back/forward.
+
+367. no A data.
+
+
+================================================================
+PART GN — TENANT SWITCH HISTORY TEST
+================================================================
+
+368. A resource.
+
+369. switch B.
+
+370. back.
+
+371. route/resource revalidated.
+
+
+================================================================
+PART GO — PERSONA SWITCH HISTORY TEST
+================================================================
+
+If applicable:
+same.
+
+
+================================================================
+PART GP — EXTERNAL BROWSER RETURN TEST
+================================================================
+
+372. open docs/help external URL.
+
+373. return app.
+
+374. same route/state.
+
+375. no auth bootstrap storm.
+
+
+================================================================
+PART GQ — EXTERNAL BROWSER + APP BACKGROUND
+================================================================
+
+Prompt 6 owns full lifecycle, but ensure navigation integration does not double-navigate on resume.
+
+
+================================================================
+PART GR — WEB REGRESSION TESTS
+================================================================
+
+376. Link.
+
+377. navigate.
+
+378. Back.
+
+379. Forward.
+
+380. direct URL.
+
+381. 404.
+
+382. external links.
+
+383. target blank behavior.
+
+384. OAuth remains Prompt-3.
+
+
+================================================================
+PART GS — PWA REGRESSION
+================================================================
+
+If actual:
+
+385. Back.
+
+386. external link.
+
+387. deep-link web URL.
+
+388. standalone navigation.
+
+
+================================================================
+PART GT — PROMPT-2 SHELL REGRESSION
+================================================================
+
+389. mobile drawer.
+
+390. safe area.
+
+391. system browser return.
+
+392. dialogs.
+
+393. keyboard shell.
+
+
+================================================================
+PART GU — PROMPT-3 AUTH REGRESSION
+================================================================
+
+394. OAuth callback classification.
+
+395. pending auth route.
+
+396. returnTo.
+
+397. open redirect.
+
+398. session bootstrap.
+
+399. no duplicate URL listener.
+
+
+================================================================
+PART GV — PHASE-10 IA REGRESSION
+================================================================
+
+400. Student nav.
+
+401. Teacher.
+
+402. Admin.
+
+403. Platform Admin.
+
+404. breadcrumbs.
+
+405. route guards.
+
+
+================================================================
+PART GW — PHASE-10 ACCESSIBILITY REGRESSION
+================================================================
+
+406. focus.
+
+407. dialog trap.
+
+408. drawer.
+
+409. keyboard.
+
+410. route focus.
+
+
+================================================================
+PART GX — PHASE-9 REGRESSION
+================================================================
+
+Representative:
+
+411. Report route.
+
+412. Export action.
+
+413. private resource deep-link denial.
+
+No Report data semantic changes.
+
+
+================================================================
+PART GY — AUTHORIZATION REGRESSION
+================================================================
+
+414. Student peer blocked.
+
+415. Teacher cross-Offering blocked.
+
+416. cross-Tenant blocked.
+
+417. Platform Admin implicit academic blocked.
+
+
+================================================================
+PART GZ — RLS REGRESSION
+================================================================
+
+No native navigation path bypasses API/RLS.
+
+
+================================================================
+PART HA — CORS / AUTH
+================================================================
+
+Opening external/system browser must not require loosening API CORS.
+
+No change unless actual requirement from Prompt 3.
+
+
+================================================================
+PART HB — DATABASE
+================================================================
+
+Expected migration:
+0.
+
+418. no navigation table.
+
+419. no deep-link table.
+
+420. no back-stack table.
+
+421. no route-history table.
+
+
+================================================================
+PART HC — API
+================================================================
+
+Expected protocol changes:
+0.
+
+No `nativeCanGoBack` server endpoint.
+
+No external-link API unless already source-backed.
+
+
+================================================================
+PART HD — OPENAPI
+================================================================
+
+Expected:
+NOT AFFECTED.
+
+
+================================================================
+PART HE — DEPENDENCIES
+================================================================
+
+Expected:
+0 new deps unless official Capacitor App/Browser plugin is genuinely required and absent.
+
+Do not add:
+
+navigation framework
+native-router
+React Navigation
+Ionic Router
+
+to this React Router app.
+
+
+================================================================
+PART HF — ARCHITECTURE
+================================================================
+
+Verify:
+
+422. one router.
+
+423. one route metadata source.
+
+424. one deep-link parser.
+
+425. one auth callback parser.
+
+426. one external-link utility.
+
+427. one native back coordinator.
+
+428. no domain/native coupling.
+
+
+================================================================
+PART HG — MODULE BOUNDARIES
+================================================================
+
+Native navigation code belongs in Web/platform layer.
+
+No Capacitor import into API/domain packages.
+
+
+================================================================
+PART HH — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART HI — LINT
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART HJ — BUILD
+================================================================
+
+Web/API/shared build PASS.
+
+
+================================================================
+PART HK — CAPACITOR SYNC
+================================================================
+
+If App/Browser plugin or native URL config changes:
+
+429. fresh Web build.
+
+430. sync.
+
+431. inspect changes.
+
+432. no unrelated native churn.
+
+
+================================================================
+PART HL — IOS BUILD
+================================================================
+
+If Xcode available:
+debug compile.
+
+If unavailable:
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+
+================================================================
+PART HM — ANDROID BUILD
+================================================================
+
+If toolchain available:
+debug compile.
+
+Otherwise environment limitation.
+
+
+================================================================
+PART HN — STATIC IOS VALIDATION
+================================================================
+
+If link configuration touched:
+
+433. Info.plist valid.
+
+434. URL schemes.
+
+435. associated domains actual.
+
+436. no permission creep.
+
+
+================================================================
+PART HO — STATIC ANDROID VALIDATION
+================================================================
+
+437. intent filters valid.
+
+438. exported.
+
+439. schemes/hosts.
+
+440. no dangerous permission.
+
+
+================================================================
+PART HP — NO PRODUCTION ASSOCIATION FILE SETUP
+================================================================
+
+Do not deploy:
+
+apple-app-site-association
+assetlinks.json
+
+in this prompt.
+
+Only document external requirement.
+
+
+================================================================
+PART HQ — NO PUSH PROVIDER
+================================================================
+
+Notification-routing foundation only.
+
+No FCM/APNs/OneSignal setup now.
+
+
+================================================================
+PART HR — NO FILE HANDLER COMPLETION
+================================================================
+
+Do not solve downloads/sharing here.
+
+Prompt 5.
+
+
+================================================================
+PART HS — NO LIFECYCLE ENGINE
+================================================================
+
+Do not implement broad background/resume reconciliation here.
+
+Prompt 6.
+
+Only navigation/auth-return interactions needed now.
+
+
+================================================================
+PART HT — SECURITY SCAN
+================================================================
+
+Check new navigation/link code for:
+
+441. unsafe `window.open(raw)`.
+
+442. `location.href = raw`.
+
+443. unchecked Browser.open URL.
+
+444. arbitrary scheme.
+
+445. substring host allowlist.
+
+446. route injection.
+
+447. tenant/persona query trust.
+
+448. sensitive URL logging.
+
+
+================================================================
+PART HU — URL PARSER FUZZ
+================================================================
+
+Test malformed strings:
+
+449. empty.
+
+450. whitespace.
+
+451. `%`.
+
+452. invalid UTF sequences where test environment allows.
+
+453. repeated slashes.
+
+454. `..`.
+
+455. encoded `..`.
+
+456. backslashes.
+
+457. mixed case schemes.
+
+458. very long URLs.
+
+No crash.
+
+
+================================================================
+PART HV — ROUTE PARAM FUZZ
+================================================================
+
+459. empty ID.
+
+460. oversized ID.
+
+461. invalid UUID.
+
+462. encoded slash.
+
+463. extra segments.
+
+Safe 404/rejection.
+
+
+================================================================
+PART HW — EXTERNAL HOST FUZZ
+================================================================
+
+If trusted-host policy exists:
+
+464. exact.
+
+465. subdomain.
+
+466. attacker suffix.
+
+467. attacker prefix.
+
+468. punycode/IDN.
+
+No substring bypass.
+
+
+================================================================
+PART HX — LISTENER LEAK TEST
+================================================================
+
+469. mount shell.
+
+470. navigate.
+
+471. locale switch.
+
+472. persona switch.
+
+473. repeat.
+
+Back/app-url listener count remains one.
+
+
+================================================================
+PART HY — HMR / TEST REMOUNT SAFETY
+================================================================
+
+Development remount should not accumulate native listeners.
+
+
+================================================================
+PART HZ — BACK RACE TEST
+================================================================
+
+Rapid:
+
+474. dialog open.
+
+475. Back x2.
+
+Expected deterministic:
+close dialog, then at most next valid back action according to actual timing.
+
+No double pop from one event.
+
+
+================================================================
+PART IA — DEEP-LINK RACE TEST
+================================================================
+
+A then B rapidly.
+
+476. final route deterministic.
+
+477. stale A resource data not rendered under B.
+
+
+================================================================
+PART IB — DEEP LINK + TENANT SWITCH RACE
+================================================================
+
+478. link A pending.
+
+479. switch B.
+
+480. A resolution late.
+
+No A data.
+
+
+================================================================
+PART IC — DEEP LINK + LOGOUT RACE
+================================================================
+
+481. protected link resolving.
+
+482. logout.
+
+483. response late.
+
+No protected render.
+
+
+================================================================
+PART ID — DEEP LINK + PERSONA SWITCH RACE
+================================================================
+
+Same principle.
+
+
+================================================================
+PART IE — EXTERNAL LINK DOUBLE CLICK
+================================================================
+
+Do not launch two system browsers from rapid double click if UI pending guard is appropriate.
+
+Do not over-lock legitimate repeated opens.
+
+
+================================================================
+PART IF — EXTERNAL LINK FAILURE RECOVERY
+================================================================
+
+Browser plugin/OS failure:
+safe localized error.
+
+Current page stays intact.
+
+
+================================================================
+PART IG — NATIVE BACK ERROR RECOVERY
+================================================================
+
+If listener throws:
+do not crash entire app.
+
+Fix root cause; central handler should be robust.
+
+
+================================================================
+PART IH — ROUTER NAVIGATION ERRORS
+================================================================
+
+Invalid descriptor never reaches unsafe navigate call.
+
+
+================================================================
+PART II — BROWSER PLUGIN ERROR NORMALIZATION
+================================================================
+
+No raw plugin exception.
+
+
+================================================================
+PART IJ — LOCALIZATION KEYS
+================================================================
+
+Any new user-facing copy:
+en/ar parity.
+
+No missing keys.
+
+
+================================================================
+PART IK — HARD-CODED STRING SCAN
+================================================================
+
+Run focused scan on Prompt-4 files.
+
+Unreviewed user-facing strings:
+0.
+
+
+================================================================
+PART IL — RTL/LTR REGRESSION
+================================================================
+
+485. back icons.
+
+486. forward/next icons.
+
+487. breadcrumbs.
+
+488. drawers.
+
+489. bottom nav.
+
+490. external-link icon.
+
+No semantic reversal.
+
+
+================================================================
+PART IM — NATIVE BACK SEMANTIC IN RTL
+================================================================
+
+Explicitly test:
+
+Arabic RTL + Android back
+
+must navigate previous history, not "visually left/right" logic.
+
+
+================================================================
+PART IN — ACCESSIBILITY FOCUS AFTER BACK
+================================================================
+
+491. close dialog.
+
+492. close drawer.
+
+493. detail→list.
+
+494. invalid link fallback.
+
+No lost body focus where avoidable.
+
+
+================================================================
+PART IO — MANUAL DEVICE LIMITATIONS
+================================================================
+
+Do not claim:
+
+real Android hardware Back verified
+real iOS Universal Link verified
+real App Link domain verification
+real system-browser UX
+
+unless actually run.
+
+Use automated/static evidence and report manual/device caveats honestly.
+
+
+================================================================
+PART IP — DOCUMENTATION
+================================================================
+
+Update existing living docs minimally with ACTUAL:
+
+495. canonical back priority.
+
+496. Android root policy.
+
+497. iOS navigation model.
+
+498. overlay/back semantics.
+
+499. Assessment back safety.
+
+500. unsaved form behavior.
+
+501. internal/external link classification.
+
+502. supported outgoing schemes.
+
+503. blocked schemes.
+
+504. system-browser strategy.
+
+505. resource deep-link strategy.
+
+506. Universal/App Link repository-side status.
+
+507. route-history/fallback strategy.
+
+508. focus/scroll restoration approach.
+
+509. Prompt-5 handoff.
+
+Do NOT create giant standalone native-navigation report.
+
+
+================================================================
+PART IQ — GIT BOUNDARY
+================================================================
+
+510. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+511. Preserve unrelated worktree changes.
+
+
+================================================================
+PART IR — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+512. adding a second router.
+
+513. using React Navigation.
+
+514. using Ionic Router without existing architecture need.
+
+515. hardcoding every Back to `/dashboard`.
+
+516. exiting app from detail routes.
+
+517. globally disabling Android back.
+
+518. ignoring dialogs/drawers.
+
+519. adding a new fake iOS navigation controller.
+
+520. implementing swipe-back globally without source.
+
+521. using URL substring checks.
+
+522. opening arbitrary schemes.
+
+523. allowing javascript/data URLs.
+
+524. passing raw deep-link URL directly to navigate.
+
+525. trusting tenant from URL.
+
+526. trusting role/persona from URL.
+
+527. bypassing route guards.
+
+528. weakening API authorization.
+
+529. weakening RLS.
+
+530. opening authenticated download endpoints in external browser as a shortcut.
+
+531. clearing all route state on every Back.
+
+532. resetting Assessment on Back.
+
+533. auto-submitting Assessment on Back.
+
+534. discarding dirty form against existing policy.
+
+535. breaking browser Back/Forward.
+
+536. duplicating app URL listener.
+
+537. adding push.
+
+538. adding file features.
+
+539. adding production AASA/assetlinks hosting.
+
+540. adding cloud.
+
+541. claiming real-device verification that was not run.
+
+542. committing/pushing.
+
+
+================================================================
+PART IS — BLOCKING CONDITIONS
+================================================================
+
+Prompt 4 is NOT COMPLETE if:
+
+543. Android back exits from ordinary detail route.
+
+544. system back causes double navigation.
+
+545. open dialog/drawer Back also pops route.
+
+546. critical root behavior is undefined/broken.
+
+547. logout allows Back to private content.
+
+548. active Assessment can be accidentally abandoned/reset by native Back contrary to source.
+
+549. external-link utility opens unsafe scheme.
+
+550. open redirect/general link parser vulnerability exists.
+
+551. cross-Tenant deep link leaks data.
+
+552. URL can set role/persona authority.
+
+553. auth callbacks are misclassified as resource links.
+
+554. duplicate deep-link delivery causes duplicate route action.
+
+555. system browser link breaks current app state.
+
+556. browser/PWA Back/Forward regresses.
+
+557. Prompt-3 OAuth/deep-link auth regresses.
+
+558. critical accessibility focus is broken.
+
+559. Typecheck/build fails due Prompt-4 work.
+
+
+================================================================
+PART IT — QUALITY GATES
+================================================================
+
+Required source-backed:
+
+560. Master Architecture Navigation Reconciliation:
+PASS.
+
+561. React Router Canonical:
+PASS.
+
+562. Native Back Coordinator:
+PASS / N/A.
+
+563. Android System Back:
+PASS / N/A.
+
+564. Dialog Back:
+PASS.
+
+565. Drawer Back:
+PASS / N/A.
+
+566. Sheet Back:
+PASS / N/A.
+
+567. Route Back:
+PASS.
+
+568. Root Policy:
+PASS.
+
+569. App Exit:
+PASS / N/A.
+
+570. iOS Navigation Model:
+PASS.
+
+571. Browser Back/Forward:
+PASS.
+
+572. List→Detail→Back:
+PASS.
+
+573. Scroll Restoration:
+PASS / actual.
+
+574. Focus Restoration:
+PASS.
+
+575. Unsaved Form Integration:
+PASS / N/A.
+
+576. Assessment Back Safety:
+PASS.
+
+577. External Link Classification:
+PASS.
+
+578. HTTPS External Links:
+PASS.
+
+579. Unsafe Schemes:
+BLOCKED.
+
+580. System Browser:
+PASS / N/A.
+
+581. mailto:
+PASS / N/A.
+
+582. tel:
+PASS / N/A.
+
+583. General Deep Links:
+PASS.
+
+584. Cold Deep Link:
+PASS.
+
+585. Warm Deep Link:
+PASS.
+
+586. Duplicate Link Delivery:
+PASS.
+
+587. Cross-Tenant Link:
+BLOCKED.
+
+588. Peer Resource Link:
+BLOCKED.
+
+589. Platform Admin Academic Link:
+BLOCKED.
+
+590. Auth Callback Separation:
+PASS.
+
+591. Universal Links App Side:
+PASS / DEFERRED-EXTERNAL / N/A.
+
+592. Android App Links App Side:
+PASS / DEFERRED-EXTERNAL / N/A.
+
+593. Prompt-3 Auth Regression:
+PASS.
+
+594. Prompt-2 Shell Regression:
+PASS.
+
+595. Phase-10 IA Regression:
+PASS.
+
+596. Phase-10 Accessibility Regression:
+PASS.
+
+597. Phase-9 Representative Regression:
+PASS.
+
+598. RLS Representative Regression:
+PASS.
+
+599. Typecheck:
+PASS.
+
+600. Lint:
+PASS.
+
+601. Web Build:
+PASS.
+
+602. API Build:
+PASS.
+
+603. Capacitor Sync:
+PASS / N/A.
+
+604. Android Build:
+PASS / ENV-LIMITED / N/A.
+
+605. iOS Build:
+PASS / ENV-LIMITED / N/A.
+
+606. Architecture:
+PASS.
+
+607. Module Boundaries:
+PASS.
+
+608. OpenAPI:
+NOT AFFECTED.
+
+609. db:check:
+PASS.
+
+610. db:generate:
+CLEAN.
+
+
+================================================================
+PART IU — REPEATABILITY
+================================================================
+
+Repeat high-risk flows twice:
+
+611. Dialog Back:
+PASS x2.
+
+612. Drawer Back:
+PASS x2 / N/A.
+
+613. Route Back:
+PASS x2.
+
+614. Root Back:
+PASS x2 / N/A.
+
+615. Assessment Back:
+PASS x2.
+
+616. Logout + Back:
+PASS x2.
+
+617. User A→B + Back:
+PASS x2.
+
+618. External HTTPS:
+PASS x2.
+
+619. Unsafe Scheme:
+BLOCKED x2.
+
+620. Cold Deep Link:
+PASS x2.
+
+621. Warm Deep Link:
+PASS x2.
+
+622. Duplicate Deep Link:
+PASS x2.
+
+623. Unauthorized Deep Link:
+BLOCKED x2.
+
+624. Cross-Tenant Link:
+BLOCKED x2.
+
+625. Browser Back/Forward:
+PASS x2.
+
+626. Prompt-3 OAuth Callback:
+PASS x2 / N/A.
+
+627. Focus Restoration:
+PASS x2.
+
+628. Web Regression:
+PASS x2.
+
+629. Local Verify:
+PASS x2 where canonical.
+
+630. Flaky Core Tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-3 deep-link foundation reused
+[ ] Master Architecture navigation re-read
+[ ] no second router
+[ ] no invented native navigation stack
+
+ROUTER
+[ ] React Router canonical
+[ ] protected routes
+[ ] role-aware roots
+[ ] route metadata reused
+[ ] no duplicate screen registry
+
+ANDROID BACK
+[ ] one listener
+[ ] listener cleanup
+[ ] dialog first
+[ ] drawer first
+[ ] sheet/popover actual
+[ ] route history next
+[ ] root policy last
+[ ] no double-pop
+[ ] no premature exit
+
+ROOT POLICY
+[ ] Student root
+[ ] Teacher root
+[ ] Admin root
+[ ] Platform Admin root
+[ ] source-backed behavior
+[ ] no hardcoded dashboard assumption
+
+APP EXIT
+[ ] Android only if actual
+[ ] no exit on detail
+[ ] no exit with dialog
+[ ] no iOS/Web exit logic
+[ ] double-back only if source-backed
+
+IOS
+[ ] no fake native stack
+[ ] in-app Back uses Router
+[ ] WebView navigation coherent
+[ ] no invented swipe system
+[ ] external links safe
+
+OVERLAYS
+[ ] dialog
+[ ] drawer
+[ ] sheet / N/A
+[ ] menu/popover
+[ ] no simultaneous route pop
+[ ] focus restoration
+
+FORMS
+[ ] existing unsaved policy reused
+[ ] Android back integrated
+[ ] deep-link navigation behavior coherent
+[ ] no wrong-tenant draft submission
+
+ASSESSMENT
+[ ] active Attempt safe
+[ ] native Back uses canonical leave policy
+[ ] answers preserved
+[ ] timer preserved
+[ ] no auto-submit
+[ ] no duplicate Attempt
+
+HISTORY
+[ ] list→detail→back
+[ ] filters
+[ ] pagination
+[ ] sort
+[ ] scroll actual
+[ ] focus actual
+[ ] direct/deep-link entry fallback
+[ ] callback not reusable history
+
+LOGOUT
+[ ] Back cannot reveal private screen
+[ ] browser Back guarded
+[ ] Android Back guarded
+[ ] stale DOM/cache absent
+
+USER A→B
+[ ] history
+[ ] Back
+[ ] Forward
+[ ] no A data
+
+TENANT
+[ ] route revalidation
+[ ] history
+[ ] no cross-Tenant stale resource
+
+PERSONA
+[ ] actual / N/A
+[ ] history revalidated
+[ ] no privileged page restore
+
+EXTERNAL LINKS
+[ ] inventory
+[ ] internal vs external classification
+[ ] one helper
+[ ] URL parser
+[ ] HTTPS
+[ ] HTTP policy
+[ ] system browser
+[ ] safe failure UX
+
+UNSAFE SCHEMES
+[ ] javascript blocked
+[ ] data blocked
+[ ] file blocked
+[ ] vbscript blocked
+[ ] intent blocked unless explicitly safe/source-backed
+[ ] raw custom schemes blocked unless canonical
+
+MAILTO
+[ ] source-backed / N/A
+[ ] user action
+[ ] no secrets
+
+TEL
+[ ] source-backed / N/A
+[ ] user action
+[ ] no secrets
+
+HOST VALIDATION
+[ ] exact parsing
+[ ] no substring allowlist
+[ ] evil suffix blocked
+[ ] subdomain policy explicit
+[ ] dev ports scoped
+
+WINDOW.OPEN
+[ ] audited
+[ ] no arbitrary raw URL
+[ ] target blank safe
+[ ] Web behavior preserved
+
+SYSTEM BROWSER
+[ ] actual / N/A
+[ ] current route preserved
+[ ] no auth token in URL
+[ ] return safe
+[ ] failure localized
+
+GENERAL DEEP LINKS
+[ ] strict parser
+[ ] canonical route descriptor
+[ ] no raw URL navigate
+[ ] cold start
+[ ] warm app
+[ ] duplicate event
+[ ] malformed path
+[ ] unsupported scheme
+[ ] query allowlist
+[ ] normal route guards
+[ ] API auth
+[ ] RLS
+
+AUTH CALLBACK SEPARATION
+[ ] callback classified separately
+[ ] resource parser cannot consume OAuth callback
+[ ] Prompt-3 state/PKCE unchanged
+[ ] callback history cleaned
+
+CROSS-TENANT
+[ ] deep link cannot auto-elevate
+[ ] membership validated
+[ ] resource auth
+[ ] no flash
+
+PERSONA
+[ ] URL cannot set role
+[ ] URL cannot set Admin
+[ ] canonical persona only
+
+ACADEMIC YEAR
+[ ] historical route safe
+[ ] no forced current Year
+
+PEER RESOURCE
+[ ] Student peer blocked
+[ ] unreleased Grade blocked
+[ ] unreleased Assessment blocked
+[ ] answer key blocked
+
+PLATFORM ADMIN
+[ ] tenant academic deep link blocked absent explicit authority
+
+NOTIFICATION FOUNDATION
+[ ] generic secure target routing ready
+[ ] no push provider
+[ ] no authority in notification target
+
+UNIVERSAL LINKS
+[ ] source decision
+[ ] repository app-side config actual / N/A
+[ ] external verification deferred honestly
+
+APP LINKS
+[ ] source decision
+[ ] repository app-side config actual / N/A
+[ ] external verification deferred honestly
+
+FOCUS
+[ ] overlay close restore
+[ ] detail→list
+[ ] deep-link arrival
+[ ] logout
+[ ] no hidden-node focus
+
+SCROLL
+[ ] list context actual
+[ ] no blanket scroll-to-top on pop
+[ ] no giant new scroll-state system unless justified
+
+RTL
+[ ] Back semantic still backward
+[ ] visual icons correct
+[ ] external-link icon correct
+[ ] breadcrumb direction
+[ ] no semantic reversal
+
+LOCALIZATION
+[ ] invalid-link text en/ar
+[ ] cannot-open-link en/ar
+[ ] exit text if actual en/ar
+[ ] hardcoded new UI strings 0
+
+ACCESSIBILITY
+[ ] native back leaves valid focus
+[ ] no overlay trap leak
+[ ] external-link controls named
+[ ] route focus preserved
+
+SECURITY
+[ ] arbitrary URL open 0
+[ ] open redirect 0
+[ ] tenant escalation 0
+[ ] persona escalation 0
+[ ] role escalation 0
+[ ] callback misclassification 0
+[ ] sensitive URL logs 0
+[ ] API/RLS unchanged
+
+PROMPT-3
+[ ] auth bootstrap
+[ ] OAuth
+[ ] callback
+[ ] returnTo
+[ ] open redirect
+[ ] deep-link auth
+[ ] no duplicate listener
+
+PROMPT-2
+[ ] shell
+[ ] status bar
+[ ] safe area
+[ ] system-browser return
+[ ] drawer/dialog
+
+PHASE-10
+[ ] IA
+[ ] navigation
+[ ] breadcrumbs
+[ ] route guards
+[ ] responsive
+[ ] accessibility
+[ ] focus
+
+PHASE-9
+[ ] report route
+[ ] export representative
+[ ] privacy
+
+RLS
+[ ] Student peer
+[ ] Teacher cross-Offering
+[ ] cross-Tenant
+[ ] Platform Admin academic boundary
+
+IOS
+[ ] static link config actual / N/A
+[ ] no permission creep
+[ ] compile actual status
+
+ANDROID
+[ ] back config
+[ ] intent filters
+[ ] exported
+[ ] no permission creep
+[ ] compile actual status
+
+PLUGINS
+[ ] App actual / N/A
+[ ] Browser actual / N/A
+[ ] no navigation framework
+[ ] no unrelated plugin
+[ ] versions compatible
+
+API
+[ ] protocol unchanged
+[ ] OpenAPI NOT AFFECTED
+
+DB
+[ ] migration 0
+[ ] no route-history table
+[ ] no deep-link table
+[ ] db:check
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] minimal
+[ ] no React Navigation
+[ ] no Ionic Router
+[ ] no new state manager
+[ ] no unrelated upgrades
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS
+[ ] Android actual status
+[ ] iOS actual status
+
+CAPACITOR
+[ ] sync if needed
+[ ] listener registration one
+[ ] no native churn
+
+REPEATABILITY
+[ ] dialog Back PASS x2
+[ ] drawer Back PASS x2 / N/A
+[ ] route Back PASS x2
+[ ] root Back PASS x2 / N/A
+[ ] Assessment Back PASS x2
+[ ] logout Back PASS x2
+[ ] external HTTPS PASS x2
+[ ] unsafe schemes BLOCKED x2
+[ ] cold deep link PASS x2
+[ ] warm deep link PASS x2
+[ ] duplicate link PASS x2
+[ ] unauthorized deep link BLOCKED x2
+[ ] cross-Tenant link BLOCKED x2
+[ ] browser Back/Forward PASS x2
+[ ] focus restore PASS x2
+[ ] Web regression PASS x2
+[ ] Local Verify PASS x2 / actual
+[ ] flaky core tests 0
+
+EXTERNAL
+[ ] AASA hosting not done
+[ ] assetlinks hosting not done
+[ ] push provider not done
+[ ] production cloud NONE
+[ ] production signing NONE
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+NATIVE BACK:
+
+
+ANDROID SYSTEM BACK
+        │
+        ▼
+NATIVE NAV COORDINATOR
+        │
+        ├── DIALOG OPEN? ───── YES → CLOSE
+        │
+        ├── DRAWER OPEN? ───── YES → CLOSE
+        │
+        ├── SHEET/POPOVER? ─── YES → CLOSE
+        │
+        ├── ROUTER CAN GO BACK?
+        │          │
+        │          YES → REACT ROUTER BACK
+        │
+        └── TRUE ROOT
+                   │
+                   ▼
+             SOURCE-BACKED
+              ROOT POLICY
+
+
+No second native route stack.
+
+
+================================================================
+OUTGOING LINK TARGET
+================================================================
+
+CLICKED TARGET
+     │
+     ▼
+STRICT URL CLASSIFIER
+     │
+     ├── INTERNAL APP ROUTE
+     │        └── React Router
+     │
+     ├── AUTH FLOW
+     │        └── Prompt-3 OAuth launcher
+     │
+     ├── APPROVED HTTPS EXTERNAL
+     │        └── System browser
+     │
+     ├── APPROVED mailto/tel
+     │        └── OS handler
+     │
+     └── UNSAFE/UNKNOWN
+              └── BLOCK
+
+
+================================================================
+INCOMING LINK TARGET
+================================================================
+
+OS / BROWSER LINK
+      │
+      ▼
+ONE APP URL LISTENER
+      │
+      ▼
+STRICT CLASSIFIER
+   ┌──┴─────────────────────┐
+   ▼                        ▼
+AUTH CALLBACK          RESOURCE LINK
+   │                        │
+   ▼                        ▼
+PROMPT-3 HANDLER       ROUTE PARSER
+                            │
+                            ▼
+                       AUTH READY
+                            │
+                            ▼
+                    NORMAL ROUTE GUARDS
+                            │
+                            ▼
+                       API / RLS
+
+
+================================================================
+ROUTE HISTORY TARGET
+================================================================
+
+LIST
+(filters/page/scroll)
+   │
+   ▼
+DETAIL
+   │
+   ▼
+SYSTEM BACK
+   │
+   ▼
+LIST CONTEXT
+
+
+Where current architecture supports context restoration.
+
+
+================================================================
+ASSESSMENT BACK TARGET
+================================================================
+
+ACTIVE ATTEMPT
+      │
+      ▼
+SYSTEM BACK
+      │
+      ▼
+CANONICAL ASSESSMENT LEAVE POLICY
+      │
+  ┌───┴────────┐
+  ▼            ▼
+STAY          LEAVE SAFELY
+  │            │
+  ▼            ▼
+ATTEMPT      SAME SERVER
+PRESERVED    ATTEMPT STATE
+
+
+Never:
+Back → new Attempt
+Back → auto-submit
+
+
+================================================================
+EXTERNAL BROWSER TARGET
+================================================================
+
+APP ROUTE
+   │
+   ▼
+OPEN APPROVED EXTERNAL LINK
+   │
+   ▼
+SYSTEM BROWSER
+   │
+   ▼
+USER RETURNS
+   │
+   ▼
+SAME APP ROUTE / SESSION
+
+
+No accidental full WebView replacement.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone navigation report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- router implementation
+- root routes
+- back policy
+- plugin usage
+- external domains
+- supported schemes
+- Universal/App Link state
+- build results
+- test counts
+- PASS values
+
+If required Native Navigation blockers remain:
+
+PHASE 11 — PROMPT 4: NOT COMPLETE
+
+with exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 11 — PROMPT 4: COMPLETE
+or
+PHASE 11 — PROMPT 4: NOT COMPLETE
+
+
+Native Navigation + Back + External Links:
+<PASS / NOT COMPLETE>
+
+
+Master Architecture Navigation Reconciliation:
+<PASS / FAIL>
+
+Canonical Router:
+<actual>
+
+Second Native Router:
+NONE
+
+
+Native Back Coordinator:
+<PASS / N/A / FAIL>
+
+Implementation:
+<actual>
+
+Listener Count:
+<actual>
+
+Listener Leaks:
+<0 / actual>
+
+
+Android System Back:
+<PASS / N/A / FAIL>
+
+Dialog Priority:
+<actual>
+
+Drawer Priority:
+<actual>
+
+Sheet/Popover Priority:
+<actual>
+
+Route Back:
+<actual>
+
+Root Policy:
+<actual>
+
+Premature App Exit:
+<0 / actual>
+
+Double Navigation:
+<0 / actual>
+
+
+Root Routes:
+<actual>
+
+Student Root:
+<actual>
+
+Teacher Root:
+<actual>
+
+Admin Root:
+<actual>
+
+Platform Admin Root:
+<actual>
+
+
+App Exit:
+<PASS / N/A / FAIL>
+
+Policy:
+<actual>
+
+Double-Back Exit:
+<YES SOURCE-BACKED / NO / N/A>
+
+iOS/Web Exit Logic:
+NONE
+
+
+iOS Navigation:
+<PASS / FAIL>
+
+React Router Back:
+<PASS / FAIL>
+
+Native Duplicate Stack:
+NONE
+
+Swipe-Back Implementation Added:
+<NO / actual source-backed>
+
+
+Overlay Back:
+<PASS / FAIL>
+
+Dialogs:
+<PASS / FAIL>
+
+Drawer:
+<PASS / N/A / FAIL>
+
+Bottom Sheet:
+<PASS / N/A / FAIL>
+
+Popover/Menu:
+<PASS / N/A / FAIL>
+
+Overlay + Route Double Pop:
+0
+
+
+Assessment Back:
+<PASS / FAIL>
+
+Canonical Leave Policy:
+<actual>
+
+Attempt Reset:
+0
+
+Duplicate Attempt:
+0
+
+Automatic Submit:
+0
+
+Answer Loss:
+<0 / actual>
+
+
+Unsaved Forms:
+<PASS / N/A / FAIL>
+
+Existing Guard Reused:
+<YES / N/A>
+
+Native-Specific Divergent Guard:
+NONE
+
+
+History:
+<PASS / FAIL>
+
+List→Detail→Back:
+<PASS / FAIL>
+
+Filters Preserved:
+<actual>
+
+Pagination Preserved:
+<actual>
+
+Sort Preserved:
+<actual>
+
+Scroll Restoration:
+<actual>
+
+Focus Restoration:
+<PASS / FAIL>
+
+
+Logout + Back:
+<PASS / FAIL>
+
+Private Route Rendered After Logout:
+0
+
+
+User A→B + History:
+<PASS / FAIL>
+
+User-A Data Restored:
+0
+
+
+Tenant Switch + History:
+<PASS / N/A / FAIL>
+
+Cross-Tenant Data Restored:
+0
+
+
+Persona Switch + History:
+<PASS / N/A / FAIL>
+
+Privileged Route Restored:
+0
+
+
+External Link Architecture:
+<PASS / FAIL>
+
+Canonical Helper:
+<actual>
+
+Internal Routes:
+<React Router / actual>
+
+External HTTPS:
+<actual>
+
+System Browser:
+<actual / N/A>
+
+
+Allowed Outgoing Schemes:
+<actual>
+
+Blocked Schemes:
+<actual>
+
+javascript:
+BLOCKED
+
+data:
+BLOCKED
+
+file:
+BLOCKED
+
+Unsafe intent:
+<BLOCKED / N/A>
+
+
+HTTP Policy:
+<actual>
+
+Arbitrary Raw URL Open:
+0
+
+Substring Host-Allowlist Bugs:
+0
+
+
+mailto:
+<PASS / N/A / FAIL>
+
+tel:
+<PASS / N/A / FAIL>
+
+Other Source-Backed Schemes:
+<actual / NONE>
+
+
+External-Link Failure UX:
+<PASS / FAIL>
+
+Raw Native Exceptions:
+0
+
+
+General Deep Links:
+<PASS / FAIL>
+
+Parser:
+<actual>
+
+Cold Start:
+<PASS / FAIL>
+
+Warm App:
+<PASS / FAIL>
+
+Duplicate Delivery:
+<SAFE / FAIL>
+
+Unsupported Scheme:
+<BLOCKED / actual>
+
+Malformed Path:
+<SAFE / FAIL>
+
+Raw URL Passed Directly To Router:
+NO
+
+
+Auth Callback Separation:
+<PASS / FAIL>
+
+OAuth Callback Misclassified As Resource Link:
+0
+
+Resource Link Misclassified As OAuth:
+0
+
+
+Cross-Tenant Deep Link:
+BLOCKED
+
+Peer Student Resource Link:
+BLOCKED
+
+Teacher Cross-Offering Link:
+BLOCKED
+
+Platform Admin Implicit Academic Link:
+BLOCKED
+
+Unreleased Resource Link:
+<BLOCKED / actual>
+
+
+Universal Links:
+<PASS APP-SIDE / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Associated Domain App Config:
+<actual / N/A>
+
+External AASA Verification:
+<actual / N/A>
+
+
+Android App Links:
+<PASS APP-SIDE / DEFERRED-EXTERNAL / N/A / FAIL>
+
+Intent Filter:
+<actual / N/A>
+
+External assetlinks Verification:
+<actual / N/A>
+
+
+Notification Routing Foundation:
+<PASS / N/A / FAIL>
+
+Push Provider Added:
+NO
+
+
+Bottom Navigation Deep Links:
+<PASS / N/A / FAIL>
+
+Sidebar Active State:
+<PASS / FAIL>
+
+Breadcrumb Deep Links:
+<PASS / FAIL>
+
+Private Metadata Breadcrumb Leak:
+0
+
+Private Page-Title Leak:
+0
+
+
+Focus:
+<PASS / FAIL>
+
+Dialog Close Restore:
+<PASS / FAIL>
+
+Drawer Close Restore:
+<PASS / N/A / FAIL>
+
+Detail→List:
+<PASS / actual>
+
+Invalid-Link Fallback:
+<PASS / FAIL>
+
+
+RTL / LTR:
+<PASS / FAIL>
+
+Android Back Semantic Direction:
+CORRECT
+
+Back Icons:
+<PASS / FAIL>
+
+Breadcrumbs:
+<PASS / FAIL>
+
+External-Link UI:
+<PASS / FAIL>
+
+
+Localization:
+<PASS / FAIL>
+
+New English Keys:
+<actual>
+
+New Arabic Keys:
+<actual>
+
+Missing Required Keys:
+0
+
+Hardcoded Prompt-4 UI Strings:
+0
+
+
+Prompt-3 Auth Regression:
+<PASS / FAIL>
+
+OAuth Callback:
+<PASS / N/A / FAIL>
+
+ReturnTo:
+<PASS / FAIL>
+
+Open Redirect:
+<BLOCKED / FAIL>
+
+Session Bootstrap:
+<PASS / FAIL>
+
+Duplicate App URL Listener:
+<0 / actual>
+
+
+Prompt-2 Shell Regression:
+<PASS / FAIL>
+
+Drawer:
+<PASS / FAIL>
+
+Dialogs:
+<PASS / FAIL>
+
+System Browser Return:
+<PASS / N/A / FAIL>
+
+Safe Area:
+<PASS / FAIL>
+
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+IA:
+<PASS / FAIL>
+
+Navigation:
+<PASS / FAIL>
+
+Route Guards:
+<PASS / FAIL>
+
+Responsive:
+<PASS / FAIL>
+
+Accessibility:
+<PASS / FAIL>
+
+Focus:
+<PASS / FAIL>
+
+
+Phase-9 Representative Regression:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / N/A / FAIL>
+
+Privacy:
+<PASS / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+RLS Representative Regression:
+<PASS / FAIL>
+
+
+iOS Native Config:
+<PASS / N/A / FAIL>
+
+URL Schemes:
+<actual / N/A>
+
+Universal Links:
+<actual / N/A>
+
+New Permissions:
+NONE
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Android Native Config:
+<PASS / N/A / FAIL>
+
+Back Listener:
+<actual / N/A>
+
+Intent Filters:
+<actual / N/A>
+
+App Links:
+<actual / N/A>
+
+Exported Components:
+<actual / N/A>
+
+New Dangerous Permissions:
+NONE
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Native Plugins:
+<actual>
+
+New Plugins:
+<actual / NONE>
+
+App Plugin:
+<actual / N/A>
+
+Browser Plugin:
+<actual / N/A>
+
+Navigation Framework Added:
+NONE
+
+
+Capacitor Sync:
+<PASS / N/A / FAIL>
+
+Unexpected Native Churn:
+<0 / actual>
+
+
+API Protocol Changes:
+NONE
+
+OpenAPI:
+NOT AFFECTED
+
+
+Migration Required:
+NO
+
+New Migration:
+NONE
+
+Navigation Tables:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+React Navigation:
+NONE
+
+Ionic Router:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Dialog Back:
+<PASS x2 / FAIL>
+
+Drawer Back:
+<PASS x2 / N/A / FAIL>
+
+Route Back:
+<PASS x2 / FAIL>
+
+Root Back:
+<PASS x2 / N/A / FAIL>
+
+Assessment Back:
+<PASS x2 / FAIL>
+
+Logout + Back:
+<PASS x2 / FAIL>
+
+User A→B + Back:
+<PASS x2 / FAIL>
+
+External HTTPS:
+<PASS x2 / FAIL>
+
+Unsafe Scheme:
+<BLOCKED x2 / FAIL>
+
+Cold Deep Link:
+<PASS x2 / FAIL>
+
+Warm Deep Link:
+<PASS x2 / FAIL>
+
+Duplicate Deep Link:
+<PASS x2 / FAIL>
+
+Unauthorized Deep Link:
+<BLOCKED x2 / FAIL>
+
+Cross-Tenant Link:
+<BLOCKED x2 / FAIL>
+
+Browser Back/Forward:
+<PASS x2 / FAIL>
+
+Prompt-3 OAuth Callback:
+<PASS x2 / N/A / FAIL>
+
+Focus Restoration:
+<PASS x2 / FAIL>
+
+Web Regression:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / N/A / FAIL>
+
+Flaky Core Tests:
+<actual>
+
+
+External Universal/App Link Verification Still Required:
+<actual / NONE>
+
+Manual Device Navigation Checks Not Performed:
+<actual / NONE>
+
+Known Environment-Only Limitations:
+<actual / NONE>
+
+
+Known Native Back Blockers:
+<0 OR exact>
+
+Known External-Link Security Blockers:
+<0 OR exact>
+
+Known Deep-Link Blockers:
+<0 OR exact>
+
+Known History/Focus Blockers:
+<0 OR exact>
+
+Known Prompt-3 Regressions:
+<0 OR exact>
+
+Known Prompt-2 Regressions:
+<0 OR exact>
+
+Known Web/PWA Regressions:
+<0 OR exact>
+
+
+Cloud:
+NONE
+
+Push Provider:
+NONE
+
+Production AASA Hosting:
+NONE
+
+Production assetlinks Hosting:
+NONE
+
+Production Signing:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-11 Prompt-4 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-4 gates pass:
+
+READY FOR PHASE 11 PROMPT 5
+
+Otherwise:
+
+NOT READY FOR PHASE 11 PROMPT 5
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 11 — PROMPT 5/~10
+
+NATIVE FILES
++
+UPLOADS
++
+DOWNLOADS
++
+FILE PICKER
++
+DOCUMENT PICKER
++
+CAMERA / PHOTO LIBRARY WHERE SOURCE-BACKED
++
+SHARE SHEET
++
+NATIVE VIEW / OPEN FILE
++
+PRIVATE STORAGE AUTHORIZATION
++
+SIGNED DOWNLOADS WHERE ACTUAL
++
+TEMP FILE LIFECYCLE
++
+MIME / EXTENSION VALIDATION
++
+FILE SIZE
++
+UPLOAD PROGRESS
++
+BACKGROUND INTERRUPTION
++
+AUTH EXPIRY
++
+NO DUPLICATE UPLOAD
++
+DOWNLOAD PERMISSIONS
++
+IOS FILES
++
+ANDROID STORAGE SCOPED ACCESS
++
+NO MANAGE_EXTERNAL_STORAGE
++
+LEAST PRIVILEGE
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+ACCESSIBILITY
++
+WEB/PWA FALLBACK
++
+NO CLOUD STORAGE MIGRATION
++
+NO DOMAIN CHANGES
+
+
+Prompt 5 will implement the actual source-backed native file/upload/download/share capabilities while preserving the existing private-storage authorization model and without introducing broad device-storage permissions.
+
+Do not begin Phase 11 Prompt 5 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

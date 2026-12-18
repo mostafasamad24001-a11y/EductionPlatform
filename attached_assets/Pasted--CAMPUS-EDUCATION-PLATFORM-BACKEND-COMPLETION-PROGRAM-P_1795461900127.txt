@@ -1,0 +1,995 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 0 OF 11
+# BACKEND BASELINE VERIFICATION
+
+You are now authorized to begin:
+
+# PHASE 0 — BACKEND BASELINE VERIFICATION
+
+The Backend Completion roadmap has already been explained.
+
+This phase establishes the trustworthy technical baseline BEFORE any backend implementation begins.
+
+The existing Campus backend is real and substantial.
+
+It includes a Fastify + TypeScript API, PostgreSQL/Drizzle architecture, shared Zod contracts, authentication, multi-tenancy, RBAC, academic domains, attendance, assignments, assessments, grades, content/files, notifications, support, reports and audit infrastructure.
+
+However, the previous Backend Discovery Audit inspected the source without executing the backend validation pipeline.
+
+Therefore Phase 0 must determine:
+
+# WHAT ACTUALLY PASSES RIGHT NOW?
+
+This phase is verification only.
+
+Do NOT fix discovered problems yet.
+
+---
+
+# 1. PHASE OBJECTIVE
+
+Establish an evidence-based baseline for:
+
+- repository state,
+- backend package structure,
+- package scripts,
+- environment requirements,
+- backend typecheck,
+- shared-package typecheck where relevant,
+- backend lint,
+- backend test suite,
+- shared/database tests where safe,
+- backend build,
+- OpenAPI generation/validation if part of normal scripts,
+- test database requirements,
+- integration test requirements,
+- skipped/disabled tests,
+- build warnings,
+- environment limitations.
+
+At the end we need to know exactly what condition the backend is in BEFORE Phase 1 modifies anything.
+
+---
+
+# 2. ABSOLUTE NO-MODIFICATION RULE
+
+Phase 0 is READ-ONLY with respect to repository code and data.
+
+Do NOT:
+
+- edit source files,
+- edit configuration,
+- edit package.json,
+- update lockfiles,
+- install packages,
+- upgrade packages,
+- generate permanent artifacts into tracked source directories,
+- modify migrations,
+- create migrations,
+- modify database schemas,
+- change RLS policies,
+- seed production/development data,
+- fix failing tests,
+- modify tests,
+- deploy anything.
+
+If a command would modify source or database state:
+
+do not run it.
+
+---
+
+# 3. GIT SAFETY
+
+Do NOT run:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Read-only Git commands are allowed.
+
+At the beginning record:
+
+- branch,
+- HEAD,
+- working-tree status,
+- modified files,
+- untracked files.
+
+Do not discard or overwrite any existing user work.
+
+---
+
+# 4. DATABASE SAFETY — CRITICAL
+
+Some backend tests appear to depend on PostgreSQL.
+
+You must NOT connect tests to:
+
+- production database,
+- hosted production Supabase,
+- any unknown shared database,
+- any database whose isolation cannot be proven.
+
+Before running any DB-dependent test:
+
+inspect the test configuration and determine exactly how the test database is selected.
+
+You may inspect environment-variable NAMES and test configuration.
+
+Do NOT print secret values.
+
+---
+
+# 5. SAFE TEST DATABASE RULE
+
+Only run DB-mutating integration tests if you can prove from repository configuration that they use a dedicated disposable/local TEST database.
+
+Examples of acceptable evidence:
+
+- explicit test-only database URL configuration,
+- isolated local PostgreSQL test database,
+- repository-created temporary test database,
+- test container/database explicitly intended for automated tests.
+
+If this cannot be proven:
+
+DO NOT run DB-mutating tests.
+
+Instead report:
+
+`BLOCKED — SAFE ISOLATED TEST DATABASE NOT CONFIRMED`
+
+This is not automatically a backend failure.
+
+---
+
+# 6. DO NOT CREATE A TEST DATABASE YET
+
+If the repository expects a PostgreSQL test database but none is currently available:
+
+do NOT create one in Phase 0 unless the repository already has a documented non-destructive canonical command that provisions an isolated test database safely.
+
+If safe provisioning is unclear:
+
+report the requirement.
+
+Do not improvise.
+
+---
+
+# 7. PRODUCTION PROVIDERS
+
+Do NOT contact production:
+
+- Supabase Auth
+- Supabase Storage
+- email provider
+- SMS provider
+- push service
+- OAuth provider
+- external production APIs.
+
+Tests should remain local/mock/test-provider based.
+
+If provider credentials are required for a check:
+
+report:
+
+`PROVIDER-DEPENDENT — NOT VERIFIED IN PHASE 0`
+
+---
+
+# 8. INSPECT PACKAGE SCRIPTS FIRST
+
+Before running commands, inspect:
+
+- root package scripts,
+- `apps/api` scripts,
+- `packages/shared` scripts,
+- `packages/database` scripts,
+- workspace configuration.
+
+Determine canonical commands for:
+
+- typecheck,
+- lint,
+- test,
+- build,
+- database tests,
+- API tests.
+
+Do not invent commands if repository scripts already exist.
+
+---
+
+# 9. RECORD TOOLCHAIN
+
+Report actual versions where easily provable:
+
+- Node.js
+- pnpm
+- TypeScript
+- Fastify
+- Vitest
+- Drizzle
+
+Do not spend this phase upgrading anything.
+
+---
+
+# 10. ENVIRONMENT CONTRACT INSPECTION
+
+Inspect backend environment configuration.
+
+Report variable NAMES/PURPOSE only.
+
+Classify relevant variables as:
+
+- required for normal API startup,
+- required for local auth,
+- required for hosted auth,
+- required for tests,
+- required for database integration tests,
+- provider-specific,
+- production-only.
+
+Do NOT expose secret values.
+
+---
+
+# 11. STARTUP CONFIG VALIDATION
+
+Determine whether the API can validate its configuration without contacting production providers.
+
+If there is an existing safe config validation command:
+
+run it.
+
+Otherwise inspect configuration code.
+
+Do not modify env files.
+
+---
+
+# 12. BASELINE TYPECHECK
+
+Run the repository's canonical backend typecheck.
+
+Also run relevant shared-package typecheck if the API depends on it.
+
+Use existing scripts.
+
+Record:
+
+- exact command,
+- PASS / FAIL,
+- duration if readily available,
+- number/category of errors if failed.
+
+Do not fix errors.
+
+---
+
+# 13. TYPECHECK FAILURE REPORTING
+
+If typecheck fails:
+
+group errors by category, for example:
+
+- API
+- shared schemas
+- database types
+- test code
+- provider adapter
+
+Do not dump hundreds of lines unnecessarily.
+
+Include representative errors and affected files.
+
+---
+
+# 14. BASELINE LINT
+
+Run the canonical backend lint command.
+
+If lint is workspace-wide and includes unrelated frontend code, determine whether there is an API-specific script first.
+
+Record:
+
+- command,
+- PASS / FAIL,
+- warning count,
+- error count,
+- affected backend areas.
+
+Do not auto-fix.
+
+Do NOT use:
+
+`--fix`
+
+or equivalent.
+
+---
+
+# 15. BACKEND TEST INVENTORY
+
+Before execution, inspect current tests.
+
+Report actual current counts where provable for:
+
+- API test files,
+- shared-package test files,
+- database-package test files.
+
+Classify tests roughly into:
+
+- unit,
+- route/API,
+- service,
+- repository/database integration,
+- security/authorization,
+- provider/mocks.
+
+Do not assume old audit counts are still exact.
+
+---
+
+# 16. TEST SAFETY CLASSIFICATION
+
+Before running tests, classify the available test suites as:
+
+### SAFE — NO DATABASE MUTATION
+Can run immediately.
+
+### SAFE — ISOLATED TEST DATABASE CONFIRMED
+Can run after verifying database isolation.
+
+### UNSAFE / UNKNOWN DATABASE TARGET
+Do not run.
+
+### PROVIDER-DEPENDENT
+Run only if mocked/test provider is clearly used.
+
+### ENVIRONMENT-LIMITED
+Cannot run with current environment.
+
+---
+
+# 17. RUN SAFE API TESTS
+
+Run all API tests that are safe under the rules above.
+
+Prefer the canonical full backend test command if it is safe.
+
+Otherwise run safe subsets and explain why full execution was not possible.
+
+Record:
+
+- command,
+- test files,
+- total tests,
+- passed,
+- failed,
+- skipped,
+- duration if available.
+
+---
+
+# 18. DATABASE-INTEGRATION TESTS
+
+If an isolated test PostgreSQL environment is confirmed:
+
+run the canonical database-dependent backend tests.
+
+Verify before execution that:
+
+- the target is test-only,
+- no production/shared data is involved,
+- tests are expected to create/reset test data safely.
+
+Record actual results.
+
+---
+
+# 19. IF DATABASE TESTS CANNOT RUN
+
+Do not mark the backend as broken merely because a safe DB environment is unavailable.
+
+Classify:
+
+`ENVIRONMENT LIMITATION`
+
+and report:
+
+- what configuration is required,
+- which suites are affected,
+- how many tests/files could not be verified if known.
+
+This becomes input to later phases.
+
+---
+
+# 20. TEST FAILURE CLASSIFICATION
+
+For each failing test group classify likely cause as:
+
+- pre-existing code defect,
+- missing local environment,
+- missing test database,
+- missing provider/mock,
+- flaky/timing issue,
+- unknown.
+
+Do not fix anything in Phase 0.
+
+---
+
+# 21. SKIPPED / TODO TESTS
+
+Inspect test output/source for meaningful:
+
+- `.skip`
+- `.todo`
+- disabled integration suites
+- environment-gated tests.
+
+Report production-relevant skipped areas.
+
+Do not list trivial intentionally skipped examples.
+
+---
+
+# 22. AUTH TEST COVERAGE BASELINE
+
+Determine whether existing tests currently cover at least representative behavior for:
+
+- authentication,
+- invalid authentication,
+- tenant membership,
+- RBAC/capabilities,
+- Platform Admin boundary,
+- unauthorized requests.
+
+Report evidence.
+
+Do not write new tests yet.
+
+---
+
+# 23. TENANT-ISOLATION TEST BASELINE
+
+Identify whether tests exist for:
+
+- cross-tenant access denial,
+- cross-user resource denial,
+- resource ownership.
+
+Report current coverage.
+
+This is especially important for later Phase 2.
+
+---
+
+# 24. ACADEMIC TEST BASELINE
+
+Identify meaningful existing test coverage for:
+
+- academic years/terms,
+- programs/levels/cohorts,
+- subjects/offerings,
+- enrollments,
+- teaching assignments,
+- rollover,
+- attendance,
+- assignments,
+- assessments,
+- grades.
+
+Do not add tests.
+
+Just record current coverage and obvious gaps.
+
+---
+
+# 25. FILE / SUPPORT / REPORT TEST BASELINE
+
+Likewise identify current tests for:
+
+- content/files,
+- upload/download authorization,
+- support cases,
+- internal notes,
+- reports,
+- CSV exports,
+- audit log,
+- notifications.
+
+---
+
+# 26. BACKEND BUILD
+
+Run the canonical backend production/build command if it does not require live production providers.
+
+Record:
+
+- command,
+- PASS / FAIL,
+- warnings,
+- output relevant to API build.
+
+Do not deploy.
+
+---
+
+# 27. SHARED PACKAGE BUILD
+
+If the backend build depends on shared/database packages:
+
+use the repository's canonical dependency build order or workspace command.
+
+Do not invent alternate compilation methods.
+
+---
+
+# 28. OPENAPI
+
+If OpenAPI generation/validation is part of the existing normal build/test process:
+
+verify it.
+
+If it has a dedicated safe command:
+
+run it.
+
+Record:
+
+- generation success/failure,
+- schema validation errors,
+- duplicate-operation warnings,
+- route/documentation mismatch if tool reports it.
+
+Do not manually redesign OpenAPI in Phase 0.
+
+---
+
+# 29. API BOOT SMOKE TEST
+
+If the API can safely start locally without contacting production systems or mutating unknown data:
+
+perform a minimal startup smoke test.
+
+Verify:
+
+- process starts,
+- configuration loads,
+- route registration completes,
+- no immediate unhandled errors.
+
+If a safe local test database is required and unavailable:
+
+do not force startup.
+
+Report limitation.
+
+---
+
+# 30. HEALTH ENDPOINT
+
+If safe API startup succeeds:
+
+request the existing health endpoint.
+
+Record actual result.
+
+Do not probe production.
+
+---
+
+# 31. ROUTE REGISTRATION OBSERVATION
+
+If Fastify exposes a safe development route-printing mechanism already used by the project, you may inspect registered routes.
+
+Do not add instrumentation.
+
+Use this only if readily available.
+
+This can help verify whether source-defined but unregistered routes remain unregistered.
+
+---
+
+# 32. NO SECURITY PENETRATION TESTING
+
+Phase 0 is not a penetration test.
+
+Do NOT:
+
+- brute-force auth,
+- fuzz production services,
+- attack endpoints,
+- attempt exploitation,
+- probe external infrastructure.
+
+Use normal test suites and safe local smoke checks.
+
+---
+
+# 33. DEPENDENCY OBSERVATION
+
+Inspect backend dependency state only using existing package metadata.
+
+If a safe read-only dependency command already exists, you may run it.
+
+Do NOT upgrade dependencies.
+
+Do NOT run an automated force-fix command.
+
+Do not allow:
+
+- lockfile mutation,
+- package mutation.
+
+---
+
+# 34. NO `npm audit fix`
+
+Do not run:
+
+- `npm audit fix`
+- `pnpm update`
+- automated upgrade tools
+
+during Phase 0.
+
+If a read-only audit is run, report findings cautiously.
+
+Dependency security remediation belongs later.
+
+---
+
+# 35. WARNINGS
+
+Collect meaningful warnings from:
+
+- typecheck,
+- lint,
+- tests,
+- build,
+- startup.
+
+Separate:
+
+### BLOCKING
+
+from:
+
+### NON-BLOCKING
+
+Do not classify every warning as a defect.
+
+---
+
+# 36. BASELINE FAILURE LEDGER
+
+Create a Phase 0 baseline issue ledger.
+
+Use IDs:
+
+`BASE-001`
+`BASE-002`
+etc.
+
+For each issue report:
+
+- title,
+- severity,
+- source command,
+- affected area,
+- actual error,
+- likely category,
+- environment dependency,
+- database dependency,
+- whether it blocks Phase 1.
+
+Do NOT fix it.
+
+---
+
+# 37. DATABASE-PHASE ITEMS
+
+If Phase 0 reveals DB-specific requirements, record them as:
+
+`DATABASE PHASE DEPENDENCY`
+
+Examples:
+
+- database migrations not verifiable,
+- test schema mismatch,
+- RLS runtime unknown,
+- missing DB role configuration.
+
+Do not resolve them here.
+
+---
+
+# 38. PROVIDER ITEMS
+
+Record provider-dependent checks separately:
+
+`PROVIDER DEPENDENCY`
+
+Do not classify missing production credentials as backend code failure.
+
+---
+
+# 39. CURRENT GIT STATE AFTER VERIFICATION
+
+At the end rerun read-only Git status.
+
+Confirm whether verification commands changed tracked files.
+
+Phase 0 should normally leave source unchanged.
+
+If a tool generated untracked artifacts:
+
+do NOT delete them using destructive Git commands.
+
+Report them.
+
+---
+
+# 40. NO IMPLEMENTATION DECISIONS YET
+
+Even if Phase 0 discovers obvious fixes:
+
+do not implement them.
+
+Do not begin Phase 1.
+
+We will use the Phase 0 report to decide whether:
+
+- baseline is clean enough to start Phase 1,
+- or a dedicated baseline-recovery prompt is required first.
+
+---
+
+# 41. REQUIRED FINAL RESPONSE — FIRST LINE
+
+The first line must be exactly one of:
+
+`PHASE 0 — COMPLETE`
+
+or
+
+`PHASE 0 — NOT COMPLETE`
+
+Use COMPLETE if a meaningful baseline has been established, even if some checks fail.
+
+Use NOT COMPLETE only if environment limitations prevent establishing a useful backend baseline.
+
+---
+
+# 42. REQUIRED FINAL RESPONSE — REPOSITORY
+
+Report:
+
+### Repository
+- branch
+- HEAD
+- working tree
+- package manager
+- Node version
+
+---
+
+# 43. REQUIRED FINAL RESPONSE — SCRIPTS
+
+Report canonical scripts discovered for:
+
+- typecheck
+- lint
+- tests
+- build
+- relevant DB/integration tests
+
+---
+
+# 44. REQUIRED FINAL RESPONSE — ENVIRONMENT
+
+Report:
+
+### Environment
+- local auth availability
+- test DB configuration status
+- production provider requirements
+- checks blocked by environment
+
+Never print secret values.
+
+---
+
+# 45. REQUIRED FINAL RESPONSE — TYPECHECK
+
+Report:
+
+### Typecheck
+- exact command
+- PASS/FAIL
+- concise errors if failed
+
+---
+
+# 46. REQUIRED FINAL RESPONSE — LINT
+
+Report:
+
+### Lint
+- exact command
+- PASS/FAIL
+- errors/warnings
+
+---
+
+# 47. REQUIRED FINAL RESPONSE — TESTS
+
+Report:
+
+### Tests
+For each executed suite:
+
+- command
+- files
+- tests
+- passed
+- failed
+- skipped
+
+Also report unexecuted suites and why.
+
+---
+
+# 48. REQUIRED FINAL RESPONSE — BUILD
+
+Report:
+
+### Build
+- exact command
+- PASS/FAIL
+- warnings
+
+---
+
+# 49. REQUIRED FINAL RESPONSE — API STARTUP
+
+Report:
+
+### API startup
+- attempted? yes/no
+- result
+- health endpoint result if checked
+- limitation if not possible
+
+---
+
+# 50. REQUIRED FINAL RESPONSE — TEST COVERAGE OBSERVATIONS
+
+Give concise current coverage observations for:
+
+- Auth/RBAC
+- tenant isolation
+- academic structure
+- attendance
+- assignments
+- assessments
+- grades
+- files/storage
+- notifications
+- support
+- reports/audit
+
+Do not invent percentages unless coverage tooling actually reports them.
+
+---
+
+# 51. REQUIRED FINAL RESPONSE — BASELINE ISSUES
+
+Provide the baseline issue ledger.
+
+Use:
+
+- ID
+- Severity
+- Area
+- Evidence
+- Blocks Phase 1? YES/NO
+
+---
+
+# 52. REQUIRED FINAL RESPONSE — DATABASE DEPENDENCIES
+
+Create:
+
+### Database Phase Dependencies
+
+List only items discovered in this phase.
+
+Do not solve them.
+
+---
+
+# 53. REQUIRED FINAL RESPONSE — PROVIDER DEPENDENCIES
+
+Create:
+
+### Provider Dependencies
+
+List relevant unavailable external-provider checks.
+
+---
+
+# 54. REQUIRED FINAL RESPONSE — GIT SAFETY
+
+Confirm:
+
+- no source edits,
+- no commit,
+- no push,
+- no tag,
+- no reset,
+- no clean,
+- no stash,
+- no restore,
+- no database modification.
+
+---
+
+# 55. PHASE 1 READINESS DECISION
+
+End with exactly one of:
+
+`READY FOR PHASE 1 — BACKEND FOUNDATION & API CONTRACT CLEANUP`
+
+or
+
+`NOT READY FOR PHASE 1`
+
+If NOT READY:
+
+list only the exact baseline blockers that must be resolved first.
+
+Do not start resolving them automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 0 now.
+
+Inspect the current repository first.
+
+Establish the backend baseline using the repository's canonical commands.
+
+Run only checks that are safe in the current environment.
+
+Do not modify source code.
+
+Do not modify database schema or data.
+
+Do not contact production providers.
+
+Do not perform Git mutation.
+
+Do not fix failures.
+
+Return the exact evidence-based baseline and stop after the Phase 1 readiness decision.
+
+DO NOT BEGIN PHASE 1.

@@ -1,0 +1,7396 @@
+ننتقل الآن مباشرة إلى:
+
+PHASE 12 — PROMPT 5/~8
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+COMPLETED:
+Prompt 1/~8 — Production Infrastructure Inventory + Master Architecture Reconciliation + Local→Production Gap Analysis
+Prompt 2/~8 — Production Database + Supabase PostgreSQL + Pooling + SSL + RLS + Backup / Restore
+Prompt 3/~8 — Production Storage + Private Supabase Storage + Signed URLs + Upload / Download + Retention + Security
+Prompt 4/~8 — Production Auth + Supabase Auth Provider + Google / Apple / Email + JWT/JWKS + Identity Mapping + Cookie / CSRF + Native Callbacks
+
+CURRENT:
+Prompt 5/~8 — PRODUCTION REALTIME + NOTIFICATIONS + PUSH ONLY IF SOURCE-BACKED + SEMANTIC INVALIDATION + MULTI-INSTANCE + DELIVERY SECURITY
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+3 Prompts داخل Phase 12.
+
+المتبقي:
+
+Prompt 6/~8
+PRODUCTION DEPLOYMENT
++
+WEB
++
+API
++
+DOMAINS
++
+TLS
++
+CORS
++
+CSP
++
+SECRETS
++
+HEALTH CHECKS
++
+OBSERVABILITY
+
+Prompt 7/~8
+PRODUCTION SECURITY + OPERATIONS HARDENING
++
+BACKUPS
++
+ROLLBACK
++
+LOAD
++
+PERFORMANCE
++
+COST
++
+FAILURE MODES
++
+INCIDENT RESPONSE
+
+Prompt 8/~8
+FINAL PHASE-12 INTEGRATED CLOSURE
+
+
+IMPORTANT:
+
+Continue only if Phase 12 Prompt 4 returned:
+
+READY FOR PHASE 12 PROMPT 5
+
+If Prompt 4 returned:
+
+NOT READY FOR PHASE 12 PROMPT 5
+
+then STOP and resolve those Auth blockers first.
+
+This Prompt has TWO possible execution branches:
+
+BRANCH A:
+Realtime is source-backed and must be implemented.
+
+BRANCH B:
+Realtime is not source-backed / existing current transport remains canonical.
+
+And independently:
+
+PUSH BRANCH A:
+Push is source-backed according to Master Architecture + Phase 11 final result.
+
+PUSH BRANCH B:
+Push is NOT source-backed.
+
+DO NOT ADD PUSH merely because mobile apps commonly have Push.
+
+DO NOT ADD SUPABASE REALTIME merely because Supabase is the target database/auth provider.
+
+The ACTUAL Master Architecture + repository + Phase-11 result are authoritative.
+
+
+أهم قاعدة في هذا البرومبت:
+
+REALTIME EVENT
+≠
+CANONICAL DATA
+
+
+الـRealtime event يجب أن يكون:
+
+SEMANTIC INVALIDATION / HINT
+
+مثلاً:
+
+"notifications changed"
+"gradebook changed"
+"assignment changed"
+
+ثم التطبيق يعمل:
+
+AUTHORIZED REFRESH
+→ FASTIFY
+→ APP AUTHORIZATION
+→ RLS
+→ CANONICAL DATA
+
+
+وليس:
+
+Supabase realtime payload
+→ نعرض grade مباشرة
+→ نتجاوز authorization
+
+
+وأيضًا:
+
+REALTIME CHANNEL
+≠
+AUTHORIZATION
+
+
+حتى لو المستخدم اشترك في channel:
+
+هذا لا يعني أن له صلاحية على resource.
+
+
+وأيضًا:
+
+PUSH PAYLOAD
+≠
+AUTHORIZATION
+
+
+Push ممكن يحتوي:
+
+notification ID
+safe route descriptor
+resource hint
+
+ولكن لا يحتوي أو يمنح:
+
+role=admin
+tenant authority
+answer key
+unreleased grade
+signed private file URL
+access token
+refresh token
+full confidential support message.
+
+
+وأيضًا:
+
+PUSH DELIVERY
+≠
+CANONICAL NOTIFICATION CREATION
+
+
+إذا عندنا Notification domain داخل التطبيق:
+
+الـDB Notification record هو canonical.
+
+Push هو:
+
+DELIVERY CHANNEL
+
+فقط.
+
+لا نريد:
+
+Notification domain #1 في database
++
+Notification domain #2 منفصل في Push.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 5 OF APPROXIMATELY 8
+
+PRODUCTION REALTIME
++
+NOTIFICATIONS
++
+MASTER ARCHITECTURE REALTIME RECONCILIATION
++
+PROMPT-1 REALTIME TARGET REUSE
++
+PROMPT-4 AUTH IDENTITY REUSE
++
+CURRENT SOCKET.IO / WEBSOCKET / POLLING INVENTORY
++
+PROVIDER-NEUTRAL REALTIME ABSTRACTION
++
+SUPABASE REALTIME ONLY IF SOURCE-BACKED
++
+SEMANTIC INVALIDATION ONLY
++
+NO PROTECTED DTO TRUST
++
+AUTHORIZED REFRESH
++
+CHANNEL / TOPIC AUTHORIZATION
++
+TENANT ISOLATION
++
+USER ISOLATION
++
+PERSONA ISOLATION
++
+ACADEMIC YEAR SCOPING
++
+OFFERING SCOPING
++
+STUDENT PRIVACY
++
+TEACHER OFFERING SCOPE
++
+TENANT ADMIN BOUNDARY
++
+PLATFORM ADMIN BOUNDARY
++
+MULTI-INSTANCE API
++
+RECONNECT
++
+BACKOFF
++
+DEDUPLICATION
++
+BACKGROUND / FOREGROUND
++
+WEB
++
+PWA
++
+IOS
++
+ANDROID
++
+NETWORK FLAPPING
++
+POLLING COEXISTENCE
++
+QUERY INVALIDATION
++
+TANSTACK QUERY
++
+NO MUTATION REPLAY
++
+NO DUPLICATE LISTENERS
++
+IN-APP NOTIFICATIONS REMAIN CANONICAL
++
+READ / UNREAD
++
+AUDIENCE
++
+DELIVERY STATE
++
+PUSH ONLY IF SOURCE-BACKED
++
+APNS ONLY IF SOURCE-BACKED
++
+FCM ONLY IF SOURCE-BACKED
++
+DEVICE TOKEN REGISTRATION
++
+TOKEN ROTATION
++
+LOGOUT
++
+USER A → USER B
++
+MULTIPLE DEVICES
++
+INVALID TOKEN CLEANUP
++
+PROVIDER FAILURE
++
+DELIVERY RETRY
++
+DUPLICATE DELIVERY
++
+PUSH DEEP LINKS
++
+COLD START
++
+BACKGROUND TAP
++
+FOREGROUND RECEIPT
++
+ASSESSMENT INTERRUPTIONS
++
+NO ANSWER-KEY LEAK
++
+NO UNRELEASED GRADE LEAK
++
+NO SIGNED FILE URL IN PUSH
++
+NO TOKEN IN PUSH
++
+NO SERVICE CREDENTIAL IN CLIENT
++
+NO PRODUCTION PROVIDER CREDENTIAL FABRICATION
++
+LOCAL DEVELOPMENT PRESERVED
++
+NO WEB/API DEPLOYMENT
++
+NO DNS CHANGE
++
+NO PRODUCTION SIGNING
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+PHASE 12:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+
+CURRENT:
+Prompt 5 — PRODUCTION REALTIME + NOTIFICATIONS + PUSH
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+5 of approximately 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+4 / ~8
+
+PHASE 12 REMAINING AFTER SUCCESS:
+~3 / ~8
+
+Do not begin Prompt 6 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Implement and verify the production realtime/notification transport architecture without changing the canonical application authorization model or Notification domain semantics.
+
+If Push is source-backed, implement the repository-side production Push architecture and provider boundary safely.
+
+If Push is NOT source-backed, formally preserve Push as N/A and ensure no accidental Push infrastructure is introduced.
+
+By the end of this Prompt:
+
+1. Master Architecture realtime requirement must be explicit.
+2. existing realtime transport must be inventoried.
+3. provider abstraction must be explicit where needed.
+4. Supabase Realtime must only be added if source-backed.
+5. realtime payloads must not be trusted as protected DTOs.
+6. realtime should drive semantic invalidation/refetch.
+7. refetch must use canonical Fastify authorization.
+8. channel/topic naming must not leak protected information.
+9. subscription authorization must be safe.
+10. tenant isolation must remain.
+11. user isolation must remain.
+12. persona isolation must remain.
+13. Academic Year scope must remain.
+14. Offering scope must remain.
+15. Student peer data must remain inaccessible.
+16. Teacher cross-Offering access must remain blocked.
+17. Tenant Admin cross-Tenant access must remain blocked.
+18. Platform Admin must remain operational-plane only.
+19. duplicate subscriptions must be prevented.
+20. reconnect storms must be prevented.
+21. network flapping must not create query storms.
+22. background/resume must not duplicate listeners.
+23. realtime must not replay mutations.
+24. polling and realtime must not create double work unnecessarily.
+25. in-app Notifications remain canonical domain records.
+26. foreground realtime receipt must not create duplicate Notification record.
+27. receipt must not equal read.
+28. read/unread state remains canonical.
+29. Push requirement must be revalidated from Phase 11.
+30. if Push N/A, infrastructure must remain absent.
+31. if Push source-backed, token registration must be secure.
+32. Push token must not be identity/authorization.
+33. Push token must be associated server-side with current authenticated user.
+34. logout/user switch must invalidate association appropriately.
+35. multiple devices must behave deterministically.
+36. token rotation must be safe.
+37. invalid/dead token cleanup must be safe.
+38. provider retry must not duplicate canonical Notification rows.
+39. Push payload must be privacy-minimal.
+40. Push deep links must reuse canonical strict route/deep-link parser.
+41. cold-start Push tap must authenticate before routing.
+42. User A notification tapped while User B logged in must use B authorization.
+43. Push must never contain signed file URL.
+44. Push must never contain answer key.
+45. Push must never contain access/refresh token.
+46. provider credentials must remain server-only.
+47. local development must not require external Realtime/Push provider.
+48. Web/PWA/Native regressions must be zero.
+49. no deployment/DNS work yet.
+
+
+================================================================
+ABSOLUTE RULE 1 — REALTIME IS NOT SOURCE OF TRUTH
+================================================================
+
+Realtime payload:
+
+HINT ONLY.
+
+Canonical data:
+Fastify API.
+
+
+================================================================
+ABSOLUTE RULE 2 — REALTIME DOES NOT GRANT AUTHORIZATION
+================================================================
+
+A channel subscription is not proof of access.
+
+All protected data still passes normal API authorization.
+
+
+================================================================
+ABSOLUTE RULE 3 — PAYLOAD MINIMIZATION
+================================================================
+
+Do not broadcast full:
+
+Grade DTO
+Attendance row
+Support private message
+submission
+answer key
+private report
+private file metadata
+
+unless source explicitly requires and security model proves safe.
+
+Prefer:
+
+event type
+resource ID
+scope hint
+version/timestamp if useful.
+
+
+================================================================
+ABSOLUTE RULE 4 — PUSH IS DELIVERY ONLY
+================================================================
+
+Canonical Notification row first.
+
+Push sends a hint/summary after canonical event creation.
+
+Do not create a second independent notification truth.
+
+
+================================================================
+ABSOLUTE RULE 5 — PUSH TOKEN IS NOT IDENTITY
+================================================================
+
+Device token cannot decide:
+
+user
+role
+tenant
+persona.
+
+
+================================================================
+ABSOLUTE RULE 6 — CURRENT AUTHENTICATED USER OWNS REGISTRATION
+================================================================
+
+Client may send token.
+
+Server determines current app user from session/auth.
+
+Do not accept:
+
+userId from client
+tenantId from client
+
+as registration authority.
+
+
+================================================================
+ABSOLUTE RULE 7 — NO SENSITIVE PUSH PAYLOAD
+================================================================
+
+No:
+
+access token
+refresh token
+signed file URL
+service key
+answer key
+internal staff note
+full confidential grade payload.
+
+
+================================================================
+ABSOLUTE RULE 8 — NO PUSH IF SOURCE SAYS N/A
+================================================================
+
+If Phase 11 concluded Push is not source-backed:
+
+DO NOT install Push plugin.
+DO NOT add token table.
+DO NOT add FCM/APNs.
+DO NOT request notification permission.
+DO NOT add push credentials.
+
+
+================================================================
+ABSOLUTE RULE 9 — LOCAL DEVELOPMENT REMAINS PROVIDER-FREE
+================================================================
+
+Local dev/tests must work without production Realtime/Push credentials.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO MUTATION FROM REALTIME EVENT
+================================================================
+
+Realtime event must not automatically:
+
+submit assignment
+mark attendance
+finalize grade
+release grade
+submit Assessment
+send Support reply
+create export.
+
+
+================================================================
+PART A — RELOAD PROMPT-1 REALTIME DECISION
+================================================================
+
+1. Read Prompt-1 actual realtime target.
+
+2. Record:
+current transport.
+
+3. source-backed target.
+
+4. WebSocket requirements.
+
+5. Supabase Realtime requirement actual/N/A.
+
+6. current polling.
+
+7. channel abstractions.
+
+8. hosting implications.
+
+9. local development behavior.
+
+
+================================================================
+PART B — RELOAD PHASE-11 PUSH DECISION
+================================================================
+
+10. Read Phase-11 Prompt 7 final result.
+
+Determine exactly:
+
+PUSH_REQUIRED = YES
+
+or
+
+PUSH_REQUIRED = NO / NOT SOURCE-BACKED.
+
+Do not infer from mobile platform presence.
+
+
+================================================================
+PART C — MASTER ARCHITECTURE REALTIME / NOTIFICATION RELOAD
+================================================================
+
+Search source for:
+
+11. realtime.
+
+12. live updates.
+
+13. Socket.IO.
+
+14. WebSocket.
+
+15. Supabase Realtime.
+
+16. notifications.
+
+17. push.
+
+18. APNs.
+
+19. FCM.
+
+20. invalidation.
+
+21. polling.
+
+22. delivery.
+
+23. device token.
+
+24. mobile notification.
+
+
+================================================================
+PART D — REPOSITORY INVENTORY
+================================================================
+
+Inspect:
+
+25. Socket.IO server code.
+
+26. socket client.
+
+27. WebSocket code.
+
+28. realtime interfaces.
+
+29. event bus.
+
+30. polling hooks.
+
+31. TanStack Query invalidation.
+
+32. visibility/focus handlers.
+
+33. network handlers.
+
+34. app lifecycle handlers.
+
+35. Notification domain.
+
+36. notification tables.
+
+37. read/unread routes.
+
+38. device token tables actual/N/A.
+
+39. Push adapter actual/N/A.
+
+40. Capacitor Push plugin actual/N/A.
+
+41. iOS entitlements actual.
+
+42. Android notification permissions actual.
+
+43. tests.
+
+
+================================================================
+PART E — CURRENT REALTIME AUTHORITY
+================================================================
+
+Determine whether current transport sends:
+
+semantic hints
+or
+full domain payloads.
+
+If full protected DTOs are currently trusted client-side:
+harden to canonical refetch unless source explicitly justifies payload usage.
+
+
+================================================================
+PART F — PROVIDER-NEUTRAL REALTIME INTERFACE
+================================================================
+
+If architecture requires provider abstraction, use a narrow server/client contract.
+
+Conceptually:
+
+publish(event)
+subscribe(scope)
+unsubscribe(scope)
+
+or current equivalent.
+
+Do not spread Supabase SDK calls through domain services/UI.
+
+
+================================================================
+PART G — TRANSPORT SEPARATION
+================================================================
+
+Domain emits semantic event.
+
+Transport delivers.
+
+Domain must not depend on:
+
+Socket.IO-specific room API
+Supabase channel object
+APNs
+FCM.
+
+
+================================================================
+PART H — EVENT MODEL
+================================================================
+
+Define/reuse source-backed event shape.
+
+Prefer:
+
+type
+resourceType
+resourceId
+scopeVersion/eventId if needed
+safe scope hint
+
+Avoid protected payload.
+
+
+================================================================
+PART I — EVENT IDS
+================================================================
+
+If deduplication needs ID:
+use canonical event ID/version.
+
+Do not invent complex event sourcing.
+
+
+================================================================
+PART J — EVENT ORDER
+================================================================
+
+Do not assume realtime packets always arrive in order.
+
+Canonical refetch resolves truth.
+
+
+================================================================
+PART K — EVENT LOSS
+================================================================
+
+Realtime may lose event.
+
+Normal query/focus/refetch must still recover canonical state.
+
+
+================================================================
+PART L — EVENT DUPLICATION
+================================================================
+
+Duplicate event:
+at most duplicate invalidation, not duplicate domain mutation.
+
+
+================================================================
+PART M — STALE EVENT
+================================================================
+
+Old event after context change:
+must not pollute current context.
+
+
+================================================================
+PART N — TENANT SCOPING
+================================================================
+
+Realtime subscription hints must be scoped appropriately.
+
+But tenant channel membership alone is not authorization.
+
+
+================================================================
+PART O — USER-SPECIFIC EVENTS
+================================================================
+
+Notifications/private user events:
+must target current authenticated app user securely.
+
+
+================================================================
+PART P — OFFERING EVENTS
+================================================================
+
+Teacher/Student Offering events:
+membership validated by app/API.
+
+
+================================================================
+PART Q — ACADEMIC YEAR EVENTS
+================================================================
+
+Do not apply Year-A event to current Year-B view.
+
+
+================================================================
+PART R — PERSONA
+================================================================
+
+Persona changes:
+old privileged channel/listener state must be removed or become harmless.
+
+
+================================================================
+PART S — CHANNEL NAMES
+================================================================
+
+Do not encode sensitive data unnecessarily:
+
+email
+student name
+private report title
+Support message text.
+
+
+================================================================
+PART T — CHANNEL ENUMERATION
+================================================================
+
+Channel naming should not let unauthorized user infer private resource existence if transport exposes names.
+
+
+================================================================
+PART U — SUPABASE REALTIME DECISION
+================================================================
+
+If source target = Supabase Realtime:
+implement provider adapter.
+
+If not:
+do not install/use it.
+
+
+================================================================
+PART V — SUPABASE REALTIME CLIENT
+================================================================
+
+If used:
+public client config only.
+
+No service-role in Web/Native.
+
+
+================================================================
+PART W — REALTIME AUTH TOKEN
+================================================================
+
+If Supabase channel auth requires user token/provider session:
+use source-backed production auth architecture.
+
+Do not make Supabase token academic authority.
+
+
+================================================================
+PART X — REALTIME RLS / POLICIES
+================================================================
+
+If frontend connects directly to Supabase Realtime:
+verify provider/channel access model.
+
+But protected payload still minimal and canonical API refetch remains.
+
+
+================================================================
+PART Y — POSTGRES CHANGES
+================================================================
+
+Do not automatically publish every table to realtime publication.
+
+Only source-backed tables/events.
+
+
+================================================================
+PART Z — PUBLICATION PRIVACY
+================================================================
+
+Never publish sensitive table columns blindly.
+
+
+================================================================
+PART AA — DATABASE CHANGES AS EVENTS
+================================================================
+
+If Supabase Postgres Changes used:
+payload may include row data.
+
+Prefer minimal safe exposure or alternative broadcast/event design if row payload contains protected fields.
+
+
+================================================================
+PART AB — NOTIFICATION TABLE REALTIME
+================================================================
+
+Do not broadcast full private Notification row to unrelated subscribers.
+
+
+================================================================
+PART AC — SUPPORT TABLE
+================================================================
+
+Do not expose internal notes via Postgres Changes.
+
+
+================================================================
+PART AD — GRADE TABLE
+================================================================
+
+Do not expose unreleased grade rows directly.
+
+
+================================================================
+PART AE — ASSESSMENT TABLE
+================================================================
+
+Do not expose answer keys.
+
+
+================================================================
+PART AF — FILE TABLE
+================================================================
+
+Do not expose object keys/signed URLs unnecessarily.
+
+
+================================================================
+PART AG — REALTIME EVENT → QUERY INVALIDATION
+================================================================
+
+Map event category to bounded query invalidation.
+
+Example concept:
+
+notification.changed
+→ current user's notification list/unread count
+
+grade.changed
+→ authorized grade queries relevant to current scope
+
+Do not invalidate entire application cache on every event.
+
+
+================================================================
+PART AH — NO INVALIDATE-ALL
+================================================================
+
+Avoid:
+
+queryClient.invalidateQueries()
+
+with no scope for every realtime event.
+
+
+================================================================
+PART AI — CONTEXT CHECK BEFORE INVALIDATION
+================================================================
+
+Before acting on event:
+ensure event scope matches current identity/tenant/persona/year/offering where applicable.
+
+
+================================================================
+PART AJ — SAFE REFRESH
+================================================================
+
+Refetch:
+GET/read queries.
+
+No write replay.
+
+
+================================================================
+PART AK — MUTATIONS
+================================================================
+
+Realtime event must never automatically repeat mutation.
+
+
+================================================================
+PART AL — OPTIMISTIC STATE
+================================================================
+
+If user has dirty form/optimistic edit:
+realtime refetch must not overwrite unsaved input improperly.
+
+
+================================================================
+PART AM — GRADEBOOK
+================================================================
+
+If Gradebook dirty:
+server event should not silently wipe unsaved edits.
+
+
+================================================================
+PART AN — ATTENDANCE
+================================================================
+
+Same.
+
+
+================================================================
+PART AO — SUPPORT COMPOSER
+================================================================
+
+Same.
+
+
+================================================================
+PART AP — ASSESSMENT
+================================================================
+
+Realtime invalidation must not reset active Attempt/answers/timer.
+
+
+================================================================
+PART AQ — ASSESSMENT SUBMITTED ELSEWHERE
+================================================================
+
+Canonical refetch may close stale Attempt if server says submitted.
+
+No second submit.
+
+
+================================================================
+PART AR — USER A→B REALTIME
+================================================================
+
+Scenario:
+
+User A connected
+→ logout
+→ User B login
+→ old A event arrives.
+
+No A data/query invalidation should create A private UI under B.
+
+
+================================================================
+PART AS — TENANT A→B REALTIME
+================================================================
+
+Old A event after tenant switch:
+ignored/out-of-scope.
+
+
+================================================================
+PART AT — ADMIN→STUDENT
+================================================================
+
+Old privileged event cannot cause privileged queries under Student.
+
+
+================================================================
+PART AU — LOGOUT
+================================================================
+
+Unsubscribe/neutralize private subscriptions.
+
+Clear transport auth state as necessary.
+
+
+================================================================
+PART AV — LOGIN
+================================================================
+
+Subscribe after canonical auth/user/tenant context ready.
+
+
+================================================================
+PART AW — COLD START
+================================================================
+
+Do not subscribe to private channels before identity established.
+
+
+================================================================
+PART AX — SESSION EXPIRY
+================================================================
+
+Private subscriptions should not continue as if authorized.
+
+Recover after canonical re-auth/bootstrap.
+
+
+================================================================
+PART AY — AUTH REFRESH
+================================================================
+
+Realtime reconnect must not create separate auth refresh storm.
+
+
+================================================================
+PART AZ — TOKEN CHANGE
+================================================================
+
+If transport auth token changes:
+update/reconnect safely once.
+
+
+================================================================
+PART BA — MULTI-TAB WEB
+================================================================
+
+Multiple tabs may each subscribe.
+
+Do not broadcast raw auth tokens between tabs.
+
+Domain correctness must survive duplicate events.
+
+
+================================================================
+PART BB — PWA
+================================================================
+
+Foreground/background behavior consistent.
+
+
+================================================================
+PART BC — NATIVE APP BACKGROUND
+================================================================
+
+When app backgrounds:
+realtime connection may suspend/disconnect depending platform.
+
+No assumption of continuous delivery.
+
+
+================================================================
+PART BD — NATIVE RESUME
+================================================================
+
+Resume:
+reconnect as needed
++
+bounded canonical refresh.
+
+No mutation replay.
+
+
+================================================================
+PART BE — NETWORK OFFLINE
+================================================================
+
+Disconnect gracefully.
+
+
+================================================================
+PART BF — NETWORK ONLINE
+================================================================
+
+Reconnect with bounded backoff/jitter according to actual client/provider.
+
+No immediate reconnect storm.
+
+
+================================================================
+PART BG — NETWORK FLAPPING
+================================================================
+
+offline→online repeatedly:
+no listener duplication.
+
+
+================================================================
+PART BH — RECONNECT BACKOFF
+================================================================
+
+Bounded.
+
+Do not retry every few milliseconds forever.
+
+
+================================================================
+PART BI — RECONNECT AUTH FAILURE
+================================================================
+
+Do not spin.
+
+Use canonical auth state.
+
+
+================================================================
+PART BJ — RECONNECT PROVIDER 429
+================================================================
+
+Back off.
+
+
+================================================================
+PART BK — REALTIME PROVIDER 5XX
+================================================================
+
+Normal API still works where possible.
+
+
+================================================================
+PART BL — REALTIME OUTAGE
+================================================================
+
+Core app remains usable via canonical API/refetch.
+
+Realtime is enhancement, not core authority.
+
+
+================================================================
+PART BM — SOCKET.IO MULTI-INSTANCE
+================================================================
+
+If current production target keeps Socket.IO:
+analyze multi-instance implications.
+
+If room/event delivery requires shared adapter/backplane:
+source-backed solution required.
+
+Do not blindly deploy in-memory Socket.IO across replicas.
+
+
+================================================================
+PART BN — SOCKET.IO STICKY SESSION
+================================================================
+
+If actual transport requires:
+record/deal with deployment implications.
+
+Do not use sticky sessions as auth shortcut.
+
+
+================================================================
+PART BO — SUPABASE REALTIME MULTI-INSTANCE
+================================================================
+
+If Supabase transport replaces process-local broadcasting:
+ensure domain emit path is safe across instances.
+
+
+================================================================
+PART BP — SERVER EVENT EMISSION
+================================================================
+
+If API instance A changes domain state:
+all relevant clients should receive semantic notification through source-backed transport.
+
+Do not rely on in-memory emitter if horizontally scaled.
+
+
+================================================================
+PART BQ — TRANSACTION COMMIT ORDER
+================================================================
+
+Do not publish semantic event before DB transaction is committed if client refetch would see stale state.
+
+Prefer:
+
+DB commit
+→ publish hint.
+
+
+================================================================
+PART BR — PUBLISH FAILURE
+================================================================
+
+Domain transaction should not necessarily rollback merely because realtime publish fails unless source explicitly requires realtime delivery guarantee.
+
+Canonical data remains committed.
+
+
+================================================================
+PART BS — OUTBOX
+================================================================
+
+Do not add transactional outbox/queue unless source explicitly requires durable realtime delivery.
+
+Realtime may be best-effort if architecture says so.
+
+
+================================================================
+PART BT — REALTIME DELIVERY GUARANTEE
+================================================================
+
+Classify actual:
+
+best effort
+at least once
+other.
+
+Do not claim exactly-once.
+
+
+================================================================
+PART BU — DEDUPLICATION
+================================================================
+
+If events may deliver at least once:
+client invalidation must be idempotent.
+
+
+================================================================
+PART BV — EVENT VERSION
+================================================================
+
+Use if existing.
+
+Do not create global event-sourcing version system.
+
+
+================================================================
+PART BW — EVENT TIMESTAMPS
+================================================================
+
+Not authority over canonical data.
+
+
+================================================================
+PART BX — CLOCK SKEW
+================================================================
+
+Do not rely on client event timestamp for authorization/state correctness.
+
+
+================================================================
+PART BY — REALTIME LOGGING
+================================================================
+
+Do not log full protected payload.
+
+
+================================================================
+PART BZ — EVENT LOG REDACTION
+================================================================
+
+No:
+
+access token
+private Support body
+answer key
+signed URL.
+
+
+================================================================
+PART CA — NOTIFICATION DOMAIN RELOAD
+================================================================
+
+Inspect canonical Notification model.
+
+Determine:
+
+1. notification ID.
+2. recipient/audience.
+3. type.
+4. route/resource hint.
+5. read state.
+6. createdAt.
+7. payload/metadata.
+8. visibility.
+9. dedupe actual.
+10. tenant scope.
+
+
+================================================================
+PART CB — IN-APP NOTIFICATIONS ARE CANONICAL
+================================================================
+
+Do not create notification only in Push provider.
+
+Canonical Notification record must exist if product semantics require persistent inbox item.
+
+
+================================================================
+PART CC — PUSH-ONLY TRANSIENT EVENTS
+================================================================
+
+Only if source explicitly defines Push-only transient alert.
+
+Do not invent.
+
+
+================================================================
+PART CD — NOTIFICATION AUDIENCE
+================================================================
+
+Created server-side from domain policy.
+
+Client does not submit recipient list for privileged events without authorization.
+
+
+================================================================
+PART CE — READ STATE
+================================================================
+
+Only canonical user action/API marks read according to product.
+
+
+================================================================
+PART CF — RECEIPT != READ
+================================================================
+
+Realtime receipt:
+not read.
+
+Push delivered:
+not read.
+
+Push displayed:
+not read.
+
+Push tap may mark read only if canonical source behavior explicitly defines it.
+
+
+================================================================
+PART CG — UNREAD COUNT
+================================================================
+
+Derived/canonical from authorized Notification data.
+
+Do not maintain independent untrusted Push badge count truth.
+
+
+================================================================
+PART CH — BADGE
+================================================================
+
+If Native badge source-backed:
+derive/update from canonical unread state.
+
+Do not let provider payload become permanent count authority.
+
+
+================================================================
+PART CI — FOREGROUND NOTIFICATION
+================================================================
+
+Realtime event may invalidate Notifications list.
+
+Do not insert duplicate row client-side if canonical API returns it.
+
+
+================================================================
+PART CJ — DUPLICATE NOTIFICATION CREATION
+================================================================
+
+Domain event repeated should not create duplicate Notification rows where source has dedupe semantics.
+
+
+================================================================
+PART CK — EVENT ID / DEDUPE KEY
+================================================================
+
+Reuse actual mechanism.
+
+Do not invent overbroad dedupe that suppresses legitimate notifications.
+
+
+================================================================
+PART CL — USER A→B NOTIFICATION CACHE
+================================================================
+
+A unread count/list absent after B login.
+
+
+================================================================
+PART CM — TENANT SWITCH NOTIFICATIONS
+================================================================
+
+Follow actual audience/tenant scoping.
+
+
+================================================================
+PART CN — PLATFORM ADMIN NOTIFICATIONS
+================================================================
+
+Operational notifications do not grant academic scope.
+
+
+================================================================
+PART CO — NOTIFICATION DEEP LINK
+================================================================
+
+Use same canonical strict route descriptor from Phase 11.
+
+Do not store arbitrary raw external URL as privileged route.
+
+
+================================================================
+PART CP — NOTIFICATION ROUTE AUTH
+================================================================
+
+Tap route still authorized normally.
+
+
+================================================================
+PART CQ — STALE NOTIFICATION
+================================================================
+
+Resource deleted/access revoked:
+safe fallback/not found/unauthorized.
+
+
+================================================================
+PART CR — UNRELEASED GRADE NOTIFICATION
+================================================================
+
+Do not create/send Student notification until source release semantics allow.
+
+
+================================================================
+PART CS — ASSESSMENT ANSWER KEY
+================================================================
+
+Never expose answer key in Notification payload.
+
+
+================================================================
+PART CT — SUPPORT INTERNAL NOTE
+================================================================
+
+Requester Push/Notification must not expose internal-only note.
+
+
+================================================================
+PART CU — FILE NOTIFICATION
+================================================================
+
+No signed file URL.
+
+Use safe resource/file ID hint only if authorized.
+
+
+================================================================
+PART CV — REPORT EXPORT READY
+================================================================
+
+If source has notification:
+payload may contain export ID, not signed URL.
+
+Download endpoint reauthorizes.
+
+
+================================================================
+PART CW — PUSH DECISION BRANCH
+================================================================
+
+Now branch strictly based on Phase-11 result.
+
+
+================================================================
+PART CX — IF PUSH NOT SOURCE-BACKED
+================================================================
+
+Assert:
+
+1. no new Push plugin.
+2. no token table.
+3. no APNs config.
+4. no FCM config.
+5. no notification permission.
+6. no provider credentials.
+7. no Push server adapter.
+8. no push background handler.
+9. in-app Notifications still work.
+10. realtime notification invalidation works if source-backed.
+
+Then mark Push N/A and skip Push implementation sections.
+
+
+================================================================
+PART CY — IF PUSH SOURCE-BACKED
+================================================================
+
+Proceed with the following Push sections.
+
+
+================================================================
+PART CZ — PUSH ARCHITECTURE
+================================================================
+
+Canonical:
+
+DOMAIN EVENT
+    │
+    ▼
+CANONICAL NOTIFICATION
+    │
+    ▼
+PUSH DELIVERY SERVICE
+    │
+    ├── iOS/APNs path
+    └── Android/FCM path
+    │
+    ▼
+MINIMAL PAYLOAD
+
+
+================================================================
+PART DA — PUSH PROVIDER ABSTRACTION
+================================================================
+
+Create/reuse provider-neutral service.
+
+Conceptually:
+
+registerDeviceToken
+unregisterDeviceToken
+sendNotification
+disableInvalidToken
+
+Do not scatter APNs/FCM SDK calls throughout domain services.
+
+
+================================================================
+PART DB — DEVICE TOKEN MODEL
+================================================================
+
+If not already present and source-backed:
+minimal DB model.
+
+Potential fields only as needed:
+
+id
+userId
+token
+platform
+provider
+createdAt
+updatedAt
+lastSeenAt actual
+disabledAt actual
+
+Do not overcollect device data.
+
+
+================================================================
+PART DC — TOKEN UNIQUE CONSTRAINT
+================================================================
+
+Token uniqueness strategy must be explicit.
+
+One token should not remain actively assigned to multiple users unsafely.
+
+
+================================================================
+PART DD — TOKEN REGISTRATION AUTH
+================================================================
+
+Client submits token.
+
+Server derives authenticated user.
+
+Do not accept authoritative `userId` from request.
+
+
+================================================================
+PART DE — TOKEN TENANT
+================================================================
+
+Token generally belongs to app user/device, not one current tenant, unless source specifically requires tenant-scoped registrations.
+
+Tenant selection remains payload/resource auth concern.
+
+
+================================================================
+PART DF — TOKEN PERSONA
+================================================================
+
+Do not bind permanently to Admin/Student persona unless source-backed.
+
+
+================================================================
+PART DG — TOKEN PLATFORM
+================================================================
+
+Validate:
+
+ios
+android
+
+or actual supported values.
+
+
+================================================================
+PART DH — TOKEN FORMAT
+================================================================
+
+Treat opaque.
+
+Do not enforce fragile regex beyond provider constraints.
+
+
+================================================================
+PART DI — TOKEN SECRET CLASSIFICATION
+================================================================
+
+Device token is sensitive operational identifier.
+
+Do not print/log raw token.
+
+
+================================================================
+PART DJ — TOKEN STORAGE
+================================================================
+
+Server DB only where source requires.
+
+Client provider SDK naturally has it, but app must not expose/log.
+
+
+================================================================
+PART DK — TOKEN REGISTRATION DUPLICATE
+================================================================
+
+Repeated same registration:
+idempotent.
+
+
+================================================================
+PART DL — TOKEN ROTATION
+================================================================
+
+New token should replace/activate safely.
+
+Old token invalidated according to provider response/current lifecycle.
+
+
+================================================================
+PART DM — TOKEN USER A→B
+================================================================
+
+Scenario:
+
+device logged into A
+token registered
+A logs out
+B logs in
+same device token registered for B.
+
+A association must not remain active unsafely.
+
+
+================================================================
+PART DN — LOGOUT
+================================================================
+
+Determine source policy:
+
+unregister token from user
+or mark inactive
+or retain device association only if safe.
+
+Do not assume provider can delete device token globally.
+
+
+================================================================
+PART DO — MULTIPLE DEVICES
+================================================================
+
+One user can have multiple valid tokens if source supports mobile on multiple devices.
+
+
+================================================================
+PART DP — SAME TOKEN MULTIPLE USERS
+================================================================
+
+Must not receive both users' private notifications after user switch.
+
+
+================================================================
+PART DQ — INVALID TOKEN
+================================================================
+
+Provider says token invalid/unregistered:
+disable/remove safely.
+
+
+================================================================
+PART DR — TEMPORARY PROVIDER FAILURE
+================================================================
+
+Do not delete token merely because transient 5xx.
+
+
+================================================================
+PART DS — PUSH SERVER CREDENTIALS
+================================================================
+
+Server-only.
+
+APNs private key / FCM service account:
+never Web/Native bundle.
+
+
+================================================================
+PART DT — IOS APNS
+================================================================
+
+Only if source-backed.
+
+Determine actual production path from current architecture/provider choices.
+
+
+================================================================
+PART DU — FCM FOR IOS
+================================================================
+
+Do not assume iOS must use FCM if architecture says direct APNs/provider abstraction otherwise.
+
+Source first.
+
+
+================================================================
+PART DV — ANDROID FCM
+================================================================
+
+Only source-backed.
+
+
+================================================================
+PART DW — PROVIDER SDK
+================================================================
+
+Minimal server-side dependency.
+
+No client admin credentials.
+
+
+================================================================
+PART DX — PUSH ENV CONTRACT
+================================================================
+
+Only actual variables.
+
+No secrets in `.env.example`, only placeholders.
+
+
+================================================================
+PART DY — PUSH PRODUCTION FAIL-CLOSED
+================================================================
+
+If Push required and provider mode enabled but server credentials missing:
+Push subsystem/config should fail appropriately according to deployment design.
+
+Do not crash unrelated local dev.
+
+
+================================================================
+PART DZ — PUSH OPTIONAL STARTUP
+================================================================
+
+If Push is secondary delivery channel, decide whether production API readiness should fail when Push provider unavailable.
+
+Usually domain may continue with in-app Notifications.
+
+Use source/business requirement.
+
+
+================================================================
+PART EA — PUSH SEND ORDER
+================================================================
+
+Canonical Notification DB commit first.
+
+Then push delivery attempt.
+
+Do not create push before canonical Notification if persistence is required.
+
+
+================================================================
+PART EB — PUSH SEND FAILURE
+================================================================
+
+Notification remains in-app even if Push fails.
+
+
+================================================================
+PART EC — PUSH RETRY
+================================================================
+
+If source requires retry:
+bounded/reasonable.
+
+Do not retry forever in request thread.
+
+
+================================================================
+PART ED — DURABLE PUSH QUEUE
+================================================================
+
+Do not add queue/worker unless source-backed.
+
+If no durable queue architecture:
+delivery may be best-effort and later Prompt 7 can operationalize if required.
+
+
+================================================================
+PART EE — PUSH EXACTLY ONCE
+================================================================
+
+Do not claim.
+
+Provider delivery may duplicate.
+
+
+================================================================
+PART EF — CLIENT DUPLICATE RECEIPT
+================================================================
+
+Same push twice:
+one logical navigation if tapped/replayed.
+
+No duplicate Notification DB row.
+
+
+================================================================
+PART EG — PUSH PAYLOAD MINIMALITY
+================================================================
+
+Preferred fields:
+
+notification ID
+safe type
+safe title/body summary if privacy policy permits
+safe internal route descriptor/resource ID
+
+No full domain DTO.
+
+
+================================================================
+PART EH — PUSH TITLE/BODY PRIVACY
+================================================================
+
+Lock-screen visibility matters.
+
+Do not include sensitive details unnecessarily.
+
+If product has generic privacy-safe wording, use it.
+
+
+================================================================
+PART EI — GRADE PUSH
+================================================================
+
+Do not send unreleased grade.
+
+Even released grade value may be privacy-sensitive on lock screen.
+
+Source/privacy policy decides whether body is generic:
+
+"New grade available"
+
+rather than numeric value.
+
+
+================================================================
+PART EJ — ATTENDANCE PUSH
+================================================================
+
+Use minimal privacy-safe text.
+
+
+================================================================
+PART EK — SUPPORT PUSH
+================================================================
+
+Do not include internal staff note.
+
+Avoid full private support message if unnecessary.
+
+
+================================================================
+PART EL — ASSIGNMENT PUSH
+================================================================
+
+Safe title/resource hint.
+
+
+================================================================
+PART EM — ASSESSMENT PUSH
+================================================================
+
+No answer key/correct answer.
+
+
+================================================================
+PART EN — FILE PUSH
+================================================================
+
+No signed URL/object key.
+
+
+================================================================
+PART EO — EXPORT PUSH
+================================================================
+
+No signed URL.
+
+Use export ID.
+
+
+================================================================
+PART EP — ROLE FIELD
+================================================================
+
+If payload contains role field at all:
+client must ignore for auth.
+
+Prefer omit.
+
+
+================================================================
+PART EQ — TENANT FIELD
+================================================================
+
+May be a routing hint if source requires but never authority.
+
+Prefer opaque resource ID and canonical API authorization.
+
+
+================================================================
+PART ER — PERSONA FIELD
+================================================================
+
+Not authority.
+
+
+================================================================
+PART ES — RAW URL
+================================================================
+
+Avoid arbitrary raw URLs.
+
+Use canonical internal route descriptor.
+
+
+================================================================
+PART ET — EXTERNAL URL IN PUSH
+================================================================
+
+Not allowed by generic Push path unless explicit safe source-backed use.
+
+Must pass external-link validator.
+
+
+================================================================
+PART EU — PUSH DEEP LINK PARSER
+================================================================
+
+Reuse Phase-11 canonical route/deep-link parser.
+
+No second push-specific permissive parser.
+
+
+================================================================
+PART EV — COLD START PUSH TAP
+================================================================
+
+Sequence:
+
+app launch
+→ auth bootstrap
+→ current app user/tenant/persona
+→ validate route descriptor
+→ resource authorization
+→ navigate.
+
+
+================================================================
+PART EW — WARM PUSH TAP
+================================================================
+
+Route once.
+
+No duplicate navigation from push tap + app active event.
+
+
+================================================================
+PART EX — BACKGROUND PUSH TAP
+================================================================
+
+Same.
+
+
+================================================================
+PART EY — FOREGROUND PUSH RECEIPT
+================================================================
+
+Do not navigate automatically.
+
+May invalidate Notification list/show in-app toast according to source.
+
+
+================================================================
+PART EZ — PUSH DURING ASSESSMENT
+================================================================
+
+Receipt:
+do not interrupt.
+
+Tap:
+canonical Assessment leave guard.
+
+
+================================================================
+PART FA — PUSH DURING DIRTY FORM
+================================================================
+
+Tap:
+unsaved changes guard.
+
+
+================================================================
+PART FB — PUSH USER A→B
+================================================================
+
+Old A notification tapped while B logged in:
+route/API uses B auth.
+
+No A protected data.
+
+
+================================================================
+PART FC — PUSH CROSS-TENANT
+================================================================
+
+Blocked unless B/current user has access.
+
+
+================================================================
+PART FD — PUSH PEER RESOURCE
+================================================================
+
+Student peer resource:
+blocked.
+
+
+================================================================
+PART FE — PUSH PLATFORM ADMIN
+================================================================
+
+No academic access shortcut.
+
+
+================================================================
+PART FF — PUSH STALE RESOURCE
+================================================================
+
+Deleted/revoked:
+safe fallback.
+
+
+================================================================
+PART FG — PUSH PERMISSION
+================================================================
+
+Request only in source-backed Push flow.
+
+Do not prompt at app launch unless source UX explicitly says.
+
+
+================================================================
+PART FH — IOS PERMISSION
+================================================================
+
+Contextual.
+
+Denied state safe.
+
+
+================================================================
+PART FI — ANDROID POST_NOTIFICATIONS
+================================================================
+
+Only where platform/version requires and Push source-backed.
+
+
+================================================================
+PART FJ — PERMISSION DENIED
+================================================================
+
+App continues with in-app Notifications.
+
+No prompt loop.
+
+
+================================================================
+PART FK — SETTINGS RETURN
+================================================================
+
+Recheck permission narrowly.
+
+No full app reset.
+
+
+================================================================
+PART FL — PROVISIONAL / QUIET PERMISSIONS
+================================================================
+
+Do not add unless source requires.
+
+
+================================================================
+PART FM — BADGES
+================================================================
+
+Only source-backed.
+
+Canonical unread count.
+
+
+================================================================
+PART FN — SOUNDS
+================================================================
+
+Only source-backed/provider defaults.
+
+Do not overconfigure.
+
+
+================================================================
+PART FO — CHANNELS ANDROID
+================================================================
+
+If Push required:
+define minimal notification channel(s) source-backed.
+
+Do not create many categories without need.
+
+
+================================================================
+PART FP — IOS CATEGORIES
+================================================================
+
+Only if actionable notification buttons source-backed.
+
+Otherwise N/A.
+
+
+================================================================
+PART FQ — PUSH ACTION BUTTONS
+================================================================
+
+Do not add unless source-backed.
+
+Actions that mutate domain need server authorization/confirmation.
+
+
+================================================================
+PART FR — BACKGROUND DATA PUSH
+================================================================
+
+Do not add silent background data sync unless source explicitly requires.
+
+High platform complexity.
+
+
+================================================================
+PART FS — CONTENT-AVAILABLE
+================================================================
+
+N/A unless source-backed.
+
+
+================================================================
+PART FT — HIGH PRIORITY PUSH
+================================================================
+
+Do not abuse.
+
+
+================================================================
+PART FU — PROVIDER TTL
+================================================================
+
+Use reasonable source-backed values.
+
+Do not deliver stale reminders indefinitely.
+
+
+================================================================
+PART FV — COLLAPSE KEYS
+================================================================
+
+Only if provider/source semantics useful.
+
+Do not collapse distinct canonical notifications accidentally.
+
+
+================================================================
+PART FW — PUSH RETRY DUPLICATION
+================================================================
+
+Provider retry may duplicate delivery.
+
+Client handling idempotent.
+
+
+================================================================
+PART FX — TOKEN REGISTRATION CSRF
+================================================================
+
+If cookie-authenticated stateful endpoint:
+canonical CSRF applies.
+
+
+================================================================
+PART FY — TOKEN REGISTRATION CORS
+================================================================
+
+Canonical exact origins.
+
+
+================================================================
+PART FZ — TOKEN ENDPOINT RATE LIMIT
+================================================================
+
+Bound repeated abuse.
+
+Do not block normal token rotation.
+
+
+================================================================
+PART GA — TOKEN ENDPOINT RESOURCE AUTH
+================================================================
+
+Current authenticated user only.
+
+
+================================================================
+PART GB — DELETE TOKEN AUTH
+================================================================
+
+User can unregister own current token/session context.
+
+Cannot delete another user's token by ID.
+
+
+================================================================
+PART GC — TOKEN ID ENUMERATION
+================================================================
+
+No leak.
+
+
+================================================================
+PART GD — TOKEN TABLE RLS
+================================================================
+
+If added:
+defense-in-depth.
+
+Ordinary users should not query other users' tokens.
+
+
+================================================================
+PART GE — TOKEN TABLE API
+================================================================
+
+Do not expose list of raw tokens to client/admin UI unnecessarily.
+
+
+================================================================
+PART GF — PLATFORM ADMIN TOKEN ACCESS
+================================================================
+
+No raw tokens through normal operational UI unless source requires secure operations.
+
+Prefer none.
+
+
+================================================================
+PART GG — TOKEN LOGS
+================================================================
+
+0 raw values.
+
+
+================================================================
+PART GH — TOKEN ANALYTICS
+================================================================
+
+Do not add.
+
+
+================================================================
+PART GI — PUSH DELIVERY LOGS
+================================================================
+
+Safe:
+
+notification ID
+provider status category
+token record ID/hash if operationally needed
+
+not raw token/payload secrets.
+
+
+================================================================
+PART GJ — PROVIDER RESPONSE LOGS
+================================================================
+
+Do not dump entire provider response if it includes token.
+
+
+================================================================
+PART GK — PUSH PROVIDER 400
+================================================================
+
+Classify invalid payload/config.
+
+No endless retry.
+
+
+================================================================
+PART GL — PUSH PROVIDER TOKEN INVALID
+================================================================
+
+Disable token.
+
+
+================================================================
+PART GM — PUSH 429
+================================================================
+
+Bound retry/backoff if source architecture supports.
+
+
+================================================================
+PART GN — PUSH 5XX
+================================================================
+
+Transient.
+
+Do not delete token.
+
+
+================================================================
+PART GO — PUSH CREDENTIAL FAILURE
+================================================================
+
+Operational error.
+
+Do not mark user token invalid.
+
+
+================================================================
+PART GP — PUSH PROVIDER OUTAGE
+================================================================
+
+In-app Notification survives.
+
+
+================================================================
+PART GQ — PUSH DELIVERY STATUS
+================================================================
+
+Do not treat provider acceptance as user read.
+
+
+================================================================
+PART GR — DELIVERY RECEIPTS
+================================================================
+
+Only if actual provider/source supports and product needs.
+
+Do not add complex receipt tracking by default.
+
+
+================================================================
+PART GS — NOTIFICATION READ API
+================================================================
+
+Preserve existing.
+
+
+================================================================
+PART GT — MARK ALL READ
+================================================================
+
+Preserve actual scope/authorization.
+
+
+================================================================
+PART GU — UNREAD COUNT RACE
+================================================================
+
+Realtime duplicate events must not increment local counter blindly.
+
+Refetch canonical count or update idempotently.
+
+
+================================================================
+PART GV — MULTI-TAB UNREAD COUNT
+================================================================
+
+Eventually consistent via canonical API/realtime.
+
+No double increment.
+
+
+================================================================
+PART GW — MULTI-DEVICE READ STATE
+================================================================
+
+Reading on device A should reflect on B via invalidation/source-backed realtime.
+
+No push receipt = read.
+
+
+================================================================
+PART GX — NOTIFICATION DELETE
+================================================================
+
+If product supports:
+canonical API.
+
+Push provider not authority.
+
+
+================================================================
+PART GY — NOTIFICATION RETENTION
+================================================================
+
+Source-backed DB policy.
+
+Do not purge because push expired.
+
+
+================================================================
+PART GZ — NOTIFICATION PRIVACY
+================================================================
+
+Queries scoped by current user/audience.
+
+
+================================================================
+PART HA — NOTIFICATION RLS
+================================================================
+
+Representative tests.
+
+
+================================================================
+PART HB — REALTIME CHANNEL AUTH RACE
+================================================================
+
+Subscription starts as A.
+A logs out.
+B logs in before disconnect event completes.
+
+No A event effects in B.
+
+
+================================================================
+PART HC — TOKEN REGISTRATION RACE
+================================================================
+
+A token registration request pending.
+A logs out.
+B logs in.
+Late request/result cannot attach token incorrectly.
+
+
+================================================================
+PART HD — TOKEN ROTATION RACE
+================================================================
+
+Old/new token events arrive out of order.
+
+Canonical newest/current association safe.
+
+
+================================================================
+PART HE — MULTIPLE LOGIN RACE
+================================================================
+
+Same device rapidly switches A/B/A.
+
+Only current user association active according to source policy.
+
+
+================================================================
+PART HF — PROVIDER CALLBACK RACE
+================================================================
+
+Push token callback before auth ready:
+queue/narrowly defer registration, do not guess user.
+
+
+================================================================
+PART HG — PUSH TOKEN BEFORE LOGIN
+================================================================
+
+Token may exist device-side.
+
+Do not associate server-side until user auth established.
+
+
+================================================================
+PART HH — PUSH TOKEN AFTER LOGOUT
+================================================================
+
+No new A private deliveries if association should be disabled per policy.
+
+
+================================================================
+PART HI — USER DISABLED
+================================================================
+
+Do not send future private notifications to disabled user if canonical audience logic excludes.
+
+Source first.
+
+
+================================================================
+PART HJ — MEMBERSHIP REVOKED
+================================================================
+
+Future domain notifications obey current membership/resource rules.
+
+
+================================================================
+PART HK — STALE EXISTING PUSH
+================================================================
+
+Already delivered old push may still exist in OS Notification Center.
+
+Tap must reauthorize current access.
+
+
+================================================================
+PART HL — LOCK SCREEN PRIVACY
+================================================================
+
+Payload text must be safe even if OS displays it publicly.
+
+
+================================================================
+PART HM — PRIVATE MESSAGE PREVIEW
+================================================================
+
+Avoid sensitive full content unless explicit privacy setting/source allows.
+
+
+================================================================
+PART HN — SCREENSHOT / OS HISTORY
+================================================================
+
+Out of direct control.
+
+Minimize payload content.
+
+
+================================================================
+PART HO — SUPABASE REALTIME CREDENTIALS
+================================================================
+
+If used:
+public client key only where appropriate.
+
+Service role:
+server-only.
+
+
+================================================================
+PART HP — REALTIME SERVICE ROLE
+================================================================
+
+Do not embed in client to bypass channel policies.
+
+
+================================================================
+PART HQ — REALTIME DIRECT DB ACCESS
+================================================================
+
+Realtime subscription does not permit direct DB CRUD.
+
+
+================================================================
+PART HR — REALTIME AUTH SUBJECT MAPPING
+================================================================
+
+Provider identity still maps to app user.
+
+Do not derive app permissions from channel JWT metadata.
+
+
+================================================================
+PART HS — REALTIME SUPABASE ANON/PUBLISHABLE KEY
+================================================================
+
+If client needs:
+public identifier.
+
+Still no academic authority.
+
+
+================================================================
+PART HT — REALTIME JWKS / AUTH
+================================================================
+
+Reuse Prompt-4 auth integration.
+
+No second JWT verifier architecture.
+
+
+================================================================
+PART HU — REALTIME TABLE RLS
+================================================================
+
+If Postgres Changes visibility relies on RLS:
+validate exact behavior with runtime/provider.
+
+Do not assume because table has RLS that all realtime payloads are automatically safe.
+
+
+================================================================
+PART HV — BROAD PUBLICATION
+================================================================
+
+Avoid `supabase_realtime` publication for all schema tables by default.
+
+
+================================================================
+PART HW — SENSITIVE TABLE EXCLUSION
+================================================================
+
+Explicitly review:
+
+users
+auth identity maps
+refresh sessions
+grades
+assessment answers/keys
+support internal notes
+file metadata
+device tokens.
+
+
+================================================================
+PART HX — REALTIME PAYLOAD SCHEMA
+================================================================
+
+No service-role fields/DB internals.
+
+
+================================================================
+PART HY — CLIENT VALIDATION
+================================================================
+
+Validate event shape before processing.
+
+Malformed event:
+ignore safely/log category.
+
+
+================================================================
+PART HZ — UNKNOWN EVENT TYPE
+================================================================
+
+Ignore safely.
+
+No crash.
+
+
+================================================================
+PART IA — OVERSIZED EVENT
+================================================================
+
+Do not parse/unbounded render huge payload.
+
+
+================================================================
+PART IB — PROTOTYPE POLLUTION
+================================================================
+
+Use normal safe JSON/schema parsing; no object merge from untrusted payload into app state.
+
+
+================================================================
+PART IC — ROUTE INJECTION
+================================================================
+
+Realtime payload cannot navigate arbitrarily unless source-backed Notification tap/action and strict route validator.
+
+
+================================================================
+PART ID — XSS
+================================================================
+
+Notification title/body treated as text.
+
+No unsafe HTML.
+
+
+================================================================
+PART IE — MARKDOWN
+================================================================
+
+Only sanitized/source-backed renderer.
+
+Do not inject raw provider payload.
+
+
+================================================================
+PART IF — BIDI
+================================================================
+
+Arabic/English notification content renders safely.
+
+
+================================================================
+PART IG — RTL
+================================================================
+
+Notification list remains RTL-correct.
+
+
+================================================================
+PART IH — ACCESSIBILITY
+================================================================
+
+Realtime updates do not create screen-reader announcement storm.
+
+
+================================================================
+PART II — LIVE REGION
+================================================================
+
+Do not announce every invisible invalidation.
+
+
+================================================================
+PART IJ — UNREAD BADGE ACCESSIBILITY
+================================================================
+
+Meaningful label.
+
+No private body in aria-label.
+
+
+================================================================
+PART IK — PUSH PERMISSION UX ACCESSIBILITY
+================================================================
+
+If source-backed:
+localized, accessible, not coercive.
+
+
+================================================================
+PART IL — NATIVE NOTIFICATION TAP FOCUS
+================================================================
+
+After route:
+normal route focus behavior.
+
+
+================================================================
+PART IM — WEB NOTIFICATIONS API
+================================================================
+
+Do not add browser Web Push unless source explicitly requires.
+
+Native Push ≠ Web Push.
+
+
+================================================================
+PART IN — SERVICE WORKER PUSH
+================================================================
+
+Do not implement unless Web Push source-backed.
+
+
+================================================================
+PART IO — PWA NOTIFICATIONS
+================================================================
+
+In-app Notifications continue regardless.
+
+
+================================================================
+PART IP — BROWSER TAB TITLE / BADGE
+================================================================
+
+Only source-backed.
+
+Do not add.
+
+
+================================================================
+PART IQ — POLLING INVENTORY
+================================================================
+
+Identify queries currently polling:
+
+notifications
+reports/export status
+other live screens.
+
+
+================================================================
+PART IR — POLLING + REALTIME
+================================================================
+
+If realtime replaces polling for source-backed domain:
+reduce/disable redundant foreground polling carefully.
+
+Do not remove safety refetch/focus recovery.
+
+
+================================================================
+PART IS — FALLBACK POLLING
+================================================================
+
+If realtime unavailable:
+source/current architecture may keep bounded refetch/focus behavior.
+
+Do not build complicated failover engine without need.
+
+
+================================================================
+PART IT — EXPORT STATUS
+================================================================
+
+If Phase-9 export asynchronous actual:
+realtime hint may invalidate status.
+
+Do not trust payload status if canonical API source required.
+
+
+================================================================
+PART IU — ATTENDANCE
+================================================================
+
+Realtime teacher/student refresh only source-backed.
+
+Do not live-write attendance.
+
+
+================================================================
+PART IV — GRADEBOOK
+================================================================
+
+Realtime hints must respect release/privacy.
+
+
+================================================================
+PART IW — ASSIGNMENTS
+================================================================
+
+Published/update invalidation.
+
+
+================================================================
+PART IX — ASSESSMENTS
+================================================================
+
+Availability/release hints only.
+
+No correct-answer payload.
+
+
+================================================================
+PART IY — CALENDAR
+================================================================
+
+If source uses realtime:
+event hint.
+
+Otherwise N/A.
+
+
+================================================================
+PART IZ — SUPPORT
+================================================================
+
+Requester/staff channels/privacy carefully scoped.
+
+
+================================================================
+PART JA — FILES
+================================================================
+
+File list changed hint.
+
+No signed URL/object key.
+
+
+================================================================
+PART JB — AUDIT
+================================================================
+
+Do not broadcast global Audit records to ordinary users.
+
+
+================================================================
+PART JC — PLATFORM ADMIN
+================================================================
+
+Operational realtime events separate from tenant academic channels.
+
+
+================================================================
+PART JD — FEATURE FLAGS
+================================================================
+
+Realtime event may invalidate config.
+
+Feature enabled still not permission.
+
+
+================================================================
+PART JE — INSTITUTION CONFIG
+================================================================
+
+Tenant-scoped.
+
+
+================================================================
+PART JF — MULTI-INSTANCE DOMAIN EVENT
+================================================================
+
+If using Supabase Broadcast/Realtime:
+every API instance publishes through shared provider.
+
+If current provider remains Socket.IO with single API instance production plan:
+document constraint.
+
+Do not falsely claim horizontal multi-instance support if not implemented.
+
+
+================================================================
+PART JG — MULTI-INSTANCE SCALE TARGET
+================================================================
+
+Prompt 6 deployment topology must be compatible with actual transport.
+
+
+================================================================
+PART JH — DATABASE TRANSACTION + NOTIFICATION
+================================================================
+
+Notification record should exist before push/realtime signal.
+
+
+================================================================
+PART JI — FAILURE AFTER DB COMMIT
+================================================================
+
+If realtime send fails:
+canonical state still correct.
+
+
+================================================================
+PART JJ — FAILURE BEFORE COMMIT
+================================================================
+
+Do not publish event for rolled-back mutation.
+
+
+================================================================
+PART JK — OUTBOX DECISION
+================================================================
+
+If source requires guaranteed notification delivery:
+evaluate outbox/queue.
+
+Otherwise do not add.
+
+Document actual guarantee.
+
+
+================================================================
+PART JL — PUSH DELIVERY DURABILITY
+================================================================
+
+Same.
+
+No hidden durability claim.
+
+
+================================================================
+PART JM — QUEUE DECISION
+================================================================
+
+Do not add Redis/BullMQ merely for Push.
+
+If source requires durable asynchronous delivery:
+use source-backed approach and keep scope explicit.
+
+Otherwise classify best-effort.
+
+
+================================================================
+PART JN — REQUEST-LATENCY
+================================================================
+
+Do not block academic mutation on slow Push provider where canonical notification can persist and delivery is secondary.
+
+
+================================================================
+PART JO — PUSH SEND ASYNC
+================================================================
+
+If no durable worker:
+best-effort post-commit service may be acceptable only if source accepts.
+
+Document honestly.
+
+
+================================================================
+PART JP — PROVIDER SECRETS
+================================================================
+
+Never log/return.
+
+
+================================================================
+PART JQ — APNS PRIVATE KEY
+================================================================
+
+Server secret.
+
+
+================================================================
+PART JR — FCM SERVICE ACCOUNT
+================================================================
+
+Server secret.
+
+
+================================================================
+PART JS — FIREBASE CLIENT CONFIG
+================================================================
+
+If Capacitor Push plugin requires public Android/iOS config:
+distinguish public app config from server credential.
+
+Do not embed service-account private key.
+
+
+================================================================
+PART JT — GOOGLE-SERVICES FILE
+================================================================
+
+Only if actual FCM/client setup is required and externally provisioned.
+
+Do not fabricate.
+
+Do not treat public Firebase app identifiers as server secrets, but verify source.
+
+
+================================================================
+PART JU — GOOGLE-SERVICE ACCOUNT JSON
+================================================================
+
+Server-only secret.
+
+Never commit raw credentials.
+
+
+================================================================
+PART JV — IOS GOOGLE SERVICE INFO
+================================================================
+
+Only if FCM iOS path actually used.
+
+Do not add if direct APNs.
+
+
+================================================================
+PART JW — APNS ENTITLEMENT
+================================================================
+
+Only if Push source-backed.
+
+Production entitlement/signing external verification later.
+
+
+================================================================
+PART JX — IOS BACKGROUND MODES
+================================================================
+
+Do not enable remote-notification/background mode unless required by actual Push behavior.
+
+
+================================================================
+PART JY — ANDROID MANIFEST
+================================================================
+
+Only required notification permissions/receivers from official plugin.
+
+No unrelated broad permission.
+
+
+================================================================
+PART JZ — EXPORTED COMPONENTS
+================================================================
+
+Review plugin-generated components.
+
+No unnecessary exported activity/receiver.
+
+
+================================================================
+PART KA — NOTIFICATION CLICK INTENT
+================================================================
+
+Route through canonical app/deep-link handling.
+
+
+================================================================
+PART KB — PUSH ACTION SPOOF
+================================================================
+
+Untrusted extras do not become authority.
+
+
+================================================================
+PART KC — PRODUCTION PROVIDER CONNECTIVITY
+================================================================
+
+If real credentials exist:
+perform minimal safe provider verification.
+
+Do not send real user notifications unless explicitly safe/authorized.
+
+
+================================================================
+PART KD — NO PROVIDER CREDENTIALS PATH
+================================================================
+
+If external credentials unavailable:
+repository-side integration may pass.
+
+Report:
+
+REAL REALTIME PROVIDER VALIDATION:
+DEFERRED-EXTERNAL
+
+REAL APNS/FCM DELIVERY:
+DEFERRED-EXTERNAL
+
+if source permits.
+
+
+================================================================
+PART KE — SUPABASE REALTIME REAL VALIDATION
+================================================================
+
+If actual project available:
+test isolated synthetic channel/event.
+
+No real private data.
+
+
+================================================================
+PART KF — PUSH REAL VALIDATION
+================================================================
+
+If actual test device/token/provider exists:
+send synthetic safe test notification only to designated test token.
+
+Never to arbitrary production users.
+
+
+================================================================
+PART KG — REAL DEVICE LIMITATION
+================================================================
+
+Do not claim actual OS notification behavior if no physical device/emulator appropriate.
+
+
+================================================================
+PART KH — PUSH SANDBOX / PRODUCTION
+================================================================
+
+APNs environment distinction.
+
+Do not mix sandbox token/provider config with production claim.
+
+
+================================================================
+PART KI — FCM PROJECT DISTINCTION
+================================================================
+
+Do not use production project in local tests unless explicitly authorized.
+
+
+================================================================
+PART KJ — ENVIRONMENT ISOLATION
+================================================================
+
+Dev/test Push/Realtime must not send to production users.
+
+
+================================================================
+PART KK — TEST TOKENS
+================================================================
+
+Synthetic/mocked.
+
+Do not store real personal device token in fixtures.
+
+
+================================================================
+PART KL — REALTIME TEST PROVIDER
+================================================================
+
+Deterministic mock/local transport.
+
+
+================================================================
+PART KM — PUSH MOCK PROVIDER
+================================================================
+
+If Push source-backed:
+use fake provider for most automated tests.
+
+
+================================================================
+PART KN — NO PUSH N/A TEST
+================================================================
+
+If Push not required:
+test that app builds/runs without Push env/plugin.
+
+
+================================================================
+PART KO — REALTIME CONFIG TESTS
+================================================================
+
+1. local transport config.
+2. production provider selected.
+3. missing config fail behavior.
+4. malformed URL.
+5. invalid provider enum.
+6. no service-role client leak.
+
+
+================================================================
+PART KP — SUBSCRIPTION TESTS
+================================================================
+
+7. authenticated subscribe.
+8. anonymous/private subscribe blocked or harmless.
+9. User A→B.
+10. Tenant A→B.
+11. persona downgrade.
+12. Academic Year switch.
+13. Offering switch.
+14. logout.
+15. session expiry.
+
+
+================================================================
+PART KQ — EVENT TESTS
+================================================================
+
+16. valid event.
+17. duplicate event.
+18. stale event.
+19. out-of-order event.
+20. malformed event.
+21. unknown type.
+22. unauthorized scope.
+23. oversized/unexpected payload.
+
+
+================================================================
+PART KR — INVALIDATION TESTS
+================================================================
+
+24. bounded query invalidation.
+25. no invalidate-all.
+26. correct identity scope.
+27. correct tenant.
+28. correct Year.
+29. correct Offering.
+30. no mutation replay.
+
+
+================================================================
+PART KS — RECONNECT TESTS
+================================================================
+
+31. offline→online.
+32. rapid flapping.
+33. auth expiry.
+34. provider 429.
+35. provider 5xx.
+36. background→foreground.
+37. no duplicate listener.
+
+
+================================================================
+PART KT — MULTI-INSTANCE TESTS
+================================================================
+
+If architecture claims support:
+event emitted from instance A visible to client connected through B/shared provider.
+
+If not executable:
+static/adapter test + honest external classification.
+
+
+================================================================
+PART KU — NOTIFICATION TESTS
+================================================================
+
+38. canonical row created.
+39. realtime receipt does not create duplicate row.
+40. read state unchanged on receipt.
+41. unread count canonical.
+42. User A→B.
+43. Tenant scope.
+44. stale resource.
+45. route authorization.
+46. Support privacy.
+47. grade release privacy.
+48. answer-key privacy.
+
+
+================================================================
+PART KV — PUSH TOKEN TESTS
+================================================================
+
+If Push required:
+
+49. authenticated registration.
+50. arbitrary userId ignored/rejected.
+51. duplicate registration.
+52. token rotation.
+53. A→B.
+54. multiple devices.
+55. unregister own.
+56. cannot unregister other user.
+57. invalid token cleanup.
+58. transient provider failure.
+59. no raw token logs.
+
+
+================================================================
+PART KW — PUSH PAYLOAD TESTS
+================================================================
+
+60. no access token.
+61. no refresh token.
+62. no service secret.
+63. no signed file URL.
+64. no answer key.
+65. no internal Support note.
+66. minimal Grade payload.
+67. safe route descriptor.
+68. role field not authority.
+69. tenant field not authority.
+70. arbitrary external URL blocked.
+
+
+================================================================
+PART KX — PUSH TAP TESTS
+================================================================
+
+71. cold start.
+72. warm app.
+73. background app.
+74. duplicate tap event.
+75. User A notification under B.
+76. cross-Tenant.
+77. Student peer.
+78. active Assessment.
+79. dirty form.
+80. stale resource.
+
+
+================================================================
+PART KY — PERMISSION TESTS
+================================================================
+
+If Push required:
+
+81. first contextual request.
+82. granted.
+83. denied.
+84. denied repeatedly no loop.
+85. settings return.
+86. Android permission actual.
+87. iOS permission actual.
+
+
+================================================================
+PART KZ — NATIVE LISTENER TESTS
+================================================================
+
+88. listener register once.
+89. cleanup.
+90. StrictMode.
+91. remount.
+92. background/resume.
+93. logout/login.
+94. no duplicates.
+
+
+================================================================
+PART LA — WEB/PWA TESTS
+================================================================
+
+95. realtime invalidation Web.
+96. multi-tab.
+97. PWA background/foreground.
+98. no Web Push if not source-backed.
+99. auth refresh coexistence.
+
+
+================================================================
+PART LB — ACCESSIBILITY TESTS
+================================================================
+
+100. unread badge.
+101. notification list.
+102. foreground toast actual.
+103. no announcement storm.
+104. Arabic/RTL.
+105. keyboard/focus.
+
+
+================================================================
+PART LC — SECURITY MATRIX
+================================================================
+
+106. Student peer.
+107. Teacher cross-Offering.
+108. Tenant Admin cross-Tenant.
+109. Platform Admin implicit academic.
+110. private Support note.
+111. unreleased Grade.
+112. answer key.
+113. file signed URL.
+114. device token privacy.
+
+
+================================================================
+PART LD — RLS REGRESSION
+================================================================
+
+Prompt-2 representative tests still pass.
+
+
+================================================================
+PART LE — STORAGE REGRESSION
+================================================================
+
+Prompt-3 file auth remains.
+
+
+================================================================
+PART LF — AUTH REGRESSION
+================================================================
+
+Prompt-4 session/identity mapping remains.
+
+
+================================================================
+PART LG — PHASE-11 REGRESSION
+================================================================
+
+Native lifecycle/deep-link/Push N/A-or-required state remains.
+
+
+================================================================
+PART LH — PHASE-10 REGRESSION
+================================================================
+
+Arabic/RTL/accessibility/responsive.
+
+
+================================================================
+PART LI — PHASE-9 REGRESSION
+================================================================
+
+Reports/Exports.
+
+
+================================================================
+PART LJ — PHASE-8 REGRESSION
+================================================================
+
+Notifications/Support/Attendance.
+
+
+================================================================
+PART LK — PHASE-7 REGRESSION
+================================================================
+
+Grades release/privacy.
+
+
+================================================================
+PART LL — PHASE-6 REGRESSION
+================================================================
+
+Assessment answer-key privacy.
+
+
+================================================================
+PART LM — DATABASE MIGRATION EXPECTATION
+================================================================
+
+If Realtime only:
+expected migration = 0 unless source-backed publication/policy SQL belongs in migration.
+
+If Push source-backed:
+one minimal device-token schema migration may already exist from Phase 11 or may be required now.
+
+Do not duplicate existing table.
+
+Report actual.
+
+
+================================================================
+PART LN — DEVICE TOKEN MIGRATION
+================================================================
+
+If needed:
+
+- provider-neutral.
+- user FK.
+- token uniqueness.
+- platform/provider enum safe.
+- timestamps.
+- disabled/revoked semantics only if required.
+- RLS/grants.
+- no raw token exposed to ordinary API.
+
+
+================================================================
+PART LO — PUBLICATION MIGRATION
+================================================================
+
+Only if Supabase Realtime requires reproducible publication config and source target confirms.
+
+Do not publish all tables.
+
+
+================================================================
+PART LP — RLS POLICIES
+================================================================
+
+If realtime/device token schema changed:
+re-run RLS.
+
+
+================================================================
+PART LQ — DEPENDENCY EXPECTATION
+================================================================
+
+Minimal.
+
+Potentially:
+Supabase realtime client/server dependency if not already installed and source-backed.
+
+Push provider server SDK only if Push required.
+
+Capacitor Push plugin only if Push required and not already installed.
+
+Do not add:
+
+Redis
+BullMQ
+Kafka
+RabbitMQ
+OneSignal
+Pusher
+Ably
+
+unless source explicitly requires.
+
+
+================================================================
+PART LR — NO PROVIDER PILE-UP
+================================================================
+
+Do not keep:
+
+Socket.IO
++
+Supabase Realtime
++
+polling
++
+another event provider
+
+all active redundantly without source-backed reason.
+
+
+================================================================
+PART LS — MIGRATION FROM SOCKET.IO
+================================================================
+
+If target replaces Socket.IO:
+migrate gradually at abstraction boundary.
+
+Remove obsolete provider only when parity proven.
+
+Do not rewrite domain.
+
+
+================================================================
+PART LT — SOCKET.IO REMAINS
+================================================================
+
+If source says current Socket.IO remains:
+harden for actual production topology instead.
+
+Do not force Supabase Realtime.
+
+
+================================================================
+PART LU — POLLING REMAINS
+================================================================
+
+If source does not require realtime:
+formal N/A and keep bounded polling/focus refetch.
+
+Do not add realtime for appearance.
+
+
+================================================================
+PART LV — REALTIME SOURCE N/A BRANCH
+================================================================
+
+If realtime not source-backed:
+
+- no Supabase Realtime dependency.
+- no publication config.
+- no channel policies.
+- preserve existing polling/socket source behavior.
+- verify production multi-instance implications of actual transport.
+- mark Supabase Realtime N/A.
+
+Prompt may still handle canonical Notifications/Push source decision.
+
+
+================================================================
+PART LW — PUSH N/A BRANCH
+================================================================
+
+If Push N/A:
+
+- no token table.
+- no Push plugin.
+- no APNs.
+- no FCM.
+- no provider env.
+- no notification permission.
+- no server Push adapter.
+- no delivery queue.
+
+This is a successful outcome if source-backed.
+
+
+================================================================
+PART LX — CLIENT MODULE BOUNDARY
+================================================================
+
+UI should receive semantic realtime service/hook.
+
+Do not import server Push SDK.
+
+
+================================================================
+PART LY — API MODULE BOUNDARY
+================================================================
+
+Domain does not import Capacitor.
+
+
+================================================================
+PART LZ — SHARED PACKAGE
+================================================================
+
+Safe event schemas/types only.
+
+No provider secrets/clients.
+
+
+================================================================
+PART MA — CLIENT PROVIDER SDK
+================================================================
+
+If Supabase Realtime client required:
+public configuration only.
+
+
+================================================================
+PART MB — CLIENT SERVICE ROLE
+================================================================
+
+0.
+
+
+================================================================
+PART MC — PUSH ADMIN SDK
+================================================================
+
+Server-only.
+
+
+================================================================
+PART MD — NATIVE PUSH PLUGIN
+================================================================
+
+Client receives device token/notification events only.
+
+No server credential.
+
+
+================================================================
+PART ME — NATIVE ROUTE HANDLER
+================================================================
+
+Reuse Phase-11 notification-route dispatcher.
+
+
+================================================================
+PART MF — DEEP-LINK PARSER COUNT
+================================================================
+
+One canonical parser.
+
+No duplicate Push parser.
+
+
+================================================================
+PART MG — APP LISTENER COUNT
+================================================================
+
+Stable.
+
+
+================================================================
+PART MH — NETWORK LISTENER COUNT
+================================================================
+
+Stable.
+
+
+================================================================
+PART MI — REALTIME LISTENER COUNT
+================================================================
+
+Stable.
+
+
+================================================================
+PART MJ — PUSH LISTENER COUNT
+================================================================
+
+Stable if Push actual.
+
+
+================================================================
+PART MK — STRICTMODE
+================================================================
+
+No duplicate subscriptions in React development StrictMode.
+
+
+================================================================
+PART ML — HMR
+================================================================
+
+Dev hot reload does not create listener explosion where current architecture supports cleanup.
+
+
+================================================================
+PART MM — TIMER / BACKOFF CLEANUP
+================================================================
+
+Reconnect timers cleared on unmount/logout/provider shutdown.
+
+
+================================================================
+PART MN — MEMORY LEAK
+================================================================
+
+No retained event callbacks for old user/tenant.
+
+
+================================================================
+PART MO — QUERY CLIENT
+================================================================
+
+No stale old-context invalidations after user switch.
+
+
+================================================================
+PART MP — EVENT HANDLER CAPTURE
+================================================================
+
+Avoid closure capturing stale user/tenant context indefinitely.
+
+Read current canonical context safely.
+
+
+================================================================
+PART MQ — ROUTE CHANGE
+================================================================
+
+Subscription scope follows current route/resource only when necessary.
+
+Do not subscribe to every possible resource globally.
+
+
+================================================================
+PART MR — DASHBOARD
+================================================================
+
+Only source-backed live queries.
+
+
+================================================================
+PART MS — BACKGROUND PAGE
+================================================================
+
+No high-frequency refetch while invisible if unnecessary.
+
+
+================================================================
+PART MT — DOCUMENT VISIBILITY
+================================================================
+
+Coordinate with existing TanStack focusManager/lifecycle logic.
+
+Do not add duplicate focus subsystem.
+
+
+================================================================
+PART MU — NATIVE APP ACTIVE
+================================================================
+
+Use existing Phase-11 lifecycle coordinator.
+
+
+================================================================
+PART MV — NETWORK ONLINE MANAGER
+================================================================
+
+Reuse existing canonical network integration.
+
+
+================================================================
+PART MW — REALTIME CONNECTIVITY STATE
+================================================================
+
+Do not show "offline" merely because realtime disconnected while API works.
+
+Differentiate provider outage from internet outage.
+
+
+================================================================
+PART MX — USER UX
+================================================================
+
+Do not expose technical "Supabase channel disconnected" message.
+
+Use safe app-level behavior.
+
+
+================================================================
+PART MY — NOTIFICATION DELIVERY UX
+================================================================
+
+In-app inbox remains usable even when Push unavailable.
+
+
+================================================================
+PART MZ — RETRY UX
+================================================================
+
+Do not ask user to retry a Push.
+
+Canonical Notification remains.
+
+
+================================================================
+PART NA — PROVIDER HEALTH
+================================================================
+
+Prompt 6 can expose readiness/observability.
+
+Do not make public health endpoint leak provider secrets.
+
+
+================================================================
+PART NB — LOGGING
+================================================================
+
+Structured safe logs:
+
+event category
+provider status
+notification ID
+internal token-record ID where useful
+
+not protected content.
+
+
+================================================================
+PART NC — METRICS
+================================================================
+
+Do not add monitoring vendor.
+
+Could instrument generic counters only if current logging/metrics architecture already exists.
+
+Prompt 6/7 later.
+
+
+================================================================
+PART ND — DELIVERY METRICS
+================================================================
+
+Do not store sensitive payload.
+
+
+================================================================
+PART NE — COST
+================================================================
+
+Prompt 7.
+
+Do not increase realtime channel count unnecessarily.
+
+
+================================================================
+PART NF — CONNECTION LIMITS
+================================================================
+
+Avoid one channel per row if one safe scoped channel/invalidation architecture works.
+
+Source/provider design first.
+
+
+================================================================
+PART NG — CHANNEL LIFECYCLE
+================================================================
+
+Subscribe only to current necessary scopes.
+
+Unsubscribe old scopes.
+
+
+================================================================
+PART NH — USER CHANNEL
+================================================================
+
+If actual:
+one user-specific semantic channel may cover notifications.
+
+Avoid exposing recipient ID if provider security model cannot protect.
+
+
+================================================================
+PART NI — TENANT CHANNEL
+================================================================
+
+Only for events safe for tenant audience.
+
+No private Student payload.
+
+
+================================================================
+PART NJ — OFFERING CHANNEL
+================================================================
+
+Only source-backed.
+
+
+================================================================
+PART NK — GLOBAL CHANNEL
+================================================================
+
+No sensitive payload.
+
+Platform-global operational events only if source-backed.
+
+
+================================================================
+PART NL — PROVIDER RATE LIMIT
+================================================================
+
+Do not reconnect/resubscribe aggressively.
+
+
+================================================================
+PART NM — SUBSCRIPTION FAILURE
+================================================================
+
+App continues using API.
+
+No hard logout.
+
+
+================================================================
+PART NN — MALFORMED REALTIME AUTH
+================================================================
+
+Do not downgrade to anonymous private subscription.
+
+
+================================================================
+PART NO — JWT EXPIRED ON REALTIME
+================================================================
+
+Refresh/reconnect through canonical auth path.
+
+No local token persistence workaround.
+
+
+================================================================
+PART NP — 403 CHANNEL AUTH
+================================================================
+
+Do not refresh endlessly.
+
+Treat as authorization/policy issue.
+
+
+================================================================
+PART NQ — 429 CHANNEL
+================================================================
+
+Backoff.
+
+
+================================================================
+PART NR — REALTIME CLIENT STORAGE
+================================================================
+
+No access/refresh token persisted by custom integration.
+
+
+================================================================
+PART NS — SUPABASE SESSION
+================================================================
+
+Do not create a second independent persistent Supabase client session if Fastify canonical auth architecture does not require it.
+
+Avoid split auth truth.
+
+
+================================================================
+PART NT — PROVIDER AUTH TOKEN BRIDGE
+================================================================
+
+If realtime client requires provider JWT:
+derive/source it securely from canonical auth architecture.
+
+Do not expose server secrets.
+
+
+================================================================
+PART NU — CUSTOM REALTIME TOKEN
+================================================================
+
+Only if source architecture requires.
+
+No new token system without need.
+
+
+================================================================
+PART NV — BROADCAST SECURITY
+================================================================
+
+If Supabase Broadcast uses private channels:
+configure source-backed authorization.
+
+Do not use public broadcast for private event names/payloads.
+
+
+================================================================
+PART NW — POSTGRES CHANGES SECURITY
+================================================================
+
+If used:
+review replica identity/old-record payload to avoid leaking sensitive previous values.
+
+
+================================================================
+PART NX — DELETE EVENTS
+================================================================
+
+Do not include deleted private row payload beyond minimal ID if unnecessary.
+
+
+================================================================
+PART NY — UPDATE EVENTS
+================================================================
+
+No full old/new DTO if not needed.
+
+
+================================================================
+PART NZ — INSERT EVENTS
+================================================================
+
+Same.
+
+
+================================================================
+PART OA — SERVER BROADCAST
+================================================================
+
+Prefer server-generated minimal semantic event when table payload would be too sensitive.
+
+
+================================================================
+PART OB — REALTIME EVENT SCHEMA VALIDATION
+================================================================
+
+Use shared Zod schema if current architecture supports.
+
+Unknown fields ignored/rejected safely.
+
+
+================================================================
+PART OC — VERSIONING
+================================================================
+
+If event schema version needed:
+minimal.
+
+Do not over-engineer.
+
+
+================================================================
+PART OD — COMPATIBILITY
+================================================================
+
+Old client/new API should tolerate unknown event type safely during deployment.
+
+
+================================================================
+PART OE — DEPLOYMENT ORDER HANDOFF
+================================================================
+
+Prompt 6 must know whether:
+
+database publication/policy
+API provider config
+Web/native client config
+
+must roll out in specific order.
+
+Document exact safe order.
+
+
+================================================================
+PART OF — PUSH DEPLOYMENT HANDOFF
+================================================================
+
+If Push required, Prompt 6 needs:
+
+server credentials in secret store
+client public config
+iOS entitlement/signing external setup
+Android config
+provider environment separation.
+
+
+================================================================
+PART OG — NO PRODUCTION CREDENTIALS IN SOURCE
+================================================================
+
+Use env placeholders only.
+
+
+================================================================
+PART OH — NO REAL USER PUSH TEST
+================================================================
+
+Unless explicitly designated safe test account/device.
+
+
+================================================================
+PART OI — SEED / DEV TOKEN
+================================================================
+
+Do not seed fake real-looking device tokens into production.
+
+
+================================================================
+PART OJ — DEVICE TOKEN TEST DATA
+================================================================
+
+Clearly synthetic.
+
+
+================================================================
+PART OK — TOKEN HASHING
+================================================================
+
+Do not hash token if provider needs raw token to send unless architecture stores encrypted/raw securely.
+
+Avoid useless irreversible hash.
+
+
+================================================================
+PART OL — TOKEN ENCRYPTION AT REST
+================================================================
+
+Do not invent custom crypto.
+
+If security policy requires encrypted secret storage, use source-backed provider/db capabilities.
+
+Device token is sensitive but provider send requires usable value.
+
+
+================================================================
+PART OM — DATA RETENTION
+================================================================
+
+Disabled/stale tokens cleanup policy source-backed.
+
+Do not retain indefinitely without need.
+
+
+================================================================
+PART ON — LAST SEEN
+================================================================
+
+Only if needed for cleanup.
+
+Do not collect extra telemetry.
+
+
+================================================================
+PART OO — DEVICE NAME
+================================================================
+
+Do not collect unless source needs user-facing device management.
+
+
+================================================================
+PART OP — PUSH PRIVACY SETTINGS
+================================================================
+
+Do not add per-category preference center unless source-backed.
+
+
+================================================================
+PART OQ — USER OPT-OUT
+================================================================
+
+If Push source-backed and OS permission denied:
+respect.
+
+Do not repeatedly prompt.
+
+
+================================================================
+PART OR — IN-APP NOTIFICATION PREFERENCES
+================================================================
+
+Independent domain/source behavior.
+
+Do not conflate OS Push permission with whether canonical in-app Notification exists.
+
+
+================================================================
+PART OS — EMAIL/SMS CHANNELS
+================================================================
+
+Do not add.
+
+Prompt 1 source decides actual/N/A.
+
+
+================================================================
+PART OT — DEVICE TIME
+================================================================
+
+Push/realtime timestamps are presentation only.
+
+Canonical server timestamps.
+
+
+================================================================
+PART OU — ORDERING
+================================================================
+
+Notification list ordered by canonical DB field.
+
+Not arrival time.
+
+
+================================================================
+PART OV — DUPLICATE ARRIVAL ORDER
+================================================================
+
+No unread count corruption.
+
+
+================================================================
+PART OW — READ WHILE PUSH ARRIVES
+================================================================
+
+Canonical DB wins.
+
+
+================================================================
+PART OX — DELETE WHILE PUSH ARRIVES
+================================================================
+
+Stale tap safe.
+
+
+================================================================
+PART OY — MEMBERSHIP REVOKED AFTER PUSH SENT
+================================================================
+
+Tap blocked by current authorization.
+
+
+================================================================
+PART OZ — GRADE UNRELEASED AFTER NOTIFICATION BUG
+================================================================
+
+Even if erroneous stale push arrives, API must still hide unreleased data.
+
+
+================================================================
+PART PA — FILE REVOKED AFTER PUSH
+================================================================
+
+No signed URL in payload; canonical endpoint denies.
+
+
+================================================================
+PART PB — SUPPORT TICKET ACCESS REVOKED
+================================================================
+
+Tap safe.
+
+
+================================================================
+PART PC — PLATFORM ADMIN ROLE CHANGE
+================================================================
+
+No transport cache gives academic access.
+
+
+================================================================
+PART PD — NOTIFICATION PAYLOAD XSS
+================================================================
+
+Treat title/body text safely.
+
+No raw HTML.
+
+
+================================================================
+PART PE — PUSH PAYLOAD SIZE
+================================================================
+
+Keep small.
+
+Do not stuff full data.
+
+
+================================================================
+PART PF — PROVIDER LIMITS
+================================================================
+
+Validate payload length according to provider if Push required.
+
+Do not truncate security-critical route fields unpredictably.
+
+
+================================================================
+PART PG — UNICODE
+================================================================
+
+Arabic notification content roundtrips.
+
+
+================================================================
+PART PH — EMOJI
+================================================================
+
+Safe if product content allows.
+
+
+================================================================
+PART PI — BIDI CONTROLS
+================================================================
+
+Presentation-safe.
+
+No route/ID derived from display text.
+
+
+================================================================
+PART PJ — NOTIFICATION TITLE SOURCE
+================================================================
+
+User-generated titles sanitized as text.
+
+
+================================================================
+PART PK — ROUTE ID SOURCE
+================================================================
+
+Canonical IDs, not title slug unless source design uses safe slug.
+
+
+================================================================
+PART PL — NOTIFICATION CENTER STALE DATA
+================================================================
+
+OS may retain delivered push.
+
+Current access always revalidated on tap.
+
+
+================================================================
+PART PM — PUSH CLEAR ON LOGOUT
+================================================================
+
+Do not claim OS notification center always cleared unless implementation actually does.
+
+Application state must be cleared.
+
+Optional OS clear if source-backed.
+
+
+================================================================
+PART PN — BADGE CLEAR ON LOGOUT
+================================================================
+
+If badge actual:
+avoid showing A unread count for B.
+
+Canonical reset/refetch.
+
+
+================================================================
+PART PO — ANDROID NOTIFICATION CHANNEL IMMUTABILITY
+================================================================
+
+If channels actual:
+choose stable source-backed IDs.
+
+Do not rename casually.
+
+
+================================================================
+PART PP — IOS CATEGORY IDS
+================================================================
+
+Same if actual.
+
+
+================================================================
+PART PQ — DEEP LINK PENDING ROUTE
+================================================================
+
+Clear user-bound pending route on logout/user switch.
+
+
+================================================================
+PART PR — DUPLICATE PUSH TAP
+================================================================
+
+One logical route action.
+
+
+================================================================
+PART PS — TAP + APP ACTIVE DUPLICATE
+================================================================
+
+No two navigation actions.
+
+
+================================================================
+PART PT — TAP + DEEP LINK EVENT DUPLICATE
+================================================================
+
+Deduplicate canonical route event if platform sends both.
+
+
+================================================================
+PART PU — COLD START ORDER
+================================================================
+
+Auth
+→ context
+→ route.
+
+Never route protected screen first.
+
+
+================================================================
+PART PV — SPLASH
+================================================================
+
+Do not hold splash indefinitely waiting for realtime/push.
+
+Realtime/Push is secondary.
+
+
+================================================================
+PART PW — INITIAL NOTIFICATION LIST
+================================================================
+
+Normal API fetch.
+
+Do not depend solely on realtime.
+
+
+================================================================
+PART PX — INITIAL UNREAD COUNT
+================================================================
+
+Canonical API.
+
+
+================================================================
+PART PY — REALTIME SUBSCRIBE FAILURE STARTUP
+================================================================
+
+App still starts.
+
+
+================================================================
+PART PZ — PUSH REGISTRATION FAILURE STARTUP
+================================================================
+
+If Push source-backed:
+app still works with in-app Notifications.
+
+
+================================================================
+PART QA — IOS APNS TOKEN VS FCM TOKEN
+================================================================
+
+Use actual provider abstraction semantics.
+
+Do not mix token types.
+
+
+================================================================
+PART QB — ANDROID TOKEN FORMAT
+================================================================
+
+Opaque.
+
+
+================================================================
+PART QC — TOKEN REFRESH CALLBACK
+================================================================
+
+Register new token once authenticated.
+
+
+================================================================
+PART QD — TOKEN REFRESH WHILE LOGGED OUT
+================================================================
+
+Store only device-side provider state as plugin naturally does; do not server-associate until login.
+
+
+================================================================
+PART QE — USER LOGIN AFTER TOKEN AVAILABLE
+================================================================
+
+Register current token server-side.
+
+
+================================================================
+PART QF — USER LOGOUT THEN SAME USER LOGIN
+================================================================
+
+Idempotent re-registration.
+
+
+================================================================
+PART QG — TOKEN DELETION PROVIDER-SIDE
+================================================================
+
+Do not rely solely on local unregister; provider token may rotate later.
+
+
+================================================================
+PART QH — DEVICE APP REINSTALL
+================================================================
+
+New token; old token eventually invalid/cleanup.
+
+No security reliance on reinstall behavior.
+
+
+================================================================
+PART QI — PUSH DELIVERY TO OLD TOKEN
+================================================================
+
+Provider invalid response leads cleanup.
+
+No user data leak if old token was transferred to another app/user? Token association policy minimizes.
+
+
+================================================================
+PART QJ — TOKEN OWNERSHIP TRANSFER
+================================================================
+
+If same token registers for new user:
+transactionally deactivate previous association before activating new one where source design chooses.
+
+
+================================================================
+PART QK — CONCURRENT TOKEN TRANSFER
+================================================================
+
+Unique constraint/transaction safe.
+
+
+================================================================
+PART QL — TOKEN DB UNIQUE INDEX
+================================================================
+
+If schema actual:
+verify.
+
+
+================================================================
+PART QM — TOKEN SOFT DELETE
+================================================================
+
+Source-backed only.
+
+
+================================================================
+PART QN — TOKEN HARD DELETE
+================================================================
+
+Source-backed.
+
+
+================================================================
+PART QO — INVALID TOKEN CLEANUP JOB
+================================================================
+
+Provider response-driven preferred.
+
+No broad periodic job unless needed.
+
+
+================================================================
+PART QP — ORPHAN TOKENS
+================================================================
+
+User deleted:
+cascade/cleanup semantics safe.
+
+
+================================================================
+PART QQ — TOKEN USER FK
+================================================================
+
+Correct delete behavior.
+
+
+================================================================
+PART QR — PUSH SERVICE RLS
+================================================================
+
+Server operational path only.
+
+No ordinary client select.
+
+
+================================================================
+PART QS — PUSH TOKEN API DTO
+================================================================
+
+Do not return raw tokens in list responses.
+
+
+================================================================
+PART QT — REGISTER RESPONSE
+================================================================
+
+Simple success/status, no secret echo.
+
+
+================================================================
+PART QU — UNREGISTER REQUEST
+================================================================
+
+Prefer current token/session token identity rather than arbitrary token ID if source design allows.
+
+Still authenticated.
+
+
+================================================================
+PART QV — TOKEN BODY LIMIT
+================================================================
+
+Bound.
+
+
+================================================================
+PART QW — PROVIDER FIELD
+================================================================
+
+Server can infer platform/provider from endpoint/client adapter where appropriate; do not trust arbitrary unsupported provider.
+
+
+================================================================
+PART QX — REPLAY REGISTRATION
+================================================================
+
+Idempotent.
+
+
+================================================================
+PART QY — CSRF
+================================================================
+
+Mandatory canonical stateful protections.
+
+
+================================================================
+PART QZ — AUTH RATE LIMIT
+================================================================
+
+Token endpoint is not login; separate sensible limiter only if needed.
+
+
+================================================================
+PART RA — REALTIME SECURITY TEST — MALICIOUS CHANNEL
+================================================================
+
+Attempt subscription to another tenant/user.
+
+No protected data.
+
+
+================================================================
+PART RB — REALTIME SECURITY TEST — RAW TABLE
+================================================================
+
+Client cannot subscribe to broad sensitive table changes through app config if source design forbids.
+
+
+================================================================
+PART RC — REALTIME SECURITY TEST — ROLE CLAIM
+================================================================
+
+Fake client event/metadata cannot grant role.
+
+
+================================================================
+PART RD — REALTIME SECURITY TEST — TENANT CLAIM
+================================================================
+
+Fake tenant hint cannot grant access.
+
+
+================================================================
+PART RE — REALTIME SECURITY TEST — PROVIDER PAYLOAD
+================================================================
+
+Protected row not rendered without API refetch.
+
+
+================================================================
+PART RF — REALTIME SECURITY TEST — STALE AUTH
+================================================================
+
+Old token/channel cannot keep privileged UI after logout/persona downgrade.
+
+
+================================================================
+PART RG — PUSH SECURITY TEST — ROLE
+================================================================
+
+Payload role=admin:
+ignored/rejected.
+
+
+================================================================
+PART RH — PUSH SECURITY TEST — TENANT
+================================================================
+
+Payload tenant:
+hint only.
+
+
+================================================================
+PART RI — PUSH SECURITY TEST — JAVASCRIPT URL
+================================================================
+
+Blocked.
+
+
+================================================================
+PART RJ — PUSH SECURITY TEST — DATA URL
+================================================================
+
+Blocked.
+
+
+================================================================
+PART RK — PUSH SECURITY TEST — FILE URL
+================================================================
+
+Blocked.
+
+
+================================================================
+PART RL — PUSH SECURITY TEST — EXTERNAL HTTPS
+================================================================
+
+Only source-backed/validated external link path.
+
+Default protected-resource notifications should be internal.
+
+
+================================================================
+PART RM — PUSH SECURITY TEST — ANSWER KEY
+================================================================
+
+0.
+
+
+================================================================
+PART RN — PUSH SECURITY TEST — SIGNED URL
+================================================================
+
+0.
+
+
+================================================================
+PART RO — PUSH SECURITY TEST — TOKEN
+================================================================
+
+0.
+
+
+================================================================
+PART RP — PUSH SECURITY TEST — CROSS USER
+================================================================
+
+Blocked by current auth.
+
+
+================================================================
+PART RQ — PUSH SECURITY TEST — CROSS TENANT
+================================================================
+
+Blocked.
+
+
+================================================================
+PART RR — PUSH SECURITY TEST — PLATFORM ADMIN
+================================================================
+
+No implicit academic.
+
+
+================================================================
+PART RS — SERVICE ROLE SCAN
+================================================================
+
+Web bundle:
+0.
+
+Native bundle:
+0.
+
+Logs:
+0.
+
+
+================================================================
+PART RT — FCM PRIVATE KEY SCAN
+================================================================
+
+0 client/source artifact exposure.
+
+
+================================================================
+PART RU — APNS PRIVATE KEY SCAN
+================================================================
+
+0 client/source artifact exposure.
+
+
+================================================================
+PART RV — PUSH TOKEN LOG SCAN
+================================================================
+
+0 raw tokens.
+
+
+================================================================
+PART RW — SIGNED URL LOG SCAN
+================================================================
+
+0.
+
+
+================================================================
+PART RX — NOTIFICATION PRIVATE BODY LOG SCAN
+================================================================
+
+No unnecessary confidential body.
+
+
+================================================================
+PART RY — BUILD ARTIFACT SCAN
+================================================================
+
+Web/native static assets contain no server Push credentials.
+
+
+================================================================
+PART RZ — `.env.example`
+================================================================
+
+Names/placeholders only.
+
+
+================================================================
+PART SA — GITIGNORE
+================================================================
+
+Provider private key/service account files ignored if such local external files are expected.
+
+Do not ignore broad unrelated project files.
+
+
+================================================================
+PART SB — REAL CREDENTIAL FILES
+================================================================
+
+Do not commit.
+
+
+================================================================
+PART SC — ENV SECRET STORE HANDOFF
+================================================================
+
+Prompt 6 deployment platform secret store.
+
+
+================================================================
+PART SD — AUTH PROVIDER TOKEN HANDOFF
+================================================================
+
+Prompt 4 canonical auth remains.
+
+
+================================================================
+PART SE — STORAGE HANDOFF
+================================================================
+
+Prompt 3 signed URLs never push payload.
+
+
+================================================================
+PART SF — DATABASE HANDOFF
+================================================================
+
+Prompt 2 transaction-local RLS remains.
+
+
+================================================================
+PART SG — DEPLOYMENT HANDOFF
+================================================================
+
+Prompt 6 must know:
+
+required realtime env
+required public client config
+required websocket support
+Push server secrets if actual
+native provider config if actual
+domain/CSP connect-src
+readiness policy.
+
+
+================================================================
+PART SH — CSP HANDOFF
+================================================================
+
+If Supabase Realtime:
+exact `wss`/HTTPS provider host requirement.
+
+No wildcard.
+
+
+================================================================
+PART SI — CORS HANDOFF
+================================================================
+
+Realtime provider client path may not use API CORS directly; document actual.
+
+No broad API change.
+
+
+================================================================
+PART SJ — FIREWALL / NETWORK HANDOFF
+================================================================
+
+API outbound provider access if Push required.
+
+Prompt 6.
+
+
+================================================================
+PART SK — HEALTH HANDOFF
+================================================================
+
+Realtime/Push status should not expose secrets.
+
+Readiness criticality source-backed.
+
+
+================================================================
+PART SL — OBSERVABILITY HANDOFF
+================================================================
+
+Prompt 6/7 will monitor:
+
+connection failures
+reconnect rate
+push send errors
+invalid token rate
+without private payload.
+
+
+================================================================
+PART SM — BACKUP HANDOFF
+================================================================
+
+Device-token table follows DB backup/privacy if actual.
+
+Push provider has no canonical notification truth.
+
+
+================================================================
+PART SN — DISASTER RECOVERY
+================================================================
+
+Loss of Push token registrations:
+users may re-register on next app use.
+
+Canonical Notification rows remain.
+
+Do not overstate.
+
+
+================================================================
+PART SO — REALTIME RECOVERY
+================================================================
+
+After outage:
+normal API refetch recovers current truth.
+
+
+================================================================
+PART SP — NOTIFICATION RECOVERY
+================================================================
+
+DB canonical list unaffected by provider outage.
+
+
+================================================================
+PART SQ — RTO/RPO
+================================================================
+
+Prompt 7 operations.
+
+No special realtime guarantee invented.
+
+
+================================================================
+PART SR — DATA MIGRATION
+================================================================
+
+If switching Socket.IO→Supabase Realtime:
+no historical event migration needed because realtime not source of truth.
+
+
+================================================================
+PART SS — PUSH DATA MIGRATION
+================================================================
+
+If token table already exists:
+reuse.
+
+No need to migrate provider delivery history unless source has it.
+
+
+================================================================
+PART ST — EXISTING DEVICE TOKENS
+================================================================
+
+If actual users/tokens exist:
+migration/provider compatibility must be source-backed.
+
+Do not assume old FCM token can be APNs token, etc.
+
+
+================================================================
+PART SU — NEW PRODUCTION
+================================================================
+
+If no existing device tokens:
+fresh registration after app launch/login.
+
+
+================================================================
+PART SV — REALTIME CLIENT VERSION
+================================================================
+
+No broad dependency upgrade.
+
+
+================================================================
+PART SW — PUSH PLUGIN VERSION
+================================================================
+
+Align with Capacitor major if Push required.
+
+
+================================================================
+PART SX — SERVER SDK VERSION
+================================================================
+
+Maintained compatible version.
+
+No broad monorepo upgrade.
+
+
+================================================================
+PART SY — DEPENDENCY AUDIT
+================================================================
+
+Remove unused provider dependency only if clearly obsolete and safe.
+
+
+================================================================
+PART SZ — NO MULTIPLE PUSH PROVIDERS
+================================================================
+
+Do not add both OneSignal and FCM/APNs abstraction if source only needs one route.
+
+
+================================================================
+PART TA — NO WEB PUSH BY ACCIDENT
+================================================================
+
+Native Push does not imply Web Push.
+
+
+================================================================
+PART TB — NO SMS / EMAIL CHANNELS
+================================================================
+
+Unless source-backed.
+
+
+================================================================
+PART TC — DATABASE MIGRATION CHECK
+================================================================
+
+Run fresh/upgrade if schema changed.
+
+
+================================================================
+PART TD — DEVICE TOKEN MIGRATION TEST
+================================================================
+
+If migration added:
+
+fresh DB.
+upgrade DB.
+unique constraint.
+RLS/grants.
+User A→B transfer semantics.
+
+
+================================================================
+PART TE — REALTIME PUBLICATION TEST
+================================================================
+
+If migration/config added:
+reproducible.
+
+No sensitive table overexposure.
+
+
+================================================================
+PART TF — DB CHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART TG — DB GENERATE
+================================================================
+
+CLEAN after intended changes.
+
+
+================================================================
+PART TH — OPENAPI
+================================================================
+
+Update token registration/unregistration APIs only if Push actual.
+
+No Push endpoints if N/A.
+
+
+================================================================
+PART TI — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART TJ — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART TK — WEB BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART TL — API BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART TM — SHARED BUILD
+================================================================
+
+PASS / N/A.
+
+
+================================================================
+PART TN — CAPACITOR SYNC
+================================================================
+
+Only if Push plugin/native config changed.
+
+Inspect diff.
+
+
+================================================================
+PART TO — IOS STATIC VALIDATION
+================================================================
+
+If Push actual:
+notification entitlement/config source-backed.
+
+No unrelated capabilities.
+
+
+================================================================
+PART TP — ANDROID STATIC VALIDATION
+================================================================
+
+If Push actual:
+permission/plugin manifest.
+
+No unrelated permissions.
+
+
+================================================================
+PART TQ — IOS BUILD
+================================================================
+
+If environment supports.
+
+Otherwise environment-limited.
+
+
+================================================================
+PART TR — ANDROID BUILD
+================================================================
+
+If environment supports.
+
+
+================================================================
+PART TS — REALTIME FOCUSED TESTS
+================================================================
+
+Run actual focused suite.
+
+Actual counts only.
+
+
+================================================================
+PART TT — NOTIFICATIONS FOCUSED TESTS
+================================================================
+
+Run actual.
+
+
+================================================================
+PART TU — PUSH FOCUSED TESTS
+================================================================
+
+Only if Push actual.
+
+
+================================================================
+PART TV — SECURITY FOCUSED TESTS
+================================================================
+
+Tenant/user/persona/privacy/payload/deep-link.
+
+
+================================================================
+PART TW — FULL REGRESSION
+================================================================
+
+Run canonical full suite where practical/current workflow expects.
+
+
+================================================================
+PART TX — REPEATABILITY
+================================================================
+
+Run high-risk tests twice.
+
+
+================================================================
+PART TY — NO FABRICATED TEST COUNTS
+================================================================
+
+Only actual output.
+
+
+================================================================
+PART TZ — REAL PROVIDER STATUS
+================================================================
+
+Be explicit:
+
+repository adapter ready
+real Supabase Realtime verified / deferred
+real APNs verified / deferred / N/A
+real FCM verified / deferred / N/A.
+
+
+================================================================
+PART UA — PHYSICAL DEVICE STATUS
+================================================================
+
+Do not claim real notification receipt/tap without actual device test.
+
+
+================================================================
+PART UB — ENVIRONMENT LIMITATION != CODE FAILURE
+================================================================
+
+Mark appropriately if source allows deferral.
+
+
+================================================================
+PART UC — DOCUMENTATION
+================================================================
+
+Update existing living production-readiness docs minimally with ACTUAL:
+
+1. realtime requirement.
+2. current transport.
+3. production transport.
+4. semantic event model.
+5. invalidation strategy.
+6. multi-instance implications.
+7. reconnect/backoff.
+8. Notification canonicality.
+9. Push decision.
+10. Push provider architecture actual/N/A.
+11. device-token lifecycle actual/N/A.
+12. payload privacy.
+13. external provider status.
+14. Prompt-6 deployment requirements.
+
+Do NOT create huge standalone report.
+
+
+================================================================
+PART UD — NO SECRETS IN DOCS
+================================================================
+
+Variable names only.
+
+
+================================================================
+PART UE — GIT BOUNDARY
+================================================================
+
+DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+Preserve unrelated worktree changes.
+
+
+================================================================
+PART UF — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+1. trusting realtime row payload as canonical protected DTO.
+2. using channel membership as authorization.
+3. broadcasting full Grade rows.
+4. broadcasting answer keys.
+5. broadcasting Support internal notes.
+6. broadcasting file signed URLs.
+7. publishing all DB tables to realtime.
+8. exposing service-role in client.
+9. direct client DB writes through realtime provider.
+10. invalidating all queries on every event.
+11. replaying mutations on reconnect.
+12. duplicating listeners.
+13. creating second network manager.
+14. creating second lifecycle coordinator.
+15. keeping stale User-A subscriptions after B login.
+16. keeping Admin privileged subscriptions after Student downgrade.
+17. trusting event tenant field.
+18. adding Push when source says N/A.
+19. adding Push token table when N/A.
+20. requesting notification permission when N/A.
+21. adding FCM/APNs credentials when N/A.
+22. treating Push receipt as read.
+23. creating duplicate Notification row from Push receipt.
+24. putting signed URL in Push.
+25. putting answer key in Push.
+26. putting access token in Push.
+27. putting refresh token in Push.
+28. putting role authority in Push.
+29. client-supplied userId owning device token.
+30. raw Push token logs.
+31. service-account credential in repo.
+32. APNs private key in repo.
+33. direct provider route bypassing Fastify authorization.
+34. automatic push navigation while Assessment active.
+35. using Push notification center as source of truth.
+36. adding Redis/queue without source.
+37. adding OneSignal/Pusher/Ably without source.
+38. adding Web Push automatically.
+39. breaking local development.
+40. fabricating real provider verification.
+41. fabricating physical-device PASS.
+42. adding unrelated dependencies.
+43. committing/pushing.
+
+
+================================================================
+PART UG — BLOCKING CONDITIONS
+================================================================
+
+Prompt 5 is NOT COMPLETE if:
+
+1. realtime payload can bypass canonical API authorization.
+2. realtime exposes protected peer/cross-Tenant data.
+3. Grade unreleased data is exposed.
+4. assessment answer key is exposed.
+5. Support internal note is exposed.
+6. file object key/signed URL leaks in unsafe event payload.
+7. Student peer isolation fails.
+8. Teacher cross-Offering isolation fails.
+9. Tenant Admin cross-Tenant isolation fails.
+10. Platform Admin academic boundary fails.
+11. User A subscriptions affect User B.
+12. persona downgrade retains privileged realtime access.
+13. duplicate listeners remain.
+14. reconnect storm remains.
+15. mutation replay occurs on reconnect.
+16. app depends on realtime to recover canonical data after event loss.
+17. multi-instance production design contradicts selected transport.
+18. Push is implemented despite source saying N/A.
+19. Push required by source but no repository architecture exists.
+20. device token can be assigned to arbitrary client-provided user.
+21. same token remains active for A and B unsafely.
+22. Push payload contains signed URL.
+23. Push payload contains answer key.
+24. Push payload contains auth token.
+25. Push route bypasses canonical route authorization.
+26. Push tap from A reveals A data under B.
+27. service-role/push server secret reaches Web/Native.
+28. foreground receipt creates duplicate Notification.
+29. receipt marks Notification read incorrectly.
+30. local development requires production provider.
+31. Web/PWA/Native regress.
+32. Typecheck/build fails from Prompt-5 changes.
+
+
+================================================================
+PART UH — QUALITY GATES
+================================================================
+
+Required:
+
+1. Master Architecture Realtime Reconciliation:
+PASS.
+
+2. Prompt-1 Realtime Target Reused:
+PASS.
+
+3. Phase-11 Push Decision Reused:
+PASS.
+
+4. Current Transport Inventory:
+PASS.
+
+5. Realtime Requirement:
+CONFIRMED / N/A.
+
+6. Production Realtime Provider:
+PASS / N/A.
+
+7. Semantic Invalidation:
+PASS.
+
+8. Protected DTO Trust From Realtime:
+0.
+
+9. Fastify Authorized Refetch:
+PASS.
+
+10. Tenant Isolation:
+PASS.
+
+11. User Isolation:
+PASS.
+
+12. Persona Isolation:
+PASS.
+
+13. Academic Year Isolation:
+PASS / N/A.
+
+14. Offering Isolation:
+PASS / N/A.
+
+15. Student Peer:
+BLOCKED.
+
+16. Teacher Cross-Offering:
+BLOCKED.
+
+17. Tenant Admin Cross-Tenant:
+BLOCKED.
+
+18. Platform Admin Implicit Academic:
+BLOCKED.
+
+19. Duplicate Listeners:
+0.
+
+20. Reconnect Storm:
+0.
+
+21. Mutation Replay:
+0.
+
+22. Realtime Outage App Usability:
+PASS.
+
+23. Polling/Realtime Coexistence:
+PASS.
+
+24. Notification Canonical Domain:
+PASS.
+
+25. Duplicate Notification Rows:
+0.
+
+26. Receipt Marks Read:
+NO.
+
+27. Unread Count:
+PASS.
+
+28. Notification Deep Links:
+PASS.
+
+29. Push Requirement:
+CONFIRMED SOURCE-BACKED / N/A.
+
+30. Push Infrastructure If N/A:
+0.
+
+31. Device Token Auth:
+PASS / N/A.
+
+32. Client-Supplied User Authority:
+0 / N/A.
+
+33. Token User A→B:
+PASS / N/A.
+
+34. Token Rotation:
+PASS / N/A.
+
+35. Invalid Token Cleanup:
+PASS / N/A.
+
+36. Raw Push Token Logs:
+0.
+
+37. Push Payload Privacy:
+PASS / N/A.
+
+38. Signed URL In Push:
+0.
+
+39. Answer Key In Push:
+0.
+
+40. Access Token In Push:
+0.
+
+41. Refresh Token In Push:
+0.
+
+42. Push Role Authority:
+0.
+
+43. Push Tenant Authority:
+0.
+
+44. Push Cross-Tenant:
+BLOCKED / N/A.
+
+45. Push Student Peer:
+BLOCKED / N/A.
+
+46. Push Platform Admin Academic:
+BLOCKED / N/A.
+
+47. Push Cold Start:
+PASS / N/A.
+
+48. Push Background Tap:
+PASS / N/A.
+
+49. Push Foreground Receipt:
+PASS / N/A.
+
+50. Active Assessment Guard:
+PASS / N/A.
+
+51. Dirty Form Guard:
+PASS / N/A.
+
+52. Permission Denied:
+SAFE / N/A.
+
+53. Service Credentials Client Leak:
+0.
+
+54. Local Development:
+PASS.
+
+55. Prompt-4 Auth Regression:
+PASS.
+
+56. Prompt-3 Storage Regression:
+PASS.
+
+57. Prompt-2 DB/RLS Regression:
+PASS.
+
+58. Phase-11 Regression:
+PASS.
+
+59. Phase-10 Regression:
+PASS.
+
+60. Phase-9 Regression:
+PASS.
+
+61. Phase-8 Notifications Regression:
+PASS.
+
+62. Typecheck:
+PASS.
+
+63. Lint:
+PASS.
+
+64. Web Build:
+PASS.
+
+65. API Build:
+PASS.
+
+66. Shared Build:
+PASS / N/A.
+
+67. OpenAPI:
+PASS / NOT AFFECTED.
+
+68. db:check:
+PASS.
+
+69. db:generate:
+CLEAN.
+
+70. Capacitor Sync:
+PASS / N/A.
+
+71. iOS Static Validation:
+PASS / N/A.
+
+72. Android Static Validation:
+PASS / N/A.
+
+73. New DB Migration:
+actual / NONE.
+
+74. Runtime Dependencies:
+minimal actual.
+
+
+================================================================
+PART UI — REPEATABILITY
+================================================================
+
+Repeat critical flows twice:
+
+1. realtime subscribe/unsubscribe:
+PASS x2 / N/A.
+
+2. duplicate event:
+SAFE x2 / N/A.
+
+3. stale event:
+SAFE x2 / N/A.
+
+4. User A→B:
+PASS x2.
+
+5. Tenant A→B:
+PASS x2.
+
+6. Admin→Student:
+PASS x2 / N/A.
+
+7. Offering switch:
+PASS x2 / N/A.
+
+8. network flapping:
+PASS x2.
+
+9. background/resume:
+PASS x2.
+
+10. reconnect:
+PASS x2 / N/A.
+
+11. duplicate listener stress:
+PASS x2.
+
+12. Notification canonicality:
+PASS x2.
+
+13. unread count:
+PASS x2.
+
+14. realtime outage:
+PASS x2 / N/A.
+
+15. Push registration:
+PASS x2 / N/A.
+
+16. Push token A→B:
+PASS x2 / N/A.
+
+17. token rotation:
+PASS x2 / N/A.
+
+18. malformed Push payload:
+SAFE x2 / N/A.
+
+19. Push role injection:
+BLOCKED x2 / N/A.
+
+20. Push cross-Tenant:
+BLOCKED x2 / N/A.
+
+21. Push signed URL:
+ABSENT x2 / N/A.
+
+22. Push answer key:
+ABSENT x2 / N/A.
+
+23. Push cold start:
+PASS x2 / N/A.
+
+24. Push active Assessment:
+PASS x2 / N/A.
+
+25. Student peer:
+BLOCKED x2.
+
+26. Teacher cross-Offering:
+BLOCKED x2.
+
+27. Platform Admin academic:
+BLOCKED x2.
+
+28. secret scan:
+PASS x2.
+
+29. local verify:
+PASS x2.
+
+30. required flaky tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-1 realtime target re-read
+[ ] Phase-11 Push decision re-read
+[ ] Master Architecture realtime/notification source re-read
+[ ] no provider guessed
+
+REALTIME DECISION
+[ ] source-backed requirement explicit
+[ ] Supabase Realtime required or N/A
+[ ] current transport explicit
+[ ] no provider added for fashion/convenience
+
+ARCHITECTURE
+[ ] transport separate from domain
+[ ] provider-neutral boundary actual
+[ ] semantic event model
+[ ] canonical API source of truth
+[ ] no protected DTO trust
+[ ] no mutation replay
+
+AUTH
+[ ] Prompt-4 identity mapping
+[ ] current app user
+[ ] no realtime role authority
+[ ] no tenant authority
+[ ] session expiry safe
+[ ] logout safe
+
+CHANNELS
+[ ] user scope
+[ ] tenant scope
+[ ] Offering scope actual
+[ ] Year scope actual
+[ ] sensitive names avoided
+[ ] no channel enumeration leak
+[ ] old scope unsubscribed/neutralized
+
+EVENTS
+[ ] valid
+[ ] duplicate
+[ ] stale
+[ ] out-of-order
+[ ] malformed
+[ ] unknown
+[ ] oversized
+[ ] no raw protected DTO
+
+INVALIDATION
+[ ] bounded
+[ ] no invalidate-all
+[ ] identity-scoped
+[ ] tenant-scoped
+[ ] persona-scoped
+[ ] Year-scoped
+[ ] Offering-scoped
+[ ] no dirty-form overwrite
+[ ] no Assessment reset
+
+NETWORK
+[ ] offline
+[ ] online
+[ ] flapping
+[ ] reconnect backoff
+[ ] auth failure
+[ ] 429
+[ ] 5xx
+[ ] no storm
+
+LIFECYCLE
+[ ] Web visibility
+[ ] PWA
+[ ] iOS/Android background
+[ ] resume
+[ ] no duplicate listeners
+[ ] no full app reload
+[ ] no mutation replay
+
+MULTI-INSTANCE
+[ ] transport compatibility
+[ ] no process-local delivery assumption if horizontally scaled
+[ ] transaction commits before event
+[ ] publish failure does not corrupt canonical data
+
+POLLING
+[ ] actual queries inventoried
+[ ] realtime coexistence sane
+[ ] no duplicate polling burst
+[ ] fallback behavior actual
+
+NOTIFICATIONS
+[ ] DB domain canonical
+[ ] recipient authorization
+[ ] read/unread
+[ ] unread count
+[ ] receipt != read
+[ ] no duplicate row
+[ ] route descriptor
+[ ] stale resource safe
+
+PRIVACY
+[ ] unreleased Grade absent
+[ ] answer key absent
+[ ] Support internal note absent
+[ ] signed file URL absent
+[ ] object key absent where unnecessary
+[ ] private user data minimal
+
+PUSH DECISION
+[ ] SOURCE-BACKED or N/A
+[ ] no accidental Push branch
+
+IF PUSH N/A
+[ ] no plugin
+[ ] no token table
+[ ] no APNs
+[ ] no FCM
+[ ] no permission
+[ ] no provider env
+[ ] no push endpoint
+[ ] in-app Notifications PASS
+
+IF PUSH REQUIRED
+[ ] provider-neutral Push service
+[ ] device token model
+[ ] token unique semantics
+[ ] server-derived user
+[ ] no client user authority
+[ ] duplicate registration idempotent
+[ ] rotation
+[ ] A→B
+[ ] multiple devices
+[ ] invalid token cleanup
+[ ] logout
+[ ] provider failure
+[ ] token logs 0
+
+PUSH PAYLOAD
+[ ] minimal
+[ ] notification ID
+[ ] safe route descriptor
+[ ] no access token
+[ ] no refresh token
+[ ] no role authority
+[ ] no tenant authority
+[ ] no signed URL
+[ ] no answer key
+[ ] no internal Support note
+[ ] Grade privacy
+[ ] lock-screen privacy
+
+PUSH TAP
+[ ] cold start auth-first
+[ ] warm app
+[ ] background
+[ ] duplicate tap safe
+[ ] A notification under B safe
+[ ] cross-Tenant blocked
+[ ] Student peer blocked
+[ ] Platform Admin boundary
+[ ] active Assessment guard
+[ ] dirty-form guard
+[ ] stale resource safe
+
+PUSH PERMISSIONS
+[ ] source-backed only
+[ ] contextual request
+[ ] denied safe
+[ ] no prompt loop
+[ ] settings return
+[ ] Android permission actual
+[ ] iOS permission actual
+
+IOS
+[ ] Push entitlement actual/N/A
+[ ] no unrelated background mode
+[ ] listeners stable
+[ ] no server secret
+[ ] compile actual/env-limited
+
+ANDROID
+[ ] notification permission actual/N/A
+[ ] manifest
+[ ] receivers/exported components
+[ ] listeners stable
+[ ] no server secret
+[ ] compile actual/env-limited
+
+WEB
+[ ] realtime actual/N/A
+[ ] no Web Push unless source-backed
+[ ] multi-tab
+[ ] auth
+[ ] no secret provider key
+
+PWA
+[ ] actual/N/A
+[ ] in-app Notifications
+[ ] no accidental Push SW
+[ ] background/foreground
+
+ACCESSIBILITY
+[ ] notification list
+[ ] unread badge
+[ ] no live-region storm
+[ ] Arabic/RTL
+[ ] focus after notification route
+[ ] no private aria content
+
+SECURITY
+[ ] Student peer blocked
+[ ] Teacher cross-Offering blocked
+[ ] Tenant Admin cross-Tenant blocked
+[ ] Platform Admin academic blocked
+[ ] no raw DB row trust
+[ ] no route injection
+[ ] no XSS payload
+[ ] no signed URL payload
+[ ] no token payload
+
+DATABASE
+[ ] notification schema reused
+[ ] device token migration actual/N/A
+[ ] publication migration actual/N/A
+[ ] RLS
+[ ] unique constraints
+[ ] db:check
+[ ] db:generate CLEAN
+
+AUTH REGRESSION
+[ ] JWT/session
+[ ] User A→B
+[ ] logout
+[ ] tenant/persona
+
+STORAGE REGRESSION
+[ ] no file authorization bypass
+[ ] no signed URL Push leak
+
+NATIVE REGRESSION
+[ ] lifecycle
+[ ] deep links
+[ ] notification route
+[ ] Assessment guard
+
+PHASE-10
+[ ] Arabic
+[ ] RTL
+[ ] responsive
+[ ] accessibility
+
+PHASE-9
+[ ] Reports/Exports
+
+PHASE-8
+[ ] Notifications
+[ ] Support
+[ ] Attendance
+
+PHASE-7
+[ ] Grade privacy
+
+PHASE-6
+[ ] Assessment privacy
+
+SECRETS
+[ ] Supabase service-role client leak 0
+[ ] APNs private key client leak 0
+[ ] FCM service-account client leak 0
+[ ] Push token logs 0
+[ ] signed URL logs 0
+
+LOCAL
+[ ] no production realtime credential required
+[ ] no production Push credential required
+[ ] deterministic fake/local provider
+[ ] no production users contacted
+
+REAL PROVIDERS
+[ ] actual Supabase Realtime validation status honest
+[ ] actual APNs status honest
+[ ] actual FCM status honest
+[ ] physical device status honest
+[ ] no fabricated PASS
+
+DEPENDENCIES
+[ ] minimal
+[ ] no Redis unless source-backed
+[ ] no queue unless source-backed
+[ ] no OneSignal unless source-backed
+[ ] no Pusher/Ably unless source-backed
+[ ] no Web Push package unless source-backed
+[ ] Capacitor plugin major aligned
+
+OPENAPI
+[ ] token APIs only if Push actual
+[ ] no Push endpoint if N/A
+[ ] no secrets
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS/N/A
+
+CAPACITOR
+[ ] sync actual/N/A
+[ ] no unexpected native churn
+
+TESTS
+[ ] realtime focused
+[ ] notification focused
+[ ] Push focused actual/N/A
+[ ] authorization
+[ ] security payload
+[ ] network/reconnect
+[ ] lifecycle
+[ ] multi-instance actual/static
+[ ] actual counts only
+
+REPEATABILITY
+[ ] duplicate event x2
+[ ] User A→B x2
+[ ] Tenant A→B x2
+[ ] reconnect x2
+[ ] listener stress x2
+[ ] Notification canonicality x2
+[ ] Push registration x2/N/A
+[ ] Push token transfer x2/N/A
+[ ] Push security x2/N/A
+[ ] authorization x2
+[ ] secret scan x2
+[ ] local verify x2
+[ ] flaky required tests 0
+
+OUT OF SCOPE
+[ ] no Web/API production deployment
+[ ] no DNS changes
+[ ] no production signing
+[ ] no unrelated cloud service
+[ ] no store release
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET REALTIME ARCHITECTURE
+================================================================
+
+DOMAIN MUTATION
+     │
+     ▼
+DATABASE COMMIT
+     │
+     ▼
+SEMANTIC EVENT
+     │
+     ▼
+REALTIME TRANSPORT
+     │
+     ▼
+CURRENT AUTHORIZED CLIENT
+     │
+     ▼
+QUERY INVALIDATION
+     │
+     ▼
+FASTIFY API
+     │
+     ▼
+AUTHORIZATION + RLS
+     │
+     ▼
+CANONICAL DATA
+
+
+Never:
+
+Realtime payload
+→ direct protected UI truth.
+
+
+================================================================
+FINAL NOTIFICATION ARCHITECTURE
+================================================================
+
+DOMAIN EVENT
+     │
+     ▼
+CANONICAL NOTIFICATION RECORD
+     │
+     ├── IN-APP LIST
+     ├── REALTIME INVALIDATION
+     └── PUSH DELIVERY IF SOURCE-BACKED
+              │
+              ▼
+          SAFE MINIMAL PAYLOAD
+
+
+Push is not a second notification database.
+
+
+================================================================
+FINAL PUSH ARCHITECTURE — ONLY IF SOURCE-BACKED
+================================================================
+
+AUTHENTICATED USER
+       │
+       ▼
+REGISTER DEVICE TOKEN
+       │
+       ▼
+SERVER DERIVES USER
+       │
+       ▼
+CANONICAL TOKEN RECORD
+       │
+       ▼
+PUSH PROVIDER
+
+
+DELIVERY:
+
+CANONICAL NOTIFICATION
+       │
+       ▼
+PUSH SERVICE
+       │
+       ▼
+MINIMAL PAYLOAD
+       │
+       ▼
+OS NOTIFICATION
+       │
+       ▼
+USER TAP
+       │
+       ▼
+STRICT INTERNAL ROUTE
+       │
+       ▼
+CURRENT AUTHORIZATION
+       │
+       ▼
+CANONICAL API DATA
+
+
+================================================================
+USER A → USER B TARGET
+================================================================
+
+DEVICE TOKEN
+   │
+   ├── previously associated with User A
+   │
+   ▼
+A LOGOUT
+   │
+   ▼
+B LOGIN
+   │
+   ▼
+SERVER REGISTERS CURRENT USER B
+   │
+   ▼
+A PRIVATE DELIVERY MUST NOT CONTINUE
+
+
+Old A notification already in OS:
+tap
+→ current B authorization
+→ A resource blocked.
+
+
+================================================================
+REALTIME OUTAGE TARGET
+================================================================
+
+REALTIME DOWN
+    │
+    X
+NO DATA CORRUPTION
+    │
+    ▼
+APP STILL USES FASTIFY API
+    │
+    ▼
+FOCUS / MANUAL / BOUNDED REFRESH
+    │
+    ▼
+CANONICAL DATA
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Realtime/Push report.
+
+Return only a concise terminal summary using ACTUAL repository/source values.
+
+Do NOT fabricate:
+
+- Supabase Realtime requirement
+- Push requirement
+- APNs credentials
+- FCM project
+- device tokens
+- provider connectivity
+- migration counts
+- test counts
+- physical-device results
+- PASS values
+
+
+FIRST LINE MUST BE:
+
+PHASE 12 — PROMPT 5: COMPLETE
+
+or
+
+PHASE 12 — PROMPT 5: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 12 — PROMPT 5: COMPLETE
+or
+PHASE 12 — PROMPT 5: NOT COMPLETE
+
+
+Production Realtime / Notifications:
+<PASS / NOT COMPLETE>
+
+
+Prompt-4 Prerequisite:
+<READY / NOT READY>
+
+
+Master Architecture Realtime Reconciliation:
+<PASS / FAIL>
+
+
+Realtime Requirement:
+<SOURCE-BACKED / NOT SOURCE-BACKED>
+
+
+Current Realtime Transport:
+<actual>
+
+
+Production Realtime Transport:
+<actual / N/A>
+
+
+Supabase Realtime:
+<PASS / N/A / FAIL>
+
+
+Real Supabase Realtime Connectivity:
+<PASS / DEFERRED-EXTERNAL / N/A / FAIL>
+
+
+Provider-Neutral Realtime Boundary:
+<PASS / N/A / FAIL>
+
+
+Canonical Data Source:
+FASTIFY API
+
+
+Realtime Payload As Protected DTO:
+NO
+
+
+Semantic Invalidation:
+<PASS / N/A / FAIL>
+
+
+Bounded Query Invalidation:
+<PASS / N/A / FAIL>
+
+Global Invalidate-All:
+NO
+
+
+Tenant Isolation:
+<PASS / FAIL>
+
+User Isolation:
+<PASS / FAIL>
+
+Persona Isolation:
+<PASS / FAIL>
+
+Academic Year Scope:
+<PASS / N/A / FAIL>
+
+Offering Scope:
+<PASS / N/A / FAIL>
+
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+User A → User B Realtime Leak:
+0
+
+Tenant A → Tenant B Realtime Leak:
+0
+
+Privileged Persona → Student Leak:
+0
+
+
+Duplicate Realtime Listeners:
+0
+
+Duplicate App Listeners:
+0
+
+Duplicate Network Listeners:
+0
+
+
+Reconnect:
+<PASS / N/A / FAIL>
+
+Reconnect Storm:
+0
+
+Network Flap Storm:
+0
+
+Mutation Replay From Reconnect:
+0
+
+
+Background / Foreground:
+<PASS / N/A / FAIL>
+
+Duplicate Resume Reconnect:
+0
+
+
+Realtime Outage:
+<PASS / N/A / FAIL>
+
+Core API Still Functional:
+<YES / FAIL>
+
+
+Multi-Instance Compatibility:
+<PASS / N/A / DEFERRED-EXTERNAL / FAIL>
+
+Process-Local Delivery Dependency:
+<actual>
+
+
+Notification Domain:
+<PASS / FAIL>
+
+Canonical Notification Record:
+YES
+
+Push/Realtime As Second Notification Truth:
+NO
+
+Duplicate Notification Rows:
+0
+
+
+Read / Unread:
+<PASS / FAIL>
+
+Realtime Receipt Marks Read:
+NO
+
+Push Receipt Marks Read:
+NO / N/A
+
+Unread Count:
+<PASS / FAIL>
+
+
+Notification Route Security:
+<PASS / FAIL>
+
+Arbitrary Route Injection:
+0
+
+Cross-Tenant Route:
+BLOCKED
+
+Student Peer Route:
+BLOCKED
+
+Platform Admin Academic Route:
+BLOCKED
+
+
+Unreleased Grade Notification Leak:
+0
+
+Assessment Answer-Key Notification Leak:
+0
+
+Support Internal Note Leak:
+0
+
+Signed File URL Notification Leak:
+0
+
+
+Push Requirement:
+<SOURCE-BACKED / NOT SOURCE-BACKED>
+
+
+Push:
+<PASS / N/A / FAIL>
+
+
+If Push is N/A:
+
+Push Plugin:
+NONE / pre-existing exact
+
+Device Token Table:
+NONE
+
+APNs:
+N/A
+
+FCM:
+N/A
+
+Notification Permission Added:
+NO
+
+Push Server Credentials:
+NONE
+
+Push Endpoints:
+NONE
+
+
+If Push is source-backed:
+
+Push Provider Architecture:
+<PASS / FAIL>
+
+Provider(s):
+<actual>
+
+Device Token Model:
+<actual>
+
+Device Token RLS:
+<PASS / N/A / FAIL>
+
+Client-Supplied User Authority:
+0
+
+Duplicate Registration:
+<SAFE / FAIL>
+
+Token Rotation:
+<PASS / FAIL>
+
+Invalid Token Cleanup:
+<PASS / FAIL>
+
+Multiple Devices:
+<PASS / FAIL>
+
+Same Token Active For Multiple Users Unsafely:
+0
+
+
+User A → User B Token Transfer:
+<PASS / FAIL>
+
+Old User Association Remaining:
+<0 / actual safe behavior>
+
+
+Logout Token Behavior:
+<actual>
+
+
+Raw Push Token Logs:
+0
+
+
+Push Payload:
+<PASS / FAIL>
+
+Access Token:
+0
+
+Refresh Token:
+0
+
+Service Credential:
+0
+
+Signed File URL:
+0
+
+Answer Key:
+0
+
+Internal Support Note:
+0
+
+Role Authority:
+0
+
+Tenant Authority:
+0
+
+
+Push Grade Privacy:
+<PASS / N/A / FAIL>
+
+Push Support Privacy:
+<PASS / N/A / FAIL>
+
+Push File Privacy:
+<PASS / N/A / FAIL>
+
+
+Push Cold Start:
+<PASS / N/A / FAIL>
+
+Push Warm Tap:
+<PASS / N/A / FAIL>
+
+Push Background Tap:
+<PASS / N/A / FAIL>
+
+Duplicate Tap Navigation:
+0 / N/A
+
+Foreground Auto-Navigation:
+NO
+
+
+Push User-A Notification Under User-B:
+<BLOCKED / N/A / FAIL>
+
+Push Cross-Tenant:
+<BLOCKED / N/A / FAIL>
+
+Push Student Peer:
+<BLOCKED / N/A / FAIL>
+
+Push Platform Admin Academic:
+<BLOCKED / N/A / FAIL>
+
+
+Active Assessment Push Guard:
+<PASS / N/A / FAIL>
+
+Dirty Form Push Guard:
+<PASS / N/A / FAIL>
+
+
+Push Permission:
+<PASS / N/A / FAIL>
+
+Permission Prompt Loop:
+0
+
+Denied Permission Breaks App:
+NO
+
+
+Real APNs:
+<PASS / DEFERRED-EXTERNAL / N/A>
+
+Real FCM:
+<PASS / DEFERRED-EXTERNAL / N/A>
+
+Physical Device Push Verification:
+<PASS / MANUAL-DEVICE-VALIDATION-PENDING / N/A>
+
+
+iOS Push Entitlement:
+<actual / N/A>
+
+Android Notification Permission:
+<actual / N/A>
+
+
+Push Service Credentials In Web Bundle:
+0
+
+Push Service Credentials In Native Bundle:
+0
+
+
+Polling:
+<PASS / N/A / FAIL>
+
+Polling + Realtime Duplicate Work:
+<0 / actual>
+
+
+Realtime Event Security:
+<PASS / N/A / FAIL>
+
+Malformed Event:
+<SAFE / N/A>
+
+Unknown Event:
+<SAFE / N/A>
+
+Duplicate Event:
+<SAFE / N/A>
+
+Stale Event:
+<SAFE / N/A>
+
+Out-Of-Order Event:
+<SAFE / N/A>
+
+
+Protected Grade DTO In Realtime:
+0
+
+Answer Key In Realtime:
+0
+
+Support Internal Note In Realtime:
+0
+
+Signed File URL In Realtime:
+0
+
+
+Database Commit Before Event:
+<PASS / N/A / FAIL>
+
+
+Realtime Publish Failure Corrupts Domain Mutation:
+NO
+
+
+Delivery Guarantee:
+<actual — BEST EFFORT / AT-LEAST-ONCE / N/A>
+
+
+Transactional Outbox:
+<actual / N/A>
+
+New Queue Infrastructure:
+NONE / exact source-backed
+
+
+Redis:
+NONE
+
+BullMQ:
+NONE
+
+Kafka:
+NONE
+
+RabbitMQ:
+NONE
+
+
+Web:
+<PASS / FAIL>
+
+PWA:
+<PASS / N/A / FAIL>
+
+iOS:
+<PASS / N/A / FAIL>
+
+Android:
+<PASS / N/A / FAIL>
+
+
+Arabic / RTL:
+<PASS / FAIL>
+
+Notification Accessibility:
+<PASS / FAIL>
+
+Live-Region Announcement Storm:
+0
+
+
+Prompt-4 Auth Regression:
+<PASS / FAIL>
+
+Prompt-3 Storage Regression:
+<PASS / FAIL>
+
+Prompt-2 Database/RLS Regression:
+<PASS / FAIL>
+
+Phase-11 Native Regression:
+<PASS / FAIL>
+
+Phase-10 UX/Localization Regression:
+<PASS / FAIL>
+
+Phase-9 Reports/Exports Regression:
+<PASS / FAIL>
+
+Phase-8 Notifications/Support Regression:
+<PASS / FAIL>
+
+Phase-7 Grade Privacy Regression:
+<PASS / FAIL>
+
+Phase-6 Assessment Privacy Regression:
+<PASS / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+RLS Representative:
+<PASS / FAIL>
+
+
+Database:
+<PASS / FAIL>
+
+New Device-Token Migration:
+<actual / NONE>
+
+New Realtime Publication Migration:
+<actual / NONE>
+
+Unexpected Migrations:
+0
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+
+Dependencies:
+<actual>
+
+New Realtime Dependency:
+<actual / NONE>
+
+New Push Server Dependency:
+<actual / NONE / N/A>
+
+Capacitor Push Plugin:
+<actual / NONE / N/A>
+
+Redis Added:
+NO
+
+Queue Framework Added:
+<NO / exact source-backed>
+
+OneSignal Added:
+NO unless explicitly source-backed
+
+Pusher/Ably Added:
+NO
+
+Web Push Package Added:
+NO unless explicitly source-backed
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Capacitor Sync:
+<PASS / N/A / FAIL>
+
+iOS Static Validation:
+<PASS / N/A / FAIL>
+
+Android Static Validation:
+<PASS / N/A / FAIL>
+
+iOS Build:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+Android Build:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Realtime Focused Tests:
+<actual commands + actual counts/results>
+
+Notifications Focused Tests:
+<actual commands + actual counts/results>
+
+Push Focused Tests:
+<actual / N/A>
+
+Security Focused Tests:
+<actual commands + actual counts/results>
+
+Full Regression:
+<actual commands + actual counts/results>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Realtime Subscribe/Unsubscribe:
+<PASS x2 / N/A / FAIL>
+
+Duplicate Event:
+<SAFE x2 / N/A / FAIL>
+
+Stale Event:
+<SAFE x2 / N/A / FAIL>
+
+User A→B:
+<PASS x2 / FAIL>
+
+Tenant A→B:
+<PASS x2 / FAIL>
+
+Persona Downgrade:
+<PASS x2 / N/A / FAIL>
+
+Network Flapping:
+<PASS x2 / FAIL>
+
+Background/Resume:
+<PASS x2 / FAIL>
+
+Reconnect:
+<PASS x2 / N/A / FAIL>
+
+Listener Stress:
+<PASS x2 / FAIL>
+
+Notification Canonicality:
+<PASS x2 / FAIL>
+
+Unread Count:
+<PASS x2 / FAIL>
+
+Realtime Outage:
+<PASS x2 / N/A / FAIL>
+
+Push Registration:
+<PASS x2 / N/A / FAIL>
+
+Push Token User A→B:
+<PASS x2 / N/A / FAIL>
+
+Push Token Rotation:
+<PASS x2 / N/A / FAIL>
+
+Malformed Push Payload:
+<SAFE x2 / N/A / FAIL>
+
+Push Role Injection:
+<BLOCKED x2 / N/A / FAIL>
+
+Push Cross-Tenant:
+<BLOCKED x2 / N/A / FAIL>
+
+Push Signed URL:
+<ABSENT x2 / N/A / FAIL>
+
+Push Answer Key:
+<ABSENT x2 / N/A / FAIL>
+
+Push Cold Start:
+<PASS x2 / N/A / FAIL>
+
+Push Assessment Guard:
+<PASS x2 / N/A / FAIL>
+
+Student Peer:
+<BLOCKED x2 / FAIL>
+
+Teacher Cross-Offering:
+<BLOCKED x2 / FAIL>
+
+Platform Admin Academic:
+<BLOCKED x2 / FAIL>
+
+Secret Scan:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / FAIL>
+
+Flaky Required Tests:
+<actual>
+
+
+Real Realtime Provider Verification:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Real Push Provider Verification:
+<actual / DEFERRED-EXTERNAL / N/A>
+
+Physical Device Notification Verification:
+<actual / MANUAL-DEVICE-VALIDATION-PENDING / N/A>
+
+
+Known Realtime Authorization Blockers:
+<0 OR exact>
+
+Known Reconnect/Listener Blockers:
+<0 OR exact>
+
+Known Notification Domain Blockers:
+<0 OR exact>
+
+Known Push Token Blockers:
+<0 OR exact / N/A>
+
+Known Push Payload Privacy Blockers:
+<0 OR exact / N/A>
+
+Known Native Notification Blockers:
+<0 OR exact / N/A>
+
+Known Multi-Instance Blockers:
+<0 OR exact>
+
+Known External Provider Dependencies:
+<actual / NONE>
+
+
+Web/API Production Deployment:
+NONE
+
+DNS Changes:
+NONE
+
+Production Signing:
+NONE
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-12 Prompt-5 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-5 gates pass:
+
+READY FOR PHASE 12 PROMPT 6
+
+Otherwise:
+
+NOT READY FOR PHASE 12 PROMPT 6
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 12 — PROMPT 6/~8
+
+PRODUCTION DEPLOYMENT
++
+WEB HOSTING
++
+API HOSTING
++
+PRODUCTION ENVIRONMENT
++
+DOMAINS
++
+DNS
++
+TLS
++
+HTTPS
++
+HSTS
++
+CORS
++
+CSP
++
+COOKIE TOPOLOGY
++
+TRUST PROXY
++
+RATE LIMIT PROXY SAFETY
++
+SECRETS / SECRET STORE
++
+DATABASE CONNECTION
++
+STORAGE CONNECTION
++
+AUTH CONNECTION
++
+REALTIME CONNECTION
++
+PUSH PROVIDER CONNECTION ONLY IF SOURCE-BACKED
++
+HEALTH CHECKS
++
+LIVENESS
++
+READINESS
++
+GRACEFUL SHUTDOWN
++
+LOGGING
++
+REQUEST IDS
++
+OBSERVABILITY
++
+PWA
++
+SPA FALLBACK
++
+WELL-KNOWN AASA
++
+ASSETLINKS
++
+NATIVE PRODUCTION API TARGET
++
+DEPLOYMENT ORDER
++
+MIGRATION STEP
++
+ROLLBACK
++
+SMOKE TESTS
++
+NO STORE RELEASE YET
+
+
+Prompt 6 will move from repository-side production readiness into the actual source-backed deployment topology and production environment wiring, while preserving every database/storage/auth/realtime security boundary completed so far.
+
+Do not begin Phase 12 Prompt 6 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

@@ -1,0 +1,6181 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 10 — PROMPT 3/~8
+
+CURRENT MAIN PHASE:
+Phase 10 — FULL APPLICATION LOCALIZATION + UX ARCHITECTURE
+
+COMPLETED:
+Prompt 1/~8 — Full Application Localization Inventory + i18n Architecture
+Prompt 2/~8 — Arabic + English Application-Wide Localization
+
+CURRENT:
+Prompt 3/~8 — RTL / LTR Structural UX Hardening
+
+بعد نجاح هذا البرومبت يبقى:
+
+5 Prompts في Phase 10.
+
+الخطة المتبقية:
+
+Prompt 4/~8
+ROLE-AWARE INFORMATION ARCHITECTURE
++
+NAVIGATION
++
+SIDEBAR
++
+BREADCRUMBS
++
+STUDENT / TEACHER / ADMIN UX
+
+Prompt 5/~8
+GLOBAL UX STATES
++
+LOADING
++
+EMPTY
++
+ERROR
++
+403 / 404 / 409 / 429
++
+TOASTS
++
+ERROR BOUNDARIES
+
+Prompt 6/~8
+RESPONSIVE
++
+ACCESSIBILITY
++
+KEYBOARD
++
+FOCUS
++
+MOBILE / TABLET / DESKTOP
+
+Prompt 7/~8
+PHASE-10 ADVERSARIAL LOCALIZATION / RTL / UX HARDENING
+
+Prompt 8/~8
+FINAL 100% PHASE-10 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after successful completion of Phase 10 Prompt 2.
+
+Do NOT rebuild:
+
+- localization architecture
+- translation resources
+- locale persistence
+- domain logic
+- Reports
+- Exports
+- Auth
+- RBAC
+- RLS
+
+This prompt is a STRUCTURAL RTL/LTR HARDENING pass.
+
+Do NOT assume exact:
+
+- component library
+- Tailwind utilities
+- sidebar implementation
+- drawer implementation
+- route structure
+- calendar library
+- form library
+- table library
+- icon library
+- swipe implementation
+- CSS architecture
+- test counts
+
+from this prompt.
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+
+الهدف الآن:
+
+بعد أن أصبح التطبيق مترجمًا إلى العربية والإنجليزية،
+نجعل كل الواجهة structurally صحيحة في الاتجاهين:
+
+ENGLISH → LTR
+ARABIC → RTL
+
+
+وهذا لا يعني فقط:
+
+text-align: right
+
+بل يعني:
+
+- logical spacing
+- logical borders
+- logical positioning
+- correct flex/grid ordering
+- sidebar side
+- drawer side
+- breadcrumb direction
+- directional icon meaning
+- previous/next
+- back/forward
+- pagination
+- tables
+- forms
+- modal/dialog
+- calendar navigation
+- mixed Arabic/English
+- emails/URLs/IDs/codes
+- bidi isolation
+- directional transitions
+- swipe/slide semantics where actual UI supports them
+- portals
+- toasts
+- responsive behavior
+
+
+أهم قاعدة:
+
+RTL
+≠
+MIRROR EVERYTHING BLINDLY
+
+
+بعض العناصر يجب أن تعكس:
+
+back arrow
+next/previous
+sidebar side
+drawer entrance
+breadcrumb chevrons
+logical spacing
+
+
+لكن بعض الأشياء لا يجب عكسها:
+
+search icon
+plus icon
+calendar icon
+settings gear
+play icon in many contexts
+logos
+media
+charts unless meaning requires
+numbers themselves
+emails/URLs
+course codes
+file extensions
+
+
+وأيضًا:
+
+DATA DIRECTION
+≠
+DOCUMENT DIRECTION
+
+مثلاً:
+
+واجهة عربية RTL
+
+لكن:
+
+mustafa@example.com
+https://...
+BIO101
+12345
+UUID
+filename.pdf
+
+قد تحتاج:
+
+dir="ltr"
+أو
+bidi isolation
+
+حتى لا تنكسر بصريًا.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 10 — FULL APPLICATION LOCALIZATION + UX ARCHITECTURE
+
+PROMPT 3 OF APPROXIMATELY 8
+
+RTL / LTR STRUCTURAL UX HARDENING
++
+APPLICATION-WIDE DIRECTIONAL LAYOUT AUDIT
++
+PROMPT-1 DIRECTIONAL INVENTORY CONSUMPTION
++
+PROMPT-2 FULL LOCALIZATION REUSE
++
+DOCUMENT DIRECTION
++
+APP-SHELL DIRECTION
++
+CSS LOGICAL PROPERTIES
++
+PHYSICAL LEFT/RIGHT AUDIT
++
+MARGIN / PADDING START-END
++
+BORDER START-END
++
+POSITION START-END
++
+INSET START-END
++
+TEXT ALIGNMENT
++
+FLEX DIRECTION
++
+GRID ORDER
++
+SIDEBAR SIDE
++
+SIDEBAR COLLAPSE
++
+NAVIGATION
++
+TOPBAR
++
+MOBILE NAV
++
+DRAWERS
++
+SHEETS
++
+MODALS
++
+DIALOGS
++
+POPOVERS
++
+DROPDOWNS
++
+TOOLTIPS
++
+PORTALS
++
+TOASTS
++
+BREADCRUMBS
++
+TABS
++
+STEPPERS
++
+PAGINATION
++
+TABLES
++
+TABLE ACTIONS
++
+TABLE NUMERIC COLUMNS
++
+FORMS
++
+INPUTS
++
+TEXTAREAS
++
+SELECTS
++
+COMBOBOXES
++
+CHECKBOXES
++
+RADIOS
++
+SWITCHES
++
+DATE PICKERS
++
+TIME PICKERS
++
+CALENDAR
++
+TIMETABLE
++
+ATTENDANCE UI
++
+ASSIGNMENTS UI
++
+ASSESSMENTS UI
++
+GRADEBOOK UI
++
+REPORTS UI
++
+EXPORT UI
++
+NOTIFICATIONS UI
++
+SUPPORT UI
++
+ADMIN UI
++
+PLATFORM ADMIN UI
++
+PROFILE / SETTINGS
++
+DIRECTIONAL ICON AUDIT
++
+CHEVRON MIRRORING
++
+BACK / FORWARD
++
+NEXT / PREVIOUS
++
+COLLAPSE / EXPAND
++
+ARROW SEMANTICS
++
+ICON NON-MIRROR ALLOWLIST
++
+BIDI ISOLATION
++
+MIXED ARABIC / ENGLISH
++
+EMAIL
++
+URL
++
+UUID
++
+COURSE CODE
++
+FILE NAME
++
+NUMERIC CONTENT
++
+DATE / TIME
++
+PERCENTAGES
++
+PHONE / IDENTIFIERS IF PRESENT
++
+DIRECTIONAL ANIMATIONS
++
+SLIDE-IN / SLIDE-OUT
++
+DRAWER TRANSITIONS
++
+SWIPE DIRECTION WHERE APPLICABLE
++
+CAROUSEL / STEPPER DIRECTION WHERE APPLICABLE
++
+FOCUS ORDER PRESERVATION
++
+DOM ORDER VS VISUAL ORDER
++
+ACCESSIBILITY DIRECTION SEMANTICS
++
+RESPONSIVE RTL/LTR
++
+MOBILE
++
+TABLET
++
+DESKTOP
++
+NO AUTH SEMANTIC CHANGE
++
+NO DOMAIN SEMANTIC CHANGE
++
+NO NEW PRODUCT FEATURES
++
+NO FULL IA REDESIGN YET
++
+NO FULL RESPONSIVE OVERHAUL YET
++
+LOCAL-FIRST
++
+NO CLOUD
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+
+PHASE 10:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 10 — Full Application Localization + UX Architecture
+
+CURRENT PROMPT:
+3 of approximately 8
+
+PHASE 10 COMPLETED BEFORE THIS PROMPT:
+2 / ~8
+
+PHASE 10 REMAINING AFTER SUCCESS:
+~5 / ~8
+
+Do not begin Prompt 4 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Make the fully localized application structurally correct, stable, readable, and semantically intuitive in both RTL and LTR modes without changing domain behavior.
+
+By the end of this Prompt:
+
+1. Arabic UI must render structurally as RTL.
+2. English UI must remain structurally LTR.
+3. physical left/right CSS assumptions must be removed where directionally incorrect.
+4. logical start/end spacing and positioning must be used where appropriate.
+5. navigation and sidebar orientation must follow locale direction where source/design expects.
+6. back/next/previous icons must point in the correct semantic direction.
+7. non-directional icons must not be mirrored accidentally.
+8. tables must remain readable in RTL.
+9. forms must align correctly.
+10. mixed Arabic/English content must remain legible.
+11. emails/URLs/IDs/codes/files must not visually scramble.
+12. portals/dialogs/dropdowns/toasts must inherit correct direction.
+13. directional animations must originate from the correct edge where semantically directional.
+14. swipe interactions must match locale semantics only where actual interaction model requires.
+15. responsive behavior must work in both directions.
+16. focus order and DOM semantics must remain accessible.
+17. no authorization/data/query semantics may change.
+18. no translated canonical values may be introduced.
+19. no major Information Architecture redesign yet.
+20. no broad responsive/accessibility redesign beyond directional correctness.
+
+
+================================================================
+ABSOLUTE RULE 1 — USE DOCUMENT DIRECTION
+================================================================
+
+The canonical locale architecture from Prompt 1/2 must remain authoritative.
+
+Expected mapping:
+
+ar → rtl
+en → ltr
+
+Do not create a second direction state.
+
+
+================================================================
+ABSOLUTE RULE 2 — LOGICAL PROPERTIES FIRST
+================================================================
+
+Where direction matters, prefer logical semantics such as:
+
+margin-inline-start
+margin-inline-end
+padding-inline-start
+padding-inline-end
+inset-inline-start
+inset-inline-end
+border-inline-start
+border-inline-end
+text-align: start/end
+
+or actual Tailwind logical equivalents supported by the repository.
+
+Do NOT blindly replace every `left/right` in the codebase.
+
+Some physical positioning is intentionally physical.
+
+
+================================================================
+ABSOLUTE RULE 3 — DO NOT MIRROR DATA
+================================================================
+
+Do not reverse:
+
+numbers
+scores
+percentages
+emails
+URLs
+UUIDs
+file extensions
+technical codes
+course codes
+time strings
+raw user text
+
+merely because page is RTL.
+
+
+================================================================
+ABSOLUTE RULE 4 — DO NOT MIRROR NON-DIRECTIONAL ICONS
+================================================================
+
+Do NOT mirror automatically:
+
+search
+plus
+minus
+settings
+calendar
+bell
+trash
+edit
+download
+upload
+lock
+user
+home
+file
+folder
+check
+close
+
+unless actual visual meaning is directional.
+
+
+================================================================
+ABSOLUTE RULE 5 — MIRROR SEMANTIC DIRECTION
+================================================================
+
+Directional UI should follow semantic meaning:
+
+Back
+Forward
+Previous
+Next
+breadcrumb separators
+pagination arrows
+drawer edge
+sidebar collapse/expand
+stepper movement
+carousel directional controls
+swipe where applicable.
+
+
+================================================================
+ABSOLUTE RULE 6 — DOM ORDER ≠ VISUAL MIRRORING
+================================================================
+
+Do not destroy logical DOM order merely to visually mirror UI.
+
+Screen-reader order
+keyboard focus order
+reading order
+
+must remain coherent.
+
+
+================================================================
+ABSOLUTE RULE 7 — RTL MUST NOT CHANGE DOMAIN LOGIC
+================================================================
+
+Changing direction must not alter:
+
+- tenant
+- user
+- role
+- permission
+- sort meaning
+- filter meaning
+- grade value
+- attendance value
+- assignment status
+- assessment state
+- Report values
+- Export values.
+
+
+================================================================
+ABSOLUTE RULE 8 — RTL MUST NOT CHANGE API VALUES
+================================================================
+
+Example:
+
+Displayed:
+غائب
+
+API:
+ABSENT
+
+Direction has zero impact on protocol.
+
+
+================================================================
+ABSOLUTE RULE 9 — USER CONTENT DIRECTION IS CONTENT-SENSITIVE
+================================================================
+
+For free user content, consider:
+
+dir="auto"
+
+where suitable.
+
+Do NOT force all user content to RTL just because UI is Arabic.
+
+Do NOT force all user content to LTR because UI is English.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO FULL UX REDESIGN
+================================================================
+
+Prompt 3 hardens direction.
+
+Prompt 4 handles role-aware Information Architecture.
+
+Prompt 5 handles global UX states.
+
+Prompt 6 handles final responsive/accessibility architecture.
+
+Do not consume those scopes unnecessarily.
+
+
+================================================================
+PART A — RELOAD DIRECTIONAL INVENTORY
+================================================================
+
+1. Use Prompt-1 directional CSS/icon inventory.
+
+2. Re-scan repository for:
+
+`left`
+`right`
+`ml-`
+`mr-`
+`pl-`
+`pr-`
+`border-l`
+`border-r`
+`rounded-l`
+`rounded-r`
+`left-`
+`right-`
+`translate-x`
+`origin-left`
+`origin-right`
+`text-left`
+`text-right`
+`flex-row-reverse`
+absolute positioning
+direction-specific transform.
+
+3. Classify each as:
+
+LOGICAL
+PHYSICAL-BY-DESIGN
+NON-DIRECTIONAL
+BUG
+DEFERRED.
+
+4. Do not perform blind global search/replace.
+
+
+================================================================
+PART B — HTML ROOT
+================================================================
+
+5. Verify `<html lang>`.
+
+6. Verify `<html dir>`.
+
+7. Arabic = rtl.
+
+8. English = ltr.
+
+9. runtime switch updates immediately.
+
+10. page refresh retains correct direction.
+
+11. anonymous/authenticated pages both correct.
+
+
+================================================================
+PART C — BODY / APP ROOT
+================================================================
+
+12. ensure body/root inherits direction.
+
+13. remove unnecessary `dir=ltr` hardcodes.
+
+14. no nested root direction conflict.
+
+
+================================================================
+PART D — PORTAL ROOTS
+================================================================
+
+Audit:
+
+15. dialog portals.
+
+16. sheet/drawer portals.
+
+17. dropdown portals.
+
+18. popover portals.
+
+19. tooltip portals.
+
+20. toast portals.
+
+21. date picker portals.
+
+22. select/combobox portals.
+
+Ensure they receive correct direction.
+
+
+================================================================
+PART E — GLOBAL CSS
+================================================================
+
+23. Audit global selectors assuming LTR.
+
+24. typography.
+
+25. lists.
+
+26. form fields.
+
+27. tables.
+
+28. scroll areas.
+
+29. utility classes.
+
+30. direction-specific global overrides.
+
+31. remove fragile ad-hoc RTL hacks if canonical logical CSS can replace them.
+
+
+================================================================
+PART F — TAILWIND / UTILITY STRATEGY
+================================================================
+
+32. Determine actual supported logical utility syntax.
+
+Possible:
+
+ms/me
+ps/pe
+start/end
+border-s/border-e
+
+Use actual framework support.
+
+33. Do not introduce unsupported classes.
+
+34. Do not add a plugin unless necessary.
+
+35. Expected dependency delta = 0.
+
+
+================================================================
+PART G — PHYSICAL SPACING AUDIT
+================================================================
+
+Migrate direction-sensitive:
+
+36. margin-left/right.
+
+37. padding-left/right.
+
+38. gaps where asymmetric.
+
+39. icon/text spacing.
+
+40. badge spacing.
+
+41. field icon spacing.
+
+42. breadcrumbs.
+
+43. table actions.
+
+44. toolbar groups.
+
+
+================================================================
+PART H — LOGICAL SPACING
+================================================================
+
+Example concept:
+
+icon + label
+
+LTR:
+icon [space] label
+
+RTL:
+label [space] icon only if component visual order semantically mirrors.
+
+Use flex/gap where possible instead of directional margin.
+
+
+================================================================
+PART I — POSITIONING
+================================================================
+
+Audit:
+
+45. absolute start/end icons.
+
+46. input adornments.
+
+47. clear buttons.
+
+48. search icons.
+
+49. password visibility icons.
+
+50. dropdown indicators.
+
+51. notification badges.
+
+52. floating actions.
+
+53. tooltips.
+
+54. use logical placement where appropriate.
+
+
+================================================================
+PART J — INPUT ICONS
+================================================================
+
+For input adornments:
+
+55. search icon.
+
+56. password icon.
+
+57. calendar icon.
+
+58. clear icon.
+
+59. leading/trailing semantics must follow design.
+
+60. padding must adjust to actual icon side.
+
+
+================================================================
+PART K — TEXT ALIGNMENT
+================================================================
+
+61. replace directionally incorrect hardcoded text-left/right.
+
+62. use text-start for ordinary labels/body.
+
+63. numeric columns may intentionally use fixed/right alignment based on readability.
+
+64. codes/emails may use LTR.
+
+65. center stays center.
+
+
+================================================================
+PART L — FLEX ROWS
+================================================================
+
+66. Audit components relying on `flex-row-reverse`.
+
+67. determine if DOM order can remain logical and direction handle visuals.
+
+68. avoid double mirroring from RTL + reverse.
+
+
+================================================================
+PART M — GRID
+================================================================
+
+69. cards.
+
+70. dashboard.
+
+71. form grids.
+
+72. metric grids.
+
+73. label/value grids.
+
+74. ensure first logical item appears at expected start.
+
+
+================================================================
+PART N — SIDEBAR
+================================================================
+
+Audit actual sidebar architecture.
+
+75. desktop side.
+
+76. collapsed state.
+
+77. active marker.
+
+78. nested menu.
+
+79. scroll area.
+
+80. icon/label order.
+
+81. collapse button.
+
+82. tooltip.
+
+83. responsive drawer version.
+
+
+================================================================
+PART O — SIDEBAR SIDE
+================================================================
+
+If product design/source expects mirroring:
+
+84. English sidebar side = actual LTR design.
+
+85. Arabic sidebar side = mirrored logical side.
+
+If source intentionally fixes sidebar physically:
+preserve.
+
+86. Document actual behavior.
+
+
+================================================================
+PART P — SIDEBAR COLLAPSE ICON
+================================================================
+
+87. collapse direction semantically correct.
+
+88. expand direction correct.
+
+89. no double-transform.
+
+
+================================================================
+PART Q — TOPBAR
+================================================================
+
+90. menu button.
+
+91. title.
+
+92. breadcrumbs.
+
+93. actions.
+
+94. account/avatar.
+
+95. notifications.
+
+96. search.
+
+97. spacing/order in RTL/LTR.
+
+
+================================================================
+PART R — MOBILE NAV
+================================================================
+
+98. bottom nav item order source/design decision.
+
+99. do not automatically reverse if navigation semantics depend on stable product ordering.
+
+100. audit actual desired behavior.
+
+101. labels and indicators correct.
+
+
+================================================================
+PART S — DRAWERS / SHEETS
+================================================================
+
+102. navigation drawer.
+
+103. filter sheet.
+
+104. detail sheet.
+
+105. side panel.
+
+106. inspect logical origin.
+
+107. Arabic direction should use correct edge where component meaning is start/end.
+
+108. closing/opening animation matches edge.
+
+
+================================================================
+PART T — MODALS
+================================================================
+
+109. modal centered behavior unaffected.
+
+110. text alignment.
+
+111. title/actions.
+
+112. close icon side.
+
+113. footer action ordering.
+
+114. destructive action semantics.
+
+115. no blind button reversal if UX conventions differ; use logical design.
+
+
+================================================================
+PART U — DIALOG FOOTER
+================================================================
+
+116. Determine button order from source/design system.
+
+117. Do not simply reverse every footer.
+
+118. ensure primary/secondary action order intuitive in both locales.
+
+
+================================================================
+PART V — DROPDOWNS
+================================================================
+
+119. trigger.
+
+120. menu alignment.
+
+121. checkmark side.
+
+122. submenu arrow.
+
+123. keyboard navigation semantics.
+
+124. text.
+
+125. shortcuts.
+
+
+================================================================
+PART W — POPOVERS
+================================================================
+
+126. alignment start/end.
+
+127. arrow.
+
+128. viewport collision behavior.
+
+129. RTL start alignment.
+
+
+================================================================
+PART X — TOOLTIPS
+================================================================
+
+130. text direction.
+
+131. position not unnecessarily mirrored unless start/end anchored.
+
+132. keyboard/focus unchanged.
+
+
+================================================================
+PART Y — TOASTS
+================================================================
+
+133. position source/design.
+
+134. icon/text order.
+
+135. close button.
+
+136. progress indicator / N/A.
+
+137. direction inherited.
+
+138. do not make toast stack cover opposite-side fixed UI.
+
+
+================================================================
+PART Z — BREADCRUMBS
+================================================================
+
+139. labels.
+
+140. order.
+
+141. separator direction.
+
+142. current page.
+
+143. dynamic resource names.
+
+144. long breadcrumb truncation.
+
+145. screen-reader semantics.
+
+
+================================================================
+PART AA — BREADCRUMB SEPARATOR
+================================================================
+
+146. directional chevrons should mirror.
+
+147. slash separator does not necessarily need mirroring.
+
+148. follow actual component.
+
+
+================================================================
+PART AB — TABS
+================================================================
+
+149. tab order.
+
+150. indicator.
+
+151. horizontal scroll.
+
+152. selected tab auto-scroll.
+
+153. arrow navigation if present.
+
+154. avoid reversing semantic DOM order unnecessarily.
+
+
+================================================================
+PART AC — STEPPERS
+================================================================
+
+If present:
+
+155. step order.
+
+156. connecting line.
+
+157. arrows.
+
+158. current step.
+
+159. progress.
+
+160. keyboard semantics.
+
+
+================================================================
+PART AD — PAGINATION
+================================================================
+
+161. Previous label.
+
+162. Next label.
+
+163. directional icons.
+
+164. page numbers.
+
+165. first/last buttons.
+
+166. logical order.
+
+167. ARIA labels.
+
+
+================================================================
+PART AE — PAGE NUMBER DIRECTION
+================================================================
+
+168. Numeric sequence should remain intelligible.
+
+169. Do not reverse numbers themselves.
+
+170. verify Arabic numeral policy from Prompt 1/2.
+
+
+================================================================
+PART AF — TABLES
+================================================================
+
+Audit all actual tables:
+
+171. headers.
+
+172. body alignment.
+
+173. action column.
+
+174. selection checkbox.
+
+175. sort indicator.
+
+176. sticky columns.
+
+177. expandable row.
+
+178. horizontal scroll.
+
+179. pagination.
+
+
+================================================================
+PART AG — TABLE COLUMN ORDER
+================================================================
+
+180. Do NOT automatically reverse database/table column schema unless design expects logical mirroring.
+
+181. Determine whether columns should visually follow document direction.
+
+182. Preserve semantic reading order.
+
+183. No data meaning change.
+
+
+================================================================
+PART AH — NUMERIC TABLE CELLS
+================================================================
+
+184. scores.
+
+185. percentages.
+
+186. IDs.
+
+187. file sizes.
+
+188. dates.
+
+189. may require LTR/bidi isolation while table itself is RTL.
+
+
+================================================================
+PART AI — TABLE SORT ICON
+================================================================
+
+190. placement at inline end/start according to component.
+
+191. ascending/descending icon itself not mirrored if vertical.
+
+
+================================================================
+PART AJ — STICKY COLUMNS
+================================================================
+
+192. left/right sticky CSS must be converted to logical side where column is conceptually first/last.
+
+193. test horizontal scroll in both directions.
+
+
+================================================================
+PART AK — HORIZONTAL SCROLL
+================================================================
+
+194. RTL browser scrollLeft behavior can differ.
+
+195. If custom table scroll code uses numeric scrollLeft assumptions:
+audit carefully.
+
+196. do not add custom normalization unless needed.
+
+
+================================================================
+PART AL — FORMS
+================================================================
+
+197. label alignment.
+
+198. input direction.
+
+199. helper text.
+
+200. error text.
+
+201. required marker.
+
+202. inline controls.
+
+203. button groups.
+
+204. field icon placement.
+
+
+================================================================
+PART AM — TEXT INPUTS
+================================================================
+
+205. ordinary localized labels follow UI direction.
+
+206. free user text may use `dir=auto` where suitable.
+
+207. do not force all fields to RTL.
+
+
+================================================================
+PART AN — EMAIL FIELD
+================================================================
+
+208. In Arabic UI:
+
+email value should typically render LTR.
+
+209. label remains RTL.
+
+210. placeholder may be LTR content.
+
+211. cursor/input readability test.
+
+
+================================================================
+PART AO — URL FIELD
+================================================================
+
+212. LTR.
+
+213. surrounding UI RTL.
+
+214. no punctuation scrambling.
+
+
+================================================================
+PART AP — CODE / ID FIELD
+================================================================
+
+215. UUID.
+
+216. course code.
+
+217. external ID.
+
+218. reference number.
+
+219. use suitable LTR/bidi isolation.
+
+
+================================================================
+PART AQ — PHONE NUMBER
+================================================================
+
+If present:
+
+220. determine actual formatting.
+
+221. isolate number direction appropriately.
+
+222. do not reverse digits.
+
+
+================================================================
+PART AR — PASSWORD FIELD
+================================================================
+
+223. input content direction should remain appropriate for password.
+
+224. visibility icon placement.
+
+225. no directional semantic issue.
+
+
+================================================================
+PART AS — TEXTAREA
+================================================================
+
+226. user-entered multilingual content.
+
+227. consider `dir=auto`.
+
+228. preserve alignment usability.
+
+
+================================================================
+PART AT — SELECT
+================================================================
+
+229. trigger alignment.
+
+230. chevron side.
+
+231. selected label.
+
+232. options.
+
+233. checkmark.
+
+234. search input / combobox.
+
+235. portal direction.
+
+
+================================================================
+PART AU — COMBOBOX
+================================================================
+
+236. search icon.
+
+237. clear.
+
+238. selected chips.
+
+239. option checkmarks.
+
+240. keyboard arrows remain physical keyboard semantics.
+
+241. do not reverse keyboard key logic blindly.
+
+
+================================================================
+PART AV — CHECKBOX / RADIO
+================================================================
+
+242. control-label order.
+
+243. spacing.
+
+244. group layout.
+
+245. error text.
+
+
+================================================================
+PART AW — SWITCH
+================================================================
+
+246. label/control order.
+
+247. do not invert boolean meaning because direction changes.
+
+248. "on" remains true.
+
+249. animation direction can naturally inherit component RTL support.
+
+
+================================================================
+PART AX — DATE PICKER
+================================================================
+
+250. document direction.
+
+251. month header.
+
+252. previous/next month arrows.
+
+253. weekday order according to actual locale/calendar library.
+
+254. selected date.
+
+255. date-only semantics unchanged.
+
+
+================================================================
+PART AY — TIME PICKER
+================================================================
+
+If present:
+
+256. numbers.
+
+257. AM/PM or 24h.
+
+258. control direction.
+
+259. no value mutation.
+
+
+================================================================
+PART AZ — CALENDAR
+================================================================
+
+260. Month view.
+
+261. Week view.
+
+262. Day view.
+
+263. toolbar.
+
+264. previous/next.
+
+265. Today.
+
+266. header labels.
+
+267. event cards.
+
+268. overflow menus.
+
+269. event detail.
+
+
+================================================================
+PART BA — CALENDAR GRID SEMANTICS
+================================================================
+
+270. Determine actual first-day-of-week architecture.
+
+271. RTL should not arbitrarily change academic first day.
+
+272. library locale config may affect visual order; verify source decision.
+
+273. no Gregorian→Hijri change.
+
+
+================================================================
+PART BB — TIMETABLE
+================================================================
+
+274. time axis.
+
+275. day columns.
+
+276. event blocks.
+
+277. horizontal scroll.
+
+278. current-time marker.
+
+279. ensure direction does not change stored time/order semantics.
+
+
+================================================================
+PART BC — ATTENDANCE ROSTER
+================================================================
+
+280. Student name.
+
+281. status controls.
+
+282. percentages.
+
+283. risk badges.
+
+284. row actions.
+
+285. table layout.
+
+286. mobile cards.
+
+287. same Attendance semantics.
+
+
+================================================================
+PART BD — ASSIGNMENT LIST
+================================================================
+
+288. status.
+
+289. due date.
+
+290. action button.
+
+291. attachments.
+
+292. card metadata.
+
+293. chevrons/details.
+
+
+================================================================
+PART BE — ASSIGNMENT SUBMISSION
+================================================================
+
+294. file list.
+
+295. remove icon.
+
+296. upload progress.
+
+297. submission status.
+
+298. feedback.
+
+299. rubric / N/A.
+
+
+================================================================
+PART BF — ASSESSMENT UI
+================================================================
+
+300. Question number.
+
+301. answer choices.
+
+302. navigation.
+
+303. previous/next.
+
+304. timer.
+
+305. flagged items.
+
+306. submit button.
+
+307. result.
+
+308. review.
+
+
+================================================================
+PART BG — ASSESSMENT PREVIOUS / NEXT
+================================================================
+
+309. semantic previous/next must be correct in Arabic.
+
+310. Do not accidentally alter Question index progression.
+
+311. icon may mirror.
+
+312. underlying index increment/decrement stays canonical.
+
+
+================================================================
+PART BH — QUESTION CHOICE DIRECTION
+================================================================
+
+313. Question stem is academic content and may be Arabic, English, or mixed.
+
+314. use content-sensitive direction where appropriate.
+
+315. answer option label markers remain stable.
+
+316. do not auto-translate question content.
+
+
+================================================================
+PART BI — GRADEBOOK
+================================================================
+
+317. Student-name column.
+
+318. Grade Item columns.
+
+319. percentages.
+
+320. category headings.
+
+321. sticky columns.
+
+322. horizontal scroll.
+
+323. action menus.
+
+324. zero/missing/pending semantics unchanged.
+
+
+================================================================
+PART BJ — GRADEBOOK HORIZONTAL SCROLL
+================================================================
+
+325. test many Grade Items in RTL.
+
+326. no hidden first/last columns.
+
+327. sticky logic correct.
+
+328. scroll controls / N/A.
+
+
+================================================================
+PART BK — REPORTS
+================================================================
+
+329. filters.
+
+330. summary cards.
+
+331. data table.
+
+332. pagination.
+
+333. sort.
+
+334. export control.
+
+335. generatedAt.
+
+336. academic context.
+
+
+================================================================
+PART BL — EXPORT UI
+================================================================
+
+337. button/menu.
+
+338. format labels.
+
+339. loading.
+
+340. download.
+
+341. too-large message.
+
+342. history / N/A.
+
+343. status.
+
+344. filenames.
+
+
+================================================================
+PART BM — EXPORT FILE CONTENT
+================================================================
+
+If Arabic exports are supported:
+
+345. CSV textual content readability.
+
+346. XLSX sheet/header direction / N/A.
+
+347. PDF RTL rendering / N/A.
+
+348. no Phase-9 injection regression.
+
+349. no authorization regression.
+
+
+================================================================
+PART BN — NOTIFICATION CENTER
+================================================================
+
+350. icon/label order.
+
+351. timestamp.
+
+352. read/unread indicator.
+
+353. actions.
+
+354. user-generated/system content direction.
+
+355. deep link chevron.
+
+
+================================================================
+PART BO — SUPPORT
+================================================================
+
+356. ticket list.
+
+357. status.
+
+358. requester.
+
+359. conversation messages.
+
+360. internal note.
+
+361. mixed-language content.
+
+362. attachment names.
+
+363. timestamps.
+
+
+================================================================
+PART BP — CHAT / MESSAGE-LIKE CONTENT
+================================================================
+
+If actual support/message UI:
+
+364. do not mirror message alignment based solely on text language if alignment represents sender identity.
+
+365. sender/recipient semantics trump locale direction.
+
+366. content may use dir=auto.
+
+
+================================================================
+PART BQ — TENANT ADMIN
+================================================================
+
+367. member tables.
+
+368. forms.
+
+369. role/permission matrix.
+
+370. feature toggles.
+
+371. settings sidebars.
+
+372. audit log.
+
+373. Reports.
+
+
+================================================================
+PART BR — PERMISSION MATRIX
+================================================================
+
+374. row/column labels.
+
+375. checkboxes.
+
+376. horizontal scrolling.
+
+377. no permission logic change due to visual mirroring.
+
+
+================================================================
+PART BS — PLATFORM ADMIN
+================================================================
+
+378. institution tables.
+
+379. global operational panels.
+
+380. status cards.
+
+381. action menus.
+
+382. no implicit academic access introduced.
+
+
+================================================================
+PART BT — PROFILE / SETTINGS
+================================================================
+
+383. profile form.
+
+384. language selector.
+
+385. account info.
+
+386. notification preferences.
+
+387. sign-out.
+
+388. save/reset.
+
+
+================================================================
+PART BU — LANGUAGE SWITCHER
+================================================================
+
+389. should remain usable both directions.
+
+390. current locale indicator.
+
+391. menu alignment.
+
+392. autonyms.
+
+393. switching direction immediately updates layout.
+
+
+================================================================
+PART BV — DIRECTIONAL ICON INVENTORY
+================================================================
+
+Create/verify explicit handling categories:
+
+MIRROR:
+394. back.
+
+395. forward.
+
+396. previous.
+
+397. next.
+
+398. breadcrumb chevron.
+
+399. sidebar collapse.
+
+400. drawer arrow.
+
+401. step progression.
+
+402. reply/forward icon only if semantic direction depends on writing direction.
+
+DO NOT MIRROR:
+403. search.
+
+404. settings.
+
+405. calendar.
+
+406. bell.
+
+407. user.
+
+408. plus.
+
+409. edit.
+
+410. delete.
+
+411. download.
+
+412. upload.
+
+413. lock.
+
+414. check.
+
+415. close.
+
+416. info.
+
+417. warning.
+
+418. generic play unless actual design requires.
+
+
+================================================================
+PART BW — ICON IMPLEMENTATION
+================================================================
+
+419. Prefer reusable `DirectionalIcon` helper or localized transform utility only if it simplifies repeated semantics.
+
+420. Do not build unnecessary icon framework.
+
+421. Avoid applying `scaleX(-1)` to entire containers.
+
+
+================================================================
+PART BX — DOUBLE MIRRORING
+================================================================
+
+422. Some icon libraries/components may already support RTL.
+
+423. detect before adding CSS transforms.
+
+424. test actual rendering.
+
+
+================================================================
+PART BY — SVG TEXT / PATH
+================================================================
+
+425. directional path can mirror.
+
+426. embedded text inside SVG should not be mirrored.
+
+427. avoid global SVG transforms.
+
+
+================================================================
+PART BZ — LOGOS
+================================================================
+
+428. never mirror product/institution logos unless source specifically provides RTL logo variant.
+
+429. brand remains brand.
+
+
+================================================================
+PART CA — AVATARS / PHOTOS
+================================================================
+
+430. never mirror user photos/images automatically.
+
+
+================================================================
+PART CB — CHARTS
+================================================================
+
+If charts exist:
+
+431. do not mirror data axis blindly.
+
+432. locale labels can localize.
+
+433. x/y semantic orientation depends on data, not document direction.
+
+434. full chart UX later if needed.
+
+
+================================================================
+PART CC — PROGRESS BARS
+================================================================
+
+435. Determine whether progress visually fills from logical start.
+
+436. RTL may fill right→left depending component/design.
+
+437. numeric value unchanged.
+
+
+================================================================
+PART CD — SLIDERS
+================================================================
+
+If present:
+
+438. inspect component RTL support.
+
+439. value semantics must remain intuitive.
+
+440. no inversion unless component's RTL behavior is correct for logical range.
+
+
+================================================================
+PART CE — CAROUSELS
+================================================================
+
+If present:
+
+441. previous/next controls.
+
+442. swipe direction.
+
+443. item order.
+
+444. do not reverse underlying data array blindly.
+
+
+================================================================
+PART CF — ANIMATION AUDIT
+================================================================
+
+Search:
+
+445. translateX.
+
+446. slide-left.
+
+447. slide-right.
+
+448. enter-from-left.
+
+449. enter-from-right.
+
+450. drawer transforms.
+
+451. route transitions.
+
+
+================================================================
+PART CG — DIRECTIONAL ANIMATION HELPER
+================================================================
+
+452. Where semantics use start/end, derive physical direction from document direction.
+
+Example concept:
+
+logicalStart:
+LTR = left
+RTL = right
+
+453. avoid duplicating locale ternaries everywhere.
+
+
+================================================================
+PART CH — MODAL ANIMATIONS
+================================================================
+
+454. centered modal fade/scale unaffected.
+
+455. side sheets directional.
+
+
+================================================================
+PART CI — ROUTE TRANSITIONS
+================================================================
+
+If present:
+
+456. determine whether transitions represent navigation direction.
+
+457. mirror only if semantic.
+
+
+================================================================
+PART CJ — SWIPE INTERACTIONS
+================================================================
+
+Audit any swipe behavior in actual Web UI.
+
+458. drawer swipe.
+
+459. tabs.
+
+460. carousel.
+
+461. calendar.
+
+462. assessment navigation.
+
+463. mobile navigation.
+
+
+================================================================
+PART CK — SWIPE RULE
+================================================================
+
+464. Do NOT reverse gestures simply because locale is Arabic.
+
+465. Determine whether gesture maps to:
+
+physical motion
+or
+semantic next/previous.
+
+466. If semantic, locale may require reversal.
+
+467. If physical drawer edge, edge determines gesture.
+
+468. preserve current product behavior/source.
+
+
+================================================================
+PART CL — KEYBOARD ARROWS
+================================================================
+
+469. Do not globally swap ArrowLeft/ArrowRight.
+
+470. In text inputs, browser behavior remains.
+
+471. In custom tabs/carousels/menus, follow ARIA/component semantics.
+
+472. test before changing.
+
+
+================================================================
+PART CM — DOM ORDER
+================================================================
+
+473. visual RTL should preferably use CSS direction/logical layout.
+
+474. Do not reorder DOM purely for visual mirroring if it harms keyboard/screen reader order.
+
+
+================================================================
+PART CN — TAB ORDER
+================================================================
+
+475. keyboard tab order coherent in Arabic.
+
+476. no focus jumping due to CSS order tricks.
+
+
+================================================================
+PART CO — SCREEN READER ORDER
+================================================================
+
+477. headings.
+
+478. labels.
+
+479. buttons.
+
+480. table headers.
+
+481. remains logical.
+
+
+================================================================
+PART CP — BIDI FOUNDATION
+================================================================
+
+Audit mixed-direction surfaces:
+
+482. emails.
+
+483. URLs.
+
+484. IDs.
+
+485. codes.
+
+486. file names.
+
+487. timestamps.
+
+488. phone numbers.
+
+489. numeric grades.
+
+490. percentages.
+
+491. technical error/reference code.
+
+
+================================================================
+PART CQ — BIDI ISOLATION
+================================================================
+
+Use appropriate:
+
+492. `dir="ltr"`.
+
+493. `dir="auto"`.
+
+494. `<bdi>` or CSS unicode-bidi/isolation.
+
+495. actual React/component conventions.
+
+496. Do not embed directional Unicode marks manually everywhere if semantic HTML/CSS can solve.
+
+
+================================================================
+PART CR — EMAIL
+================================================================
+
+497. label follows UI locale.
+
+498. value LTR.
+
+499. copying exact value works.
+
+
+================================================================
+PART CS — URL
+================================================================
+
+500. LTR/isolate.
+
+501. truncation from correct visual edge where possible.
+
+502. href unchanged.
+
+
+================================================================
+PART CT — UUID / IDENTIFIER
+================================================================
+
+503. LTR/isolate.
+
+504. no character reorder.
+
+505. copying exact value.
+
+
+================================================================
+PART CU — COURSE CODE
+================================================================
+
+506. `BIO101` etc.
+
+507. LTR/isolate when inside Arabic sentence.
+
+508. no accidental punctuation movement.
+
+
+================================================================
+PART CV — FILE NAME
+================================================================
+
+509. mixed Arabic/English filenames.
+
+510. extension stays readable.
+
+511. no visual reorder such as `.pdf` appearing confusingly.
+
+512. use bidi-safe wrapper.
+
+
+================================================================
+PART CW — NUMBERS
+================================================================
+
+513. Do not mirror digit sequence.
+
+514. numeral shaping policy from Prompt 2.
+
+515. negative sign.
+
+516. decimal separator.
+
+517. percentage sign.
+
+518. currency / N/A.
+
+
+================================================================
+PART CX — DATE / TIME
+================================================================
+
+519. locale formatter output.
+
+520. direction.
+
+521. no raw string reversal.
+
+522. time-zone semantics unchanged.
+
+
+================================================================
+PART CY — PERCENTAGES
+================================================================
+
+523. Arabic locale output readable.
+
+524. value same.
+
+525. no `%` visual confusion.
+
+
+================================================================
+PART CZ — TEXT TRUNCATION
+================================================================
+
+526. ellipsis behavior.
+
+527. filenames.
+
+528. emails.
+
+529. breadcrumbs.
+
+530. titles.
+
+531. RTL truncation remains intelligible.
+
+
+================================================================
+PART DA — `text-overflow`
+================================================================
+
+532. Test beginning/end visibility where IDs/file names matter.
+
+533. consider middle truncation component only if existing UX already supports; do not invent unnecessarily.
+
+
+================================================================
+PART DB — LINE CLAMP
+================================================================
+
+534. Arabic wrapping.
+
+535. mixed text.
+
+536. no clipping due to fixed heights.
+
+
+================================================================
+PART DC — FIXED WIDTHS
+================================================================
+
+537. Prompt-2 Arabic labels may be longer.
+
+538. fix direction-related clipping now where obvious.
+
+539. broader responsive optimization later Prompt 6.
+
+
+================================================================
+PART DD — BUTTON ICON + LABEL
+================================================================
+
+540. spacing.
+
+541. icon order.
+
+542. direction.
+
+543. loading spinner.
+
+544. button width.
+
+
+================================================================
+PART DE — ICON-ONLY BUTTONS
+================================================================
+
+545. position.
+
+546. tooltip.
+
+547. aria label already localized.
+
+548. no direction change unless icon semantic.
+
+
+================================================================
+PART DF — BADGES
+================================================================
+
+549. status badge text.
+
+550. leading icon.
+
+551. padding.
+
+552. no directional logic based on translated string.
+
+
+================================================================
+PART DG — CHIPS
+================================================================
+
+553. filter chips.
+
+554. remove icon side.
+
+555. bidi-safe dynamic labels.
+
+
+================================================================
+PART DH — AVATAR + NAME
+================================================================
+
+556. avatar placement.
+
+557. name.
+
+558. role badge.
+
+559. mixed-language names.
+
+560. no image mirroring.
+
+
+================================================================
+PART DI — LIST ITEMS
+================================================================
+
+561. leading icon/avatar.
+
+562. title/subtitle.
+
+563. trailing action.
+
+564. chevron.
+
+565. logical start/end.
+
+
+================================================================
+PART DJ — EMPTY STATES
+================================================================
+
+566. illustration/logo unaffected.
+
+567. text direction.
+
+568. CTA placement.
+
+
+================================================================
+PART DK — LOADING STATES
+================================================================
+
+569. spinner + text order.
+
+570. skeleton layout should mirror where card/list structure mirrors.
+
+571. do not mirror charts/images blindly.
+
+
+================================================================
+PART DL — ERROR STATES
+================================================================
+
+572. icon.
+
+573. text.
+
+574. retry button.
+
+575. technical codes isolated.
+
+
+================================================================
+PART DM — 403 / 404
+================================================================
+
+576. direction.
+
+577. back navigation icon semantic.
+
+
+================================================================
+PART DN — FILE UPLOAD
+================================================================
+
+578. drop zone text.
+
+579. upload icon.
+
+580. file row.
+
+581. filename bidi.
+
+582. size.
+
+583. remove action.
+
+584. progress direction.
+
+
+================================================================
+PART DO — PROGRESS INDICATORS
+================================================================
+
+585. linear progress.
+
+586. step progress.
+
+587. semantic start.
+
+588. no value inversion.
+
+
+================================================================
+PART DP — SCROLLBARS
+================================================================
+
+589. native scrollbar side may change with RTL/browser.
+
+590. custom scrollbars should not overlap content.
+
+591. avoid forced wrong side.
+
+
+================================================================
+PART DQ — VERTICAL NAV SCROLL
+================================================================
+
+592. sidebar.
+
+593. dropdown.
+
+594. scroll shadows.
+
+595. logical start/end shadows.
+
+
+================================================================
+PART DR — SHADOWS / DECORATIVE GRADIENTS
+================================================================
+
+596. mirror only if they indicate direction.
+
+597. decorative lighting/branding need not mirror.
+
+
+================================================================
+PART DS — BORDER RADIUS
+================================================================
+
+598. connected control groups.
+
+599. tabs/buttons segmented groups.
+
+600. logical first/last corners.
+
+601. physical decorative corners may remain.
+
+
+================================================================
+PART DT — SEGMENTED CONTROLS
+================================================================
+
+602. first/last option.
+
+603. border radius.
+
+604. keyboard order.
+
+605. selected state.
+
+
+================================================================
+PART DU — INPUT GROUPS
+================================================================
+
+606. prefix/suffix.
+
+607. units.
+
+608. icons.
+
+609. validation.
+
+610. logical borders/radii.
+
+
+================================================================
+PART DV — PREFIX / SUFFIX
+================================================================
+
+611. Distinguish semantic prefix from visual start adornment.
+
+612. `%`, units, currency, domain notation can have language-specific placement.
+
+613. use formatter/component semantics.
+
+
+================================================================
+PART DW — SIDEBAR ACTIVE INDICATOR
+================================================================
+
+614. border at logical start/end according to design.
+
+615. no fixed left-only line in RTL.
+
+
+================================================================
+PART DX — TAB ACTIVE INDICATOR
+================================================================
+
+616. width/position.
+
+617. RTL scroll.
+
+618. no stale LTR transform calculation.
+
+
+================================================================
+PART DY — SLIDING INDICATORS
+================================================================
+
+If indicator position computed manually from offsetLeft:
+
+619. RTL may break.
+
+620. use bounding rect/logical calculation.
+
+621. test.
+
+
+================================================================
+PART DZ — POPOVER ALIGNMENT APIs
+================================================================
+
+622. If library supports `align="start"` / `side`:
+use semantic start rather than physical where appropriate.
+
+623. do not convert to hardcoded right.
+
+
+================================================================
+PART EA — THIRD-PARTY RTL SUPPORT
+================================================================
+
+Audit actual libraries:
+
+624. Radix / shadcn / other.
+
+625. calendar library.
+
+626. table library.
+
+627. select.
+
+628. chart.
+
+629. date picker.
+
+630. Identify official direction APIs.
+
+631. use official support before hacks.
+
+
+================================================================
+PART EB — COMPONENT DIRECTION PROVIDER
+================================================================
+
+If library supports a DirectionProvider:
+
+632. connect canonical direction once at appropriate root.
+
+633. do not wrap every component redundantly.
+
+634. no second locale state.
+
+
+================================================================
+PART EC — RADIX-LIKE COMPONENTS
+================================================================
+
+If applicable:
+
+635. DropdownMenu.
+
+636. ContextMenu.
+
+637. Menubar.
+
+638. NavigationMenu.
+
+639. Tabs.
+
+640. Select.
+
+641. ScrollArea.
+
+642. Tooltip.
+
+643. Popover.
+
+644. Dialog.
+
+645. verify RTL behavior.
+
+
+================================================================
+PART ED — CALENDAR LIBRARY LOCALE/DIR
+================================================================
+
+646. configure locale.
+
+647. direction.
+
+648. weekday order.
+
+649. navigation icons.
+
+650. date semantics unchanged.
+
+
+================================================================
+PART EE — TABLE LIBRARY
+================================================================
+
+651. sorting/filter state unchanged.
+
+652. column IDs canonical.
+
+653. visual direction only.
+
+
+================================================================
+PART EF — CHART / DATA VIZ
+================================================================
+
+If present and current Phase-10 scope requires:
+
+654. labels localize.
+
+655. tooltips direction.
+
+656. data order untouched.
+
+657. no chart mirroring unless source design says.
+
+
+================================================================
+PART EG — RESPONSIVE MOBILE
+================================================================
+
+658. narrow width Arabic.
+
+659. sidebar/drawer.
+
+660. menus.
+
+661. tables/cards.
+
+662. buttons.
+
+663. breadcrumbs.
+
+664. tabs.
+
+665. no horizontal overflow caused by directional bug.
+
+
+================================================================
+PART EH — TABLET
+================================================================
+
+666. layout.
+
+667. navigation.
+
+668. forms.
+
+669. tables.
+
+670. dialogs.
+
+671. both directions.
+
+
+================================================================
+PART EI — DESKTOP
+================================================================
+
+672. full sidebar.
+
+673. topbar.
+
+674. wide tables.
+
+675. report filters.
+
+676. Gradebook.
+
+677. both directions.
+
+
+================================================================
+PART EJ — BREAKPOINT CONSISTENCY
+================================================================
+
+678. Direction switch should not change breakpoint logic.
+
+679. no separate arbitrary Arabic breakpoints.
+
+
+================================================================
+PART EK — MOBILE DRAWER
+================================================================
+
+680. trigger side.
+
+681. drawer side.
+
+682. swipe if present.
+
+683. close button.
+
+684. focus trap.
+
+
+================================================================
+PART EL — OVERFLOW AUDIT
+================================================================
+
+685. horizontal page overflow.
+
+686. tables.
+
+687. long Arabic labels.
+
+688. fixed-position elements.
+
+689. tooltips/popovers.
+
+690. resolve direction-induced overflow.
+
+
+================================================================
+PART EM — SCREEN EDGE COLLISIONS
+================================================================
+
+691. menus near right edge in Arabic.
+
+692. menus near left edge in English.
+
+693. library collision detection should work.
+
+
+================================================================
+PART EN — Z-INDEX / PORTAL
+================================================================
+
+694. direction changes must not introduce overlay stacking bugs.
+
+
+================================================================
+PART EO — FOCUS RING
+================================================================
+
+695. outline unaffected.
+
+696. no clipped focus ring due mirrored overflow.
+
+
+================================================================
+PART EP — FOCUS ORDER
+================================================================
+
+697. keyboard through sidebar.
+
+698. form.
+
+699. table actions.
+
+700. dialog.
+
+701. directionally sensible.
+
+
+================================================================
+PART EQ — HOME / END KEYS
+================================================================
+
+702. custom components only.
+
+703. use ARIA/library behavior.
+
+704. do not globally reinterpret.
+
+
+================================================================
+PART ER — LEFT / RIGHT ARROW KEYS
+================================================================
+
+705. tabs/carousels only according to widget standard.
+
+706. text inputs untouched.
+
+
+================================================================
+PART ES — SCREEN READER
+================================================================
+
+707. html dir/lang.
+
+708. DOM order.
+
+709. breadcrumbs.
+
+710. tables.
+
+711. dialogs.
+
+712. no CSS visual reordering that breaks reading order.
+
+
+================================================================
+PART ET — COPY / SELECT
+================================================================
+
+713. emails.
+
+714. URLs.
+
+715. IDs.
+
+716. filenames.
+
+717. copied string exact despite bidi display.
+
+
+================================================================
+PART EU — TOOLTIP BIDI
+================================================================
+
+718. tooltips containing shortcuts/IDs.
+
+719. isolate mixed text.
+
+
+================================================================
+PART EV — REPORT FILTER BIDI
+================================================================
+
+720. dynamic Program/Offering names.
+
+721. English names inside Arabic UI.
+
+722. label + value readable.
+
+
+================================================================
+PART EW — AUDIT LOG BIDI
+================================================================
+
+723. event label localized.
+
+724. actor name raw.
+
+725. resource IDs isolated.
+
+726. timestamp.
+
+
+================================================================
+PART EX — NOTIFICATION BIDI
+================================================================
+
+727. title/body.
+
+728. user-generated vs system.
+
+729. timestamp.
+
+730. URL/identifier.
+
+
+================================================================
+PART EY — SUPPORT BIDI
+================================================================
+
+731. message content dir=auto where suitable.
+
+732. metadata stays structured.
+
+
+================================================================
+PART EZ — ERROR CODE BIDI
+================================================================
+
+733. technical reference IDs LTR/isolate.
+
+734. localized message RTL/LTR.
+
+
+================================================================
+PART FA — NO `dir` FROM USER INPUT
+================================================================
+
+735. user cannot provide arbitrary HTML `dir`.
+
+736. direction values restricted to ltr/rtl/auto where component chooses.
+
+
+================================================================
+PART FB — NO USER-CONTROLLED CSS CLASS
+================================================================
+
+737. direction class server/app-controlled.
+
+738. no injection.
+
+
+================================================================
+PART FC — CSS SELECTOR AUDIT
+================================================================
+
+739. `[dir="rtl"]` rules.
+
+740. `.rtl`.
+
+741. `.ltr`.
+
+742. identify duplicate/conflicting hacks.
+
+743. consolidate.
+
+
+================================================================
+PART FD — AVOID RTL OVERRIDE SPRAWL
+================================================================
+
+744. Prefer component-level logical CSS.
+
+745. use `[dir=rtl]` only where true directional transform is necessary.
+
+
+================================================================
+PART FE — NO `* { direction: rtl }`
+================================================================
+
+746. Do not globally force every nested data element.
+
+747. content can override/isolate.
+
+
+================================================================
+PART FF — `dir=auto`
+================================================================
+
+748. Use only for user/content strings where first-strong heuristic is helpful.
+
+749. Not for entire app shell.
+
+
+================================================================
+PART FG — BIDI SECURITY / SPOOFING
+================================================================
+
+750. User content may contain bidi control chars.
+
+751. Do not build massive spoof-detection system unless source requires.
+
+752. But technical identifiers/security-sensitive IDs should be isolated and copied accurately.
+
+753. avoid interpreting rendered visual order as authority.
+
+
+================================================================
+PART FH — FILE NAME SECURITY
+================================================================
+
+754. Display direction changes must not alter actual download filename.
+
+755. Prompt-9 filename sanitization remains.
+
+
+================================================================
+PART FI — EXPORT AUTHORIZATION REGRESSION
+================================================================
+
+756. RTL changes must not touch Export auth.
+
+757. same filters.
+
+758. same file.
+
+
+================================================================
+PART FJ — REPORT SORT REGRESSION
+================================================================
+
+759. Visual right-to-left does not reverse ascending/descending business semantics.
+
+760. sort indicator label/icon correct.
+
+
+================================================================
+PART FK — TABLE COLUMN SORT
+================================================================
+
+761. clicking header in RTL still sorts correct canonical column.
+
+762. no index-based column mismatch from visual reversal.
+
+
+================================================================
+PART FL — FORM SUBMISSION REGRESSION
+================================================================
+
+763. Arabic visual order does not swap field values.
+
+764. label `for`/input ID stays correct.
+
+
+================================================================
+PART FM — RADIO GROUP REGRESSION
+================================================================
+
+765. mirrored visual order does not swap option values.
+
+
+================================================================
+PART FN — ASSESSMENT ANSWER REGRESSION
+================================================================
+
+766. visual option order must preserve intended canonical option mapping unless Assessment domain explicitly randomizes.
+
+767. Do not reverse array because RTL.
+
+768. Student selection maps same option ID.
+
+
+================================================================
+PART FO — QUESTION NAVIGATION REGRESSION
+================================================================
+
+769. "Next" icon/placement may mirror.
+
+770. Next still means next Question index.
+
+
+================================================================
+PART FP — CALENDAR REGRESSION
+================================================================
+
+771. previous month button semantically previous month.
+
+772. next month remains next month.
+
+773. icon direction matches locale.
+
+774. date grid canonical.
+
+
+================================================================
+PART FQ — PAGINATION REGRESSION
+================================================================
+
+775. Next goes page +1.
+
+776. Previous page -1.
+
+777. only icon/order changes.
+
+
+================================================================
+PART FR — SIDEBAR ROUTE REGRESSION
+================================================================
+
+778. mirrored menu still routes same.
+
+
+================================================================
+PART FS — DRAWER CLOSE REGRESSION
+================================================================
+
+779. swipe/close correct.
+
+780. route state unchanged.
+
+
+================================================================
+PART FT — FOCUS TRAP REGRESSION
+================================================================
+
+781. dialogs/sheets in RTL still trap focus.
+
+
+================================================================
+PART FU — ESCAPE KEY
+================================================================
+
+782. unchanged.
+
+
+================================================================
+PART FV — CLICK OUTSIDE
+================================================================
+
+783. unchanged.
+
+
+================================================================
+PART FW — SCROLL LOCK
+================================================================
+
+784. modal/drawer body scroll lock works both directions.
+
+785. scrollbar compensation does not cause layout jump on wrong side.
+
+
+================================================================
+PART FX — SCROLLBAR COMPENSATION
+================================================================
+
+786. Some dialog libraries add padding-right.
+
+787. verify RTL behavior.
+
+788. fix only if actual issue.
+
+
+================================================================
+PART FY — STICKY HEADER
+================================================================
+
+789. top remains.
+
+790. horizontal inset unaffected.
+
+
+================================================================
+PART FZ — STICKY SIDEBAR
+================================================================
+
+791. correct logical side.
+
+792. content margin/inset follows sidebar side.
+
+
+================================================================
+PART GA — MAIN CONTENT OFFSET
+================================================================
+
+793. expanded sidebar.
+
+794. collapsed sidebar.
+
+795. English.
+
+796. Arabic.
+
+797. no overlay/gap.
+
+
+================================================================
+PART GB — RESPONSIVE SIDEBAR TRANSITION
+================================================================
+
+798. desktop→mobile.
+
+799. locale change.
+
+800. no stale transform direction.
+
+
+================================================================
+PART GC — DIRECTION SWITCH WHILE OPEN
+================================================================
+
+Test locale switch while:
+
+801. dropdown open.
+
+802. dialog open.
+
+803. drawer open.
+
+804. tooltip/popover.
+
+805. calendar picker.
+
+806. application should not crash.
+
+807. acceptable to close/re-render overlay if architecture does so cleanly.
+
+
+================================================================
+PART GD — DIRECTION SWITCH DURING FORM ENTRY
+================================================================
+
+808. preserve field values.
+
+809. focus ideally retained where practical.
+
+810. no reset.
+
+
+================================================================
+PART GE — DIRECTION SWITCH DURING REPORT FILTER
+================================================================
+
+811. filters preserved.
+
+812. canonical selected values unchanged.
+
+
+================================================================
+PART GF — DIRECTION SWITCH DURING ASSESSMENT
+================================================================
+
+813. Attempt state preserved.
+
+814. selected answers preserved.
+
+815. timer preserved.
+
+816. do not restart Attempt.
+
+
+================================================================
+PART GG — DIRECTION SWITCH DURING FILE UPLOAD
+================================================================
+
+817. do not cancel upload due solely to locale unless current React remount architecture makes it unavoidable; fix if caused by unstable locale-key root.
+
+818. preserve upload state where practical.
+
+
+================================================================
+PART GH — ROOT REMOUNT AUDIT
+================================================================
+
+819. Ensure locale/direction switch does not key/remount entire authenticated app unnecessarily.
+
+820. preserve state.
+
+
+================================================================
+PART GI — STATE PRESERVATION
+================================================================
+
+821. route.
+
+822. unsaved form where possible.
+
+823. report filters.
+
+824. selected tab.
+
+825. table page.
+
+826. no unnecessary resets.
+
+
+================================================================
+PART GJ — QUERY PRESERVATION
+================================================================
+
+827. no refetch caused solely by direction unless locale-dependent response.
+
+828. privacy cache isolation unchanged.
+
+
+================================================================
+PART GK — CSS TRANSFORM AUDIT
+================================================================
+
+829. scaleX(-1).
+
+830. rotate(180deg).
+
+831. translateX.
+
+832. identify whether used for semantic mirror.
+
+833. no duplicate transformations.
+
+
+================================================================
+PART GL — TRANSFORM ORIGIN
+================================================================
+
+834. sidebar.
+
+835. popover.
+
+836. animation origin start/end.
+
+
+================================================================
+PART GM — ANIMATION PERFORMANCE
+================================================================
+
+837. no layout thrash from locale-specific JS measurement where CSS can handle.
+
+
+================================================================
+PART GN — REDUCED MOTION
+================================================================
+
+838. Existing prefers-reduced-motion behavior preserved.
+
+839. no new motion dependency.
+
+
+================================================================
+PART GO — CSS DUPLICATION
+================================================================
+
+840. avoid duplicated full LTR/RTL stylesheets.
+
+841. use logical CSS.
+
+842. only targeted direction variants.
+
+
+================================================================
+PART GP — COMPONENT API DESIGN
+================================================================
+
+843. Avoid passing `isRtl` through dozens of layers.
+
+844. read canonical direction at shared component root/helper only when needed.
+
+845. CSS inheritance preferred.
+
+
+================================================================
+PART GQ — DIRECTION CONTEXT
+================================================================
+
+846. If component library requires explicit direction prop:
+derive from canonical locale provider.
+
+847. no new independent state.
+
+
+================================================================
+PART GR — TEST HELPER
+================================================================
+
+848. Extend Prompt-1/2 render helper to render:
+
+locale=en, dir=ltr
+
+locale=ar, dir=rtl
+
+849. use for structural tests.
+
+
+================================================================
+PART GS — VISUAL STRUCTURAL TESTS
+================================================================
+
+Without relying only on screenshots, assert:
+
+850. `dir`.
+
+851. logical class.
+
+852. side prop.
+
+853. directional icon transform/variant.
+
+854. popover alignment.
+
+855. drawer side.
+
+
+================================================================
+PART GT — BROWSER/E2E TESTS
+================================================================
+
+If browser test infrastructure exists:
+
+856. English desktop.
+
+857. Arabic desktop.
+
+858. English mobile.
+
+859. Arabic mobile.
+
+860. sidebar.
+
+861. drawer.
+
+862. table.
+
+863. form.
+
+864. calendar.
+
+865. Report.
+
+
+================================================================
+PART GU — NO SCREENSHOT-ONLY PROOF
+================================================================
+
+866. screenshots may help but automated behavioral assertions required.
+
+867. do not mark PASS based solely on visual glance.
+
+
+================================================================
+PART GV — DIRECTIONAL ICON TESTS
+================================================================
+
+868. Back en.
+
+869. Back ar.
+
+870. Next en.
+
+871. Next ar.
+
+872. Previous en.
+
+873. Previous ar.
+
+874. breadcrumb.
+
+875. sidebar collapse.
+
+
+================================================================
+PART GW — NON-DIRECTIONAL ICON TESTS
+================================================================
+
+876. search unchanged.
+
+877. calendar unchanged.
+
+878. settings unchanged.
+
+879. download unchanged.
+
+880. logo unchanged.
+
+
+================================================================
+PART GX — BIDI TESTS
+================================================================
+
+Arabic UI with:
+
+881. `mustafa@example.com`.
+
+882. `https://example.com/path`.
+
+883. UUID.
+
+884. `BIO101`.
+
+885. `lecture-1.pdf`.
+
+886. `82.35%`.
+
+887. mixed Arabic/English name.
+
+888. copy value exact.
+
+
+================================================================
+PART GY — TABLE TESTS
+================================================================
+
+889. Student table.
+
+890. Attendance roster.
+
+891. Gradebook.
+
+892. Reports.
+
+893. Admin members.
+
+894. horizontal scroll.
+
+895. sticky column / N/A.
+
+
+================================================================
+PART GZ — FORM TESTS
+================================================================
+
+896. login.
+
+897. academic form.
+
+898. Assignment form.
+
+899. Assessment form.
+
+900. settings.
+
+901. validation.
+
+902. email LTR.
+
+
+================================================================
+PART HA — OVERLAY TESTS
+================================================================
+
+903. Dialog.
+
+904. Sheet.
+
+905. Dropdown.
+
+906. Select.
+
+907. Popover.
+
+908. Tooltip.
+
+909. Toast.
+
+910. Date picker.
+
+
+================================================================
+PART HB — CALENDAR TESTS
+================================================================
+
+911. previous month semantic.
+
+912. next month semantic.
+
+913. grid.
+
+914. event click.
+
+915. date unchanged.
+
+
+================================================================
+PART HC — ASSESSMENT TESTS
+================================================================
+
+916. previous/next semantic.
+
+917. answer choice mapping.
+
+918. timer.
+
+919. locale switch mid-Attempt.
+
+920. no state loss.
+
+
+================================================================
+PART HD — REPORT TESTS
+================================================================
+
+921. filter controls.
+
+922. summary.
+
+923. table.
+
+924. pagination.
+
+925. export.
+
+926. same Report data en/ar.
+
+
+================================================================
+PART HE — RESPONSIVE TESTS
+================================================================
+
+Representative:
+
+927. 320–375px mobile.
+
+928. common mobile.
+
+929. tablet.
+
+930. desktop.
+
+931. wide desktop.
+
+Use existing project breakpoint/testing conventions.
+
+Do not invent exact device matrix if repository uses another standard.
+
+
+================================================================
+PART HF — CONTENT OVERFLOW TESTS
+================================================================
+
+932. long Arabic label.
+
+933. long English label.
+
+934. long user name.
+
+935. long file name.
+
+936. long breadcrumb.
+
+937. no unintended horizontal page overflow.
+
+
+================================================================
+PART HG — LOCALE SWITCH TESTS
+================================================================
+
+938. en→ar at Dashboard.
+
+939. ar→en.
+
+940. Settings.
+
+941. Report.
+
+942. Dialog open.
+
+943. form filled.
+
+944. no domain state loss.
+
+
+================================================================
+PART HH — AUTH REGRESSION
+================================================================
+
+945. login.
+
+946. refresh.
+
+947. logout.
+
+948. tenant.
+
+949. persona.
+
+950. direction switch has no auth effect.
+
+
+================================================================
+PART HI — PHASE-9 REGRESSION
+================================================================
+
+951. Reports.
+
+952. Exports.
+
+953. Student privacy.
+
+954. Teacher scope.
+
+955. Admin scope.
+
+956. Platform Admin.
+
+957. CSV/XLSX/PDF security.
+
+958. no data drift.
+
+
+================================================================
+PART HJ — DOMAIN REGRESSION
+================================================================
+
+959. Attendance values.
+
+960. Assignment lifecycle.
+
+961. Assessment Attempt state.
+
+962. Grade values.
+
+963. Notifications.
+
+964. Support.
+
+965. no semantic changes.
+
+
+================================================================
+PART HK — RLS
+================================================================
+
+966. expected no DB/RLS changes.
+
+967. no direction-driven API change.
+
+968. full security regression unchanged.
+
+
+================================================================
+PART HL — API
+================================================================
+
+969. expected no API protocol change.
+
+970. no translated field values.
+
+971. no direction parameters sent unless actual component/API needs presentation metadata, which should generally not.
+
+
+================================================================
+PART HM — OPENAPI
+================================================================
+
+972. expected not affected.
+
+973. if any API changed unexpectedly, justify/fix.
+
+974. no phantom locale/direction protocol.
+
+
+================================================================
+PART HN — MIGRATION
+================================================================
+
+975. Expected DB migration:
+0.
+
+976. No direction tables.
+
+977. no RTL columns.
+
+978. no content mutation.
+
+979. no empty migration.
+
+
+================================================================
+PART HO — DEPENDENCIES
+================================================================
+
+980. Expected runtime dependency delta:
+0.
+
+981. Use current CSS/component library RTL capabilities.
+
+982. do not add a generic RTL package unless absolutely necessary.
+
+983. no unrelated package upgrades.
+
+
+================================================================
+PART HP — CSS SIZE
+================================================================
+
+984. Avoid huge duplicated rtl stylesheet.
+
+985. inspect bundle/CSS size sanity.
+
+
+================================================================
+PART HQ — FRESH INSTALL
+================================================================
+
+986. clean DB.
+
+987. migrations.
+
+988. bootstrap.
+
+989. English/LTR.
+
+990. Arabic/RTL.
+
+991. sidebar/nav.
+
+992. table.
+
+993. form.
+
+994. calendar.
+
+995. Assignment.
+
+996. Assessment.
+
+997. Gradebook.
+
+998. Reports.
+
+999. Admin.
+
+1000. locale switch.
+
+1001. no domain mutation.
+
+1002. no cloud.
+
+
+================================================================
+PART HR — LEGACY UPGRADE
+================================================================
+
+1003. existing data.
+
+1004. existing language preference.
+
+1005. app starts in correct direction.
+
+1006. no schema/content drift.
+
+1007. no route drift.
+
+1008. no auth drift.
+
+
+================================================================
+PART HS — BUILD
+================================================================
+
+1009. TypeScript.
+
+1010. lint.
+
+1011. production Web build.
+
+1012. API build if shared types touched.
+
+1013. no CSS compile error.
+
+1014. no unknown logical utility classes.
+
+
+================================================================
+PART HT — HARDCODED DIRECTION SCAN
+================================================================
+
+Re-run after changes:
+
+1015. physical left/right candidates.
+
+1016. classify remaining.
+
+Allowed:
+
+1017. true physical layout.
+
+1018. non-directional geometry.
+
+1019. third-party internals not safely overrideable.
+
+1020. data-specific LTR.
+
+1021. intentional fixed-side design source-backed.
+
+Direction-sensitive unreviewed candidates should be 0.
+
+
+================================================================
+PART HU — `isArabic` STRUCTURAL TERNARY SCAN
+================================================================
+
+1022. Some structural ternaries may be legitimate.
+
+1023. But avoid widespread:
+
+isArabic ? "left" : "right"
+
+1024. central helper/logical CSS preferred.
+
+1025. translation ternaries should already be zero from Prompt 2.
+
+
+================================================================
+PART HV — GLOBAL `[dir=rtl]` RULE AUDIT
+================================================================
+
+1026. inspect.
+
+1027. remove redundant hacks.
+
+1028. keep targeted transforms only.
+
+
+================================================================
+PART HW — QUALITY GATES
+================================================================
+
+1029. Document Direction:
+PASS.
+
+1030. App Root Direction:
+PASS.
+
+1031. Logical Spacing:
+PASS.
+
+1032. Logical Positioning:
+PASS.
+
+1033. Sidebar:
+PASS.
+
+1034. Topbar:
+PASS.
+
+1035. Mobile Nav:
+PASS.
+
+1036. Drawers:
+PASS.
+
+1037. Dialogs:
+PASS.
+
+1038. Dropdowns:
+PASS.
+
+1039. Popovers:
+PASS.
+
+1040. Tooltips:
+PASS.
+
+1041. Toasts:
+PASS.
+
+1042. Breadcrumbs:
+PASS.
+
+1043. Tabs:
+PASS.
+
+1044. Pagination:
+PASS.
+
+1045. Tables:
+PASS.
+
+1046. Forms:
+PASS.
+
+1047. Selects:
+PASS.
+
+1048. Calendar:
+PASS.
+
+1049. Attendance:
+PASS.
+
+1050. Assignments:
+PASS.
+
+1051. Assessments:
+PASS.
+
+1052. Gradebook:
+PASS.
+
+1053. Reports:
+PASS.
+
+1054. Exports:
+PASS.
+
+1055. Notifications:
+PASS.
+
+1056. Support:
+PASS.
+
+1057. Admin:
+PASS.
+
+1058. Platform Admin:
+PASS.
+
+1059. Settings:
+PASS.
+
+1060. Directional Icons:
+PASS.
+
+1061. Non-Directional Icons:
+PASS.
+
+1062. Bidi Isolation:
+PASS.
+
+1063. Mixed Content:
+PASS.
+
+1064. Directional Animations:
+PASS.
+
+1065. Swipe:
+PASS / N/A.
+
+1066. DOM/Focus Order:
+PASS.
+
+1067. Responsive:
+PASS.
+
+1068. Auth Regression:
+PASS.
+
+1069. Domain Regression:
+PASS.
+
+1070. Phase-9 Regression:
+PASS.
+
+1071. Fresh Install:
+PASS.
+
+1072. Upgrade:
+PASS.
+
+1073. Typecheck:
+PASS.
+
+1074. Lint:
+PASS.
+
+1075. Build:
+PASS.
+
+1076. Architecture:
+PASS.
+
+1077. Module Boundaries:
+PASS.
+
+1078. db:check:
+PASS.
+
+1079. db:generate:
+CLEAN.
+
+
+================================================================
+PART HX — REPEATABILITY
+================================================================
+
+Run critical gates twice:
+
+1080. English LTR initialization:
+PASS x2.
+
+1081. Arabic RTL initialization:
+PASS x2.
+
+1082. en→ar:
+PASS x2.
+
+1083. ar→en:
+PASS x2.
+
+1084. Sidebar:
+PASS x2.
+
+1085. Drawer:
+PASS x2.
+
+1086. Breadcrumb:
+PASS x2.
+
+1087. Pagination:
+PASS x2.
+
+1088. Table:
+PASS x2.
+
+1089. Form:
+PASS x2.
+
+1090. Calendar next/previous:
+PASS x2.
+
+1091. Assessment next/previous:
+PASS x2.
+
+1092. Bidi identifiers:
+PASS x2.
+
+1093. Locale switch state preservation:
+PASS x2.
+
+1094. Auth preservation:
+PASS x2.
+
+1095. Report semantics:
+PASS x2.
+
+1096. Export:
+PASS x2 / N/A.
+
+1097. Local Verify:
+PASS x2.
+
+1098. Bootstrap:
+PASS x2.
+
+1099. Fresh Install:
+PASS.
+
+1100. Upgrade:
+PASS.
+
+1101. Flaky Tests:
+0.
+
+
+================================================================
+STRICT OUT OF SCOPE
+================================================================
+
+DO NOT DO NOW:
+
+1102. complete role-based navigation redesign.
+
+1103. new Information Architecture.
+
+1104. new dashboard structure.
+
+1105. global page redesign.
+
+1106. global loading/error architecture redesign.
+
+1107. new error boundary system unless needed for actual RTL defect.
+
+1108. final responsive overhaul beyond direction-related problems.
+
+1109. full WCAG audit.
+
+1110. full keyboard/focus architecture redesign.
+
+1111. Capacitor native UI.
+
+1112. App Store localization.
+
+1113. new features.
+
+1114. new Reports.
+
+1115. new Export formats.
+
+1116. Grade changes.
+
+1117. Attendance changes.
+
+1118. Assessment changes.
+
+1119. Assignment changes.
+
+1120. cloud services.
+
+1121. external RTL library without proven need.
+
+
+================================================================
+DEPENDENCY POLICY
+================================================================
+
+1122. Expected runtime dependency delta:
+0.
+
+1123. Reuse existing UI/component/Tailwind capabilities.
+
+1124. Do not install an RTL library solely to flip CSS.
+
+1125. no unrelated upgrades.
+
+1126. no unnecessary lockfile churn.
+
+
+================================================================
+MIGRATION POLICY
+================================================================
+
+1127. Expected DB migration:
+0.
+
+1128. no locale/direction DB schema.
+
+1129. no content migration.
+
+1130. no empty migration.
+
+
+================================================================
+DOCUMENTATION
+================================================================
+
+Update living architecture/progress docs minimally with ACTUAL:
+
+1131. canonical direction mapping.
+
+1132. logical CSS strategy.
+
+1133. DirectionProvider / N/A.
+
+1134. sidebar behavior.
+
+1135. drawer behavior.
+
+1136. table behavior.
+
+1137. form direction.
+
+1138. calendar direction.
+
+1139. directional icon strategy.
+
+1140. non-directional icon strategy.
+
+1141. bidi isolation strategy.
+
+1142. mixed-content behavior.
+
+1143. animation strategy.
+
+1144. swipe decisions.
+
+1145. remaining physical-direction exceptions.
+
+1146. Prompt-4 handoff.
+
+Do NOT create a giant separate RTL report.
+
+
+================================================================
+GIT BOUNDARY
+================================================================
+
+1147. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1148. Preserve unrelated worktree changes.
+
+
+================================================================
+FAILURE POLICY
+================================================================
+
+Do NOT obtain green status by:
+
+1149. applying `transform: scaleX(-1)` to the whole app.
+
+1150. reversing all flex rows globally.
+
+1151. reversing all arrays in Arabic.
+
+1152. reversing table data order blindly.
+
+1153. reversing Assessment choices.
+
+1154. reversing Question indexes.
+
+1155. reversing numeric digits.
+
+1156. mirroring logos.
+
+1157. mirroring photos.
+
+1158. mirroring search/settings/calendar icons.
+
+1159. forcing all user content `dir=rtl`.
+
+1160. forcing all Arabic UI user input values RTL.
+
+1161. switching API values.
+
+1162. changing sort semantics.
+
+1163. changing previous/next underlying logic.
+
+1164. changing Calendar date semantics.
+
+1165. changing first day of week without source basis.
+
+1166. adding widespread `isArabic ?` branches.
+
+1167. duplicating CSS files for RTL.
+
+1168. using CSS visual order that breaks focus/DOM order.
+
+1169. changing auth/session state.
+
+1170. resetting active Assessment on locale switch.
+
+1171. clearing Report filters on locale switch.
+
+1172. clearing forms unnecessarily.
+
+1173. disabling tests.
+
+1174. adding cloud.
+
+1175. committing/pushing.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+ROOT DIRECTION
+[ ] html lang
+[ ] html dir
+[ ] body/root inherits
+[ ] no conflicting root dir
+[ ] en LTR
+[ ] ar RTL
+[ ] refresh
+[ ] runtime switch
+
+LOGICAL CSS
+[ ] margin start/end
+[ ] padding start/end
+[ ] border start/end
+[ ] inset start/end
+[ ] alignment
+[ ] no blind physical replacement
+[ ] intentional physical rules classified
+
+PORTALS
+[ ] dialogs
+[ ] sheets
+[ ] dropdowns
+[ ] popovers
+[ ] tooltips
+[ ] toasts
+[ ] date picker
+[ ] direction correct
+
+SIDEBAR
+[ ] correct side
+[ ] content offset
+[ ] collapse
+[ ] expand
+[ ] active indicator
+[ ] icon/label
+[ ] nested menus
+[ ] desktop
+[ ] mobile drawer
+
+TOPBAR
+[ ] menu
+[ ] breadcrumbs
+[ ] title
+[ ] actions
+[ ] account
+[ ] notifications
+[ ] search
+
+MOBILE NAV
+[ ] item order source-reviewed
+[ ] labels
+[ ] active state
+[ ] no direction bug
+
+DRAWERS
+[ ] start/end side
+[ ] animation
+[ ] close button
+[ ] focus trap
+[ ] scroll lock
+
+DIALOGS
+[ ] text
+[ ] title
+[ ] actions
+[ ] close
+[ ] footer order source-reviewed
+[ ] no double mirror
+
+DROPDOWNS
+[ ] alignment
+[ ] checkmarks
+[ ] submenu arrows
+[ ] shortcuts
+[ ] keyboard
+
+POPOVERS
+[ ] start/end alignment
+[ ] collision
+[ ] arrow / N/A
+
+TOOLTIPS
+[ ] direction
+[ ] positioning
+[ ] mixed text
+
+TOASTS
+[ ] position
+[ ] icon/text
+[ ] close
+[ ] stack
+
+BREADCRUMBS
+[ ] logical order
+[ ] dynamic names
+[ ] separators
+[ ] current page
+[ ] screen reader
+
+TABS
+[ ] order
+[ ] indicator
+[ ] horizontal scroll
+[ ] keyboard
+[ ] no double reverse
+
+PAGINATION
+[ ] Previous
+[ ] Next
+[ ] icons
+[ ] page numbers
+[ ] first/last
+[ ] ARIA
+[ ] underlying page semantics unchanged
+
+TABLES
+[ ] header alignment
+[ ] row reading
+[ ] actions
+[ ] selection
+[ ] sort icons
+[ ] sticky columns
+[ ] horizontal scroll
+[ ] numeric fields
+[ ] IDs/codes
+[ ] no data-array reversal
+
+FORMS
+[ ] labels
+[ ] helper
+[ ] errors
+[ ] required marker
+[ ] button groups
+[ ] inputs
+[ ] textareas
+[ ] select
+[ ] radio
+[ ] checkbox
+[ ] switch
+[ ] date
+[ ] time
+
+INPUT BIDI
+[ ] email LTR
+[ ] URL LTR
+[ ] UUID LTR
+[ ] course code LTR
+[ ] phone / N/A
+[ ] password
+[ ] free text auto/source strategy
+
+SELECT
+[ ] trigger
+[ ] chevron
+[ ] options
+[ ] checkmark
+[ ] portal
+[ ] canonical values unchanged
+
+CALENDAR
+[ ] Month
+[ ] Week
+[ ] Day
+[ ] previous
+[ ] next
+[ ] Today
+[ ] weekday order source-reviewed
+[ ] date semantics unchanged
+[ ] Gregorian policy unchanged
+[ ] first-day-of-week unchanged unless locale/source says
+
+TIMETABLE
+[ ] time axis
+[ ] day columns
+[ ] event blocks
+[ ] scroll
+[ ] times unchanged
+
+ATTENDANCE
+[ ] roster
+[ ] status controls
+[ ] percentages
+[ ] risk
+[ ] reports
+[ ] semantics unchanged
+
+ASSIGNMENTS
+[ ] list/cards
+[ ] due
+[ ] statuses
+[ ] attachments
+[ ] submission
+[ ] feedback
+[ ] semantic state unchanged
+
+ASSESSMENTS
+[ ] question
+[ ] choices
+[ ] Previous
+[ ] Next
+[ ] timer
+[ ] submit
+[ ] review
+[ ] answer mapping unchanged
+[ ] Attempt state unchanged
+[ ] locale switch mid-Attempt safe
+
+GRADEBOOK
+[ ] name column
+[ ] item columns
+[ ] numeric values
+[ ] sticky columns
+[ ] horizontal scroll
+[ ] actions
+[ ] Grade semantics unchanged
+
+REPORTS
+[ ] filters
+[ ] summary
+[ ] table
+[ ] pagination
+[ ] sort
+[ ] Export action
+[ ] values unchanged
+
+EXPORTS
+[ ] menu
+[ ] format
+[ ] status
+[ ] filename bidi
+[ ] Arabic file content / N/A
+[ ] security unchanged
+[ ] authorization unchanged
+
+NOTIFICATIONS
+[ ] list
+[ ] timestamp
+[ ] unread marker
+[ ] actions
+[ ] deep-link chevron
+[ ] mixed content
+
+SUPPORT
+[ ] case list
+[ ] conversation
+[ ] internal note
+[ ] attachments
+[ ] mixed messages
+[ ] sender alignment semantics not broken
+
+ADMIN
+[ ] members
+[ ] roles
+[ ] permissions
+[ ] settings
+[ ] tables
+[ ] audit
+[ ] reports
+
+PLATFORM ADMIN
+[ ] operational UI
+[ ] tenant list
+[ ] no academic access change
+
+PROFILE / SETTINGS
+[ ] forms
+[ ] language selector
+[ ] notifications
+[ ] save
+[ ] sign out
+
+DIRECTIONAL ICONS
+[ ] back
+[ ] forward
+[ ] previous
+[ ] next
+[ ] breadcrumb
+[ ] collapse
+[ ] expand
+[ ] stepper
+[ ] drawer
+
+NON-DIRECTIONAL ICONS
+[ ] search
+[ ] settings
+[ ] calendar
+[ ] bell
+[ ] plus
+[ ] edit
+[ ] delete
+[ ] upload
+[ ] download
+[ ] logo
+[ ] avatars
+[ ] no accidental mirror
+
+BIDI
+[ ] email
+[ ] URL
+[ ] UUID
+[ ] course code
+[ ] filename
+[ ] percentages
+[ ] timestamps
+[ ] technical IDs
+[ ] copy exact values
+[ ] mixed user names
+
+ANIMATIONS
+[ ] sheet/drawer
+[ ] sidebar
+[ ] popovers
+[ ] route transition / N/A
+[ ] no global transform mirror
+
+SWIPE
+[ ] actual swipe surfaces inventoried
+[ ] semantic vs physical behavior determined
+[ ] Arabic behavior correct
+[ ] English behavior unchanged
+[ ] no arbitrary gesture reversal
+
+DOM / ACCESSIBILITY
+[ ] DOM order logical
+[ ] focus order
+[ ] screen-reader order
+[ ] labels
+[ ] table headers
+[ ] dialog focus trap
+[ ] tab order
+[ ] no CSS order accessibility regression
+
+RESPONSIVE
+[ ] mobile LTR
+[ ] mobile RTL
+[ ] tablet LTR
+[ ] tablet RTL
+[ ] desktop LTR
+[ ] desktop RTL
+[ ] no direction-induced horizontal page overflow
+
+OVERLAYS
+[ ] open during locale switch safe
+[ ] direction correct
+[ ] no crash
+
+STATE PRESERVATION
+[ ] route
+[ ] form values
+[ ] selected tab
+[ ] report filters
+[ ] table page
+[ ] Assessment state
+[ ] upload state where practical
+[ ] auth state
+
+CACHE
+[ ] no unnecessary refetch
+[ ] no tenant leak
+[ ] no persona leak
+[ ] locale switch privacy-safe
+
+SECURITY
+[ ] no user-controlled direction injection
+[ ] no user-controlled CSS classes
+[ ] identifiers copied exactly
+[ ] Export security unchanged
+[ ] Report auth unchanged
+[ ] Assessment answers unchanged
+
+PHASE-9 REGRESSION
+[ ] Reports
+[ ] Exports
+[ ] Student privacy
+[ ] Teacher scope
+[ ] Admin
+[ ] Platform Admin
+[ ] Grade precision
+[ ] Attendance precision
+[ ] CSV injection / N/A
+[ ] XLSX injection / N/A
+[ ] PDF security / N/A
+
+DOMAIN REGRESSION
+[ ] Auth
+[ ] Tenant
+[ ] Academic Structure
+[ ] Calendar
+[ ] Attendance
+[ ] Assignments
+[ ] Assessments
+[ ] Question Bank
+[ ] Grades
+[ ] Notifications
+[ ] Support
+[ ] Storage
+[ ] Audit
+
+DIRECTION SCAN
+[ ] left/right audit rerun
+[ ] direction-sensitive unreviewed candidates 0
+[ ] intentional physical candidates documented
+[ ] redundant RTL hacks removed
+[ ] no giant duplicated RTL stylesheet
+
+MIGRATION
+[ ] expected 0
+[ ] no RTL table
+[ ] no data migration
+[ ] no empty migration
+[ ] db:check
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] expected 0
+[ ] no RTL package unless proven required
+[ ] no unrelated upgrade
+
+FRESH INSTALL
+[ ] clean DB
+[ ] English/LTR
+[ ] Arabic/RTL
+[ ] switch
+[ ] sidebar
+[ ] form
+[ ] table
+[ ] calendar
+[ ] assessment
+[ ] gradebook
+[ ] reports
+[ ] admin
+[ ] no domain mutation
+[ ] no cloud
+[ ] PASS
+
+UPGRADE
+[ ] existing locale
+[ ] direction resolves
+[ ] no data drift
+[ ] no auth drift
+[ ] no route drift
+[ ] PASS
+
+QUALITY
+[ ] root direction green
+[ ] logical CSS green
+[ ] sidebar green
+[ ] overlays green
+[ ] tables green
+[ ] forms green
+[ ] calendar green
+[ ] directional icons green
+[ ] bidi green
+[ ] animations green
+[ ] swipe green / N/A
+[ ] state preservation green
+[ ] responsive directional behavior green
+[ ] Phase-9 regression green
+[ ] domain regression green
+[ ] fresh install green
+[ ] upgrade green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] db:check green
+[ ] db:generate CLEAN
+
+REPEATABILITY
+[ ] English LTR Initialization PASS x2
+[ ] Arabic RTL Initialization PASS x2
+[ ] en→ar PASS x2
+[ ] ar→en PASS x2
+[ ] Sidebar PASS x2
+[ ] Drawer PASS x2
+[ ] Breadcrumb PASS x2
+[ ] Pagination PASS x2
+[ ] Table PASS x2
+[ ] Form PASS x2
+[ ] Calendar Prev/Next PASS x2
+[ ] Assessment Prev/Next PASS x2
+[ ] Bidi Identifiers PASS x2
+[ ] State Preservation PASS x2
+[ ] Auth Preservation PASS x2
+[ ] Report Semantics PASS x2
+[ ] Export PASS x2 / N/A
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+EXTERNAL
+[ ] cloud NONE
+[ ] external RTL service NONE
+[ ] manual provider setup NONE
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+DIRECTION SOURCE:
+
+
+LOCALE
+  │
+  ├── en → LTR
+  └── ar → RTL
+         │
+         ▼
+  DOCUMENT DIRECTION
+         │
+         ▼
+  COMPONENT LIBRARY DIRECTION
+         │
+         ▼
+   LOGICAL CSS LAYOUT
+
+
+No second direction state.
+
+
+================================================================
+LOGICAL LAYOUT
+================================================================
+
+Instead of:
+
+margin-left
+padding-right
+left: 0
+
+
+Use where semantic:
+
+inline-start
+inline-end
+
+
+So the same component naturally becomes:
+
+
+LTR:
+
+START → content → END
+
+
+RTL:
+
+END ← content ← START
+
+
+without duplicating the component.
+
+
+================================================================
+DIRECTIONAL ICONS
+================================================================
+
+SEMANTIC BACK:
+
+LTR:
+←
+
+RTL:
+→
+
+
+SEMANTIC NEXT:
+
+LTR:
+→
+
+RTL:
+←
+
+
+But:
+
+Search icon
+Calendar icon
+Settings icon
+
+remain unchanged.
+
+
+================================================================
+DATA DIRECTION
+================================================================
+
+ARABIC UI:
+
+البريد الإلكتروني: mustafa@example.com
+
+UI:
+RTL
+
+Email value:
+LTR / isolated
+
+
+ARABIC UI:
+
+رمز المقرر: BIO101
+
+BIO101:
+LTR / isolated
+
+
+ARABIC UI:
+
+الملف: lecture-1.pdf
+
+filename:
+bidi-safe
+
+
+================================================================
+ASSESSMENT TARGET
+================================================================
+
+Visual:
+
+Arabic layout may mirror navigation controls.
+
+But:
+
+NEXT
+=
+Question index +1
+
+
+PREVIOUS
+=
+Question index -1
+
+
+Never reverse the underlying Question sequence merely because RTL.
+
+
+================================================================
+CALENDAR TARGET
+================================================================
+
+Arabic:
+
+previous-month icon visually points appropriately.
+
+next-month icon visually points appropriately.
+
+But:
+
+Previous month remains previous chronological month.
+
+Next month remains next chronological month.
+
+
+================================================================
+TABLE TARGET
+================================================================
+
+DOCUMENT:
+RTL
+
+TABLE:
+RTL-aware structure
+
+TECHNICAL CELLS:
+LTR/isolate as needed
+
+DATA ORDER:
+canonical
+
+SORT:
+canonical
+
+
+================================================================
+SIDEBAR TARGET
+================================================================
+
+If actual design uses logical sidebar side:
+
+LTR:
+SIDEBAR | MAIN CONTENT
+
+RTL:
+MAIN CONTENT | SIDEBAR
+
+
+with:
+
+correct offsets
+correct drawer
+correct collapse icon
+correct active indicator
+
+
+================================================================
+STATE PRESERVATION
+================================================================
+
+USER IS ON:
+
+Assessment Question 7
+selected answer B
+timer running
+
+
+SWITCH:
+English → Arabic
+
+
+RESULT:
+
+same Attempt
+same Question 7
+same answer
+same timer
+new language
+new direction
+
+
+Never remount/reset domain state.
+
+
+================================================================
+RESPONSIVE DIRECTION TARGET
+================================================================
+
+MOBILE + TABLET + DESKTOP
+
+all use the same canonical:
+
+locale
+→ direction
+→ logical layout
+
+
+No separate "Arabic mobile app" implementation.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone RTL implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- component names
+- exact files
+- class counts
+- test counts
+- PASS results
+- supported swipe surfaces
+- library RTL behavior
+
+If required structural RTL/LTR areas remain broken:
+return NOT COMPLETE with exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 10 — PROMPT 3: COMPLETE
+or
+PHASE 10 — PROMPT 3: NOT COMPLETE
+
+
+RTL / LTR Structural UX Hardening:
+<PASS / NOT COMPLETE>
+
+
+Direction Source:
+PASS
+
+Locale → Direction:
+<actual>
+
+Direction Provider:
+<actual / N/A>
+
+HTML dir:
+PASS
+
+App Root:
+PASS
+
+Independent RTL state:
+NONE
+
+
+Logical CSS Migration:
+<PASS / FAIL>
+
+Direction-sensitive physical candidates before:
+<actual>
+
+Migrated:
+<actual>
+
+Remaining:
+<actual>
+
+Remaining intentional physical rules:
+<actual>
+
+Unreviewed directional rules:
+<actual>
+
+
+Sidebar:
+<PASS / FAIL>
+
+English side:
+<actual>
+
+Arabic side:
+<actual>
+
+Collapse:
+<PASS / FAIL>
+
+Active indicator:
+<PASS / FAIL>
+
+Mobile drawer:
+<PASS / FAIL>
+
+Main content offset:
+<PASS / FAIL>
+
+
+Topbar:
+<PASS / FAIL>
+
+Mobile Navigation:
+<PASS / FAIL>
+
+Drawers / Sheets:
+<PASS / FAIL>
+
+Dialogs:
+<PASS / FAIL>
+
+Dropdowns:
+<PASS / FAIL>
+
+Popovers:
+<PASS / FAIL>
+
+Tooltips:
+<PASS / FAIL>
+
+Toasts:
+<PASS / FAIL>
+
+
+Breadcrumbs:
+<PASS / FAIL>
+
+Separator mirroring:
+<actual>
+
+Dynamic resource names:
+PRESERVED
+
+
+Tabs:
+<PASS / FAIL>
+
+Pagination:
+<PASS / FAIL>
+
+Previous:
+<actual>
+
+Next:
+<actual>
+
+Underlying page semantics:
+UNCHANGED
+
+
+Tables:
+<PASS / FAIL>
+
+Header Direction:
+<actual>
+
+Numeric Cells:
+<actual>
+
+Sticky Columns:
+<actual / N/A>
+
+Horizontal Scroll:
+<PASS / actual>
+
+Sort Semantics:
+UNCHANGED
+
+
+Forms:
+<PASS / FAIL>
+
+Inputs:
+<PASS / FAIL>
+
+Textareas:
+<PASS / FAIL>
+
+Selects:
+<PASS / FAIL>
+
+Comboboxes:
+<PASS / N/A>
+
+Checkbox/Radio:
+<PASS / FAIL>
+
+Switches:
+<PASS / N/A>
+
+Date Picker:
+<PASS / N/A>
+
+Time Picker:
+<PASS / N/A>
+
+
+Bidi Isolation:
+<PASS / FAIL>
+
+Email:
+<actual>
+
+URL:
+<actual>
+
+UUID:
+<actual>
+
+Course Code:
+<actual>
+
+Filename:
+<actual>
+
+Percentages:
+<actual>
+
+Technical IDs:
+<actual>
+
+Free User Text:
+<actual>
+
+
+Directional Icons:
+<PASS / FAIL>
+
+Back:
+<actual>
+
+Forward:
+<actual>
+
+Previous:
+<actual>
+
+Next:
+<actual>
+
+Breadcrumb:
+<actual>
+
+Sidebar Collapse:
+<actual>
+
+Drawer:
+<actual>
+
+Double-Mirroring Defects:
+<actual>
+
+
+Non-Directional Icons:
+<PASS / FAIL>
+
+Search mirrored:
+NO
+
+Settings mirrored:
+NO
+
+Calendar mirrored:
+NO
+
+Download mirrored:
+NO
+
+Logos mirrored:
+NO
+
+User photos mirrored:
+NO
+
+
+Calendar:
+<PASS / FAIL>
+
+Month:
+<PASS / FAIL>
+
+Week:
+<PASS / FAIL>
+
+Day:
+<PASS / FAIL>
+
+Previous Month:
+<PASS / FAIL>
+
+Next Month:
+<PASS / FAIL>
+
+Date Semantics Changed:
+NO
+
+Calendar System Changed:
+NO
+
+First-Day-of-Week Drift:
+<0 / actual>
+
+
+Timetable:
+<PASS / FAIL>
+
+Time Semantics Changed:
+NO
+
+
+Attendance UI:
+<PASS / FAIL>
+
+Attendance Semantics Changed:
+NO
+
+
+Assignments UI:
+<PASS / FAIL>
+
+Assignment Lifecycle Changed:
+NO
+
+
+Assessments UI:
+<PASS / FAIL>
+
+Previous/Next:
+<PASS / FAIL>
+
+Question Index Semantics:
+UNCHANGED
+
+Answer Option Mapping:
+UNCHANGED
+
+Locale Switch Mid-Attempt:
+<PASS / actual>
+
+Attempt Reset:
+NO
+
+
+Gradebook:
+<PASS / FAIL>
+
+Grade Values Changed:
+NO
+
+Grade State Changed:
+NO
+
+Horizontal Scroll:
+<PASS / actual>
+
+
+Reports:
+<PASS / FAIL>
+
+Filters:
+<PASS / FAIL>
+
+Table:
+<PASS / FAIL>
+
+Pagination:
+<PASS / FAIL>
+
+Report Values Changed:
+NO
+
+
+Exports:
+<PASS / N/A / FAIL>
+
+Export Authorization Changed:
+NO
+
+Export Data Changed:
+NO
+
+Arabic File Direction:
+<actual / N/A>
+
+Phase-9 Security Regression:
+0
+
+
+Notifications:
+<PASS / FAIL>
+
+Support:
+<PASS / FAIL>
+
+Tenant Admin:
+<PASS / FAIL>
+
+Platform Admin:
+<PASS / FAIL>
+
+Profile / Settings:
+<PASS / FAIL>
+
+
+Directional Animations:
+<PASS / FAIL>
+
+Sidebar:
+<actual>
+
+Drawers:
+<actual>
+
+Route Transitions:
+<actual / N/A>
+
+Popovers:
+<actual>
+
+
+Swipe:
+<PASS / N/A / FAIL>
+
+Actual swipe surfaces:
+<actual>
+
+Semantic direction decisions:
+<actual>
+
+Arbitrary locale reversal:
+NO
+
+
+State Preservation:
+PASS
+
+Route:
+PRESERVED
+
+Auth:
+PRESERVED
+
+Tenant:
+PRESERVED
+
+Form State:
+<actual>
+
+Selected Tabs:
+<actual>
+
+Report Filters:
+<actual>
+
+Table Page:
+<actual>
+
+Assessment Attempt:
+PRESERVED
+
+Upload State:
+<actual>
+
+
+DOM / Accessibility:
+<PASS / FAIL>
+
+DOM order:
+<actual>
+
+Tab order:
+<PASS / FAIL>
+
+Screen-reader order:
+<PASS / FAIL>
+
+Dialog focus trap:
+<PASS / FAIL>
+
+CSS order accessibility regressions:
+<actual>
+
+
+Responsive:
+<PASS / FAIL>
+
+Mobile LTR:
+<PASS / FAIL>
+
+Mobile RTL:
+<PASS / FAIL>
+
+Tablet LTR:
+<PASS / FAIL>
+
+Tablet RTL:
+<PASS / FAIL>
+
+Desktop LTR:
+<PASS / FAIL>
+
+Desktop RTL:
+<PASS / FAIL>
+
+Direction-induced page overflow:
+<actual>
+
+
+Portals:
+<PASS / FAIL>
+
+Dialog:
+<actual>
+
+Dropdown:
+<actual>
+
+Popover:
+<actual>
+
+Tooltip:
+<actual>
+
+Toast:
+<actual>
+
+Date Picker:
+<actual / N/A>
+
+
+Mixed Content:
+<PASS / FAIL>
+
+Arabic UI + English Data:
+<PASS / FAIL>
+
+English UI + Arabic Data:
+<PASS / FAIL>
+
+Copied Technical Values:
+EXACT
+
+
+Security:
+PASS
+
+User-Controlled Direction Injection:
+BLOCKED
+
+User-Controlled CSS Direction:
+BLOCKED
+
+Report Authorization Drift:
+0
+
+Export Authorization Drift:
+0
+
+Assessment Option Mapping Drift:
+0
+
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / FAIL>
+
+Student Privacy:
+<PASS / FAIL>
+
+Teacher Scope:
+<PASS / FAIL>
+
+Admin Scope:
+<PASS / FAIL>
+
+Platform Admin:
+<PASS / FAIL>
+
+Grade Precision:
+<PASS / FAIL>
+
+Attendance Precision:
+<PASS / FAIL>
+
+
+Domain Regression:
+<PASS / FAIL>
+
+Auth:
+<PASS / FAIL>
+
+Academic Structure:
+<PASS / FAIL>
+
+Calendar:
+<PASS / FAIL>
+
+Attendance:
+<PASS / FAIL>
+
+Assignments:
+<PASS / FAIL>
+
+Assessments:
+<PASS / FAIL>
+
+Grades:
+<PASS / FAIL>
+
+Notifications:
+<PASS / FAIL>
+
+Support:
+<PASS / FAIL>
+
+Storage:
+<PASS / FAIL>
+
+Audit:
+<PASS / FAIL>
+
+
+Hardcoded Direction Audit:
+PASS
+
+Initial candidates:
+<actual>
+
+Resolved:
+<actual>
+
+Intentional physical:
+<actual>
+
+Third-party/unavoidable:
+<actual>
+
+Unreviewed direction-sensitive:
+<0 / exact>
+
+
+Migration Required:
+<YES / NO>
+
+New Migration:
+<actual / NONE>
+
+Direction Tables:
+NONE
+
+Data Mutation:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New RTL Dependency:
+<NONE / actual>
+
+Unrelated Upgrades:
+NONE
+
+
+Fresh Install:
+<PASS / FAIL>
+
+English LTR:
+<PASS / FAIL>
+
+Arabic RTL:
+<PASS / FAIL>
+
+Sidebar:
+<PASS / FAIL>
+
+Forms:
+<PASS / FAIL>
+
+Tables:
+<PASS / FAIL>
+
+Calendar:
+<PASS / FAIL>
+
+Assessment:
+<PASS / FAIL>
+
+Gradebook:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Admin:
+<PASS / FAIL>
+
+Locale Switch:
+<PASS / FAIL>
+
+Domain Mutations:
+0
+
+Cloud:
+NONE
+
+
+Legacy Upgrade:
+<PASS / FAIL>
+
+Existing Locale:
+<actual>
+
+Correct Direction:
+<PASS / FAIL>
+
+Auth Drift:
+0
+
+Route Drift:
+0
+
+Academic Data Drift:
+0
+
+
+Focused RTL/LTR Tests:
+<actual>
+
+Direction:
+<actual>
+
+Sidebar:
+<actual>
+
+Overlays:
+<actual>
+
+Tables:
+<actual>
+
+Forms:
+<actual>
+
+Calendar:
+<actual>
+
+Assessment:
+<actual>
+
+Bidi:
+<actual>
+
+Animations:
+<actual>
+
+Responsive:
+<actual>
+
+State Preservation:
+<actual>
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+OpenAPI:
+<NOT AFFECTED / PASS / FAIL>
+
+RLS:
+<NOT AFFECTED / PASS / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / FAIL>
+
+
+Repeatability:
+PASS
+
+English LTR Initialization:
+<PASS x2 / FAIL>
+
+Arabic RTL Initialization:
+<PASS x2 / FAIL>
+
+en→ar:
+<PASS x2 / FAIL>
+
+ar→en:
+<PASS x2 / FAIL>
+
+Sidebar:
+<PASS x2 / FAIL>
+
+Drawer:
+<PASS x2 / FAIL>
+
+Breadcrumb:
+<PASS x2 / FAIL>
+
+Pagination:
+<PASS x2 / FAIL>
+
+Table:
+<PASS x2 / FAIL>
+
+Form:
+<PASS x2 / FAIL>
+
+Calendar Prev/Next:
+<PASS x2 / FAIL>
+
+Assessment Prev/Next:
+<PASS x2 / FAIL>
+
+Bidi Identifiers:
+<PASS x2 / FAIL>
+
+State Preservation:
+<PASS x2 / FAIL>
+
+Auth Preservation:
+<PASS x2 / FAIL>
+
+Report Semantics:
+<PASS x2 / FAIL>
+
+Export:
+<PASS x2 / N/A / FAIL>
+
+Local Verify:
+<PASS x2 / FAIL>
+
+Bootstrap:
+<PASS x2 / FAIL>
+
+Fresh Install:
+<PASS / FAIL>
+
+Upgrade:
+<PASS / FAIL>
+
+Flaky Tests:
+<actual>
+
+
+Known unresolved directional UI defects:
+<0 OR exact>
+
+Known RTL layout blockers:
+<0 OR exact>
+
+Known LTR regressions:
+<0 OR exact>
+
+Known bidi defects:
+<0 OR exact>
+
+Known state-preservation defects:
+<0 OR exact>
+
+Known Phase-9 regressions:
+<0 OR exact>
+
+
+Cloud:
+NONE
+
+Manual Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-10 Prompt-3 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-3 gates pass:
+
+READY FOR PHASE 10 PROMPT 4
+
+Otherwise:
+
+NOT READY FOR PHASE 10 PROMPT 4
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 10 — PROMPT 4/~8
+
+ROLE-AWARE INFORMATION ARCHITECTURE
++
+APPLICATION NAVIGATION UX
++
+SIDEBAR STRUCTURE
++
+TOP-LEVEL DESTINATIONS
++
+STUDENT INFORMATION ARCHITECTURE
++
+TEACHER INFORMATION ARCHITECTURE
++
+TENANT ADMIN INFORMATION ARCHITECTURE
++
+PLATFORM ADMIN OPERATIONAL IA
++
+ROUTE GROUPING
++
+NAVIGATION PRIORITY
++
+BREADCRUMB ARCHITECTURE
++
+PAGE TITLES
++
+CONTEXTUAL ACTIONS
++
+ACTIVE STATES
++
+ACADEMIC CONTEXT
++
+TENANT CONTEXT
++
+PERSONA CONTEXT
++
+MOBILE NAVIGATION
++
+TABLET NAVIGATION
++
+DESKTOP NAVIGATION
++
+DISCOVERABILITY
++
+DEEP LINKS
++
+BACK NAVIGATION
++
+NO AUTHORIZATION BY NAVIGATION
++
+NO HIDDEN-DATA PREFETCH
++
+NO DUPLICATE DESTINATIONS
++
+NO ROLE-CONFUSION
++
+RTL/LTR REUSE
++
+LOCALIZATION REUSE
++
+NO NEW PRODUCT FEATURES
++
+LOCAL-FIRST
+
+
+Prompt 4 will focus on the organization and discoverability of the application for each role, not on domain/business-logic changes.
+
+Do not begin Phase 10 Prompt 4 automatically.

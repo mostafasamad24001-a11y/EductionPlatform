@@ -1,0 +1,1586 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM — MASTER PLAN V1
+
+# STAGE 01/10 — DATABASE FOUNDATION & BASELINE
+# PROMPT 02/40 — ISOLATED DATABASE ENVIRONMENT
+
+**Target cumulative progress after successful completion: 5%.**
+
+---
+
+## 1. ENTRY REQUIREMENT
+
+Before beginning, read the actual persistent Prompt 01 completion report:
+
+`docs/database-completion/stage-01/prompt-01-report.md`
+
+Verify that it ended with:
+
+`PROMPT 01/40 — COMPLETE`
+
+`READY FOR PROMPT 02/40 — ISOLATED DATABASE ENVIRONMENT`
+
+If the canonical documentation structure differs, locate the equivalent actual report.
+
+Do not treat implementation instructions as completion evidence.
+
+If mandatory Prompt 01 requirements remain unresolved, STOP and report the exact blockers.
+
+Do not fabricate missing completion evidence.
+
+---
+
+## 2. AUTHORIZATION
+
+You are now authorized to prepare and verify the isolated LOCAL PostgreSQL environment required for the Database Completion Program.
+
+This prompt authorizes:
+
+- local environment inspection;
+- local PostgreSQL availability verification;
+- safe disposable database creation;
+- isolated database environment configuration;
+- test-environment safety verification;
+- existing migration execution on explicitly authorized disposable databases where necessary for environment smoke verification;
+- narrowly necessary local test-environment tooling and safety improvements;
+- documentation of the environment;
+- persistent completion reporting.
+
+This prompt does NOT authorize database schema hardening, migration repair, production role changes, RLS implementation, or full database integration testing.
+
+Those activities belong to later prompts.
+
+---
+
+## 3. PRIMARY OBJECTIVE
+
+Establish a reproducible, isolated, safe PostgreSQL environment capable of supporting all subsequent database implementation and verification stages.
+
+The environment must support:
+
+1. Standard database integration testing.
+2. Fresh database migration verification.
+3. Existing database upgrade testing.
+4. Restricted-role security testing.
+5. RLS and tenant-isolation verification.
+6. Transaction and concurrency testing.
+7. Performance and query-plan testing.
+8. Backup and restore rehearsal.
+9. Synthetic data testing.
+10. Final database audit verification.
+
+The environment must never require access to production databases or actual production user data.
+
+---
+
+# SECTION A — CURRENT ENVIRONMENT INSPECTION
+
+## 4. CAPTURE STARTING STATE
+
+Before making changes, inspect:
+
+- current branch;
+- current HEAD;
+- working-tree status;
+- staged changes;
+- unstaged changes;
+- relevant untracked files;
+- Prompt 01 documentation;
+- current database package structure;
+- current test infrastructure.
+
+Preserve all previous work.
+
+Do not revert or overwrite existing changes.
+
+---
+
+## 5. HISTORICAL LOCAL ENVIRONMENT
+
+Previous verified observations included:
+
+- PostgreSQL version: 16.9.
+- Host: `127.0.0.1`.
+- Port: `55432`.
+- Development database: `education_platform_dev`.
+- Historical isolated test database: `campus_phase05_test_20261123`.
+- Local elevated database role: `runner`.
+
+These are historical observations only.
+
+Verify actual current availability.
+
+Do not assume:
+
+- the PostgreSQL process is still running;
+- the historical port remains correct;
+- the previous test database still exists;
+- previous credentials remain valid;
+- the previous isolated database remains safe to reuse.
+
+---
+
+## 6. POSTGRESQL AVAILABILITY
+
+Determine whether a usable local PostgreSQL server is already available.
+
+Inspect:
+
+- PostgreSQL client availability;
+- PostgreSQL server availability;
+- actual server version;
+- local listening address;
+- actual listening port;
+- local connection capability;
+- existing local service or process configuration;
+- relevant operating environment restrictions.
+
+Prefer reusing the existing verified local PostgreSQL installation.
+
+Do not reinstall PostgreSQL unnecessarily.
+
+Do not upgrade PostgreSQL merely because a newer version exists.
+
+Do not provision an external database service.
+
+---
+
+## 7. LOCAL NETWORK BOUNDARY
+
+The database environment must remain explicitly local.
+
+Use a verified local connection such as:
+
+- `127.0.0.1`;
+- `localhost` resolving only to an authorized local endpoint;
+- an explicitly verified local Unix-domain socket where supported.
+
+Do not trust database names alone as proof of isolation.
+
+Confirm the actual server identity and target before executing database-creating, database-mutating, migration, seed, or test operations.
+
+Do not expose PostgreSQL publicly.
+
+---
+
+## 8. TOOLCHAIN INVENTORY
+
+Inspect actual installed and declared versions of:
+
+- Node.js;
+- pnpm;
+- Corepack where available;
+- PostgreSQL client;
+- PostgreSQL server;
+- Drizzle ORM;
+- Drizzle Kit;
+- PostgreSQL driver;
+- test framework.
+
+Record mismatches.
+
+Do not automatically update dependencies or system software.
+
+Only report whether the existing toolchain can support the required local environment.
+
+---
+
+# SECTION B — CONFIGURATION SAFETY
+
+## 9. DEFAULT ENVIRONMENT RISK
+
+Earlier audits established that the default `.env` contained a remote database target.
+
+Therefore:
+
+NEVER execute database-mutating commands using unverified default environment configuration.
+
+Inspect configuration behavior without exposing credentials.
+
+Determine the actual precedence of:
+
+- process-level environment variables;
+- `.env` files;
+- test-specific environment files;
+- database package configuration;
+- migration configuration;
+- test preparation scripts.
+
+Do not assume an override is effective without verifying it.
+
+---
+
+## 10. DATABASE CONNECTION VARIABLES
+
+Inspect actual source-backed environment variables.
+
+Potential variables include:
+
+- `DATABASE_URL`;
+- `TEST_DATABASE_URL`;
+- `DATABASE_MIGRATION_URL`;
+- `DB_TEST_CONFIRMATION`;
+- database SSL configuration;
+- database pool configuration.
+
+Use the repository's actual configuration contract.
+
+Do not invent replacement variable names unnecessarily.
+
+For each relevant variable document:
+
+- purpose;
+- environment;
+- precedence;
+- whether it is required;
+- whether it points to an isolated database;
+- existing safety guards.
+
+Never print complete connection strings.
+
+---
+
+## 11. PROCESS-LEVEL OVERRIDES
+
+Prefer explicit process-level local environment overrides for verification commands.
+
+Ensure that all relevant application, test, migration, and seed processes receive the intended isolated database configuration.
+
+Do not rely on an override of `TEST_DATABASE_URL` alone if another script independently uses `DATABASE_URL` or `DATABASE_MIGRATION_URL`.
+
+Inspect the entire command chain before execution.
+
+Do not modify the existing live `.env`.
+
+---
+
+## 12. TEST CONFIRMATION GUARDS
+
+Inspect the existing test database safety guards.
+
+Previous verification required:
+
+`DB_TEST_CONFIRMATION=development`
+
+and a distinct local `TEST_DATABASE_URL`.
+
+Verify the actual current implementation.
+
+Do not:
+
+- disable confirmation guards;
+- bypass host validation;
+- weaken database-name validation;
+- remove development/production separation checks;
+- modify a safety guard merely to allow an otherwise unsafe command.
+
+If existing guards are incomplete, add only narrowly necessary test-environment protections where justified.
+
+Do not alter normal production authentication or database behavior.
+
+---
+
+## 13. SECRET HANDLING
+
+Never expose:
+
+- database passwords;
+- full database URLs;
+- Supabase project secrets;
+- service-role keys;
+- JWT secrets;
+- provider credentials;
+- private environment values.
+
+Use sanitized output containing only necessary non-secret information, such as:
+
+- connection category;
+- local host;
+- port;
+- disposable database name;
+- role name;
+- SSL mode;
+- validation result.
+
+Do not copy live credentials into repository documentation.
+
+---
+
+# SECTION C — ISOLATED DATABASE ARCHITECTURE
+
+## 14. DATABASE ENVIRONMENT CLASSIFICATION
+
+Establish a clear distinction between:
+
+### Development database
+
+The existing database used for ordinary local development.
+
+### Integration test database
+
+A disposable database used by the canonical automated test workflow.
+
+### Fresh migration database
+
+An initially empty disposable database for complete migration-chain verification.
+
+### Upgrade rehearsal database
+
+A disposable database representing an earlier migration state.
+
+### Restricted security database
+
+A disposable environment for database-role and RLS verification.
+
+### Concurrency and performance database
+
+An isolated environment for synthetic workloads and concurrent operations.
+
+### Restore rehearsal database
+
+A disposable restore target.
+
+### Production database
+
+Any hosted or real-user database outside the authorized local environment.
+
+Production must not be contacted.
+
+---
+
+## 15. DATABASE ALLOCATION STRATEGY
+
+Do not create every possible database unnecessarily.
+
+Determine the smallest reliable isolation strategy that supports all planned verification purposes.
+
+You may use:
+
+- distinct permanent local test-purpose databases;
+- disposable databases created on demand;
+- uniquely named databases for individual verification runs;
+- a combination of these approaches.
+
+Different purposes may reuse an isolated database only when:
+
+- reset behavior is explicitly safe;
+- fixtures cannot contaminate another verification;
+- migration history remains appropriate;
+- the database contains no real user data;
+- the intended security evidence remains valid.
+
+Document the allocation and lifecycle strategy.
+
+---
+
+## 16. DATABASE NAMING CONVENTION
+
+Use an explicit naming convention for newly created disposable resources.
+
+Possible examples:
+
+- `campus_db_test_<identifier>`;
+- `campus_db_fresh_<identifier>`;
+- `campus_db_upgrade_<identifier>`;
+- `campus_db_security_<identifier>`;
+- `campus_db_perf_<identifier>`;
+- `campus_db_restore_<identifier>`.
+
+These are proposed examples, not mandatory literal names.
+
+Adapt to existing repository conventions.
+
+Ensure new disposable databases cannot be confused with the existing development database.
+
+Never reuse a database solely because its name contains the word `test`.
+
+---
+
+## 17. DEVELOPMENT DATABASE PROTECTION
+
+Protect the existing development database.
+
+Historically:
+
+`education_platform_dev`
+
+must be treated as an existing non-disposable database unless explicitly proven otherwise and separately authorized.
+
+Do not:
+
+- drop it;
+- truncate its tables;
+- reset it;
+- apply new migrations to it;
+- seed it;
+- replace its role configuration;
+- repair its migration ledger;
+- overwrite its data;
+- restore another database over it.
+
+The unknown migration fingerprint identified during discovery must remain untouched.
+
+Its investigation belongs to Prompt 06.
+
+---
+
+## 18. PRODUCTION DATABASE PROTECTION
+
+Do not access, modify, or test against:
+
+- hosted Supabase databases;
+- production PostgreSQL;
+- remote development databases;
+- remote staging databases;
+- any database whose ownership or purpose cannot be verified.
+
+Do not attempt connection merely to determine whether a previously configured remote URL is active.
+
+Live Supabase access is not required.
+
+---
+
+# SECTION D — LOCAL DATABASE PREPARATION
+
+## 19. REUSE EXISTING LOCAL INFRASTRUCTURE
+
+If the existing PostgreSQL service is healthy and suitable:
+
+reuse it.
+
+Do not create a redundant PostgreSQL server merely because the Database Completion Program has begun.
+
+If the service is stopped, start the existing authorized local service where the environment permits.
+
+If it is unavailable, investigate the actual cause.
+
+Do not silently substitute a remote database.
+
+---
+
+## 20. ADMINISTRATIVE PREPARATION ROLE
+
+Determine which local role is authorized to create disposable test databases.
+
+The historical `runner` role possessed elevated privileges.
+
+An elevated local role may be used for necessary isolated environment preparation.
+
+However:
+
+- it must not be treated as the target application runtime role;
+- it must not be treated as proof of RLS enforcement;
+- it must not be used to claim least-privilege verification;
+- it must not be configured as the future production runtime role.
+
+Role hardening belongs to Stage 03.
+
+---
+
+## 21. CLUSTER-WIDE ROLE SAFETY
+
+PostgreSQL roles are cluster-wide.
+
+Inspect existing preparation scripts before executing them.
+
+If a script creates or modifies roles, grants, or role memberships, determine whether those changes could affect the existing development database or other databases on the same PostgreSQL instance.
+
+Do not modify existing shared role definitions during Prompt 02.
+
+If an isolated verification requires cluster-level security changes, defer them to the appropriate future prompt or use a genuinely separate disposable PostgreSQL cluster where authorized.
+
+Do not assume that database-name isolation also isolates PostgreSQL roles.
+
+---
+
+## 22. DISPOSABLE INTEGRATION DATABASE
+
+Establish a verified integration test database suitable for Prompt 03.
+
+Prefer the existing test infrastructure where safe.
+
+If the historical isolated database cannot be safely reused, create a new disposable local database.
+
+Before reuse, establish:
+
+- database provenance;
+- authorized purpose;
+- absence of real user data;
+- separation from development;
+- isolation from production;
+- migration-state suitability.
+
+When provenance cannot be established, do not inspect private business records to determine suitability.
+
+Create a new disposable database instead.
+
+---
+
+## 23. FRESH INSTALLATION TARGET
+
+Prepare a safe method for obtaining an empty migration target.
+
+Do not execute the full fresh-installation verification planned for Prompt 07.
+
+The requirement for Prompt 02 is to prove that an isolated empty target can be created and identified safely.
+
+---
+
+## 24. UPGRADE REHEARSAL TARGET
+
+Prepare the method for creating historical upgrade targets.
+
+Do not:
+
+- fabricate historical migrations;
+- repair migration timestamps;
+- investigate the unknown fingerprint in depth;
+- upgrade existing development data.
+
+Prompt 08 owns representative historical upgrade testing.
+
+---
+
+## 25. RESTRICTED SECURITY TARGET
+
+Prepare the environment strategy for future tests involving:
+
+- non-owner database roles;
+- non-superuser roles;
+- non-BYPASSRLS roles;
+- transaction-scoped identity;
+- institution isolation;
+- connection reuse.
+
+Do not implement the final restricted-role architecture during this prompt.
+
+Do not alter current RLS policies.
+
+Record any infrastructure prerequisites for Stages 03 and 04.
+
+---
+
+## 26. CONCURRENCY AND PERFORMANCE TARGET
+
+Prepare a safe environment strategy for future concurrent workloads and representative synthetic datasets.
+
+Do not execute:
+
+- uncontrolled load tests;
+- production benchmarks;
+- large data generation;
+- index optimization.
+
+Stages 06 and 07 own those activities.
+
+---
+
+## 27. RESTORE TARGET
+
+Prepare a method for creating a separate disposable restoration target.
+
+Ensure that future restore tooling cannot accidentally target:
+
+- the source database;
+- the existing development database;
+- the production database.
+
+Do not perform a full backup or restore rehearsal now.
+
+Prompt 35 owns that verification.
+
+---
+
+# SECTION E — TEST PREPARATION COMPATIBILITY
+
+## 28. CANONICAL TEST WORKFLOW INVENTORY
+
+Inspect the current repository's actual test-preparation commands.
+
+Historically, the project used:
+
+`corepack pnpm run test:prepare`
+
+and:
+
+`corepack pnpm run test`
+
+Inspect current scripts before execution.
+
+Identify whether the workflow:
+
+- creates databases;
+- applies migrations;
+- creates or modifies roles;
+- seeds system data;
+- creates synthetic fixtures;
+- truncates tables;
+- deletes previous fixtures;
+- starts services;
+- invokes external dependencies.
+
+Do not assume the scripts remain unchanged.
+
+---
+
+## 29. MIGRATION TOOLING SAFETY
+
+Inspect the actual custom migration runner.
+
+Determine:
+
+- which connection variable it uses;
+- whether it requires a dedicated migration connection;
+- whether it creates roles;
+- whether it uses advisory locks;
+- whether it writes migration history;
+- whether it expects an existing database;
+- whether it validates its target.
+
+Do not repair the migration runner during Prompt 02.
+
+Record relevant findings for Stage 02.
+
+---
+
+## 30. EXISTING MIGRATIONS ONLY
+
+If limited environment smoke verification requires preparing a disposable integration database, you may use existing canonical migration tooling only after verifying the complete safety boundary.
+
+Do not:
+
+- create migrations;
+- edit migration files;
+- change migration order;
+- modify migration fingerprints;
+- introduce new SQL schema definitions;
+- change historical migration behavior.
+
+If migration execution would affect shared roles or other existing resources, do not execute it until an isolated strategy is available.
+
+Full migration-chain and upgrade verification remain assigned to later prompts.
+
+---
+
+## 31. SYSTEM SEED SAFETY
+
+If the canonical local test preparation requires system seed data, inspect its actual behavior.
+
+Only authorized disposable test databases may receive such data.
+
+Distinguish:
+
+- system roles and permissions;
+- synthetic test fixtures;
+- demo academic data;
+- real user data.
+
+Do not seed the existing development database.
+
+Do not import production records.
+
+Do not populate unnecessary demo data.
+
+---
+
+## 32. TEST DATABASE TARGET VERIFICATION
+
+Before approving the environment for Prompt 03, verify the effective target used by every relevant command.
+
+At minimum identify the resolved safe database target for:
+
+- application integration tests;
+- database integration tests;
+- migration preparation;
+- system seed preparation;
+- test cleanup;
+- test teardown.
+
+Where a command's target cannot be proven safe, mark it blocked.
+
+Do not assume that all commands share the same connection configuration.
+
+---
+
+# SECTION F — SAFETY GUARD VERIFICATION
+
+## 33. MANDATORY FAIL-SAFE BEHAVIOR
+
+The local environment must reject or prevent unsafe verification when:
+
+- a remote database URL is supplied;
+- the development database is supplied as a disposable test target;
+- required confirmation is missing;
+- test and development database targets are identical;
+- the target database cannot be identified;
+- configuration is invalid;
+- an unexpected external provider is enabled.
+
+Verify existing guard behavior.
+
+Use non-destructive checks.
+
+Do not test unsafe configuration by actually connecting to a remote server.
+
+---
+
+## 34. TARGET VALIDATION
+
+Use appropriate safe PostgreSQL metadata verification where necessary.
+
+Potential checks include:
+
+- current database;
+- current role;
+- server address;
+- server port;
+- server version;
+- connection identity;
+- expected disposable database name.
+
+Use read-only queries for target verification.
+
+Do not read actual student or institutional records.
+
+---
+
+## 35. DESTRUCTIVE COMMAND BOUNDARY
+
+Do not execute destructive commands against existing databases.
+
+Examples include:
+
+- DROP DATABASE;
+- TRUNCATE;
+- unrestricted DELETE;
+- schema reset;
+- database recreation;
+- restore with destructive replacement.
+
+A cleanup operation may target only a disposable resource created during this prompt when its exact identity and provenance are established and cleanup is necessary.
+
+Do not delete any pre-existing database automatically.
+
+Document resource cleanup behavior for future prompts.
+
+---
+
+## 36. MIGRATION LEDGER PROTECTION
+
+The discovery audit reported:
+
+- 47 current migration files;
+- 47 current journal entries;
+- 48 records in the historical development database migration ledger;
+- one unidentified migration fingerprint.
+
+Do not attempt to resolve this discrepancy during environment preparation.
+
+Do not:
+
+- remove migration ledger rows;
+- replace migration hashes;
+- rename historical migrations;
+- fabricate missing migration 0034;
+- normalize the development database ledger.
+
+Preserve the finding for Prompt 06.
+
+---
+
+# SECTION G — PROVIDER ISOLATION
+
+## 37. SUPABASE AUTH ISOLATION
+
+Verify that local environment preparation does not require live Supabase Auth.
+
+Use existing local/test authentication architecture where necessary.
+
+Do not:
+
+- connect to hosted Supabase;
+- request real Supabase keys;
+- create a hosted project;
+- modify hosted authentication settings.
+
+---
+
+## 38. STORAGE ISOLATION
+
+Use isolated local or mocked storage where future database tests require file-related fixtures.
+
+Ensure that test configuration cannot accidentally access:
+
+- production storage buckets;
+- real user documents;
+- real academic attachments;
+- hosted file metadata outside the isolated database.
+
+Do not implement storage changes during Prompt 02.
+
+---
+
+## 39. NOTIFICATION PROVIDER ISOLATION
+
+Future tests must use fake, mocked, or explicitly local notification providers.
+
+Ensure the prepared test environment cannot send real:
+
+- email;
+- SMS;
+- push notifications.
+
+Do not enable production notification providers.
+
+Do not execute the full background worker.
+
+---
+
+## 40. EXTERNAL SERVICE SAFETY
+
+Identify any existing test or preparation command that might access external services.
+
+Require local or mocked alternatives for database verification.
+
+Do not silently allow external network access because a test fixture is incomplete.
+
+Report unsupported or blocked isolation requirements.
+
+---
+
+# SECTION H — MINIMAL ENVIRONMENT SMOKE VERIFICATION
+
+## 41. LOCAL CONNECTION SMOKE TEST
+
+Using the verified isolated database configuration, perform a minimal connection check.
+
+Verify:
+
+- the local PostgreSQL server responds;
+- the intended disposable database can be reached;
+- the connection identity matches the planned environment;
+- a simple read-only query succeeds.
+
+Do not run the complete integration test suite.
+
+---
+
+## 42. DATABASE CREATION VERIFICATION
+
+Where a new disposable database is required, verify that:
+
+- creation succeeds;
+- the database has the expected identity;
+- it is independent from the existing development database;
+- it contains only authorized initial state;
+- no remote server was contacted.
+
+Record actual database creation activity.
+
+Do not describe database creation as a read-only operation.
+
+---
+
+## 43. ENVIRONMENT OVERRIDE VERIFICATION
+
+Demonstrate that approved process-level environment overrides take precedence over unsafe default configuration.
+
+Do not print the overridden remote URL.
+
+Verify the resolved target in a sanitized manner.
+
+Do not modify the live `.env`.
+
+---
+
+## 44. SAFETY GUARD SMOKE CHECKS
+
+Where existing focused tests or validation commands can be executed without unsafe writes or network access, verify relevant test-environment safety guards.
+
+Record actual results.
+
+Do not count source inspection as an executed test.
+
+---
+
+## 45. LOCAL RESOURCE HEALTH
+
+Report whether the environment has sufficient resources for the upcoming baseline workflow.
+
+Inspect practical local limitations where relevant:
+
+- available disk space;
+- PostgreSQL availability;
+- process restrictions;
+- connection limitations;
+- relevant database service stability.
+
+Do not claim production capacity based on the local environment.
+
+Do not perform a performance benchmark.
+
+---
+
+## 46. NO FULL QUALITY PIPELINE YET
+
+Prompt 03 owns fresh baseline verification.
+
+Do not execute the complete repository test suite merely to finish Prompt 02.
+
+Do not claim fresh:
+
+- full API test results;
+- full database integration results;
+- full web test results;
+- full build results;
+- full quality pipeline results.
+
+Only execute limited environment-specific verification needed for Prompt 02.
+
+If local environment safety code is modified, run appropriate focused checks and affected typecheck/lint verification where safe.
+
+Clearly report their scope.
+
+---
+
+# SECTION I — PERSISTENT ENVIRONMENT DOCUMENTATION
+
+## 47. ENVIRONMENT DOCUMENT
+
+Create:
+
+`docs/database-completion/baseline/isolated-database-environment.md`
+
+or the canonical equivalent.
+
+Include:
+
+- actual PostgreSQL version;
+- local host and port;
+- database environment categories;
+- disposable database allocation strategy;
+- development database protection;
+- production database prohibition;
+- migration target strategy;
+- restricted-role test strategy;
+- concurrency test strategy;
+- restore target strategy;
+- environment override requirements;
+- safety guard requirements;
+- provider isolation;
+- remaining limitations.
+
+Do not include credentials.
+
+---
+
+## 48. DATABASE ENVIRONMENT MATRIX
+
+Provide a documented matrix:
+
+| Environment | Purpose | Actual Database or Allocation Strategy | Allowed Operations | Isolation Status |
+|---|---|---|---|---|
+| Development | | | | |
+| Integration Test | | | | |
+| Fresh Migration | | | | |
+| Upgrade Rehearsal | | | | |
+| Restricted Security | | | | |
+| Concurrency/Performance | | | | |
+| Restore Rehearsal | | | | |
+| Production | | | | |
+
+Distinguish currently created databases from future on-demand allocation strategies.
+
+Do not mark an environment as runtime verified if it exists only as a documented plan.
+
+---
+
+## 49. SAFE COMMAND RUNBOOK
+
+Document the actual approved commands or procedures for:
+
+1. Verifying PostgreSQL availability.
+2. Creating a disposable local target.
+3. Applying explicit environment overrides.
+4. Verifying the resolved database identity.
+5. Preparing the isolated integration test database.
+6. Running the future canonical test workflow.
+7. Safely cleaning up known disposable resources.
+
+Use secret-free placeholders.
+
+Do not create or execute unnecessary new scripts.
+
+Do not provide commands that could accidentally reset the existing development database.
+
+---
+
+## 50. FUTURE STAGE HANDOFF
+
+Record the required environment capabilities for:
+
+### Stage 02
+
+Fresh migration and historical upgrade verification.
+
+### Stage 03
+
+Least-privilege role and grant verification.
+
+### Stage 04
+
+Actual RLS and connection-context verification.
+
+### Stage 05
+
+Database constraint and historical integrity verification.
+
+### Stage 06
+
+Concurrent transaction and persistence verification.
+
+### Stage 07
+
+Synthetic workload and query performance verification.
+
+### Stage 08
+
+Backup and isolated restoration rehearsal.
+
+### Stages 09–10
+
+Full restricted-runtime integration and independent audit.
+
+Do not execute their implementation requirements now.
+
+---
+
+## 51. UPDATE MASTER CHECKLIST
+
+Update:
+
+`docs/database-completion/master-checklist.md`
+
+Record actual Prompt 02 status.
+
+Do not mark Prompt 03 or later prompts complete.
+
+Do not mark Stage 01 complete.
+
+---
+
+## 52. UPDATE DEPENDENCY LEDGER
+
+Update the existing dependency ledger only where new environment evidence is relevant.
+
+Distinguish:
+
+- environment prerequisite prepared;
+- finding investigated;
+- finding implemented;
+- finding independently verified.
+
+Preparing an isolated PostgreSQL environment does not resolve the actual RLS, migration, integrity, or backup findings.
+
+Do not mark DB-SEC-001 or any other finding resolved merely because a local test database exists.
+
+---
+
+## 53. UPDATE PROGRESS TRACKER
+
+If every Prompt 02 completion criterion passes, update:
+
+`docs/database-completion/progress-tracker.md`
+
+Record:
+
+- completed prompts: 2/40;
+- remaining prompts: 38/40;
+- cumulative progress: 5%;
+- current stage: 01/10;
+- completed stages: 0/10;
+- next prompt: Prompt 03/40.
+
+If blocked or incomplete, preserve confirmed progress at its previously verified value.
+
+---
+
+# SECTION J — SAFETY AND SCOPE
+
+## 54. NO DATABASE IMPLEMENTATION
+
+Do not implement:
+
+- final database roles;
+- least-privilege production configuration;
+- new RLS policies;
+- Claim Bridge integration;
+- tenant transaction context;
+- new relational constraints;
+- new indexes;
+- grade-history immutability;
+- migration history repair;
+- retention automation;
+- backup automation.
+
+These belong to later prompts.
+
+---
+
+## 55. FRONTEND AND BACKEND PROTECTION
+
+Preserve the closed Frontend and Backend Application Layer.
+
+Do not modify:
+
+- frontend screens;
+- business domain services;
+- public API contracts;
+- application authorization;
+- academic workflows;
+- production runtime behavior.
+
+Only narrowly necessary test-environment tooling or safety changes may be authorized by this prompt.
+
+Explain every such change.
+
+---
+
+## 56. GIT SAFETY
+
+Do not execute:
+
+- `git add`;
+- `git commit`;
+- `git push`;
+- `git tag`;
+- `git reset --hard`;
+- `git clean -fd`;
+- `git stash`;
+- destructive checkout or restore commands.
+
+Read-only Git inspection is allowed.
+
+Preserve all previous documentation and source changes.
+
+---
+
+## 57. USER INTERVENTION POLICY
+
+Attempt to complete this prompt using the existing local environment.
+
+Do not require the user to:
+
+- create a Supabase account;
+- create a Supabase project;
+- purchase hosting;
+- supply production credentials;
+- configure production storage;
+- change production settings.
+
+If the environment genuinely prevents local PostgreSQL preparation, report:
+
+- the exact technical blocker;
+- what was attempted;
+- what is unavailable;
+- the smallest required user action.
+
+Do not request unnecessary manual work.
+
+---
+
+## 58. COMPLETION CRITERIA
+
+Prompt 02 may be marked COMPLETE only if:
+
+1. Current repository state was captured.
+2. Prompt 01 completion evidence was verified.
+3. Actual local PostgreSQL availability was verified.
+4. The local database server identity was established.
+5. An isolated integration test target was verified.
+6. Development and test database targets are distinct.
+7. Remote database access was prevented.
+8. Actual environment override behavior was established.
+9. Relevant test safety guards were inspected.
+10. Unsafe default database configuration is not used.
+11. Canonical test preparation targets were identified.
+12. Disposable fresh-installation allocation strategy was established.
+13. Disposable historical upgrade strategy was established.
+14. Restricted-role testing environment strategy was established.
+15. Concurrency/performance environment strategy was established.
+16. Restore target isolation strategy was established.
+17. Shared role and cluster-level risks were identified.
+18. Minimal local connection verification passed.
+19. Provider and storage isolation requirements were established.
+20. Existing development data was preserved.
+21. No unauthorized schema or migration changes occurred.
+22. No unauthorized database-role changes occurred.
+23. No production database or provider was contacted.
+24. No credentials were exposed.
+25. Environment documentation was saved.
+26. The Master Checklist and progress tracker were updated correctly.
+27. The persistent Prompt 02 completion report was saved.
+28. Prompt 03 can safely execute its required verification workflow.
+
+Do not mark COMPLETE if the integration test database or its effective command targets remain unsafe or unverified.
+
+---
+
+# REQUIRED FINAL REPORT
+
+## 59. FIRST LINE
+
+Start with exactly one of:
+
+`PROMPT 02/40 — COMPLETE`
+
+`PROMPT 02/40 — NOT COMPLETE`
+
+`PROMPT 02/40 — BLOCKED`
+
+---
+
+## 60. EXECUTIVE SUMMARY
+
+Report:
+
+- actual local PostgreSQL status;
+- isolated environment status;
+- integration test target status;
+- safety guard status;
+- remaining limitations;
+- whether user intervention is required;
+- readiness for Prompt 03.
+
+---
+
+## 61. LOCAL POSTGRESQL REPORT
+
+Provide:
+
+| Item | Historical Observation | Actual Current State |
+|---|---|---|
+| PostgreSQL Version | 16.9 | |
+| Host | 127.0.0.1 | |
+| Port | 55432 | |
+| Development Database | education_platform_dev | |
+| Historical Test Database | campus_phase05_test_20261123 | |
+| Administrative Preparation Role | runner | |
+| Integration Test Target | | |
+| Server Availability | | |
+
+Do not print connection strings or passwords.
+
+---
+
+## 62. DATABASE ENVIRONMENT MATRIX
+
+Provide:
+
+| Environment | Database Name or Allocation Strategy | Created Now | Verified Now | Remaining Work |
+|---|---|---|---|---|
+| Development | | | | |
+| Integration Test | | | | |
+| Fresh Migration | | | | |
+| Upgrade Rehearsal | | | | |
+| Restricted Security | | | | |
+| Concurrency/Performance | | | | |
+| Restore Rehearsal | | | | |
+| Production | | | | |
+
+Clearly distinguish prepared resources from planned future resources.
+
+---
+
+## 63. CONFIGURATION AND SAFETY REPORT
+
+Report:
+
+- actual configuration precedence;
+- process-level override strategy;
+- test confirmation requirements;
+- safe database target validation;
+- migration connection selection;
+- test preparation connection selection;
+- development database protection;
+- remote database protection;
+- provider isolation.
+
+Explain any actual gaps.
+
+---
+
+## 64. LOCAL RESOURCES CREATED
+
+List every database or local resource created during Prompt 02.
+
+For each include:
+
+- exact non-secret identifier;
+- purpose;
+- creation method;
+- isolation verification;
+- current state;
+- future cleanup policy.
+
+Also list existing resources reused.
+
+Do not claim no database mutations occurred if you created disposable databases or applied existing migrations to them.
+
+---
+
+## 65. ROLE AND PRIVILEGE REPORT
+
+Report:
+
+- actual role used for local preparation;
+- whether it is elevated;
+- whether existing roles were changed;
+- whether shared cluster-level effects were identified;
+- future restricted-role requirements;
+- Stage 03 handoff.
+
+Explicitly state:
+
+`Environment preparation using an elevated role does not prove effective RLS enforcement.`
+
+---
+
+## 66. VERIFICATION MATRIX
+
+Provide:
+
+| Verification | Result | Evidence |
+|---|---|---|
+| PostgreSQL Availability | | |
+| Local Connection | | |
+| Server Identity | | |
+| Integration Test Isolation | | |
+| Development Database Separation | | |
+| Environment Override Behavior | | |
+| Test Confirmation Guards | | |
+| Canonical Preparation Target | | |
+| Migration Connection Safety | | |
+| Provider Isolation | | |
+| Disposable Resource Strategy | | |
+| Documentation Integrity | | |
+
+Use actual:
+
+- PASS;
+- FAIL;
+- BLOCKED;
+- SOURCE VERIFIED;
+- NOT EXECUTED;
+- NOT APPLICABLE.
+
+Do not turn unexecuted checks into PASS.
+
+---
+
+## 67. COMMAND EXECUTION REPORT
+
+List actual commands executed.
+
+Sanitize credentials and environment values.
+
+Report:
+
+- purpose;
+- result;
+- exit status where applicable;
+- affected resource;
+- whether the operation was read-only or mutating.
+
+Do not list planned commands as executed.
+
+---
+
+## 68. CHANGED FILES REPORT
+
+For each changed file include:
+
+- exact path;
+- reason;
+- change type;
+- safety impact;
+- relevant verification.
+
+Separate documentation changes from any authorized test-environment tooling changes.
+
+Do not conceal unexpected source changes.
+
+---
+
+## 69. SAFETY REPORT
+
+Confirm:
+
+- frontend source modified? YES/NO;
+- backend business logic modified? YES/NO;
+- test-environment tooling modified? YES/NO;
+- documentation modified? YES/NO;
+- schema source modified? YES/NO;
+- migration files modified? YES/NO;
+- existing migrations executed on disposable database? YES/NO;
+- disposable databases created? YES/NO;
+- disposable fixture records created? YES/NO;
+- existing development database modified? YES/NO;
+- existing database roles modified? YES/NO;
+- RLS policy source modified? YES/NO;
+- remote database contacted? YES/NO;
+- production data accessed? YES/NO;
+- Supabase contacted? YES/NO;
+- real communications sent? YES/NO;
+- live environment files modified? YES/NO;
+- credentials exposed? YES/NO;
+- deployment performed? YES/NO.
+
+Report actual behavior.
+
+Do not conceal authorized or unexpected mutations.
+
+---
+
+## 70. REMAINING ENVIRONMENT LIMITATIONS
+
+List actual remaining limitations.
+
+For each include:
+
+- affected future stage;
+- severity;
+- current workaround if safe;
+- required future verification;
+- whether it blocks Prompt 03;
+- whether user intervention is necessary.
+
+Do not require production verification as a prerequisite for ordinary isolated local tests.
+
+---
+
+## 71. PERSISTENT COMPLETION REPORT
+
+Save the actual report to:
+
+`docs/database-completion/stage-01/prompt-02-report.md`
+
+Include all important environment evidence, safety decisions, verification results, limitations, and final readiness.
+
+Verify that the file exists and is not an empty report template.
+
+---
+
+## 72. GIT REPORT
+
+Report:
+
+- initial branch;
+- final branch;
+- initial HEAD;
+- final HEAD;
+- initial working-tree state;
+- final working-tree state;
+- authorized changes;
+- unexpected changes.
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+## 73. PROGRAM PROGRESS
+
+If successful, report:
+
+| Metric | Status |
+|---|---|
+| Completed Prompts | 2/40 |
+| Remaining Prompts | 38/40 |
+| Cumulative Progress | 5% |
+| Current Stage | 01/10 |
+| Completed Stages | 0/10 |
+| Next Prompt | 03/40 |
+| Database Implementation | IN PROGRESS |
+| Production Readiness | NOT APPROVED |
+
+If unsuccessful, preserve the previously verified progress.
+
+---
+
+## 74. FINAL READINESS DECISION
+
+If every mandatory completion requirement passes, conclude with:
+
+`PROMPT 02/40 — COMPLETE`
+
+`READY FOR PROMPT 03/40 — DATABASE TEST BASELINE`
+
+If mandatory requirements fail, conclude with:
+
+`NOT READY FOR PROMPT 03/40`
+
+followed by the exact blockers and necessary recovery actions.
+
+Do not begin Prompt 03 automatically.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin Prompt 02 now.
+
+Read the actual Prompt 01 completion report.
+
+Inspect and reuse the existing local PostgreSQL infrastructure wherever possible.
+
+Establish a safe and isolated database environment for the complete Database Completion Program.
+
+Verify local PostgreSQL availability, server identity, integration test database isolation, effective environment overrides, canonical test preparation targets, and existing safety guards.
+
+Establish safe disposable database allocation strategies for fresh migration, historical upgrades, restricted-role security, concurrency, performance, and restoration testing.
+
+Protect the existing development database and its unresolved migration history.
+
+Never use an elevated local role as proof of effective RLS enforcement.
+
+Account for the cluster-wide nature of PostgreSQL roles.
+
+Use only authorized local disposable resources.
+
+Do not modify database schema source.
+
+Do not create or edit migrations.
+
+Do not implement final database roles or RLS policies.
+
+Do not begin Claim Bridge integration.
+
+Do not contact production databases.
+
+Do not contact Supabase.
+
+Do not request production credentials.
+
+Do not modify the live .env.
+
+Do not execute the complete repository verification pipeline.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Execute only the necessary environment preparation and focused safety verification.
+
+Save the environment documentation and actual persistent completion report.
+
+Update the progress tracker only if completion is verified.
+
+Return the required final report and stop.
+
+DO NOT BEGIN PROMPT 03.
+
+DO NOT BEGIN STAGE 02.
+
+DO NOT CLAIM PRODUCTION READINESS.

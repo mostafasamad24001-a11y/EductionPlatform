@@ -1,0 +1,168 @@
+{
+  "$schema": "education-platform/supabase-readiness-manifest@1",
+  "product": "education-platform",
+  "phase": 1,
+  "purpose": "Deployment readiness manifest for a future hosted Supabase target. It describes HOW the repository provisions and protects that target; it never embeds schema SQL, connection strings or credentials.",
+  "localFirst": true,
+  "hostedSupabaseRequired": false,
+  "hostedSupabaseRequiredInProduction": true,
+
+  "migrationSystem": {
+    "engine": "postgresql",
+    "tool": "drizzle-kit",
+    "directory": "packages/database/drizzle",
+    "journal": "packages/database/drizzle/meta/_journal.json",
+    "runner": "packages/database/migrate.mjs",
+    "applyCommand": "pnpm db:migrate",
+    "checkCommand": "pnpm db:check",
+    "generateCommand": "pnpm db:generate",
+    "applyOrder": "ascending entry order recorded in the drizzle journal",
+    "schemaEmbeddedInManifest": false,
+    "count": 64,
+    "latest": "0064_prompt28_attachment_integrity",
+    "next": null,
+    "phase1Migrations": [
+      "0021_database_security_context",
+      "0022_direct_tenant_row_level_security",
+      "0023_transitive_tenant_row_level_security",
+      "0024_identity_self_boundary",
+      "0025_postgrest_claim_compatibility"
+    ]
+  },
+
+  "securityModel": {
+    "authorizationPrecedence": "application authorization (identity -> tenant context -> RBAC -> resource policy) stays primary; row-level security is defence in depth",
+    "rowLevelSecurity": {
+      "policies": "direct tenant policies, transitive membership policies, and an identity self-boundary",
+      "claimBridge": "trusted claim bridge feeding request.jwt.claims, then app_security.jwt_claims",
+      "tenantSourceMarker": "app_security.tenant_source must read 'validated' for a JWT-scoped tenant",
+      "restrictedRole": "education_platform_restricted",
+      "clusterRoles": [
+        "education_platform_restricted",
+        "education_platform_authenticated",
+        "education_platform_anon"
+      ],
+      "roleGrantPolicy": "cluster-level NOLOGIN principals; schema USAGE only, never table-level grants",
+      "policyNaming": "<table>_tenant_{select,insert,update,delete}",
+      "forceRowLevelSecurity": false
+    },
+    "functionHardening": "Application functions are explicitly granted; SECURITY DEFINER functions are owned by the application owner and pinned to search_path=pg_catalog, pg_temp",
+    "privilegeModel": "PUBLIC holds no application table, sequence or function privileges and cannot create objects in application schemas; the restricted role carries the approved tenant and workflow access"
+  },
+
+  "storage": {
+    "providers": ["local", "supabase"],
+    "providerEnvVar": "STORAGE_PROVIDER",
+    "defaultDevelopment": "local",
+    "defaultProduction": "supabase",
+    "local": {
+      "root": ".local-storage/",
+      "rootGitignored": true,
+      "capability": "HMAC-SHA256 signed capability URLs with an explicit TTL bound",
+      "productionAllowed": false
+    },
+    "supabase": {
+      "requiredEnv": ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
+      "optionalEnv": ["SUPABASE_STORAGE_BUCKET"],
+      "defaultBucket": "content",
+      "bucketVisibility": "private",
+      "maxFileSizeBytes": 52428800,
+      "signedReadTtlSeconds": 900,
+      "signedWriteTtlSeconds": 1800,
+      "access": "service-role access through the provider contract; domain code never sees provider details"
+    }
+  },
+
+  "auth": {
+    "modes": ["supabase", "local", "none"],
+    "envVar": "AUTH_MODE",
+    "productionAllowedModes": ["supabase", "none"],
+    "localModeRule": "AUTH_MODE=local is rejected when NODE_ENV=production and never migrates its users anywhere"
+  },
+
+  "environment": {
+    "source": ".env.example",
+    "requiredInProduction": ["API_CORS_ORIGIN", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "DATABASE_URL"],
+    "storageProviderSelection": [
+      "STORAGE_PROVIDER",
+      "STORAGE_LOCAL_ROOT",
+      "STORAGE_LOCAL_SIGNING_SECRET",
+      "SUPABASE_STORAGE_BUCKET"
+    ],
+    "secretHandling": "names only; every value is supplied by the deployment environment and never recorded here"
+  },
+
+  "seeds": {
+    "system": "pnpm db:seed:system",
+    "demo": "pnpm db:seed:demo",
+    "platformAdmin": "pnpm --filter @education-template/database run db:seed:platform-admin",
+    "productionAllowed": ["system"],
+    "productionForbidden": ["demo", "platformAdmin"]
+  },
+
+  "deployment": {
+    "preconditions": [
+      "a dedicated PostgreSQL target exists and is reachable",
+      ".env supplies every key listed in environment.requiredInProduction with real values",
+      "AUTH_MODE is one of environment-stable production modes",
+      "STORAGE_PROVIDER is unset or set to supabase; production local filesystem storage is rejected"
+    ],
+    "steps": [
+      "install workspace dependencies with pnpm install",
+      "apply the full migration chain with pnpm db:migrate",
+      "verify the schema with pnpm db:check and confirm pnpm db:generate reports no pending changes",
+      "create the row-level-security cluster roles with pnpm local:db:prepare-rls-role",
+      "apply the system seed with pnpm db:seed:system",
+      "provision a private storage bucket when the supabase provider is selected",
+      "start the API and confirm the fail-closed configuration validation passes at boot"
+    ],
+    "verifyCommands": [
+      "pnpm typecheck",
+      "pnpm lint",
+      "pnpm build",
+      "pnpm test",
+      "pnpm db:check",
+      "pnpm db:generate",
+      "pnpm local:verify"
+    ]
+  },
+
+  "rollback": {
+    "reference": "docs/rollback.md",
+    "backupReference": "docs/database-backup-restore.md",
+    "migrationPolicy": "forward-only: restore a backup or add a new inverse migration; applied migrations are never edited"
+  },
+
+  "rules": [
+    {
+      "id": "fresh-production-no-demo-data",
+      "statement": "A freshly provisioned production target receives the system seed only; the demo seed and demo tenants are never applied."
+    },
+    {
+      "id": "no-local-auth-users-migrated",
+      "statement": "AUTH_MODE=local personas exist only in the local development identity provider and are never migrated to a hosted Supabase auth store."
+    },
+    {
+      "id": "migrations-referenced-not-pasted",
+      "statement": "This manifest references the migration system; it never contains schema, policy or role DDL."
+    },
+    {
+      "id": "no-secrets-in-manifest",
+      "statement": "No connection string, service-role key, signing secret, token or private key is recorded in this file."
+    },
+    {
+      "id": "local-first-no-hosted-dependency",
+      "statement": "Local vanilla PostgreSQL, local storage and local auth remain fully supported; hosted Supabase is optional."
+    },
+    {
+      "id": "rls-is-defence-in-depth",
+      "statement": "Row-level security never replaces application authorization, and the application stays correct on a privileged connection."
+    }
+  ],
+
+  "outOfScope": [
+    "phase-2 feature work",
+    "hosted Supabase provisioning automation",
+    "live credential capture"
+  ]
+}

@@ -1,0 +1,1 @@
+export { AboutPlatformPage } from "./AboutPlatformPage";

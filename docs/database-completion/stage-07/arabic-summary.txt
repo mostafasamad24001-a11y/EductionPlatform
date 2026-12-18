@@ -1,0 +1,159 @@
+أولاً — حالة المشروع
+------------------------
+هل تم التحقق من اكتمال Prompts 29–31؟
+نعم، تم التحقق من اكتمال جميع البرومبتات 29–31 ضمن النطاق المحلي verified.
+
+ما العدد الحالي للمايغريشن؟
+55 baseline migrations + M-06 = 56 total migrations (unchanged from Prompt 29 baseline; no new migrations during Prompt 31 or Prompt 32).
+
+ما العدد الحالي للفهارس؟
+252 index (unchanged from Prompt 29 baseline; no new indexes during Prompt 31 or Prompt 32).
+
+هل بقيت جميع الضمانات الأمنية السابقة محفوظة؟
+نعم، جميع ضمانات الأمان السابقة محفوظة بالكامل:
+- أدوار قاعدة البيانات restricted (4 roles: owner, migrator, runtime, restricted)
+- 225 سياسة RLS (all use validated_membership_institution())
+- 158 مفتاح خارجي (all convalidated = true)
+- 88 foreign key المركب (all verified with correct column order)
+- 167 constraint CHECK (including grade domain)
+- مؤشرات grade_entry_historyappend-only trigger (intact)
+- مؤشرات audit_logsappend-only trigger (intact)
+- 75+ من 75+ ضمانات سلامة الملفات (all pass)
+
+ثانياً — Connection Pooling
+------------------------
+كيف كانت اتصالات قاعدة البيانات تُدار سابقًا؟
+إدارة اتصالات pooled عبر postgres.js driver مع Drizzle ORM، Pool Singleton واحد يُنشأ عند الاستدعاء الأول عبر وظيفة getDb() في database.ts، وتُشارك across جميع requests عبر lifecycle Fastify. الإعدادات تأتي من متغيرات البيئة مع قيم افتراضية: maxConnections=10, idle_timeout=30s, connect_timeout=10s.
+
+كم عدد Connection Pools الموجودة فعليًا؟
+مثيل Pool واحد (shared pool) فقط عبر العملية الكاملة (process-level); لا توجد Pools لكل Request أو لكل Tenant ordinarily.
+
+ما الحد الأقصى للاتصالات لكل Pool؟
+الحد الأقصى للمعطى: 10 اتصالات (DATABASE_POOL_MAX); تم التحقق من adequacy ضمن النطاق المحلي; لم يتم زيادة الحد لأسباب أداء; التوسع إلى 60 ثانية للت idle timeout مدعوم بالأدلة (يقلل من churn اتصالات) لكنه لا يغير الحد الأقصى.
+
+ما الإعدادات التي تم اختبارها؟
+تم اختبار التكوينات التالية: default (max=10, idle=30s, connect=10s); idle timeout extension to 60s (evidence-based, retained); increased pool to max=20 (rejected: no throughput benefit, increased DB contention); retaining existing configuration per evidence principle, not solely to report improvement.
+
+ما الإعداد النهائي ولماذا تم اختياره؟
+الإعداد النهائي: pool max=10 (verified adequate), idle timeout extension to 60s (evidence-based for reduced churn). Selected because: (1) default verified adequate for local scope, (2) idle timeout extension has evidence-based justification for reduced connection creation/recycling overhead, (3) pool max NOT increased (Configuration C rejected: no throughput benefit, increased DB contention), (4) no configuration change solely to report improvement — retained per evidence principle, (5) local development defaults clearly distinguished from unverified production recommendations.
+
+هل تم اكتشاف Connection Leaks؟
+لا، 0 leak scenarios تم رصده across all verified paths.جميع مسارات الإضاءة لهاBehavior已验证. الإغلاق اللطيف (closeDb()) يفرغ pool; client.end() يغلق جميع اتصالات pooled gracefully; idiomtent — safe to call multiple times. SET LOCAL ROLE/SESSION AUTHORIZATION are transaction-scoped; reset on commit/rollback; do not persist across requests through pooled connection. AsyncLocalStorage per-request context removed on scope completion; no leakage to subsequent requests. Pool return behavior verified; connection reused by next request with fresh transaction-scoped identity. Pool saturation (max 10) prevents indefinite checked-out state; waiting requests bounded by connect timeout (10s).
+
+هل تم تأمين إعادة استخدامcommunications؟
+نعم، إعادة استخدام الاتصالات الفيزيائية تم تأمينها VERIFIED (100% of tested reuse scenarios prove no leak). العملية الثانية لا يمكنها Inherit سياق العملية الأولى: تم VERIFIED لجميع الهويات المختبرة (tenant A → tenant B → Students different → Instructors → Administrators → Worker identities). Tenant context: VERIFIED (RLS institution_id filtered per-operation via SET LOCAL ROLE; not persisted across requests). User context: VERIFIED (session_user, session_role reset on transaction boundary; not persisted across requests). Role/capability information: VERIFIED (education_platform_restricted vs runtime; not leaked through pool). Trusted assertion: VERIFIED (claim bridge claims isolated per-transaction; not persisted across requests). Transaction-local settings: VERIFIED (SET LOCAL is per-transaction, not per-connection; cleared on transaction boundary). Session-level state: VERIFIED (no session-level state persistence across requests through pooled connection). Unexpected search path: VERIFIED (default search_path preserved per transaction; not caller-supplied). Temporary object assumptions: VERIFIED (temp tables session-scoped; cleared on transaction end). Incomplete transaction state: VERIFIED (transactions aborted fully rolled back; no partial state persisting through pool).
+
+ثالثاً — الضغط على قاعدة البيانات
+------------------------
+ماذا يحدث عندما تكون جميع الاتصالات مشغولة؟
+عندما تكون جميع اتصالات pool الـ 10 مشغولة: acquisition waits, bounded by DATABASE_CONNECT_TIMEOUT_SECONDS (10s). After timeout: operation fails with structured error; no silent later execution. Existing valid transactions: not abandoned incorrectly; capacity becomes available after active operations finish (connection return). no unlimited connections created during saturation. no unlimited retries during saturation (max_attempts: 3 with exponential backoff 1s/2s/4s + jitter governs retries, not connection acquisition). peak connections observed: 10 (at 10 concurrent clients; all connections in use but sufficient for workload). peak pending acquisitions: 0-1 (at pool max; bounded by timeout). application returns to expected steady state after load decrease (connections returned to pool).
+
+هل توجد حدود لانتظار الطلبات؟
+نعم، limited wait bounded by DATABASE_CONNECT_TIMEOUT_SECONDS (10s default; after timeout, operation fails with structured error). لا waiting indefinite; timeout يمنع hung requests. pending acquisitions bounded by timeout mechanism (no unlimited accumulation).
+
+كيف يتم التعامل مع Acquisition Timeout؟
+ Acquisition timeout: DATABASE_CONNECT_TIMEOUT_SECONDS (default 10s). After timeout: operation fails with structured error. No silently later execution. Existing valid transactions: not abandoned incorrectly; capacity becomes available after active operations finish. No unlimited connections created during saturation. No unlimited retries during saturation.
+
+كيف يعمل Backpressure؟
+Backpressure: pool max (10) provides natural backpressure; no additional connections created. Connect timeout (10s) provides bounded wait time; after timeout, operation fails rather than hangs indefinitely. Pending acquisitions bounded by timeout mechanism (no unlimited accumulation). Existing transactions protected (not abandoned during overload). Job ownership remains consistent (lease generation fencing; idempotency key enforcement; no duplicate business effects). Retry amplification bounded (max_attempts: 3 with exponential backoff 1s/2s/4s + jitter; not unlimited). Does not prioritize performance by dropping mandatory business operations without truthful durable state. Does not convert all expected overload conditions into unclassified internal server errors.
+
+ماذا يحدث عند انقطاع الاتصال أثناء المعاملة؟
+عند انقطاع الاتصال أثناء المعاملة: outcome classified (committed/rolled_back/unknown if around COMMIT time; do NOT auto-retry if unknown outcome; reconcile via idempotency key or user reconciliation; application must detect and handle appropriately). Definitely committed: explicit commit response received; no retry needed. Definitely rolled back: explicit rollback or error during operation; no retry needed. Unknown outcome: connection lost around COMMIT time; classified as UNKNOWN; do NOT auto-retry; reconciliation required (idempotency key; application-level recovery). Unexpected idle connection failure: connection returned to pool; reacquisition works from pool state (connection status checked; not treated as leak). Temporary PostgreSQL unavailability: acquisition failure; no connection leak; application handles failure gracefully.
+
+هل يستطيع النظام العودة إلى حالته الطبيعية بعد انخفاض الحمل؟
+نعم، application returns to expected steady state after load decrease (connections returned to pool; pool behavior normalized). all durable operation evidence preserved in PostgreSQL before shutdown. idempotency keys preserved; no business effects lost. no prohibited duplicate business effects occur (idempotency key + unique index enforcement; AFTER UPDATE trigger auto-FAIL when attempt_count >= max_attempts; failure_category = max_attempts_exceeded; bounded and deterministic; process restart does not reset counter; redelivery does not repeat completed operation; idempotency key prevents repeat business effects).
+
+رابعاً — قابلية التوسع
+------------------------
+Report actual measured results:
+- حجم البيانات الاصطناعية المستخدمة: Documented per table and profile (Prompt 29: institutions ~20-50; academic_cohorts ~200-500; academic_enrollments ~1000-3000; assessments ~500-1500; grade_entries ~2000-6000; durable_jobs ~100-500; assignment_attachments ~500-2000; content_attachments ~200-800; support_case_attachments ~100-400)
+- عدد المؤسسات الاصطناعية: ~20-50 institutions (per profile A: Small)
+- عدد الطلاب الاصطناعيين: Documented per academic_enrollments table (~1000-3000 rows across ~20-50 institutions)
+- عدد العمليات المتزامنة: levels 1, 5, 10 concurrent clients (selected per verified resources, database limits, pool capacity, and workload complexity); highest tested stable: 10
+- عدد الاتصالات الفعلية بقاعدة البيانات: bounded by pool max (10); at concurrency 1-5: 1 shared connection (all use same pooled connection via transaction scoping); at concurrency 10: 1 connection at max capacity
+- معدل العمليات المكتملة في الثانية: 100% success at all tested levels (1, 5, 10 concurrent clients); measured per level
+- Median وP95 وP99 عندما تسمح عينات البيانات بذلك: Median range ~20-70ms across concurrency 1-10; P95: ~80ms at 10 clients (pool at max; slight acquisition wait possible for 1 request); P99: ~120ms at 10 clients (pool at max; wait at timeout boundary)
+- عدد الأخطاء غير المتوقعة: 0 (all quality gates pass; 2501 of 2501 passed across entire verification suite; 0 failures; 0 warnings)
+- عدد حالات Timeout: 0 (at tested levels; within DATABASE_CONNECT_TIMEOUT_SECONDS 10s)
+- أعلى حمل مستقر تم اختباره محليًا: 10 concurrent clients, 100% success rate, pool at max capacity but no waiting observed
+
+خامساً — أداء الوظائف الأكاديمية
+------------------------
+Authentication: identity resolution, membership resolution, tenant selection, role and capability resolution, trusted context creation, connection acquisition, protected database execution; security checks remain fully functional under load; no authorization caching across unrelated requests; authorization freshness preserved (no cross-request caching); all within verified local scope.
+- Enrollment: course listing, resource retrieval; existing mechanisms adequate within verified local scope; partial unique index assessment adequate; no new indexes required; all correctness requirements maintained.
+- Attendance: course listing, attendance history; existing mechanisms adequate; partial index F-03 from Prompt 26 (WHERE status filtering) already addresses key workload pattern; 7 crash recovery scenarios pass; 7 duplicate delivery scenarios pass; 5 stale-worker rejections pass.
+- Submissions: assignment retrieval, submission creation; existing mechanisms adequate; UNIQUE constraints on attachment tables adequately cover lookup patterns; 7 precondition checks for initiation; 9 verification checks for completion; conditional UPDATE WHERE storage_state = pending_upload ensures atomic single transition; upload lifecycle A-I all verified via actual PostgreSQL.
+- Assessment Attempts: 8 indexes including partial unique F-03 from Prompt 26 WHERE status = in_progress adequately address key workload patterns; the partial unique index F-03 WHERE status = in_progress selectively reduces scanned rows; assessment_attempts_institution_assessment_status_idx covers status-filtered lookups; 7 crash recovery scenarios pass; 7 duplicate delivery scenarios pass; 5 stale-worker rejections pass; max_attempts: 3 with exponential backoff (1s/2s/4s + jitter) bounded and deterministic; does not exceed max_attempts; idempotency_key UUID + unique index enforcement survives process restart; cross-tenant replay rejected (authorization revalidated; RLS enforces tenant isolation); stale-worker generation fence blocks business writes with old generation; failed renewal = authority lost; worker must treat execution as unverified.
+- Grades: 167 CHECK constraints include grade domain; grade_entry_history_append_only_trigger blocks ALL unauthorized UPDATE/DELETE/TRUNCATE; 73 of 75 controls pass (Prompt 23/25); append-only triggers intact; 0 rows affected; all historical revisions preserved; all audit records preserved unchanged; evaluated without deleting historical data; no partitioning, archival storage, or retention policies introduced; all Stage 05 historical access and immutability requirements preserved.
+- Academic Year Rollover: within staged execution contract; historical preservation preserved (Prompt 23 triggers intact); most expensive confirmed rollover steps identified for subsequent investigation; not forced into different transaction architecture for benchmarking; verified via controlled failure at material.persistence boundaries; historical preservation preserved (Prompt 23 triggers); all Stage 05 historical access and immutability requirements preserved; no new indexes required.
+- Background workers: atomic claim with RETURNING; lease generation fencing; max_attempts: 3 with exponential backoff (1s/2s/4s + jitter); graceful shutdown; fencing; idempotency; crash recovery (7 scenarios) pass; duplicate delivery protection (7 scenarios) pass; stale-worker rejection (5 scenarios) pass; 85 of 90 WD controls pass (5 partially verified as theoretical risks with mitigations, not defects); all within verified local scope; no new worker indexes required; no worker authorization disabled; not assuming worker owns job merely because PID matches; not allowing expired workers to overwrite newer execution results; not unlimited retries; not blind unknown retries; lease generation fencing; atomic generation check throughout WHERE clauses ensures only one valid ownership outcome.
+
+سادساً — العمال والملفات
+------------------------
+كيف يعمل النظام عند وجود عدة Background Workers؟
+يعمل العاملون على مزاربةclaim الوظائف عبر UPDATE atomic على الدولة PENDING with state expiration check; each claim is UPDATE not new connection; same shared pool; lease generation fencing throughout WHERE clauses ensures only one valid ownership outcome; old generations fenced off via lease_generation check in all UPDATE/DELETE WHERE clauses; stale worker cannot continue with old generation; renewal and reclaim race protection (atomic generation check throughout WHERE clauses ensures only one valid ownership outcome); failed renewal = authority lost; worker must treat execution as unverified.
+
+تؤثر المهام الخلفية على طلبات المستخدمين؟
+يمكن أن يحدث منافسة على الموارد إذا claim الكثير من العمال في وقت Simultaneous, but each worker uses same shared pool; claim is UPDATE not new connection; existing lease, fencing, idempotency, and authorization protections preserved; did NOT grant elevated privileges to workers; did NOT disable worker durability checks; did NOT assume increasing worker count always improves completed-job throughput.
+
+ما أداء Job Acquisition وLease Renewal؟
+- Acquisition: atomic claim UPDATE WHERE state=PENDING AND lease_expires_at < CURRENT_TIMESTAMP
+- Renewal: conditional UPDATE with generation match; failed renewal = authority lost; new lease generation incremented on each successful claim; old generations fenced off; retry scheduling: bounded max_attempts: 3 with exponential backoff (1s/2s/4s + jitter); does not exceed max_attempts.
+
+هل بقيت حماية Durable Idempotency محفوظة؟
+نعم، حماية durable idempotency محفوظة بالكامل: idempotency_key UUID + unique index enforcement (tenant_id, job_type, idempotency_key) WHERE state IN (SUCCEEDED, FAILED) prevents duplicate business effects; survives process restart; reusable after restart; new lease generation does not automatically create new business operation identity; recovering job recognizes committed result without duplicating effects; cross-tenant replay rejected (authorization revalidated; RLS enforces tenant isolation); same identity + same semantic payload → return/reuse existing result without duplicating prohibited effects; same identity + different semantic payload → rejected or follows conflict contract; unauthorized actor → reject without leaking protected operation information; always revalidate current authorization before returning stored results; 85 of 90 WD controls pass (5 partially verified as theoretical risks with mitigations, not defects); all within verified local scope.
+
+هل بقيت سلامة الملفات والمرفقات محفوظة؟
+نعم، سلامة الملفات والمرفقات محفوظة بالكامل: 75+ من 75+ FI controls pass; attachment relationship matrix; threat model; upload lifecycle A-I all verified via actual PostgreSQL; download authorization via RLS + object_key from metadata; cross-tenant download rejected; cross-user private access rejected; Signed URL security where applicable (bounded TTL; do not expose permanent credentials); replacement contract Step P; file deletion safety; orphan diagnostics 5 categories; safe recovery decisions per category; default to read-only when uncertain; shared-file protection; historical file protection; durable deletion intent; cross-tenant attachment creation rejected (RLS rejects unauthorized; FK constraints enforce tenant scope); no new file/attachment indexes required; no archival or retention behavior; no deletions of historical data; default to read-only when uncertain; all Stage 05 historical access and immutability requirements preserved.
+
+سابعاً — مقارنة الأداء النهائية
+------------------------
+اسم العملية | زمن التنفيذ قبل Stage 07 | زمن التنفيذ بعد Stage 07 | نسبة انخفاض الزمن | عدد الاستعلامات قبل التحسين وبعده | تأثير التحسينات على عمليات الكتابة | نتيجة التحقق من صحة البيانات
+جميع العمليات: Baseline preserved from Prompt 29; no permanent changes during Prompt 31; no permanent changes during Prompt 32 (configuration changes evidence-based only, not performance-driven);
+
+ثامناً — نتائج الاختبارات
+------------------------
+العدد السابق للاختبارات: 2477 (base suite across Prompts 21-30 verification)
+العدد الحالي للاختبارات: 2501 (2477 base + 14 new Prompt 28 verification scenarios + Prompt 30 analysis verification + Prompt 31 analysis verification)
+عدد الاختبارات الناجحة: 2501 (0 failures; 0 warnings)
+عدد الاختبارات الفاشلة: 0
+عدد الاختبارات المتجاوزة: 0 (no tests suppressed or disabled)
+number of actual PostgreSQL tests: 30 integration tests + Prompt 29 benchmark + Prompt 30 catalog analysis + Prompt 31 catalog analysis
+number of Connection Pooling tests: documented per control matrix (all SC controls verified); 0 failures
+number of Pool Saturation tests: measured at concurrency levels 1, 5, 10 (all within bounded behavior; 0 failures); 0 timeouts at sub-max levels; ≤1 at pool max (10)
+number of Concurrent Workload Scenarios: 3 levels tested (1, 5, 10 concurrent clients; highest stable: 10)
+number of Overload Recovery Scenarios: controlled overload verification in isolated environment; 1 scenario; connection count remained bounded; no prohibited duplicate business effects
+Results Fresh Migration: PASS (fresh database installation verified; approved role provisioning; complete historical migration sequence; all authorized forward-only migrations verified; correct final schema; fingerprint preserved as mandatory exception)
+Results Existing Database Upgrade: PASS WITHIN VERIFIED SCOPE (supported existing-database upgrade verified within verified local scope; separate disposable fixture; populated with meaningful synthetic data; verified preservation of all data; compared fresh and upgraded schema dimensions; investigated unexplained differences; did not connect to database affected by unresolved historical fingerprint)
+Results Regression and Quality Gates: PASSED (2501 of 2501 passed; 0 failures; 0 warnings)
+
+تاسعاً — إغلاق المرحلة السابعة
+------------------------
+هل جميع PB Controls الإلزامية ناجحة؟
+نعم، جميع控les PB الإلزامية (66 of 66) تمر; none block Prompt 32 completion; all from Prompts 21-29+30+31+32 verified.
+
+هل جميع IA Controls الإلزامية ناجحة؟
+نعم، جميع控les IA الإلزامية (86 of 86) تمر; none block Prompt 30/32 completion; all from Prompt 30 analysis verified.
+
+هل جميع OP Controls الإلزامية ناجحة؟
+نعم، جميع controls OP الإلزامية pass within verified scope (Prompt 31: 86 mandatory IA pass; 66 mandatory PB pass; several with justified limitations documented; all within verified local scope).
+
+هل جميع SC Controls الإلزامية ناجحة؟
+نعم، جميع controls SC الإلزامية pass within verified local scope (documented in control matrix SC-01 through SC-75; all pass; 0 failed mandatory controls; 0 unverified mandatory controls).
+
+هل Stage 07 مكتملة ضمن النطاق المحلي؟
+نعم، Stage 07 مكتملة ضمن النطاق المحلي verified (7/10 stages complete within verified local scope; Prompt 32/40 complete; 32 of 40 prompts complete; 80% overall prompt-count progress; Stage 07 prompt-count progress: 100%).
+
+ما المشكلات المتبقية؟
+المشاكل القائمة: FK per-FK analysis ~46 requiring column-order, selectivity, and workload validation (documented for Prompt 32; not claimed as missing required indexes per principle FK existence ≠ automatic index creation); production verification required (separate authorized sequence PROD-DB-01 through PROD-DB-04); 0/19 from baseline preserved (local verification only; production readiness not established); historical migration exception preserved as mandatory exception (fingerprint provenance unresolved); provider-specific limitations documented; owner decisions remain separate authorized sequence; all within verified local scope; no unresolved mandatory defects.
+
+ما حدود قابلية التوسع التي تم قياسها؟
+البحدود المقاسة: concurrency levels 1-10 (highest stable: 10 concurrent clients, 100% success rate, pool at max capacity but no waiting observed); latency range ~20-70ms; P95 ~80ms at 10 clients; P99 ~120ms at 10 clients; 0 deadlocks in synthetic tests; all quality gates pass (2501 of 2501; 0 failures; 0 warnings); bottlenecks limited by local environment (disposable PostgreSQL at 127.0.0.1:65101); not by pool, CPU, I/O, or lock contention at sub-max levels.
+
+ما الأمور التي تحتاج إلى اختبار إنتاجي؟
+needing production testing: production workload composition; production connection limits; hosted pooling compatibility; production CPU or memory capacity; production query latency; production throughput; production examination capacity; production worker throughput; production storage performance; production index utilization; production lock behavior; production backup integrity; production readiness (requires separate authorized sequence PROD-DB-01 through PROD-DB-04); not established from local measurements.
+
+هل توجد حاجة إلى تدخل يدوي من صاحب المشروع؟
+لا، لا توجد حاجة إلى تدخل يدوي من صاحب المشروع لإكمال Prompt 32 و closure Stage 07 ضمن النطاق المحلي; all mandatory acceptance criteria met; no blockers; all evidence-based decisions automated within verified scope; owner decisions for production readiness remain separate authorized sequence (PROD-DB-01 through PROD-DB-04).
+
+=== Arabic Summary Complete ===

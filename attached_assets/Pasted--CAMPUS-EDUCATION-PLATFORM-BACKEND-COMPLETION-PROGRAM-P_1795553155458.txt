@@ -1,0 +1,2639 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 10 OF 11
+# REPORTS, EXPORTS & API CONSOLIDATION
+
+You are now authorized to begin:
+
+# PHASE 10 — REPORTS, EXPORTS & API CONSOLIDATION
+
+Campus already contains substantial reporting functionality.
+
+The original Backend Discovery Audit identified:
+
+- Attendance reports
+- Personal attendance reports
+- Grade reports
+- Assignment reports
+- Assessment attempt reports
+- CSV exports
+- Reports V1
+- Reports V2
+- Existing authorization policies
+- Existing export size limits
+- Existing CSV formula-injection protections
+- Some reuse of canonical academic calculations
+
+Previous phases have strengthened API contracts, authentication, authorization, academic structure, academic workflows, communication, support, file security, and audit infrastructure.
+
+Phase 10 must bring the reporting layer into alignment with those improvements.
+
+The objective is:
+
+# MAKE THE EXISTING REPORTING AND EXPORT SYSTEM ACCURATE, AUTHORIZED, CONSISTENT, RELIABLE, AND MAINTAINABLE.
+
+Do not rebuild the entire reporting system.
+
+Do not invent unsupported reporting products.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before modifying anything, read the ACTUAL Phase 9 completion report.
+
+Proceed only if it ended with:
+
+`READY FOR PHASE 10 — REPORTS, EXPORTS & API CONSOLIDATION`
+
+If Phase 9 contains unresolved blocking defects:
+
+STOP.
+
+Do not bypass earlier phases.
+
+---
+
+# 2. PRIMARY OBJECTIVES
+
+Phase 10 must inspect and harden:
+
+1. Reports architecture
+2. Reports V1
+3. Reports V2
+4. Canonical academic calculations
+5. Attendance reports
+6. Grade reports
+7. Assignment reports
+8. Assessment reports
+9. Personal academic reports
+10. Report authorization
+11. Tenant isolation
+12. Resource-level report scope
+13. Report filters
+14. Pagination
+15. Sorting
+16. Aggregation correctness
+17. CSV exports
+18. Export authorization
+19. CSV formula-injection protection
+20. Export size limits
+21. Query efficiency
+22. API compatibility
+23. OpenAPI documentation
+24. Frontend integration
+25. Reporting regression tests
+
+---
+
+# 3. CORE ARCHITECTURAL PRINCIPLE
+
+Throughout this phase, preserve:
+
+# REPORT = AUTHORIZED PROJECTION OF CANONICAL DATA.
+
+A report is not an independent source of academic truth.
+
+Reports must consume the actual canonical academic state.
+
+Reports must not independently redefine:
+
+- attendance semantics
+- assessment scoring
+- assignment completion
+- grade visibility
+- academic enrollment
+- teacher authorization
+- student ownership
+
+---
+
+# 4. EXPORT ARCHITECTURAL PRINCIPLE
+
+Preserve:
+
+# EXPORT = AUTHORIZED REPRESENTATION OF THE REPORT.
+
+An export format must never increase the caller's access.
+
+A user must not receive additional rows, fields, private metadata, or academic information merely because they request CSV instead of JSON.
+
+---
+
+# 5. DATABASE BOUNDARY
+
+The dedicated Database Completion stage comes later.
+
+Do NOT:
+
+- create migrations
+- edit existing migrations
+- modify Drizzle schema
+- add reporting tables
+- add materialized views
+- add export-job tables
+- add indexes
+- modify constraints
+- modify RLS policies
+- change database roles
+
+If a correct reporting solution requires database changes, record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Do not create temporary insecure persistence workarounds.
+
+---
+
+# 6. SAFE LOCAL TEST ENVIRONMENT
+
+Use the isolated loopback-local PostgreSQL test environment established during Phase 0.5 and subsequent phases.
+
+Before DB-backed tests, reconfirm that the database:
+
+- is local
+- is isolated
+- is test-only
+- is separate from development
+- contains no production data
+
+Never use the remote database target from the default `.env`.
+
+All generated test exports must contain isolated test data only.
+
+---
+
+# 7. START WITH CURRENT ARCHITECTURE INSPECTION
+
+Before modifying code, inspect:
+
+- Reports V1 routes
+- Reports V2 routes
+- reporting services
+- report-specific queries
+- report authorization policies
+- attendance services
+- assignment services
+- assessment services
+- grade services
+- CSV utilities
+- export routes
+- shared report schemas
+- frontend API consumers
+- existing report tests
+- existing export tests
+- OpenAPI definitions
+
+Use the actual current repository.
+
+Do not assume earlier discovery findings remain unchanged after Phases 1–9.
+
+---
+
+# 8. REPORT FLOW MAP
+
+Map the actual reporting lifecycle:
+
+Authenticated caller
+
+→ tenant context
+
+→ report capability
+
+→ resource authorization
+
+→ validated filters
+
+→ authorized canonical query
+
+→ canonical calculation
+
+→ report projection
+
+→ pagination or bounded result
+
+→ JSON response or authorized export
+
+Identify any report path that bypasses part of this flow.
+
+---
+
+# REPORT INVENTORY
+
+# 9. COMPLETE REPORT INVENTORY
+
+Identify every currently registered, source-backed report.
+
+For each report document:
+
+- report name
+- domain
+- route
+- API version
+- service
+- canonical data source
+- supported filters
+- authorization
+- pagination
+- export support
+- frontend consumers
+- test coverage
+
+Do not count frontend visual concepts as working reports.
+
+---
+
+# 10. REPORT CLASSIFICATION
+
+Classify each report as:
+
+- CANONICAL ACTIVE
+- ACTIVE LEGACY
+- COMPATIBILITY
+- PARTIAL
+- UNREGISTERED
+- DEAD CANDIDATE
+- NOT SOURCE-BACKED
+
+Use actual evidence.
+
+---
+
+# 11. REPORT SOURCES
+
+Identify whether reports consume:
+
+- canonical services
+- canonical shared calculations
+- independent database queries
+- duplicated business logic
+- stored aggregates if real
+
+Determine which areas require consolidation.
+
+---
+
+# 12. DO NOT CREATE ANOTHER REPORT FRAMEWORK
+
+Preserve the current reporting architecture where it works.
+
+Do not introduce:
+
+- a second reporting engine
+- a generic business-intelligence platform
+- a large analytics framework
+- a new query language
+- a second ORM
+
+Targeted improvements are preferred.
+
+---
+
+# REPORTS V1 / V2
+
+# 13. V1 AND V2 INVENTORY
+
+Perform a detailed comparison of Reports V1 and Reports V2.
+
+Identify:
+
+- overlapping reports
+- unique V1 reports
+- unique V2 reports
+- different filters
+- different response contracts
+- different calculations
+- different authorization logic
+- different pagination behavior
+- different frontend consumers
+
+---
+
+# 14. CANONICAL API VERSION
+
+Determine which report version is canonical for each supported reporting workflow.
+
+Do not assume V2 automatically supersedes every V1 operation.
+
+Use current source and consumer evidence.
+
+---
+
+# 15. BACKWARD COMPATIBILITY
+
+Do NOT remove Reports V1 simply because Reports V2 exists.
+
+Existing web/native consumers may still depend on it.
+
+Identify actual usage before any modification.
+
+---
+
+# 16. SAFE CONSOLIDATION
+
+Where V1 and V2 perform the same business operation:
+
+prefer sharing canonical internal:
+
+- authorization
+- query construction
+- calculations
+- projection helpers
+- export utilities
+
+while preserving legitimate public API compatibility.
+
+---
+
+# 17. DIFFERENT CONTRACTS
+
+V1 and V2 may legitimately expose different response shapes.
+
+Do not force identical public contracts if doing so would break existing consumers.
+
+Internal logic may still be shared.
+
+---
+
+# 18. LEGACY ROUTE POLICY
+
+Establish a clear policy for active legacy routes.
+
+Possible classifications:
+
+- maintained compatibility
+- deprecated internally
+- canonical replacement available
+- future removal candidate
+
+Do not remove public routes without authorization and proven consumer migration.
+
+---
+
+# 19. DEPRECATION DOCUMENTATION
+
+Where appropriate, document legacy status using existing API documentation conventions.
+
+Do not invent an unsupported deprecation date.
+
+Do not claim that external consumers have migrated unless proven.
+
+---
+
+# 20. NO API V3
+
+Do not introduce `/api/v3`.
+
+This phase is consolidation and correctness, not a full API migration.
+
+---
+
+# CANONICAL CALCULATIONS
+
+# 21. CALCULATION INVENTORY
+
+Inspect academic calculations used by reporting services.
+
+Focus on:
+
+- attendance counts
+- attendance percentages
+- grade totals
+- grade summaries
+- assignment submission counts
+- assignment completion
+- assessment scores
+- assessment attempt counts
+
+Use actual implemented metrics.
+
+---
+
+# 22. SINGLE SOURCE OF TRUTH
+
+Where multiple modules calculate the same metric using identical semantics, identify the appropriate canonical implementation.
+
+Reuse existing domain services/helpers where practical.
+
+Do not create competing calculation engines.
+
+---
+
+# 23. CALCULATION CONSISTENCY
+
+For equivalent scope and metric definitions:
+
+canonical academic API result
+
+and
+
+report result
+
+should agree.
+
+Add parity tests where meaningful.
+
+---
+
+# 24. DIFFERENT METRIC DEFINITIONS
+
+Not every difference is necessarily a bug.
+
+Reports may intentionally use:
+
+- different populations
+- different denominators
+- different time windows
+- different release policies
+
+Document legitimate semantic differences.
+
+Do not force numerical equality between different metrics.
+
+---
+
+# 25. ZERO VS MISSING
+
+Preserve:
+
+`0 ≠ null ≠ missing`
+
+This is especially important for:
+
+- attendance counts
+- assessment scores
+- grade values
+- submission counts
+- completion percentages
+
+Do not use truthiness to erase valid zero values.
+
+---
+
+# 26. ROUNDING
+
+Inspect rounding behavior.
+
+Ensure equivalent metrics do not differ unnecessarily because one path rounds earlier than another.
+
+Preserve existing product rounding semantics.
+
+Do not introduce arbitrary precision rules.
+
+---
+
+# 27. DENOMINATORS
+
+Every percentage should use its actual intended denominator.
+
+Do not calculate percentages using:
+
+- unrelated students
+- unauthorized records
+- missing records treated incorrectly
+- inactive enrollments if excluded by policy
+- unreleased academic results when prohibited
+
+Verify actual domain definitions.
+
+---
+
+# 28. EMPTY DATASETS
+
+Reports with no authorized matching records should return the appropriate empty result.
+
+Do not fabricate:
+
+- zero-valued student grades
+- absence records
+- completed assessments
+- default student performance
+
+when records do not exist.
+
+---
+
+# ATTENDANCE REPORTS
+
+# 29. ATTENDANCE REPORT INVENTORY
+
+Inspect actual attendance reporting functionality.
+
+Determine:
+
+- report populations
+- session selection
+- date ranges
+- statuses
+- offering filters
+- student filters
+- risk/intelligence metrics if source-backed
+- personal attendance reports
+- export support
+
+---
+
+# 30. ATTENDANCE CANONICAL SEMANTICS
+
+Reuse the semantics verified in Phase 7.
+
+Do not redefine:
+
+- present
+- absent
+- late
+- excused
+- missing/unrecorded
+
+Use actual domain rules.
+
+---
+
+# 31. MISSING ATTENDANCE
+
+Critical:
+
+A missing attendance record must not silently become absence unless the canonical attendance policy explicitly defines this behavior.
+
+Verify this across:
+
+- report tables
+- summaries
+- percentages
+- exports
+- personal attendance reports
+
+---
+
+# 32. ATTENDANCE DENOMINATOR
+
+Inspect whether attendance percentage uses:
+
+- all scheduled sessions
+- recorded sessions
+- eligible sessions
+- another canonical definition
+
+Preserve actual semantics.
+
+Do not invent a formula.
+
+---
+
+# 33. ROSTER SCOPE
+
+Attendance reports must include only the students belonging to the relevant authorized roster according to current enrollment rules.
+
+Do not accidentally count students from unrelated Offerings or Cohorts.
+
+---
+
+# 34. HISTORICAL ATTENDANCE
+
+Verify reports respect historical academic context.
+
+Do not reinterpret historical attendance using an unrelated current enrollment without checking canonical rules.
+
+---
+
+# 35. STUDENT PERSONAL ATTENDANCE
+
+Students should access only their own authorized attendance records.
+
+A studentId filter must not allow Student A to access Student B.
+
+---
+
+# 36. TEACHER ATTENDANCE REPORTS
+
+Teacher reports must follow Teaching Assignment and resource-level scope.
+
+A Teacher role alone does not grant access to every attendance record in the institution.
+
+---
+
+# 37. ATTENDANCE REPORT LIMITS
+
+Preserve existing explicit roster/report size limits.
+
+The discovery audit indicated that excessive datasets may be rejected rather than silently truncated.
+
+Verify that behavior remains accurate.
+
+Do not silently omit records.
+
+---
+
+# GRADE REPORTS
+
+# 38. GRADE REPORT INVENTORY
+
+Inspect actual grade-report functionality.
+
+Determine:
+
+- grade items
+- grade records
+- academic context
+- published/released view
+- grade summaries
+- student reports
+- teacher/admin reports
+- CSV exports
+
+---
+
+# 39. CANONICAL GRADEBOOK
+
+Where reports already reuse canonical gradebook summaries, preserve and strengthen that relationship.
+
+Do not create an independent grade calculation system.
+
+---
+
+# 40. ZERO GRADE
+
+A legitimate grade of zero must remain zero in:
+
+- JSON
+- summaries
+- averages
+- CSV
+- report tables
+
+It must not become an empty cell unless the canonical export contract explicitly represents values differently.
+
+---
+
+# 41. MISSING GRADE
+
+A missing grade must remain distinguishable from a recorded grade of zero.
+
+Do not fabricate values.
+
+---
+
+# 42. GRADE RELEASE PRIVACY
+
+A Student-facing report must not reveal:
+
+- draft grades
+- unreleased grades
+- staff-only comments
+- internal grade history
+
+unless current product policy explicitly permits them.
+
+---
+
+# 43. EXPORT RELEASE PRIVACY
+
+A Student must not obtain unreleased grades by exporting a report.
+
+The CSV path must apply the same visibility policy as the corresponding authorized report.
+
+---
+
+# 44. TEACHER GRADE REPORTS
+
+Verify Teacher scope derives from actual Teaching Assignments and Offering relationships.
+
+Do not allow arbitrary studentId or offeringId filters to broaden access.
+
+---
+
+# 45. HISTORICAL GRADE REPORTS
+
+Verify historical grades remain associated with the correct Academic Year, Term and Offering.
+
+Do not recompute history using unrelated current academic relationships.
+
+---
+
+# 46. GRADE HISTORY
+
+If reports expose grade history:
+
+verify explicit authorization.
+
+Student access to current released grades does not automatically authorize all internal change history.
+
+---
+
+# 47. ADVANCED GRADING BOUNDARY
+
+Do NOT introduce:
+
+- GPA
+- cumulative GPA
+- weighted grade categories
+- class rank
+- degree classification
+- transcript approval
+- graduation calculations
+
+unless already source-backed and approved.
+
+Record unsupported concepts as Product Gaps.
+
+---
+
+# ASSIGNMENT REPORTS
+
+# 48. ASSIGNMENT REPORT INVENTORY
+
+Inspect actual reporting for:
+
+- assignments
+- submissions
+- completion
+- missing submissions
+- late submissions
+- grading status
+
+Use actual source-backed metrics.
+
+---
+
+# 49. ASSIGNMENT VISIBILITY
+
+Reports must preserve assignment visibility rules.
+
+A Student-facing report must not expose private draft assignments.
+
+---
+
+# 50. SUBMISSION STATUS
+
+Reuse the canonical Assignment Submission lifecycle.
+
+Do not independently redefine:
+
+- submitted
+- missing
+- late
+- resubmitted
+- graded
+
+---
+
+# 51. MISSING SUBMISSIONS
+
+Determine when a missing submission becomes reportable as missing according to current product semantics.
+
+Do not assume every Student without a submission has failed an assignment.
+
+Consider eligibility and deadline rules.
+
+---
+
+# 52. LATE SUBMISSION CALCULATION
+
+Use canonical server-authoritative timestamps and existing late-submission policy.
+
+Do not calculate lateness differently in reports and domain services.
+
+---
+
+# 53. ASSIGNMENT REPORT OWNERSHIP
+
+Student-facing assignment reports must contain only the Student's authorized data.
+
+Teacher reports must be restricted to authorized academic scope.
+
+---
+
+# 54. SUBMISSION ATTACHMENTS
+
+Reports must not expose unrestricted private file references or signed URLs for submission attachments.
+
+Use Phase 8 file authorization for actual attachment access.
+
+---
+
+# ASSESSMENT REPORTS
+
+# 55. ASSESSMENT REPORT INVENTORY
+
+Inspect actual reporting for:
+
+- assessments
+- attempts
+- scores
+- completed attempts
+- active attempts
+- expired attempts
+- assessment summaries
+
+Use actual source-backed states and metrics.
+
+---
+
+# 56. CANONICAL ATTEMPT STATES
+
+Reports must use the same attempt state definitions established in Phase 7.
+
+Do not independently reinterpret:
+
+- started
+- active
+- submitted
+- completed
+- expired
+
+Use actual enums.
+
+---
+
+# 57. ATTEMPT COUNTS
+
+Distinguish:
+
+- number of attempts
+- number of participating students
+- number of submitted attempts
+- number of completed assessments
+
+These are not necessarily equivalent metrics.
+
+Use accurate labels and semantics.
+
+---
+
+# 58. MULTIPLE ATTEMPTS
+
+If multiple attempts are supported:
+
+determine how reports select or aggregate scores.
+
+Possible policies may include:
+
+- latest attempt
+- highest attempt
+- all attempts
+- released attempt
+
+Do not invent a selection policy.
+
+Use canonical domain behavior.
+
+---
+
+# 59. SCORE ACCURACY
+
+Reuse canonical assessment scoring.
+
+Do not independently rescore attempts in the reporting layer unless existing architecture explicitly requires a shared canonical calculation.
+
+---
+
+# 60. ZERO SCORE
+
+Preserve legitimate scores of zero.
+
+Do not confuse:
+
+- zero score
+- unanswered attempt
+- incomplete attempt
+- missing result
+
+---
+
+# 61. ANSWER-KEY PRIVACY
+
+Critical:
+
+Reports and exports must never expose correct answers before the established release policy permits.
+
+Inspect:
+
+- assessment reports
+- attempt reports
+- exported columns
+- nested response fields
+- OpenAPI schemas
+
+Fix genuine privacy exposure immediately.
+
+---
+
+# 62. ATTEMPT OWNERSHIP
+
+Student A must not retrieve Student B's assessment attempts through reporting routes.
+
+Teacher access must follow actual authorized Offering scope.
+
+---
+
+# 63. RESULT RELEASE
+
+Preserve the actual assessment result-visibility policy.
+
+Do not bypass result release through report aggregation or export.
+
+---
+
+# PERSONAL ACADEMIC REPORTS
+
+# 64. PERSONAL REPORT INVENTORY
+
+Identify source-backed Student/Teacher personal reports.
+
+Do not invent new dashboards or analytics engines.
+
+---
+
+# 65. SERVER-CONTROLLED IDENTITY
+
+For genuinely personal report endpoints, derive identity from the authenticated context.
+
+Do not trust arbitrary client-provided user identifiers.
+
+---
+
+# 66. PERSONAL REPORT CONSISTENCY
+
+Verify personal reports agree with equivalent authorized academic views.
+
+Examples:
+
+- personal attendance
+- own grades
+- own assessment results
+
+Use actual supported reports.
+
+---
+
+# 67. PERSONAL REPORT HISTORY
+
+Preserve authorized historical access according to product policy.
+
+Do not accidentally expose another academic year's private records belonging to someone else.
+
+---
+
+# REPORT AUTHORIZATION
+
+# 68. AUTHORIZATION MAP
+
+Create an internal map of authorization for every active report.
+
+Identify:
+
+- required capability
+- tenant scope
+- student scope
+- teaching scope
+- administrative scope
+- export scope
+
+---
+
+# 69. AUTHORIZATION BEFORE QUERY
+
+Apply authorization as early as practical.
+
+Do not retrieve an unrestricted institution-wide result and depend on frontend hiding.
+
+Prefer authorized query construction.
+
+---
+
+# 70. CAPABILITY VS RESOURCE SCOPE
+
+A permission such as:
+
+`reports.read`
+
+does not necessarily authorize every report and every academic resource.
+
+Verify report-specific scope.
+
+---
+
+# 71. TENANT ISOLATION
+
+Every tenant report must remain scoped to the correct institution.
+
+A valid identifier from another institution must not expand access.
+
+---
+
+# 72. STUDENT ISOLATION
+
+Students must not access private reports for other Students.
+
+Test direct identifiers and supported filters.
+
+---
+
+# 73. TEACHER ISOLATION
+
+Teachers must not access unrelated Offering reports merely because they have the Teacher role.
+
+Use canonical Teaching Assignment relationships.
+
+---
+
+# 74. TENANT ADMIN
+
+Tenant Admin may have broader institutional reporting rights according to explicit capabilities.
+
+Keep tenant boundaries intact.
+
+---
+
+# 75. PLATFORM ADMIN
+
+Preserve:
+
+`Platform Admin does not automatically receive unrestricted tenant academic access.`
+
+This includes access through:
+
+- report APIs
+- CSV exports
+- aggregated reports
+- administrative filters
+
+Do not introduce a reporting bypass.
+
+---
+
+# 76. PLATFORM REPORTS
+
+If legitimate platform-level reports exist:
+
+preserve their explicit purpose and authorized scope.
+
+Do not use platform reports to expose individual academic data without a source-backed policy.
+
+---
+
+# 77. FILTERS DO NOT AUTHORIZE
+
+Every report filter must narrow an already-authorized dataset.
+
+Examples:
+
+- institutionId
+- academicYearId
+- termId
+- offeringId
+- cohortId
+- studentId
+- teacherId
+
+A filter must never grant access.
+
+---
+
+# 78. PARENT-CHILD RELATIONSHIPS
+
+Validate combinations of report filters.
+
+Examples:
+
+- Term belongs to Academic Year
+- Offering belongs to the requested academic context
+- Student is within the authorized Offering where relevant
+
+Use Phase 6 academic relationship rules.
+
+---
+
+# 79. AGGREGATED DATA PRIVACY
+
+Aggregated reports may still reveal private information.
+
+Do not assume aggregation automatically removes authorization requirements.
+
+Apply existing product privacy and visibility rules.
+
+---
+
+# 80. OUTPUT FIELD MINIMIZATION
+
+Reports must not unnecessarily return:
+
+- authentication identifiers
+- access tokens
+- provider metadata
+- private support messages
+- correct assessment answers
+- signed storage URLs
+- internal database fields
+
+Use explicit report projections.
+
+---
+
+# REPORT CONTRACTS
+
+# 81. PHASE 1 CONTRACT INTEGRATION
+
+Use the canonical API foundation established in Phase 1.
+
+Preserve:
+
+- validation
+- response contracts
+- errors
+- pagination conventions
+- filtering conventions
+- shared schemas
+- OpenAPI
+
+---
+
+# 82. REQUEST VALIDATION
+
+Validate report inputs.
+
+Inspect actual supported:
+
+- IDs
+- enum filters
+- date ranges
+- page/limit
+- sort fields
+- search fields
+- export format
+
+Do not accept arbitrary values silently.
+
+---
+
+# 83. DATE RANGES
+
+Validate:
+
+- date format
+- start/end ordering
+- relevant maximum ranges where supported
+
+Do not silently change timezone interpretation.
+
+---
+
+# 84. ACADEMIC CONTEXT
+
+Verify Academic Year and Term filtering is explicit and consistent.
+
+Do not silently select an unrelated current year.
+
+---
+
+# 85. PAGINATION
+
+Inspect report pagination.
+
+Ensure:
+
+- bounded page size
+- correct metadata
+- consistent totals
+- deterministic ordering
+
+Do not paginate an aggregate report incorrectly if its contract requires a complete bounded dataset.
+
+---
+
+# 86. TOTAL COUNTS
+
+Total counts must use the same authorized scope and validated filters as returned rows.
+
+Avoid leaking unauthorized populations through count metadata.
+
+---
+
+# 87. SUMMARY SCOPE
+
+If a report returns both:
+
+- paginated rows
+- overall summary
+
+ensure the distinction is explicit.
+
+Do not calculate overall totals only from the current page unless the contract intentionally defines page-level totals.
+
+---
+
+# 88. SORTING
+
+Use validated sort fields and directions.
+
+Avoid arbitrary SQL identifier interpolation.
+
+Ensure stable ordering for equal sort values.
+
+---
+
+# 89. FILTER CONSISTENCY
+
+Where JSON and CSV support equivalent filters, ensure both apply the same filter semantics.
+
+Do not silently ignore filters in the export path.
+
+---
+
+# 90. EMPTY STATES
+
+Return correct empty-report structures.
+
+Do not return fake rows or artificial summary values solely to populate frontend charts.
+
+---
+
+# 91. ERROR HANDLING
+
+Use established safe API errors for:
+
+- invalid filter
+- invalid date range
+- forbidden report
+- unsupported export
+- excessive dataset size
+- missing academic resource
+
+Do not expose SQL or internal provider details.
+
+---
+
+# CSV EXPORTS
+
+# 92. EXPORT INVENTORY
+
+Identify every currently supported export endpoint.
+
+Determine:
+
+- report source
+- supported format
+- authorization
+- filters
+- selected columns
+- size limits
+- generation strategy
+- response headers
+- test coverage
+
+---
+
+# 93. PRESERVE EXISTING CSV FUNCTIONALITY
+
+Campus already contains source-backed CSV exports.
+
+Improve the existing implementation.
+
+Do not create a second CSV framework without justification.
+
+---
+
+# 94. REPORT AND EXPORT PARITY
+
+For equivalent caller, filters, report semantics and dataset scope:
+
+the CSV export must contain the authorized report data it claims to represent.
+
+An export may legitimately include all authorized filtered rows rather than only the current JSON page.
+
+Document this distinction.
+
+---
+
+# 95. EXPORT AUTHORIZATION
+
+Apply the same capability, tenant and resource authorization to exports as to the corresponding report.
+
+Do not create a separate weaker export-access policy.
+
+---
+
+# 96. EXPORT FIELD AUTHORIZATION
+
+Even if a row is authorized, some fields may remain private.
+
+CSV must respect field-level visibility.
+
+Do not include internal data solely because CSV supports additional columns.
+
+---
+
+# 97. CSV FORMULA INJECTION
+
+The discovery audit identified existing CSV formula-injection protections.
+
+Inspect and verify them.
+
+Ensure untrusted textual values cannot become executable spreadsheet formulas.
+
+Review relevant prefixes such as:
+
+- `=`
+- `+`
+- `-`
+- `@`
+- leading control characters
+- whitespace-based bypasses where applicable
+
+Preserve legitimate numeric values using type-aware handling.
+
+Do not corrupt legitimate grades or numeric measurements.
+
+---
+
+# 98. CSV ESCAPING
+
+Verify correct handling of:
+
+- commas
+- double quotes
+- line breaks
+- carriage returns
+- empty strings
+- null values
+
+Use existing safe CSV utilities.
+
+Do not implement fragile string concatenation.
+
+---
+
+# 99. ARABIC AND ENGLISH
+
+CSV exports must preserve Unicode.
+
+Verify Arabic:
+
+- names
+- subject titles
+- institution names
+- course labels
+
+remain readable and correctly encoded.
+
+Do not change canonical stored text.
+
+---
+
+# 100. CSV ENCODING
+
+Inspect actual encoding strategy.
+
+If the project uses UTF-8 and a BOM for compatibility, preserve intentional behavior.
+
+Do not add or remove BOM behavior blindly.
+
+---
+
+# 101. CSV HEADER ROW
+
+Ensure column headers correctly match actual exported data.
+
+Do not label:
+
+- attempt count as student count
+- missing grade as zero
+- attendance ratio as percentage without proper conversion
+
+---
+
+# 102. CSV COLUMN ORDER
+
+Preserve stable column ordering according to existing export contracts.
+
+Avoid unintended breaking changes for consumers using exported files.
+
+---
+
+# 103. CSV COLUMN CONSISTENCY
+
+Every row should have the expected number of fields.
+
+Optional/null values must not shift later columns.
+
+---
+
+# 104. CSV FILENAME
+
+Use safe deterministic filenames.
+
+Prevent:
+
+- unsafe path characters
+- response header injection
+- accidental inclusion of private identifiers
+- exposure of internal storage paths
+
+Do not hardcode production domains.
+
+---
+
+# 105. DOWNLOAD HEADERS
+
+Inspect appropriate headers such as:
+
+- Content-Type
+- Content-Disposition
+- cache-related headers where necessary
+
+Private academic exports should not become publicly cacheable through incorrect response configuration.
+
+---
+
+# 106. EXPORT SIZE LIMITS
+
+Preserve and review existing bounded export behavior.
+
+A request exceeding permitted size should fail explicitly according to the API contract.
+
+Do not silently truncate CSV data.
+
+---
+
+# 107. MEMORY USAGE
+
+Inspect whether CSV generation:
+
+- builds the entire dataset in memory
+- streams rows
+- uses bounded buffers
+
+Use the existing architecture.
+
+Optimize obvious avoidable memory issues without introducing an unnecessary export infrastructure.
+
+---
+
+# 108. STREAMING EXPORTS
+
+If streaming already exists:
+
+verify errors, authorization and connection handling.
+
+If absent:
+
+do not automatically introduce streaming unless existing bounded synchronous exports are demonstrably insufficient and the improvement can be implemented safely without database redesign.
+
+---
+
+# 109. ASYNCHRONOUS EXPORTS
+
+Do NOT introduce a full async export-job system automatically.
+
+If large exports genuinely require:
+
+- persistent job state
+- generated file storage
+- download expiry
+- durable ownership
+
+record the necessary Product/Database dependencies.
+
+---
+
+# 110. XLSX AND PDF
+
+Do NOT automatically implement:
+
+- Excel/XLSX export
+- PDF export
+- Word export
+
+The previous discovery did not establish these as complete source-backed features.
+
+Report them as Product Gaps or future approved extensions.
+
+Do not create fake export buttons or placeholder files.
+
+---
+
+# 111. AUDIT EXPORT
+
+If Audit Log CSV export is already source-backed:
+
+verify it preserves Phase 9:
+
+- audit authorization
+- tenant scope
+- safe metadata
+- privacy
+
+Do not create audit exports if unsupported.
+
+---
+
+# 112. SUPPORT EXPORT
+
+If support reporting/export exists:
+
+ensure internal notes and staff-only fields remain protected.
+
+Do not expose internal support data through generic CSV serialization.
+
+Do not introduce support export automatically.
+
+---
+
+# 113. EXPORT RATE LIMITS
+
+Review existing protections for expensive export requests.
+
+Reuse the Phase 2 rate-limit architecture where appropriate.
+
+Do not introduce arbitrary restrictions without understanding current legitimate usage.
+
+---
+
+# 114. EXPORT RETRIES
+
+A failed export request should not create unintended persistent side effects.
+
+Do not blindly retry operations if the existing export architecture creates stored files or job records.
+
+---
+
+# 115. EXPORT AUDITABILITY
+
+If the existing architecture audits sensitive administrative exports:
+
+preserve it.
+
+Do not record the complete exported private dataset in audit metadata.
+
+---
+
+# PERFORMANCE AND QUERY QUALITY
+
+# 116. REPORT QUERY INVENTORY
+
+Inspect how each important report retrieves its data.
+
+Identify:
+
+- repeated queries
+- N+1 patterns
+- unnecessarily broad joins
+- unbounded reads
+- repeated aggregation
+- duplicate report calculations
+
+---
+
+# 117. QUERY SCOPE
+
+Apply authorized tenant/resource restrictions as close to the query as practical.
+
+Do not retrieve large unauthorized datasets for later filtering.
+
+---
+
+# 118. N+1 QUERIES
+
+Fix meaningful, straightforward N+1 issues where possible using the existing schema.
+
+Do not perform a database redesign.
+
+---
+
+# 119. AGGREGATION STRATEGY
+
+Use the appropriate existing query/service strategy.
+
+Do not automatically move every calculation into SQL or every calculation into JavaScript.
+
+Correctness, maintainability and bounded execution are the priorities.
+
+---
+
+# 120. UNBOUNDED RESULTS
+
+Identify report queries capable of returning unrealistic dataset sizes.
+
+Introduce safe API-level bounds where compatible with the current contract.
+
+Database index/schema requirements must be deferred.
+
+---
+
+# 121. DATABASE INDEX DEPENDENCIES
+
+If report performance clearly depends on missing indexes, record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Include:
+
+- affected query
+- relevant filtering/join pattern
+- expected impact
+- proposed future verification
+
+Do not create indexes.
+
+---
+
+# 122. MATERIALIZED VIEWS
+
+Do not create materialized views.
+
+If evidence suggests they may become necessary at scale, record a future Database/Architecture consideration.
+
+Do not introduce premature complexity.
+
+---
+
+# 123. CACHING
+
+If reporting caches already exist:
+
+verify keys include appropriate:
+
+- tenant
+- user
+- authorization scope
+- filters
+- academic context
+
+Do not introduce caching merely to improve an unmeasured performance concern.
+
+---
+
+# 124. STALE AUTHORIZATION
+
+A cached report must not remain accessible after the caller loses the relevant permission or resource relationship.
+
+Where caching exists, inspect authorization and invalidation behavior.
+
+---
+
+# 125. REPORT FRESHNESS
+
+Determine whether reports are:
+
+- live projections
+- cached
+- precomputed
+
+Do not claim real-time results unless implementation supports them.
+
+---
+
+# 126. CONSISTENT READS
+
+Where one report requires several related queries:
+
+consider whether concurrent mutations could create inconsistent summaries.
+
+Use current transaction/read-consistency architecture where appropriate.
+
+Do not add broad expensive locks.
+
+---
+
+# 127. NO PRODUCTION LOAD TESTING
+
+Do not perform:
+
+- production load tests
+- production report generation
+- remote database benchmarking
+
+Local controlled verification is allowed.
+
+---
+
+# FRONTEND AND API INTEGRATION
+
+# 128. FRONTEND CONSUMER INVENTORY
+
+Inspect current frontend consumers for:
+
+- Reports pages
+- academic dashboards
+- attendance views
+- grade summaries
+- assessment reports
+- CSV downloads
+
+Identify actual V1/V2 usage.
+
+---
+
+# 129. PRESERVE CLOSED FRONTEND
+
+The frontend redesign is already closed.
+
+Do not redesign:
+
+- report screens
+- chart cards
+- export interfaces
+- navigation
+- academic dashboards
+
+Make only minimal coordinated changes required to preserve correct API contracts.
+
+---
+
+# 130. SHARED TYPES
+
+Reuse canonical shared reporting schemas/types.
+
+Avoid duplicated frontend/backend definitions where they represent identical public contracts.
+
+Do not expose internal database types to frontend consumers.
+
+---
+
+# 131. FRONTEND CALCULATIONS
+
+Inspect whether the frontend independently calculates metrics already available from canonical backend reports.
+
+Where duplication causes incorrect behavior, coordinate a minimal fix.
+
+Do not remove legitimate presentation-only calculations unnecessarily.
+
+---
+
+# 132. CHART DATA
+
+Reports used by charts must contain truthful values.
+
+Do not fabricate:
+
+- trends
+- percentages
+- student counts
+- performance indicators
+
+to fill visual placeholders.
+
+---
+
+# 133. LEGACY FRONTEND CALLS
+
+If existing frontend code still uses V1:
+
+preserve compatibility.
+
+A deliberate migration to V2 is allowed only when:
+
+- behavior is equivalent or intentionally improved
+- authorization remains intact
+- consumers and tests are updated
+- no unrelated UI redesign occurs
+
+---
+
+# 134. NATIVE COMPATIBILITY
+
+Campus uses the shared web/native application architecture.
+
+Do not introduce a separate native reporting API.
+
+Preserve source-backed API compatibility.
+
+---
+
+# 135. OPENAPI
+
+Review all touched report/export route definitions.
+
+Verify:
+
+- request filters
+- pagination
+- authorization
+- response schemas
+- CSV response type
+- error responses
+- API version descriptions
+
+Do not document unsupported export formats.
+
+---
+
+# 136. API DOCUMENTATION ACCURACY
+
+Document the distinction between:
+
+- report result scope
+- summary scope
+- paginated rows
+- full filtered exports
+- export limits
+
+where the current API documentation architecture supports it.
+
+---
+
+# TESTING REQUIREMENTS
+
+# 137. TEST STRATEGY
+
+Add meaningful regression tests for actual changed behavior.
+
+Prioritize:
+
+- canonical calculation parity
+- authorization
+- cross-tenant isolation
+- Student privacy
+- Teacher scope
+- grade release
+- assessment answer privacy
+- filters
+- pagination
+- CSV correctness
+- export parity
+
+Use the established local isolated test environment.
+
+---
+
+# 138. V1/V2 PARITY TESTS
+
+Where V1 and V2 represent equivalent report semantics, test:
+
+- same authorized population
+- same equivalent filters
+- same canonical calculation results
+
+Do not require identical public response envelopes if contracts intentionally differ.
+
+---
+
+# 139. ATTENDANCE REPORT TESTS
+
+Test representative:
+
+- valid attendance report
+- missing/unrecorded attendance
+- legitimate zero counts
+- correct denominator
+- correct roster
+- date filtering
+- unauthorized Teacher
+- cross-tenant denial
+- Student personal access
+
+---
+
+# 140. GRADE REPORT TESTS
+
+Test representative:
+
+- released grades
+- unreleased grades excluded from Student view
+- recorded zero
+- missing grade
+- correct canonical summary
+- unrelated Teacher denied
+- cross-student denial
+- cross-tenant denial
+
+---
+
+# 141. ASSIGNMENT REPORT TESTS
+
+Test representative:
+
+- correct assignment population
+- submission states
+- late behavior
+- missing submission semantics
+- unauthorized academic context
+- cross-student access denial
+
+---
+
+# 142. ASSESSMENT REPORT TESTS
+
+Test representative:
+
+- attempt state correctness
+- score correctness
+- legitimate zero score
+- multiple-attempt behavior if supported
+- result-release policy
+- answer-key privacy
+- unauthorized attempt access
+
+---
+
+# 143. PLATFORM ADMIN TEST
+
+Explicitly verify that Platform Admin cannot obtain arbitrary private tenant academic reports or exports without the applicable legitimate tenant/resource authorization.
+
+---
+
+# 144. FILTER AUTHORIZATION TESTS
+
+Test malicious or invalid combinations of legitimate IDs.
+
+Examples:
+
+- authorized Offering + unrelated Student
+- authorized tenant + foreign Cohort
+- valid Academic Year + unrelated Term
+
+These must not expand access.
+
+---
+
+# 145. PAGINATION TESTS
+
+Test:
+
+- valid page
+- maximum page size
+- invalid limits
+- stable ordering
+- consistent authorized totals
+- empty result
+
+Use actual report contracts.
+
+---
+
+# 146. REPORT/EXPORT PARITY TESTS
+
+For an equivalent authorized report:
+
+verify CSV rows and fields correspond to the permitted filtered dataset.
+
+Test pagination differences according to documented semantics.
+
+Ensure exports never include unauthorized fields.
+
+---
+
+# 147. CSV FORMULA-INJECTION TESTS
+
+Add or strengthen tests for untrusted textual values that could be interpreted as spreadsheet formulas.
+
+Include relevant whitespace/control-character cases.
+
+Verify legitimate numeric values remain valid.
+
+---
+
+# 148. CSV ESCAPING TESTS
+
+Test:
+
+- commas
+- quotes
+- line breaks
+- empty fields
+- Arabic text
+- Unicode
+- consistent column count
+
+---
+
+# 149. CSV LIMIT TESTS
+
+Test:
+
+- valid bounded export
+- dataset exactly at the supported limit
+- dataset exceeding the limit
+
+Excessive exports must not silently truncate.
+
+---
+
+# 150. CSV HEADER TESTS
+
+Where relevant, verify:
+
+- safe filename
+- correct content type
+- correct content disposition
+- appropriate private-data caching behavior
+
+---
+
+# 151. PERFORMANCE REGRESSION TESTS
+
+Where a meaningful query optimization is implemented, add targeted verification when practical.
+
+Do not create fragile tests dependent on tiny wall-clock timing differences.
+
+---
+
+# 152. FULL REPORT SECURITY TESTS
+
+Verify authorization across:
+
+- Student
+- Teacher
+- Tenant Admin
+- Platform Admin
+- unauthenticated user
+
+Use actual report policies.
+
+---
+
+# 153. FRONTEND REGRESSION TESTS
+
+If shared contracts or frontend report consumers change, run relevant web tests.
+
+Ensure existing report pages remain compatible.
+
+Do not modify tests solely to accept accidental regressions.
+
+---
+
+# 154. TARGETED TESTS FIRST
+
+During implementation run targeted tests for:
+
+- Reports V1
+- Reports V2
+- Attendance reports
+- Grade reports
+- Assignment reports
+- Assessment reports
+- CSV exports
+- report authorization
+
+After the final source change, run the complete quality pipeline.
+
+---
+
+# FINAL QUALITY GATES
+
+# 155. TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or current canonical equivalent.
+
+Must PASS.
+
+---
+
+# 156. LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+or current canonical equivalent.
+
+Must PASS.
+
+Do not suppress legitimate errors.
+
+---
+
+# 157. FULL REPOSITORY TEST SUITE
+
+Run the complete canonical repository test workflow using the verified isolated loopback-local PostgreSQL test database.
+
+Report actual:
+
+- API files/tests
+- Database unit files/tests
+- Database integration files/tests
+- Web files/tests
+- total files
+- total passed
+- total failed
+- total skipped
+
+Do not reuse previous phase results.
+
+---
+
+# 158. BUILD
+
+Run the canonical supported local/development build.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 159. OPENAPI
+
+Run current OpenAPI contract verification.
+
+All touched report/export routes must remain accurately documented.
+
+---
+
+# 160. DB CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current canonical equivalent.
+
+Known migration-order warnings may remain involving:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+Do not modify migrations to suppress these warnings.
+
+---
+
+# 161. DATABASE SAFETY
+
+Confirm:
+
+- isolated loopback-local test DB used
+- no remote database contact
+- no production data access
+- no schema changes
+- no migration edits
+- no RLS policy changes
+
+---
+
+# 162. GIT SAFETY
+
+Unless separately authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Read-only Git inspection is allowed.
+
+Preserve all earlier working-tree changes.
+
+Phase 10 source edits may remain in the working tree.
+
+---
+
+# 163. NO DEPLOYMENT
+
+Do not:
+
+- deploy API
+- deploy frontend
+- modify hosted Supabase
+- modify production configuration
+- export real user data
+- contact production providers
+
+---
+
+# 164. DATABASE PHASE HANDOFF
+
+Record actual database-dependent findings.
+
+Potential categories include:
+
+- reporting indexes
+- composite relationship constraints
+- historical academic integrity
+- query performance
+- RLS requirements
+- durable export-job persistence
+- retention
+- materialized reporting projections
+
+Only report actual evidence.
+
+Do not implement database changes.
+
+---
+
+# 165. PRODUCT GAPS
+
+Explicitly separate unsupported reporting products such as:
+
+- PDF reports
+- XLSX exports
+- advanced business intelligence
+- custom report builders
+- scheduled reports
+- asynchronous export centers
+- accreditation analytics
+- GPA/transcript analytics
+
+Do not build them automatically.
+
+---
+
+# 166. PHASE 11 HANDOFF
+
+Record actual findings that require the final Operations/Performance phase.
+
+Potential categories:
+
+- expensive report queries
+- export rate limits
+- observability
+- slow-query diagnostics
+- process memory usage
+- operational limits
+- infrastructure scalability
+- backend dependency issues
+
+Do not begin Phase 11 automatically.
+
+---
+
+# 167. PHASE 10 SUCCESS CRITERIA
+
+Phase 10 may be marked COMPLETE only if:
+
+1. All active source-backed report families have been inventoried.
+2. Reports V1/V2 relationship is understood.
+3. Legacy compatibility is preserved.
+4. Equivalent report calculations reuse canonical academic logic where appropriate.
+5. Attendance semantics remain correct.
+6. Missing attendance is not incorrectly treated as absence.
+7. Zero grades remain distinct from missing grades.
+8. Assignment reports preserve canonical submission semantics.
+9. Assessment reports preserve canonical attempt/scoring semantics.
+10. Assessment answer keys remain protected.
+11. Grade release privacy is preserved.
+12. Report authorization is resource-aware.
+13. Cross-tenant report access is denied.
+14. Cross-student report access is denied.
+15. Teacher report scope is correctly enforced.
+16. Platform Admin tenant boundaries remain intact.
+17. Report filters cannot elevate authorization.
+18. Pagination and totals remain consistent.
+19. CSV uses the corresponding authorized report scope.
+20. CSV does not expose unauthorized fields.
+21. CSV formula-injection protections are verified.
+22. CSV escaping and Unicode behavior are correct.
+23. Export limits are explicit and safe.
+24. No silent export truncation is introduced.
+25. Meaningful query inefficiencies are improved where safe.
+26. Existing frontend consumers remain compatible.
+27. OpenAPI accurately reflects touched routes.
+28. No unsupported reporting products were invented.
+29. No database schema/migration changes occurred.
+30. Meaningful regression tests pass.
+31. Typecheck passes.
+32. Lint passes.
+33. Full repository tests pass after final changes.
+34. Build passes.
+35. No Critical or High Phase 10 application-level blocker remains.
+
+---
+
+# REQUIRED FINAL REPORT
+
+# 168. FIRST LINE
+
+The first line must be exactly:
+
+`PHASE 10 — COMPLETE`
+
+or:
+
+`PHASE 10 — NOT COMPLETE`
+
+Do not force completion.
+
+---
+
+# 169. STARTING STATE
+
+Report:
+
+- Phase 9 readiness consumed
+- branch
+- starting HEAD
+- initial working-tree state
+- isolated local test database strategy
+
+---
+
+# 170. REPORT INVENTORY MATRIX
+
+Provide:
+
+| Report | API Version | Canonical Source | Authorization Scope | Export | Final Status |
+|---|---|---|---|---|---|
+
+Include actual source-backed reports only.
+
+---
+
+# 171. DOMAIN STATUS MATRIX
+
+Provide:
+
+| Domain | Previous State | Final State | Main Hardening | Remaining Gap |
+|---|---|---|---|---|
+| Reports V1 | | | | |
+| Reports V2 | | | | |
+| Attendance Reports | | | | |
+| Grade Reports | | | | |
+| Assignment Reports | | | | |
+| Assessment Reports | | | | |
+| Personal Reports | | | | |
+| Report Authorization | | | | |
+| Filters/Pagination | | | | |
+| CSV Exports | | | | |
+| API Compatibility | | | | |
+| Query Performance | | | | |
+
+Use actual evidence.
+
+---
+
+# 172. IMPLEMENTED CHANGES
+
+For every meaningful change, report:
+
+- file/module
+- original problem
+- implementation
+- correctness/security impact
+- compatibility impact
+- regression coverage
+
+Do not list trivial formatting edits.
+
+---
+
+# 173. V1/V2 CONSOLIDATION REPORT
+
+Report:
+
+- active V1 routes
+- active V2 routes
+- shared logic
+- canonical versions by report
+- remaining legacy compatibility
+- consumer migrations if any
+- intentionally preserved differences
+- future removal candidates if proven
+
+Do not claim all V1 routes were removed unless actually authorized and implemented.
+
+---
+
+# 174. CANONICAL CALCULATION REPORT
+
+For each academic domain, report:
+
+- canonical calculation source
+- previous duplication if found
+- consolidation performed
+- parity test evidence
+- legitimate semantic differences
+- remaining limitations
+
+---
+
+# 175. REPORT AUTHORIZATION MATRIX
+
+Provide:
+
+| Caller | Own Data | Authorized Offering Data | Other Student Data | Other Tenant Data | Export |
+|---|---|---|---|---|---|
+| Student | | | | | |
+| Teacher | | | | | |
+| Tenant Admin | | | | | |
+| Platform Admin | | | | | |
+| Unauthenticated | | | | | |
+
+Use actual product policies.
+
+Do not claim universal permissions across reports with different semantics.
+
+---
+
+# 176. CSV EXPORT REPORT
+
+Report:
+
+- supported export formats
+- available CSV routes
+- authorization strategy
+- report/export parity
+- CSV escaping
+- formula-injection protection
+- Unicode/Arabic handling
+- export limits
+- memory/streaming strategy
+- response headers
+- known limitations
+
+---
+
+# 177. PERFORMANCE REPORT
+
+Report actual findings and changes for:
+
+- N+1 queries
+- duplicate calculations
+- query scope
+- unbounded lists
+- export memory
+- unnecessary data retrieval
+- database index dependencies
+
+Do not invent benchmark results.
+
+---
+
+# 178. SECURITY FINDINGS
+
+Use identifiers such as:
+
+`REP-SEC-001`
+
+`EXP-SEC-001`
+
+`REP-CONTRACT-001`
+
+For each meaningful finding, report:
+
+- severity
+- affected domain
+- evidence
+- fix
+- regression test
+- remaining dependency
+
+Also explicitly report:
+
+`Critical findings remaining: N`
+
+`High findings remaining: N`
+
+---
+
+# 179. TEST RESULTS
+
+Report fresh:
+
+### Targeted Reporting tests
+
+### V1/V2 parity tests
+
+### Academic calculation tests
+
+### Report authorization tests
+
+### CSV security tests
+
+### Export parity tests
+
+### Typecheck
+
+### Lint
+
+### Full repository tests
+
+### Build
+
+### OpenAPI
+
+### db:check
+
+For executed suites, provide actual file/test/pass/fail/skip counts.
+
+All final checks must occur after the final source modification.
+
+---
+
+# 180. DATABASE SAFETY REPORT
+
+Confirm:
+
+- isolated loopback-local test DB used? YES/NO
+- remote database contacted? YES/NO
+- production data accessed? YES/NO
+- production data modified? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+- RLS policies modified? YES/NO
+
+---
+
+# 181. DATABASE PHASE DEPENDENCIES
+
+List actual reporting/export dependencies that require the later Database phase.
+
+Explain:
+
+- affected backend behavior
+- reason database work is necessary
+- remaining limitation
+- future verification requirement
+
+Do not solve them.
+
+---
+
+# 182. PRODUCT GAPS
+
+List unsupported reporting/export features deliberately not implemented.
+
+Do not count them as Phase 10 defects.
+
+---
+
+# 183. PHASE 11 HANDOFF
+
+Provide a prioritized handoff to:
+
+`PHASE 11 — OPERATIONS, PERFORMANCE & FINAL BACKEND HARDENING`
+
+Include actual unresolved operational and performance concerns.
+
+---
+
+# 184. GIT REPORT
+
+Report:
+
+- branch
+- HEAD
+- final working-tree state
+- Phase 10 changed files
+- previous changes preserved
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 185. PHASE 11 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 11 — OPERATIONS, PERFORMANCE & FINAL BACKEND HARDENING`
+
+or:
+
+`NOT READY FOR PHASE 11`
+
+If NOT READY, list only the exact blocking issues.
+
+Do not begin Phase 11 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 10 now.
+
+Read the ACTUAL Phase 9 completion report first.
+
+Inspect the current Reports V1, Reports V2, reporting services, academic calculations, authorization policies and CSV export architecture before modifying code.
+
+Preserve the existing source-backed product.
+
+Treat reports as authorized projections of canonical data.
+
+Treat exports as authorized representations of those reports.
+
+Consolidate duplicated calculations and report logic where safe.
+
+Preserve academic semantics, zero-versus-missing distinctions, grade release privacy, assessment answer-key protection, Student ownership, Teacher scope, tenant isolation and the Platform Admin boundary.
+
+Ensure CSV exports apply the correct report authorization, protect against formula injection, preserve Arabic and English Unicode content, and enforce truthful dataset limits.
+
+Preserve existing V1/V2 compatibility.
+
+Do not invent unsupported analytics, GPA systems, PDF/XLSX exports, custom report builders, or asynchronous export infrastructure.
+
+Use only the safe isolated local PostgreSQL test environment.
+
+Do not modify database schema or migrations.
+
+Do not access production data.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Run targeted regression tests and the complete fresh quality pipeline after the final source change.
+
+Return the required Phase 10 report and stop at the Phase 11 readiness decision.
+
+DO NOT BEGIN PHASE 11.

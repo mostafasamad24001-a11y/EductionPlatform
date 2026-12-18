@@ -1,0 +1,3958 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 13 — PROMPT 3/~5
+
+CURRENT MAIN PHASE:
+Phase 13 — FINAL 100% INTEGRATED VERIFICATION + RELEASE
+
+COMPLETED:
+Prompt 1/~5 — Final Master-Architecture Reconciliation + Current Repository Freeze + Release Baseline + Provider/Signing/Store Inventory
+Prompt 2/~5 — Final Full-Stack Verification + Domain/Security/RLS/Auth/Storage/Web/PWA/Native + Fresh Install/DB/Restore + Production-Like Verification + Repeatability
+
+CURRENT:
+Prompt 3/~5 — RELEASE-CANDIDATE HARDENING + FINAL VERSION/BUILD METADATA + PRODUCTION CONFIG FREEZE + IOS/ANDROID RELEASE CONFIG + SIGNING/STORE TECHNICAL READINESS + PRIVACY/PERMISSION INVENTORY + MANUAL QA EXECUTION PLAN
+
+بعد نجاح هذا البرومبت يبقى:
+
+2 Prompts فقط لإنهاء الخطة بالكامل.
+
+المتبقي:
+
+Prompt 4/~5
+RELEASE-CANDIDATE EXECUTION
++
+ACTUAL ENVIRONMENT-SUPPORTED WEB/API/NATIVE BUILDS
++
+PRODUCTION / RC WIRING WHERE AUTHORIZED
++
+IOS ARCHIVE / ANDROID AAB READINESS
++
+FINAL PRODUCTION SMOKE
++
+ROLLBACK / INSTALL / UPDATE READINESS
++
+EXTERNAL RELEASE OPERATIONS
+
+Prompt 5/~5
+FINAL PROGRAM CLOSURE
++
+RELEASE / NOT RELEASE DECISION
++
+FINAL MASTER-ARCHITECTURE PROOF
++
+FINAL RELEASE BLOCKER LEDGER
++
+FORMAL PROJECT COMPLETION
+
+
+IMPORTANT:
+
+Continue ONLY if Phase 13 Prompt 2 returned:
+
+READY FOR PHASE 13 PROMPT 3
+
+If Prompt 2 returned:
+
+NOT READY FOR PHASE 13 PROMPT 3
+
+then STOP.
+
+Resolve those verification blockers first.
+
+This Prompt creates the FORMAL RELEASE CANDIDATE.
+
+It does NOT automatically publish or submit anything.
+
+Do NOT:
+
+- submit to App Store,
+- submit to Google Play,
+- upload to TestFlight,
+- upload to Play testing tracks,
+- publish Web/API live merely because release metadata is ready,
+- create production signing certificates,
+- fabricate signing credentials,
+- invent App Store Connect records,
+- invent Play Console records,
+- create fake Team IDs,
+- create fake Android signing fingerprints,
+- guess production domains,
+- rotate production secrets,
+- change DNS,
+- tag Git,
+- commit,
+- push,
+- create release branch,
+- introduce new product features,
+- redesign screens,
+- change domain semantics,
+- change database schema unless an actual release-blocking defect requires a deliberate forward migration.
+
+The purpose is:
+
+TAKE THE FULLY VERIFIED BASELINE
+AND TURN IT INTO ONE PRECISE RELEASE CANDIDATE.
+
+
+أهم قاعدة:
+
+VERSION BUMP
+ليس مجرد تغيير رقم.
+
+يجب أن يكون متزامنًا بين المصادر التي يجب أن تتزامن:
+
+Web
+API metadata where actual
+Capacitor
+iOS MARKETING_VERSION
+iOS build number
+Android versionName
+Android versionCode
+
+ولكن لا توحّد قيمًا يجب أن تكون مستقلة إذا الـrepository/source مصممها بشكل مستقل.
+
+
+وأيضًا:
+
+SIGNING READY
+≠
+SIGNING MATERIAL IN REPOSITORY
+
+أفضل حالة:
+
+signing credentials
+خارج repository بالكامل.
+
+
+وأيضًا:
+
+STORE READY
+≠
+STORE SUBMITTED
+
+نحن هنا نصل إلى:
+
+TECHNICALLY READY
+
+ولا نرسل أي شيء للـstores بعد.
+
+
+وأيضًا:
+
+MANUAL QA PLAN
+يجب أن يكون executable ومحدد،
+وليس مجرد:
+
+"test the app manually."
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 13 — FINAL 100% INTEGRATED VERIFICATION + RELEASE
+
+PROMPT 3 OF APPROXIMATELY 5
+
+RELEASE-CANDIDATE HARDENING
++
+PROMPT-1 RELEASE BASELINE REUSE
++
+PROMPT-2 FULL-VERIFICATION RESULT REUSE
++
+FORMAL RELEASE CANDIDATE CREATION
++
+FINAL VERSION SOURCE OF TRUTH
++
+VERSION POLICY
++
+SEMVER / PRODUCT VERSION SOURCE-BACKED
++
+WEB VERSION METADATA
++
+API VERSION METADATA
++
+CAPACITOR VERSION CONTEXT
++
+IOS MARKETING VERSION
++
+IOS CURRENT PROJECT VERSION
++
+ANDROID VERSION NAME
++
+ANDROID VERSION CODE
++
+BUILD NUMBER POLICY
++
+RELEASE IDENTIFIERS
++
+CAPACITOR APP ID
++
+IOS BUNDLE ID
++
+ANDROID APPLICATION ID
++
+DISPLAY NAME
++
+PRODUCTION CONFIG FREEZE
++
+PUBLIC CLIENT CONFIG FREEZE
++
+SERVER SECRET CONTRACT FREEZE
++
+DATABASE CONFIG FREEZE
++
+STORAGE CONFIG FREEZE
++
+AUTH CONFIG FREEZE
++
+REALTIME CONFIG FREEZE
++
+PUSH CONFIG ONLY IF SOURCE-BACKED
++
+WEB RELEASE CONFIG
++
+PWA RELEASE CONFIG
++
+API RELEASE CONFIG
++
+IOS RELEASE CONFIG
++
+ANDROID RELEASE CONFIG
++
+DEEPLINKS
++
+UNIVERSAL LINKS
++
+APP LINKS
++
+AASA
++
+ASSETLINKS
++
+OAUTH CALLBACK READINESS
++
+PUSH READINESS IF SOURCE-BACKED
++
+IOS SIGNING INVENTORY
++
+ANDROID SIGNING INVENTORY
++
+APP STORE CONNECT TECHNICAL READINESS
++
+GOOGLE PLAY TECHNICAL READINESS
++
+PRIVACY / DATA-HANDLING TECHNICAL INVENTORY
++
+NATIVE PERMISSION INVENTORY
++
+IOS PRIVACY STRINGS
++
+ANDROID PERMISSIONS
++
+STORE PRIVACY / DATA SAFETY INPUTS
++
+EXPORT COMPLIANCE TECHNICAL INVENTORY
++
+STORE ICON / SPLASH / SCREENSHOT READINESS
++
+STORE LISTING DEPENDENCY INVENTORY
++
+SUPPORT / PRIVACY POLICY / TERMS URL INVENTORY
++
+MANUAL QA EXECUTION PLAN
++
+PHYSICAL DEVICE MATRIX
++
+BROWSER MATRIX
++
+AUTH PROVIDER QA
++
+FILES QA
++
+REPORTS QA
++
+NATIVE QA
++
+ACCESSIBILITY QA
++
+INSTALL / UPDATE QA
++
+ROLLBACK QA HANDOFF
++
+RELEASE-CANDIDATE BLOCKER CLOSURE
++
+NO STORE SUBMISSION
++
+NO GIT MUTATION
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+PHASE 12 — CLOSED
+
+PHASE 13:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+
+CURRENT:
+Prompt 3 — RELEASE-CANDIDATE HARDENING
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+13 / 13
+
+CURRENT PROMPT:
+3 / ~5
+
+AFTER SUCCESS:
+READY FOR PHASE 13 PROMPT 4
+
+Do not begin Prompt 4 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Convert the fully verified Prompt-2 application baseline into a precise, reproducible, technically release-ready Release Candidate without actually submitting or publishing it.
+
+By the end of this Prompt:
+
+1. exact release version must be decided from source/current versioning.
+2. all required version fields must be synchronized appropriately.
+3. iOS build number must be valid.
+4. Android versionCode must be valid.
+5. release identifiers must be consistent.
+6. production public config must be frozen.
+7. server secret contract must be frozen.
+8. release Native configs must contain no dev endpoints.
+9. iOS release network security must be final.
+10. Android release network security must be final.
+11. Universal/App Link configuration must be final repository-side.
+12. AASA readiness must be classified.
+13. assetlinks readiness must be classified.
+14. OAuth callback release readiness must be classified.
+15. Push release readiness must be classified if source-backed.
+16. iOS signing readiness must be classified.
+17. Android signing readiness must be classified.
+18. store technical requirements must be inventoried.
+19. privacy/data-handling technical facts must be finalized.
+20. required Native permissions must be justified.
+21. unnecessary Native permissions must be zero.
+22. release icons/splash assets must be present.
+23. store metadata dependencies must be known.
+24. manual QA matrix must be complete.
+25. external/manual/store blockers must be explicitly classified.
+26. Release Candidate configuration must pass builds/tests after version/config changes.
+27. no new feature scope may enter.
+28. no Git commit/tag/push may occur.
+29. no store submission may occur.
+
+
+================================================================
+ABSOLUTE RULE 1 — USE PROMPT-2 VERIFIED BASELINE
+================================================================
+
+Do not reopen architecture.
+
+If Prompt 2 found/fixed issues:
+use the final Prompt-2 state as Release Candidate base.
+
+
+================================================================
+ABSOLUTE RULE 2 — VERSION MUST COME FROM ACTUAL PROJECT HISTORY
+================================================================
+
+Read current versions.
+
+Determine next release value using actual source/release history.
+
+Do NOT automatically choose:
+
+1.0.0
+2.0.0
+2026.1
+etc.
+
+If source/repository gives no release-version policy:
+prefer the smallest sensible increment from the current candidate based on actual release status.
+
+If current app has never been released:
+do not guess that fact.
+
+Classify uncertainty and avoid inventing store history.
+
+
+================================================================
+ABSOLUTE RULE 3 — BUILD NUMBER MUST INCREASE WHERE STORE REQUIRES
+================================================================
+
+For iOS:
+CURRENT_PROJECT_VERSION / CFBundleVersion must be a valid build value.
+
+For Android:
+versionCode must be a valid monotonically increasing integer for Play releases.
+
+Do not assume previous uploaded values.
+
+If store history is unknown:
+do not claim the chosen value is accepted by store.
+
+Classify:
+
+REPOSITORY-CONSISTENT
+STORE-HISTORY-VERIFICATION-REQUIRED.
+
+
+================================================================
+ABSOLUTE RULE 4 — DO NOT PUT SIGNING MATERIAL IN SOURCE
+================================================================
+
+Never commit:
+
+keystore
+.jks
+.p12
+.p8
+.mobileprovision
+distribution certificates
+private keys
+service account JSON.
+
+
+================================================================
+ABSOLUTE RULE 5 — PRODUCTION PUBLIC CONFIG MAY BE IN CLIENT; SECRETS MAY NOT
+================================================================
+
+Public examples:
+
+API origin.
+Supabase public/publishable identifier if architecture requires.
+OAuth public client identifiers where appropriate.
+App IDs.
+
+Secrets:
+server/deployment store only.
+
+
+================================================================
+ABSOLUTE RULE 6 — RELEASE BUILD MUST CONTAIN ZERO DEV ENDPOINTS
+================================================================
+
+No:
+
+localhost
+127.0.0.1
+LAN IP
+Replit preview URL
+temporary tunnel
+debug backend URL
+
+in release-configured production bundle except legitimate tests/docs excluded from build.
+
+
+================================================================
+ABSOLUTE RULE 7 — NO STORE SUBMISSION
+================================================================
+
+Prompt 3 prepares.
+
+Prompt 4 executes environment-supported release operations.
+
+
+================================================================
+ABSOLUTE RULE 8 — NO LEGAL CLAIM INVENTION
+================================================================
+
+Do not invent:
+
+privacy policy statements
+Data Safety answers
+App Privacy answers
+age rating
+export-compliance legal answers
+COPPA/FERPA/GDPR claims
+support contact details.
+
+Provide technical facts only.
+
+
+================================================================
+ABSOLUTE RULE 9 — PERMISSION MUST MAP TO FEATURE
+================================================================
+
+Every Native permission must have an actual source-backed feature.
+
+No "just in case" permissions.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO GIT MUTATION
+================================================================
+
+DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+git stash
+git checkout .
+git restore .
+
+Read-only Git inspection only.
+
+
+================================================================
+PART A — VERIFY PROMPT-2 PRECONDITION
+================================================================
+
+1. Confirm Prompt 2 ended with:
+
+READY FOR PHASE 13 PROMPT 3.
+
+2. Confirm:
+
+Critical blockers = 0.
+
+3. Confirm:
+
+High unapproved blockers = 0.
+
+4. Re-read any external/manual/environment deferred items.
+
+5. Do not lose blocker IDs from Prompt 1/2.
+
+
+================================================================
+PART B — CURRENT VERSION INVENTORY
+================================================================
+
+Read ACTUAL:
+
+6. root `package.json` version.
+7. `apps/web` version if present.
+8. `apps/api` version if present.
+9. `packages/shared` version if present.
+10. Capacitor/app metadata version if any.
+11. iOS MARKETING_VERSION.
+12. iOS CURRENT_PROJECT_VERSION.
+13. Android versionName.
+14. Android versionCode.
+15. manifest/build metadata actual.
+16. documentation/release config references.
+
+
+================================================================
+PART C — DETERMINE VERSION SOURCE OF TRUTH
+================================================================
+
+Decide from repository:
+
+17. one central source?
+18. independently managed?
+19. native versions derived from package?
+20. hardcoded native files?
+
+Do not create unnecessary version tooling if current repo is simple.
+
+
+================================================================
+PART D — RELEASE VERSION DECISION
+================================================================
+
+Determine exact Release Candidate public version.
+
+Rules:
+
+21. inspect current version.
+22. inspect current release history available in source.
+23. inspect existing tags read-only if useful.
+24. inspect changelog/release notes if present.
+25. inspect native store metadata if present.
+
+Do not infer release history from absence of tag alone.
+
+
+================================================================
+PART E — VERSION CHANGE SCOPE
+================================================================
+
+Update only fields that are intended to represent the public app release.
+
+Do not bump internal library/package version merely because it exists unless source expects synchronized workspace versions.
+
+
+================================================================
+PART F — IOS MARKETING VERSION
+================================================================
+
+Set to chosen public version only if source expects alignment.
+
+
+================================================================
+PART G — IOS BUILD NUMBER
+================================================================
+
+Choose repository-safe next build number using actual known history.
+
+If previous store build unknown:
+record:
+
+STORE BUILD NUMBER CONFIRMATION REQUIRED
+
+before Prompt 4 actual upload.
+
+Do not pretend store acceptance.
+
+
+================================================================
+PART H — ANDROID VERSION NAME
+================================================================
+
+Set source-backed release version.
+
+
+================================================================
+PART I — ANDROID VERSION CODE
+================================================================
+
+Choose valid next candidate based on actual repository history.
+
+If Play history unknown:
+mark external confirmation required before upload.
+
+
+================================================================
+PART J — WEB VERSION METADATA
+================================================================
+
+If app exposes version:
+ensure it matches intended source.
+
+Do not add visible version UI unless source already has one.
+
+
+================================================================
+PART K — API VERSION METADATA
+================================================================
+
+Do not confuse:
+
+product release version
+API protocol version.
+
+Do not invent `/v2` or API versioning.
+
+
+================================================================
+PART L — VERSION AUTOMATION
+================================================================
+
+If repo already has script:
+reuse.
+
+If no script:
+small direct config update is preferable to new version-management dependency.
+
+
+================================================================
+PART M — VERSION CONSISTENCY TEST
+================================================================
+
+Add/reuse a lightweight test/check if actual source requires fields to match.
+
+No need for complex release tooling.
+
+
+================================================================
+PART N — APP IDENTIFIER FINAL CHECK
+================================================================
+
+Compare:
+
+Capacitor appId.
+iOS bundle identifier.
+Android applicationId.
+OAuth configuration references.
+AASA application identifier.
+assetlinks package.
+Push config actual.
+
+Any mismatch is a release blocker.
+
+
+================================================================
+PART O — APP DISPLAY NAME
+================================================================
+
+Compare:
+
+Capacitor appName.
+iOS display name.
+Android app label.
+PWA manifest name/short_name.
+Web title where applicable.
+
+Do not redesign branding.
+
+Fix accidental inconsistency only.
+
+
+================================================================
+PART P — IOS RELEASE CONFIG
+================================================================
+
+Final static audit:
+
+bundle ID.
+marketing version.
+build.
+minimum iOS.
+device families.
+orientations.
+Info.plist.
+entitlements.
+URL schemes.
+associated domains.
+Push actual.
+Sign in with Apple actual.
+privacy descriptions.
+ATS.
+icons.
+splash.
+
+
+================================================================
+PART Q — IOS RELEASE ATS
+================================================================
+
+Required:
+
+broad arbitrary loads = 0.
+
+Any dev exception:
+debug-only and not Release.
+
+
+================================================================
+PART R — IOS INFO.PLIST PRIVACY STRINGS
+================================================================
+
+For each usage description:
+
+Camera:
+only if actual feature needs it.
+
+Photos:
+only if actual feature needs it.
+
+Microphone:
+only if actual.
+
+Location:
+only if actual.
+
+Bluetooth:
+only if actual.
+
+Contacts:
+only if actual.
+
+Calendars:
+only if actual.
+
+Do not add descriptions for permissions not used merely to look complete.
+
+
+================================================================
+PART S — IOS ASSOCIATED DOMAINS
+================================================================
+
+Only actual domain(s).
+
+No placeholder.
+
+If production domain remains deferred:
+app-side value may be env/config-driven only if platform supports appropriately.
+
+Do not ship `example.com`.
+
+
+================================================================
+PART T — IOS URL SCHEME
+================================================================
+
+OAuth/deep-link scheme only.
+
+Ensure no collision-prone generic scheme if custom scheme used.
+
+Use app/source identity.
+
+
+================================================================
+PART U — IOS SIGN IN WITH APPLE
+================================================================
+
+Only if Prompt 4/source says Apple login is actual.
+
+Verify entitlement/capability repository-side.
+
+External Apple portal state separately.
+
+
+================================================================
+PART V — IOS PUSH CAPABILITY
+================================================================
+
+Only if Push source-backed.
+
+If Push N/A:
+no unnecessary Push entitlement/background mode.
+
+
+================================================================
+PART W — IOS ICONS
+================================================================
+
+Verify required icon catalog/assets exist.
+
+Do not generate redesign.
+
+Flag missing required size/source asset.
+
+
+================================================================
+PART X — IOS SPLASH / LAUNCH
+================================================================
+
+Verify current release asset/config.
+
+No dev splash text/placeholder.
+
+
+================================================================
+PART Y — IOS RELEASE SCHEME
+================================================================
+
+Inspect build configuration/scheme.
+
+Do not switch to Debug for RC.
+
+
+================================================================
+PART Z — ANDROID RELEASE CONFIG
+================================================================
+
+Final static audit:
+
+namespace actual.
+applicationId.
+versionName.
+versionCode.
+minSdk.
+targetSdk.
+compileSdk.
+manifest.
+permissions.
+intent filters.
+network security.
+icons.
+splash.
+Push actual.
+App Links.
+
+
+================================================================
+PART AA — ANDROID CLEARTEXT
+================================================================
+
+Release global cleartext:
+0.
+
+Debug local exception only if required.
+
+
+================================================================
+PART AB — ANDROID NETWORK SECURITY CONFIG
+================================================================
+
+No production trust of user-installed CA or broad cleartext unless source explicitly requires.
+
+Do not invent certificate pinning.
+
+
+================================================================
+PART AC — ANDROID PERMISSIONS
+================================================================
+
+Inventory every manifest permission.
+
+For each:
+map to source-backed feature.
+
+Expected review includes:
+
+INTERNET
+POST_NOTIFICATIONS actual
+CAMERA actual
+READ_MEDIA_* actual
+legacy storage permissions
+location
+microphone
+contacts
+Bluetooth.
+
+Unnecessary dangerous permission:
+remove if safe and source-backed.
+
+
+================================================================
+PART AD — ANDROID STORAGE
+================================================================
+
+No:
+
+MANAGE_EXTERNAL_STORAGE.
+
+Avoid broad READ/WRITE_EXTERNAL_STORAGE for modern target unless unavoidable and source-backed.
+
+
+================================================================
+PART AE — ANDROID INTENT FILTERS
+================================================================
+
+App Links/deep links:
+
+exact scheme.
+host.
+path.
+autoVerify actual.
+
+No wildcard host unless source requires.
+
+
+================================================================
+PART AF — ANDROID APP LINKS
+================================================================
+
+Match:
+
+assetlinks package.
+applicationId.
+release signing fingerprint externally.
+
+Do not insert fake SHA-256 fingerprint.
+
+
+================================================================
+PART AG — ANDROID ICON / ADAPTIVE ICON
+================================================================
+
+Verify actual required resources.
+
+No placeholder developer icon.
+
+
+================================================================
+PART AH — ANDROID SPLASH
+================================================================
+
+Verify current source.
+
+
+================================================================
+PART AI — ANDROID RELEASE BUILD TYPE
+================================================================
+
+Release config should not:
+
+use debug signing as production release identity
+enable debuggable
+enable test-only settings
+point to dev API.
+
+
+================================================================
+PART AJ — ANDROID PROGUARD / MINIFY
+================================================================
+
+Do not enable/disable merely because release.
+
+Use actual current architecture.
+
+If minification is enabled:
+ensure rules preserve required runtime behavior.
+
+If not:
+not automatically blocker.
+
+
+================================================================
+PART AK — CAPACITOR RELEASE CONFIG
+================================================================
+
+Verify:
+
+appId.
+appName.
+webDir.
+bundled web app.
+no production `server.url` to dev host.
+plugins.
+scheme/hostname actual.
+background/permission plugins.
+
+
+================================================================
+PART AL — WEB RELEASE CONFIG
+================================================================
+
+Verify:
+
+production API origin.
+auth origin.
+storage public provider identifiers.
+realtime public provider config actual.
+PWA.
+security headers source.
+no dev flags.
+no debug UI.
+
+
+================================================================
+PART AM — WEB SOURCE MAP POLICY
+================================================================
+
+Inspect actual release config.
+
+No secrets regardless.
+
+Do not change policy unless source/security requires.
+
+
+================================================================
+PART AN — PWA MANIFEST
+================================================================
+
+Verify:
+
+name.
+short_name.
+icons.
+start_url.
+scope.
+display.
+theme/background current.
+language direction handling where relevant.
+
+No placeholder.
+
+
+================================================================
+PART AO — SERVICE WORKER RELEASE
+================================================================
+
+No private/auth cache.
+
+Version/update behavior remains Prompt-2 verified.
+
+
+================================================================
+PART AP — API RELEASE CONFIG
+================================================================
+
+Verify:
+
+production Node mode.
+production env validation.
+runtime DB URL.
+migration DB URL.
+storage provider.
+auth provider.
+realtime provider actual.
+Push provider actual.
+trusted proxy.
+CORS.
+cookies.
+CSRF.
+health.
+logging.
+
+
+================================================================
+PART AQ — PRODUCTION ENV FREEZE
+================================================================
+
+Create/reuse one authoritative environment variable inventory.
+
+For each variable classify:
+
+PUBLIC WEB
+PUBLIC NATIVE
+SERVER SECRET
+SERVER NONSECRET
+DEPLOYMENT ONLY
+MIGRATION ONLY
+DEVELOPMENT ONLY
+TEST ONLY
+OPTIONAL PROVIDER
+N/A.
+
+Do not include values.
+
+
+================================================================
+PART AR — ENV DUPLICATES
+================================================================
+
+Find conflicting aliases.
+
+Example concept:
+
+API_URL
+VITE_API_URL
+PUBLIC_API_URL
+
+If multiple are intentional:
+document.
+
+If accidental:
+consolidate minimally.
+
+
+================================================================
+PART AS — REQUIRED PRODUCTION ENV
+================================================================
+
+Missing mandatory config must fail closed.
+
+
+================================================================
+PART AT — RELEASE CLIENT CONFIG FREEZE
+================================================================
+
+Once Prompt 3 passes:
+public release config values/names should not change except blocker fix.
+
+
+================================================================
+PART AU — SECRET CONTRACT FREEZE
+================================================================
+
+No release-time code edit required to inject secret.
+
+
+================================================================
+PART AV — DATABASE RC STATUS
+================================================================
+
+Re-use Prompt 2 verified DB.
+
+No schema changes expected.
+
+
+================================================================
+PART AW — STORAGE RC STATUS
+================================================================
+
+Re-use Prompt 2.
+
+
+================================================================
+PART AX — AUTH RC STATUS
+================================================================
+
+Re-use Prompt 2.
+
+
+================================================================
+PART AY — REALTIME RC STATUS
+================================================================
+
+N/A or exact provider.
+
+Do not introduce now.
+
+
+================================================================
+PART AZ — PUSH RC STATUS
+================================================================
+
+N/A or exact source-backed implementation.
+
+No scope change now.
+
+
+================================================================
+PART BA — OAUTH RELEASE CALLBACK MATRIX
+================================================================
+
+Create actual callback matrix from source/config:
+
+Web Google.
+Web Apple.
+Native Google actual.
+Native Apple actual.
+password reset.
+email verification.
+
+For each:
+
+repository configured.
+external provider console verified.
+external provider console deferred/blocker.
+
+
+================================================================
+PART BB — OAUTH REDIRECT ALLOWLIST
+================================================================
+
+No placeholder/dev URL in production list.
+
+
+================================================================
+PART BC — GOOGLE TECHNICAL READINESS
+================================================================
+
+If source-backed:
+
+client ID presence type.
+server secret external.
+redirects.
+Native package/bundle refs actual.
+
+Do not expose secret.
+
+
+================================================================
+PART BD — APPLE TECHNICAL READINESS
+================================================================
+
+If source-backed:
+
+Service ID/client ID actual.
+Team ID availability external.
+Key ID actual external.
+private key external.
+return URL.
+Native capability.
+
+Do not fabricate.
+
+
+================================================================
+PART BE — PUSH RELEASE MATRIX
+================================================================
+
+Only if Push actual:
+
+iOS plugin.
+Android plugin.
+APNs.
+FCM.
+token registration.
+permission.
+deep link.
+server credentials.
+provider project IDs/public config.
+physical device validation status.
+
+
+================================================================
+PART BF — PUSH N/A ASSERTION
+================================================================
+
+If Push N/A:
+
+no plugin if not otherwise required.
+no notification permission.
+no token table.
+no provider secrets.
+no APNs/FCM release dependency.
+
+
+================================================================
+PART BG — AASA RELEASE READINESS
+================================================================
+
+If Universal Links actual:
+
+exact production host.
+actual Team ID + Bundle ID.
+paths/components.
+correct content.
+hosting target.
+Content-Type.
+no redirect issue.
+no SPA fallback.
+
+Repository-side + external classification.
+
+
+================================================================
+PART BH — ASSETLINKS RELEASE READINESS
+================================================================
+
+If Android App Links actual:
+
+production host.
+applicationId.
+actual release SHA-256 fingerprint.
+relation.
+hosting.
+Content-Type.
+no SPA fallback.
+
+If fingerprint unavailable until signing:
+mark:
+
+PENDING RELEASE SIGNING FINGERPRINT
+
+not fake value.
+
+
+================================================================
+PART BI — SIGNING INVENTORY — IOS
+================================================================
+
+Classify external availability of:
+
+Apple Developer membership.
+Team ID.
+registered Bundle ID.
+distribution certificate.
+private key.
+provisioning profile / automatic signing.
+App Store Connect access.
+App Store Connect API key optional.
+
+Do not expose values except safe public identifiers where appropriate.
+
+
+================================================================
+PART BJ — IOS SIGNING READINESS STATES
+================================================================
+
+Use exactly:
+
+READY
+PARTIAL — EXTERNAL ACTION REQUIRED
+UNKNOWN — EXTERNAL VERIFICATION REQUIRED
+BLOCKED
+
+Do not use PASS if not verified.
+
+
+================================================================
+PART BK — ANDROID SIGNING INVENTORY
+================================================================
+
+Classify:
+
+keystore exists externally.
+upload key.
+alias.
+password external.
+Play App Signing.
+release signing config injection.
+
+Do not print secrets.
+
+
+================================================================
+PART BL — ANDROID SIGNING SOURCE
+================================================================
+
+No hardcoded password in Gradle/repo.
+
+Prefer environment/secure local/CI credential injection.
+
+
+================================================================
+PART BM — DEBUG SIGNING
+================================================================
+
+Debug key must not become final Play production identity accidentally.
+
+
+================================================================
+PART BN — APP STORE CONNECT TECHNICAL INVENTORY
+================================================================
+
+Inventory only evidence-backed:
+
+app record.
+bundle association.
+version record actual.
+primary language.
+SKU actual.
+category actual.
+age rating actual.
+privacy URL.
+support URL.
+marketing URL actual/N/A.
+app privacy answers status.
+screenshots.
+icon.
+review notes.
+sign-in credentials for review actual/manual.
+export compliance.
+Sign in with Apple requirements.
+
+
+================================================================
+PART BO — DO NOT INVENT STORE METADATA
+================================================================
+
+If unknown:
+mark MANUAL / EXTERNAL.
+
+Do not write fake values.
+
+
+================================================================
+PART BP — GOOGLE PLAY TECHNICAL INVENTORY
+================================================================
+
+Inventory:
+
+app record.
+package ID.
+Play App Signing.
+release track target actual.
+versionCode history.
+store listing.
+short/full description.
+screenshots.
+feature graphic actual.
+app icon.
+privacy policy URL.
+Data Safety.
+content rating.
+ads declaration.
+app access/reviewer credentials.
+target audience.
+permissions declarations actual.
+
+
+================================================================
+PART BQ — STORE METADATA FILES
+================================================================
+
+If Fastlane/store metadata directories exist:
+inspect.
+
+Do not introduce Fastlane unless source already uses it or explicitly required.
+
+
+================================================================
+PART BR — FASTLANE
+================================================================
+
+Do not add merely to automate stores.
+
+
+================================================================
+PART BS — PRIVACY TECHNICAL INVENTORY
+================================================================
+
+Use application implementation only.
+
+Document technical categories potentially processed:
+
+account/profile identifiers.
+institution/tenant membership.
+academic enrollment.
+grades.
+attendance.
+assignments/submissions.
+assessment attempts/answers.
+private files.
+support messages.
+notifications.
+device token if Push actual.
+operational logs/security events.
+
+
+================================================================
+PART BT — DATA COLLECTION VS STORAGE
+================================================================
+
+Do not label all server processing as store-policy "collection" automatically.
+
+Provide technical facts for later manual declaration.
+
+
+================================================================
+PART BU — TRACKING
+================================================================
+
+Search SDK/dependencies for:
+
+ads.
+cross-app advertising identifiers.
+tracking/attribution SDK.
+analytics.
+
+Classify actual.
+
+Do not infer tracking without evidence.
+
+
+================================================================
+PART BV — ADS
+================================================================
+
+Actual/NONE.
+
+
+================================================================
+PART BW — ANALYTICS
+================================================================
+
+Actual/NONE.
+
+
+================================================================
+PART BX — CRASH REPORTING
+================================================================
+
+Actual/NONE.
+
+
+================================================================
+PART BY — LOCATION
+================================================================
+
+Actual/NONE.
+
+
+================================================================
+PART BZ — CONTACTS
+================================================================
+
+Actual/NONE.
+
+
+================================================================
+PART CA — HEALTH / FITNESS / OTHER SENSITIVE CATEGORIES
+================================================================
+
+Do not invent.
+
+Education app only actual source categories.
+
+
+================================================================
+PART CB — ACCOUNT DATA
+================================================================
+
+Document technical processing without legal classification.
+
+
+================================================================
+PART CC — USER-GENERATED CONTENT
+================================================================
+
+Files/Support/submissions actual.
+
+
+================================================================
+PART CD — ENCRYPTION TECHNICAL INVENTORY
+================================================================
+
+App uses standard HTTPS/TLS and auth/security crypto actual.
+
+Do not answer export-compliance legal questions.
+
+Provide only technical facts needed later.
+
+
+================================================================
+PART CE — IOS PRIVACY MANIFEST REVIEW
+================================================================
+
+Inspect:
+
+app PrivacyInfo.xcprivacy actual.
+Capacitor/plugin privacy manifests.
+required-reason API usage from dependencies if discoverable in current tooling.
+
+Do not fabricate reason codes.
+
+If release requirement cannot be verified in current environment:
+flag for Prompt 4/macOS release step.
+
+
+================================================================
+PART CF — ANDROID DATA SAFETY INPUTS
+================================================================
+
+Provide technical inventory only.
+
+No Play submission.
+
+
+================================================================
+PART CG — PERMISSION JUSTIFICATION MATRIX
+================================================================
+
+For every Native permission:
+
+Permission
+Platform
+Feature
+When requested
+Required/optional
+Behavior if denied
+Source evidence
+
+No permission without feature.
+
+
+================================================================
+PART CH — NOTIFICATION PERMISSION
+================================================================
+
+Only if Push actual.
+
+Denied:
+app still works with in-app Notifications.
+
+
+================================================================
+PART CI — CAMERA PERMISSION
+================================================================
+
+Only if actual file/camera upload path.
+
+Do not request at launch.
+
+
+================================================================
+PART CJ — PHOTOS PERMISSION
+================================================================
+
+Use modern picker behavior.
+
+Do not request broad library access if system picker is sufficient.
+
+
+================================================================
+PART CK — STORAGE PERMISSION
+================================================================
+
+No broad Android permission if document picker/content URI is enough.
+
+
+================================================================
+PART CL — MICROPHONE
+================================================================
+
+N/A unless actual.
+
+
+================================================================
+PART CM — LOCATION
+================================================================
+
+N/A unless actual.
+
+
+================================================================
+PART CN — BACKGROUND EXECUTION
+================================================================
+
+No background mode unless actual.
+
+
+================================================================
+PART CO — STORE ASSET INVENTORY
+================================================================
+
+Verify repository/external availability of:
+
+App icon.
+PWA icons.
+iOS AppIcon.
+Android adaptive icon.
+Splash assets.
+store screenshots actual.
+feature graphic actual.
+promotional images actual.
+
+Do not create new marketing artwork now.
+
+
+================================================================
+PART CP — REQUIRED ASSET QUALITY
+================================================================
+
+Flag only:
+
+missing.
+placeholder.
+incorrect format/dimension source-known.
+wrong app branding.
+
+Do not redesign aesthetic choices.
+
+
+================================================================
+PART CQ — SUPPORT URL
+================================================================
+
+Use actual source only.
+
+Unknown:
+MANUAL EXTERNAL ITEM.
+
+
+================================================================
+PART CR — PRIVACY POLICY URL
+================================================================
+
+Same.
+
+
+================================================================
+PART CS — TERMS URL
+================================================================
+
+Same.
+
+
+================================================================
+PART CT — ACCOUNT DELETION / SUPPORT FLOW
+================================================================
+
+Inspect actual product.
+
+Do not add a deletion feature from assumption.
+
+If external store policy verification later proves required:
+track as STORE EXTERNAL/PROMPT-4 BLOCKER.
+
+Do not use generic assumptions.
+
+
+================================================================
+PART CU — STORE REVIEW LOGIN
+================================================================
+
+If app requires authentication:
+inventory need for review/test account.
+
+Do not create production reviewer credentials now unless source/authorized process exists.
+
+
+================================================================
+PART CV — SAMPLE DATA
+================================================================
+
+Do not seed production merely for reviewer.
+
+Store review strategy later/manual.
+
+
+================================================================
+PART CW — RELEASE MANUAL QA PLAN
+================================================================
+
+Create a precise executable checklist for Prompt 4/manual execution.
+
+Do not merely say "test everything."
+
+
+================================================================
+PART CX — WEB MANUAL QA MATRIX
+================================================================
+
+At minimum:
+
+Chrome current.
+Safari current if environment/device available.
+Firefox current.
+Edge current.
+
+Representative widths:
+
+desktop.
+tablet.
+phone.
+
+
+================================================================
+PART CY — WEB AUTH QA
+================================================================
+
+Login.
+logout.
+refresh.
+session expiry.
+reset.
+Google actual.
+Apple actual.
+
+
+================================================================
+PART CZ — WEB ROLE QA
+================================================================
+
+Student.
+Teacher.
+Tenant Admin.
+Platform Admin.
+
+No need to manually test every automated authorization assertion, but representative UI access must be checked.
+
+
+================================================================
+PART DA — WEB ACADEMIC QA
+================================================================
+
+Student:
+dashboard.
+Offering.
+Assignments.
+Question Bank/Assessment.
+Grades.
+Attendance.
+Calendar.
+Notifications.
+Support.
+Reports where allowed.
+
+Teacher:
+managed academic workflows.
+
+Tenant Admin:
+tenant management.
+
+Platform Admin:
+operational plane.
+
+
+================================================================
+PART DB — WEB FILE QA
+================================================================
+
+Upload.
+download.
+cancel/error.
+private file.
+large supported file representative.
+
+
+================================================================
+PART DC — WEB RTL QA
+================================================================
+
+Arabic:
+
+nav.
+forms.
+tables.
+dialogs.
+calendar.
+reports.
+auth.
+
+
+================================================================
+PART DD — WEB ACCESSIBILITY MANUAL
+================================================================
+
+Keyboard.
+visible focus.
+zoom.
+large text.
+screen reader spot check where actual.
+
+
+================================================================
+PART DE — PWA QA
+================================================================
+
+Install actual if supported.
+launch.
+update.
+offline failure.
+session.
+cached shell.
+User A→B.
+
+
+================================================================
+PART DF — IOS DEVICE MATRIX
+================================================================
+
+Use devices actually available.
+
+Ideal representative matrix:
+
+small/normal iPhone.
+large iPhone.
+iPad portrait.
+iPad landscape/split screen.
+
+Do not require every device model if unavailable.
+
+
+================================================================
+PART DG — IOS MANUAL FLOWS
+================================================================
+
+Cold start.
+login.
+OAuth.
+logout.
+deep link.
+external browser return.
+file picker.
+share sheet.
+keyboard.
+rotation.
+safe areas.
+background/resume.
+network loss.
+system Back equivalent/navigation.
+Push actual.
+large text.
+VoiceOver representative.
+
+
+================================================================
+PART DH — ANDROID DEVICE MATRIX
+================================================================
+
+Representative:
+
+phone.
+tablet if target.
+different API level where practical.
+
+Do not demand dozens of devices.
+
+
+================================================================
+PART DI — ANDROID MANUAL FLOWS
+================================================================
+
+Cold start.
+login.
+OAuth.
+App Link.
+hardware/system Back.
+file picker.
+share.
+keyboard.
+rotation.
+network.
+background/resume.
+notification permission actual.
+Push actual.
+TalkBack representative.
+
+
+================================================================
+PART DJ — AUTH PROVIDER MANUAL QA
+================================================================
+
+If real Google/Apple external setup exists:
+
+happy path.
+cancel.
+provider denial.
+callback.
+logout/relogin.
+account mapping.
+
+No destructive real-user tests.
+
+
+================================================================
+PART DK — PASSWORD RESET MANUAL QA
+================================================================
+
+Designated test account.
+
+No real student account.
+
+
+================================================================
+PART DL — EMAIL VERIFICATION QA
+================================================================
+
+Actual/source-backed.
+
+
+================================================================
+PART DM — FILE MANUAL QA
+================================================================
+
+Test:
+
+PDF actual source-supported file type.
+common allowed file.
+oversize rejection.
+invalid type.
+duplicate filename.
+Arabic filename.
+download/open/share.
+
+
+================================================================
+PART DN — ASSESSMENT MANUAL QA
+================================================================
+
+Start.
+answer.
+background.
+resume.
+timer.
+submit.
+network uncertainty.
+post-submit state.
+
+Do not expose answer key prematurely.
+
+
+================================================================
+PART DO — GRADES MANUAL QA
+================================================================
+
+Student sees only released.
+
+Teacher edit workflow.
+
+zero/missing visual distinction.
+
+
+================================================================
+PART DP — ATTENDANCE MANUAL QA
+================================================================
+
+Student own.
+Teacher editing.
+missing semantics.
+
+
+================================================================
+PART DQ — REPORTS MANUAL QA
+================================================================
+
+filters.
+historical Year.
+exports.
+Arabic/RTL.
+large supported dataset representative.
+
+
+================================================================
+PART DR — NOTIFICATIONS MANUAL QA
+================================================================
+
+read/unread.
+route.
+stale resource.
+Push actual.
+
+
+================================================================
+PART DS — SUPPORT MANUAL QA
+================================================================
+
+Requester/staff separation.
+attachments.
+internal notes.
+
+
+================================================================
+PART DT — ACCESSIBILITY MANUAL QA
+================================================================
+
+Real VoiceOver/TalkBack if devices available.
+
+Do not claim if not executed.
+
+
+================================================================
+PART DU — LARGE TEXT / DYNAMIC TYPE QA
+================================================================
+
+Native.
+
+No critical clipping.
+
+
+================================================================
+PART DV — ROTATION / SPLIT SCREEN
+================================================================
+
+iPad/tablet actual.
+
+
+================================================================
+PART DW — INSTALL QA
+================================================================
+
+Prompt 4 should test actual install artifact.
+
+Do not perform signing/upload now unless environment-supported dry build requires.
+
+
+================================================================
+PART DX — UPDATE QA
+================================================================
+
+If prior released Native version exists:
+
+install previous.
+update to RC.
+session/data migration behavior.
+
+If no prior release:
+N/A.
+
+
+================================================================
+PART DY — DOWNGRADE
+================================================================
+
+Not required.
+
+Do not support unless source does.
+
+
+================================================================
+PART DZ — WEB DEPLOY QA PLAN
+================================================================
+
+Post-deploy:
+
+homepage.
+nested route.
+auth.
+health/API.
+CORS/cookies.
+service worker.
+AASA/assetlinks.
+TLS.
+
+
+================================================================
+PART EA — API DEPLOY QA PLAN
+================================================================
+
+health.
+readiness.
+auth.
+representative API.
+file.
+report.
+logging.
+realtime actual.
+
+
+================================================================
+PART EB — DATABASE RELEASE PLAN
+================================================================
+
+Use Phase-12 deployment order.
+
+No schema changes expected now.
+
+If current RC has no new migration:
+state so.
+
+
+================================================================
+PART EC — MIGRATION RC FREEZE
+================================================================
+
+After Prompt 3:
+no new migration except blocker fix requiring explicit Prompt-4 re-verification.
+
+
+================================================================
+PART ED — DEPENDENCY RC FREEZE
+================================================================
+
+No dependency update after Prompt 3 except release blocker fix.
+
+Any dependency change requires affected regression.
+
+
+================================================================
+PART EE — CONFIG RC FREEZE
+================================================================
+
+No production config change after Prompt 3 except release blocker fix/external value injection.
+
+
+================================================================
+PART EF — UI RC FREEZE
+================================================================
+
+No visual/product changes after Prompt 3 except release blocker.
+
+
+================================================================
+PART EG — RC VERSION MARKER
+================================================================
+
+Do not create Git tag.
+
+The release candidate is identified by:
+
+current HEAD + worktree delta
++
+final version/build metadata
++
+Prompt-3 config state.
+
+If dirty worktree:
+state this explicitly.
+
+
+================================================================
+PART EH — RC WORKTREE
+================================================================
+
+Do not commit.
+
+But inventory exact Prompt-3 modified files in final summary.
+
+
+================================================================
+PART EI — VERSION CHANGE TESTING
+================================================================
+
+After changing version/build metadata:
+
+run targeted checks.
+
+Ensure no build/config break.
+
+
+================================================================
+PART EJ — IOS CONFIG VALIDATION
+================================================================
+
+Static/config build where environment supports.
+
+
+================================================================
+PART EK — ANDROID CONFIG VALIDATION
+================================================================
+
+Run Gradle config/build if SDK available.
+
+
+================================================================
+PART EL — WEB BUILD AFTER RC CHANGES
+================================================================
+
+Required.
+
+
+================================================================
+PART EM — API BUILD AFTER RC CHANGES
+================================================================
+
+Required.
+
+
+================================================================
+PART EN — TYPECHECK AFTER RC CHANGES
+================================================================
+
+Required.
+
+
+================================================================
+PART EO — LINT AFTER RC CHANGES
+================================================================
+
+Required if current canonical gate.
+
+
+================================================================
+PART EP — DB CHECK AFTER RC CHANGES
+================================================================
+
+Required.
+
+Expected no schema diff.
+
+
+================================================================
+PART EQ — DB GENERATE
+================================================================
+
+Must stay CLEAN.
+
+
+================================================================
+PART ER — RELEASE CONFIG TESTS
+================================================================
+
+Test:
+
+production URLs.
+dev URL absence.
+version consistency.
+ID consistency.
+permission matrix.
+release network security.
+env public/private classification.
+
+
+================================================================
+PART ES — SECRET SCAN AFTER RC CHANGES
+================================================================
+
+Repository.
+Web build.
+Native configs/assets.
+
+
+================================================================
+PART ET — CLIENT PUBLIC CONFIG SCAN
+================================================================
+
+Ensure public provider IDs are expected and no secret-looking credential accidentally bundled.
+
+
+================================================================
+PART EU — IOS SIGNING FILE SCAN
+================================================================
+
+No private signing material in repo.
+
+
+================================================================
+PART EV — ANDROID SIGNING FILE SCAN
+================================================================
+
+Same.
+
+
+================================================================
+PART EW — STORE SECRET SCAN
+================================================================
+
+No App Store Connect API key / Play service account private credential in source.
+
+
+================================================================
+PART EX — BUILD NUMBER COLLISION RISK
+================================================================
+
+If store history is unknown:
+
+create blocker/deferred item:
+
+EXTERNAL STORE BUILD-NUMBER HISTORY VERIFICATION REQUIRED BEFORE UPLOAD.
+
+Do not block repository RC if source allows external verification in Prompt 4.
+
+
+================================================================
+PART EY — VERSION ALREADY USED RISK
+================================================================
+
+Same.
+
+
+================================================================
+PART EZ — RC BLOCKER LEDGER RECONCILIATION
+================================================================
+
+Carry forward:
+
+RC-* from Prompt 1.
+FV-* from Prompt 2.
+
+For every item:
+
+resolved.
+deferred.
+blocking.
+N/A.
+
+
+================================================================
+PART FA — NEW PROMPT-3 BLOCKER IDS
+================================================================
+
+Use:
+
+RH-001
+RH-002
+...
+
+RH = Release Hardening.
+
+
+================================================================
+PART FB — RELEASE-HARDENING BLOCKERS
+================================================================
+
+Examples:
+
+bundle ID mismatch.
+applicationId mismatch.
+version inconsistency.
+release API points to dev.
+missing required permission description.
+unnecessary dangerous permission.
+AASA placeholder.
+assetlinks placeholder.
+debug signing production.
+missing required icon.
+client secret bundled.
+store-required technical config missing.
+
+
+================================================================
+PART FC — EXTERNAL BLOCKERS
+================================================================
+
+Examples:
+
+Apple portal capability not enabled.
+Google OAuth callback not registered.
+production domain not provisioned.
+store record absent.
+signing credential unavailable.
+release fingerprint unknown.
+
+Do not fix by fabrication.
+
+
+================================================================
+PART FD — MANUAL QA BLOCKERS
+================================================================
+
+Manual QA not yet run is normally Prompt-4 work.
+
+Do not mark Prompt 3 failed merely because Prompt-4 execution remains, unless source requires it before RC creation.
+
+
+================================================================
+PART FE — STORE METADATA BLOCKERS
+================================================================
+
+Separate technical code blocker from manual listing work.
+
+
+================================================================
+PART FF — PRIVACY POLICY BLOCKER
+================================================================
+
+If store submission requires a real URL and none exists:
+classify external/manual release blocker.
+
+Do not fabricate URL/content.
+
+
+================================================================
+PART FG — SUPPORT URL BLOCKER
+================================================================
+
+Same.
+
+
+================================================================
+PART FH — SCREENSHOT BLOCKER
+================================================================
+
+Store submission blocker, not app-code blocker.
+
+Prompt 4/manual.
+
+
+================================================================
+PART FI — APP REVIEW ACCESS BLOCKER
+================================================================
+
+Manual/store item.
+
+
+================================================================
+PART FJ — RELEASE BLOCKER SEVERITY
+================================================================
+
+CRITICAL:
+security/data/privacy/release identity integrity.
+
+HIGH:
+cannot build/sign/install/use required auth/provider.
+
+MEDIUM:
+store/manual prerequisite not affecting app runtime.
+
+LOW:
+non-blocking polish.
+
+Explicit store-required item still blocks actual submission even if not runtime-high.
+
+
+================================================================
+PART FK — RC COMPLETION REQUIREMENT
+================================================================
+
+Prompt 3 can be COMPLETE if:
+
+1. Prompt 2 passed.
+2. release version/build metadata is coherent.
+3. IDs are coherent.
+4. release configs contain no dev/insecure endpoints.
+5. required permissions are technically correct.
+6. no unnecessary dangerous permission remains.
+7. production config is frozen.
+8. signing/store status is explicitly classified.
+9. technical privacy inventory is complete.
+10. manual QA execution plan is complete.
+11. code/config release blockers are zero.
+12. external/manual/store items are clearly handed to Prompt 4.
+13. builds/config checks after changes pass.
+14. no Git/store submission occurred.
+
+
+================================================================
+PART FL — PROMPT-3 BLOCKING CONDITIONS
+================================================================
+
+PROMPT 3 IS NOT COMPLETE if:
+
+1. Prompt 2 was not ready.
+2. release version cannot be determined coherently.
+3. iOS/Android public versions contradict required source.
+4. bundle/application IDs mismatch.
+5. release build points to dev API.
+6. release build uses insecure HTTP.
+7. iOS broad ATS remains.
+8. Android global cleartext remains.
+9. Android release is debuggable unexpectedly.
+10. debug signing is hardcoded as production signing.
+11. server secret is in client.
+12. signing private material is in repo.
+13. App Store/Play private credential is in repo.
+14. required Native permission usage description missing.
+15. unnecessary dangerous permission remains.
+16. OAuth required release config is internally inconsistent.
+17. AASA/assetlinks contains fabricated IDs/fingerprint.
+18. Push required config is internally inconsistent.
+19. Push N/A but unnecessary Push permission/capability remains and source does not need it.
+20. production config can silently fall back to dev/local.
+21. version/config changes break Web/API/native configuration builds.
+22. db:generate gains unexplained schema diff.
+23. critical/high code blocker remains unresolved.
+
+
+================================================================
+FINAL QUALITY GATES
+================================================================
+
+Required:
+
+1. Prompt-2 Precondition:
+PASS.
+
+2. Release Version:
+DEFINED.
+
+3. Version Source:
+KNOWN.
+
+4. iOS Marketing Version:
+CONSISTENT / N/A.
+
+5. iOS Build:
+VALID / N/A.
+
+6. Android versionName:
+CONSISTENT / N/A.
+
+7. Android versionCode:
+VALID / N/A.
+
+8. App Identifier Consistency:
+PASS.
+
+9. Display Name Consistency:
+PASS.
+
+10. Production Config Freeze:
+PASS.
+
+11. Public/Secret Separation:
+PASS.
+
+12. Release Dev Endpoints:
+0.
+
+13. Release HTTP API:
+0.
+
+14. iOS Broad ATS:
+0.
+
+15. Android Global Cleartext:
+0.
+
+16. Unjustified Dangerous Permissions:
+0.
+
+17. Required Permission Descriptions:
+PASS.
+
+18. OAuth Release Config:
+PASS / N/A / external classified.
+
+19. AASA Repository Readiness:
+PASS / N/A / external classified.
+
+20. assetlinks Repository Readiness:
+PASS / N/A / external classified.
+
+21. Push Release Readiness:
+PASS / N/A / external classified.
+
+22. iOS Signing Status:
+CLASSIFIED.
+
+23. Android Signing Status:
+CLASSIFIED.
+
+24. App Store Technical Status:
+CLASSIFIED.
+
+25. Google Play Technical Status:
+CLASSIFIED.
+
+26. Privacy Technical Inventory:
+PASS.
+
+27. Data Safety Technical Inventory:
+PASS.
+
+28. Store Asset Inventory:
+PASS.
+
+29. Manual QA Plan:
+PASS.
+
+30. RC Blocker Ledger:
+PASS.
+
+31. Typecheck:
+PASS.
+
+32. Lint:
+PASS.
+
+33. Web Build:
+PASS.
+
+34. API Build:
+PASS.
+
+35. Shared Build:
+PASS/N/A.
+
+36. db:check:
+PASS.
+
+37. db:generate:
+CLEAN.
+
+38. Secret Scan:
+PASS.
+
+39. Client Secret Leak:
+0.
+
+40. Signing Material In Repo:
+0.
+
+41. New Features:
+0.
+
+42. New Migration:
+0 expected.
+
+43. Store Submission:
+NONE.
+
+44. Git Mutation:
+NONE.
+
+45. Ready For Prompt 4:
+YES.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+PRECONDITION
+[ ] Prompt 2 READY
+
+VERSION
+[ ] current source inventory
+[ ] release version chosen from evidence
+[ ] root version actual
+[ ] Web version actual
+[ ] API version actual
+[ ] iOS marketing version
+[ ] iOS build
+[ ] Android versionName
+[ ] Android versionCode
+[ ] consistency
+[ ] store-history uncertainty classified
+[ ] no guessed previous store version
+
+IDENTIFIERS
+[ ] Capacitor appId
+[ ] iOS Bundle ID
+[ ] Android applicationId
+[ ] OAuth refs
+[ ] AASA refs
+[ ] assetlinks refs
+[ ] Push refs actual
+[ ] consistency PASS
+
+DISPLAY NAME
+[ ] Web/PWA
+[ ] Capacitor
+[ ] iOS
+[ ] Android
+[ ] no accidental mismatch
+
+PRODUCTION CONFIG
+[ ] Web API URL
+[ ] Native API URL
+[ ] no localhost
+[ ] no LAN
+[ ] no preview URL
+[ ] HTTPS only
+[ ] Auth provider
+[ ] DB provider
+[ ] Storage provider
+[ ] Realtime actual/N/A
+[ ] Push actual/N/A
+[ ] fail closed
+
+ENV
+[ ] authoritative inventory
+[ ] public Web
+[ ] public Native
+[ ] server secret
+[ ] server nonsecret
+[ ] migration only
+[ ] dev/test only
+[ ] no duplicates/conflicts
+[ ] no values in docs
+
+IOS
+[ ] Bundle ID
+[ ] version
+[ ] build
+[ ] min OS
+[ ] device family
+[ ] orientation
+[ ] Info.plist
+[ ] privacy strings
+[ ] URL schemes
+[ ] associated domains
+[ ] Sign in with Apple actual
+[ ] Push actual
+[ ] broad ATS 0
+[ ] icon
+[ ] launch/splash
+[ ] release scheme
+[ ] no debug API
+
+ANDROID
+[ ] applicationId
+[ ] versionName
+[ ] versionCode
+[ ] minSdk
+[ ] targetSdk
+[ ] compileSdk
+[ ] permissions
+[ ] intent filters
+[ ] App Links
+[ ] global cleartext 0
+[ ] broad storage 0
+[ ] icon
+[ ] splash
+[ ] release build type
+[ ] no debuggable release
+[ ] no debug signing as production identity
+[ ] no dev API
+
+CAPACITOR
+[ ] appId
+[ ] appName
+[ ] webDir
+[ ] no release dev server.url
+[ ] plugin inventory
+[ ] config consistency
+
+PWA
+[ ] manifest
+[ ] name/short name
+[ ] icons
+[ ] scope/start URL
+[ ] service worker
+[ ] no private cache
+[ ] no placeholder branding
+
+WEB
+[ ] production env
+[ ] no debug UI
+[ ] no client secret
+[ ] production build
+
+API
+[ ] production env
+[ ] secret injection
+[ ] DB runtime/migration separation
+[ ] storage
+[ ] auth
+[ ] realtime actual
+[ ] Push actual
+[ ] trusted proxy
+[ ] CORS
+[ ] CSRF
+[ ] health
+[ ] logs
+
+OAUTH
+[ ] Google source-backed/N/A
+[ ] Apple source-backed/N/A
+[ ] callback matrix
+[ ] no dev callback production
+[ ] external console status
+[ ] secrets external
+
+PUSH
+[ ] source-backed/N/A
+[ ] if N/A no unnecessary permission/capability
+OR
+[ ] plugin
+[ ] APNs
+[ ] FCM
+[ ] token lifecycle
+[ ] server secrets external
+[ ] permission
+[ ] deep links
+[ ] physical-device status
+
+AASA
+[ ] source-backed/N/A
+[ ] actual host
+[ ] actual Team ID or external pending
+[ ] actual Bundle ID
+[ ] no placeholder
+[ ] hosted status
+
+ASSETLINKS
+[ ] source-backed/N/A
+[ ] actual host
+[ ] applicationId
+[ ] actual release fingerprint or signing pending
+[ ] no fabricated fingerprint
+[ ] hosted status
+
+IOS SIGNING
+[ ] Apple membership status
+[ ] Team ID status
+[ ] bundle registration
+[ ] certificate
+[ ] provisioning
+[ ] App Store Connect access
+[ ] secret files absent from repo
+
+ANDROID SIGNING
+[ ] upload/release key status
+[ ] Play App Signing status
+[ ] credential injection
+[ ] no keystore in repo
+[ ] no passwords in Gradle/source
+
+APP STORE
+[ ] app record status
+[ ] bundle association
+[ ] version status
+[ ] metadata inventory
+[ ] screenshots status
+[ ] privacy status
+[ ] support URL
+[ ] privacy URL
+[ ] review access
+[ ] export compliance technical facts
+[ ] no submission
+
+PLAY
+[ ] app record status
+[ ] package ID
+[ ] Play App Signing
+[ ] versionCode history status
+[ ] listing inventory
+[ ] screenshots
+[ ] Data Safety technical facts
+[ ] content rating manual
+[ ] privacy URL
+[ ] review/app access
+[ ] no submission
+
+PRIVACY TECHNICAL
+[ ] account/profile
+[ ] institution membership
+[ ] grades
+[ ] attendance
+[ ] assignments
+[ ] assessments
+[ ] files
+[ ] Support
+[ ] Notifications
+[ ] Push token actual
+[ ] operational logs
+[ ] analytics actual/N/A
+[ ] ads actual/N/A
+[ ] tracking actual/N/A
+[ ] no legal claims invented
+
+IOS PRIVACY MANIFEST
+[ ] current files/dependencies inspected
+[ ] required-reason status classified
+[ ] no fabricated reason code
+
+PERMISSIONS
+[ ] each maps to feature
+[ ] contextual request
+[ ] denied behavior
+[ ] camera actual/N/A
+[ ] photos actual/N/A
+[ ] notifications actual/N/A
+[ ] microphone N/A unless actual
+[ ] location N/A unless actual
+[ ] broad storage 0
+[ ] unnecessary dangerous 0
+
+STORE ASSETS
+[ ] icons
+[ ] splash
+[ ] screenshots inventory
+[ ] feature graphic actual/N/A
+[ ] placeholders 0 in required runtime assets
+
+MANUAL QA PLAN
+[ ] Web browser matrix
+[ ] Student
+[ ] Teacher
+[ ] Tenant Admin
+[ ] Platform Admin
+[ ] Auth
+[ ] files
+[ ] Assessments
+[ ] Grades
+[ ] Attendance
+[ ] Reports
+[ ] Notifications
+[ ] Support
+[ ] Arabic/RTL
+[ ] accessibility
+[ ] PWA
+[ ] iPhone
+[ ] iPad
+[ ] Android phone
+[ ] Android tablet actual
+[ ] rotation
+[ ] network
+[ ] OAuth
+[ ] Push actual
+[ ] VoiceOver
+[ ] TalkBack
+[ ] install/update
+[ ] post-deploy smoke
+
+RELEASE FREEZE
+[ ] feature freeze active
+[ ] migration freeze active
+[ ] dependency freeze active
+[ ] production-config freeze active
+[ ] UI freeze active
+[ ] only blocker fixes allowed
+
+VALIDATION
+[ ] typecheck
+[ ] lint
+[ ] Web build
+[ ] API build
+[ ] shared build actual
+[ ] db:check
+[ ] db:generate clean
+[ ] release config tests
+[ ] ID consistency tests
+[ ] version consistency tests
+[ ] secret scan
+[ ] signing-file scan
+
+BLOCKERS
+[ ] Prompt-1 RC blockers reconciled
+[ ] Prompt-2 FV blockers reconciled
+[ ] Prompt-3 RH blockers recorded
+[ ] code blockers 0
+[ ] security blockers 0
+[ ] release config blockers 0
+[ ] external/manual/store items explicit
+
+GIT
+[ ] no add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+[ ] no stash
+[ ] no discard
+
+RELEASE ACTION
+[ ] no production cutover
+[ ] no TestFlight
+[ ] no App Store submission
+[ ] no Play upload
+[ ] no production signing action unless purely environment validation and explicitly source-safe
+
+
+================================================================
+FINAL RELEASE-CANDIDATE TARGET
+================================================================
+
+PROMPT-2 VERIFIED BASELINE
+           │
+           ▼
+    RELEASE VERSION
+           │
+           ├── Web metadata
+           ├── iOS marketing version
+           ├── iOS build number
+           ├── Android versionName
+           └── Android versionCode
+           │
+           ▼
+   RELEASE CONFIG FREEZE
+           │
+           ├── Production API
+           ├── DB
+           ├── Storage
+           ├── Auth
+           ├── Realtime actual
+           └── Push actual
+           │
+           ▼
+     NATIVE RC CONFIG
+           │
+           ├── iOS
+           └── Android
+           │
+           ▼
+ SIGNING / STORE READINESS
+           │
+           ▼
+   MANUAL QA EXECUTION PLAN
+           │
+           ▼
+PHASE 13 — PROMPT 4
+
+
+================================================================
+RELEASE CONFIG TARGET
+================================================================
+
+DEVELOPMENT:
+local/dev providers allowed as designed.
+
+TEST:
+isolated deterministic providers.
+
+PRODUCTION:
+NO local fallback.
+NO dev URL.
+NO insecure HTTP.
+NO debug auth.
+NO client secrets.
+
+
+================================================================
+IOS RELEASE TARGET
+================================================================
+
+REACT/VITE BUILD
+      │
+      ▼
+CAPACITOR IOS
+      │
+      ├── correct Bundle ID
+      ├── final marketing version
+      ├── final build number
+      ├── production HTTPS API
+      ├── required entitlements only
+      ├── required privacy strings only
+      ├── no broad ATS
+      └── external signing
+
+
+================================================================
+ANDROID RELEASE TARGET
+================================================================
+
+REACT/VITE BUILD
+      │
+      ▼
+CAPACITOR ANDROID
+      │
+      ├── correct applicationId
+      ├── final versionName
+      ├── final versionCode
+      ├── production HTTPS API
+      ├── required permissions only
+      ├── App Links actual
+      ├── no global cleartext
+      └── external release signing
+
+
+================================================================
+STORE READINESS TARGET
+================================================================
+
+APPLICATION CODE
+      │
+      ▼
+TECHNICAL RELEASE CONFIG
+      │
+      ▼
+SIGNING READINESS
+      │
+      ▼
+STORE METADATA / PRIVACY / ASSETS
+      │
+      ▼
+MANUAL QA
+      │
+      ▼
+PROMPT 4 EXECUTION
+
+
+No submission in Prompt 3.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Release Candidate report.
+
+Return ONLY a concise terminal summary using ACTUAL source/repository/environment values.
+
+Do NOT fabricate:
+
+- version history,
+- previous store build numbers,
+- signing readiness,
+- Team ID,
+- certificate fingerprints,
+- Store records,
+- privacy policy URLs,
+- support URLs,
+- OAuth provider state,
+- Push provider state,
+- test counts,
+- PASS values.
+
+
+FIRST LINE MUST BE EXACTLY ONE OF:
+
+PHASE 13 — PROMPT 3: COMPLETE
+
+or
+
+PHASE 13 — PROMPT 3: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 13 — PROMPT 3: COMPLETE
+or
+PHASE 13 — PROMPT 3: NOT COMPLETE
+
+
+Prompt-2 Precondition:
+<READY / NOT READY>
+
+
+Release Candidate:
+<READY / NOT READY>
+
+
+Release Version Source:
+<actual>
+
+
+Previous Version:
+<actual>
+
+Release Candidate Version:
+<actual>
+
+
+Root Version:
+<actual>
+
+Web Version:
+<actual / N/A>
+
+API Version:
+<actual / N/A>
+
+iOS Marketing Version:
+<actual / N/A>
+
+iOS Build Number:
+<actual / N/A>
+
+Android versionName:
+<actual / N/A>
+
+Android versionCode:
+<actual / N/A>
+
+
+Version Consistency:
+<PASS / FAIL / intentionally independent>
+
+
+Store Version-History Verification Required:
+<YES / NO>
+
+
+Capacitor App ID:
+<actual>
+
+iOS Bundle ID:
+<actual / N/A>
+
+Android Application ID:
+<actual / N/A>
+
+Identifier Consistency:
+<PASS / FAIL>
+
+
+Display Name:
+<actual>
+
+Display Name Consistency:
+<PASS / FAIL>
+
+
+Production Config Freeze:
+<ACTIVE / FAIL>
+
+Feature Freeze:
+<ACTIVE / FAIL>
+
+Migration Freeze:
+<ACTIVE / FAIL>
+
+Dependency Freeze:
+<ACTIVE / FAIL>
+
+UI Freeze:
+<ACTIVE / FAIL>
+
+
+Production API URL:
+<actual / external/deferred>
+
+Release Dev URL:
+0
+
+Release HTTP API:
+0
+
+Production Local Provider Fallback:
+0
+
+
+Public Client Config:
+<actual variable names/categories>
+
+Server Secret Config:
+<actual variable names/categories>
+
+Client Server-Secret Leak:
+0
+
+
+Web Release Config:
+<PASS / FAIL>
+
+PWA Release Config:
+<PASS / N/A / FAIL>
+
+API Release Config:
+<PASS / FAIL>
+
+
+iOS Release Config:
+<PASS / N/A / FAIL>
+
+Minimum iOS:
+<actual>
+
+Device Family:
+<actual>
+
+Broad ATS:
+0
+
+URL Schemes:
+<actual / N/A>
+
+Associated Domains:
+<actual / N/A>
+
+Push Capability:
+<actual / N/A>
+
+Sign in with Apple Capability:
+<actual / N/A>
+
+Required Privacy Strings:
+<actual>
+
+Unnecessary Privacy Strings:
+<0 OR exact>
+
+iOS Icon:
+<PASS / FAIL>
+
+iOS Launch/Splash:
+<PASS / FAIL>
+
+
+Android Release Config:
+<PASS / N/A / FAIL>
+
+minSdk:
+<actual>
+
+targetSdk:
+<actual>
+
+compileSdk:
+<actual>
+
+Global Cleartext:
+0
+
+Release Debuggable:
+NO
+
+Broad Storage Permission:
+0
+
+App Links:
+<actual / N/A>
+
+Required Permissions:
+<actual>
+
+Unjustified Dangerous Permissions:
+<0 OR exact>
+
+Android Icon:
+<PASS / FAIL>
+
+Android Splash:
+<PASS / FAIL>
+
+
+Capacitor Release Config:
+<PASS / FAIL>
+
+Production server.url:
+<NONE / exact source-backed>
+
+Bundled Web App:
+<YES / actual>
+
+
+OAuth Release Readiness:
+<PASS / N/A / EXTERNAL ACTION REQUIRED / FAIL>
+
+Google:
+<actual classification>
+
+Google External Console:
+<VERIFIED / EXTERNAL ACTION REQUIRED / N/A>
+
+Apple:
+<actual classification>
+
+Apple External Console:
+<VERIFIED / EXTERNAL ACTION REQUIRED / N/A>
+
+
+AASA:
+<PASS / N/A / EXTERNAL ACTION REQUIRED / FAIL>
+
+Production Host:
+<actual / external>
+
+Team ID:
+<verified safe identifier / EXTERNAL REQUIRED / N/A>
+
+Bundle ID:
+<actual / N/A>
+
+Hosted:
+<VERIFIED / PENDING PROMPT 4 / N/A>
+
+
+Assetlinks:
+<PASS / N/A / EXTERNAL ACTION REQUIRED / FAIL>
+
+Production Host:
+<actual / external>
+
+Package:
+<actual / N/A>
+
+Release SHA-256 Fingerprint:
+<actual / PENDING SIGNING / N/A>
+
+Fabricated Fingerprint:
+NO
+
+Hosted:
+<VERIFIED / PENDING PROMPT 4 / N/A>
+
+
+Push:
+<PASS / N/A / EXTERNAL ACTION REQUIRED / FAIL>
+
+Push Requirement:
+<SOURCE-BACKED / NOT SOURCE-BACKED>
+
+APNs:
+<actual classification / N/A>
+
+FCM:
+<actual classification / N/A>
+
+Native Plugin:
+<actual / N/A>
+
+Token Model:
+<actual / N/A>
+
+Physical Device Push:
+<VERIFIED / PENDING PROMPT 4 / N/A>
+
+
+iOS Signing Readiness:
+<READY / PARTIAL — EXTERNAL ACTION REQUIRED / UNKNOWN — EXTERNAL VERIFICATION REQUIRED / BLOCKED>
+
+Apple Developer Team:
+<verified / external required>
+
+Bundle Registration:
+<verified / external required>
+
+Distribution Certificate:
+<verified external / external required>
+
+Provisioning:
+<actual>
+
+App Store Connect Access:
+<verified / external required>
+
+Signing Material In Repository:
+0
+
+
+Android Signing Readiness:
+<READY / PARTIAL — EXTERNAL ACTION REQUIRED / UNKNOWN — EXTERNAL VERIFICATION REQUIRED / BLOCKED>
+
+Release/Upload Key:
+<verified external / external required>
+
+Play App Signing:
+<verified / external required / unknown>
+
+Signing Password In Repository:
+0
+
+Keystore In Repository:
+0
+
+
+App Store Connect Technical Readiness:
+<READY / PARTIAL / EXTERNAL ACTION REQUIRED / N/A>
+
+App Record:
+<VERIFIED / EXTERNAL REQUIRED / UNKNOWN / N/A>
+
+Store Listing Metadata:
+<READY / PARTIAL / MANUAL>
+
+Screenshots:
+<READY / MANUAL / MISSING>
+
+Privacy Policy URL:
+<actual / MANUAL / UNKNOWN>
+
+Support URL:
+<actual / MANUAL / UNKNOWN>
+
+App Privacy:
+<TECHNICAL INVENTORY READY / MANUAL>
+
+Age Rating:
+<MANUAL / actual verified>
+
+Export Compliance:
+<TECHNICAL INVENTORY READY / MANUAL>
+
+Submission:
+NONE
+
+
+Google Play Technical Readiness:
+<READY / PARTIAL / EXTERNAL ACTION REQUIRED / N/A>
+
+App Record:
+<VERIFIED / EXTERNAL REQUIRED / UNKNOWN / N/A>
+
+Play App Signing:
+<VERIFIED / EXTERNAL REQUIRED / UNKNOWN / N/A>
+
+Store Listing:
+<READY / PARTIAL / MANUAL>
+
+Screenshots:
+<READY / MANUAL / MISSING>
+
+Feature Graphic:
+<READY / MANUAL / N/A>
+
+Privacy Policy URL:
+<actual / MANUAL / UNKNOWN>
+
+Data Safety:
+<TECHNICAL INVENTORY READY / MANUAL>
+
+Content Rating:
+<MANUAL / actual verified>
+
+Submission:
+NONE
+
+
+Privacy Technical Inventory:
+<PASS / FAIL>
+
+Account/Profile Data:
+<actual>
+
+Academic Data:
+<actual>
+
+Grades:
+<actual>
+
+Attendance:
+<actual>
+
+Assignments/Submissions:
+<actual>
+
+Assessment Attempts:
+<actual>
+
+Files:
+<actual>
+
+Support:
+<actual>
+
+Notifications:
+<actual>
+
+Push Device Token:
+<actual / N/A>
+
+Operational Logs:
+<actual>
+
+Analytics:
+<actual / NONE>
+
+Ads:
+<actual / NONE>
+
+Tracking:
+<actual / NONE>
+
+Crash Reporting:
+<actual / NONE>
+
+
+Legal Claims Added:
+NONE
+
+
+iOS Privacy Manifest:
+<PASS / N/A / MANUAL MACOS VERIFICATION REQUIRED / FAIL>
+
+
+Native Permission Matrix:
+<PASS / FAIL>
+
+Camera:
+<REQUIRED / OPTIONAL / N/A>
+
+Photos:
+<REQUIRED / OPTIONAL / N/A>
+
+Notifications:
+<REQUIRED / OPTIONAL / N/A>
+
+Microphone:
+<REQUIRED / OPTIONAL / N/A>
+
+Location:
+<REQUIRED / OPTIONAL / N/A>
+
+Broad Android Storage:
+NO
+
+Permission Requested At Launch Without Context:
+<0 OR exact>
+
+
+Release Asset Inventory:
+<PASS / FAIL>
+
+Web/PWA Icons:
+<PASS / FAIL>
+
+iOS Icon:
+<PASS / FAIL>
+
+Android Icon:
+<PASS / FAIL>
+
+Splash:
+<PASS / FAIL>
+
+Store Screenshots:
+<READY / MANUAL / MISSING>
+
+Placeholder Runtime Assets:
+<0 OR exact>
+
+
+Manual QA Plan:
+<PASS / FAIL>
+
+Web Browsers:
+<actual matrix>
+
+iOS Devices:
+<actual planned matrix>
+
+Android Devices:
+<actual planned matrix>
+
+OAuth QA:
+<planned / N/A>
+
+File QA:
+<planned>
+
+Assessment QA:
+<planned>
+
+Grade QA:
+<planned>
+
+Attendance QA:
+<planned>
+
+Reports QA:
+<planned>
+
+Notification QA:
+<planned>
+
+Support QA:
+<planned>
+
+Arabic/RTL QA:
+<planned>
+
+Accessibility QA:
+<planned>
+
+Install/Update QA:
+<planned / N/A>
+
+Push QA:
+<planned / N/A>
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / exact>
+
+
+Release Config Tests:
+<actual commands + actual results>
+
+Version/ID Consistency Tests:
+<actual>
+
+Secret Scan:
+<PASS / FAIL>
+
+Signing Material Scan:
+<PASS / FAIL>
+
+Store Credential Scan:
+<PASS / FAIL>
+
+
+New Prompt-3 Migration:
+<NONE / exact justified>
+
+New Runtime Dependencies:
+<NONE / exact justified>
+
+New Features:
+NONE
+
+
+Prompt-1 RC Blockers:
+<all resolved / exact remaining>
+
+Prompt-2 FV Blockers:
+<all resolved / exact remaining>
+
+
+Prompt-3 Release-Hardening Blockers:
+<0 OR count>
+
+
+If blockers exist:
+
+RH-001
+Severity: <CRITICAL/HIGH/MEDIUM/LOW>
+Category: <CODE/IOS/ANDROID/WEB/API/EXTERNAL/MANUAL/STORE/CONFIG>
+Description: <exact>
+Evidence: <actual>
+Affected Target: <actual>
+Release Blocking: <YES/NO>
+Resolution: <Prompt 3 / Prompt 4 / external>
+
+
+External Actions Required Before Actual Release:
+<actual concise list / NONE>
+
+
+Environment Limitations:
+<actual / NONE>
+
+
+Manual QA Pending For Prompt 4:
+<actual concise list / NONE>
+
+
+Store Console Tasks Pending:
+<actual concise list / NONE>
+
+
+Critical Code/Config Blockers:
+<0 OR exact>
+
+High Code/Config Blockers:
+<0 OR exact>
+
+External Release Blockers:
+<actual / NONE>
+
+Manual Release Gates:
+<actual / NONE>
+
+
+Release Candidate Worktree:
+<HEAD + worktree delta / actual>
+
+Prompt-3 Modified Files:
+<actual concise list>
+
+Commit:
+NONE
+
+Push:
+NONE
+
+Tag:
+NONE
+
+Release Branch:
+NONE
+
+
+Production Signing Performed:
+NO
+
+TestFlight Upload:
+NO
+
+App Store Submission:
+NO
+
+Google Play Upload:
+NO
+
+Live Production Cutover:
+NO
+
+
+Known unresolved Phase-13 Prompt-3 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Release-Candidate hardening gates pass:
+
+READY FOR PHASE 13 PROMPT 4
+
+Otherwise:
+
+NOT READY FOR PHASE 13 PROMPT 4
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 13 — PROMPT 4/~5
+
+RELEASE-CANDIDATE EXECUTION
++
+ACTUAL ENVIRONMENT-SUPPORTED RELEASE BUILDS
++
+FINAL WEB PRODUCTION BUILD
++
+FINAL API BUILD
++
+ACTUAL DEPLOYMENT / RC WIRING WHERE AUTHORIZED AND SOURCE-BACKED
++
+DATABASE MIGRATION EXECUTION WHERE REQUIRED
++
+PRODUCTION HEALTH / SMOKE
++
+DNS / TLS / CORS / COOKIE / CSP VERIFICATION
++
+OAUTH REAL-PROVIDER VERIFICATION
++
+AASA / ASSETLINKS LIVE VERIFICATION
++
+IOS XCODE ARCHIVE WHERE MACOS/XCODE AVAILABLE
++
+ANDROID RELEASE AAB WHERE SDK/SIGNING AVAILABLE
++
+SIGNING / PACKAGE VERIFICATION
++
+INSTALL / UPDATE TESTING
++
+PHYSICAL DEVICE MANUAL QA
++
+VOICEOVER / TALKBACK
++
+REAL FILE PICKER / SHARE SHEET
++
+REAL OAUTH CALLBACKS
++
+REAL PUSH IF SOURCE-BACKED
++
+ROLLBACK READINESS
++
+FINAL RELEASE EXECUTION BLOCKER LEDGER
++
+NO STORE SUBMISSION UNLESS THE USER EXPLICITLY AUTHORIZES IT
+
+
+Prompt 4 is the execution phase for the Release Candidate.
+
+It will use the final RC configuration from Prompt 3 and perform every environment-supported real build, external verification, physical-device check, production/RC smoke, and release-package validation that can actually be executed.
+
+It must remain honest about anything that requires macOS, signing credentials, store-console access, provider credentials, or physical devices that are unavailable.
+
+Do not begin Phase 13 Prompt 4 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

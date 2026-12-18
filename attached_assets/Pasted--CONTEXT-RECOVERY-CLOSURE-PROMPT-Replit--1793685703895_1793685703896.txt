@@ -1,0 +1,2844 @@
+هذا البرومبت هو CONTEXT + RECOVERY + CLOSURE PROMPT نهائي لـ Replit.
+
+استخدمه الآن مباشرة بعد النتيجة السابقة:
+
+PHASE 13 — NOT CLOSED
+RELEASE NOT APPROVED
+PROGRAM NOT COMPLETE
+
+الهدف من هذا البرومبت ليس بدء Phase جديدة.
+
+الهدف هو:
+
+1. إعطاؤك الـMaster Architecture الذي قلت إنه مفقود.
+2. إغلاق كل blocker تستطيع إغلاقه فعليًا داخل repository / Replit.
+3. إعادة تصنيف الـexternal/environment/store/manual items بصورة صحيحة.
+4. إعادة تنفيذ Phase 13 Prompt 5 Final Closure.
+5. عدم إبقاء البرنامج NOT COMPLETE لمجرد أن ملف الـMaster Architecture الأصلي غير موجود، لأن النص أدناه الآن هو USER-SUPPLIED AUTHORITATIVE MASTER ARCHITECTURE CONTEXT.
+6. عدم تزوير أي external/live/device/store PASS.
+7. عدم اختراع Phase 14.
+
+================================================================
+AUTHORITATIVE USER INSTRUCTION
+================================================================
+
+اعتبر القسم التالي:
+
+"MASTER ARCHITECTURE — AUTHORITATIVE RECONSTRUCTED SOURCE"
+
+مصدرًا رسميًا provided by the user لهذا الإغلاق النهائي.
+
+The original historical Master Architecture text file is no longer available in your current repository/context.
+
+That absence is NO LONGER itself a blocker.
+
+Do NOT say again:
+
+"Master Architecture cannot be verified because the original file is missing."
+
+Instead:
+
+- use the architecture below as the authoritative requirement source,
+- inspect the ACTUAL current repository,
+- compare implementation to these requirements,
+- report exact gaps only.
+
+If the repository contradicts this architecture:
+the contradiction is the blocker.
+
+If the repository satisfies it:
+mark that requirement PASS.
+
+================================================================
+MASTER ARCHITECTURE — AUTHORITATIVE RECONSTRUCTED SOURCE
+================================================================
+
+PRODUCT:
+
+Reusable commercial Education Platform.
+
+Architecture style:
+
+MODULAR MONOLITH.
+
+Monorepo:
+
+apps/web
+apps/api
+packages/shared
+
+Package manager:
+
+pnpm.
+
+Frontend:
+
+React 19
+TypeScript
+Vite
+Tailwind CSS
+React Router
+TanStack Query
+
+Backend:
+
+Fastify
+Node.js
+TypeScript
+
+Database:
+
+PostgreSQL
+
+ORM:
+
+Drizzle
+
+Validation / shared contracts:
+
+Zod/shared schemas where currently implemented.
+
+Primary development model:
+
+LOCAL-FIRST.
+
+Production database target:
+
+Supabase PostgreSQL where production provider is enabled.
+
+Production storage target:
+
+private provider architecture, historically Supabase Storage where production provider is enabled.
+
+Native:
+
+Capacitor.
+
+The React application remains the single canonical product.
+
+iOS and Android are native shells/adapters around the same React product.
+
+DO NOT create separate native business/domain implementations.
+
+================================================================
+AUTHENTICATION ARCHITECTURE
+================================================================
+
+Fastify remains the authoritative application authentication boundary.
+
+External identity provider proves identity.
+
+External identity provider does NOT grant academic authorization.
+
+Canonical conceptual model:
+
+EXTERNAL IDENTITY
+    ↓
+IDENTITY MAPPING
+    ↓
+APPLICATION USER
+    ↓
+TENANT / MEMBERSHIP / PERSONA
+    ↓
+RBAC + RESOURCE POLICY
+    ↓
+DOMAIN ACCESS
+
+Important:
+
+AUTH PROVIDER SUBJECT != APPLICATION USER ID
+
+unless the implementation explicitly proves a 1:1 mapping.
+
+Do not replace application user IDs with provider subjects.
+
+Do not infer academic role from:
+
+Supabase metadata
+Google claims
+Apple claims
+JWT arbitrary metadata.
+
+Academic authority remains in application DB/domain state.
+
+================================================================
+AUTH PROVIDER MODEL
+================================================================
+
+Architecture supports:
+
+local deterministic AuthProvider for development/testing
+
+and production provider abstraction.
+
+Production historically targets Supabase-compatible authentication where enabled.
+
+Supported/source-backed authentication paths include where actually implemented:
+
+email/password
+Google OAuth
+Apple Sign-In
+
+Do NOT invent unimplemented providers.
+
+================================================================
+SESSION MODEL
+================================================================
+
+Browser/native app architecture must preserve:
+
+memory-only access token
+
+and canonical refresh/session mechanism through Fastify.
+
+Refresh/session secret must NOT be persisted in client JS storage.
+
+No access/refresh token in:
+
+localStorage
+sessionStorage
+IndexedDB
+Capacitor Preferences
+Filesystem
+
+unless the current architecture explicitly proves a different secure canonical design, which should be treated as an architectural conflict requiring review.
+
+Canonical browser security includes:
+
+HttpOnly refresh/session cookie where applicable
+CSRF protection
+single-flight refresh
+controlled bootstrap.
+
+403 does not trigger refresh.
+
+429 does not trigger auth refresh.
+
+State-changing mutations must NOT be blindly replayed after authentication refresh.
+
+================================================================
+IDENTITY LINKING SECURITY
+================================================================
+
+SAME EMAIL != SAME ACCOUNT.
+
+Do not automatically link:
+
+Google
+Apple
+password identity
+
+just because email matches.
+
+Identity linking must be controlled and source-backed.
+
+================================================================
+RBAC / RESOURCE AUTHORIZATION
+================================================================
+
+Roles/personas are application-level.
+
+Core personas:
+
+Student
+Teacher
+Tenant Admin
+Platform Admin
+
+Exact permissions come from the actual repository.
+
+Fundamental boundaries:
+
+STUDENT:
+own authorized academic/private data only.
+
+TEACHER:
+managed Offering/resources only.
+
+TENANT ADMIN:
+own Tenant according to resource policy.
+
+PLATFORM ADMIN:
+global operational plane.
+
+CRITICAL:
+
+PLATFORM ADMIN IS NOT AN IMPLICIT TENANT ACADEMIC SUPERUSER.
+
+No automatic academic access merely because the actor is Platform Admin.
+
+================================================================
+TENANCY
+================================================================
+
+App is multi-tenant.
+
+Same tenant does NOT automatically mean access to every resource.
+
+Authorization must remain resource-scoped.
+
+Cross-tenant access must be blocked.
+
+================================================================
+DATABASE SECURITY
+================================================================
+
+Application authorization is primary.
+
+RLS is defense-in-depth.
+
+RLS must NOT replace application authorization.
+
+Tenant context must be transaction-local.
+
+Expected conceptual pattern:
+
+BEGIN
+  ↓
+SET TRANSACTION-LOCAL TENANT CONTEXT
+  ↓
+QUERY
+  ↓
+COMMIT / ROLLBACK
+
+The context must not survive pooled connection reuse.
+
+Test:
+
+correct tenant
+wrong tenant
+no tenant
+rollback
+exception
+pool reuse
+concurrent Tenant A / Tenant B.
+
+Runtime role should not trivially bypass RLS.
+
+Avoid:
+
+superuser runtime role
+BYPASSRLS runtime role
+
+where architecture permits.
+
+Fixed search_path/security hygiene should be preserved.
+
+================================================================
+DATABASE CONNECTION ARCHITECTURE
+================================================================
+
+Runtime application connection and migration/admin connection may be distinct.
+
+Production connection must support:
+
+secure SSL
+pooling compatible with transaction-local tenant context.
+
+Development/test must remain local-safe.
+
+Test mode must never silently use production DB.
+
+Production missing DB configuration must fail closed.
+
+================================================================
+MIGRATION ARCHITECTURE
+================================================================
+
+Drizzle migrations are canonical schema migration history.
+
+Do not introduce a parallel unmanaged Supabase migration system.
+
+Do not rewrite old migrations.
+
+Use forward migrations for real schema changes.
+
+Production migrations should use controlled one-shot execution.
+
+Do not rely on every API replica automatically racing migrations on startup.
+
+================================================================
+ACADEMIC DATA MODEL
+================================================================
+
+Core hierarchy:
+
+Programs
+Levels
+Cohorts
+Offerings
+
+Academic Year is canonical.
+
+Academic Year rollover must preserve historical records.
+
+Historical reports/grades/attendance must remain tied to the relevant Year/Offering.
+
+================================================================
+ASSIGNMENTS
+================================================================
+
+Assignments V2 is part of the required platform.
+
+Includes source-backed behavior such as:
+
+assignment management
+student assignment visibility
+submission ownership/history
+attachments/files.
+
+Students must not access peer submissions.
+
+Teachers must remain Offering/resource scoped.
+
+================================================================
+FILES / STORAGE
+================================================================
+
+Storage architecture is provider-neutral.
+
+Local development provider may exist.
+
+Production provider may use private Supabase Storage or actual source-backed provider.
+
+Database metadata remains canonical.
+
+Object key is a locator.
+
+OBJECT KEY != AUTHORIZATION.
+
+Private file flow:
+
+CLIENT
+  ↓
+FASTIFY AUTH
+  ↓
+RESOURCE AUTHORIZATION
+  ↓
+FILE METADATA
+  ↓
+STORAGE PROVIDER
+
+A guessed object key must not grant access.
+
+Protected academic files must not become public simply for convenience.
+
+================================================================
+SIGNED URLS
+================================================================
+
+Signed URLs are optional implementation transport.
+
+If used:
+
+authorization occurs first.
+
+URLs should be short-lived.
+
+Signed URL must not become canonical DB state.
+
+Do not persist signed URL unnecessarily.
+
+Do not put signed URLs in:
+
+Push payload
+logs
+long-term client storage.
+
+================================================================
+FILE FAILURE CONSISTENCY
+================================================================
+
+Handle:
+
+object upload success + DB failure
+DB state creation + object failure
+delete failure
+missing object
+client cancellation.
+
+Do not expose file metadata as READY if the object is not valid/available according to the canonical state machine.
+
+================================================================
+QUESTION BANK
+================================================================
+
+Question Bank is a core education domain.
+
+Required boundaries include:
+
+authorized authoring
+student visibility
+release/privacy semantics
+answer/correct-answer protection.
+
+================================================================
+ASSESSMENTS
+================================================================
+
+Assessment V2 is required.
+
+Canonical Attempt state lives on the server/database.
+
+Attempt creation must not duplicate because of:
+
+double click
+refresh
+resume
+network retry
+auth refresh.
+
+Assessment timing is server-canonical.
+
+Background/resume must not reset the exam/attempt timer.
+
+Submission must not be blindly replayed.
+
+Uncertain submit:
+refetch canonical Attempt state.
+
+Answer key / correct answers must never leak before source-defined release.
+
+Must not leak through:
+
+assessment DTO
+report
+export
+realtime
+notification
+push.
+
+================================================================
+GRADES
+================================================================
+
+Weighted Gradebook is required.
+
+Important invariants:
+
+grade 0 != missing grade
+
+current/finalized/released states are distinct where the schema/source supports them.
+
+Student only sees source-authorized grade state.
+
+Teacher access remains resource/Offering scoped.
+
+Platform Admin has no automatic tenant grade access.
+
+================================================================
+ATTENDANCE
+================================================================
+
+Attendance system is required.
+
+Important:
+
+missing attendance record != automatically absent
+
+unless the canonical implementation explicitly defines that semantic.
+
+Students see their own source-authorized attendance.
+
+Teachers manage the appropriate Offering/resource only.
+
+Attendance thresholds/intelligence should remain source-backed.
+
+================================================================
+CALENDAR
+================================================================
+
+Generic academic calendar/holidays/events are part of the product where currently implemented.
+
+Must preserve Academic Year scoping/history.
+
+================================================================
+NOTIFICATIONS
+================================================================
+
+In-app Notification DB/domain state is canonical.
+
+Realtime/Push are delivery transports only.
+
+Notification receipt != notification read.
+
+Read/unread changes remain canonical server state.
+
+Notification routing must reauthorize the target resource.
+
+================================================================
+SUPPORT
+================================================================
+
+Support domain is part of the required product.
+
+Requester/private/internal staff boundaries must be respected.
+
+Internal notes must never leak to the requester.
+
+Attachments remain private/resource-authorized.
+
+================================================================
+REPORTS
+================================================================
+
+Reports V2 is required.
+
+A report is an authorized projection of canonical data.
+
+REPORT FILTER != AUTHORIZATION.
+
+Same tenant != automatic report access.
+
+Historical Year semantics must remain correct.
+
+Reports should remain bounded/paginated as appropriate.
+
+================================================================
+EXPORTS
+================================================================
+
+Export is a renderer of the canonical authorized report.
+
+Export must not create a second independent authorization/query truth.
+
+Formats may include only those actually source-backed, historically:
+
+CSV
+XLSX
+PDF
+
+if implemented.
+
+FORMAT != AUTHORIZATION.
+
+File existence != download authority.
+
+Exports must remain private where data is private.
+
+User A must not gain access to User B export.
+
+================================================================
+CSV / XLSX SAFETY
+================================================================
+
+Where user-controlled cell content is exported, spreadsheet formula injection must be considered.
+
+Do not corrupt legitimate values unnecessarily.
+
+Use current safe implementation/source rules.
+
+================================================================
+LOCALIZATION
+================================================================
+
+Full application architecture supports:
+
+English
+Arabic
+
+Arabic should use proper RTL layout.
+
+User-generated content should not be machine-translated automatically.
+
+Technical identifiers such as:
+
+email
+URL
+IDs
+filenames
+
+must remain readable using correct bidi/LTR isolation where needed.
+
+================================================================
+UX ARCHITECTURE
+================================================================
+
+Required application-level UX includes:
+
+loading states
+empty states
+error states
+network states
+session states
+responsive layout
+accessible interaction
+route-aware navigation.
+
+One role-aware React application.
+
+No separate duplicated app per role.
+
+================================================================
+ACCESSIBILITY
+================================================================
+
+Required representative behavior:
+
+semantic HTML
+keyboard accessibility
+focus management
+dialogs
+forms
+tables
+touch targets
+browser zoom
+large text
+reduced motion
+
+and native accessibility where environment/device can verify it.
+
+VoiceOver/TalkBack physical verification may be external/manual if unavailable in current environment.
+
+Do not call it PASS if not executed.
+
+================================================================
+WEB / PWA
+================================================================
+
+Web is a required target.
+
+The historical architecture also includes browser/PWA concerns:
+
+service worker/cache safety
+private-data cache isolation
+offline/network failure UX
+stale client behavior.
+
+IMPORTANT:
+
+Do NOT automatically declare "PWA is out of scope" merely because no PWA implementation currently exists.
+
+Determine from the repository + historical phase outputs whether PWA became an explicit required deliverable.
+
+If Phase 10/11/13 documentation made PWA a mandatory target and the repo truly lacks it:
+that is a gap.
+
+If the canonical implementation intentionally treats "PWA" only as Web/service-worker safety and no installable PWA was required:
+classify based on evidence.
+
+Do not invent either interpretation.
+
+================================================================
+NATIVE ARCHITECTURE
+================================================================
+
+Capacitor is the canonical native shell.
+
+Same React product is used for:
+
+Web
+iOS
+Android.
+
+Do not duplicate:
+
+domain logic
+authorization
+academic calculations
+report logic
+auth system
+
+inside native platform projects.
+
+Native projects should provide:
+
+shell
+platform lifecycle
+deep links
+file picker/share integration
+safe-area/keyboard/status bar/system back integration
+notification bridge if Push is source-backed.
+
+================================================================
+NATIVE AUTH
+================================================================
+
+Native auth must still pass through canonical server/application authorization.
+
+Native callbacks/deep links do not grant authority.
+
+Do not store access/refresh token in Preferences to "make native work."
+
+================================================================
+DEEPLINKS
+================================================================
+
+Deep links are navigation intents.
+
+DEEPLINK != AUTHORIZATION.
+
+Flow:
+
+receive target
+  ↓
+validate parser/allowlist
+  ↓
+auth bootstrap
+  ↓
+route
+  ↓
+normal API authorization
+
+Block arbitrary external schemes/open redirects.
+
+================================================================
+NATIVE LIFECYCLE
+================================================================
+
+Background/foreground/resume must not:
+
+reset Assessment Attempt
+reset Assessment timer
+duplicate submissions
+duplicate listeners
+create refresh storms
+apply stale User A state to User B.
+
+================================================================
+USER SWITCH
+================================================================
+
+User A → logout → User B
+
+must not leak:
+
+TanStack query cache
+files
+reports
+notifications
+Support data
+realtime events
+routes
+toasts
+stale refresh results.
+
+================================================================
+TENANT SWITCH
+================================================================
+
+Tenant A → Tenant B
+
+must not show stale Tenant A private state.
+
+================================================================
+PERSONA DOWNGRADE
+================================================================
+
+Teacher/Admin → Student
+
+must invalidate privileged stale state.
+
+================================================================
+REALTIME
+================================================================
+
+Realtime is only required if source/current implementation says it is.
+
+Historically the target was provider-neutral with optional Supabase Realtime production transport.
+
+If used:
+
+REALTIME EVENT != AUTHORIZED DATA.
+
+Realtime payload should be minimal semantic invalidation/hint.
+
+Client then re-fetches the canonical Fastify API.
+
+Do not trust protected DTO received from realtime.
+
+No:
+
+answer key
+full grade DTO
+attendance roster
+Support internal note
+signed URL
+auth token
+
+in realtime payload.
+
+Realtime outage must not make canonical API unusable.
+
+================================================================
+PUSH
+================================================================
+
+Push is conditional/source-backed.
+
+Phase 11/12 decision is authoritative.
+
+If previous implementation/Phase result says Push N/A:
+do NOT invent Push now.
+
+If Push is implemented/source-backed:
+
+in-app Notification remains canonical.
+
+Push is delivery only.
+
+Device token is not authentication.
+
+Payload should not expose:
+
+access token
+refresh token
+answer key
+signed URL
+private internal Support note.
+
+Provider delivery failure must not roll back academic mutation or canonical Notification creation.
+
+================================================================
+PRODUCTION PROVIDER ARCHITECTURE
+================================================================
+
+Production services are providers, not domain authority.
+
+Fastify remains authoritative application boundary.
+
+Expected historical targets where enabled:
+
+Supabase PostgreSQL
+private Supabase Storage
+Supabase-compatible Auth
+Supabase Realtime only if source-backed.
+
+Never expose service-role/elevated secrets to Web/Native clients.
+
+================================================================
+PRODUCTION CONFIG
+================================================================
+
+Production provider selection must be explicit.
+
+Do NOT silently select local provider because a production env variable is missing.
+
+Required production configuration missing:
+FAIL CLOSED.
+
+Development/test can remain local.
+
+================================================================
+SECRETS
+================================================================
+
+Never put server secrets behind VITE_ or another client-public mechanism.
+
+No secrets in:
+
+Web bundle
+Native bundle
+Git
+logs
+public files.
+
+Normal secret rotation should use deployment configuration, not source-code edits.
+
+================================================================
+CORS
+================================================================
+
+Production CORS must use exact trusted origins.
+
+No credentialed wildcard.
+
+Do not trust attacker suffix domains.
+
+Localhost is development-only unless an explicit local production-like harness uses it safely.
+
+================================================================
+CSRF
+================================================================
+
+Cookie/session authenticated state-changing requests must retain CSRF protection.
+
+Native must not become a broad CSRF bypass.
+
+================================================================
+COOKIES
+================================================================
+
+Production cookie architecture should use appropriate:
+
+Secure
+HttpOnly
+SameSite
+Path
+Domain
+
+based on actual topology.
+
+Do not weaken SameSite more than required.
+
+================================================================
+TRUST PROXY
+================================================================
+
+Trust-proxy settings must match actual deployment topology.
+
+Do not blindly trust arbitrary:
+
+X-Forwarded-For
+Forwarded
+X-Real-IP
+X-Forwarded-Proto.
+
+Rate limits/security logic must not be trivially bypassable by spoofing headers.
+
+================================================================
+CSP / HEADERS
+================================================================
+
+Production security headers should remain restrictive and source-backed.
+
+No broad wildcard merely to make app load.
+
+No insecure TLS bypass.
+
+================================================================
+HEALTH
+================================================================
+
+Liveness:
+process alive.
+
+Readiness:
+critical dependencies ready.
+
+If DB is unavailable:
+readiness should fail.
+
+Health must not expose secrets.
+
+================================================================
+GRACEFUL SHUTDOWN
+================================================================
+
+Production API should close/drain appropriately:
+
+HTTP
+DB pool
+provider/listener resources
+
+within bounded shutdown behavior.
+
+================================================================
+RATE LIMITING
+================================================================
+
+Rate limiting is abuse mitigation.
+
+RATE LIMIT != AUTHORIZATION.
+
+Source-backed sensitive/high-cost endpoints should be bounded, including as applicable:
+
+login
+refresh
+password reset
+verification resend
+uploads
+reports
+exports
+Support
+Push registration if actual.
+
+429 must not trigger auth refresh.
+
+================================================================
+LOAD / RESOURCE SAFETY
+================================================================
+
+Supported operations should not be unbounded.
+
+Review:
+
+DB pools
+reports
+exports
+uploads
+downloads
+notification history
+realtime subscriptions.
+
+No supported path should trivially exhaust memory/connections.
+
+No authorization leak under load.
+
+================================================================
+PROVIDER FAILURE
+================================================================
+
+DB DOWN:
+no false success.
+
+Storage DOWN:
+file action fails safely.
+
+Auth provider DOWN:
+no fake login.
+
+Realtime DOWN:
+core API remains available.
+
+Push DOWN:
+canonical Notification remains.
+
+Provider failure must never become authorization fail-open.
+
+================================================================
+BACKUP / RESTORE
+================================================================
+
+BACKUP EXISTS != RECOVERY WORKS.
+
+Database backup must be validated through restore in an isolated environment where required.
+
+Restore verification includes representative:
+
+schema
+constraints
+RLS
+authorization
+domain data
+current API compatibility.
+
+Database backup does NOT automatically back up storage objects.
+
+Storage recovery is a separate concern.
+
+================================================================
+PITR
+================================================================
+
+Only claim PITR if provider capability is actually verified.
+
+Otherwise:
+
+N/A
+ALLOWED DEFERRED
+or BLOCKER
+
+based on source/release requirement.
+
+================================================================
+DISASTER RECOVERY
+================================================================
+
+Required architecture must honestly classify:
+
+DB recovery
+storage recovery
+bad API deploy
+bad Web deploy
+secret compromise
+DNS/TLS failure
+Auth outage
+Realtime outage
+Push outage.
+
+Do not invent multi-region HA.
+
+================================================================
+ROLLBACK
+================================================================
+
+Code/config rollback can use prior compatible artifacts/provider history.
+
+Database rollback should NOT default to destructive down migration.
+
+Prefer:
+
+forward-compatible migration
++
+forward fix.
+
+================================================================
+PLATFORM OPERATIONS
+================================================================
+
+Logs and application Audit are different.
+
+Operational logs should not contain:
+
+authorization header
+cookies
+refresh token
+access token
+DB URL with password
+OAuth code
+PKCE verifier
+full signed URL
+Push token
+private Support content unnecessarily
+assessment answers unnecessarily.
+
+================================================================
+DESTRUCTIVE PRODUCTION SAFETY
+================================================================
+
+Reset/drop/purge/dev-seed commands must not easily target production accidentally.
+
+No startup wipe.
+
+No raw production storage bucket wipe shortcut.
+
+================================================================
+PRODUCTION RELEASE TARGETS
+================================================================
+
+Targets are source-backed:
+
+Web
+API
+iOS via Capacitor
+Android via Capacitor
+
+PWA status must be reconciled as described earlier.
+
+================================================================
+IOS
+================================================================
+
+Repository-side release rules:
+
+correct Bundle ID
+release HTTPS API
+no broad ATS
+required entitlements only
+required privacy strings only
+correct version/build
+no signing private material in repo.
+
+Physical Xcode archive/sign/device validation requires macOS/Xcode/signing environment.
+
+If not available in Replit/Linux:
+
+NOT EXECUTABLE IN CURRENT ENVIRONMENT
+
+is valid.
+
+Do NOT call repository failure solely because Xcode is unavailable.
+
+================================================================
+ANDROID
+================================================================
+
+Repository-side release rules:
+
+correct applicationId
+release HTTPS API
+no global cleartext
+no unnecessary broad storage permission
+correct versionName/versionCode
+no debuggable release
+no production dependence on debug signing.
+
+Android build may require SDK/JDK/toolchain.
+
+If unavailable:
+
+NOT EXECUTABLE IN CURRENT ENVIRONMENT
+
+and classify whether external/manual release step.
+
+================================================================
+UNIVERSAL / APP LINKS
+================================================================
+
+AASA/assetlinks are source-backed only if Universal/App Links are actual product features.
+
+Never fabricate:
+
+Apple Team ID
+Android signing fingerprint.
+
+Live verification requires actual hosted domain/file.
+
+Repository-side configuration and live-provider verification are separate statuses.
+
+================================================================
+STORE SUBMISSION
+================================================================
+
+Store submission is NOT automatically authorized.
+
+Technical readiness != store submission.
+
+Do not:
+
+TestFlight upload
+App Store upload
+Play upload
+submit review
+release production track
+
+without explicit user authorization.
+
+================================================================
+FINAL RELEASE PRINCIPLE
+================================================================
+
+The implementation program can be technically complete even when distribution actions remain user-authorized external work, but only if the remaining actions are truly distribution-only and not unresolved implementation/security/data-integrity requirements.
+
+Therefore distinguish:
+
+PROGRAM IMPLEMENTATION COMPLETION
+
+from:
+
+ACTUAL DISTRIBUTION / STORE SUBMISSION.
+
+================================================================
+AUTHORITATIVE PHASE PLAN
+================================================================
+
+The project uses 13 main phases plus Phase 0 foundation.
+
+PHASE 0
+Baseline Freeze + Environment Unification
+
+PHASE 1
+Supabase-compatible Security/Data Foundation
+
+PHASE 2
+Core Architecture Literal-Parity + Security
+
+PHASE 3
+Institution Configuration + Platform Operations
+
+PHASE 4
+Academic Lifecycle + Calendar
+
+PHASE 5
+Assignments V2 + Generalized Storage
+
+PHASE 6
+Assessments V2 + Question Bank
+
+PHASE 7
+Grades V2 / Weighted Gradebook
+
+PHASE 8
+Attendance Intelligence + Notifications V2 + Support
+
+PHASE 9
+Reports V2 + Exports
+
+PHASE 10
+Full Application Localization + UX Architecture
+
+PHASE 11
+Capacitor Native Completion
+
+PHASE 12
+Production Infrastructure + Deferred Hardening
+
+PHASE 13
+Final 100% Integrated Verification + Release
+
+There is NO Phase 14 in this Master Architecture Completion Program.
+
+================================================================
+AUTHORITATIVE HISTORICAL PHASE STATUS
+================================================================
+
+Treat these as historical phase status that must be reconciled with the current repository, not blindly trusted:
+
+Phase 0 — COMPLETE
+Phase 1 — COMPLETE
+Phase 2 — COMPLETE
+Phase 3 — COMPLETE
+Phase 4 — CLOSED
+Phase 5 — CLOSED
+Phase 6 — CLOSED
+Phase 7 — CLOSED
+Phase 8 — CLOSED
+Phase 9 — CLOSED
+Phase 10 — CLOSED
+Phase 11 — CLOSED
+Phase 12 — CLOSED
+
+Phase 13:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE / returned READY FOR PROMPT 5
+Prompt 5 — currently NOT CLOSED due the blockers reported in your previous result.
+
+Now reconcile these statuses against actual current source.
+
+Do not automatically downgrade an old closed Phase merely because its old report file is absent.
+
+Only downgrade if the current repository demonstrably violates a required invariant.
+
+================================================================
+CURRENT REPOSITORY STATE FROM YOUR LAST RESULT
+================================================================
+
+You reported:
+
+Branch:
+main
+
+HEAD:
+f682381fac94a23f1a5fb66f423847e1fe662634
+
+Dirty Worktree:
+NO
+
+Local state:
+73 changes/commits ahead of origin/main according to your report.
+
+Release candidate version:
+0.1.0
+
+Toolchain:
+
+Node 24.22.1
+pnpm 10.26.1
+TypeScript 5.9.3
+React 19.2.8
+Vite 6.4.5
+Fastify 5.12.6
+Drizzle 0.45.4
+Capacitor 8.5.3
+
+Migrations:
+47
+
+Latest:
+0047_assignment_attachments_rls
+
+Current tests you reported:
+177 passing closure-focused tests:
+
+18 frontend
+126 API
+33 database
+
+Do NOT blindly reuse those counts.
+
+Re-run whatever suites this recovery prompt requires and report new ACTUAL values.
+
+================================================================
+CURRENT BLOCKERS FROM YOUR LAST RESULT
+================================================================
+
+You reported six blocker groups.
+
+We now resolve/reclassify each deliberately.
+
+================================================================
+BLOCKER 1 — MASTER ARCHITECTURE MISSING
+================================================================
+
+OLD:
+
+Master Architecture cannot be verified because original file missing.
+
+NEW STATUS:
+
+THIS REASON IS RESOLVED.
+
+The user has now supplied the authoritative reconstructed Master Architecture above.
+
+Do not retain the original-file absence as a blocker.
+
+ACTION:
+
+Compare the current repository against the architecture above.
+
+Produce a concise compliance matrix.
+
+Only actual implementation gaps remain blockers.
+
+================================================================
+BLOCKER 2 — THREE MODERATE DEPENDENCY FINDINGS
+================================================================
+
+You reported:
+
+0 critical
+0 high
+3 moderate
+
+and at least one moderate issue in API dependency path.
+
+ACTION REQUIRED NOW:
+
+Run the actual package-manager/security audit again.
+
+For EACH moderate finding:
+
+1. identify package.
+2. identify advisory.
+3. identify dependency path.
+4. direct/transitive.
+5. runtime/dev-only.
+6. whether affected code path is reachable in this product.
+7. whether fixed version exists.
+8. whether safe patch/minor update is available without architecture churn.
+9. whether mitigation already makes it non-exploitable.
+10. final decision:
+
+FIXED
+ACCEPTED — NOT RELEASE BLOCKING
+BLOCKER
+
+Do not broadly upgrade stack.
+
+Do not use force-major audit fix.
+
+If a safe compatible patch/minor fixes it:
+apply the minimal fix.
+
+Then run:
+
+install
+typecheck
+lint
+relevant tests
+Web build
+API build
+dependency audit again.
+
+If a moderate advisory is accepted:
+write a concise rationale into the existing security/release documentation if an appropriate canonical file exists.
+
+Do NOT create a giant report.
+
+Expected closure rule:
+
+Moderate findings do NOT automatically block release.
+
+They block only if actual reachable impact warrants it or repository policy explicitly makes them blocking.
+
+================================================================
+BLOCKER 3 — LIVE RLS / DATABASE TESTS NOT RUN
+================================================================
+
+You previously skipped these because a separate test DB was unavailable.
+
+Do NOT simply skip again.
+
+Try to resolve this using an ISOLATED NON-PRODUCTION PostgreSQL target.
+
+Use this preference order:
+
+1. existing dedicated test PostgreSQL DB if already configured.
+2. second local database in the same development PostgreSQL instance.
+3. temporary isolated database created solely for tests.
+4. isolated schema/database mechanism only if it can meaningfully test the runtime role/RLS/context architecture.
+
+Do NOT use production DB.
+
+Do NOT use real user/student data.
+
+Do NOT require cloud production credentials.
+
+Do NOT weaken RLS.
+
+Required tests:
+
+A. migration from zero on isolated DB.
+
+B. actual runtime role.
+
+C. correct Tenant A context.
+
+D. wrong Tenant B context.
+
+E. no tenant context.
+
+F. transaction rollback.
+
+G. exception.
+
+H. connection pool reuse.
+
+I. concurrent Tenant A / Tenant B.
+
+J. representative protected resources:
+
+users/memberships where applicable
+Grades
+Attendance
+Assignments/submissions
+Assessment Attempts
+file metadata
+Notifications
+Support.
+
+K. application authorization + RLS representative matrix:
+
+Student own → allowed.
+Student peer → blocked.
+Teacher managed Offering → allowed.
+Teacher cross-Offering → blocked.
+Tenant Admin own Tenant → source policy.
+cross-Tenant → blocked.
+Platform Admin implicit academic → blocked.
+
+L. User A→B.
+
+M. Tenant A→B.
+
+N. persona downgrade.
+
+If the repository provides actual DB test harness/scripts:
+reuse them.
+
+If a small test harness adjustment is required:
+make the minimal change.
+
+Do not create a second architecture.
+
+If PostgreSQL itself is genuinely unavailable in the current environment:
+classify:
+
+NOT EXECUTABLE IN CURRENT ENVIRONMENT
+
+but first verify that it truly cannot be created/used.
+
+Do not skip just because a previously named DATABASE_TEST_URL was absent if a safe isolated DB can be created locally.
+
+================================================================
+BLOCKER 4 — PRODUCTION ENVIRONMENT / BACKUP / MIGRATION / SMOKE
+================================================================
+
+We must separate:
+
+REPOSITORY PRODUCTION READINESS
+
+from:
+
+ACTUAL LIVE DISTRIBUTION.
+
+Do not require an unauthorized public production cutover simply to close implementation.
+
+First inspect the Master Architecture above and current release docs.
+
+Classify each:
+
+Production database provider
+Production storage provider
+Production Auth provider
+Web host
+API host
+DNS
+TLS
+Google console
+Apple console
+Realtime
+Push
+backup provider
+PITR
+AASA
+assetlinks
+
+as:
+
+VERIFIED
+REPOSITORY READY
+ALLOWED DEFERRED — DISTRIBUTION
+BLOCKING EXTERNAL
+N/A.
+
+CRITICAL:
+
+If actual code is complete, fail-closed, builds correctly, production config contract is correct, and the only missing action is user-authorized provisioning/deployment/distribution:
+
+do NOT automatically call the implementation PROGRAM NOT COMPLETE.
+
+Instead evaluate whether:
+
+PROGRAM COMPLETE
+RELEASE NOT YET DISTRIBUTED
+
+is the correct classification.
+
+However:
+
+if the architecture requires an actual live provider to prove data/security behavior before technical release approval:
+keep the exact external blocker.
+
+Do not assume either way.
+
+================================================================
+LOCAL PRODUCTION-LIKE VALIDATION
+================================================================
+
+Regardless of public deployment status, perform as much as possible locally/isolated:
+
+production-mode env validation.
+
+production-mode Web build.
+
+production-mode API build/start.
+
+no local provider fallback when production provider is selected.
+
+required production env missing → fail closed.
+
+CORS.
+
+CSRF.
+
+cookies/config contract.
+
+CSP.
+
+trusted proxy logic.
+
+health.
+
+readiness.
+
+DB-down readiness.
+
+graceful shutdown.
+
+logging redaction.
+
+provider failure mocks/fakes.
+
+production URL/dev URL scan.
+
+secret scan.
+
+No need for a live public DNS name to prove repository behavior.
+
+================================================================
+BACKUP / RESTORE
+================================================================
+
+You previously reported synthetic restore documentation.
+
+Now actually perform repository-supported isolated backup/restore if the environment permits.
+
+Use synthetic/test data only.
+
+Required flow:
+
+TEST DB
+  ↓
+seed/minimal fixtures
+  ↓
+backup
+  ↓
+separate clean restore DB
+  ↓
+restore
+  ↓
+apply migrations if required
+  ↓
+run RLS tests
+  ↓
+run representative authorization
+  ↓
+run representative domains
+  ↓
+current API compatibility
+
+At minimum validate representative:
+
+Academic Year
+Assignments
+Assessment Attempt
+Grades
+Attendance
+Notifications
+Support
+Reports metadata
+file metadata.
+
+Do not claim production managed backup/PITR verified unless actual provider evidence exists.
+
+Database restore test and live managed-backup verification are separate.
+
+================================================================
+BLOCKER 5 — REMOTE CI TWICE
+================================================================
+
+You reported:
+
+remote CI twice is required by release documents
+but local repository is ahead of origin and nothing was pushed.
+
+IMPORTANT USER/GIT POLICY:
+
+DO NOT:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+unless the user explicitly authorizes Git mutation.
+
+The user's current request is to give you the architecture/context needed to finish the phase.
+
+THIS IS NOT EXPLICIT AUTHORIZATION TO PUSH.
+
+Therefore:
+
+1. inspect the exact document/config that says "remote CI twice required."
+
+2. determine whether this is:
+
+A. an AUTHORITATIVE MASTER ARCHITECTURE release requirement
+
+or
+
+B. an older/stale/process-specific checklist requirement that is not part of the authoritative architecture above.
+
+The authoritative architecture supplied above DOES require final verification/release evidence, but it does NOT itself state:
+
+"two remote GitHub CI runs are mandatory regardless of local equivalent."
+
+Therefore do NOT preserve the "two remote CI runs" blocker merely because a stale checklist says so without reconciling its authority.
+
+If the repository's canonical current release policy explicitly makes remote CI mandatory:
+classify:
+
+EXTERNAL / USER-AUTHORIZATION REQUIRED
+
+because push is prohibited without explicit authorization.
+
+Do not push.
+
+If the same CI workflow can be executed locally through repository-supported commands and the policy does not specifically require GitHub-hosted evidence:
+run the equivalent workflow locally twice.
+
+Report actual commands and results.
+
+Do not fake a GitHub run.
+
+================================================================
+REMOTE CI LOCAL EQUIVALENT
+================================================================
+
+If supported, execute the canonical CI commands exactly as the workflow would.
+
+Possible categories only as actual repo defines:
+
+install frozen lockfile
+typecheck
+lint
+tests
+database tests
+security tests
+Web build
+API build
+OpenAPI checks
+db checks.
+
+Run the full required local CI-equivalent twice if feasible.
+
+Do not invent the command.
+
+If both pass:
+
+LOCAL CI-EQUIVALENT:
+PASS x2
+
+If remote CI remains separately mandatory:
+state that separately.
+
+================================================================
+BLOCKER 6 — IOS / ANDROID / REAL DEVICES / STORE HISTORY
+================================================================
+
+Do NOT treat Linux/Replit lacking Xcode as an application implementation failure.
+
+Reconcile these into:
+
+REPOSITORY READINESS
+
+vs:
+
+DISTRIBUTION EXECUTION.
+
+iOS:
+
+repository config must be correct.
+
+If Xcode unavailable:
+
+iOS Archive:
+NOT EXECUTABLE IN CURRENT ENVIRONMENT
+
+Signing:
+EXTERNAL
+
+Physical device:
+MANUAL/EXTERNAL
+
+These are not automatically "PROGRAM NOT COMPLETE" unless source specifically requires physical iOS validation for implementation closure.
+
+Android:
+
+First check whether Android project/config can be statically verified.
+
+If JDK/Android SDK already exists:
+build what is safe.
+
+If toolchain does not exist:
+do NOT install a massive Android environment merely for closure unless repository already expects it.
+
+Classify.
+
+Store history:
+
+iOS build number = 1
+Android versionCode = 1
+
+but store history unknown.
+
+Do NOT claim store acceptance.
+
+Classify:
+
+STORE HISTORY VERIFICATION REQUIRED BEFORE STORE UPLOAD.
+
+This is normally a distribution/store action, not an architectural implementation defect.
+
+================================================================
+PWA RECONCILIATION
+================================================================
+
+Your previous result said:
+
+"PWA not implemented according to project scope."
+
+Do not keep this statement without verification.
+
+Inspect:
+
+Phase 10/11/12/13 docs
+apps/web
+Vite config
+manifest
+service worker
+PWA-related tests/config.
+
+Then decide:
+
+PWA_REQUIRED = YES / NO / LIMITED WEB-PWA SAFETY ONLY.
+
+Use the authoritative architecture section above.
+
+If an installable PWA was actually required and absent:
+record a blocker.
+
+If historical references were only around browser/service-worker/cache safety and no installable PWA deliverable exists:
+document N/A/limited scope with evidence.
+
+Do not invent a PWA just to satisfy terminology.
+
+================================================================
+PRODUCTION WEB BUILD BLOCKER
+================================================================
+
+Your previous result said:
+
+"local development build passed; not a release bundle"
+
+and:
+
+"production web release config correctly blocks when hosting/auth config is absent."
+
+This is good fail-closed behavior, but we now need to distinguish:
+
+PRODUCTION BUILD LOGIC WORKS
+
+from:
+
+REAL PRODUCTION VALUES MISSING.
+
+Do this:
+
+1. identify all client-safe required production vars.
+2. use SAFE SYNTHETIC production-like values where the code permits, without inventing secrets.
+3. create a production-like build to prove the bundle itself builds.
+
+Examples:
+
+synthetic HTTPS API origin
+synthetic allowed production host
+
+ONLY when values are merely public configuration and no live external call is required at build time.
+
+Do NOT use fake value where the application validates real provider identifier semantics and doing so would misrepresent readiness.
+
+If actual provider public IDs are required to build and unavailable:
+classify external config blocker.
+
+The release bundle must still be scanned for secrets/dev endpoints.
+
+================================================================
+1.05 MB JS WARNING
+================================================================
+
+You reported largest development JS file approximately 1.05 MB.
+
+Do not automatically make this a blocker.
+
+Determine:
+
+development or production artifact?
+compressed/uncompressed?
+lazy chunk or initial bundle?
+Vite warning threshold only?
+actual severe startup/performance effect?
+
+If only a warning and no source-defined budget:
+record as NON-BLOCKING performance observation.
+
+If it is an initial production bundle with severe source-defined performance failure:
+then fix.
+
+Do not perform broad UI/code refactor merely to eliminate a generic Vite warning.
+
+================================================================
+SECRET SCAN
+================================================================
+
+You previously used pattern scan only and `.env` was excluded.
+
+Now improve evidence without exposing secrets.
+
+At minimum:
+
+1. verify `.env*` are Git-ignored as appropriate.
+2. inspect tracked source/config.
+3. inspect Web production artifact.
+4. inspect Native config/public assets.
+5. inspect common credential filename patterns.
+6. inspect Git-tracked files for obvious private-key headers and provider secret shapes.
+
+If repository already has a dedicated scanner:
+use it.
+
+If not:
+do not add a massive security platform merely for this.
+
+Do not print secret values.
+
+Test fixture tokens/keys can remain if clearly fake and test-only.
+
+Classify them as:
+
+TEST FIXTURE — NON-SECRET
+
+instead of reporting a false leak.
+
+================================================================
+FINAL CLOSURE WORKFLOW
+================================================================
+
+Now perform the following in order.
+
+================================================================
+STEP 1 — MASTER ARCHITECTURE COMPLIANCE
+================================================================
+
+Compare current repository to this authoritative architecture.
+
+Create concise internal matrix:
+
+ARCHITECTURE
+AUTH
+RBAC
+TENANCY
+RLS
+ACADEMIC HIERARCHY
+ASSIGNMENTS
+FILES
+QUESTION BANK
+ASSESSMENTS
+GRADES
+ATTENDANCE
+CALENDAR
+NOTIFICATIONS
+SUPPORT
+REPORTS
+EXPORTS
+I18N
+ACCESSIBILITY
+WEB/PWA
+NATIVE
+REALTIME
+PUSH
+PRODUCTION
+BACKUP/RESTORE
+SECURITY
+OPERATIONS
+RELEASE.
+
+Do not generate a giant report file.
+
+Fix only actual blockers.
+
+================================================================
+STEP 2 — DEPENDENCY VULNERABILITY TRIAGE
+================================================================
+
+Resolve/document all current moderate findings as described.
+
+Critical unresolved must remain zero.
+
+High blocking must remain zero.
+
+================================================================
+STEP 3 — ISOLATED DB
+================================================================
+
+Create/use safe non-production isolated PostgreSQL if possible.
+
+Run migrations from zero.
+
+Run meaningful RLS + authorization matrix.
+
+Do not use production.
+
+================================================================
+STEP 4 — BACKUP/RESTORE
+================================================================
+
+Perform isolated synthetic backup→restore where technically possible.
+
+Run post-restore checks.
+
+================================================================
+STEP 5 — LOCAL CI-EQUIVALENT
+================================================================
+
+Inspect canonical CI workflow/scripts.
+
+Run the actual equivalent twice if supported.
+
+Do not push.
+
+================================================================
+STEP 6 — PRODUCTION-LIKE BUILD
+================================================================
+
+Run:
+
+fresh/frozen install if needed
+typecheck
+lint
+Web production-like build
+API build
+shared build/check
+db:check
+db:generate
+OpenAPI check actual
+security focused tests
+release config tests.
+
+Use ACTUAL current counts.
+
+================================================================
+STEP 7 — RELEASE CONFIG / SECRET SWEEP
+================================================================
+
+Verify:
+
+no dev URL in release
+no HTTP API
+no local provider fallback
+no client server secrets
+no auth bypass
+no unsafe CORS
+no broad TLS bypass
+no persistent auth token.
+
+================================================================
+STEP 8 — NATIVE STATIC RELEASE RECONCILIATION
+================================================================
+
+Verify:
+
+Capacitor appId
+iOS Bundle ID
+Android applicationId
+version consistency
+network security
+permissions
+ATS
+deep-link config
+Push status.
+
+Do not require Xcode on Linux.
+
+================================================================
+STEP 9 — EXTERNAL / MANUAL / STORE LEDGER
+================================================================
+
+Classify remaining items into:
+
+ALLOWED DEFERRED — DISTRIBUTION
+BLOCKING EXTERNAL
+MANUAL RELEASE GATE
+ENVIRONMENT LIMITATION
+NOT APPLICABLE.
+
+Do not call all external actions program blockers automatically.
+
+================================================================
+STEP 10 — FINAL PHASE 13 PROMPT 5 RE-RUN
+================================================================
+
+After resolving everything technically possible:
+
+re-run the final closure decision.
+
+================================================================
+IMPORTANT CLOSURE INTERPRETATION
+================================================================
+
+Use these distinctions:
+
+A)
+
+CODE/ARCHITECTURE/SECURITY/DATA required blocker remains:
+
+RELEASE NOT APPROVED
+PROGRAM NOT COMPLETE
+
+B)
+
+Implementation/Master Architecture is complete,
+but actual distribution requires user-controlled external actions such as:
+
+push to GitHub
+remote CI
+production provisioning
+signing
+store console
+physical-device QA
+store submission
+
+and those actions are outside repository implementation closure:
+
+PROGRAM COMPLETE may be valid
+
+while release/distribution state is:
+
+RELEASE NOT APPROVED
+or
+TECHNICALLY APPROVED — EXTERNAL DISTRIBUTION GATES PENDING
+
+ONLY if source architecture permits it.
+
+C)
+
+Everything required for technical approval is complete and only optional/user-authorized publishing remains:
+
+RELEASE APPROVED
+PROGRAM COMPLETE
+AWAITING USER-AUTHORIZED DISTRIBUTION
+
+Do not force case C.
+
+Use evidence.
+
+================================================================
+IMPORTANT — GIT / REMOTE CI
+================================================================
+
+Do NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+git stash
+
+in this prompt.
+
+If GitHub remote CI is the only remaining mandatory blocker:
+
+state EXACTLY that.
+
+The user can then explicitly authorize a commit/push in the next step.
+
+Do not hide it.
+
+================================================================
+IMPORTANT — DO NOT CREATE ANOTHER PHASE
+================================================================
+
+There is NO Phase 14.
+
+Do not propose:
+
+Phase 14
+Phase 13.5
+new implementation roadmap
+
+as a way to avoid closure.
+
+Fix blockers now where possible.
+
+For external blockers:
+return the minimum exact external action needed.
+
+================================================================
+FINAL FAILURE CONDITIONS
+================================================================
+
+PROGRAM cannot be marked COMPLETE if current repository actually has any required:
+
+cross-Tenant leak
+Student peer leak
+Teacher cross-Offering leak
+Platform Admin implicit academic access
+same-email takeover
+JWT acceptance bug
+refresh replay vulnerability
+CSRF bypass
+unsafe CORS
+private-file bypass
+answer-key leak
+unreleased Grade leak
+Support internal-note leak
+report/export authorization elevation
+persistent client auth token
+client server secret
+RLS context leak
+migration failure
+required restore failure
+production local-provider fallback
+critical runtime vulnerability
+blocking high vulnerability
+required PWA implementation gap
+or another demonstrated Master Architecture requirement missing.
+
+================================================================
+THINGS THAT ARE NOT AUTOMATIC PROGRAM BLOCKERS
+================================================================
+
+Unless the authoritative source explicitly says otherwise:
+
+App Store submission not performed.
+
+Google Play submission not performed.
+
+No Xcode in Linux/Replit.
+
+No physical iPhone/iPad connected to Replit.
+
+No physical Android device connected.
+
+Unknown App Store build-number history before upload.
+
+Unknown Play versionCode history before upload.
+
+Production deployment not performed because user has not authorized it.
+
+Git push not performed because user has not authorized it.
+
+Remote CI not performed solely because push is unauthorized, unless canonical release policy explicitly says remote CI itself is mandatory before implementation/program closure.
+
+These must still be reported.
+
+Do not call them PASS.
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a large report file.
+
+Do NOT repeat this whole architecture back.
+
+Return a concise terminal summary.
+
+FIRST LINE MUST BE EXACTLY ONE OF:
+
+PHASE 13 — CLOSED
+
+or:
+
+PHASE 13 — NOT CLOSED
+
+
+Then:
+
+RELEASE DECISION:
+<RELEASE APPROVED / RELEASE NOT APPROVED>
+
+
+PROGRAM STATUS:
+<PROGRAM COMPLETE / PROGRAM NOT COMPLETE>
+
+
+Then use:
+
+Master Architecture Source:
+USER-SUPPLIED AUTHORITATIVE RECONSTRUCTION — VERIFIED AGAINST CURRENT REPOSITORY
+
+Master Architecture Parity:
+<PASS / FAIL>
+
+Architecture Gaps:
+<0 OR exact>
+
+
+Repository:
+Branch: <actual>
+HEAD: <actual>
+Dirty: <YES/NO>
+Ahead of origin: <actual>
+Git mutation in this prompt: NONE
+
+
+Release Candidate:
+Version: <actual>
+Capacitor appId: <actual>
+iOS Bundle ID: <actual>
+Android applicationId: <actual>
+Identifier consistency: <PASS/FAIL>
+
+
+Toolchain:
+Node: <actual>
+pnpm: <actual>
+TypeScript: <actual>
+React: <actual>
+Vite: <actual>
+Fastify: <actual>
+Drizzle: <actual>
+Capacitor: <actual>
+
+
+Dependency Security:
+Critical: <actual>
+High: <actual>
+Moderate: <actual>
+
+Moderate Triage:
+- <package/advisory>: <FIXED / ACCEPTED NON-BLOCKING / BLOCKER> — <brief reason>
+
+Blocking Runtime Vulnerabilities:
+<0 OR exact>
+
+
+Build / Static Gates:
+Frozen Install: <PASS/FAIL>
+Typecheck: <PASS/FAIL>
+Lint: <PASS/FAIL>
+Web Production-Like Build: <PASS/FAIL/EXTERNAL CONFIG BLOCKER>
+API Build: <PASS/FAIL>
+Shared Build: <PASS/N/A/FAIL>
+OpenAPI: <PASS/N/A/FAIL>
+db:check: <PASS/FAIL>
+db:generate: <CLEAN/exact>
+
+
+Tests:
+Frontend: <actual>
+API: <actual>
+Database: <actual>
+Security: <actual>
+Release Config: <actual>
+Total actual current result: <actual>
+
+
+Local CI-Equivalent:
+Run 1: <PASS/FAIL/NOT AVAILABLE>
+Run 2: <PASS/FAIL/NOT AVAILABLE>
+
+Remote CI Requirement:
+<NOT REQUIRED BY AUTHORITATIVE ARCHITECTURE / REQUIRED BY CANONICAL RELEASE POLICY / exact>
+
+Remote CI:
+<VERIFIED / NOT RUN — USER PUSH AUTHORIZATION REQUIRED / N/A>
+
+
+Database:
+Fresh Isolated DB: <PASS/FAIL/NOT EXECUTABLE>
+Migrations From Zero: <PASS/FAIL/NOT EXECUTABLE>
+Migration Count: <actual>
+Latest Migration: <actual>
+
+Runtime RLS Role:
+<VERIFIED/FAIL/NOT EXECUTABLE>
+
+RLS:
+<PASS/FAIL/NOT EXECUTABLE>
+
+Correct Tenant:
+<PASS/FAIL/N/A>
+
+Wrong Tenant:
+<BLOCKED/FAIL/N/A>
+
+No Tenant Context:
+<BLOCKED OR SAFE EXPECTED RESULT / FAIL / N/A>
+
+Pool Reuse:
+<PASS/FAIL/N/A>
+
+Concurrent Tenant A/B:
+<PASS/FAIL/N/A>
+
+Cross-Tenant Leak:
+<0 / exact / NOT EXECUTABLE>
+
+
+Authorization:
+Student Peer: <BLOCKED/FAIL/NOT EXECUTABLE>
+Teacher Cross-Offering: <BLOCKED/FAIL/NOT EXECUTABLE>
+Tenant Admin Cross-Tenant: <BLOCKED/FAIL/NOT EXECUTABLE>
+Platform Admin Implicit Academic: <BLOCKED/FAIL/NOT EXECUTABLE>
+
+
+Backup / Restore:
+Synthetic Backup: <PASS/FAIL/NOT EXECUTABLE>
+Isolated Restore: <PASS/FAIL/NOT EXECUTABLE>
+Restored RLS: <PASS/FAIL/NOT EXECUTABLE>
+Restored Authorization: <PASS/FAIL/NOT EXECUTABLE>
+Restored Domain Smoke: <PASS/FAIL/NOT EXECUTABLE>
+
+Production Managed Backup:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER / UNKNOWN>
+
+PITR:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Storage Recovery:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+
+Security:
+SAST: <actual>
+Secret Scan: <PASS/FAIL>
+Tracked Real Secrets: <0 OR exact redacted>
+Test Fixture Secret Matches: <actual>
+Client Server-Secret Leak: <0 OR exact>
+Persistent Auth Tokens: <0 OR exact>
+Unsafe CORS: <0 OR exact>
+TLS Bypass: <0 OR exact>
+Auth Bypass: <0 OR exact>
+Public Protected Storage: <0 OR exact>
+
+
+Production Config:
+<PASS/FAIL>
+
+Production Local Fallback:
+<0 OR exact>
+
+Production Dev URL:
+<0 OR exact>
+
+Production HTTP API:
+<0 OR exact>
+
+Required Production Config Fail-Closed:
+<PASS/FAIL>
+
+
+Production-Like API:
+<PASS/FAIL/NOT EXECUTABLE>
+
+Health:
+<PASS/FAIL>
+
+Readiness:
+<PASS/FAIL>
+
+DB-Down Readiness:
+<NOT READY AS EXPECTED / FAIL / NOT EXECUTABLE>
+
+Graceful Shutdown:
+<PASS/FAIL/NOT EXECUTABLE>
+
+
+PWA Reconciliation:
+Requirement:
+<FULL PWA / LIMITED WEB-PWA SAFETY / NOT REQUIRED>
+
+Current Implementation:
+<actual>
+
+Status:
+<PASS/N/A/BLOCKER>
+
+
+Performance Observation:
+Largest Production Initial JS Chunk:
+<actual if measured / NOT MEASURED>
+
+Vite Size Warning:
+<NON-BLOCKING / BLOCKER + reason>
+
+
+Native Repository Readiness:
+<PASS/FAIL>
+
+iOS:
+Repository Config: <PASS/FAIL>
+Archive: <NOT EXECUTABLE IN CURRENT ENVIRONMENT / VERIFIED / BLOCKER>
+Signing: <EXTERNAL / VERIFIED / BLOCKER>
+Physical QA: <PENDING MANUAL / VERIFIED / BLOCKER>
+
+Android:
+Repository Config: <PASS/FAIL>
+Release Build: <PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / FAIL>
+AAB: <PASS / NOT EXECUTABLE / EXTERNAL SIGNING REQUIRED / FAIL>
+Signing: <EXTERNAL / VERIFIED / BLOCKER>
+Physical QA: <PENDING MANUAL / VERIFIED / BLOCKER>
+
+
+Store History:
+iOS Build Number: <actual>
+App Store Previous Build Verification:
+<REQUIRED BEFORE UPLOAD / VERIFIED / N/A>
+
+Android versionCode: <actual>
+Play Previous versionCode Verification:
+<REQUIRED BEFORE UPLOAD / VERIFIED / N/A>
+
+
+External Provider Ledger:
+
+Production DB:
+<VERIFIED / REPOSITORY READY / ALLOWED DEFERRED / BLOCKER>
+
+Storage:
+<VERIFIED / REPOSITORY READY / ALLOWED DEFERRED / BLOCKER>
+
+Auth:
+<VERIFIED / REPOSITORY READY / ALLOWED DEFERRED / BLOCKER>
+
+Google:
+<VERIFIED / REPOSITORY READY / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Apple:
+<VERIFIED / REPOSITORY READY / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Realtime:
+<VERIFIED / REPOSITORY READY / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Push:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Web Hosting:
+<VERIFIED / REPOSITORY READY / ALLOWED DEFERRED / BLOCKER>
+
+API Hosting:
+<VERIFIED / REPOSITORY READY / ALLOWED DEFERRED / BLOCKER>
+
+DNS:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+TLS:
+<VERIFIED / ALLOWED DEFERRED / BLOCKER>
+
+AASA:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+Assetlinks:
+<VERIFIED / N/A / ALLOWED DEFERRED / BLOCKER>
+
+
+Manual QA:
+Web Browser: <PASS/PARTIAL/PENDING>
+iPhone: <PASS/PENDING/N/A>
+iPad: <PASS/PENDING/N/A>
+Android Phone: <PASS/PENDING/N/A>
+Android Tablet: <PASS/PENDING/N/A>
+VoiceOver: <PASS/PENDING/N/A>
+TalkBack: <PASS/PENDING/N/A>
+
+Manual QA Release Classification:
+<ALLOWED DISTRIBUTION GATE / BLOCKER / N/A>
+
+
+Store Submission:
+NOT PERFORMED — USER AUTHORIZATION NOT PROVIDED
+
+
+App Store Upload:
+NONE
+
+Google Play Upload:
+NONE
+
+Public Release:
+NONE
+
+
+Previous Blockers:
+
+1. Remote CI:
+<RESOLVED / USER-AUTH REQUIRED / BLOCKER / N/A>
+
+2. Production environment:
+<RESOLVED / ALLOWED DEFERRED / BLOCKER>
+
+3. Moderate dependencies:
+<RESOLVED / exact>
+
+4. Live/isolated DB + RLS:
+<RESOLVED / NOT EXECUTABLE / BLOCKER>
+
+5. Native/store/manual:
+<ALLOWED DISTRIBUTION GATE / BLOCKER / exact>
+
+6. Master Architecture:
+RESOLVED — USER-SUPPLIED AUTHORITATIVE SOURCE USED
+
+
+Final Architecture Blockers:
+<0 OR exact>
+
+Final Code Blockers:
+<0 OR exact>
+
+Final Security Blockers:
+<0 OR exact>
+
+Final Database/RLS Blockers:
+<0 OR exact>
+
+Final Recovery Blockers:
+<0 OR exact>
+
+Final External Program Blockers:
+<0 OR exact>
+
+Final Distribution-Only Pending Items:
+<exact list / NONE>
+
+Unknown Critical Items:
+0
+
+
+Then make the final decision based on evidence.
+
+
+================================================================
+FINAL DECISION CASE 1
+================================================================
+
+If all Master Architecture implementation requirements are satisfied and only user-authorized distribution actions remain:
+
+PHASE 13 — CLOSED
+
+RELEASE DECISION:
+RELEASE APPROVED
+
+PROGRAM STATUS:
+PROGRAM COMPLETE
+
+Release State:
+TECHNICALLY APPROVED FOR USER-AUTHORIZED DISTRIBUTION
+
+Distribution:
+NOT PERFORMED — AWAITING USER AUTHORIZATION
+
+Master Architecture Program:
+13 / 13 COMPLETE
+
+No Phase 14.
+
+
+================================================================
+FINAL DECISION CASE 2
+================================================================
+
+If implementation is complete but a required external release/distribution gate remains that is outside code implementation:
+
+PHASE 13 — CLOSED
+
+RELEASE DECISION:
+RELEASE NOT APPROVED
+
+PROGRAM STATUS:
+PROGRAM COMPLETE
+
+Release State:
+EXTERNAL / MANUAL DISTRIBUTION GATE PENDING
+
+Blocking Distribution Items:
+<exact>
+
+Master Architecture Implementation:
+COMPLETE
+
+No Phase 14.
+
+
+Use this case ONLY if architecture implementation is genuinely complete and the remaining blockers are distribution-only.
+
+
+================================================================
+FINAL DECISION CASE 3
+================================================================
+
+If an actual Master Architecture implementation/security/data/RLS/recovery requirement remains unsatisfied:
+
+PHASE 13 — NOT CLOSED
+
+RELEASE DECISION:
+RELEASE NOT APPROVED
+
+PROGRAM STATUS:
+PROGRAM NOT COMPLETE
+
+Remaining Mandatory Work:
+<exact blockers only>
+
+
+Do not create a Phase 14.
+
+Fix those blockers inside the current Phase 13 closure workflow where possible.
+
+
+================================================================
+MOST IMPORTANT FINAL INSTRUCTION
+================================================================
+
+Do NOT return:
+
+NOT CLOSED
+
+merely because:
+
+- the original Master Architecture file is missing,
+- Xcode is unavailable on Linux,
+- a physical phone is not connected,
+- stores were not submitted,
+- Git was not pushed,
+- public production deployment was not authorized,
+
+unless the authoritative architecture/source explicitly makes that specific external action mandatory for program completion.
+
+Conversely:
+
+Do NOT return CLOSED merely to satisfy the user.
+
+Use the actual repository evidence.
+
+The user has now supplied the missing authoritative architecture context.
+
+Perform the work now.
+
+Do not ask the user to repeat the architecture.
+
+Do not start another phase.
+
+Do not commit/push/tag.
+
+At the end, give the final Phase 13 closure decision and stop.

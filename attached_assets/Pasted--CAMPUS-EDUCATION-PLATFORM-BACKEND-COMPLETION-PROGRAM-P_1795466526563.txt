@@ -1,0 +1,1294 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 1 OF 11
+# BACKEND FOUNDATION & API CONTRACT CLEANUP
+
+You are now authorized to begin:
+
+# PHASE 1 — BACKEND FOUNDATION & API CONTRACT CLEANUP
+
+Phase 0 and Phase 0.5 are complete.
+
+The backend now has a verified technical baseline and is officially ready for implementation work.
+
+This phase is the FIRST backend code-modification phase.
+
+---
+
+# 1. VERIFIED BASELINE
+
+The current verified baseline is:
+
+- Branch: `main`
+- Baseline commit at Phase 0.5: `53379f7f11e6c0ca5cef279948e82eb5615b47d8`
+- Working tree at closure: clean
+- Typecheck: PASS
+- Lint: PASS
+- Build: PASS
+- Full repository test suite: PASS
+
+Verified test results:
+
+- API: 178 files / 3,316 tests
+- Database unit: 5 files / 88 tests
+- Database integration: 32 files / 489 tests
+- Web: 183 files / 2,084 tests
+
+TOTAL:
+
+**398 test files**
+**5,977 tests**
+**0 failures**
+**0 skipped**
+
+This is the baseline against which Phase 1 changes must be evaluated.
+
+Do NOT reuse these results as final Phase 1 evidence.
+
+After Phase 1 changes, rerun the relevant checks and final full test suite.
+
+---
+
+# 2. SAFE LOCAL POSTGRESQL BASELINE
+
+Phase 0.5 established a safe local PostgreSQL environment.
+
+PostgreSQL:
+
+- Version: 16.9
+- Host: `127.0.0.1`
+- Port: `55432`
+
+Known local databases included:
+
+- development: `education_platform_dev`
+- isolated Phase 0.5 test DB: `campus_phase05_test_20261123`
+
+IMPORTANT:
+
+The tracked `.env` was NOT changed.
+
+Its default database target remains unsuitable for safe test execution.
+
+Therefore:
+
+# DO NOT RUN DATABASE-INTEGRATION TESTS USING THE DEFAULT `.env` DATABASE_URL.
+
+When DB-backed tests are required, reproduce the same safe loopback-only local configuration pattern established in Phase 0.5.
+
+Use process-level/test-only environment overrides.
+
+Never connect tests to a remote database.
+
+---
+
+# 3. DATABASE TEST SAFETY
+
+Before running database-mutating tests:
+
+verify again that the target:
+
+- is loopback-local,
+- is isolated,
+- is test-only,
+- is not the development database,
+- is not Supabase production,
+- is not a shared remote database.
+
+Use the repository's existing safety checks.
+
+Do not bypass them.
+
+---
+
+# 4. KNOWN DATABASE HANDOFF ITEMS
+
+The following are NOT Phase 1 tasks.
+
+`db:check` currently passes but reports known migration-order warnings involving:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+All 47 migrations successfully applied to a fresh local test database.
+
+Do NOT edit these migrations during Phase 1.
+
+Carry them forward as:
+
+`DATABASE PHASE DEPENDENCY`
+
+Also:
+
+RLS tests passed locally, but the test environment uses the local `runner` database role, which owns the test database and has elevated privileges.
+
+Therefore production runtime RLS enforcement is NOT yet proven.
+
+Do not attempt to solve that in Phase 1.
+
+Carry it to the later Database phase.
+
+---
+
+# 5. PHASE 1 PRIMARY OBJECTIVE
+
+Strengthen and normalize the common backend/API foundation WITHOUT changing Campus product semantics.
+
+The focus areas are:
+
+1. Request validation
+2. Response contracts
+3. Error architecture
+4. Pagination
+5. Filtering
+6. Sorting
+7. Shared schemas/types
+8. OpenAPI accuracy
+9. API compatibility
+10. Route/service cleanliness
+11. Shared backend utilities
+12. Legacy contract identification
+
+This phase should make Phases 2–11 safer and easier.
+
+---
+
+# 6. DO NOT REBUILD THE API
+
+Do NOT:
+
+- replace Fastify,
+- replace Zod,
+- replace Drizzle,
+- redesign authentication,
+- rewrite every route,
+- reorganize the whole monorepo,
+- introduce another API framework,
+- create a new version of the entire API,
+- move every service/repository.
+
+Use targeted improvements.
+
+---
+
+# 7. PRESERVE PRODUCT SEMANTICS
+
+Do not redefine:
+
+- tenant ownership,
+- permissions,
+- attendance semantics,
+- grading semantics,
+- assessment rules,
+- assignment rules,
+- enrollment rules,
+- support workflow,
+- report visibility.
+
+This phase is about contracts and foundation.
+
+Not business redesign.
+
+---
+
+# 8. FRONTEND IS ALREADY CLOSED
+
+The frontend has already passed its Final Frontend Audit.
+
+Therefore backend cleanup must NOT casually break existing frontend consumers.
+
+Before modifying any:
+
+- route URL,
+- method,
+- query parameter,
+- request field,
+- response field,
+- error shape,
+- pagination object,
+- enum,
+
+search the frontend consumers and current tests.
+
+Compatibility is required unless a defect absolutely requires a deliberate coordinated change.
+
+---
+
+# 9. INSPECT BEFORE MODIFYING
+
+Start Phase 1 by inspecting the current actual implementation.
+
+Map the existing patterns for:
+
+- API response helpers
+- errors
+- Zod validation
+- Fastify schemas
+- pagination
+- sorting
+- filters
+- OpenAPI
+- `/api/v1`
+- `/api/v2`
+- compatibility/legacy routes
+
+Do not assume old audit descriptions remain exact.
+
+---
+
+# 10. SUCCESS RESPONSE INVENTORY
+
+Identify how JSON routes currently return successful responses.
+
+Classify patterns such as:
+
+- `{ success: true, data: ... }`
+- `{ success: true, data, meta }`
+- raw object
+- raw array
+- custom structures
+
+Determine the existing canonical pattern.
+
+Do not invent another response standard if one already exists.
+
+---
+
+# 11. SPECIAL RESPONSE TYPES
+
+Do NOT force these into normal JSON envelopes if inappropriate:
+
+- health endpoints
+- CSV exports
+- streamed files
+- redirects
+- OAuth callbacks
+- other binary responses
+
+Normalize only comparable application JSON APIs.
+
+---
+
+# 12. SUCCESS CONTRACT CLEANUP
+
+Where comparable source-backed JSON routes unnecessarily differ:
+
+reuse the existing canonical response helper/schema.
+
+Focus on high-value inconsistencies.
+
+Do not rewrite hundreds of handlers solely for visual uniformity.
+
+---
+
+# 13. ERROR ARCHITECTURE INVENTORY
+
+Inspect current handling of:
+
+- validation errors
+- unauthorized
+- forbidden
+- not found
+- conflict
+- business-rule errors
+- provider errors
+- database errors
+- unknown/internal errors
+
+Determine whether the repository already has canonical error helpers/types.
+
+Prefer strengthening those.
+
+---
+
+# 14. ERROR CONTRACT GOAL
+
+Client-facing errors should be predictable and safe.
+
+Where architecture supports it, responses may include:
+
+- stable code
+- safe message
+- validation details
+- request ID
+
+Do NOT expose:
+
+- stack traces
+- SQL details
+- secrets
+- cookies
+- tokens
+- internal provider payloads
+- local filesystem paths
+
+---
+
+# 15. FRONTEND ERROR COMPATIBILITY
+
+Before changing error shape, inspect:
+
+- frontend API client
+- error parsers
+- form validation handling
+- tests
+
+Do not normalize errors in a way that silently breaks the user experience.
+
+---
+
+# 16. REQUEST VALIDATION INVENTORY
+
+Classify current endpoints by validation style:
+
+- shared Zod
+- local Zod
+- Fastify route schema
+- manual validation
+- no meaningful runtime validation
+
+Prioritize routes where inconsistent validation creates correctness or maintainability risk.
+
+---
+
+# 17. PARAM VALIDATION
+
+Ensure important route params are explicitly validated.
+
+Do not assume all IDs have the same format.
+
+Use actual model semantics:
+
+- UUID
+- integer
+- slug
+- other IDs
+
+where appropriate.
+
+---
+
+# 18. QUERY VALIDATION
+
+Review important query parameters such as:
+
+- page
+- pageSize
+- limit
+- offset
+- cursor
+- status
+- date ranges
+- academic context
+- search
+- sorting
+
+Ensure malformed values cannot silently create unexpected behavior.
+
+---
+
+# 19. BOOLEAN QUERY PARSING
+
+Look for errors such as:
+
+`Boolean("false") === true`
+
+Ensure boolean query values use explicit parsing where required.
+
+---
+
+# 20. BODY VALIDATION
+
+Use canonical Zod/shared schemas for meaningful create/update operations where practical.
+
+Avoid unsafe patterns such as blindly forwarding arbitrary request bodies into persistence/update operations.
+
+Deep mass-assignment security work may be escalated to Phase 2 if appropriate.
+
+---
+
+# 21. OUTPUT CONTRACTS
+
+Review response schemas/DTOs for important domains.
+
+Prioritize:
+
+- users
+- memberships
+- academic administration
+- assessments
+- grades
+- support
+- reports
+- audit
+
+Look for accidental exposure of internal fields.
+
+---
+
+# 22. PRIVATE FIELD REVIEW
+
+Potential internal information should not be sent merely because it exists in a DB row.
+
+Examples:
+
+- provider identifiers
+- private metadata
+- internal support notes
+- auth internals
+- storage internals
+- audit implementation fields
+
+Do not remove fields without checking actual authorized consumers.
+
+---
+
+# 23. SHARED CONTRACTS
+
+Inspect `packages/shared`.
+
+Determine which schemas/types genuinely belong there.
+
+Prefer shared ownership for contracts used by both API and frontend.
+
+Do NOT move:
+
+- internal DB row types
+- private provider types
+- repository internals
+
+into public/shared contracts without reason.
+
+---
+
+# 24. DUPLICATED CONTRACTS
+
+Search for meaningful duplication across:
+
+- `apps/api`
+- `apps/web`
+- `packages/shared`
+
+Consolidate only when semantic meaning is identical.
+
+Do not chase harmless local types.
+
+---
+
+# 25. DOMAIN ENUMS
+
+Review duplicated enums/statuses.
+
+Examples may include:
+
+- roles
+- membership status
+- attendance status
+- announcement status
+- support status
+- assessment status
+
+Use canonical definitions where one already exists.
+
+Do NOT add/remove enum values as part of cleanup unless correcting a proven inconsistency.
+
+---
+
+# 26. NULL VS UNDEFINED VS EMPTY
+
+Review important API semantics around:
+
+- omitted fields
+- `null`
+- empty arrays
+- empty strings
+
+Focus especially on:
+
+- grades
+- optional relationships
+- attendance
+- user/profile fields
+- settings
+
+Do not alter established semantics without consumer analysis.
+
+---
+
+# 27. ZERO MUST REMAIN ZERO
+
+Ensure legitimate numeric `0` does not accidentally become:
+
+- null
+- undefined
+- missing
+- fallback text
+
+through truthy/falsy logic.
+
+Particularly important for:
+
+- grades
+- percentages
+- counts
+
+---
+
+# 28. PAGINATION INVENTORY
+
+Map actual pagination styles.
+
+Possible patterns:
+
+- page/pageSize
+- offset/limit
+- cursor
+- bounded raw list
+- unbounded raw list
+
+Do not convert every route to one style automatically.
+
+---
+
+# 29. PAGINATION STANDARDIZATION
+
+For comparable standard list routes, improve consistency where safe.
+
+Goals:
+
+- bounded maximum
+- predictable defaults
+- validated numeric values
+- clear metadata
+- stable behavior
+
+Preserve special-domain pagination where justified.
+
+---
+
+# 30. UNBOUNDED LISTS
+
+Identify endpoints that can return potentially huge tenant datasets.
+
+Where a safe API-level bound can be introduced without breaking valid consumers:
+
+implement carefully.
+
+If the correct solution requires DB indexes/query redesign:
+
+record:
+
+`PHASE 11 PERFORMANCE`
+
+or:
+
+`DATABASE PHASE DEPENDENCY`
+
+as appropriate.
+
+---
+
+# 31. FILTER VALIDATION
+
+Review filtering in comparable APIs.
+
+Ensure filters:
+
+- use supported fields
+- validate values
+- do not silently ignore malformed filters
+- operate inside already-authorized data scope
+
+---
+
+# 32. FILTERS DO NOT AUTHORIZE
+
+A filter may narrow data.
+
+A filter must NOT expand authorization.
+
+If a filter reveals an authorization concern:
+
+record:
+
+`PHASE 2 SECURITY PRIORITY`
+
+Do not perform broad Phase 2 work here.
+
+---
+
+# 33. SORTING
+
+Inspect dynamic sorting.
+
+Allow only:
+
+- known sortable fields
+- known directions
+
+Never pass arbitrary user strings into raw SQL/order expressions.
+
+---
+
+# 34. SEARCH
+
+Review search parameters for:
+
+- validation
+- maximum length
+- whitespace normalization
+- reasonable behavior
+
+Do not introduce a new search engine.
+
+---
+
+# 35. ROUTE NAMING
+
+Review obvious naming inconsistencies.
+
+Do not mass-rename endpoints for REST purity.
+
+Compatibility is more important.
+
+---
+
+# 36. HTTP METHOD REVIEW
+
+Correct only genuinely problematic method usage where the change is safe or backward-compatible.
+
+Do not rewrite route design merely for aesthetics.
+
+---
+
+# 37. ROUTE/SERVICE BOUNDARY
+
+Identify route handlers containing substantial reusable business logic.
+
+Refactor only where this produces clear benefit such as:
+
+- removing duplicated logic
+- improving testability
+- centralizing contract behavior
+
+Do not introduce unnecessary service layers around trivial handlers.
+
+---
+
+# 38. DATA-ACCESS ARCHITECTURE
+
+Respect the current backend's architecture.
+
+Do not introduce a repository pattern everywhere solely because it is common elsewhere.
+
+If services legitimately use Drizzle directly by design:
+
+preserve it.
+
+---
+
+# 39. COMMON CONTRACT HELPERS
+
+Look for meaningful repeated code for:
+
+- pagination parsing
+- query parsing
+- safe number parsing
+- response envelopes
+- errors
+- date parsing
+- enum parsing
+
+Reuse existing helpers first.
+
+Create a new helper only where it clearly reduces real duplication.
+
+---
+
+# 40. OPENAPI
+
+Inspect current generated OpenAPI metadata.
+
+Check:
+
+- registered routes
+- request schemas
+- response schemas
+- authorization declarations
+- operation IDs
+- duplicate operations
+- stale documentation
+
+Fix safe contract/documentation mismatches.
+
+---
+
+# 41. OPENAPI TEST BASELINE
+
+Phase 0 already showed OpenAPI-related API tests passing.
+
+After Phase 1 changes:
+
+those tests must pass again.
+
+Do not weaken tests merely to tolerate incomplete documentation.
+
+---
+
+# 42. REPORTS V1 / V2
+
+The backend currently contains report APIs across V1 and V2.
+
+Phase 1 should inspect and clarify their contract relationship.
+
+Determine:
+
+- which frontend paths consume V1
+- which consume V2
+- whether V1 remains compatibility API
+- whether overlapping shared schemas/helpers can be reused
+
+Do NOT remove V1.
+
+Do NOT deeply rewrite report logic.
+
+Phase 10 owns report consolidation.
+
+---
+
+# 43. LEGACY ROUTE CLASSIFICATION
+
+Classify relevant routes internally as:
+
+- CANONICAL
+- COMPATIBILITY
+- LEGACY BUT ACTIVE
+- UNREGISTERED
+- DEAD CANDIDATE
+
+Do not delete active compatibility behavior without proof.
+
+---
+
+# 44. CALENDAR FEATURE GAP
+
+Calendar/Holidays completion belongs to:
+
+**Phase 5**
+
+Do not implement unregistered Calendar read routes or Holiday APIs during Phase 1.
+
+You may improve reusable contract helpers they depend on.
+
+Do not expand feature scope.
+
+---
+
+# 45. AUTH / RBAC FINDINGS
+
+Authentication/authorization hardening belongs primarily to:
+
+**Phase 2**
+
+If Phase 1 reveals a security concern:
+
+classify it as:
+
+`PHASE 2 SECURITY PRIORITY`
+
+If it is an immediate Critical vulnerability introduced/exposed by Phase 1 work, apply only the minimum safe mitigation necessary.
+
+---
+
+# 46. BACKGROUND JOBS
+
+Do not implement workers/retries/schedulers in Phase 1.
+
+That belongs to Phase 3.
+
+---
+
+# 47. PROVIDERS
+
+Do not implement production email/SMS/push adapters here.
+
+That belongs to Phase 4 or later product decisions.
+
+---
+
+# 48. ACADEMIC BUSINESS LOGIC
+
+Do not start deep academic hardening here.
+
+Phases 6 and 7 own that work.
+
+Phase 1 may improve their API contracts only.
+
+---
+
+# 49. FILE SECURITY
+
+Deep file/storage authorization hardening belongs to Phase 8.
+
+Do not expand scope unless Phase 1 finds an immediate contract exposure.
+
+---
+
+# 50. REPORT CALCULATIONS
+
+Do not change report formulas in this phase.
+
+Phase 10 owns canonical report consolidation.
+
+---
+
+# 51. DATABASE MODIFICATION PROHIBITED
+
+Do NOT:
+
+- edit Drizzle schema
+- create migrations
+- edit migrations
+- apply new schema changes
+- modify RLS
+- add indexes
+- change constraints
+
+Existing migrations may be applied only to the safe local test database as part of the canonical test workflow.
+
+---
+
+# 52. MIGRATION WARNINGS
+
+Carry forward, but do not fix:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+These belong to Database Phase review.
+
+---
+
+# 53. ROLLOVER TEST COVERAGE GAP
+
+Phase 0.5 noted that there is no clearly dedicated test for the Academic Year Rollover service behavior.
+
+Do NOT turn this into Phase 1 feature work.
+
+Record for:
+
+`PHASE 6 — ACADEMIC CORE HARDENING`
+
+---
+
+# 54. TESTING EXPECTATION
+
+For every meaningful Phase 1 change:
+
+add/update focused tests when necessary.
+
+Prioritize behavioral tests.
+
+Avoid low-value snapshot expansion.
+
+---
+
+# 55. VALIDATION TESTS
+
+Where validation behavior changes, test examples such as:
+
+- malformed ID
+- invalid enum
+- invalid pagination
+- invalid boolean query
+- invalid sort field
+- malformed body
+
+Only for routes actually touched.
+
+---
+
+# 56. RESPONSE CONTRACT TESTS
+
+Where response structure is normalized:
+
+test:
+
+- successful response
+- error response
+- compatibility where relevant
+
+Do not duplicate testing excessively.
+
+---
+
+# 57. FRONTEND CONTRACT VERIFICATION
+
+If a shared schema/DTO used by the web frontend changes:
+
+run appropriate web/shared tests.
+
+The final full root test suite will verify all packages.
+
+---
+
+# 58. SAFE LOCAL DB TESTING
+
+For final Phase 1 tests:
+
+reuse the safe local DB procedure established in Phase 0.5.
+
+Before execution:
+
+verify test DB remains local and isolated.
+
+If needed, prepare a fresh disposable local test database using the repository's canonical tooling.
+
+Never fall back to the `.env` remote database.
+
+---
+
+# 59. FINAL QUALITY GATES
+
+After the final Phase 1 source change, run fresh:
+
+### Typecheck
+`corepack pnpm run typecheck`
+
+or current canonical equivalent.
+
+### Lint
+`corepack pnpm run lint`
+
+### Full tests
+Run the canonical complete test workflow using the safe local test DB.
+
+### Build
+Run the same supported local/development-target build configuration.
+
+### db:check
+Run read-only migration integrity check.
+
+Do not reuse old Phase 0.5 results.
+
+---
+
+# 60. EXPECTED TEST BASELINE
+
+The previous baseline was:
+
+**5,977 tests passed**
+
+Do NOT hardcode this as the required final count.
+
+Tests may legitimately increase if you add coverage.
+
+Report actual final counts.
+
+No Phase 1-introduced failures are acceptable.
+
+---
+
+# 61. BUILD WARNINGS
+
+Existing non-blocking known frontend build observations include:
+
+- Zod annotation warnings
+- main frontend JS chunk warning
+
+Those are not Phase 1 backend blockers.
+
+Do not attempt frontend bundle optimization.
+
+---
+
+# 62. GIT SAFETY
+
+Unless separately authorized:
+
+Do NOT run:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Read-only Git inspection is allowed.
+
+---
+
+# 63. DO NOT DEPLOY
+
+No deployment in Phase 1.
+
+Do not:
+
+- deploy API
+- update Render/Cloudflare/Supabase
+- modify production env
+- contact real providers
+
+---
+
+# 64. PHASE 1 DEFERRED LEDGER
+
+Maintain findings under:
+
+- `PHASE 2 — SECURITY`
+- `PHASE 3 — JOBS`
+- `PHASE 4 — PROVIDERS`
+- `PHASE 5 — CALENDAR`
+- `PHASE 6 — ACADEMIC CORE`
+- `PHASE 7 — ACADEMIC WORKFLOWS`
+- `PHASE 8 — FILES/STORAGE`
+- `PHASE 9 — COMMUNICATIONS/SUPPORT/AUDIT`
+- `PHASE 10 — REPORTS`
+- `PHASE 11 — OPERATIONS/PERFORMANCE`
+- `DATABASE PHASE DEPENDENCY`
+- `PRODUCT GAP`
+
+This prevents scope creep.
+
+---
+
+# 65. SUCCESS CRITERIA
+
+Phase 1 may be marked COMPLETE only when:
+
+1. API contract architecture was inspected.
+2. Meaningful shared inconsistencies were improved safely.
+3. Request validation is more consistent.
+4. Error handling is more consistent.
+5. List/pagination handling is more consistent where appropriate.
+6. Shared contracts are reused appropriately.
+7. Sorting/filtering contracts are safe where touched.
+8. Existing frontend compatibility remains intact.
+9. OpenAPI remains correct for touched routes.
+10. Legacy APIs remain compatible unless deliberately documented otherwise.
+11. No database schema/migration changes occurred.
+12. No unsupported feature was introduced.
+13. Typecheck passes.
+14. Lint passes.
+15. Full safe test suite passes after final changes.
+16. Build passes.
+17. No Critical or High Phase 1 regression remains.
+
+---
+
+# 66. REQUIRED FINAL RESPONSE — FIRST LINE
+
+Start with exactly:
+
+`PHASE 1 — COMPLETE`
+
+or:
+
+`PHASE 1 — NOT COMPLETE`
+
+---
+
+# 67. REQUIRED FINAL RESPONSE — BASELINE
+
+Report:
+
+### Baseline
+
+- Phase 0.5 readiness consumed
+- starting branch
+- starting HEAD
+- starting working-tree state
+- safe local test DB strategy used
+
+---
+
+# 68. REQUIRED FINAL RESPONSE — CONTRACT AUDIT
+
+Report:
+
+### API Contract Audit
+
+For each:
+
+- Success responses
+- Errors
+- Request validation
+- Output validation
+- Pagination
+- Filters
+- Sorting
+- Shared schemas
+- OpenAPI
+- Legacy/V1/V2 compatibility
+
+Use:
+
+- STANDARDIZED
+- IMPROVED
+- ALREADY GOOD
+- DEFERRED
+
+with concise explanation.
+
+---
+
+# 69. REQUIRED FINAL RESPONSE — IMPLEMENTED CHANGES
+
+For every meaningful change report:
+
+- area
+- files/modules
+- original issue
+- implementation
+- compatibility impact
+
+Do not list trivial formatting changes.
+
+---
+
+# 70. REQUIRED FINAL RESPONSE — TESTS
+
+Report fresh results:
+
+### Typecheck
+- command
+- result
+
+### Lint
+- command
+- result
+
+### Tests
+- command
+- total files
+- total tests
+- passed
+- failed
+- skipped
+
+### Build
+- command/configuration
+- result
+- relevant warnings
+
+### db:check
+- result
+- migration warnings
+
+### OpenAPI
+- relevant test/result
+
+---
+
+# 71. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Confirm:
+
+- database tests used loopback-local test DB
+- remote DB contacted? YES/NO
+- production data modified? YES/NO
+- migration source files changed? YES/NO
+- schema changed? YES/NO
+
+Expected remote/production answers:
+
+NO.
+
+---
+
+# 72. REQUIRED FINAL RESPONSE — DEFERRED ITEMS
+
+Group all deferred findings under their future phase.
+
+Be specific.
+
+Do not use vague statements such as:
+
+`needs improvement later`.
+
+---
+
+# 73. REQUIRED FINAL RESPONSE — DATABASE HANDOFF
+
+List new:
+
+`DATABASE PHASE DEPENDENCY`
+
+items discovered during Phase 1.
+
+Include the three known migration warnings but do not treat them as newly discovered unless additional evidence emerged.
+
+---
+
+# 74. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree state
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+Meaning:
+
+no commit/push/tag/reset/clean/stash/restore.
+
+Source-file edits made for Phase 1 are expected to remain as working-tree changes unless another workflow explicitly handles them.
+
+---
+
+# 75. PHASE 2 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 2 — AUTHENTICATION, AUTHORIZATION & TENANT SECURITY HARDENING`
+
+or:
+
+`NOT READY FOR PHASE 2`
+
+If NOT READY:
+
+list only exact blockers.
+
+Do NOT start Phase 2 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 1 now.
+
+Inspect the current API-contract foundation before editing.
+
+Use the verified Phase 0.5 baseline.
+
+Make focused, backward-compatible improvements.
+
+Preserve Campus product semantics.
+
+Preserve the closed frontend contract.
+
+Do not modify database schema or migrations.
+
+Use only the safe local PostgreSQL test environment for DB-backed verification.
+
+Run the complete fresh quality pipeline after the final change.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Return the required Phase 1 report and stop at the Phase 2 readiness decision.
+
+DO NOT BEGIN PHASE 2.

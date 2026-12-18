@@ -1,0 +1,2 @@
+CREATE INDEX "support_cases_institution_last_activity_idx" ON "support_cases" USING btree ("institution_id","last_activity_at" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "support_cases_institution_created_idx" ON "support_cases" USING btree ("institution_id","created_at" DESC NULLS LAST);

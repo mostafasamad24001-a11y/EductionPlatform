@@ -1,0 +1,7200 @@
+نكمل الآن:
+
+PHASE 9 — PROMPT 6/~8
+
+CURRENT MAIN PHASE:
+Phase 9 — REPORTS V2 + EXPORTS
+
+COMPLETED:
+Prompt 1/~8 — Reports V2 Foundation
+Prompt 2/~8 — Attendance Reports V2
+Prompt 3/~8 — Grades / Gradebook Reports V2
+Prompt 4/~8 — Assignments + Assessments + Academic Progress Reports V2
+Prompt 5/~8 — Export Foundation
+
+CURRENT:
+Prompt 6/~8 — Export Operations V2
+
+بعد نجاح هذا البرومبت يبقى:
+
+2 Prompts فقط في Phase 9.
+
+Prompt 7/~8
+PHASE-9 ADVERSARIAL HARDENING
+
+Prompt 8/~8
+FINAL 100% INTEGRATED PHASE-9 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after Prompt 5.
+
+Do NOT rebuild:
+
+Reports V2 Foundation
+Attendance Reports
+Grade Reports
+Assignment Reports
+Assessment Reports
+Academic Progress Reports
+sync Export renderers
+CSV/XLSX/PDF safety
+storage architecture
+notifications architecture
+scheduler/retry infrastructure
+
+Inspect the actual repository first.
+
+Do NOT assume exact:
+
+files
+routes
+migrations
+tables
+Report keys
+Export formats
+dependencies
+limits
+tests
+job states
+
+from this prompt.
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+
+هذا البرومبت عنده قرار معماري مهم جدًا قبل أي implementation:
+
+هل الـMaster Architecture فعلاً يحتاج:
+
+ASYNC / PERSISTED EXPORT OPERATIONS
+
+أم لا؟
+
+لا تفترض أن الجواب نعم.
+
+
+إذا الـsource لا يتطلب:
+
+Export Jobs
+Export History
+Background Generation
+Retention
+Expiry
+Saved Downloads
+Completion Notification
+
+فلا تبنيها.
+
+في هذه الحالة Prompt 6 يتحول إلى:
+
+SYNC EXPORT OPERATIONS HARDENING
++
+LARGE-DATA BOUNDARIES
++
+STREAMING
++
+PERFORMANCE
++
+SECURITY
++
+CLOSURE OF OPERATIONAL GAPS
+
+ويُسجَّل بوضوح:
+
+ASYNC EXPORTS = NOT SOURCE-BACKED.
+
+
+أما إذا الـsource فعلاً يطلب large/background exports، فنبني أصغر architecture durable ممكنة، LOCAL-FIRST وبدون:
+
+Redis
+BullMQ
+SQS
+Kafka
+RabbitMQ
+Cloud Tasks
+public storage.
+
+
+أهم قاعدة:
+
+ASYNC EXPORT
+≠
+SECOND EXPORT ENGINE
+
+بل يبقى:
+
+CANONICAL REPORT SERVICE
+→ CANONICAL EXPORT PROJECTION
+→ EXISTING SAFE RENDERER
+→ async orchestration around it
+
+
+كذلك:
+
+EXPORT REQUEST AT T1
+لا يعني بالضرورة أن الملف يجب أن يمثل data at T1.
+
+يجب أن نحدد من الـsource:
+
+SNAPSHOT AT REQUEST TIME
+أم
+LIVE DATA AT GENERATION TIME
+
+ولا نخترع semantics.
+
+إذا ماكو requirement واضح للـsnapshot:
+لا تنسخ آلاف الصفوف داخل ExportJob JSON.
+
+
+وأيضًا:
+
+COMPLETED EXPORT
+لا يعني:
+
+ANYONE WITH URL CAN DOWNLOAD IT.
+
+الـdownload authorization يجب أن يعاد التحقق منه حسب architecture/source.
+
+وكذلك:
+
+EXPORT JOB OWNERSHIP
+≠
+TENANT-WIDE PUBLIC HISTORY.
+
+
+والـStudent لا يجوز أن يرى Export Job لمستخدم آخر حتى بنفس المؤسسة.
+
+
+والـPlatform Admin لا يحصل على Tenant academic export history تلقائيًا.
+
+
+النص كامل من البداية للنهاية داخل كتلة واحدة قابلة للنسخ.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 9 — REPORTS V2 + EXPORTS
+
+PROMPT 6 OF APPROXIMATELY 8
+
+EXPORT OPERATIONS V2
++
+MASTER-ARCHITECTURE LARGE-EXPORT / ASYNC-EXPORT SOURCE AUDIT
++
+SYNC-TO-ASYNC BOUNDARY
++
+SOURCE-FIRST ASYNC DECISION
++
+NO ASYNC INFRASTRUCTURE IF NOT SOURCE-BACKED
++
+EXPORT JOB MODEL ONLY WHERE SOURCE-BACKED
++
+EXPORT REQUEST DEDUPLICATION / IDEMPOTENCY
++
+JOB STATE MACHINE ONLY WHERE SOURCE-BACKED
++
+QUEUED / CLAIMED / RUNNING / COMPLETED / FAILED / EXPIRED / CANCELLED ONLY IF ACTUAL SOURCE NEEDS THEM
++
+LOCAL DURABLE PROCESSING
++
+NO REDIS
++
+NO BULLMQ
++
+NO SQS
++
+NO KAFKA
++
+NO RABBITMQ
++
+NO CLOUD WORKER
++
+DB CLAIM / LEASE WHERE NEEDED
++
+CRASH RECOVERY
++
+STALE WORKER RECOVERY
++
+HEARTBEAT ONLY IF NEEDED
++
+RETRY SEMANTICS
++
+UNKNOWN / UNCERTAIN GENERATION STATE
++
+NO BLIND DUPLICATE GENERATION
++
+EXPORT HISTORY WHERE SOURCE-BACKED
++
+USER OWNERSHIP
++
+TENANT SCOPE
++
+PRIVATE GENERATED FILE STORAGE
++
+LOCAL PRIVATE STORAGE FIRST
++
+GENERALIZED STORAGE REUSE WHERE APPROPRIATE
++
+NO SECOND FILE SYSTEM
++
+NO PUBLIC URL
++
+NO PERMANENT SIGNED URL
++
+DOWNLOAD AUTHORIZATION
++
+DOWNLOAD REAUTHORIZATION
++
+REPORT AUTHORIZATION REVALIDATION
++
+RESOURCE AUTHORIZATION REVALIDATION
++
+PERMISSION CHANGE SEMANTICS
++
+TENANT MEMBERSHIP CHANGE SEMANTICS
++
+RETENTION
++
+EXPIRY
++
+CLEANUP
++
+ORPHAN CLEANUP
++
+CANCELLATION
++
+RETRY
++
+FAILURE RECOVERY
++
+SOURCE DATA CHANGE SEMANTICS
++
+REQUEST-TIME SNAPSHOT VS GENERATION-TIME LIVE DATA DECISION
++
+NO GIANT JSON SNAPSHOT BY DEFAULT
++
+LARGE CSV STREAMING
++
+LARGE XLSX HANDLING
++
+LARGE PDF LIMIT / ASYNC DECISION
++
+BATCHED REPORT EXTRACTION
++
+STABLE SORT ACROSS BATCHES
++
+CONSISTENT READ SEMANTICS
++
+DOWNLOAD STREAMING
++
+HTTP RANGE ONLY IF ACTUALLY USEFUL
++
+FILE OWNERSHIP
++
+FILE SIZE
++
+CHECKSUM ONLY WHERE SOURCE-BACKED
++
+AUDIT
++
+NOTIFICATION OF COMPLETION ONLY WHERE SOURCE-BACKED
++
+NOTIFICATION FAILURE MUST NOT CORRUPT EXPORT
++
+WEB EXPORT HISTORY / STATUS UI ONLY WHERE SOURCE-BACKED
++
+POLLING / REALTIME INVALIDATION DECISION
++
+RATE LIMIT
++
+QUOTA ONLY WHERE SOURCE-BACKED
++
+JOB CREATION ABUSE CONTROL
++
+CONCURRENT EXPORT LIMIT
++
+MEMORY / DISK PRESSURE
++
+RLS
++
+RBAC
++
+CROSS-TENANT
++
+STUDENT PRIVACY
++
+TEACHER RESOURCE SCOPE
++
+TENANT ADMIN
++
+PLATFORM ADMIN BOUNDARY
++
+API
++
+OPENAPI
++
+SHARED ZOD
++
+TANSTACK QUERY
++
+WEB
++
+ACCESSIBILITY
++
+RTL / LTR
++
+RESPONSIVE
++
+FAILURE INJECTION
++
+CONCURRENCY
++
+PERFORMANCE
++
+FRESH INSTALL
++
+LEGACY UPGRADE
++
+FULL REGRESSION
++
+LOCAL-FIRST ONLY
++
+NO PRODUCTION CLOUD
++
+NO COMMIT / PUSH
+
+
+Continue from the repository after successful completion of:
+
+PHASE 0 — LOCAL-FIRST FOUNDATION
+COMPLETE
+
+PHASE 1 — SECURITY / DATA FOUNDATION
+COMPLETE
+
+PHASE 2 — CORE ARCHITECTURE + SECURITY
+COMPLETE
+
+PHASE 3 — INSTITUTION CONFIGURATION + PLATFORM OPERATIONS
+COMPLETE
+
+PHASE 4 — ACADEMIC LIFECYCLE + CALENDAR
+CLOSED
+
+PHASE 5 — ASSIGNMENTS V2 + GENERALIZED STORAGE
+CLOSED
+
+PHASE 6 — ASSESSMENTS V2 + QUESTION BANK
+CLOSED
+
+PHASE 7 — GRADES V2 / WEIGHTED GRADEBOOK
+CLOSED
+
+PHASE 8 — ATTENDANCE INTELLIGENCE + NOTIFICATIONS V2 + SUPPORT
+CLOSED
+
+PHASE 9 — PROMPT 1
+REPORTS V2 FOUNDATION
+COMPLETE
+
+PHASE 9 — PROMPT 2
+ATTENDANCE REPORTS V2
+COMPLETE
+
+PHASE 9 — PROMPT 3
+GRADES / GRADEBOOK REPORTS V2
+COMPLETE
+
+PHASE 9 — PROMPT 4
+ASSIGNMENTS + ASSESSMENTS + ACADEMIC PROGRESS REPORTS V2
+COMPLETE
+
+PHASE 9 — PROMPT 5
+EXPORT FOUNDATION
+COMPLETE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 9 — Reports V2 + Exports
+
+CURRENT PROMPT:
+6 of approximately 8
+
+PHASE 9 COMPLETED BEFORE THIS PROMPT:
+5 / ~8
+
+PHASE 9 REMAINING AFTER SUCCESS:
+2 / ~8
+
+Do not begin Prompt 7 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Determine and implement the correct operational model for large and/or persisted exports without inventing enterprise infrastructure.
+
+The FIRST deliverable is a source-backed architecture decision:
+
+ASYNC_EXPORTS =
+REQUIRED
+or
+NOT_SOURCE_BACKED.
+
+If NOT_SOURCE_BACKED:
+
+1. keep Prompt-5 bounded synchronous export as the canonical model;
+2. harden large-data boundaries;
+3. improve streaming/batching;
+4. improve too-large behavior;
+5. prove memory/disk safety;
+6. prove no hidden truncation;
+7. document that async/history/retention are intentionally absent;
+8. do NOT create ExportJob/ExportFile tables.
+
+If REQUIRED:
+
+9. implement the smallest durable async Export workflow.
+10. reuse canonical Report authorization.
+11. reuse canonical Export projections/renderers.
+12. persist only necessary orchestration metadata.
+13. preserve privacy.
+14. keep files private.
+15. support restart/crash recovery.
+16. avoid duplicate generation.
+17. revalidate appropriate authorization.
+18. support safe expiry/cleanup.
+19. remain local-first.
+20. avoid cloud-provider coupling.
+
+
+================================================================
+ABSOLUTE DECISION RULE
+================================================================
+
+DO NOT BUILD ASYNC EXPORTS BECAUSE:
+
+"large exports are common in SaaS."
+
+That is not source evidence.
+
+Search source first.
+
+
+================================================================
+ABSOLUTE ASYNC RULE
+================================================================
+
+ASYNC EXPORT
+=
+ORCHESTRATION AROUND THE SAME CANONICAL EXPORT PIPELINE.
+
+Not:
+
+NEW QUERY
++
+NEW REPORT
++
+NEW CALCULATOR.
+
+
+================================================================
+ABSOLUTE STORAGE RULE
+================================================================
+
+GENERATED EXPORT FILE
+must be private.
+
+Never:
+
+/public/exports/report.xlsx
+
+Never:
+
+unguarded static server route.
+
+Never:
+
+permanent signed URL stored forever.
+
+
+================================================================
+ABSOLUTE OWNERSHIP RULE
+================================================================
+
+JOB OWNER
+≠
+ANY USER IN SAME TENANT.
+
+Do not expose another user's export history merely because both belong to the same Institution.
+
+
+================================================================
+ABSOLUTE AUTHORIZATION RULE
+================================================================
+
+A persisted Export must never become a permanent authorization bypass.
+
+A user who once requested a report should not necessarily retain download access forever after:
+
+membership removal
+role change
+permission removal
+resource scope removal
+
+unless the source explicitly defines request-time authorization as sufficient for retained historical Export access.
+
+
+================================================================
+ABSOLUTE SNAPSHOT RULE
+================================================================
+
+DO NOT assume request-time snapshot.
+
+There are at least two possible semantics:
+
+A.
+Request at T1
+Generation at T2
+Export reflects canonical data at T2.
+
+B.
+Request at T1
+Export must reflect T1 state.
+
+Only source decides.
+
+Do not silently emulate B by storing huge row snapshots.
+
+
+================================================================
+ABSOLUTE RETRY RULE
+================================================================
+
+RETRY EXPORT GENERATION
+must remain the same logical Export Job where appropriate.
+
+Do not create a new user-visible Export every worker retry.
+
+
+================================================================
+ABSOLUTE FAILURE RULE
+================================================================
+
+FAILED JOB
+must not leave:
+
+public file
+partial downloadable file
+orphan permanent file
+"completed" state
+corrupt checksum metadata.
+
+
+================================================================
+ABSOLUTE COMPLETION RULE
+================================================================
+
+COMPLETED status may be committed only after the final private file is fully and durably available according to the local storage model.
+
+
+================================================================
+ABSOLUTE NOTIFICATION RULE
+================================================================
+
+Export completion Notification is optional/source-backed.
+
+If Notification delivery fails:
+
+Export remains completed.
+
+Do not rollback a valid Export because Email/Push/In-App delivery failed.
+
+
+================================================================
+PART A — MASTER ARCHITECTURE SOURCE AUDIT
+================================================================
+
+1. Re-read authoritative Master Architecture.
+
+2. Search:
+
+large export
+async export
+background export
+generated report
+report generation
+export job
+report job
+download history
+export history
+generated files
+download center
+report archive
+scheduled report
+scheduled export
+email report
+export notification
+retention
+expiration
+expires
+cleanup
+background processing
+worker
+queue.
+
+3. Search language that might imply async behavior without saying "async":
+
+"generate and notify"
+"available for download"
+"processing"
+"download when ready"
+"report history"
+"generated reports"
+"large datasets."
+
+4. Search role requirements.
+
+5. Search retention/security requirements.
+
+6. Search existing source constraints on Export formats.
+
+7. Produce explicit decision:
+
+ASYNC_EXPORTS_REQUIRED
+or
+ASYNC_EXPORTS_NOT_SOURCE_BACKED.
+
+8. Document source evidence.
+
+9. Do not proceed with persistent-job schema unless evidence exists.
+
+
+================================================================
+PART B — AUDIT PROMPT-5 IMPLEMENTATION
+================================================================
+
+10. Inspect actual Export architecture.
+
+11. Export service.
+
+12. Report-to-export adapter.
+
+13. CSV renderer.
+
+14. XLSX renderer / N/A.
+
+15. PDF renderer / N/A.
+
+16. format capability matrix.
+
+17. size limits.
+
+18. streaming/buffering.
+
+19. Web Export action.
+
+20. API.
+
+21. OpenAPI.
+
+22. tests.
+
+23. dependency additions.
+
+24. temp-file behavior.
+
+25. private download behavior.
+
+26. Identify actual large-export bottlenecks.
+
+
+================================================================
+PART C — AUDIT EXISTING BACKGROUND INFRASTRUCTURE
+================================================================
+
+27. Search current repository for any durable job/scheduler mechanism from Notifications/reminders.
+
+28. Inspect Phase-8 due-work processor.
+
+29. DB claim/lease patterns.
+
+30. test clock.
+
+31. worker/runOnce conventions.
+
+32. restart recovery.
+
+33. transaction patterns.
+
+34. Decide whether Export can reuse generic low-level claim primitives safely.
+
+35. Do not abuse Notification-specific domain tables for Export jobs.
+
+36. Reuse patterns, not unrelated domain records.
+
+
+================================================================
+PART D — AUDIT GENERALIZED STORAGE
+================================================================
+
+37. Inspect Phase-5 StorageProvider abstraction.
+
+38. local provider.
+
+39. object keys.
+
+40. private access.
+
+41. metadata.
+
+42. cleanup.
+
+43. staged/finalized file semantics.
+
+44. Decide whether persisted Export files should reuse generalized private storage.
+
+45. Prefer reuse if semantically compatible.
+
+46. Do not create `/exports-files` public subsystem.
+
+
+================================================================
+PART E — PATH 1: ASYNC NOT SOURCE-BACKED
+================================================================
+
+If async is NOT source-backed:
+
+47. DO NOT create ExportJob.
+
+48. DO NOT create ExportFile metadata.
+
+49. DO NOT create Export History.
+
+50. DO NOT create queue.
+
+51. DO NOT create scheduler.
+
+52. DO NOT add Notification completion.
+
+53. DO NOT create "My Exports" UI.
+
+54. Improve Prompt-5 sync boundaries instead.
+
+55. Ensure too-large response is deterministic.
+
+56. Improve CSV streaming where beneficial.
+
+57. enforce XLSX/PDF conservative limits.
+
+58. verify memory safety.
+
+59. verify client abort cleanup.
+
+60. verify rate limiting.
+
+61. document async/export history as N/A.
+
+62. Skip all async-only implementation sections below while still auditing them as N/A.
+
+63. Complete Prompt 6 through operational hardening/tests.
+
+64. Do not force fake implementation just because sections exist.
+
+
+================================================================
+PART F — PATH 2: ASYNC REQUIRED
+================================================================
+
+Only if source-backed:
+
+65. define minimal ExportJob domain.
+
+66. define exact supported job audiences.
+
+67. define exact source-backed history UI.
+
+68. define exact retention semantics.
+
+69. define exact notification semantics.
+
+70. define exact cancellation semantics.
+
+71. no generic distributed task engine.
+
+
+================================================================
+PART G — EXPORT JOB DOMAIN DEFINITION
+================================================================
+
+If required, ExportJob should represent one logical user-requested background Export.
+
+Potential minimal facts:
+
+72. id.
+
+73. tenantId / canonical ownership relation.
+
+74. requesterUserId.
+
+75. reportKey.
+
+76. format.
+
+77. validated canonical filters.
+
+78. locale / N/A.
+
+79. timezone/effective context as necessary.
+
+80. status.
+
+81. attempt/retry metadata.
+
+82. createdAt.
+
+83. startedAt / N/A.
+
+84. completedAt / N/A.
+
+85. failedAt / N/A.
+
+86. expiresAt / N/A.
+
+87. cancelledAt / N/A.
+
+88. file relation / N/A.
+
+89. safe failure code.
+
+90. progress only if source-backed and meaningful.
+
+91. Do NOT persist full Report rows.
+
+
+================================================================
+PART H — TENANT DERIVATION
+================================================================
+
+92. Tenant server-derived at job creation.
+
+93. requester server-derived.
+
+94. no client userId authority.
+
+95. no client tenantId authority.
+
+
+================================================================
+PART I — EXPORT JOB STATUS MODEL
+================================================================
+
+Derive source requirements.
+
+Potential states only:
+
+96. QUEUED.
+
+97. CLAIMED / optional internal state.
+
+98. RUNNING.
+
+99. COMPLETED.
+
+100. FAILED.
+
+101. CANCELLED.
+
+102. EXPIRED.
+
+103. Do not add all unless needed.
+
+104. Keep public state model small.
+
+105. Internal lease fields need not become public statuses.
+
+
+================================================================
+PART J — STATE TRANSITIONS
+================================================================
+
+If implemented, define explicit transitions.
+
+Example conceptual:
+
+QUEUED → RUNNING
+RUNNING → COMPLETED
+RUNNING → FAILED
+QUEUED → CANCELLED
+COMPLETED → EXPIRED
+
+106. Actual source decides.
+
+107. Generic PATCH status forbidden.
+
+108. Explicit service commands only.
+
+
+================================================================
+PART K — JOB CREATION
+================================================================
+
+109. Validate Report.
+
+110. format.
+
+111. filters.
+
+112. actor authorization.
+
+113. resource authorization.
+
+114. size/async eligibility.
+
+115. create durable job transactionally.
+
+116. no generation inside creation DB transaction.
+
+
+================================================================
+PART L — SYNC VS ASYNC BOUNDARY
+================================================================
+
+117. Reuse Prompt-5 sync limits.
+
+118. If below limit:
+sync Export can remain.
+
+119. If above limit and async required:
+create async Job.
+
+120. If async not required:
+return too-large.
+
+121. Do not automatically async every export unless source says.
+
+
+================================================================
+PART M — EXPLICIT USER CHOICE
+================================================================
+
+Search source.
+
+122. Maybe user chooses "Export in background."
+
+123. Maybe system chooses automatically.
+
+124. Do not invent chooser.
+
+125. Implement exact source UX.
+
+
+================================================================
+PART N — JOB IDEMPOTENCY
+================================================================
+
+126. Double-click create.
+
+127. lost HTTP response.
+
+128. browser retry.
+
+129. duplicate same logical request.
+
+130. Determine idempotency strategy.
+
+131. Could use client/request idempotency key if project has convention.
+
+132. Or safe short-lived semantic dedupe if source.
+
+133. Do not permanently dedupe identical exports forever.
+
+134. User may legitimately export same Report twice at different times.
+
+
+================================================================
+PART O — IDEMPOTENCY KEY
+================================================================
+
+If used:
+
+135. scoped to actor/tenant.
+
+136. not client authority.
+
+137. bounded TTL/persistence.
+
+138. same key + same payload returns same logical job.
+
+139. same key + different payload rejects conflict.
+
+140. no cross-user reuse.
+
+
+================================================================
+PART P — SEMANTIC DEDUPE
+================================================================
+
+If source expects avoiding duplicate concurrent jobs:
+
+141. same actor.
+
+142. same report key.
+
+143. same canonical filters.
+
+144. same format.
+
+145. active QUEUED/RUNNING job.
+
+146. Can reuse active job only if source UX supports.
+
+147. Do not dedupe completed export indefinitely.
+
+
+================================================================
+PART Q — CANONICAL FILTER PERSISTENCE
+================================================================
+
+If job needs filters later:
+
+148. persist only validated normalized filter payload.
+
+149. no raw query string.
+
+150. no arbitrary JSON operators.
+
+151. version/report-schema compatibility considered.
+
+152. Do not persist authorization-derived user lists if avoidable.
+
+
+================================================================
+PART R — REQUEST-TIME AUTHORIZATION
+================================================================
+
+153. Job creation requires full current Report authorization.
+
+154. same as Prompt 5.
+
+155. no async bypass.
+
+
+================================================================
+PART S — GENERATION-TIME REAUTHORIZATION
+================================================================
+
+Determine source/security semantics.
+
+Default security-favoring approach:
+
+156. revalidate actor existence.
+
+157. membership.
+
+158. tenant access.
+
+159. report permission.
+
+160. resource scope.
+
+161. filter resource validity.
+
+162. before generating.
+
+163. If authorization lost:
+job safely fails/cancels as appropriate.
+
+164. Do not generate sensitive file for removed user silently.
+
+
+================================================================
+PART T — DOWNLOAD-TIME REAUTHORIZATION
+================================================================
+
+Source-first.
+
+Strong default:
+
+165. verify requester/current user.
+
+166. tenant membership/scope.
+
+167. report/file ownership.
+
+168. current authorization where appropriate.
+
+169. no bearer-by-file-ID.
+
+170. If source defines retained historical download after permission removal:
+implement explicitly, not accidentally.
+
+
+================================================================
+PART U — OWNER VS STAFF ACCESS
+================================================================
+
+171. Is Export History requester-only?
+
+172. Can Tenant Admin see others' jobs?
+
+173. Can support/ops inspect job metadata?
+
+174. Source decides.
+
+175. Do not assume Admin can download another user's academic Export.
+
+176. Even if Admin could independently run same Report, that does not automatically grant access to another user's file/history.
+
+
+================================================================
+PART V — STUDENT HISTORY PRIVACY
+================================================================
+
+177. Student A job invisible to Student B.
+
+178. same Offering irrelevant.
+
+179. same Tenant irrelevant.
+
+180. direct job ID blocked.
+
+
+================================================================
+PART W — TEACHER HISTORY PRIVACY
+================================================================
+
+181. Teacher A's Export jobs private unless source says shared.
+
+182. resource authorization still matters.
+
+
+================================================================
+PART X — PLATFORM ADMIN
+================================================================
+
+183. Platform Admin does not gain arbitrary tenant academic Export History.
+
+184. Operational metadata visibility only if source explicitly defines.
+
+185. File download remains separate sensitive capability.
+
+
+================================================================
+PART Y — JOB CLAIMING
+================================================================
+
+If async required:
+
+186. Use database-backed claiming.
+
+187. bounded batch.
+
+188. atomic claim.
+
+189. skip locked / compare-and-set according to repository patterns.
+
+190. one active worker claim.
+
+191. lease expiry if crash recovery needs.
+
+192. no in-memory queue authority.
+
+
+================================================================
+PART Z — LEASE
+================================================================
+
+If used:
+
+193. lease owner token.
+
+194. lease expiry.
+
+195. attempt number.
+
+196. heartbeat only if generation can exceed lease.
+
+197. stale worker cannot commit after lease lost.
+
+198. test.
+
+
+================================================================
+PART AA — WORKER MODEL
+================================================================
+
+199. Local deterministic processor.
+
+200. explicit `runOnce` / batch function.
+
+201. can be invoked by current local scheduler/process architecture.
+
+202. no always-on external service requirement.
+
+203. no cloud queue.
+
+204. No background promise detached from HTTP as sole durability.
+
+
+================================================================
+PART AB — CLAIM → GENERATE PIPELINE
+================================================================
+
+Conceptually:
+
+205. claim due/queued job.
+
+206. establish tenant context.
+
+207. load requester.
+
+208. reauthorize.
+
+209. resolve report.
+
+210. revalidate filters/resources.
+
+211. choose canonical Export renderer.
+
+212. generate private file.
+
+213. finalize storage.
+
+214. atomically mark COMPLETED + file metadata.
+
+215. emit Audit/Notification after commit if source-backed.
+
+216. release lease.
+
+
+================================================================
+PART AC — NO NETWORK IN DB TRANSACTION
+================================================================
+
+217. Do not render huge XLSX/PDF inside long DB transaction unless read-consistency architecture genuinely requires.
+
+218. Separate data read snapshot/batching from state transitions carefully.
+
+219. Avoid locking ExportJob row for entire generation.
+
+
+================================================================
+PART AD — REPORT DATA CONSISTENCY
+================================================================
+
+Determine semantics.
+
+220. Live-at-generation.
+
+221. Request-time snapshot.
+
+222. transaction snapshot across batched extraction.
+
+223. Source decides.
+
+224. Document.
+
+
+================================================================
+PART AE — LIVE-AT-GENERATION
+================================================================
+
+If chosen:
+
+225. Job filters fixed.
+
+226. source data may change between request and execution.
+
+227. generatedAt clearly reflects generation time.
+
+228. no claim that file represents request-time state.
+
+
+================================================================
+PART AF — REQUEST-TIME SNAPSHOT
+================================================================
+
+Only if source explicitly demands:
+
+229. find minimal reliable snapshot mechanism.
+
+230. Do NOT dump all rows into JSON by default.
+
+231. Could use canonical finalized historical entities where already immutable.
+
+232. Could use DB transaction/export snapshot only if architecture supports worker continuation safely.
+
+233. Avoid huge duplication.
+
+234. If impossible without major architecture:
+report blocker rather than fake semantics.
+
+
+================================================================
+PART AG — BATCH CONSISTENCY
+================================================================
+
+Large export extraction across batches:
+
+235. stable ordered keyset.
+
+236. no offset pagination drift if rows inserted/deleted during run.
+
+237. Prefer stable snapshot or explicit cutoff where necessary.
+
+238. Report semantics determine.
+
+
+================================================================
+PART AH — KEYSET PAGINATION
+================================================================
+
+If used:
+
+239. stable sort.
+
+240. deterministic tie-break ID.
+
+241. cursor internal.
+
+242. not cross-tenant.
+
+243. no skipped/duplicated rows.
+
+
+================================================================
+PART AI — OFFSET PAGINATION
+================================================================
+
+If existing canonical report extraction uses offset:
+
+244. assess mutation drift.
+
+245. acceptable only if consistency semantics allow.
+
+246. otherwise improve internal iteration.
+
+
+================================================================
+PART AJ — LARGE CSV
+================================================================
+
+247. Stream/batch.
+
+248. bounded memory.
+
+249. formula safety preserved.
+
+250. UTF-8.
+
+251. stable header.
+
+252. stable row order.
+
+253. no partial Completed state.
+
+
+================================================================
+PART AK — LARGE XLSX
+================================================================
+
+If source-backed:
+
+254. use streaming writer if actual library supports.
+
+255. otherwise conservative async limit.
+
+256. avoid holding full workbook + full rows simultaneously.
+
+257. formula safety preserved.
+
+258. deterministic output.
+
+
+================================================================
+PART AL — LARGE PDF
+================================================================
+
+259. PDF may have strict maximum even async.
+
+260. Do not assume background mode makes million-row PDF practical.
+
+261. establish source/product limit.
+
+262. huge tabular datasets may support CSV/XLSX but not PDF.
+
+263. capability/limit matrix exact.
+
+
+================================================================
+PART AM — FORMAT-SPECIFIC ASYNC SUPPORT
+================================================================
+
+264. CSV async / source.
+
+265. XLSX async / source.
+
+266. PDF async / source.
+
+267. not all formats automatically.
+
+
+================================================================
+PART AN — PRIVATE GENERATED FILE STORAGE
+================================================================
+
+If async required:
+
+268. reuse private generalized Storage if appropriate.
+
+269. provider-neutral.
+
+270. local provider first.
+
+271. server-generated object key.
+
+272. no public bucket/path.
+
+273. no client object key.
+
+
+================================================================
+PART AO — FILE METADATA
+================================================================
+
+Minimal:
+
+274. object key/reference.
+
+275. size.
+
+276. MIME.
+
+277. filename.
+
+278. created/finalized timestamp.
+
+279. maybe checksum / only if needed.
+
+280. Do not store signed URL.
+
+
+================================================================
+PART AP — PARTIAL FILE STAGING
+================================================================
+
+281. Generate to staging/private temp.
+
+282. only after successful render:
+finalize/move to final private object.
+
+283. partial file never downloadable.
+
+284. failure cleanup.
+
+
+================================================================
+PART AQ — COMPLETION TRANSACTION
+================================================================
+
+285. file finalized first or storage workflow guarantees durable existence.
+
+286. then DB transaction marks completed and points to final object.
+
+287. crash windows analyzed.
+
+288. no completed job with missing file.
+
+
+================================================================
+PART AR — STORAGE/DB CRASH WINDOW A
+================================================================
+
+File finalized
+but DB completion fails.
+
+289. orphan file possible.
+
+290. cleanup/reconciliation handles.
+
+291. do not lose security.
+
+
+================================================================
+PART AS — STORAGE/DB CRASH WINDOW B
+================================================================
+
+DB marked completed
+before file finalization.
+
+292. Avoid this ordering unless storage transaction abstraction guarantees.
+
+293. no downloadable missing file.
+
+
+================================================================
+PART AT — ORPHAN RECONCILIATION
+================================================================
+
+If persistent files:
+
+294. cleanup abandoned staging files.
+
+295. cleanup finalized file with no valid job after safe grace period.
+
+296. do not delete unrelated private files.
+
+297. provider namespace/prefix exact.
+
+
+================================================================
+PART AU — RETENTION SOURCE AUDIT
+================================================================
+
+298. Search exact retention requirement.
+
+299. 24h?
+
+300. 7d?
+
+301. indefinite?
+
+302. user manual delete?
+
+303. institution policy?
+
+304. Do not invent.
+
+
+================================================================
+PART AV — EXPIRY
+================================================================
+
+If required:
+
+305. expiresAt server-owned.
+
+306. after expiry:
+download denied.
+
+307. state may become EXPIRED or derived.
+
+308. file cleanup.
+
+309. history row retention separate from file retention if source says.
+
+
+================================================================
+PART AW — FILE RETENTION VS JOB HISTORY
+================================================================
+
+310. Could retain job metadata after file deletion.
+
+311. Could delete both.
+
+312. Source decides.
+
+313. Do not conflate.
+
+
+================================================================
+PART AX — CLEANUP PROCESS
+================================================================
+
+314. DB-backed due cleanup or deterministic sweep.
+
+315. local-first.
+
+316. idempotent.
+
+317. safe batch.
+
+318. no external queue.
+
+
+================================================================
+PART AY — CLEANUP FAILURE
+================================================================
+
+319. file delete fails.
+
+320. job/history state remains safe.
+
+321. retry later where source/architecture allows.
+
+322. no download after logical expiry even if bytes remain physically.
+
+
+================================================================
+PART AZ — DOWNLOAD AUTHORIZATION
+================================================================
+
+323. authenticated endpoint.
+
+324. load Job/file metadata through authorized scope.
+
+325. verify status completed.
+
+326. verify not expired.
+
+327. verify owner/access policy.
+
+328. revalidate tenant/resource if required.
+
+329. stream private file.
+
+
+================================================================
+PART BA — NO STORAGE PATH IN API
+================================================================
+
+330. Client gets ExportJob ID or canonical opaque identifier.
+
+331. never local filesystem path.
+
+332. never object key if unnecessary.
+
+
+================================================================
+PART BB — NO PERMANENT SIGNED URL
+================================================================
+
+333. If generalized Storage issues short-lived signed URLs:
+source decides whether to use.
+
+334. Prefer authenticated backend download if simpler/local-first.
+
+335. Never persist signed URL.
+
+
+================================================================
+PART BC — DOWNLOAD RANGE
+================================================================
+
+336. Search need.
+
+337. CSV/XLSX/PDF files may benefit HTTP Range for large files.
+
+338. If Storage/backend already supports:
+reuse.
+
+339. If not needed:
+do not overbuild.
+
+
+================================================================
+PART BD — DOWNLOAD HEADERS
+================================================================
+
+340. safe Content-Type.
+
+341. Content-Disposition.
+
+342. Content-Length.
+
+343. private/no-store.
+
+344. nosniff.
+
+345. no token.
+
+
+================================================================
+PART BE — DOWNLOAD ABORT
+================================================================
+
+346. client disconnect.
+
+347. close file stream.
+
+348. no job mutation required.
+
+349. file remains available if unexpired.
+
+
+================================================================
+PART BF — DOWNLOAD COUNT
+================================================================
+
+Search source.
+
+350. If no requirement:
+do not track download count.
+
+351. no lastDownloadedAt by default.
+
+
+================================================================
+PART BG — DELETE EXPORT
+================================================================
+
+Search source.
+
+352. If user may delete own Export:
+explicit command.
+
+353. authorization.
+
+354. remove file.
+
+355. history semantics.
+
+356. race with download.
+
+357. If absent:
+do not add.
+
+
+================================================================
+PART BH — CANCEL EXPORT
+================================================================
+
+Search source.
+
+If source-backed:
+
+358. queued job cancel.
+
+359. running cancellation best effort.
+
+360. completed cannot "cancel"; may delete if separate feature.
+
+361. cancellation server-authorized.
+
+362. requester ownership.
+
+363. no generic status PATCH.
+
+
+================================================================
+PART BI — RUNNING CANCELLATION
+================================================================
+
+364. Cancellation flag/state.
+
+365. worker checks between batches.
+
+366. abort renderer if feasible.
+
+367. cleanup partial file.
+
+368. no completed state afterward.
+
+
+================================================================
+PART BJ — RETRY
+================================================================
+
+Search source.
+
+If source-backed:
+
+369. retry retryable failures only.
+
+370. same logical job or explicit "retry" creates new job according to source.
+
+371. internal automatic retry should not create user-visible duplicate.
+
+372. permanent validation/auth failures not retried.
+
+
+================================================================
+PART BK — FAILURE CLASSIFICATION
+================================================================
+
+Potential internal categories:
+
+373. AUTHORIZATION_LOST.
+
+374. RESOURCE_NO_LONGER_AVAILABLE.
+
+375. FORMAT_ERROR.
+
+376. STORAGE_ERROR.
+
+377. TRANSIENT_DB_ERROR.
+
+378. RENDER_ERROR.
+
+379. SIZE_LIMIT_CHANGED.
+
+380. CANCELLED.
+
+381. Do not expose sensitive technical details.
+
+
+================================================================
+PART BL — RETRYABLE VS PERMANENT
+================================================================
+
+382. DB transient may retry.
+
+383. temporary storage failure may retry.
+
+384. invalid report/filter permanent.
+
+385. permission revoked permanent.
+
+386. unsupported format permanent.
+
+387. renderer deterministic data error likely permanent.
+
+388. exact policy source-first.
+
+
+================================================================
+PART BM — RETRY BACKOFF
+================================================================
+
+If automatic retry required:
+
+389. bounded attempts.
+
+390. deterministic testable schedule.
+
+391. reuse existing generic retry/backoff utilities where appropriate.
+
+392. no unbounded retries.
+
+
+================================================================
+PART BN — UNKNOWN / UNCERTAIN STATE
+================================================================
+
+393. If worker crashes after file write but before DB commit:
+reconciliation needed.
+
+394. Avoid blind regenerate if existing final file can be safely recognized.
+
+395. If not possible:
+orphan cleanup + safe regeneration can occur, but never expose duplicate user-visible files unexpectedly.
+
+396. Document crash windows.
+
+
+================================================================
+PART BO — JOB ATTEMPT HISTORY
+================================================================
+
+Search source.
+
+397. Do not create detailed attempt history table unless needed.
+
+398. Minimal attempt count/last error may suffice.
+
+399. Audit may capture operational failures separately.
+
+
+================================================================
+PART BP — PROGRESS PERCENT
+================================================================
+
+Search source.
+
+400. If absent:
+do not show fake 0–100%.
+
+401. "Queued / Processing / Ready" may be enough.
+
+402. Do not estimate based on rows unless accurate.
+
+
+================================================================
+PART BQ — USER EXPORT HISTORY
+================================================================
+
+If source-backed:
+
+403. list own jobs.
+
+404. pagination.
+
+405. filter by status/report/format only if needed.
+
+406. safe filename.
+
+407. createdAt.
+
+408. status.
+
+409. expiresAt.
+
+410. download action.
+
+411. no other users.
+
+
+================================================================
+PART BR — TENANT ADMIN EXPORT HISTORY
+================================================================
+
+412. Do not automatically allow admin to view all user's exports.
+
+413. Source explicit only.
+
+414. Metadata and file access may be separate permissions.
+
+
+================================================================
+PART BS — PLATFORM ADMIN EXPORT HISTORY
+================================================================
+
+415. No tenant academic history by default.
+
+416. Operational job health dashboard only if source explicitly requires later/now.
+
+417. Do not implement enterprise ops console here unless source.
+
+
+================================================================
+PART BT — EXPORT JOB SEARCH
+================================================================
+
+418. If history small:
+no search needed.
+
+419. If source requires:
+safe report/filename metadata search.
+
+420. no full exported content indexing.
+
+
+================================================================
+PART BU — EXPORT HISTORY PRIVACY
+================================================================
+
+421. Report name itself might reveal sensitive feature.
+
+422. user sees only own allowed history.
+
+423. filters in history should not expose Student names unless source-safe.
+
+424. do not show full filter JSON.
+
+
+================================================================
+PART BV — NOTIFICATION SOURCE AUDIT
+================================================================
+
+425. Search source for "notify when export ready."
+
+426. If absent:
+do not integrate Notification V2.
+
+427. If present:
+reuse Notification V2.
+
+
+================================================================
+PART BW — COMPLETION NOTIFICATION
+================================================================
+
+If source-backed:
+
+428. domain event = export completed.
+
+429. recipient requester.
+
+430. Notification artifact.
+
+431. safe message.
+
+432. no attachment bytes in Notification.
+
+433. no public link.
+
+434. deep link to authenticated Export History/job page.
+
+435. no provider-specific logic.
+
+
+================================================================
+PART BX — FAILURE NOTIFICATION
+================================================================
+
+436. Source-backed only.
+
+437. Avoid spam across internal retries.
+
+438. Notify final failure only if required.
+
+
+================================================================
+PART BY — NOTIFICATION FAILURE INDEPENDENCE
+================================================================
+
+439. Export remains COMPLETED if Notification delivery fails.
+
+440. no rollback.
+
+441. retry handled by Notification V2.
+
+
+================================================================
+PART BZ — REALTIME
+================================================================
+
+442. Could emit semantic invalidation:
+
+EXPORT_JOB_UPDATED
+
+only if current Realtime architecture/source warrants.
+
+443. no file payload.
+
+444. no filter payload.
+
+445. no exported rows.
+
+446. recipient-scoped.
+
+447. reconnect refetch.
+
+448. polling is acceptable if source/current architecture prefers.
+
+
+================================================================
+PART CA — POLLING
+================================================================
+
+If history/status UI exists:
+
+449. TanStack polling can query queued/running jobs.
+
+450. stop on terminal state.
+
+451. backoff/interval reasonable.
+
+452. no 1-second permanent polling.
+
+453. visibility-aware if current conventions.
+
+
+================================================================
+PART CB — API: CREATE ASYNC EXPORT
+================================================================
+
+If async required:
+
+454. route follows current Reports/Export namespace.
+
+455. validated Report key.
+
+456. format.
+
+457. filters.
+
+458. idempotency.
+
+459. returns Job safe DTO.
+
+460. no file yet.
+
+
+================================================================
+PART CC — API: LIST OWN JOBS
+================================================================
+
+If history source-backed:
+
+461. paginated.
+
+462. owner scoped.
+
+463. tenant scoped.
+
+464. no full filter payload unless safe.
+
+
+================================================================
+PART CD — API: GET JOB
+================================================================
+
+465. owner/access policy.
+
+466. status.
+
+467. metadata.
+
+468. no object key.
+
+469. no local path.
+
+
+================================================================
+PART CE — API: DOWNLOAD
+================================================================
+
+470. authenticated.
+
+471. owner/access.
+
+472. completed.
+
+473. not expired.
+
+474. file exists.
+
+475. private stream.
+
+
+================================================================
+PART CF — API: CANCEL
+================================================================
+
+If source-backed:
+
+476. explicit POST command.
+
+477. no generic PATCH.
+
+
+================================================================
+PART CG — API: RETRY
+================================================================
+
+If user-triggered retry source-backed:
+
+478. explicit action.
+
+479. authorization.
+
+480. terminal failed job only.
+
+481. same/new job semantics exact.
+
+
+================================================================
+PART CH — API: DELETE
+================================================================
+
+Only if source-backed.
+
+482. explicit command.
+
+483. file cleanup.
+
+484. no broad delete.
+
+
+================================================================
+PART CI — NO GENERIC JOB PATCH
+================================================================
+
+485. Reject client mutation of:
+
+status
+startedAt
+completedAt
+expiresAt
+fileKey
+attemptCount
+lease
+failureCode
+requesterUserId
+tenantId.
+
+
+================================================================
+PART CJ — OPENAPI
+================================================================
+
+If async N/A:
+update docs only to reflect sync too-large semantics.
+
+If async required document:
+
+486. create.
+
+487. list.
+
+488. detail.
+
+489. download.
+
+490. cancel / N/A.
+
+491. retry / N/A.
+
+492. delete / N/A.
+
+493. DTOs.
+
+494. error codes.
+
+495. binary download.
+
+496. no server-owned writable fields.
+
+
+================================================================
+PART CK — SHARED ZOD
+================================================================
+
+If required:
+
+497. ExportJob status enum.
+
+498. safe Job DTO.
+
+499. create request.
+
+500. history query.
+
+501. cancellation/retry request if needed.
+
+502. no storage internals.
+
+
+================================================================
+PART CL — WEB HISTORY UI
+================================================================
+
+Only if source-backed:
+
+503. "My Exports" or source term.
+
+504. own jobs.
+
+505. status.
+
+506. report label.
+
+507. format.
+
+508. created time.
+
+509. expiry.
+
+510. download.
+
+511. retry/cancel only if source.
+
+512. no admin-like metadata.
+
+
+================================================================
+PART CM — WEB REPORT EXPORT FLOW
+================================================================
+
+513. Small Report:
+direct sync Export if supported.
+
+514. Large Report:
+if async required, queue with clear UI.
+
+515. if async not supported:
+show too-large.
+
+516. Do not fake background processing.
+
+
+================================================================
+PART CN — QUEUED UX
+================================================================
+
+517. clear status.
+
+518. no invented progress percentage.
+
+519. user may navigate away.
+
+520. history lets return if source-backed.
+
+
+================================================================
+PART CO — READY UX
+================================================================
+
+521. download action.
+
+522. expiry displayed if source.
+
+523. file size / N/A.
+
+524. no public URL.
+
+
+================================================================
+PART CP — FAILED UX
+================================================================
+
+525. safe failure message.
+
+526. retry only if source.
+
+527. no stack trace.
+
+
+================================================================
+PART CQ — EXPIRED UX
+================================================================
+
+528. download disabled.
+
+529. clear expired state.
+
+530. re-export through canonical Report if user still authorized.
+
+
+================================================================
+PART CR — CANCELLED UX
+================================================================
+
+531. clear.
+
+532. no download.
+
+533. re-export separately if desired/source.
+
+
+================================================================
+PART CS — ACCESSIBILITY
+================================================================
+
+534. status text.
+
+535. processing state announced.
+
+536. table/list headers.
+
+537. download button names.
+
+538. no color-only status.
+
+539. keyboard.
+
+540. focus management.
+
+
+================================================================
+PART CT — RTL / LTR
+================================================================
+
+541. status.
+
+542. report names.
+
+543. filenames.
+
+544. timestamps.
+
+545. Arabic/English.
+
+546. pagination.
+
+
+================================================================
+PART CU — MOBILE
+================================================================
+
+547. Export history responsive.
+
+548. download action not hover-only.
+
+549. long filenames wrap/truncate accessibly.
+
+550. no giant table dependency.
+
+
+================================================================
+PART CV — TANSTACK QUERY KEYS
+================================================================
+
+If async/history:
+
+551. tenant.
+
+552. identity.
+
+553. persona.
+
+554. export jobs.
+
+555. status filter / N/A.
+
+556. page.
+
+557. no cross-user cache.
+
+
+================================================================
+PART CW — JOB INVALIDATION
+================================================================
+
+558. create → history invalidated.
+
+559. status update → detail/history invalidated.
+
+560. completion → ready.
+
+561. expiry → state.
+
+562. deletion/cancel → update.
+
+563. targeted.
+
+
+================================================================
+PART CX — TENANT SWITCH
+================================================================
+
+564. Tenant A Export History loaded.
+
+565. switch B.
+
+566. A jobs absent.
+
+567. A file cannot download.
+
+
+================================================================
+PART CY — PERSONA SWITCH
+================================================================
+
+568. Admin/Teacher/Student histories not reused improperly.
+
+569. identity remains key.
+
+
+================================================================
+PART CZ — LOGOUT
+================================================================
+
+570. export job cache cleared.
+
+571. object URLs revoked.
+
+572. file download auth gone.
+
+
+================================================================
+PART DA — DIRECT JOB ID ATTACK
+================================================================
+
+573. Student A guesses B Job ID.
+
+574. blocked.
+
+575. Teacher guesses another Teacher Job.
+
+576. blocked unless source shared history.
+
+577. cross-Tenant blocked.
+
+
+================================================================
+PART DB — DOWNLOAD IDOR
+================================================================
+
+578. valid completed Job ID from another actor.
+
+579. download blocked.
+
+580. no metadata leak in Content-Disposition.
+
+
+================================================================
+PART DC — EXPIRED FILE DIRECT ATTACK
+================================================================
+
+581. underlying bytes still exist due cleanup delay.
+
+582. download endpoint must deny.
+
+583. physical presence ≠ logical availability.
+
+
+================================================================
+PART DD — CANCELLED FILE ATTACK
+================================================================
+
+584. partial/finalized file accidentally present.
+
+585. download denied.
+
+
+================================================================
+PART DE — AUTHORIZATION REVOKED AFTER COMPLETION
+================================================================
+
+586. User exported while Teacher.
+
+587. Teacher assignment removed.
+
+588. tries old file.
+
+589. follow source-defined reauthorization semantics.
+
+590. Strong default: deny if current resource access required.
+
+591. Test explicitly.
+
+
+================================================================
+PART DF — TENANT MEMBERSHIP REMOVED
+================================================================
+
+592. completed Export.
+
+593. membership removed.
+
+594. file access exact source policy.
+
+595. no accidental old session access.
+
+
+================================================================
+PART DG — PLATFORM ADMIN ATTACK
+================================================================
+
+596. Job ID known.
+
+597. Platform Admin without tenant academic access.
+
+598. cannot download academic file by global role.
+
+
+================================================================
+PART DH — JOB CREATION ABUSE
+================================================================
+
+599. create 100 jobs rapidly.
+
+600. same large report.
+
+601. rate limit.
+
+602. concurrent active-job limit / source-backed.
+
+603. no disk exhaustion.
+
+
+================================================================
+PART DI — QUOTAS
+================================================================
+
+Search source.
+
+604. If no quota:
+do not invent "10 exports/day".
+
+605. Rate limit != business quota.
+
+606. Storage/disk protective bounds can exist operationally without product quota.
+
+
+================================================================
+PART DJ — DISK PRESSURE
+================================================================
+
+If files persist:
+
+607. enforce max individual file size.
+
+608. retention cleanup.
+
+609. possibly per-process/tenant protective cap only if architecture supports.
+
+610. no silent deletion of active file.
+
+611. safe error.
+
+
+================================================================
+PART DK — STORAGE QUOTA
+================================================================
+
+612. Reuse StorageProvider limits if applicable.
+
+613. generated Export files may have separate namespace/category.
+
+614. Do not count them as student upload quota unless source says.
+
+
+================================================================
+PART DL — RATE LIMIT
+================================================================
+
+615. create job.
+
+616. history reads.
+
+617. status polling.
+
+618. downloads.
+
+619. direct sync exports.
+
+620. prevent abuse without breaking legitimate use.
+
+
+================================================================
+PART DM — POLLING RATE LIMIT
+================================================================
+
+621. status polling endpoints should tolerate expected UI polling.
+
+622. Do not apply export-generation heavy limit to tiny status read identically if architecture differentiates.
+
+
+================================================================
+PART DN — FILE DOWNLOAD RATE LIMIT
+================================================================
+
+623. protect repeated huge download abuse.
+
+624. source/operational policy.
+
+
+================================================================
+PART DO — RLS: EXPORT JOB
+================================================================
+
+If table exists:
+
+625. tenant isolation.
+
+626. requester ownership.
+
+627. Admin access only source-backed.
+
+628. no broad anon.
+
+629. backend context.
+
+630. direct DB tests.
+
+
+================================================================
+PART DP — RLS: EXPORT FILE METADATA
+================================================================
+
+631. same tenant.
+
+632. Job relation.
+
+633. no cross-Tenant orphan relation.
+
+
+================================================================
+PART DQ — SERVER PRIVILEGED PATH
+================================================================
+
+634. Worker may require privileged backend processing.
+
+635. It must establish tenant/job context explicitly.
+
+636. privileged worker role does not imply arbitrary user download.
+
+
+================================================================
+PART DR — POOLED CONTEXT
+================================================================
+
+637. Worker processes Tenant A then B.
+
+638. no context leak.
+
+639. failure/rollback clears.
+
+640. download A then B safe.
+
+
+================================================================
+PART DS — WORKER TENANT BATCHING
+================================================================
+
+641. Do not process multi-tenant rows under one leaked tenant context.
+
+642. establish context per Job/transaction.
+
+
+================================================================
+PART DT — FILE ENCRYPTION AT REST
+================================================================
+
+643. Search source.
+
+644. If local storage architecture already protects private files:
+reuse.
+
+645. Do not invent custom encryption layer now unless source explicitly requires.
+
+
+================================================================
+PART DU — CHECKSUM
+================================================================
+
+646. Only if needed for integrity/reconciliation.
+
+647. If used:
+server-calculated.
+
+648. not security authorization.
+
+649. no client-provided checksum authority.
+
+
+================================================================
+PART DV — CONTENT HASH DEDUPE
+================================================================
+
+650. Do not dedupe sensitive exports globally by file hash.
+
+651. Different users/authorization contexts could produce same bytes.
+
+652. Avoid cross-user shared file object unless architecture explicitly guarantees privacy.
+
+
+================================================================
+PART DW — EXPORT FILENAME HISTORY
+================================================================
+
+653. server-generated safe filename.
+
+654. no raw resource title path injection.
+
+655. persisted metadata safe.
+
+
+================================================================
+PART DX — MIME VALIDATION
+================================================================
+
+656. Renderer controls MIME.
+
+657. storage metadata controls expected type.
+
+658. download does not trust client filename extension.
+
+
+================================================================
+PART DY — FILE SIZE VALIDATION
+================================================================
+
+659. Generated size measured.
+
+660. exceeds format async maximum:
+fail safely.
+
+661. no completed oversize artifact if product limit applies.
+
+
+================================================================
+PART DZ — ASYNC CSV FORMULA SAFETY
+================================================================
+
+662. Prompt-5 injection rules remain.
+
+663. background mode does not bypass renderer safety.
+
+
+================================================================
+PART EA — ASYNC XLSX FORMULA SAFETY
+================================================================
+
+664. same.
+
+665. worker uses same renderer.
+
+
+================================================================
+PART EB — ASYNC PDF SAFETY
+================================================================
+
+666. same no-network/no-HTML/SSRF safety.
+
+667. background process not allowed broader network.
+
+
+================================================================
+PART EC — FAILURE INJECTION: WORKER CRASH BEFORE CLAIM
+================================================================
+
+668. Job remains queued.
+
+669. next run processes.
+
+
+================================================================
+PART ED — CRASH AFTER CLAIM BEFORE GENERATION
+================================================================
+
+670. lease expires.
+
+671. recover.
+
+
+================================================================
+PART EE — CRASH DURING BATCH EXTRACTION
+================================================================
+
+672. partial staging file cleaned/recovered.
+
+673. no completed state.
+
+
+================================================================
+PART EF — CRASH AFTER FILE FINALIZE BEFORE DB COMPLETE
+================================================================
+
+674. orphan reconciliation.
+
+675. no public access.
+
+
+================================================================
+PART EG — CRASH AFTER DB COMPLETE BEFORE NOTIFICATION
+================================================================
+
+676. Export remains completed.
+
+677. Notification may be recovered by canonical event/outbox architecture if source-backed.
+
+678. Do not regenerate Export.
+
+
+================================================================
+PART EH — STORAGE FAILURE
+================================================================
+
+679. renderer succeeds but final storage fails.
+
+680. Job not completed.
+
+681. partial temp cleanup.
+
+682. retry classification.
+
+
+================================================================
+PART EI — DB FAILURE AFTER GENERATION
+================================================================
+
+683. cleanup/reconcile.
+
+684. no completed phantom.
+
+
+================================================================
+PART EJ — PERMISSION REVOKED DURING GENERATION
+================================================================
+
+685. Define whether generation-time auth is sufficient once started.
+
+686. Download-time reauth prevents later access if required.
+
+687. no file publicly exposed meanwhile.
+
+
+================================================================
+PART EK — CANCEL DURING GENERATION
+================================================================
+
+688. worker sees cancellation.
+
+689. stops between safe checkpoints.
+
+690. no completed file.
+
+691. partial cleanup.
+
+
+================================================================
+PART EL — RETRY AFTER PARTIAL FILE
+================================================================
+
+692. new staging object.
+
+693. never append to untrusted partial file unless renderer supports verified resume.
+
+694. simplest safe restart preferred.
+
+
+================================================================
+PART EM — NO RESUMABLE GENERATION UNLESS SOURCE
+================================================================
+
+695. Do not implement complex chunk-resume.
+
+696. retry from beginning is acceptable within bounded policy unless source requires resume.
+
+
+================================================================
+PART EN — CONSISTENT ORDER ACROSS RETRY
+================================================================
+
+697. canonical stable sort.
+
+698. deterministic within same source state.
+
+
+================================================================
+PART EO — SOURCE DATA CHANGES BETWEEN RETRIES
+================================================================
+
+699. If live-at-generation:
+retry may reflect newer committed data.
+
+700. generatedAt/semantics make this clear.
+
+701. If request-time snapshot required:
+must preserve snapshot semantics.
+
+702. Do not silently mix.
+
+
+================================================================
+PART EP — HISTORY RETENTION AFTER RE-EXPORT
+================================================================
+
+703. Two separate legitimate user requests may produce two history entries.
+
+704. no lifetime semantic dedupe.
+
+
+================================================================
+PART EQ — EXPORT REVOCATION
+================================================================
+
+Search source.
+
+705. If report/data later becomes legally/operationally revoked:
+not in scope unless explicit.
+
+706. Do not invent global revocation engine.
+
+
+================================================================
+PART ER — DATA DELETION / USER DELETION
+================================================================
+
+707. If source handles account deletion:
+Export files/history must follow existing privacy lifecycle.
+
+708. inspect actual user/tenant deletion semantics.
+
+709. do not leave private exports indefinitely after tenant deletion.
+
+
+================================================================
+PART ES — TENANT DELETION
+================================================================
+
+710. exports cleaned as tenant-owned private files if architecture requires.
+
+711. no orphan public files.
+
+
+================================================================
+PART ET — ACADEMIC YEAR ARCHIVE
+================================================================
+
+712. completed Export may remain until retention expiry.
+
+713. new generation uses historical authorized Report semantics.
+
+714. no current-Year substitution.
+
+
+================================================================
+PART EU — REPORT DEFINITION VERSION CHANGE
+================================================================
+
+715. Job queued under old code/definition.
+
+716. worker runs after deployment/source change.
+
+717. Determine compatibility.
+
+718. Minimal strategy:
+persist report key + normalized filters and use current compatible definition.
+
+719. If incompatible:
+fail safely.
+
+720. Do not persist executable code/version blob.
+
+
+================================================================
+PART EV — FORMAT RENDERER VERSION CHANGE
+================================================================
+
+721. same principle.
+
+722. no need for full renderer-version migration unless source requires strict reproducibility.
+
+
+================================================================
+PART EW — HISTORY DISPLAY AFTER REPORT REMOVED
+================================================================
+
+723. Old completed Job maybe remains.
+
+724. safe report label fallback.
+
+725. no crash.
+
+726. download authorization exact.
+
+
+================================================================
+PART EX — FILE MISSING ON DISK
+================================================================
+
+727. DB says completed.
+
+728. file missing.
+
+729. safe failure.
+
+730. mark/reconcile as unavailable/failed according to source.
+
+731. no 500 path leakage.
+
+
+================================================================
+PART EY — CORRUPT FILE
+================================================================
+
+732. If checksum exists:
+detect.
+
+733. otherwise storage read failure safe.
+
+734. no regenerate silently unless source.
+
+
+================================================================
+PART EZ — DOWNLOAD STREAM FAILURE
+================================================================
+
+735. client receives interrupted response.
+
+736. Job remains completed.
+
+737. user can retry download.
+
+
+================================================================
+PART FA — STATUS DTO
+================================================================
+
+If async:
+
+738. id.
+
+739. report key/label.
+
+740. format.
+
+741. status.
+
+742. createdAt.
+
+743. started/completed times if useful.
+
+744. expiresAt / N/A.
+
+745. filename only if completed.
+
+746. file size / N/A.
+
+747. safe failure code/message.
+
+748. no tenant internals.
+
+749. no object key.
+
+750. no lease.
+
+
+================================================================
+PART FB — FAILURE MESSAGE
+================================================================
+
+751. safe user-facing category.
+
+752. no SQL.
+
+753. no local path.
+
+754. no stack.
+
+755. no worker token.
+
+756. no provider secrets.
+
+
+================================================================
+PART FC — OPENAPI STATE MACHINE
+================================================================
+
+757. Exact actual status enum.
+
+758. no phantom statuses.
+
+759. server-owned status.
+
+
+================================================================
+PART FD — MIGRATION DECISION
+================================================================
+
+If async NOT source-backed:
+
+760. expected migration = 0.
+
+If async REQUIRED:
+
+761. likely 1 cohesive migration for ExportJob/file metadata/RLS/indexes.
+
+762. Avoid table explosion.
+
+763. ExportJob table.
+
+764. separate ExportFile table only if generalized Storage schema cannot represent relation cleanly.
+
+765. do not add 5 tables for simple workflow.
+
+766. no empty migration.
+
+
+================================================================
+PART FE — INDEXES
+================================================================
+
+If jobs exist:
+
+767. tenant/requester/createdAt.
+
+768. status/due/lease for worker.
+
+769. expiresAt cleanup.
+
+770. indexes based on actual query patterns.
+
+771. no speculative sprawl.
+
+
+================================================================
+PART FF — CONSTRAINTS
+================================================================
+
+772. status valid.
+
+773. format valid.
+
+774. tenant/requester relations.
+
+775. completed state/file relation consistency where DB can enforce partially.
+
+776. attempts nonnegative.
+
+777. timestamps logical where practical.
+
+
+================================================================
+PART FG — UNIQUE CONSTRAINTS
+================================================================
+
+778. idempotency key scoped if used.
+
+779. active semantic dedupe only if architecture can express safely.
+
+780. no global unique report/filter hash.
+
+
+================================================================
+PART FH — WORKER QUERY PERFORMANCE
+================================================================
+
+781. bounded claim batch.
+
+782. status index.
+
+783. no full table scan.
+
+784. cleanup indexed by expiry.
+
+
+================================================================
+PART FI — HISTORY PERFORMANCE
+================================================================
+
+785. paginated.
+
+786. requester index.
+
+787. no file blob in DB rows.
+
+
+================================================================
+PART FJ — DOWNLOAD PERFORMANCE
+================================================================
+
+788. streaming.
+
+789. no read whole file into memory if large.
+
+790. range / N/A.
+
+
+================================================================
+PART FK — LARGE CSV PERFORMANCE
+================================================================
+
+791. representative 10k/50k rows only if source/limits make sense.
+
+792. do not force huge fixture if format limit lower.
+
+793. measure peak memory.
+
+
+================================================================
+PART FL — LARGE XLSX PERFORMANCE
+================================================================
+
+794. representative near limit.
+
+795. streaming writer / bounded.
+
+796. memory evidence.
+
+
+================================================================
+PART FM — LARGE PDF PERFORMANCE
+================================================================
+
+797. near permitted limit.
+
+798. pages/file size.
+
+799. reject beyond practical threshold.
+
+
+================================================================
+PART FN — RATE-LIMIT PERFORMANCE INTERACTION
+================================================================
+
+800. Worker processing should not be blocked by user-facing HTTP rate limiter incorrectly.
+
+801. creation is rate-limited.
+
+802. internal worker uses trusted path.
+
+
+================================================================
+PART FO — WORKER AUTH CONTEXT
+================================================================
+
+803. Worker is not an end-user.
+
+804. It replays authorized Report request under server-known requester context.
+
+805. Do not fake Bearer token for worker.
+
+806. Use internal service interfaces.
+
+
+================================================================
+PART FP — AUDIT JOB CREATION
+================================================================
+
+If source-backed Audit:
+
+807. creation.
+
+808. completion.
+
+809. failure.
+
+810. download maybe / source.
+
+811. minimal metadata.
+
+812. no rows/content.
+
+
+================================================================
+PART FQ — AUDIT RETRY SPAM
+================================================================
+
+813. internal retries should not flood user-facing Audit unless operational audit source wants.
+
+814. one logical lifecycle preferred.
+
+
+================================================================
+PART FR — NOTIFICATION DEDUPE
+================================================================
+
+If completion Notification:
+
+815. one completion event per logical completed Job.
+
+816. worker retry must not send duplicate completion.
+
+
+================================================================
+PART FS — REALTIME DEDUPE
+================================================================
+
+817. semantic invalidation can repeat harmlessly.
+
+818. no exported data payload.
+
+
+================================================================
+PART FT — WEB POLLING + REALTIME
+================================================================
+
+819. If Realtime available:
+can invalidate.
+
+820. polling fallback/reconnect.
+
+821. HTTP remains truth.
+
+
+================================================================
+PART FU — OFFLINE / PWA
+================================================================
+
+822. Export History may display cached shell but private Job responses should not persist insecurely.
+
+823. Downloads unavailable offline unless explicitly designed later.
+
+824. no service-worker Export file cache.
+
+
+================================================================
+PART FV — BROWSER STORAGE
+================================================================
+
+825. no job/file sensitive payload in localStorage.
+
+826. TanStack private cache only.
+
+827. object URL revoked.
+
+
+================================================================
+PART FW — CSRF / AUTH
+================================================================
+
+828. State-changing create/cancel/retry/delete routes follow existing CSRF/auth conventions.
+
+829. download GET still authenticated.
+
+830. no token URL.
+
+
+================================================================
+PART FX — CORS
+================================================================
+
+831. current trusted origin policy.
+
+832. no wildcard credentials.
+
+833. expose safe download headers where needed.
+
+
+================================================================
+PART FY — CSP
+================================================================
+
+834. no new external worker scripts.
+
+835. no PDF browser runtime CDN.
+
+836. no CSP weakening.
+
+
+================================================================
+PART FZ — SECURITY TEST: IDOR
+================================================================
+
+837. other Job ID.
+
+838. other Tenant.
+
+839. other requester.
+
+840. direct download.
+
+841. cancel/retry/delete.
+
+842. all blocked.
+
+
+================================================================
+PART GA — SECURITY TEST: MASS ASSIGNMENT
+================================================================
+
+Reject:
+
+843. tenantId.
+
+844. requesterUserId.
+
+845. status.
+
+846. fileKey.
+
+847. objectKey.
+
+848. completedAt.
+
+849. expiresAt.
+
+850. attemptCount.
+
+851. leaseOwner.
+
+852. includeHidden.
+
+853. includeUnreleased.
+
+854. includeAnswerKey.
+
+855. bypassRls.
+
+
+================================================================
+PART GB — SECURITY TEST: FILTER TAMPERING
+================================================================
+
+856. queued job filter references inaccessible Offering.
+
+857. create blocked.
+
+858. resource becomes inaccessible before generation.
+
+859. reauthorization blocks.
+
+
+================================================================
+PART GC — SECURITY TEST: FILE KEY TAMPERING
+================================================================
+
+860. client cannot specify output object key/path.
+
+861. cannot request another file via query.
+
+
+================================================================
+PART GD — SECURITY TEST: PATH TRAVERSAL
+================================================================
+
+862. filename.
+
+863. Report title.
+
+864. resource title.
+
+865. no filesystem traversal.
+
+
+================================================================
+PART GE — SECURITY TEST: SYMLINK
+================================================================
+
+If local staging storage uses filesystem:
+
+866. symlink attacks.
+
+867. atomic safe file creation.
+
+868. no overwrite.
+
+
+================================================================
+PART GF — SECURITY TEST: FORMULA INJECTION
+================================================================
+
+869. async renderer uses same Prompt-5 safe path.
+
+870. no bypass.
+
+
+================================================================
+PART GG — SECURITY TEST: PDF SSRF
+================================================================
+
+871. async PDF remains no-network.
+
+872. no internal metadata fetch.
+
+
+================================================================
+PART GH — SECURITY TEST: STALE PERMISSION
+================================================================
+
+873. create authorized.
+
+874. permission revoked.
+
+875. generation/download policy exact.
+
+876. no accidental file access.
+
+
+================================================================
+PART GI — SECURITY TEST: EXPIRED FILE
+================================================================
+
+877. file still physically exists.
+
+878. logical download denied.
+
+
+================================================================
+PART GJ — SECURITY TEST: HISTORY ENUMERATION
+================================================================
+
+879. sequential/random Job IDs.
+
+880. no metadata disclosure.
+
+
+================================================================
+PART GK — FAILURE INJECTION MATRIX
+================================================================
+
+If async required test:
+
+881. create transaction failure.
+
+882. worker claim failure.
+
+883. auth revalidation failure.
+
+884. Report service failure.
+
+885. renderer failure.
+
+886. storage staging failure.
+
+887. storage finalize failure.
+
+888. DB completion failure.
+
+889. Notification failure.
+
+890. Audit failure according to policy.
+
+891. cleanup failure.
+
+892. download stream failure.
+
+893. cancellation race.
+
+894. retry race.
+
+895. process crash simulations.
+
+
+================================================================
+PART GL — CONCURRENCY: DUPLICATE CLAIM
+================================================================
+
+896. two workers claim same Job.
+
+897. one wins.
+
+898. one does not generate duplicate.
+
+
+================================================================
+PART GM — CONCURRENCY: RETRY VS WORKER
+================================================================
+
+899. failed Job user retries while internal retry due.
+
+900. exact one allowed transition.
+
+
+================================================================
+PART GN — CONCURRENCY: CANCEL VS CLAIM
+================================================================
+
+901. cancel queued exactly as worker claims.
+
+902. deterministic valid final state.
+
+903. no unwanted completed file if cancellation wins.
+
+
+================================================================
+PART GO — CONCURRENCY: CANCEL VS COMPLETE
+================================================================
+
+904. worker finishing while user cancels.
+
+905. explicit state precedence.
+
+906. no contradictory completed+cancelled.
+
+
+================================================================
+PART GP — CONCURRENCY: EXPIRY VS DOWNLOAD
+================================================================
+
+907. expiry cleanup and download race.
+
+908. safe authorization.
+
+909. no path leak.
+
+910. if download already opened before expiry, behavior documented.
+
+
+================================================================
+PART GQ — CONCURRENCY: DELETE VS DOWNLOAD
+================================================================
+
+Only if delete source-backed.
+
+911. stream-safe semantics.
+
+912. no process crash.
+
+
+================================================================
+PART GR — CONCURRENCY: PERMISSION CHANGE
+================================================================
+
+913. membership removed while processing.
+
+914. reauth/download policy exact.
+
+
+================================================================
+PART GS — CONCURRENCY: SOURCE UPDATE
+================================================================
+
+915. source rows change during batched export.
+
+916. consistency model exact.
+
+917. no duplicate/skipped batch rows beyond documented semantics.
+
+
+================================================================
+PART GT — RESTART RECOVERY
+================================================================
+
+918. process restarts with QUEUED jobs.
+
+919. picked up.
+
+920. stale RUNNING/claimed jobs.
+
+921. lease recovery.
+
+922. no manual DB edit required.
+
+
+================================================================
+PART GU — NO STARTUP SEND STORM
+================================================================
+
+923. Restart should not duplicate completed jobs.
+
+924. no replay of terminal jobs.
+
+925. only eligible pending work.
+
+
+================================================================
+PART GV — CLEANUP RESTART
+================================================================
+
+926. expired jobs/files cleaned on later sweep.
+
+927. cleanup idempotent.
+
+
+================================================================
+PART GW — WORKER RUNONCE TESTABILITY
+================================================================
+
+928. deterministic test entry point.
+
+929. injected clock.
+
+930. controlled batch size.
+
+931. no sleeps in tests.
+
+
+================================================================
+PART GX — TIME / CLOCK
+================================================================
+
+932. expiresAt.
+
+933. retryAt.
+
+934. leaseUntil.
+
+935. use canonical clock abstraction.
+
+936. no flaky wall-clock tests.
+
+
+================================================================
+PART GY — TIMEZONE
+================================================================
+
+937. Operational Job timestamps are instants.
+
+938. UI formats in user/institution locale according to app.
+
+939. no Baghdad hardcode.
+
+
+================================================================
+PART GZ — EXPORT GENERATEDAT
+================================================================
+
+940. reflects actual generation.
+
+941. not request time unless semantics intentionally say.
+
+942. PDF/file metadata exact.
+
+
+================================================================
+PART HA — FILE EXPIRESAT
+================================================================
+
+943. absolute instant.
+
+944. download endpoint checks server time.
+
+945. UI countdown optional/not needed.
+
+
+================================================================
+PART HB — SCHEDULED EXPORTS
+================================================================
+
+946. Still OUT OF SCOPE unless exact source specifically groups them in this Phase.
+
+947. Do not conflate async requested Export with recurring scheduled Export.
+
+
+================================================================
+PART HC — EMAILED EXPORTS
+================================================================
+
+948. Do not email attachment unless source explicit.
+
+949. completion Notification deep link safer.
+
+950. no attachment via Notification delivery by default.
+
+
+================================================================
+PART HD — REPORT SUBSCRIPTIONS
+================================================================
+
+951. Out of scope unless source explicit.
+
+952. no recurring subscriptions.
+
+
+================================================================
+PART HE — SHARING EXPORTS
+================================================================
+
+953. Search source.
+
+954. If absent:
+no sharing.
+
+955. no public/share link.
+
+956. no "anyone with link."
+
+
+================================================================
+PART HF — TENANT-SHARED EXPORTS
+================================================================
+
+957. Do not make institutional shared library unless source.
+
+
+================================================================
+PART HG — EXPORT COMMENTS / NOTES
+================================================================
+
+958. Not needed.
+
+959. no generic document management.
+
+
+================================================================
+PART HH — FILE VERSIONING
+================================================================
+
+960. Each completed Export immutable file.
+
+961. retry may replace staging, but completed file should not mutate unexpectedly.
+
+962. re-export creates new logical export if source/history.
+
+
+================================================================
+PART HI — IMMUTABILITY
+================================================================
+
+963. Completed file bytes should not change under same Job ID.
+
+964. If regeneration needed after corruption, source-defined; default new job safer.
+
+
+================================================================
+PART HJ — WEB DEEP LINK FROM NOTIFICATION
+================================================================
+
+If source-backed:
+
+965. opens Job/history page.
+
+966. auth required.
+
+967. no direct public file URL.
+
+
+================================================================
+PART HK — UI AUTO-DOWNLOAD
+================================================================
+
+968. Do not auto-download background export unexpectedly when completed unless source UX says.
+
+969. user initiates final download.
+
+
+================================================================
+PART HL — DOWNLOAD FILENAME
+================================================================
+
+970. Same safe generator from Prompt 5.
+
+971. may persist final filename metadata.
+
+972. no user path.
+
+
+================================================================
+PART HM — ASYNC FORMAT PARITY
+================================================================
+
+973. sync CSV vs async CSV same safe rendering.
+
+974. sync XLSX vs async XLSX same.
+
+975. sync PDF vs async PDF same.
+
+976. only orchestration differs.
+
+
+================================================================
+PART HN — REPORT/ASYNC PARITY
+================================================================
+
+977. canonical values equal.
+
+978. audience projection equal.
+
+979. filters equal.
+
+980. ordering equal.
+
+981. visibility equal.
+
+
+================================================================
+PART HO — STUDENT ASYNC EXPORT
+================================================================
+
+If source allows:
+
+982. own data only.
+
+983. private history.
+
+984. no peer.
+
+985. current auth revalidation.
+
+986. no hidden values.
+
+
+================================================================
+PART HP — TEACHER ASYNC EXPORT
+================================================================
+
+987. managed resource at create.
+
+988. generation reauth.
+
+989. download reauth/source policy.
+
+990. no broader Tenant.
+
+
+================================================================
+PART HQ — ADMIN ASYNC EXPORT
+================================================================
+
+991. tenant only.
+
+992. no cross-Tenant.
+
+
+================================================================
+PART HR — PLATFORM ADMIN
+================================================================
+
+993. no implicit tenant academic Export Job creation/history/download.
+
+
+================================================================
+PART HS — EXPORT HISTORY RLS
+================================================================
+
+If table:
+
+994. direct DB Student peer.
+
+995. Teacher peer.
+
+996. Tenant cross access.
+
+997. Platform Admin.
+
+998. exact policy.
+
+
+================================================================
+PART HT — API ERROR MODEL
+================================================================
+
+Potential safe codes:
+
+999. EXPORT_NOT_FOUND.
+
+1000. EXPORT_FORBIDDEN.
+
+1001. EXPORT_NOT_READY.
+
+1002. EXPORT_EXPIRED.
+
+1003. EXPORT_CANCELLED.
+
+1004. EXPORT_FAILED.
+
+1005. EXPORT_TOO_LARGE.
+
+1006. EXPORT_FORMAT_UNSUPPORTED.
+
+1007. EXPORT_RETRY_NOT_ALLOWED.
+
+1008. Use actual project convention.
+
+
+================================================================
+PART HU — STATUS POLLING RESPONSE
+================================================================
+
+1009. no file download URL until authorized/ready.
+
+1010. could return `canDownload: true`.
+
+1011. client calls protected endpoint.
+
+
+================================================================
+PART HV — DOWNLOAD URL
+================================================================
+
+1012. Prefer route path with Job ID, still auth protected.
+
+1013. no secret token required if normal auth present.
+
+1014. no long-lived query signature.
+
+
+================================================================
+PART HW — HISTORY PAGINATION
+================================================================
+
+1015. bounded.
+
+1016. stable sort createdAt/id.
+
+1017. no `all`.
+
+
+================================================================
+PART HX — HISTORY SORT
+================================================================
+
+1018. likely createdAt only unless source.
+
+1019. no arbitrary DB sort.
+
+
+================================================================
+PART HY — HISTORY FILTER
+================================================================
+
+1020. status/report/format only if source/useful.
+
+1021. no arbitrary filter DSL.
+
+
+================================================================
+PART HZ — WEB CACHE ISOLATION
+================================================================
+
+1022. Tenant.
+
+1023. identity.
+
+1024. persona.
+
+1025. page/filters.
+
+1026. no cross-user.
+
+
+================================================================
+PART IA — WORKER OBSERVABILITY
+================================================================
+
+1027. structured logs minimal.
+
+1028. Job ID.
+
+1029. report key.
+
+1030. format.
+
+1031. status transition.
+
+1032. no exported rows.
+
+1033. no filters with sensitive Student data where avoidable.
+
+1034. no file content.
+
+
+================================================================
+PART IB — METRICS
+================================================================
+
+Search source/observability conventions.
+
+1035. basic processing count/time may exist.
+
+1036. do not build full Prometheus system here if absent.
+
+
+================================================================
+PART IC — ADMIN HEALTH
+================================================================
+
+1037. no Export ops dashboard unless source.
+
+1038. logs/tests enough.
+
+
+================================================================
+PART ID — DATA MIGRATION
+================================================================
+
+If new table:
+
+1039. migration creates empty tables only.
+
+1040. no historical Export Job backfill unless source.
+
+1041. no generation storm.
+
+1042. no files generated.
+
+
+================================================================
+PART IE — LEGACY EXPORT HISTORY
+================================================================
+
+1043. If old history exists:
+audit migration/reconciliation.
+
+1044. do not fabricate new history from logs.
+
+
+================================================================
+PART IF — LEGACY SYNC EXPORTS
+================================================================
+
+1045. continue to work.
+
+1046. large boundary may route async only if source and compatibility permits.
+
+1047. small requests remain compatible.
+
+
+================================================================
+PART IG — FRESH INSTALL
+================================================================
+
+If async N/A:
+
+1048. prove sync hardened path only.
+
+If async required:
+
+1049. clean DB.
+
+1050. migrations.
+
+1051. create Job.
+
+1052. worker claim.
+
+1053. generate.
+
+1054. private file.
+
+1055. complete.
+
+1056. history.
+
+1057. download.
+
+1058. expiry.
+
+1059. cleanup.
+
+1060. auth attacks.
+
+1061. restart recovery.
+
+1062. no cloud.
+
+
+================================================================
+PART IH — UPGRADE
+================================================================
+
+1063. representative Prompt-5 database.
+
+1064. apply migration / none.
+
+1065. canonical reports unchanged.
+
+1066. sync export unchanged.
+
+1067. no generated jobs/files on migration.
+
+1068. no Notification storm.
+
+
+================================================================
+PART II — BOOTSTRAP
+================================================================
+
+1069. x2.
+
+1070. no Job duplication.
+
+1071. no file generation from bootstrap.
+
+1072. no queued work unless fixture explicitly creates.
+
+1073. no external calls.
+
+
+================================================================
+PART IJ — UNIT TESTS
+================================================================
+
+If async:
+
+1074. state transitions.
+
+1075. idempotency.
+
+1076. dedupe.
+
+1077. claim.
+
+1078. lease.
+
+1079. retry classification.
+
+1080. expiry.
+
+1081. cleanup.
+
+1082. authorization.
+
+1083. safe DTO.
+
+1084. filter normalization.
+
+1085. filename/storage metadata.
+
+If async N/A:
+
+1086. sync limit boundaries.
+
+1087. stream/batch behavior.
+
+1088. too-large.
+
+
+================================================================
+PART IK — INTEGRATION TESTS
+================================================================
+
+1089. create Job.
+
+1090. double create.
+
+1091. worker.
+
+1092. completion.
+
+1093. download.
+
+1094. peer IDOR.
+
+1095. cross-Tenant.
+
+1096. permission loss.
+
+1097. expiration.
+
+1098. cleanup.
+
+1099. restart.
+
+1100. failures.
+
+or N/A equivalents.
+
+
+================================================================
+PART IL — WEB TESTS
+================================================================
+
+If history:
+
+1101. create background Export.
+
+1102. queued.
+
+1103. processing.
+
+1104. ready.
+
+1105. download.
+
+1106. expired.
+
+1107. failed.
+
+1108. retry/cancel / N/A.
+
+1109. tenant switch.
+
+1110. logout.
+
+If async N/A:
+
+1111. too-large UX remains correct.
+
+
+================================================================
+PART IM — RLS TESTS
+================================================================
+
+If Export tables:
+
+1112. own row.
+
+1113. peer row.
+
+1114. cross-Tenant.
+
+1115. Platform Admin.
+
+1116. missing context.
+
+1117. worker privileged context.
+
+
+================================================================
+PART IN — PERFORMANCE TESTS
+================================================================
+
+1118. small sync unaffected.
+
+1119. large CSV.
+
+1120. large XLSX / N/A.
+
+1121. PDF practical limit / N/A.
+
+1122. worker batch claim.
+
+1123. history pagination.
+
+1124. download streaming.
+
+1125. cleanup batch.
+
+1126. memory.
+
+1127. disk.
+
+
+================================================================
+PART IO — FAILURE TESTS
+================================================================
+
+1128. process crash.
+
+1129. DB failure.
+
+1130. renderer failure.
+
+1131. storage failure.
+
+1132. Notification failure / N/A.
+
+1133. cleanup failure.
+
+1134. expired-file physical residue.
+
+1135. partial file.
+
+
+================================================================
+PART IP — PARITY TESTS
+================================================================
+
+1136. Prompt-5 sync Export.
+
+1137. Prompt-6 async Export / N/A.
+
+1138. same canonical Report values.
+
+1139. same filter semantics.
+
+1140. same visibility.
+
+1141. same injection defenses.
+
+
+================================================================
+PART IQ — FULL REGRESSION
+================================================================
+
+1142. Phase 1.
+
+1143. Phase 2.
+
+1144. Phase 3.
+
+1145. Phase 4.
+
+1146. Phase 5.
+
+1147. Phase 6.
+
+1148. Phase 7.
+
+1149. Phase 8.
+
+1150. Phase 9 Prompt 1.
+
+1151. Prompt 2.
+
+1152. Prompt 3.
+
+1153. Prompt 4.
+
+1154. Prompt 5.
+
+1155. Auth.
+
+1156. Academic Structure.
+
+1157. Calendar.
+
+1158. Attendance.
+
+1159. Grades.
+
+1160. Assignments.
+
+1161. Assessments.
+
+1162. Storage.
+
+1163. Notifications.
+
+1164. Support.
+
+1165. Audit.
+
+1166. Platform Admin.
+
+1167. Reports V1.
+
+1168. Dashboard.
+
+
+================================================================
+PART IR — QUALITY GATES
+================================================================
+
+1169. Master Architecture Async Export Audit:
+PASS.
+
+1170. Async Required Decision:
+PASS.
+
+1171. Sync/Async Boundary:
+PASS.
+
+1172. Canonical Export Reuse:
+PASS.
+
+1173. Authorization Revalidation:
+PASS / N/A.
+
+1174. Job Model:
+PASS / N/A.
+
+1175. Job State Machine:
+PASS / N/A.
+
+1176. Idempotency:
+PASS / N/A.
+
+1177. Claim/Lease:
+PASS / N/A.
+
+1178. Crash Recovery:
+PASS / N/A.
+
+1179. Retry:
+PASS / N/A.
+
+1180. Cancellation:
+PASS / N/A.
+
+1181. Private Storage:
+PASS / N/A.
+
+1182. Download Authorization:
+PASS.
+
+1183. Retention:
+PASS / N/A.
+
+1184. Expiry:
+PASS / N/A.
+
+1185. Cleanup:
+PASS / N/A.
+
+1186. History:
+PASS / N/A.
+
+1187. Completion Notification:
+PASS / N/A.
+
+1188. Student Privacy:
+PASS.
+
+1189. Teacher Scope:
+PASS.
+
+1190. Admin Scope:
+PASS.
+
+1191. Platform Admin:
+PASS.
+
+1192. RLS:
+PASS / N/A.
+
+1193. API:
+PASS.
+
+1194. OpenAPI:
+PASS.
+
+1195. Shared Schemas:
+PASS.
+
+1196. TanStack:
+PASS / N/A.
+
+1197. Web:
+PASS.
+
+1198. Accessibility:
+PASS.
+
+1199. RTL:
+PASS.
+
+1200. Security:
+PASS.
+
+1201. Failure Injection:
+PASS.
+
+1202. Concurrency:
+PASS.
+
+1203. Restart Recovery:
+PASS / N/A.
+
+1204. Performance:
+PASS.
+
+1205. Memory:
+PASS.
+
+1206. Disk:
+PASS / N/A.
+
+1207. Fresh Install:
+PASS.
+
+1208. Upgrade:
+PASS.
+
+1209. Typecheck:
+PASS.
+
+1210. Lint:
+PASS.
+
+1211. Build:
+PASS.
+
+1212. Architecture:
+PASS.
+
+1213. Module Boundaries:
+PASS.
+
+1214. Rate Limit:
+PASS.
+
+1215. Security Headers:
+PASS.
+
+1216. db:check:
+PASS.
+
+1217. db:generate:
+CLEAN.
+
+
+================================================================
+PART IS — REPEATABILITY
+================================================================
+
+Run critical paths twice:
+
+1218. Large Export Boundary:
+PASS x2.
+
+1219. Student Privacy:
+PASS x2.
+
+1220. Teacher Scope:
+PASS x2.
+
+1221. Cross-Tenant:
+PASS x2.
+
+1222. Platform Admin:
+PASS x2.
+
+1223. Job Idempotency:
+<PASS x2 / N/A>.
+
+1224. Duplicate Claim:
+<PASS x2 / N/A>.
+
+1225. Crash Recovery:
+<PASS x2 / N/A>.
+
+1226. Permission Revalidation:
+<PASS x2 / N/A>.
+
+1227. Expiry:
+<PASS x2 / N/A>.
+
+1228. Cleanup:
+<PASS x2 / N/A>.
+
+1229. Sync/Async Parity:
+<PASS x2 / N/A>.
+
+1230. Tenant Switch:
+PASS x2.
+
+1231. Persona Switch:
+PASS x2.
+
+1232. Pooled Context:
+PASS x2.
+
+1233. Local Verify:
+PASS x2.
+
+1234. Bootstrap:
+PASS x2.
+
+1235. Fresh Install:
+PASS.
+
+1236. Upgrade:
+PASS.
+
+1237. Flaky Tests:
+0.
+
+
+================================================================
+STRICT OUT OF SCOPE
+================================================================
+
+Unless directly and explicitly source-backed in this Prompt:
+
+1238. scheduled recurring Reports.
+
+1239. daily/weekly report subscriptions.
+
+1240. emailing generated attachments.
+
+1241. public share links.
+
+1242. "anyone with link."
+
+1243. cross-tenant shared exports.
+
+1244. external document-management system.
+
+1245. Google Drive upload.
+
+1246. Dropbox upload.
+
+1247. OneDrive upload.
+
+1248. S3 production setup.
+
+1249. Supabase Storage production setup.
+
+1250. Redis.
+
+1251. BullMQ.
+
+1252. Kafka.
+
+1253. RabbitMQ.
+
+1254. SQS.
+
+1255. cloud scheduler.
+
+1256. cloud worker.
+
+1257. Kubernetes worker.
+
+1258. microservice split.
+
+1259. distributed lock service.
+
+1260. generic job framework for all domains.
+
+1261. custom BI.
+
+1262. arbitrary SQL.
+
+1263. report subscriptions.
+
+1264. AI-generated reports.
+
+1265. charts/images embedded in exports unless source.
+
+1266. digital signatures.
+
+1267. password-protected files unless source.
+
+1268. watermark unless source.
+
+1269. export sharing.
+
+1270. production cloud deployment.
+
+1271. Capacitor-specific download work.
+
+1272. full localization.
+
+
+================================================================
+DEPENDENCY POLICY
+================================================================
+
+1273. Expected runtime dependency delta:
+0.
+
+1274. Reuse Prompt-5 renderers.
+
+1275. Reuse generalized Storage.
+
+1276. Reuse DB claim/lease patterns if needed.
+
+1277. Reuse Notification V2 only if source-backed.
+
+1278. No:
+
+Redis
+BullMQ
+queue SDK
+cloud storage SDK
+worker framework.
+
+1279. No unrelated package upgrades.
+
+1280. No unnecessary lockfile churn.
+
+
+================================================================
+DOCUMENTATION
+================================================================
+
+Update living architecture docs minimally with ACTUAL state.
+
+Record:
+
+1281. Async Export source decision:
+<REQUIRED / NOT SOURCE-BACKED>
+
+1282. Source evidence:
+<actual>
+
+1283. Sync/async boundary:
+<actual>
+
+1284. Large CSV:
+<actual>
+
+1285. Large XLSX:
+<actual / N/A>
+
+1286. Large PDF:
+<actual / N/A>
+
+1287. ExportJob:
+<actual / N/A>
+
+1288. Job statuses:
+<actual / N/A>
+
+1289. Idempotency:
+<actual / N/A>
+
+1290. Claim/lease:
+<actual / N/A>
+
+1291. Worker:
+<actual / N/A>
+
+1292. request-time vs generation-time semantics:
+<actual>
+
+1293. reauthorization:
+<actual>
+
+1294. history:
+<actual / N/A>
+
+1295. private file storage:
+<actual / N/A>
+
+1296. retention:
+<actual / N/A>
+
+1297. expiry:
+<actual / N/A>
+
+1298. cleanup:
+<actual / N/A>
+
+1299. cancellation:
+<actual / N/A>
+
+1300. retry:
+<actual / N/A>
+
+1301. completion Notification:
+<actual / N/A>
+
+1302. public URLs:
+NONE
+
+1303. Redis:
+NONE
+
+1304. queue:
+NONE
+
+Do not create a giant standalone implementation-report file.
+
+
+================================================================
+GIT BOUNDARY
+================================================================
+
+1305. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1306. Preserve unrelated worktree changes.
+
+
+================================================================
+FAILURE POLICY
+================================================================
+
+Do NOT obtain green status by:
+
+1307. assuming async is required.
+
+1308. creating ExportJob without source evidence.
+
+1309. adding history because "users may want it."
+
+1310. adding Redis.
+
+1311. adding BullMQ.
+
+1312. adding SQS.
+
+1313. creating background Promise with no durability and calling it async infrastructure.
+
+1314. reimplementing Report logic.
+
+1315. reimplementing Export renderer.
+
+1316. storing full report rows in ExportJob JSON by default.
+
+1317. trusting client tenantId.
+
+1318. trusting requesterUserId.
+
+1319. trusting status.
+
+1320. exposing object keys.
+
+1321. exposing local paths.
+
+1322. public file URLs.
+
+1323. permanent signed URLs.
+
+1324. letting Job ID itself authorize download.
+
+1325. allowing peer Job history.
+
+1326. giving Platform Admin tenant academic downloads.
+
+1327. skipping permission revalidation without source decision.
+
+1328. silently changing request-time snapshot to generation-time live semantics.
+
+1329. pretending live generation is a snapshot.
+
+1330. marking COMPLETED before file is durable.
+
+1331. leaving partial file downloadable.
+
+1332. blindly regenerating after uncertain crash.
+
+1333. unbounded retries.
+
+1334. fake progress percentage.
+
+1335. no expiry enforcement because cleanup failed.
+
+1336. generating giant PDF because it's async.
+
+1337. loading all rows into memory.
+
+1338. offset-batching unstable mutable datasets without considering drift.
+
+1339. sending completion Notification inside file-generation transaction.
+
+1340. rolling back Export due to Notification failure.
+
+1341. broadening RLS.
+
+1342. logging Export content.
+
+1343. generating jobs on migration/bootstrap.
+
+1344. connecting cloud.
+
+1345. requiring manual setup.
+
+1346. committing/pushing.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Master Architecture large/async Export terms re-read
+[ ] history terms re-read
+[ ] retention terms re-read
+[ ] Notification terms re-read
+[ ] async decision explicit
+[ ] no guessed architecture
+
+ASYNC DECISION
+[ ] REQUIRED or NOT SOURCE-BACKED
+[ ] evidence recorded
+[ ] no unnecessary Job tables
+
+SYNC HARDENING
+[ ] Prompt-5 small exports preserved
+[ ] too-large deterministic
+[ ] no silent truncation
+[ ] large CSV strategy
+[ ] XLSX bounds
+[ ] PDF bounds
+[ ] memory safe
+[ ] client abort safe
+
+CANONICAL REUSE
+[ ] same Reports
+[ ] same filters
+[ ] same authorization
+[ ] same projections
+[ ] same renderers
+[ ] duplicate formula 0
+[ ] duplicate query authority 0
+
+JOB MODEL
+[ ] source-backed / N/A
+[ ] minimal fields
+[ ] server-derived tenant
+[ ] server-derived requester
+[ ] validated filters
+[ ] no full row snapshots
+[ ] no object key in public DTO
+
+STATE MACHINE
+[ ] source-backed statuses only
+[ ] explicit transitions
+[ ] no generic PATCH
+[ ] terminal states exact
+
+IDEMPOTENCY
+[ ] source-backed / N/A
+[ ] double-click
+[ ] lost response
+[ ] payload mismatch
+[ ] no lifetime dedupe
+
+AUTH AT CREATE
+[ ] full Report auth
+[ ] resource auth
+[ ] filters auth
+[ ] format capability
+
+AUTH AT GENERATION
+[ ] exact policy
+[ ] permission loss
+[ ] membership loss
+[ ] resource removal
+[ ] no stale-authority generation
+
+AUTH AT DOWNLOAD
+[ ] exact policy
+[ ] owner/access
+[ ] tenant
+[ ] current permission / source decision
+[ ] expired denied
+[ ] cancelled denied
+[ ] failed denied
+
+STUDENT PRIVACY
+[ ] own Jobs only
+[ ] peer Job ID blocked
+[ ] peer download blocked
+[ ] same Offering insufficient
+
+TEACHER SCOPE
+[ ] managed resources
+[ ] scope removal behavior
+[ ] other Teacher history not automatically shared
+
+ADMIN
+[ ] exact source scope
+[ ] cross-Tenant blocked
+[ ] other user's file access source-backed only
+
+PLATFORM ADMIN
+[ ] no implicit academic Jobs
+[ ] no implicit file download
+[ ] no fake membership
+[ ] no bypass
+
+SNAPSHOT/LIVE
+[ ] exact source decision
+[ ] generatedAt semantics
+[ ] no fake snapshot
+[ ] retries preserve declared semantics
+[ ] batch consistency
+
+BATCHING
+[ ] stable order
+[ ] stable tie-break
+[ ] no duplicates
+[ ] no skips
+[ ] mutation semantics documented
+[ ] no N+1
+
+CSV
+[ ] large strategy
+[ ] streaming/bounded
+[ ] formula safety
+[ ] deterministic order
+[ ] no partial completed file
+
+XLSX
+[ ] source-backed / N/A
+[ ] streaming/bounded
+[ ] memory safe
+[ ] formula safety
+[ ] max practical size
+
+PDF
+[ ] source-backed / N/A
+[ ] practical max
+[ ] no giant PDF
+[ ] no SSRF
+[ ] no script
+[ ] safe rendering
+
+STORAGE
+[ ] generalized Storage reused / N/A
+[ ] private
+[ ] local-first
+[ ] server-generated object key
+[ ] no public path
+[ ] no permanent signed URL
+[ ] no second storage system
+
+STAGING
+[ ] partial private
+[ ] finalization
+[ ] no partial download
+[ ] success cleanup
+[ ] failure cleanup
+[ ] crash reconciliation
+
+COMPLETION
+[ ] file durable before completed
+[ ] DB/file crash windows tested
+[ ] no completed missing file
+[ ] no orphan permanent file without cleanup path
+
+RETENTION
+[ ] source-backed / N/A
+[ ] exact duration/policy
+[ ] no invented retention
+[ ] history vs file retention distinct
+
+EXPIRY
+[ ] source-backed / N/A
+[ ] server enforced
+[ ] physical bytes do not bypass logical expiry
+[ ] UI exact
+
+CLEANUP
+[ ] source-backed / N/A
+[ ] idempotent
+[ ] batched
+[ ] staging cleanup
+[ ] expired cleanup
+[ ] orphan reconciliation
+[ ] unrelated files safe
+
+CANCEL
+[ ] source-backed / N/A
+[ ] queued race
+[ ] running behavior
+[ ] cleanup
+[ ] no contradictory completion
+
+RETRY
+[ ] source-backed / N/A
+[ ] retryable/permanent distinction
+[ ] bounded attempts
+[ ] same logical Job
+[ ] no duplicate completion Notification
+
+CLAIM/LEASE
+[ ] source-backed / N/A
+[ ] atomic claim
+[ ] stale lease recovery
+[ ] duplicate worker prevented
+[ ] stale worker cannot commit
+
+RESTART
+[ ] queued recover
+[ ] stale running recover
+[ ] terminal Jobs not replayed
+[ ] no startup generation storm
+
+WORKER
+[ ] local durable
+[ ] runOnce testable
+[ ] no Redis
+[ ] no BullMQ
+[ ] no cloud queue
+[ ] no fake in-memory-only durability
+
+NOTIFICATIONS
+[ ] source-backed / N/A
+[ ] Notification V2 reused
+[ ] completion only once
+[ ] failure Notification / N/A
+[ ] delivery failure doesn't corrupt Export
+[ ] no file bytes/public URL in Notification
+
+REALTIME
+[ ] source-backed / polling decision
+[ ] semantic invalidation only
+[ ] recipient scoped
+[ ] no Export content payload
+[ ] HTTP source of truth
+
+HISTORY
+[ ] source-backed / N/A
+[ ] own-only
+[ ] paginated
+[ ] safe metadata
+[ ] no full filter JSON leak
+[ ] no object key/path
+[ ] no other user's Jobs
+
+DOWNLOAD
+[ ] authenticated
+[ ] authorized
+[ ] completed
+[ ] unexpired
+[ ] private stream
+[ ] safe headers
+[ ] no public URL
+[ ] no token URL
+[ ] abort safe
+
+RANGE
+[ ] implemented / N/A
+[ ] source/utility justified
+[ ] secure
+
+RATE LIMIT
+[ ] create
+[ ] status polling
+[ ] download
+[ ] sync export
+[ ] practical
+[ ] abuse resistant
+
+QUOTA
+[ ] source-backed / N/A
+[ ] no invented per-day business cap
+
+DISK
+[ ] file-size bound
+[ ] cleanup
+[ ] no unbounded accumulation
+[ ] no deletion of active files
+
+RLS
+[ ] ExportJob / N/A
+[ ] ExportFile / N/A
+[ ] tenant
+[ ] requester
+[ ] no broad anon
+[ ] worker context
+[ ] peer blocked
+[ ] cross-Tenant blocked
+[ ] Platform Admin boundary
+
+POOLED CONTEXT
+[ ] worker A→B
+[ ] download A→B
+[ ] rollback safe
+[ ] no tenant leak
+
+API
+[ ] create / N/A
+[ ] list / N/A
+[ ] detail / N/A
+[ ] download
+[ ] cancel / N/A
+[ ] retry / N/A
+[ ] delete / N/A
+[ ] no generic PATCH
+[ ] safe errors
+
+OPENAPI
+[ ] exact routes
+[ ] exact states
+[ ] safe DTOs
+[ ] binary download
+[ ] writable server fields 0
+[ ] undocumented 0
+[ ] phantom 0
+[ ] operation IDs unique
+
+SHARED ZOD
+[ ] Job status / N/A
+[ ] create request / N/A
+[ ] history query / N/A
+[ ] safe Job DTO / N/A
+[ ] no storage internals
+
+WEB
+[ ] sync small flow
+[ ] large behavior
+[ ] history / N/A
+[ ] status / N/A
+[ ] ready / N/A
+[ ] failed / N/A
+[ ] expired / N/A
+[ ] cancel / N/A
+[ ] retry / N/A
+[ ] private download
+[ ] no fake progress
+[ ] mobile
+[ ] RTL
+[ ] accessibility
+
+TANSTACK
+[ ] tenant
+[ ] identity
+[ ] persona
+[ ] Job list / N/A
+[ ] detail / N/A
+[ ] polling targeted
+[ ] terminal polling stops
+[ ] tenant switch
+[ ] logout
+[ ] stale response safe
+
+BROWSER PRIVACY
+[ ] no localStorage Jobs/files
+[ ] no persistent Blob
+[ ] object URLs revoked
+[ ] service worker does not cache exports
+
+SECURITY
+[ ] peer Job IDOR blocked
+[ ] peer download blocked
+[ ] Teacher stale scope blocked
+[ ] Admin cross-Tenant blocked
+[ ] Platform Admin blocked
+[ ] file-key tampering blocked
+[ ] path traversal blocked
+[ ] symlink attack blocked / N/A
+[ ] formula injection still blocked
+[ ] PDF SSRF still blocked
+[ ] mass assignment blocked
+[ ] expired file blocked
+
+FAILURE INJECTION
+[ ] claim failure
+[ ] auth revalidation failure
+[ ] Report failure
+[ ] renderer failure
+[ ] storage failure
+[ ] DB completion failure
+[ ] Notification failure / N/A
+[ ] cleanup failure
+[ ] download failure
+[ ] client abort
+[ ] no public partial file
+
+CONCURRENCY
+[ ] duplicate create
+[ ] duplicate claim
+[ ] cancel vs claim
+[ ] cancel vs complete
+[ ] retry race
+[ ] expiry vs download
+[ ] permission change
+[ ] source mutation
+[ ] valid final states only
+
+CRASH RECOVERY
+[ ] before claim
+[ ] after claim
+[ ] during render
+[ ] after file finalize
+[ ] after DB complete
+[ ] no duplicate completed files
+[ ] orphan cleanup
+
+PERFORMANCE
+[ ] small sync unaffected
+[ ] large CSV
+[ ] XLSX / N/A
+[ ] PDF / N/A
+[ ] worker claim bounded / N/A
+[ ] history paginated / N/A
+[ ] download streamed
+[ ] cleanup bounded / N/A
+[ ] memory measured
+[ ] disk measured
+[ ] no N+1
+
+MIGRATION
+[ ] async N/A → migration 0
+OR
+[ ] async required → cohesive migration
+[ ] no empty migration
+[ ] no historical generation
+[ ] no Notification storm
+[ ] indexes evidence-backed
+[ ] RLS included
+[ ] fresh replay
+[ ] upgrade
+
+FRESH INSTALL
+[ ] clean DB
+[ ] Reports
+[ ] sync Export
+[ ] async lifecycle / N/A
+[ ] storage / N/A
+[ ] history / N/A
+[ ] download
+[ ] expiry / N/A
+[ ] cleanup / N/A
+[ ] auth attacks
+[ ] restart recovery / N/A
+[ ] no cloud
+[ ] PASS
+
+UPGRADE
+[ ] Prompt-5 compatibility
+[ ] source data unchanged
+[ ] generated Jobs on migration 0
+[ ] generated files on migration 0
+[ ] Notification storm 0
+[ ] PASS
+
+BOOTSTRAP
+[ ] PASS x2
+[ ] no duplicate Jobs
+[ ] no generated files
+[ ] no external calls
+
+REGRESSION
+[ ] Phase 1 green
+[ ] Phase 2 green
+[ ] Phase 3 green
+[ ] Phase 4 green
+[ ] Phase 5 green
+[ ] Phase 6 green
+[ ] Phase 7 green
+[ ] Phase 8 green
+[ ] Phase 9 Prompt 1 green
+[ ] Prompt 2 green
+[ ] Prompt 3 green
+[ ] Prompt 4 green
+[ ] Prompt 5 green
+[ ] Auth green
+[ ] Academic Structure green
+[ ] Calendar green
+[ ] Attendance green
+[ ] Grades green
+[ ] Assignments green
+[ ] Assessments green
+[ ] Storage green
+[ ] Notifications green
+[ ] Support green
+[ ] Audit green
+[ ] Platform Admin green
+[ ] Reports V1 green
+[ ] Dashboard green
+
+QUALITY
+[ ] Async source audit green
+[ ] decision green
+[ ] sync/async boundary green
+[ ] canonical reuse green
+[ ] auth revalidation green / N/A
+[ ] state machine green / N/A
+[ ] idempotency green / N/A
+[ ] claim/lease green / N/A
+[ ] crash recovery green / N/A
+[ ] private storage green / N/A
+[ ] download auth green
+[ ] retention green / N/A
+[ ] cleanup green / N/A
+[ ] history green / N/A
+[ ] Notification green / N/A
+[ ] Student privacy green
+[ ] Teacher scope green
+[ ] cross-Tenant green
+[ ] Platform Admin green
+[ ] RLS green / N/A
+[ ] API green
+[ ] OpenAPI green
+[ ] Web green
+[ ] Accessibility green
+[ ] Security green
+[ ] Failure Injection green
+[ ] Concurrency green
+[ ] Performance green
+[ ] Fresh Install green
+[ ] Upgrade green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] Rate Limit green
+[ ] Security Headers green
+[ ] db:check green
+[ ] db:generate CLEAN
+
+REPEATABILITY
+[ ] Large Export Boundary PASS x2
+[ ] Student Privacy PASS x2
+[ ] Teacher Scope PASS x2
+[ ] Cross-Tenant PASS x2
+[ ] Platform Admin PASS x2
+[ ] Job Idempotency PASS x2 / N/A
+[ ] Duplicate Claim PASS x2 / N/A
+[ ] Crash Recovery PASS x2 / N/A
+[ ] Permission Revalidation PASS x2 / N/A
+[ ] Expiry PASS x2 / N/A
+[ ] Cleanup PASS x2 / N/A
+[ ] Sync/Async Parity PASS x2 / N/A
+[ ] Tenant Switch PASS x2
+[ ] Persona Switch PASS x2
+[ ] Pooled Context PASS x2
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+DEPENDENCIES
+[ ] expected runtime delta 0
+[ ] no Redis
+[ ] no BullMQ
+[ ] no cloud queue
+[ ] no unrelated worker framework
+[ ] no unrelated package churn
+
+EXTERNAL
+[ ] production cloud NONE
+[ ] hosted Supabase NOT REQUIRED
+[ ] public storage NONE
+[ ] Redis NONE
+[ ] queue NONE
+[ ] manual setup NONE
+
+GIT
+[ ] no commit
+[ ] no push
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+FIRST DECISION:
+
+
+MASTER ARCHITECTURE
+        │
+        ▼
+DOES IT REQUIRE ASYNC EXPORTS?
+        │
+   ┌────┴────┐
+   │         │
+   ▼         ▼
+  NO        YES
+   │         │
+   ▼         ▼
+SYNC        DURABLE
+ONLY        ASYNC
+HARDEN      MINIMAL
+
+
+If NO:
+
+
+CANONICAL REPORT
+       │
+       ▼
+PROMPT-5 EXPORT
+       │
+       ├── SAFE SIZE → DOWNLOAD
+       │
+       └── TOO LARGE → SAFE ERROR
+
+
+No:
+
+ExportJob
+Worker
+History
+Retention
+Notification
+
+
+If YES:
+
+
+USER REQUEST
+     │
+     ▼
+AUTHORIZATION
+     │
+     ▼
+VALIDATED EXPORT REQUEST
+     │
+     ▼
+EXPORT JOB
+     │
+     ▼
+DB CLAIM / LEASE
+     │
+     ▼
+REAUTHORIZE
+     │
+     ▼
+CANONICAL REPORT SERVICE
+     │
+     ▼
+CANONICAL EXPORT RENDERER
+     │
+     ▼
+PRIVATE STAGING FILE
+     │
+     ▼
+FINAL PRIVATE FILE
+     │
+     ▼
+JOB COMPLETED
+     │
+     ├── PRIVATE DOWNLOAD
+     └── COMPLETION NOTIFICATION / N/A
+
+
+Never:
+
+
+ASYNC WORKER
+    │
+    ▼
+RAW TABLE QUERY
+    │
+    ▼
+NEW FORMULA
+
+
+Authorization lifecycle:
+
+
+CREATE
+  │
+  ▼
+AUTHORIZE
+
+
+GENERATION
+  │
+  ▼
+REVALIDATE
+
+
+DOWNLOAD
+  │
+  ▼
+AUTHORIZE AGAIN
+according to source policy.
+
+
+Private file:
+
+
+EXPORT JOB ID
+     │
+     ▼
+AUTHENTICATED DOWNLOAD ENDPOINT
+     │
+     ▼
+PRIVATE FILE
+
+
+Not:
+
+
+EXPORT JOB
+     │
+     ▼
+PUBLIC URL
+
+
+Job ownership:
+
+
+STUDENT A JOB
+      │
+      X
+STUDENT B
+
+
+TEACHER A JOB
+      │
+      X
+TEACHER B
+
+unless source explicitly defines sharing.
+
+
+Platform Admin:
+
+
+PLATFORM ADMIN
+      │
+      X
+TENANT ACADEMIC EXPORT FILE
+
+
+Crash safety:
+
+
+STAGING FILE
+     │
+     ▼
+RENDER COMPLETE
+     │
+     ▼
+PRIVATE FINALIZE
+     │
+     ▼
+DB COMPLETED
+
+
+Not:
+
+
+DB COMPLETED
+     │
+     ▼
+"hopefully file is written later"
+
+
+Retry:
+
+
+LOGICAL EXPORT JOB
+       │
+       ├── ATTEMPT 1 FAILED RETRYABLE
+       ├── ATTEMPT 2
+       └── COMPLETED
+
+
+Not:
+
+
+RETRY
+  │
+  ▼
+NEW USER EXPORT EVERY TIME
+
+
+Expiry:
+
+
+JOB COMPLETED
+     │
+     ▼
+RETENTION WINDOW
+     │
+     ▼
+EXPIRED
+     │
+     ├── DOWNLOAD DENIED
+     └── FILE CLEANUP
+
+
+Even if bytes still physically exist during delayed cleanup:
+
+EXPIRED
+=
+DOWNLOAD DENIED.
+
+
+Notification:
+
+
+EXPORT COMPLETED
+     │
+     ├── FILE REMAINS COMPLETED
+     │
+     └── NOTIFICATION DELIVERY
+              │
+              ├── SUCCESS
+              └── FAILURE
+
+
+Notification failure does not change Export state.
+
+
+Consistency:
+
+
+REQUEST T1
+   │
+   ▼
+SOURCE-DEFINED SEMANTICS
+   │
+   ├── LIVE AT GENERATION T2
+   │
+   OR
+   └── REQUEST-TIME SNAPSHOT
+
+
+Do not guess.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a separate giant implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+source requirements
+async decision
+tables
+migration IDs
+job states
+limits
+test counts
+retention period
+retry count
+supported formats
+PASS values
+
+Use approximately this format:
+
+
+PHASE 9 — PROMPT 6: COMPLETE
+
+Export Operations V2:
+PASS
+
+
+Master Architecture Async Export Audit:
+PASS
+
+Async Export Requirement:
+<REQUIRED / NOT SOURCE-BACKED>
+
+Source evidence:
+<actual concise>
+
+Export History:
+<source-backed / N/A>
+
+Retention:
+<source-backed / N/A>
+
+Completion Notification:
+<source-backed / N/A>
+
+Cancellation:
+<source-backed / N/A>
+
+Retry:
+<source-backed / N/A>
+
+
+Sync Export Foundation:
+PASS
+
+Prompt-5 architecture reused:
+YES
+
+Small synchronous exports:
+PASS
+
+Too-large behavior:
+<actual>
+
+Silent truncation:
+NO
+
+pageSize=all:
+NONE
+
+Unbounded memory paths:
+0
+
+
+Large Data Strategy:
+PASS
+
+CSV:
+<actual>
+
+XLSX:
+<actual / N/A>
+
+PDF:
+<actual / N/A>
+
+Max sync boundaries:
+<actual>
+
+Async threshold:
+<actual / N/A>
+
+
+ExportJob:
+<PASS / N/A>
+
+Table/model:
+<actual / NONE>
+
+Statuses:
+<actual / N/A>
+
+Requester:
+SERVER-DERIVED / N/A
+
+Tenant:
+SERVER-DERIVED / N/A
+
+Client-writable status:
+NO
+
+Full Report rows persisted:
+NO
+
+
+Idempotency:
+<PASS / N/A>
+
+Strategy:
+<actual>
+
+Double-click duplicate logical Jobs:
+0 / N/A
+
+Lost-response handling:
+<actual / N/A>
+
+
+Claim / Lease:
+<PASS / N/A>
+
+Strategy:
+<actual>
+
+Duplicate worker claim:
+BLOCKED / N/A
+
+Stale lease recovery:
+<actual / N/A>
+
+Heartbeat:
+<actual / N/A>
+
+
+Worker:
+<PASS / N/A>
+
+Mode:
+<actual>
+
+Durable:
+<YES / N/A>
+
+runOnce:
+<actual / N/A>
+
+Redis:
+NONE
+
+BullMQ:
+NONE
+
+Cloud Queue:
+NONE
+
+
+Generation-Time Authorization:
+<PASS / N/A>
+
+Membership revalidated:
+<actual>
+
+Report permission revalidated:
+<actual>
+
+Resource scope revalidated:
+<actual>
+
+Permission-loss behavior:
+<actual>
+
+
+Download-Time Authorization:
+PASS
+
+Owner/access policy:
+<actual>
+
+Expired:
+BLOCKED / N/A
+
+Cancelled:
+BLOCKED / N/A
+
+Failed:
+BLOCKED / N/A
+
+Cross-user:
+BLOCKED
+
+Cross-Tenant:
+BLOCKED
+
+Platform Admin implicit access:
+NO
+
+
+Request-Time vs Generation-Time Semantics:
+PASS
+
+Mode:
+<actual>
+
+Snapshot:
+<actual / N/A>
+
+generatedAt semantics:
+<actual>
+
+Huge row snapshot persisted:
+NO
+
+
+Batch Extraction:
+PASS
+
+Strategy:
+<actual>
+
+Ordering:
+<actual>
+
+Tie-break:
+<actual>
+
+Mutation consistency:
+<actual>
+
+Skipped rows:
+0
+
+Duplicate rows:
+0
+
+
+Private Storage:
+<PASS / N/A>
+
+Provider:
+<actual>
+
+Generalized Storage reused:
+<YES / N/A>
+
+Public URL:
+NONE
+
+Public Path:
+NONE
+
+Permanent Signed URL:
+NONE
+
+Server-generated object key:
+<YES / N/A>
+
+
+Staging / Finalization:
+<PASS / N/A>
+
+Partial file downloadable:
+NO
+
+Completion before durable file:
+NO
+
+Success cleanup:
+<actual>
+
+Failure cleanup:
+<actual>
+
+Abort cleanup:
+<actual>
+
+
+Crash Recovery:
+<PASS / N/A>
+
+Before claim:
+<actual / N/A>
+
+After claim:
+<actual / N/A>
+
+During render:
+<actual / N/A>
+
+After file finalize:
+<actual / N/A>
+
+After DB completion:
+<actual / N/A>
+
+Duplicate completed files:
+0 / N/A
+
+
+Orphan Reconciliation:
+<PASS / N/A>
+
+Staging orphan cleanup:
+<actual>
+
+Final-file orphan cleanup:
+<actual>
+
+
+Retention:
+<PASS / N/A>
+
+Policy:
+<actual>
+
+File retention:
+<actual / N/A>
+
+Job-history retention:
+<actual / N/A>
+
+Invented retention:
+NO
+
+
+Expiry:
+<PASS / N/A>
+
+Source:
+<actual>
+
+Download after logical expiry:
+BLOCKED / N/A
+
+Physical residue bypass:
+NO
+
+
+Cleanup:
+<PASS / N/A>
+
+Strategy:
+<actual>
+
+Batch:
+<actual>
+
+Idempotent:
+<YES / N/A>
+
+Cleanup failure:
+<actual>
+
+
+Retry:
+<PASS / N/A>
+
+Retryable failures:
+<actual>
+
+Permanent failures:
+<actual>
+
+Max attempts:
+<actual / N/A>
+
+Backoff:
+<actual / N/A>
+
+User-visible duplicate Jobs from internal retries:
+0
+
+
+Cancellation:
+<PASS / N/A>
+
+Queued:
+<actual>
+
+Running:
+<actual>
+
+Partial file cleanup:
+<actual>
+
+Cancel/Complete race:
+PASS / N/A
+
+
+History:
+<PASS / N/A>
+
+User own history:
+<actual>
+
+Pagination:
+<actual>
+
+Other-user Jobs visible:
+NO
+
+Object keys visible:
+NO
+
+Raw filter payload:
+<actual>
+
+
+Notification:
+<PASS / N/A>
+
+Completion Notification:
+<actual>
+
+Failure Notification:
+<actual / N/A>
+
+Notification V2 reused:
+<YES / N/A>
+
+Duplicate completion Notifications:
+0
+
+Notification failure changes Export state:
+NO
+
+
+Realtime / Polling:
+PASS
+
+Strategy:
+<actual>
+
+Realtime payload:
+<actual / N/A>
+
+Export bytes broadcast:
+NO
+
+HTTP source of truth:
+YES
+
+
+Student Privacy:
+PASS
+
+Own Jobs:
+<actual / N/A>
+
+Peer Job metadata:
+BLOCKED
+
+Peer download:
+BLOCKED
+
+Hidden academic values:
+0
+
+
+Teacher Scope:
+PASS
+
+Managed resource:
+<actual>
+
+Scope removed after request:
+<actual>
+
+Other Teacher Jobs:
+<actual / blocked by default>
+
+
+Tenant Admin:
+PASS
+
+Scope:
+<actual>
+
+Cross-Tenant:
+BLOCKED
+
+Other-user file access:
+<actual>
+
+
+Platform Admin:
+PASS
+
+Implicit Tenant academic Job History:
+NO
+
+Implicit academic file download:
+NO
+
+Fake membership:
+NO
+
+
+RLS:
+<PASS / N/A>
+
+ExportJob policy:
+<actual / N/A>
+
+ExportFile metadata policy:
+<actual / N/A>
+
+Peer row access:
+BLOCKED / N/A
+
+Cross-Tenant:
+BLOCKED
+
+Missing context:
+SAFE
+
+Worker context:
+<actual / N/A>
+
+Pooled context:
+PASS
+
+
+API:
+PASS
+
+Create async route:
+<actual / N/A>
+
+History route:
+<actual / N/A>
+
+Detail route:
+<actual / N/A>
+
+Download route:
+<actual>
+
+Cancel:
+<actual / N/A>
+
+Retry:
+<actual / N/A>
+
+Delete:
+<actual / N/A>
+
+Generic status PATCH:
+NONE
+
+
+OpenAPI:
+PASS
+
+Async routes:
+<actual / N/A>
+
+Job states:
+<actual / N/A>
+
+Binary download:
+PASS
+
+Server-owned writable fields:
+0
+
+Undocumented routes:
+0
+
+Phantom routes:
+0
+
+Operation IDs:
+UNIQUE
+
+
+Shared Zod:
+PASS
+
+Job status:
+<actual / N/A>
+
+Create request:
+<actual / N/A>
+
+History query:
+<actual / N/A>
+
+Job DTO:
+<actual / N/A>
+
+Storage internals exposed:
+0
+
+
+Web:
+PASS
+
+Small sync Export:
+PASS
+
+Large Export behavior:
+<actual>
+
+Export History:
+<actual / N/A>
+
+Queued:
+<actual / N/A>
+
+Processing:
+<actual / N/A>
+
+Ready:
+<actual / N/A>
+
+Failed:
+<actual / N/A>
+
+Expired:
+<actual / N/A>
+
+Cancel:
+<actual / N/A>
+
+Retry:
+<actual / N/A>
+
+Fake progress percentage:
+NO
+
+
+Accessibility:
+PASS
+
+Status text:
+PASS / N/A
+
+Color-only state:
+NO
+
+Keyboard:
+PASS
+
+Download accessible:
+PASS
+
+
+RTL:
+PASS
+
+LTR:
+PASS
+
+Mobile:
+PASS
+
+Tablet:
+PASS
+
+Desktop:
+PASS
+
+
+Security:
+PASS
+
+Peer Job IDOR:
+BLOCKED
+
+Peer Download:
+BLOCKED
+
+Cross-Tenant:
+BLOCKED
+
+Platform Admin:
+BLOCKED
+
+Forged tenant:
+BLOCKED
+
+Forged requester:
+BLOCKED
+
+Forged status:
+BLOCKED
+
+Forged objectKey:
+BLOCKED
+
+Path traversal:
+BLOCKED
+
+Symlink:
+<BLOCKED / N/A>
+
+Formula-injection regression:
+PASS
+
+PDF SSRF regression:
+<PASS / N/A>
+
+Expired-file direct access:
+BLOCKED / N/A
+
+
+Rate Limit:
+PASS
+
+Sync Export:
+<actual>
+
+Job creation:
+<actual / N/A>
+
+Status polling:
+<actual / N/A>
+
+Download:
+<actual>
+
+Business quota:
+<actual / N/A>
+
+
+Performance:
+PASS
+
+Small sync:
+<actual>
+
+Large CSV:
+<actual>
+
+Large XLSX:
+<actual / N/A>
+
+Large PDF:
+<actual / N/A>
+
+Peak memory:
+<actual>
+
+Disk:
+<actual / N/A>
+
+Worker claim batch:
+<actual / N/A>
+
+History pagination:
+<actual / N/A>
+
+N+1:
+0
+
+
+Failure Injection:
+PASS
+
+Create failure:
+<SAFE / N/A>
+
+Claim failure:
+<SAFE / N/A>
+
+Authorization loss:
+<SAFE / N/A>
+
+Report service failure:
+SAFE
+
+Renderer failure:
+SAFE
+
+Storage failure:
+<SAFE / N/A>
+
+DB completion failure:
+<SAFE / N/A>
+
+Notification failure:
+<SAFE / N/A>
+
+Cleanup failure:
+<SAFE / N/A>
+
+Client abort:
+SAFE
+
+Partial public file:
+0
+
+
+Concurrency:
+PASS
+
+Duplicate create:
+<PASS / N/A>
+
+Duplicate claim:
+<PASS / N/A>
+
+Cancel vs claim:
+<PASS / N/A>
+
+Cancel vs complete:
+<PASS / N/A>
+
+Retry race:
+<PASS / N/A>
+
+Expiry vs download:
+<PASS / N/A>
+
+Permission-change race:
+PASS
+
+Source-mutation consistency:
+PASS
+
+
+Restart Recovery:
+<PASS / N/A>
+
+Queued Jobs:
+<actual>
+
+Stale running Jobs:
+<actual>
+
+Terminal replay:
+0
+
+Startup duplicate generation:
+0
+
+
+Migration required:
+<YES / NO>
+
+Previous latest:
+<actual>
+
+New migration:
+<actual / NONE>
+
+Tables added:
+<actual / NONE>
+
+Indexes:
+<actual / NONE>
+
+RLS:
+<actual / N/A>
+
+Historical generation on migration:
+0
+
+Generated files on migration:
+0
+
+Notification storm:
+0
+
+Fresh replay:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Legacy Upgrade:
+PASS
+
+Prompt-5 sync Export:
+PASS
+
+Canonical Report drift:
+0
+
+Source data drift:
+0
+
+Jobs fabricated on upgrade:
+0
+
+Files fabricated on upgrade:
+0
+
+Notification side effects:
+0
+
+
+Fresh Install:
+PASS
+
+Sync Export:
+PASS
+
+Async Lifecycle:
+<PASS / N/A>
+
+Private Storage:
+<PASS / N/A>
+
+History:
+<PASS / N/A>
+
+Download:
+PASS
+
+Expiry:
+<PASS / N/A>
+
+Cleanup:
+<PASS / N/A>
+
+Restart Recovery:
+<PASS / N/A>
+
+Peer Privacy:
+PASS
+
+Cross-Tenant:
+PASS
+
+Platform Admin:
+PASS
+
+No Cloud:
+PASS
+
+
+Bootstrap:
+PASS x2
+
+Jobs created:
+0
+
+Files generated:
+0
+
+External calls:
+0
+
+
+Phase-9 Prompt-5 regression:
+PASS
+
+Phase-9 Prompt-4 regression:
+PASS
+
+Phase-9 Prompt-3 regression:
+PASS
+
+Phase-9 Prompt-2 regression:
+PASS
+
+Phase-9 Prompt-1 regression:
+PASS
+
+Phase-8 regression:
+PASS
+
+Phase-7 regression:
+PASS
+
+Phase-6 regression:
+PASS
+
+Phase-5 regression:
+PASS
+
+Phase-4 regression:
+PASS
+
+Phase-3 regression:
+PASS
+
+Phase-2 regression:
+PASS
+
+Phase-1 regression:
+PASS
+
+Reports V1 regression:
+PASS
+
+Dashboard regression:
+PASS
+
+
+Focused Async Source Audit:
+<actual>
+
+Focused Sync Boundary:
+<actual>
+
+Focused Job Lifecycle:
+<actual / N/A>
+
+Focused Idempotency:
+<actual / N/A>
+
+Focused Claim/Lease:
+<actual / N/A>
+
+Focused Authorization Revalidation:
+<actual / N/A>
+
+Focused Storage:
+<actual / N/A>
+
+Focused Download Authorization:
+<actual>
+
+Focused Expiry:
+<actual / N/A>
+
+Focused Cleanup:
+<actual / N/A>
+
+Focused Retry:
+<actual / N/A>
+
+Focused Cancellation:
+<actual / N/A>
+
+Focused Crash Recovery:
+<actual / N/A>
+
+Focused History:
+<actual / N/A>
+
+Focused Notification:
+<actual / N/A>
+
+Focused RLS:
+<actual / N/A>
+
+Focused Security:
+<actual>
+
+Focused Failure Injection:
+<actual>
+
+Focused Concurrency:
+<actual>
+
+Focused Performance:
+<actual>
+
+Focused Fresh Install:
+<actual>
+
+Focused Upgrade:
+<actual>
+
+
+API:
+<actual tests/files>
+
+DB/Security:
+<actual tests/files>
+
+Web:
+<actual tests/files>
+
+Shared/Domain:
+<actual tests/files>
+
+Export Operations:
+<actual tests/files>
+
+TOTAL:
+<actual>
+
+
+Typecheck:
+PASS
+
+Lint:
+PASS
+
+Build:
+PASS
+
+OpenAPI:
+PASS
+
+Architecture:
+PASS
+
+Module Boundaries:
+PASS
+
+Auth:
+PASS
+
+Queries:
+PASS
+
+Rate Limit:
+PASS
+
+Security Headers:
+PASS
+
+RLS:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Repeatability:
+PASS
+
+Large Export Boundary:
+PASS x2
+
+Student Privacy:
+PASS x2
+
+Teacher Scope:
+PASS x2
+
+Cross-Tenant:
+PASS x2
+
+Platform Admin:
+PASS x2
+
+Job Idempotency:
+<PASS x2 / N/A>
+
+Duplicate Claim:
+<PASS x2 / N/A>
+
+Crash Recovery:
+<PASS x2 / N/A>
+
+Permission Revalidation:
+<PASS x2 / N/A>
+
+Expiry:
+<PASS x2 / N/A>
+
+Cleanup:
+<PASS x2 / N/A>
+
+Sync/Async Parity:
+<PASS x2 / N/A>
+
+Tenant Switch:
+PASS x2
+
+Persona Switch:
+PASS x2
+
+Pooled Context:
+PASS x2
+
+Local Verify:
+PASS x2
+
+Bootstrap:
+PASS x2
+
+Fresh Install:
+PASS
+
+Upgrade:
+PASS
+
+Flaky Tests:
+0
+
+
+New Dependencies:
+<actual / expected 0>
+
+Redis:
+NOT REQUIRED
+
+BullMQ:
+NOT REQUIRED
+
+Queue SDK:
+NOT REQUIRED
+
+Cloud Storage SDK:
+NOT REQUIRED
+
+
+Cloud:
+NONE
+
+Hosted Supabase:
+NOT REQUIRED
+
+Public Storage:
+NONE
+
+Manual Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-9 Prompt-6 blockers:
+0
+
+
+NEXT:
+PHASE 9 — PROMPT 7/~8
+
+PHASE-9 ADVERSARIAL HARDENING
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 9 — PROMPT 7 OF APPROXIMATELY 8
+
+PHASE-9 ADVERSARIAL HARDENING
++
+REPORTS V2 + EXPORTS CROSS-DOMAIN ATTACK MATRIX
++
+AUTHORIZATION BYPASS ATTACKS
++
+CROSS-TENANT ATTACKS
++
+STUDENT PEER DATA LEAKS
++
+TEACHER RESOURCE-SCOPE ESCALATION
++
+TENANT-ADMIN CROSS-TENANT ESCALATION
++
+PLATFORM-ADMIN BOUNDARY
++
+REPORT FILTER TAMPERING
++
+ACADEMIC-HIERARCHY MISMATCHES
++
+DATE-RANGE ATTACKS
++
+SORT / PAGINATION INJECTION
++
+REPORT DTO OVERFETCH
++
+AGGREGATE PRIVACY LEAKS
++
+UNRELEASED GRADE LEAKS
++
+UNRELEASED ASSESSMENT LEAKS
++
+ANSWER-KEY LEAKS
++
+ATTENDANCE SEMANTIC DRIFT
++
+GRADE SEMANTIC DRIFT
++
+ASSIGNMENT LIFECYCLE DRIFT
++
+ASSESSMENT ATTEMPT-SELECTION DRIFT
++
+WEB REPORT / EXPORT PARITY
++
+CSV FORMULA INJECTION
++
+XLSX FORMULA INJECTION
++
+PDF SCRIPT / HTML / SSRF ATTACKS
++
+EXPORT FILENAME / HEADER INJECTION
++
+TEMP-FILE / PATH / SYMLINK ATTACKS
++
+EXPORT IDOR
++
+EXPORT HISTORY IDOR WHERE SOURCE-BACKED
++
+EXPIRED-FILE ACCESS
++
+STALE-PERMISSION DOWNLOAD
++
+ASYNC JOB RACES WHERE SOURCE-BACKED
++
+DUPLICATE CLAIM
++
+LEASE STEAL
++
+RETRY/CANCEL/COMPLETE RACES
++
+CRASH WINDOWS
++
+ORPHAN FILES
++
+RLS
++
+POOLED TENANT CONTEXT
++
+TANSTACK CACHE ISOLATION
++
+PERSONA SWITCH
++
+TENANT SWITCH
++
+LOGOUT
++
+STALE NETWORK RESPONSES
++
+SERVICE-WORKER / BROWSER-CACHE PRIVACY
++
+RATE-LIMIT BYPASS
++
+MEMORY / CPU / DISK DOS
++
+UNBOUNDED QUERY ATTACKS
++
+FAILURE INJECTION
++
+FRESH INSTALL
++
+LEGACY UPGRADE
++
+FULL REGRESSION
++
+ZERO KNOWN SECURITY BLOCKERS
+
+
+Prompt 7 is NOT for adding major new product features.
+
+Its job is to ATTACK everything built in Phase 9 and fix real defects.
+
+The central requirement is:
+
+Do not merely run happy-path tests.
+
+Actively attempt to break:
+
+authorization
+privacy
+tenant isolation
+academic semantics
+report/export parity
+file safety
+job safety
+cache isolation
+resource limits.
+
+Do not begin Phase 9 Prompt 7 automatically.

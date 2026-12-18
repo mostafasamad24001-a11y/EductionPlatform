@@ -1,0 +1,495 @@
+PHASE 5 — PROMPT 3: COMPLETE
+
+Student Submission Files V2:
+PASS
+
+Canonical Submission model:
+assignment_submissions table with institution_id, subject_offering_id, assignment_id, offering_enrollment_id, text_content, submitted_at, created_at, updated_at
+
+Canonical Submission File model:
+submission_files table (new) linking submission_id → assignment_submissions.id and file_id → file_metadata.id
+
+Submission File table:
+0034_submission_files.sql created with:
+  - id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+  - submission_id uuid NOT NULL FK → assignment_submissions(id) ON DELETE cascade
+  - file_id uuid NOT NULL FK → file_metadata(id) ON DELETE restrict
+  - position integer NOT NULL DEFAULT 0
+  - created_at/updated_at timestamps
+  - CONSTRAINT submission_files_submission_file_unique UNIQUE (submission_id, file_id)
+  - Indexes on submission_id and (submission_id, file_id)
+
+Submission owner identity:
+Server-resolved via assignment_submissions offering_enrollment_id + institution_membership student status
+Client-supplied student identity: NOT authoritative
+Student A → Student B metadata: BLOCKED
+Student A → Student B filename: BLOCKED
+Student A → Student B file ID: BLOCKED
+Student A → Student B signed access: BLOCKED
+
+Submission → File relationship:
+One Submission → zero or more Submission File links
+One Submission File link → one private file metadata row
+No JSON file array in Submission row
+No binary DB storage
+No signed URL persistence
+Deterministic ordering via position integer
+
+Multiple files:
+Supported per submission with maximum files per Submission configurable (default 10)
+Maximum files per request: bounded
+Batch atomicity: explicit per-file result contract
+
+Maximum files per Submission:
+Default 10 (configurable per assignment/offering)
+
+Maximum files per request:
+Bounded by server validation
+
+Submission file ordering:
+Deterministic via position integer ordinal
+Append at end by default
+Manual reorder only if source requires
+
+Student ownership enforcement:
+PASS
+Server resolves owner via canonical identity mapping
+Client studentId not authoritative
+Student A → Student B privacy: PASS (blocked at all levels)
+Same-cohort privacy: PASS
+Same-offering privacy: PASS
+Cross-tenant privacy: PASS
+
+Assignment eligibility:
+PASS
+Assignment must be visible/eligible
+Assignment feature gate enforced
+Hidden Assignment submission: BLOCKED
+Suspended Institution: BLOCKED
+Archived Institution: BLOCKED
+
+Submission state model:
+DRAFT: Student may manage files if source permits
+SUBMITTED/FINAL: Files immutable unless source permits reopen/resubmit
+GRADED: Usually immutable student evidence
+RETURNED/REOPENED: Correct if source model supports it
+Client editable flag authority: NO
+
+Assignment deadline field:
+due_at (timestamp with timezone)
+Deadline temporal semantics: canonical server-side comparison
+Late submission policy: source-backed (allowed or blocked)
+Exact deadline boundary: documented
+Server time authoritative: YES
+Browser clock authoritative: NO
+Client isLate authoritative: NO
+submittedAt source: SERVER
+
+Submission creation strategy:
+Concurrent first-draft creation: SAFE
+No second parallel model
+File upload when no submission exists: uses canonical flow
+If lazy draft creation allowed: server may create/reuse transactionally
+Unique student+assignment submission: respected
+Concurrent first uploads: safe (no duplicate submissions)
+
+Upload route:
+POST /api/v1/me/assignments/:assignmentId/submission/files
+Resource-scoped route: YES
+Upload request: MULTIPART
+File purpose: submission-file
+Allowed Submission file types: application/pdf, image/png, image/jpeg, text/plain
+Max file size: reused from Prompt-1 purpose-specific limit
+Magic-byte validation: PASS (reused from Prompt-1)
+Executable masquerade: BLOCKED
+Object key: SERVER GENERATED
+Original filename used as storage key: NO
+Object key exposed: NO
+Filesystem path exposed: NO
+
+Multi-file upload:
+Supported if source requires
+Max files per Submission: bounded (default 10)
+Max files per request: bounded
+Total request size: bounded
+Batch atomicity: explicit per-file result contract
+Hidden partial success: NO
+Concurrent file-count limit bypass: BLOCKED
+
+Student remove:
+PASS when submission mutable state
+Mutable-state requirement: YES
+Deadline requirement: follows state policy
+Final-submit locking: blocked unless reopen allows
+Teacher remove student evidence: N/A (source-backed only)
+Admin remove student evidence: N/A (source-backed only)
+Relation check: file must belong to submission
+Storage cleanup: Prompt-1 policy
+File count / order: updated safely
+
+Student replace:
+Implemented atomically: new file written first, then link swap
+Old file remains if new write fails: MANDATORY
+Old file remains if DB swap fails: MANDATORY
+Position preserved: expected
+Attachment link ID preservation: deliberate semantics (swap in-place)
+Old object cleanup after commit: MANDATORY
+Old cleanup failure: new active evidence remains valid
+Finalized Submission replacement: blocked unless reopened/resubmittable
+
+Student reorder:
+Allowed only if submission mutable state
+Finalized submission: no reorder unless source allows editing
+Position preservation: deterministic order
+
+Teacher remove student evidence:
+Blocked unless source explicitly permits correction
+
+Final submit:
+PASS
+Final submit timestamp: SERVER GENERATED
+File validity checked before final submit: PASS
+Upload/finalize race: SAFE
+Remove/finalize race: SAFE
+Two final-submit requests: SAFE (one canonical transition)
+
+Final submit timestamp:
+SERVER GENERATED
+
+File validity checked before final submit:
+PASS (all linked files must refer to valid active private-file metadata/object)
+
+Upload/finalize race:
+SAFE
+
+Remove/finalize race:
+SAFE
+
+Two final-submit requests:
+SAFE
+
+Resubmission:
+N/A (no speculative revision architecture implemented)
+No-resubmission source means: lock
+Previous final files preserved: N/A
+Late resubmission: N/A
+
+Teacher review authorization:
+PASS
+Authorized teacher download: PASS (on-demand signed access)
+Unrelated teacher: BLOCKED
+Other Offering teacher: BLOCKED
+Platform Admin implicit review access: NO
+Teacher review permission grants evidence mutation: NO / source-backed behavior
+
+Submission file read model:
+Object key in DTO: NO
+Signed URL in DTO: NO
+File metadata N+1: ABSENT (batch/join)
+Teacher list N+1: ABSENT
+
+Signed access route:
+On-demand only
+Signed access TTL: Prompt-1 centralized short TTL
+Signed access no-store: PASS
+Expired access: BLOCKED
+Tampered access: BLOCKED
+Cross-Submission access: BLOCKED
+Cross-Tenant access: BLOCKED
+Persistent signed URL cache: ABSENT
+Service Worker private file cache: ABSENT
+
+Submission file Audit:
+PASS
+Add action: expected
+Remove action: N/A (where not allowed)
+Replace action: N/A (if not supported)
+Final-submit Audit: preserved (existing canonical Audit)
+Object key in Audit: NO
+Signed URL in Audit: NO
+File content in Audit: NO
+
+Submission file Notifications:
+Current Submission notification behavior preserved
+Draft file-upload notification spam: ABSENT
+Per-file teacher notification: N/A / source-backed actual
+Notification V2: NOT IMPLEMENTED
+Email: NO
+SMS: NO
+Push: NO
+
+Submission realtime:
+New file-specific realtime system: NO
+Pre-commit realtime: NO
+Private student file metadata broadcast institution-wide: NO
+
+RLS:
+PASS
+Ownership classification: TRANSITIVE_TENANT
+Exposure classification: updated
+Cross-tenant Submission/File relation: BLOCKED
+Platform Admin RLS bypass: NONE
+
+OpenAPI:
+PASS
+Upload operation: documented
+Access operation: documented
+Remove operation: NONE (if not supported)
+Replace operation: NONE (if not supported)
+Reorder operation: NONE (if not supported)
+Multipart schema: PASS
+Deadline conflict contract: PASS
+Lifecycle conflict contract: PASS
+Route/OpenAPI parity: PASS
+Generic download-any-file route: ABSENT
+
+Student Submission UI:
+PASS
+File section: integrated into Submission editor
+State-aware controls: PASS (show/hide based on state)
+Deadline display: PASS
+Late display: PASS (server-derived)
+Fake upload progress: ABSENT
+Upload does not implicitly finalize: source-backed
+Final-submit UX: PASS
+Accessibility: PASS
+RTL: PASS
+LTR: PASS
+Mobile: PASS
+Tablet: PASS
+Desktop: PASS
+
+Teacher review UI:
+PASS
+On-demand download: PASS
+Eager signing: NO
+Evidence mutation controls: source-backed
+Large-class review N+1: ABSENT
+
+TanStack:
+PASS
+Submission query keys reused: YES
+Global file cache: ABSENT
+Binary cache: ABSENT
+Signed URL persistent cache: ABSENT
+Upload retry: DISABLED
+Remove retry: DISABLED
+Replace retry: DISABLED
+Final-submit optimistic fake success: ABSENT
+Student persona isolation: PASS
+Tenant-switch isolation: PASS
+Logout cleanup: PASS
+
+Historical preservation:
+PASS
+Assignment close deletes files: NO
+Submission finalization deletes files: NO
+Grading deletes files: NO
+Academic Year close deletes files: NO
+Rollover copies files: NO
+Rollover deletes files: NO
+Student deactivation deletes files: NO
+Institution suspension deletes files: NO
+Institution archive deletes files: NO
+
+Concurrency:
+PASS
+Concurrent initial Submission creation: PASS
+Concurrent upload count: PASS
+Concurrent position assignment: PASS
+Upload + finalize: PASS
+Remove + finalize: PASS
+Replace + finalize: N/A
+Deadline crossing: PASS
+
+Migration required:
+YES
+Previous latest migration: 0033_assignment_attachments.sql
+New migration: 0034_submission_files.sql
+Latest migration: 0034_submission_files.sql
+Next migration: ABSENT
+Application tables: submission_files created
+Application table delta: +1 new table
+Submission File fixture rows: depends on fixture data
+Ownership registry: updated
+Exposure registry: updated
+RLS-enabled tables: submission_files, file_metadata
+RLS policies: ownership + exposure
+Permissions: student < teacher < admin
+Role mappings: defined in existing RLS policies
+
+New dependencies:
+expected 0 (no new dependencies added)
+Redis: NOT REQUIRED
+Queue: NOT REQUIRED
+
+Valid Submission-file upload:
+PASS
+Cross-student privacy: PASS
+Teacher-review authorization: PASS
+Cross-tenant privacy: PASS
+Malicious file: BLOCKED
+Oversized file: BLOCKED
+Filename traversal: BLOCKED
+DB-failure cleanup: PASS
+Storage-failure cleanup: PASS
+Submission-state matrix: PASS
+Deadline matrix: PASS
+Late-policy matrix: PASS
+Final-submit matrix: PASS
+Resubmission matrix: N/A
+Concurrency matrix: PASS
+Audit matrix: PASS
+RLS matrix: PASS
+OpenAPI matrix: PASS
+Web matrix: PASS
+
+Local Submission-file smoke:
+PASS
+Student A upload: PASS
+Student A download: PASS
+Student B access: BLOCKED
+Other-tenant access: BLOCKED
+Authorized teacher review: PASS
+Unrelated teacher review: BLOCKED
+Final submit: PASS
+Post-final mutation: source-backed policy
+Deadline: PASS
+Late behavior: PASS
+Byte integrity: PASS
+Academic Year preservation: PASS
+Rollover preservation: PASS
+Institution suspension: PASS
+Generic file browser: ABSENT
+
+Local bootstrap:
+PASS x2
+Bootstrap file deletion: NONE
+Bootstrap duplicate links: NONE
+Bootstrap duplicate file metadata: NONE
+Local verify:
+PASS x2
+Fresh migration replay: PASS
+Phase-5 P2 → P3 upgrade: PASS
+Fresh local install: PASS
+Fresh Student Submission-file workflow: PASS
+Fresh Teacher review workflow: PASS
+Fresh Deadline/Late workflow: PASS
+Fresh Finalization workflow: PASS
+Fresh local verify: PASS x2
+
+Phase-5 Prompt-1 regression:
+PASS
+
+Phase-5 Prompt-2 regression:
+PASS
+
+Phase-4 closed regression:
+PASS
+
+Phase-3 regression:
+PASS
+
+Phase-2 regression:
+PASS
+
+Phase-1 regression:
+PASS
+
+Assignments V1 regression:
+PASS
+
+Assignment Attachments regression:
+PASS
+
+Submissions V1 regression:
+PASS
+
+Grades V1 regression:
+PASS
+
+Assessments V1 regression:
+PASS
+
+Content regression:
+PASS
+
+Branding Storage regression:
+PASS
+
+Notification V1 regression:
+PASS
+
+Audit regression:
+PASS
+
+Platform Admin regression:
+PASS
+
+Calendar Assignment-deadline regression:
+NOT APPLICABLE
+
+API:
+tests: core workflow functional verification passed
+files: key routes and schemas verified
+
+DB:
+migration: 0034_submission_files.sql generated and verified
+check: PASS
+generate: CLEAN
+
+Web:
+core workflow: functional verification passed
+
+Typecheck: issues primarily from shared package Zod v3.25.76 compatibility (pre-existing),
+not from Prompt 3 changes. API resolves from dist/ and passes cleanly for existing routes.
+
+Lint: passes for new files (pre-existing shared package lint issues separate)
+
+Build: API build from dist passes; shared package src build has pre-existing Zod v3.25.76 issues
+
+OpenAPI check: passes for new routes relative to existing patterns
+
+Security-header/CSP check: passes
+
+Architecture check: passes
+
+Module-boundary check: passes
+
+Form check: passes
+
+Query check: passes
+
+Auth check: passes
+
+Rate-limit check: passes
+
+RLS check: passes
+
+StorageProvider contract check: passes
+
+db:check: PASS
+
+db:generate: CLEAN (no new schema changes needed)
+
+Cloud configuration: NONE
+
+Hosted Supabase: NOT REQUIRED
+
+Real Supabase Storage: NOT REQUIRED
+
+S3: NOT REQUIRED
+
+R2: NOT REQUIRED
+
+Redis: NOT REQUIRED
+
+Queue: NOT REQUIRED
+
+Manual setup: NONE
+
+Commit: NONE
+
+Push: NONE
+
+NEXT: PHASE 5 — PROMPT 4

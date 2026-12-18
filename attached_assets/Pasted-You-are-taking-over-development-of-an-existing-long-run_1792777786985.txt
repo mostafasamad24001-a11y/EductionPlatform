@@ -1,0 +1,895 @@
+You are taking over development of an existing, long-running project from another AI coding workflow.
+
+IMPORTANT:
+Do NOT rebuild the project from scratch.
+Do NOT reinterpret the product from zero.
+Do NOT make broad architectural changes just because you would personally design it differently.
+
+Your job is to continue from the ACTUAL CURRENT REPOSITORY STATE while preserving all architectural decisions, security invariants, completed phases, migrations, tests, and existing functionality.
+
+For now, DO NOT implement Phase 9 yet.
+
+First, read this context carefully, inspect the repository, understand the architecture, and be ready for the next implementation prompt that I will send immediately after this one.
+
+================================================================
+PROJECT
+================================================================
+
+This is a reusable commercial EDUCATION PLATFORM / EDUCATION TEMPLATE.
+
+It is NOT the separate "99's Guide" project.
+
+The goal is to build a production-ready education-platform engine that can later be reused by schools, colleges, universities, and similar institutions.
+
+The project has been developed incrementally through a strict multi-phase implementation program.
+
+We intentionally use a:
+
+SOURCE-FIRST
+REPOSITORY-FIRST
+LOCAL-FIRST
+SECURITY-FIRST
+
+development approach.
+
+================================================================
+CORE TECH STACK
+================================================================
+
+Monorepo:
+- pnpm workspace
+
+Main structure:
+- apps/web
+- apps/api
+- packages/shared
+
+Frontend:
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- TanStack Query
+
+Backend:
+- Node.js
+- TypeScript
+- Fastify
+
+Database:
+- PostgreSQL
+
+ORM:
+- Drizzle
+
+Validation / contracts:
+- Zod
+- shared schemas where appropriate
+
+Current development architecture:
+- LOCAL PostgreSQL first
+- provider-neutral/local implementations first
+- production cloud connections deferred to later phases
+
+Future:
+- Supabase PostgreSQL / cloud production infrastructure
+- Capacitor native packaging
+- real external providers
+
+But those future integrations must NOT be introduced early unless a later phase explicitly requests them.
+
+================================================================
+CRITICAL ARCHITECTURAL PRINCIPLES
+================================================================
+
+1. MODULAR MONOLITH
+
+Keep the architecture modular but do not split into unnecessary microservices.
+
+2. ONE ROLE-AWARE REACT APPLICATION
+
+Do not create separate apps for Student / Teacher / Admin unless the actual repository already does so.
+
+3. AUTHENTICATION
+
+The authoritative browser/app boundary is the Fastify backend.
+
+The architecture includes concepts such as:
+- canonical login / refresh / logout
+- memory-only access token
+- HttpOnly refresh credential cookie
+- CSRF protection
+- backend-managed auth/session semantics
+- AuthProvider abstraction
+- local development auth + future Supabase-compatible auth
+- rotating refresh tokens
+- replay detection
+- bootstrap via backend refresh
+- centralized API client
+- single-flight refresh
+- Bearer auth for APIs
+- multi-tab coordination without broadcasting tokens
+
+Do not bypass this with direct browser-to-database authentication shortcuts.
+
+4. RBAC + RESOURCE AUTHORIZATION
+
+Role permission is not enough by itself.
+
+Example:
+A Teacher may have permission to view reports, but can still only access Students / Offerings / academic resources they are actually authorized to manage.
+
+5. RLS
+
+PostgreSQL RLS is defense-in-depth.
+
+Application authorization is primary.
+
+RLS must not become an excuse to skip server resource authorization.
+
+6. PLATFORM ADMIN
+
+Platform Admin is a separate GLOBAL OPERATIONAL PLANE.
+
+Platform Admin is NOT automatically:
+
+- Tenant Admin
+- Teacher
+- Student
+- Support Staff
+- Academic member of every Institution
+
+Platform Admin must never receive implicit tenant academic access, impersonation, fake memberships, or broad RLS bypass unless a specific global operation explicitly requires it.
+
+7. TENANT ISOLATION
+
+Same Institution does NOT automatically mean users may see each other's private data.
+
+Student A must not see Student B's:
+
+- grades
+- attendance
+- risk state
+- alerts
+- notifications
+- support cases
+- private files
+
+unless the source architecture explicitly allows a particular shared view.
+
+8. FEATURE FLAG ≠ PERMISSION
+
+Feature availability and user authorization are separate checks.
+
+9. NO CLIENT AUTHORITY
+
+The browser must never become authoritative for:
+
+- tenant identity
+- requester identity
+- role
+- academic scope
+- grades
+- attendance calculations
+- risk state
+- notification recipient
+- provider
+- delivery state
+- retry state
+- timestamps
+- support status
+- server-generated identifiers
+
+10. REALTIME
+
+Realtime events are semantic hints / invalidations.
+
+Realtime is NOT the source of truth.
+
+Clients must refetch canonical server data.
+
+11. PRIVATE DATA MUST BE ABSENT FROM DTOs
+
+Do not send restricted information to the client and merely hide it with CSS or React.
+
+If the user is not allowed to see a field, it should generally be absent from the serialized response.
+
+12. STATEFUL MUTATIONS
+
+Do not blindly auto-retry state-changing mutations.
+
+Concurrency, idempotency, lost-response behavior, stale versions, and duplicate event processing have been deliberately hardened.
+
+================================================================
+ACADEMIC MODEL
+================================================================
+
+The platform includes a reusable academic hierarchy built around concepts such as:
+
+- Institution / Tenant
+- Academic Year
+- Programs
+- Levels
+- Cohorts
+- Offerings
+
+The actual repository definitions are authoritative.
+
+Do not invent Semester / Term / Course / Section models unless they already exist or a future prompt explicitly requires them.
+
+Academic Year is canonical.
+
+Historical academic data must remain associated with its original academic context.
+
+Rollover must preserve history rather than rewriting or copying historical academic truth incorrectly.
+
+================================================================
+STORAGE ARCHITECTURE
+================================================================
+
+A generalized PRIVATE storage architecture was implemented earlier.
+
+Important principles:
+
+- provider-neutral
+- local provider first
+- private files
+- server-generated object keys
+- signed/private access
+- attachment authorization
+- traversal defense
+- symlink defense where local filesystem applies
+- staged upload/finalization
+- orphan cleanup
+- no permanent signed URLs stored as source data
+
+Any later feature requiring files must reuse this generalized storage system.
+
+Do NOT create a second file-upload system.
+
+================================================================
+NOTIFICATION ARCHITECTURE
+================================================================
+
+Notification V2 has already been implemented and hardened.
+
+Important separation:
+
+DOMAIN EVENT
+≠
+NOTIFICATION
+≠
+DELIVERY INTENT
+≠
+DELIVERY ATTEMPT
+≠
+RETRY
+≠
+REMINDER
+
+Notification V2 includes concepts such as:
+
+- typed notification policies/types
+- recipient authorization
+- preferences
+- mandatory vs optional semantics
+- in-app notifications
+- provider-neutral external delivery
+- delivery intents
+- delivery attempts
+- normalized provider results
+- retry engine
+- scheduled reminders
+- deduplication
+- concurrency protection
+- local/fake provider support
+
+Real production Email / SMS / Push provider integrations are deferred to a later production-infrastructure phase.
+
+Do not connect SendGrid, Twilio, FCM, APNs, etc. unless a later prompt explicitly requests it.
+
+================================================================
+CURRENT COMPLETED PROGRAM
+================================================================
+
+There was an initial foundation phase before the 13 main phases:
+
+PHASE 0
+Baseline Freeze + Environment Unification
+COMPLETE
+
+Then the main program:
+
+PHASE 1
+Supabase-Compatible Security / Data Foundation
+COMPLETE
+
+PHASE 2
+Core Architecture Literal-Parity + Security
+COMPLETE
+
+PHASE 3
+Institution Configuration + Platform Operations
+COMPLETE
+
+PHASE 4
+Academic Lifecycle + Calendar
+COMPLETE
+CLOSED
+
+PHASE 5
+Assignments V2 + Generalized Storage
+COMPLETE
+CLOSED
+
+PHASE 6
+Assessments V2 + Question Bank
+COMPLETE
+CLOSED
+
+PHASE 7
+Grades V2 / Weighted Gradebook
+COMPLETE
+CLOSED
+
+PHASE 8
+Attendance Intelligence + Notifications V2 + Support
+COMPLETE
+CLOSED
+
+CURRENT NEXT PHASE:
+
+PHASE 9
+Reports V2 + Exports
+
+I will send you Phase 9 implementation prompts immediately after this onboarding message.
+
+Do NOT begin Phase 9 from this message alone.
+
+================================================================
+WHAT WAS BUILT IN EARLIER PHASES
+================================================================
+
+The following summary is context only.
+
+The ACTUAL REPOSITORY is authoritative.
+
+--------------------------------------------------
+PHASE 1
+SECURITY / DATA FOUNDATION
+--------------------------------------------------
+
+Established the database/security foundation for later Supabase compatibility while remaining local-first.
+
+Important concepts include:
+
+- tenant-aware data
+- app authorization
+- RLS defense-in-depth
+- controlled tenant DB context
+- transaction-local context
+- privileged backend path
+- auth subject vs application User identity safety
+- no broad anonymous DB access
+- safe PostgreSQL functions/search_path
+- fresh-install and migration integrity
+
+--------------------------------------------------
+PHASE 2
+CORE ARCHITECTURE + SECURITY
+--------------------------------------------------
+
+Hardened authentication, RBAC, API boundaries, resource authorization, shared schemas, and core application architecture.
+
+Important rule:
+
+RBAC permission alone never grants access to arbitrary academic resources.
+
+--------------------------------------------------
+PHASE 3
+INSTITUTION CONFIGURATION + PLATFORM OPERATIONS
+--------------------------------------------------
+
+Built institution configuration and Platform Admin operational features while preserving the strict separation between:
+
+GLOBAL PLATFORM OPERATIONS
+
+and
+
+TENANT ACADEMIC ACCESS.
+
+--------------------------------------------------
+PHASE 4
+ACADEMIC LIFECYCLE + CALENDAR
+--------------------------------------------------
+
+Completed:
+
+- Academic Year lifecycle
+- rollover
+- progression semantics
+- generic calendar
+- holidays / non-instruction periods
+- unified calendar read model
+- schedule/calendar changes
+- Notification V1-era integration where applicable
+- timezone/date semantics
+
+Important:
+
+CalendarEvent and Timetable remain distinct concepts where the architecture defines them separately.
+
+Do not duplicate Timetable recurrence logic elsewhere.
+
+--------------------------------------------------
+PHASE 5
+ASSIGNMENTS V2 + GENERALIZED STORAGE
+--------------------------------------------------
+
+Completed:
+
+- generalized private file infrastructure
+- Assignment attachments
+- Student submission files
+- Assignment lifecycle
+- Submission lifecycle
+- rubric/feedback features where source-backed
+- attachment security
+- private signed access
+- storage consistency
+- adversarial hardening
+
+Assignments and submissions remain the authoritative source for Assignment lifecycle data.
+
+--------------------------------------------------
+PHASE 6
+ASSESSMENTS V2 + QUESTION BANK
+--------------------------------------------------
+
+Completed:
+
+- reusable Question Bank where source-backed
+- historical question/version semantics
+- Assessment composition
+- Attempt lifecycle
+- scoring
+- review/result release
+- delivery
+- privacy/security hardening
+
+Critical principles:
+
+- Assessment composition binds to the exact intended question semantics/version/snapshot.
+- No current-version substitution into historical Attempts.
+- Server owns Attempt identity, start time, timing, limits, and finalization.
+- Client correctness/points/score are never authoritative.
+- submitted ≠ scored ≠ grading complete ≠ released ≠ answer key visible.
+- Student DTOs are allowlisted.
+- Student peer isolation is strict.
+
+--------------------------------------------------
+PHASE 7
+GRADES V2 / WEIGHTED GRADEBOOK
+--------------------------------------------------
+
+Completed a canonical Gradebook / weighted-grade architecture.
+
+Important principles include:
+
+- Grade Item / Category / source evidence architecture where source-backed
+- canonical weighting
+- canonical calculation engine
+- zero ≠ missing
+- submitted_ungraded ≠ zero
+- grading_pending ≠ zero
+- excluded states explicit
+- finalized Grade ≠ current live calculation
+- release visibility separate from finalization where source-backed
+- historical Grade integrity
+- source-linked Assignment/Assessment grading remains authoritative
+- no duplicate scoring engine
+- Teacher Gradebook workspace
+- Student safe Grade projection
+- concurrency/privacy/security hardening
+
+Reports in Phase 9 MUST NOT duplicate Grade formulas.
+
+--------------------------------------------------
+PHASE 8
+ATTENDANCE INTELLIGENCE + NOTIFICATIONS V2 + SUPPORT
+--------------------------------------------------
+
+This phase was large and fully closed.
+
+It included:
+
+A. ATTENDANCE INTELLIGENCE
+
+- canonical Attendance metrics
+- eligible instructional Session semantics
+- Present / Absent / Late / Excused behavior exactly according to actual source/repository rules
+- missing Attendance Record ≠ automatically absent
+- future Session ≠ missed Session
+- cancelled Session ≠ absence
+- holidays/non-instruction integration
+- Student Attendance summaries
+- Teacher/offering summaries
+- historical academic context
+- server-authoritative calculations
+
+B. ATTENDANCE RISK / THRESHOLDS
+
+- source-backed threshold/policy model
+- current Attendance risk calculation
+- deterministic threshold evaluation
+- no client risk authority
+- no duplicated Attendance formula
+- current risk ≠ notification
+- current risk ≠ historical alert
+
+C. ATTENDANCE ALERTS
+
+- durable alert/event behavior where source-backed
+- threshold-transition semantics
+- deduplication
+- alert history
+- recipient resolution
+- Student/Teacher/Admin behavior according to source
+- no notification spam
+- no read-side alert creation
+
+D. NOTIFICATIONS V2
+
+- canonical Notification domain
+- typed policy registry
+- categories/types
+- read/unread behavior
+- preferences
+- mandatory/optional policies
+- recipient privacy
+- deep links
+- server-owned source/recipient semantics
+
+E. DELIVERY ORCHESTRATION
+
+- provider-neutral delivery abstraction
+- delivery intent
+- delivery attempt
+- local/fake Email/SMS/Push behavior where source-backed
+- normalized provider failures
+- destination resolution
+- dedupe
+- external delivery independent from source-domain transaction
+
+F. RETRY + REMINDERS
+
+- retry policies
+- max attempts
+- backoff
+- due-work processor
+- claim/lease semantics
+- stale worker protection
+- uncertainty handling
+- scheduled reminders where source-backed
+- reschedule/cancel/revalidation
+- dedupe
+- no in-memory-only scheduling authority
+
+G. SUPPORT REQUESTS
+
+- canonical Support Case domain
+- requester identity
+- case numbers
+- statuses
+- replies
+- private attachments
+- internal notes where source-backed
+- assignee/priority/category only where source-backed
+- requester privacy
+- same-tenant peer privacy
+- support staff scope
+- notification integration
+
+H. SUPPORT OPERATIONS
+
+- staff work queues where source-backed
+- safe filters/search
+- assignment workflows where source-backed
+- timelines
+- resolution/reopen
+- SLA/escalation only where actually source-backed
+- production-style requester/staff workflows
+
+I. ADVERSARIAL HARDENING
+
+Phase 8 was deliberately attacked for:
+
+- IDOR
+- BOLA
+- cross-Tenant access
+- same-Tenant peer leaks
+- mass assignment
+- Platform Admin boundary
+- RLS bypass
+- pooled DB context leakage
+- cache leakage
+- tenant switch
+- persona switch
+- logout
+- stale responses
+- signed URL attacks
+- object-key/path traversal
+- concurrency
+- lost responses
+- duplicate events
+- duplicate Notifications
+- duplicate deliveries
+- duplicate retries
+- reminder races
+- support assignment races
+- failure injection
+- Realtime ghost events
+
+Phase 8 was then formally closed.
+
+================================================================
+CURRENT MASTER PROGRAM REMAINING
+================================================================
+
+We are now beginning:
+
+PHASE 9 — REPORTS V2 + EXPORTS
+
+Approximate plan:
+
+Prompt 1
+Reports V2 Foundation
+- source audit
+- Reports V1 reconciliation
+- canonical report read models
+- report authorization
+- filters
+- Academic Year/resource context
+- pagination
+- no exports yet
+
+Prompt 2
+Attendance Reports V2
+
+Prompt 3
+Grades / Gradebook Reports V2
+
+Prompt 4
+Assignments + Assessments + Academic Progress Reports V2
+
+Prompt 5
+Export Foundation
+- CSV
+- XLSX
+- PDF
+only where source-backed
+
+Prompt 6
+Export Operations / Large Datasets / Download Security / History / Async decision where source-backed
+
+Prompt 7
+Phase-9 Adversarial Hardening
+
+Prompt 8
+Final Phase-9 Closure
+
+Exact prompt count may be adjusted only if source/repository evidence requires it.
+
+After Phase 9:
+
+PHASE 10
+Full Application Localization + UX Architecture
+
+PHASE 11
+Capacitor Native Completion
+
+PHASE 12
+Production Infrastructure + Deferred Hardening
+
+PHASE 13
+Final 100% Integrated Verification + Release
+
+================================================================
+PHASE 9 CRITICAL PRINCIPLE
+================================================================
+
+REPORTS DO NOT OWN A SECOND VERSION OF ACADEMIC TRUTH.
+
+Examples:
+
+Attendance Report
+must use canonical Attendance semantics.
+
+Grade Report
+must use canonical Gradebook semantics.
+
+Assignment Report
+must use canonical Assignment/Submission lifecycle.
+
+Assessment Report
+must use canonical Attempt/scoring/release semantics.
+
+Reports may:
+
+READ
+FILTER
+AUTHORIZE
+PROJECT
+AGGREGATE
+FORMAT
+
+but must not redefine core domain rules.
+
+Later Export code must consume the SAME canonical Report read model.
+
+Do not create:
+
+one SQL path for Web Report
+and another unrelated SQL path for Export.
+
+================================================================
+WHAT YOU MUST DO BEFORE THE NEXT PROMPT
+================================================================
+
+For this onboarding message only:
+
+1. Inspect the repository structure.
+
+2. Identify:
+- apps/web
+- apps/api
+- packages/shared
+- current migration structure
+- current report/reporting code
+- current permissions/RLS patterns
+- current test commands
+
+3. Locate the actual current latest migration.
+
+4. Locate Reports V1 / report-like functionality.
+
+5. Locate canonical services for:
+- Attendance
+- Grades
+- Assignments
+- Assessments
+- Academic Year / academic hierarchy
+
+6. Understand current auth/RBAC/resource-policy patterns.
+
+7. Understand RLS/tenant-context conventions.
+
+8. Understand current Notification/Storage/Realtime abstractions.
+
+9. Do NOT make broad changes.
+
+10. Do NOT start implementing Phase 9 until I send the next prompt.
+
+If you discover that some detail in this onboarding summary differs from the actual repository:
+
+THE ACTUAL REPOSITORY WINS.
+
+Do not "fix" the repository merely to match this summary.
+
+Use this summary as historical context, not as a replacement for code inspection.
+
+================================================================
+IMPLEMENTATION STYLE FOR ALL FUTURE PROMPTS
+================================================================
+
+For every future prompt I send:
+
+1. Read the entire prompt first.
+
+2. Re-read the relevant Master Architecture/source documentation if present in the repository.
+
+3. Inspect actual existing code before changing anything.
+
+4. Preserve working architecture.
+
+5. Prefer minimal, production-ready changes.
+
+6. Do not invent product requirements.
+
+7. Do not overbuild generic enterprise systems.
+
+8. Keep local-first unless the prompt explicitly advances us to cloud/provider phases.
+
+9. Run focused tests.
+
+10. Run applicable regression tests.
+
+11. Run typecheck/lint/build/database checks where applicable.
+
+12. Do not claim PASS unless actually verified.
+
+13. Do not fabricate test counts.
+
+14. Do not fabricate filenames.
+
+15. Do not fabricate migrations.
+
+16. Do not fabricate routes.
+
+17. Do not fabricate database tables.
+
+18. Do not fabricate source requirements.
+
+19. If source says a feature is not required:
+do not add it.
+
+20. If the repository already implements the requirement correctly:
+reuse it rather than creating a duplicate architecture.
+
+================================================================
+STRICT GIT RULE
+================================================================
+
+Do NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+unless I explicitly authorize Git publishing operations later.
+
+You may inspect Git state/history when useful, but do not commit or push.
+
+Preserve unrelated worktree changes.
+
+================================================================
+STRICT ENVIRONMENT RULE
+================================================================
+
+Do NOT require me to manually:
+
+configure cloud services
+create Supabase projects
+create provider accounts
+add real Email/SMS/Push credentials
+configure Redis
+configure external queues
+deploy anything
+
+during the current local-first phases.
+
+If a future phase explicitly requests these integrations, follow that future prompt.
+
+================================================================
+STRICT REPORTING RULE
+================================================================
+
+Do not create a giant separate implementation-report document.
+
+At the end of implementation prompts, return the concise terminal summary requested by that prompt using ACTUAL values.
+
+================================================================
+YOUR CURRENT ACTION
+================================================================
+
+DO NOT IMPLEMENT PHASE 9 YET.
+
+For now:
+
+- inspect the repository;
+- understand the current architecture;
+- understand that Phase 0 and Phases 1–8 are already completed;
+- understand that Phase 8 is CLOSED;
+- prepare to continue from Phase 9 without rebuilding prior work.
+
+My next message will contain:
+
+PHASE 9 — PROMPT 1
+
+Follow that next prompt exactly.
+
+Do not begin any Phase-9 modifications before receiving it.

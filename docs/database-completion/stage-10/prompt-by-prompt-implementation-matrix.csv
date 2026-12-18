@@ -1,0 +1,16 @@
+Prompt Number,Original Title,Mandatory Requirement Count,Fully Implemented and Verified,Implemented But Insufficiently Verified,Partially Implemented,Missing Implementation Requirements,Documented Only,Authorized Production Dependencies,Final Acceptance Status,Supporting Evidence
+01,Database Evidence & Repository Baseline,10,7,0,0,3,0,3,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Repository baseline captured; 10 findings recorded; 6 dependencies documented; progress tracker updated; working tree preserved
+02,Isolated Database Environment,8,6,0,0,2,0,3,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Integration target created; 47 migrations applied; system seed verified; environment guards passed; disposable target retained
+03,Database Test Baseline,14,12,0,0,2,0,3,COMPLETE WITHIN VERIFIED LOCAL SCOPE,408 files / 6,147 tests passed; typecheck/lint/build/OpenAPI/db:check all passed; no source changes; 25/25 local smoke checks
+04,Architecture & Environment Contract,8,5,0,0,3,0,3,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Architecture and environment contracts documented; architecture decision register; 0 production verification; future decision register
+05,Migration Chain & Journal Audit,12,8,1,1,2,0,3,COMPLETE WITHIN VERIFIED LOCAL SCOPE,47 SQL files/47 journal entries verified; runner hash analysis; snapshot analysis; DB-MIG-001/002/003/004 recorded
+06,Unknown Migration Fingerprint Investigation,6,3,0,0,2,1,2,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Fingerprint `5c39213f6e4d9cf4993836eb97088ae717df5ca1d4b1dca846583ebb562dcd8b` unresolved; 0034 relationship UNVERIFIABLE; affected DB upgrade-blocked; corrected Prompt 05 erratum
+07,Fresh Database Migration Verification,10,9,0,0,1,0,2,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Fresh target: 47 migrations applied; 62 tables/596 columns/165 CHECK/246 indexes/59 RLS/225 policies; DB-SCHEMA-002 resolved locally
+08,Existing Database Upgrade Verification,10,7,0,1,2,0,2,COMPLETE WITHIN VERIFIED LOCAL SCOPE,4 synthetic upgrade paths verified; data preservation confirmed; DB-MIG-001/002/003/004/005 recorded; historical DB remains blocked
+09,Migration Safety Hardening & Documentation,8,7,0,0,1,0,1,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Runner hardening: unknown rejection, duplicate rejection, non-prefix rejection, malformed journal/ledger refusal; snapshot guidance documented
+10,Database Role Architecture,12,11,0,0,1,0,2,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Three roles provisioned (owner NOLOGIN, migrator LOGIN SET-only, runtime LOGIN NOINHERIT); 10/10 role suite tests passed; 42/42 local:verify; fresh 55-migration chain
+11,Runtime Least-Privilege Hardening,10,8,0,1,1,0,2,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Runtime: 0 direct table privileges; 0 direct function EXECUTE; restricted: 57 SELECT + 56 DML; anon: 4 SELECT; PUBLIC: 0; 0055 seven worker functions
+12,PUBLIC Grants & Privileged Functions,8,7,0,0,1,0,1,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Migration 0054 added; all PUBLIC EXECUTE revoked from 69 functions; no-PUBLIC default policy; 69-function inventory; 14 required / 54 overbroad
+13,Integrated Database Privilege Verification,8,7,0,0,1,0,1,COMPLETE WITHIN VERIFIED LOCAL SCOPE,Final effective privilege matrix; runtime 0 direct; restricted 57 SELECT + 56 DML; anon 4 SELECT; PUBLIC 0; Category B correction to 0055; all mandatory Stage 03 controls pass
+
+TOTALS, , ,83,65,1,8,0,26, , 

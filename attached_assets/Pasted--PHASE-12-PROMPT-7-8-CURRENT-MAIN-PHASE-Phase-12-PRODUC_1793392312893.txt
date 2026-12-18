@@ -1,0 +1,7069 @@
+ننتقل الآن مباشرة إلى:
+
+PHASE 12 — PROMPT 7/~8
+
+CURRENT MAIN PHASE:
+Phase 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+COMPLETED:
+Prompt 1/~8 — Production Infrastructure Inventory + Master Architecture Reconciliation + Local→Production Gap Analysis
+Prompt 2/~8 — Production Database + Supabase PostgreSQL + Pooling + SSL + RLS + Backup / Restore
+Prompt 3/~8 — Production Storage + Private Supabase Storage + Signed URLs + Upload / Download + Retention + Security
+Prompt 4/~8 — Production Auth + Supabase Auth Provider + Google / Apple / Email + JWT/JWKS + Identity Mapping + Cookie / CSRF + Native Callbacks
+Prompt 5/~8 — Production Realtime + Notifications + Push only if source-backed + Semantic Invalidation + Multi-Instance + Delivery Security
+Prompt 6/~8 — Production Deployment + Web/API Hosting + Domains + TLS + CORS + CSP + Cookies + Secrets + Health + Observability + Well-Known Links + Migration/Cutover/Rollback
+
+CURRENT:
+Prompt 7/~8 — PRODUCTION SECURITY + OPERATIONS HARDENING + BACKUP/RESTORE + DISASTER RECOVERY + SECRET ROTATION + LOAD/PERFORMANCE + FAILURE INJECTION + COST + RUNBOOKS + OPERATIONAL READINESS
+
+بعد نجاح هذا البرومبت يبقى:
+
+1 Prompt فقط داخل Phase 12.
+
+المتبقي:
+
+Prompt 8/~8
+FINAL PHASE-12 INTEGRATED CLOSURE
++
+FULL PRODUCTION INFRASTRUCTURE RECONCILIATION
++
+SECURITY
++
+DATABASE
++
+STORAGE
++
+AUTH
++
+REALTIME/PUSH
++
+DEPLOYMENT
++
+OPERATIONS
++
+BACKUPS
++
+ROLLBACK
++
+NATIVE
++
+FULL REGRESSION
++
+FORMAL CLOSED / NOT CLOSED
+
+
+IMPORTANT:
+
+Continue only if Phase 12 Prompt 6 returned:
+
+READY FOR PHASE 12 PROMPT 7
+
+If Prompt 6 returned:
+
+NOT READY FOR PHASE 12 PROMPT 7
+
+then STOP and resolve those deployment blockers first.
+
+This Prompt is NOT a feature-development prompt.
+
+Do NOT add product functionality.
+
+Do NOT redesign the UI.
+
+Do NOT add new business-domain concepts.
+
+Do NOT add vendors merely because they are popular.
+
+Do NOT create Redis, queues, observability SaaS, WAF, CDN, backup vendor, security scanner, or job system unless the actual Master Architecture / repository / production topology proves they are required.
+
+This Prompt exists to answer:
+
+CAN THIS SYSTEM SURVIVE PRODUCTION REALITY SAFELY?
+
+Meaning:
+
+- provider outages,
+- process crashes,
+- instance restarts,
+- database saturation,
+- connection-pool pressure,
+- malicious traffic,
+- login abuse,
+- upload abuse,
+- expensive report requests,
+- rate-limit bypass attempts,
+- stale sessions,
+- secret compromise,
+- backup failure,
+- restore failure,
+- migration failure,
+- bad deployment,
+- Realtime outage,
+- Push outage if applicable,
+- DNS/TLS incidents,
+- partial provider failure,
+- storage inconsistency,
+- duplicate retries,
+- concurrent requests,
+- high load,
+- cost blowups,
+- operational mistakes.
+
+
+أهم قاعدة:
+
+PRODUCTION READY
+≠
+"BUILD PASSED"
+
+
+Production readiness requires:
+
+SECURITY
++
+RESILIENCE
++
+RECOVERY
++
+OBSERVABILITY
++
+OPERATIONAL CONTROL
++
+LOAD BOUNDARIES
++
+COST BOUNDARIES
++
+ROLLBACK
++
+BACKUP + RESTORE
++
+INCIDENT RESPONSE
+
+
+وأيضًا:
+
+BACKUP EXISTS
+≠
+RECOVERY WORKS
+
+لا نعتبر الـbackup ناجحًا إذا لم نختبر:
+
+RESTORE
+
+
+وأيضًا:
+
+RATE LIMIT
+≠
+AUTHORIZATION
+
+Rate limiting يقلل abuse.
+
+لكنه لا يعوض عن:
+
+RBAC
+resource policy
+RLS
+CSRF
+session security.
+
+
+وأيضًا:
+
+RETRY
+≠
+ALWAYS SAFE
+
+لا يجوز إعادة:
+
+grade finalization
+assignment submission
+assessment submission
+attendance save
+support reply
+file upload
+
+بشكل blind retry.
+
+وأيضًا:
+
+HIGH AVAILABILITY
+≠
+ADDING RANDOM INFRASTRUCTURE
+
+إذا current production topology يحتاج instance واحد حاليًا:
+
+لا نضيف Redis/Kafka/etc. فقط لكي نقول "scalable".
+
+نغلق المتطلبات الحقيقية فقط.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 12 — PRODUCTION INFRASTRUCTURE + DEFERRED HARDENING
+
+PROMPT 7 OF APPROXIMATELY 8
+
+PRODUCTION SECURITY
++
+OPERATIONS HARDENING
++
+MASTER ARCHITECTURE HARDENING RECONCILIATION
++
+PROMPT-6 DEPLOYMENT BASELINE REUSE
++
+THREAT MODEL
++
+ATTACK SURFACE
++
+AUTH ABUSE
++
+SESSION ABUSE
++
+CSRF
++
+CORS
++
+PROXY/IP SPOOFING
++
+RATE LIMITING
++
+BRUTE FORCE
++
+PASSWORD RESET ABUSE
++
+OAUTH ABUSE
++
+UPLOAD ABUSE
++
+FILE DOWNLOAD ABUSE
++
+REPORT / EXPORT ABUSE
++
+ASSESSMENT ABUSE
++
+SUPPORT SPAM
++
+NOTIFICATION ABUSE
++
+REALTIME ABUSE
++
+PUSH ABUSE ONLY IF SOURCE-BACKED
++
+DATABASE PRESSURE
++
+POOL EXHAUSTION
++
+LONG TRANSACTIONS
++
+LOCK CONTENTION
++
+DEADLOCK SAFETY
++
+QUERY BOUNDS
++
+PAGINATION
++
+LARGE REPORTS
++
+LARGE EXPORTS
++
+STORAGE PRESSURE
++
+LARGE FILES
++
+CONCURRENT UPLOADS
++
+PROVIDER OUTAGES
++
+DATABASE OUTAGE
++
+STORAGE OUTAGE
++
+AUTH OUTAGE
++
+REALTIME OUTAGE
++
+PUSH OUTAGE
++
+DNS FAILURE
++
+TLS FAILURE
++
+PARTIAL NETWORK FAILURE
++
+PROCESS CRASH
++
+RESTART
++
+MULTI-INSTANCE
++
+GRACEFUL DEGRADATION
++
+BACKUP
++
+RESTORE
++
+PITR ONLY IF SOURCE-BACKED
++
+STORAGE RECOVERY
++
+SECRET ROTATION
++
+COMPROMISED CREDENTIAL RESPONSE
++
+OAUTH SECRET ROTATION
++
+DB PASSWORD ROTATION
++
+SERVICE ROLE ROTATION
++
+APNS/FCM ROTATION IF ACTUAL
++
+ROLLBACK
++
+FORWARD FIX
++
+DISASTER RECOVERY
++
+RTO
++
+RPO
++
+LOGGING
++
+ALERTING ONLY IF SOURCE-BACKED
++
+OBSERVABILITY BASELINE
++
+RUNBOOKS
++
+INCIDENT RESPONSE
++
+LOAD TESTING
++
+PERFORMANCE
++
+LATENCY
++
+THROUGHPUT
++
+CONNECTION LIMITS
++
+MEMORY
++
+CPU
++
+FILE STREAMING
++
+REALTIME CONNECTION LOAD
++
+PUSH DELIVERY LOAD IF ACTUAL
++
+COST BOUNDARIES
++
+RETENTION
++
+CLEANUP
++
+ORPHAN RECONCILIATION
++
+PRODUCTION SAFETY GUARDS
++
+NO NEW PRODUCT FEATURES
++
+NO RANDOM INFRASTRUCTURE
++
+NO CLOUD OVERREACH
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+PHASE 11 — CLOSED
+
+PHASE 12:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+Prompt 5 — COMPLETE
+Prompt 6 — COMPLETE
+
+CURRENT:
+Prompt 7 — PRODUCTION SECURITY + OPERATIONS HARDENING
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 12 — Production Infrastructure + Deferred Hardening
+
+CURRENT PROMPT:
+7 of approximately 8
+
+PHASE 12 COMPLETED BEFORE THIS PROMPT:
+6 / ~8
+
+PHASE 12 REMAINING AFTER SUCCESS:
+1 / ~8
+
+Do not begin Prompt 8 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Harden the complete production architecture from Prompts 1–6 against real operational, security, availability, performance, recovery, abuse, and cost failure modes before the formal Phase-12 closure.
+
+By the end of this Prompt:
+
+1. a source-backed production threat model must exist.
+2. critical attack surfaces must be verified.
+3. rate limiting must be validated against actual deployment topology.
+4. proxy/IP spoofing must not bypass limits.
+5. auth/login abuse controls must be production-safe.
+6. password-reset abuse must be bounded.
+7. OAuth initiation/callback abuse must be bounded.
+8. upload abuse must be bounded.
+9. report/export resource abuse must be bounded.
+10. Support spam/abuse must be bounded where source-backed.
+11. database pool pressure must be tested.
+12. connection exhaustion behavior must be safe.
+13. long transactions must be identified.
+14. query bounds/pagination must be validated.
+15. large report/export behavior must be tested.
+16. storage failure must not corrupt canonical DB state.
+17. provider failures must degrade safely.
+18. Realtime outage must not break canonical app.
+19. Push outage must not break canonical Notifications.
+20. restart/crash behavior must preserve canonical state.
+21. multi-instance safety must be truthful.
+22. no process-local canonical state may be required for correctness.
+23. backup strategy must be validated.
+24. restore must be tested.
+25. database recovery must be tested safely.
+26. storage recovery expectations must be explicit.
+27. secret rotation must be possible without code changes.
+28. compromised-secret response must be documented.
+29. rollback must be safe.
+30. forward-fix rules must be explicit.
+31. RTO/RPO expectations must be source-backed/realistic.
+32. operational runbooks must exist minimally.
+33. incident classification must exist.
+34. logs must support diagnosis without leaking secrets.
+35. load tests must not attack real production users/data.
+36. performance regressions must be identified.
+37. cost-amplification paths must be identified.
+38. retention/cleanup must be safe.
+39. orphan cleanup must not delete canonical data accidentally.
+40. production guardrails against destructive scripts must exist.
+41. no new unnecessary infrastructure must be added.
+42. local development must remain intact.
+43. Phase 12 Prompt 8 must receive a clear READY / NOT READY status.
+
+
+================================================================
+ABSOLUTE RULE 1 — SOURCE-BACKED HARDENING ONLY
+================================================================
+
+Do not add infrastructure because a generic production checklist says so.
+
+Use actual repository/topology.
+
+
+================================================================
+ABSOLUTE RULE 2 — NO REAL-PRODUCTION DESTRUCTIVE TESTING
+================================================================
+
+Do not intentionally:
+
+drop production DB
+corrupt production files
+disable production auth
+flood production API
+spam real users
+send real Push to arbitrary users
+kill production DNS/TLS
+exhaust production connection pools.
+
+Use:
+
+local
+isolated production-like environment
+staging if actual
+mocks/fakes
+designated test accounts/resources.
+
+
+================================================================
+ABSOLUTE RULE 3 — RESTORE TEST REQUIRED
+================================================================
+
+Backup without restore verification is not sufficient.
+
+
+================================================================
+ABSOLUTE RULE 4 — NO BLIND RETRIES
+================================================================
+
+State-changing actions are not automatically retryable.
+
+
+================================================================
+ABSOLUTE RULE 5 — DO NOT FIX SCALE WITH REDIS BY DEFAULT
+================================================================
+
+Only add shared store if actual production topology and correctness/security require it.
+
+
+================================================================
+ABSOLUTE RULE 6 — DO NOT FIX SECURITY WITH CLIENT HIDING
+================================================================
+
+Server policy remains authority.
+
+
+================================================================
+ABSOLUTE RULE 7 — PROVIDER OUTAGE MUST NOT CHANGE AUTHORIZATION
+================================================================
+
+Failure does not become "allow."
+
+
+================================================================
+ABSOLUTE RULE 8 — COST IS A PRODUCTION CONSTRAINT
+================================================================
+
+Unbounded:
+
+reports
+exports
+uploads
+realtime subscriptions
+push sends
+notification fanout
+queries
+
+must be identified and bounded.
+
+
+================================================================
+ABSOLUTE RULE 9 — INCIDENT RESPONSE MUST NOT REQUIRE CODE EDITS FOR SECRET ROTATION
+================================================================
+
+Secrets should be deployment-configurable.
+
+
+================================================================
+ABSOLUTE RULE 10 — HONEST SCALE CLAIMS
+================================================================
+
+Do not call the app:
+
+multi-instance safe
+zero-downtime
+highly available
+disaster-recovery ready
+
+unless tests/architecture actually support those claims.
+
+
+================================================================
+PART A — RELOAD PROMPT-6 FINAL DEPLOYMENT STATE
+================================================================
+
+1. Read actual Prompt-6 summary.
+
+2. Identify actual Web host.
+
+3. API host.
+
+4. deployment mode.
+
+5. single/multi-instance capability.
+
+6. DB configuration.
+
+7. Storage configuration.
+
+8. Auth configuration.
+
+9. Realtime configuration.
+
+10. Push configuration.
+
+11. proxy topology.
+
+12. production/deferred external dependencies.
+
+Do not harden hypothetical topology.
+
+
+================================================================
+PART B — RELOAD MASTER ARCHITECTURE HARDENING REQUIREMENTS
+================================================================
+
+Search source for:
+
+13. security.
+
+14. operations.
+
+15. backup.
+
+16. restore.
+
+17. disaster recovery.
+
+18. monitoring.
+
+19. rate limit.
+
+20. performance.
+
+21. scale.
+
+22. availability.
+
+23. retention.
+
+24. audit.
+
+25. logging.
+
+26. incident.
+
+27. production.
+
+28. cost.
+
+
+================================================================
+PART C — THREAT MODEL
+================================================================
+
+Build/reuse concise threat model categories:
+
+29. unauthenticated attacker.
+
+30. authenticated Student.
+
+31. malicious Student.
+
+32. compromised Teacher.
+
+33. compromised Tenant Admin.
+
+34. Platform Admin abuse/misconfiguration.
+
+35. cross-Tenant attack.
+
+36. stolen session/token.
+
+37. leaked secret.
+
+38. malicious upload.
+
+39. resource exhaustion.
+
+40. provider outage.
+
+41. operational mistake.
+
+42. stale Native client.
+
+43. network attacker mitigated by TLS assumptions.
+
+Do not create huge formal document.
+
+
+================================================================
+PART D — ASSET CLASSIFICATION
+================================================================
+
+Protect:
+
+44. auth credentials.
+
+45. refresh sessions.
+
+46. private student records.
+
+47. Grades.
+
+48. Attendance.
+
+49. Assessment attempts/answers/keys.
+
+50. Support private/internal content.
+
+51. private files.
+
+52. report exports.
+
+53. Audit data.
+
+54. provider secrets.
+
+55. Push tokens actual.
+
+56. identity mappings.
+
+
+================================================================
+PART E — TRUST BOUNDARIES
+================================================================
+
+Verify:
+
+Client
+→ Fastify
+→ DB
+→ Storage
+→ Auth provider
+→ Realtime provider
+→ Push provider actual.
+
+No implicit trust crossing.
+
+
+================================================================
+PART F — ATTACK SURFACE INVENTORY
+================================================================
+
+Inspect:
+
+57. public API routes.
+
+58. auth endpoints.
+
+59. upload endpoints.
+
+60. download endpoints.
+
+61. report endpoints.
+
+62. export endpoints.
+
+63. Support endpoints.
+
+64. notification endpoints.
+
+65. realtime endpoints/channels.
+
+66. health.
+
+67. OpenAPI.
+
+68. OAuth callbacks.
+
+69. password reset.
+
+70. deep links.
+
+71. Push token APIs actual.
+
+
+================================================================
+PART G — RATE LIMIT ARCHITECTURE
+================================================================
+
+Inventory current limiters and scope.
+
+Classify:
+
+72. login.
+
+73. refresh.
+
+74. password reset.
+
+75. verification resend.
+
+76. OAuth initiation.
+
+77. OAuth callback if actual.
+
+78. API general.
+
+79. uploads.
+
+80. downloads actual.
+
+81. reports.
+
+82. exports.
+
+83. Support.
+
+84. Push token registration actual.
+
+85. admin-sensitive operations.
+
+
+================================================================
+PART H — RATE LIMIT KEY
+================================================================
+
+Verify correct key source:
+
+IP
+user ID
+tenant
+endpoint
+combination
+
+according to threat.
+
+Do not use only client-supplied values.
+
+
+================================================================
+PART I — PROXY SPOOFING
+================================================================
+
+Attempt forged:
+
+X-Forwarded-For
+Forwarded
+X-Real-IP
+X-Forwarded-Proto
+
+from untrusted path.
+
+Must not bypass limits/security.
+
+
+================================================================
+PART J — LOGIN BRUTE FORCE
+================================================================
+
+Bound attempts.
+
+Avoid permanent lockout DoS unless source says.
+
+
+================================================================
+PART K — PASSWORD RESET ABUSE
+================================================================
+
+Bound by:
+
+IP
+email/account safe dimension
+time
+
+without leaking account existence.
+
+
+================================================================
+PART L — VERIFICATION RESEND
+================================================================
+
+Same.
+
+
+================================================================
+PART M — OAUTH INITIATION ABUSE
+================================================================
+
+Prevent unbounded pending auth transactions/state generation.
+
+
+================================================================
+PART N — REFRESH ABUSE
+================================================================
+
+Bound excessive refresh attempts.
+
+Do not logout healthy user due one 429 misclassification.
+
+
+================================================================
+PART O — SUPPORT SPAM
+================================================================
+
+If Support feature permits user submissions:
+bound abusive request volume.
+
+Do not block legitimate case updates unnecessarily.
+
+
+================================================================
+PART P — REPORT ABUSE
+================================================================
+
+Reports must have:
+
+bounded date ranges where source defines.
+pagination/limits.
+authorized filters.
+no unbounded "all data forever" expensive query by ordinary user.
+
+
+================================================================
+PART Q — EXPORT ABUSE
+================================================================
+
+Bound:
+
+rows
+date range
+concurrent export requests
+frequency
+
+according to source/Phase 9.
+
+Do not add arbitrary caps that change product requirements unless needed for production safety and documented.
+
+
+================================================================
+PART R — UPLOAD ABUSE
+================================================================
+
+Validate:
+
+size
+count
+concurrency
+MIME
+filename
+rate.
+
+No unlimited concurrent giant upload attack.
+
+
+================================================================
+PART S — DOWNLOAD ABUSE
+================================================================
+
+Private authorization first.
+
+Consider bandwidth amplification for authenticated attacker.
+
+Do not create signed URLs with excessive lifetime.
+
+
+================================================================
+PART T — NOTIFICATION ABUSE
+================================================================
+
+No user-controlled privileged mass-recipient fanout.
+
+
+================================================================
+PART U — REALTIME ABUSE
+================================================================
+
+Bound subscription/reconnect behavior.
+
+No channel explosion.
+
+
+================================================================
+PART V — PUSH ABUSE
+================================================================
+
+Only if source-backed:
+
+No arbitrary user can trigger Push to arbitrary recipients.
+
+No raw provider send endpoint.
+
+
+================================================================
+PART W — ADMIN ABUSE
+================================================================
+
+Tenant Admin cannot invoke Platform Admin operations.
+
+Platform Admin cannot gain tenant academic data implicitly.
+
+
+================================================================
+PART X — DATABASE POOL PRESSURE
+================================================================
+
+Use isolated production-like load.
+
+Test:
+
+89. normal concurrent reads.
+
+90. concurrent writes.
+
+91. reports.
+
+92. uploads metadata.
+
+93. auth refresh.
+
+94. notification queries.
+
+
+================================================================
+PART Y — POOL EXHAUSTION
+================================================================
+
+Force pool saturation safely.
+
+Expected:
+
+bounded wait/timeout
+safe 5xx/overload behavior
+no memory explosion
+recovery afterward.
+
+
+================================================================
+PART Z — CONNECTION LEAK
+================================================================
+
+After repeated requests/errors:
+active connections return to baseline range.
+
+No leaked transactions.
+
+
+================================================================
+PART AA — TRANSACTION LEAK
+================================================================
+
+Exception paths rollback and release.
+
+
+================================================================
+PART AB — LONG TRANSACTIONS
+================================================================
+
+Search for transactions that include:
+
+external network calls
+file uploads
+Push sends
+Realtime sends
+slow CPU work.
+
+These should generally not hold DB transaction open unless source absolutely requires.
+
+
+================================================================
+PART AC — EXTERNAL CALL INSIDE DB TRANSACTION
+================================================================
+
+Avoid:
+
+begin DB transaction
+→ call storage/provider/network
+→ wait
+→ commit
+
+where unnecessary.
+
+This can hold locks/connections.
+
+
+================================================================
+PART AD — LOCK CONTENTION
+================================================================
+
+Test representative concurrent:
+
+grade finalize.
+attendance update.
+submission.
+assessment submit.
+notification read/update.
+
+No unsafe deadlock/data corruption.
+
+
+================================================================
+PART AE — DEADLOCK
+================================================================
+
+If deadlock occurs:
+safe transaction rollback.
+
+No blind duplicate mutation retry.
+
+
+================================================================
+PART AF — SERIALIZATION FAILURE
+================================================================
+
+Same.
+
+Retry only operation proven safe/idempotent.
+
+
+================================================================
+PART AG — QUERY BOUNDS
+================================================================
+
+Search endpoints for:
+
+missing LIMIT
+unbounded list
+full table scan based on user filters
+large include graphs.
+
+
+================================================================
+PART AH — PAGINATION
+================================================================
+
+Canonical list endpoints use bounded pagination where source expects.
+
+
+================================================================
+PART AI — OFFSET VS CURSOR
+================================================================
+
+Do not rewrite all pagination unless actual performance need.
+
+Use current architecture.
+
+
+================================================================
+PART AJ — N+1
+================================================================
+
+Identify only actual critical paths from tests/inspection.
+
+Do not premature-optimize everything.
+
+
+================================================================
+PART AK — REPORT QUERY LOAD
+================================================================
+
+Test representative:
+
+small
+medium
+upper supported bound.
+
+Measure actual latency/memory/query behavior.
+
+
+================================================================
+PART AL — EXPORT LOAD
+================================================================
+
+Test upper supported bounded dataset.
+
+No unbounded memory assembly if large exports source-backed.
+
+
+================================================================
+PART AM — EXPORT CONCURRENCY
+================================================================
+
+Multiple simultaneous exports:
+bounded.
+
+No API starvation.
+
+
+================================================================
+PART AN — GRADEBOOK LOAD
+================================================================
+
+Representative large Offering/class.
+
+Preserve calculations.
+
+
+================================================================
+PART AO — ATTENDANCE LOAD
+================================================================
+
+Representative.
+
+
+================================================================
+PART AP — QUESTION BANK / ASSESSMENT LOAD
+================================================================
+
+Representative.
+
+
+================================================================
+PART AQ — NOTIFICATION LOAD
+================================================================
+
+Large unread/history but bounded/paginated.
+
+
+================================================================
+PART AR — SUPPORT LOAD
+================================================================
+
+Representative thread/attachment metadata.
+
+
+================================================================
+PART AS — STORAGE CONCURRENCY
+================================================================
+
+Concurrent upload/download tests.
+
+No whole-file buffering explosion.
+
+
+================================================================
+PART AT — MEMORY PROFILE
+================================================================
+
+Inspect gross memory behavior under:
+
+uploads
+exports
+PDF downloads
+large report response.
+
+
+================================================================
+PART AU — CPU PROFILE
+================================================================
+
+Identify obvious blocking synchronous CPU operations.
+
+Do not add profiler vendor.
+
+
+================================================================
+PART AV — EVENT LOOP BLOCKING
+================================================================
+
+Node:
+avoid large synchronous loops/file operations on request path if actual.
+
+
+================================================================
+PART AW — STREAM BACKPRESSURE
+================================================================
+
+Private file streaming must respect backpressure.
+
+
+================================================================
+PART AX — CLIENT DISCONNECT
+================================================================
+
+Large download/upload:
+clean up appropriately.
+
+
+================================================================
+PART AY — TIMEOUTS
+================================================================
+
+Verify:
+
+connection timeout.
+request timeout.
+provider timeout.
+DB query timeout actual.
+storage timeout.
+auth provider timeout.
+
+No indefinite hang.
+
+
+================================================================
+PART AZ — RETRIES
+================================================================
+
+Classify operations:
+
+SAFE RETRY
+UNSAFE BLIND RETRY
+RECONCILIATION REQUIRED.
+
+
+================================================================
+PART BA — SAFE RETRY EXAMPLES
+================================================================
+
+May include:
+
+idempotent GET
+JWKS fetch
+realtime reconnect
+provider status check
+
+bounded.
+
+
+================================================================
+PART BB — UNSAFE RETRY EXAMPLES
+================================================================
+
+Do not blindly retry:
+
+submission.
+assessment submit.
+grade finalize.
+attendance mutation.
+Support reply.
+payment if ever future.
+file upload finalization.
+
+
+================================================================
+PART BC — PROVIDER 429
+================================================================
+
+Backoff appropriately.
+
+No tight loop.
+
+
+================================================================
+PART BD — PROVIDER 5XX
+================================================================
+
+Bounded retry only where safe.
+
+
+================================================================
+PART BE — DATABASE OUTAGE
+================================================================
+
+Inject local/test outage.
+
+Expected:
+
+readiness false.
+safe request failure.
+no "allow" behavior.
+recovery after DB returns.
+
+
+================================================================
+PART BF — DATABASE RESTART
+================================================================
+
+Pool reconnect behavior.
+
+No manual app restart required if driver/source supports recovery.
+
+
+================================================================
+PART BG — STORAGE OUTAGE
+================================================================
+
+Uploads/downloads fail safely.
+
+Other unrelated app functionality continues where possible.
+
+
+================================================================
+PART BH — AUTH PROVIDER OUTAGE
+================================================================
+
+New login may fail.
+
+Existing canonical valid sessions behave according to Prompt 4.
+
+Do not fake auth.
+
+
+================================================================
+PART BI — REALTIME OUTAGE
+================================================================
+
+Canonical API remains.
+
+No mutation loss.
+
+
+================================================================
+PART BJ — PUSH OUTAGE
+================================================================
+
+If actual:
+canonical Notification persists.
+
+No academic transaction rollback solely because Push fails.
+
+
+================================================================
+PART BK — DNS OUTAGE
+================================================================
+
+Operational classification.
+
+Do not implement insecure hardcoded IP fallback.
+
+
+================================================================
+PART BL — TLS CERTIFICATE FAILURE
+================================================================
+
+Do not downgrade to HTTP.
+
+
+================================================================
+PART BM — PARTIAL NETWORK FAILURE
+================================================================
+
+Provider-specific timeouts not endless request stall.
+
+
+================================================================
+PART BN — PROCESS CRASH
+================================================================
+
+Restart process.
+
+Canonical DB state remains.
+
+Local persistent academic file loss must be impossible in production architecture.
+
+
+================================================================
+PART BO — CRASH DURING MUTATION
+================================================================
+
+DB transaction atomicity.
+
+External storage partial state reconciled according Prompt 3.
+
+
+================================================================
+PART BP — CRASH DURING UPLOAD
+================================================================
+
+No ready metadata for incomplete file.
+
+
+================================================================
+PART BQ — CRASH DURING EXPORT
+================================================================
+
+Actual Phase-9 architecture.
+
+Temporary state should recover/fail safely.
+
+
+================================================================
+PART BR — CRASH DURING OAUTH
+================================================================
+
+Safe transaction failure/retry.
+
+No state bypass.
+
+
+================================================================
+PART BS — CRASH DURING PUSH SEND
+================================================================
+
+Notification canonical.
+
+Delivery guarantee honestly classified.
+
+
+================================================================
+PART BT — MULTI-INSTANCE SAFETY
+================================================================
+
+If deployment claims >1 API instance:
+
+verify all correctness-relevant process-local state.
+
+Review:
+
+rate limits.
+OAuth state.
+refresh/session.
+Socket.IO.
+realtime.
+jobs.
+caches.
+upload state.
+export state.
+
+
+================================================================
+PART BU — SINGLE-INSTANCE PRODUCTION
+================================================================
+
+If current topology intentionally uses one API instance:
+state this honestly.
+
+Do not claim horizontal safety.
+
+Still ensure restart recovery.
+
+
+================================================================
+PART BV — PROCESS-LOCAL CACHE
+================================================================
+
+Allowed only when non-authoritative and safe to lose.
+
+
+================================================================
+PART BW — PROCESS-LOCAL RATE LIMIT
+================================================================
+
+If single instance:
+may be acceptable source-backed.
+
+If multi-instance and security requires global limit:
+shared strategy required.
+
+Do not automatically add Redis unless necessary.
+
+
+================================================================
+PART BX — OAUTH PENDING STATE
+================================================================
+
+If multi-instance:
+callback may hit another instance.
+
+Must be durable/shared or deployment must guarantee/source-backed routing.
+
+No silent break.
+
+
+================================================================
+PART BY — SOCKET.IO
+================================================================
+
+If actual and multi-instance:
+shared transport/backplane or provider solution required.
+
+No fake cross-instance support.
+
+
+================================================================
+PART BZ — ASYNC JOBS
+================================================================
+
+If actual:
+must not be lost on process restart unless source accepts best effort.
+
+
+================================================================
+PART CA — BACKUP INVENTORY
+================================================================
+
+Reconcile actual:
+
+database backup.
+storage backup/recovery.
+configuration.
+secrets.
+deployment artifacts.
+
+
+================================================================
+PART CB — DATABASE BACKUP
+================================================================
+
+Prompt 2 tested local logical backup/restore.
+
+Now classify production:
+
+managed backup status.
+retention.
+PITR actual/N/A.
+manual backup requirement.
+
+
+================================================================
+PART CC — BACKUP STATUS HONESTY
+================================================================
+
+Do not claim provider backup enabled unless actually verified.
+
+
+================================================================
+PART CD — BACKUP SCHEDULE
+================================================================
+
+Only source/provider-backed.
+
+Do not invent cron if managed provider handles.
+
+
+================================================================
+PART CE — BACKUP RETENTION
+================================================================
+
+Source/business/plan.
+
+Avoid infinite retention without need.
+
+
+================================================================
+PART CF — BACKUP SECURITY
+================================================================
+
+Backups contain private student data.
+
+No public bucket/repo/local shared path.
+
+
+================================================================
+PART CG — RESTORE TEST
+================================================================
+
+Run again in isolated environment using current latest schema.
+
+Must verify:
+
+schema.
+constraints.
+RLS.
+functions.
+triggers.
+domain data.
+auth identity mapping actual.
+device token schema actual.
+
+
+================================================================
+PART CH — RESTORE TIME
+================================================================
+
+Measure/record approximate actual test duration only if useful.
+
+Do not invent production RTO from tiny test DB.
+
+
+================================================================
+PART CI — RESTORE VALIDATION
+================================================================
+
+Run representative:
+
+Student auth.
+Grade access.
+Attendance.
+Assignment.
+Assessment.
+Notification.
+Support.
+Audit.
+Report.
+file metadata.
+
+
+================================================================
+PART CJ — PITR
+================================================================
+
+Only source/provider-backed.
+
+If unavailable:
+N/A/DEFERRED.
+
+Do not block unless Master Architecture requires.
+
+
+================================================================
+PART CK — STORAGE RECOVERY
+================================================================
+
+Database backup does NOT restore objects.
+
+Classify:
+
+critical persistent files.
+temporary exports.
+branding/public assets actual.
+
+
+================================================================
+PART CL — STORAGE OBJECT LOSS
+================================================================
+
+Simulate metadata exists/object missing.
+
+Safe UX + operational signal.
+
+No silent corruption.
+
+
+================================================================
+PART CM — STORAGE BACKUP CAPABILITY
+================================================================
+
+Verify actual provider if available.
+
+Otherwise operational dependency.
+
+
+================================================================
+PART CN — TEMPORARY EXPORTS
+================================================================
+
+Regenerable:
+may not require long-term backup.
+
+Source actual.
+
+
+================================================================
+PART CO — SUBMISSIONS / ACADEMIC FILES
+================================================================
+
+May require stronger recovery.
+
+Document actual requirement.
+
+
+================================================================
+PART CP — CONFIG BACKUP
+================================================================
+
+Infrastructure config stored in repo minus secrets.
+
+Secret-store values require separate operational recovery/rotation strategy.
+
+
+================================================================
+PART CQ — SECRET RECOVERY
+================================================================
+
+Do not "backup secrets" into repository.
+
+Use provider secret management/source-backed procedure.
+
+
+================================================================
+PART CR — DEPLOYMENT ARTIFACT RECOVERY
+================================================================
+
+Previous Web/API artifact/version available if host supports rollback.
+
+Classify actual.
+
+
+================================================================
+PART CS — DISASTER SCENARIOS
+================================================================
+
+At minimum define response for:
+
+DB loss/corruption.
+Storage object loss.
+API bad deploy.
+Web bad deploy.
+Auth credential leak.
+DB credential leak.
+Storage service-role leak.
+OAuth secret leak.
+Push credential leak actual.
+DNS issue.
+TLS issue.
+
+
+================================================================
+PART CT — RTO
+================================================================
+
+Recovery Time Objective only if source/business requirement exists.
+
+Do not invent SLA.
+
+If unspecified:
+document operational target as UNDEFINED / TO BE DECIDED, not fake number.
+
+
+================================================================
+PART CU — RPO
+================================================================
+
+Same.
+
+
+================================================================
+PART CV — SECRET ROTATION ARCHITECTURE
+================================================================
+
+Verify secrets can change by environment/deployment configuration.
+
+No code modification required.
+
+
+================================================================
+PART CW — DB PASSWORD ROTATION
+================================================================
+
+Procedure conceptually:
+
+create/obtain replacement credential.
+update secret store.
+roll API safely.
+verify.
+revoke old.
+
+Actual provider capabilities first.
+
+
+================================================================
+PART CX — STORAGE SERVICE ROLE ROTATION
+================================================================
+
+Same.
+
+
+================================================================
+PART CY — AUTH SERVICE ROLE ROTATION
+================================================================
+
+Same.
+
+
+================================================================
+PART CZ — APP JWT SIGNING SECRET ROTATION
+================================================================
+
+If app-issued symmetric JWT actual:
+review rotation impact.
+
+Do not break all sessions accidentally unless incident requires.
+
+If current architecture lacks key versioning and source doesn't require seamless rotation:
+document outage/session invalidation implication honestly.
+
+
+================================================================
+PART DA — OAUTH CLIENT SECRET ROTATION
+================================================================
+
+Google actual.
+
+No secret in client.
+
+
+================================================================
+PART DB — APPLE PRIVATE KEY ROTATION
+================================================================
+
+Actual only.
+
+
+================================================================
+PART DC — APNS KEY ROTATION
+================================================================
+
+Only if Push actual.
+
+
+================================================================
+PART DD — FCM SERVICE ACCOUNT ROTATION
+================================================================
+
+Only if Push actual.
+
+
+================================================================
+PART DE — LEAKED SECRET INCIDENT
+================================================================
+
+If secret is suspected compromised:
+
+1. rotate.
+2. revoke old.
+3. inspect logs/audit.
+4. invalidate affected sessions if relevant.
+5. validate no source/client exposure remains.
+6. document incident.
+
+No need to expose secret.
+
+
+================================================================
+PART DF — SECRET SCAN
+================================================================
+
+Repository.
+Web build.
+Native bundle.
+deployment artifacts.
+logs.
+
+Again.
+
+
+================================================================
+PART DG — LOG RETENTION
+================================================================
+
+Use host/source-backed settings.
+
+Avoid indefinite sensitive operational log retention.
+
+
+================================================================
+PART DH — LOG PRIVACY
+================================================================
+
+No full:
+
+Support body.
+Assessment answers.
+Grade payload.
+Authorization.
+cookies.
+signed URLs.
+device tokens.
+
+
+================================================================
+PART DI — ALERTING
+================================================================
+
+If no alerting system exists and Master Architecture doesn't require vendor:
+do not add.
+
+Define which failures would warrant alerting for future ops:
+
+readiness failures.
+DB connection failures.
+5xx spike.
+auth failure spike.
+storage failures.
+migration failure.
+
+Actual implementation only if current host supports/source-backed.
+
+
+================================================================
+PART DJ — OBSERVABILITY BASELINE
+================================================================
+
+Must be possible to answer:
+
+Is API alive?
+Is API ready?
+Are DB connections failing?
+Are uploads failing?
+Are auth callbacks failing?
+Are 5xx increasing?
+Are migrations failing?
+
+without exposing private data.
+
+
+================================================================
+PART DK — ERROR BUDGET / SLO
+================================================================
+
+Do not invent enterprise SLO if source doesn't define.
+
+N/A unless actual.
+
+
+================================================================
+PART DL — INCIDENT SEVERITY
+================================================================
+
+Create/reuse concise levels only if useful.
+
+Example conceptual:
+
+SEV-1:
+data breach / major outage / data corruption.
+
+SEV-2:
+major feature/provider outage.
+
+SEV-3:
+degraded noncritical service.
+
+Do not overbuild.
+
+
+================================================================
+PART DM — INCIDENT RUNBOOK
+================================================================
+
+Minimal:
+
+detect.
+contain.
+protect data.
+rotate/revoke if needed.
+restore.
+validate.
+communicate internally.
+post-incident follow-up.
+
+No giant report.
+
+
+================================================================
+PART DN — DATABASE INCIDENT RUNBOOK
+================================================================
+
+Include:
+
+stop risky writes if needed.
+verify backup.
+restore isolated.
+validate.
+cutover.
+audit.
+
+
+================================================================
+PART DO — AUTH INCIDENT RUNBOOK
+================================================================
+
+Credential/session compromise.
+
+Rotate/revoke/invalidate as appropriate.
+
+
+================================================================
+PART DP — STORAGE INCIDENT RUNBOOK
+================================================================
+
+Provider outage/object loss.
+
+Preserve metadata.
+avoid mass deletion.
+
+
+================================================================
+PART DQ — DEPLOYMENT INCIDENT RUNBOOK
+================================================================
+
+Bad release:
+rollback code if compatible.
+forward-fix DB where needed.
+
+
+================================================================
+PART DR — DNS/TLS INCIDENT RUNBOOK
+================================================================
+
+No HTTP downgrade.
+
+
+================================================================
+PART DS — REALTIME INCIDENT
+================================================================
+
+Use API fallback.
+
+
+================================================================
+PART DT — PUSH INCIDENT
+================================================================
+
+Canonical Notifications continue.
+
+
+================================================================
+PART DU — LOAD TEST ENVIRONMENT
+================================================================
+
+Use:
+
+local isolated production-like
+or staging if actual.
+
+Do not load-test live production by default.
+
+
+================================================================
+PART DV — LOAD TEST TOOLING
+================================================================
+
+Reuse existing tools if present.
+
+If absent:
+a minimal script/test tool may be added as dev-only only if justified.
+
+Do not install huge performance platform.
+
+
+================================================================
+PART DW — LOAD TEST SCENARIOS
+================================================================
+
+Representative:
+
+1. login/read dashboard.
+2. notification list.
+3. Grade read.
+4. Attendance read.
+5. assignment list.
+6. report query.
+7. export bounded.
+8. file upload bounded.
+9. file download.
+10. Support read/write actual.
+
+
+================================================================
+PART DX — AUTH LOAD
+================================================================
+
+Do NOT brute-force actual production provider.
+
+Use local/mock/test provider.
+
+
+================================================================
+PART DY — REPORT LOAD
+================================================================
+
+Measure:
+
+p50/p95 if tooling available.
+error rate.
+memory.
+DB pool pressure.
+
+Do not invent strict SLA if none specified.
+
+
+================================================================
+PART DZ — FILE LOAD
+================================================================
+
+Concurrent uploads/downloads within product limits.
+
+
+================================================================
+PART EA — REALTIME LOAD
+================================================================
+
+Only if source-backed.
+
+Simulate reasonable subscription count.
+
+No need for massive internet-scale benchmark.
+
+
+================================================================
+PART EB — PUSH LOAD
+================================================================
+
+If Push actual:
+use fake provider for bulk test.
+
+Do not send thousands of real pushes.
+
+
+================================================================
+PART EC — CONCURRENCY SAFETY
+================================================================
+
+No cross-user/cross-tenant data leak under concurrent load.
+
+
+================================================================
+PART ED — RESPONSE MIXUP TEST
+================================================================
+
+Concurrent users/tenants:
+verify no cached/context contamination.
+
+
+================================================================
+PART EE — RLS UNDER LOAD
+================================================================
+
+Representative A/B tenant queries concurrent.
+
+
+================================================================
+PART EF — USER A/B AUTH UNDER LOAD
+================================================================
+
+No context bleed.
+
+
+================================================================
+PART EG — MEMORY GROWTH
+================================================================
+
+Repeated test cycles should not show obvious unbounded growth due listener/cache leak.
+
+
+================================================================
+PART EH — LISTENER LEAK
+================================================================
+
+Realtime/native listeners stable.
+
+
+================================================================
+PART EI — CONNECTION GROWTH
+================================================================
+
+DB connection count bounded.
+
+
+================================================================
+PART EJ — FILE DESCRIPTOR GROWTH
+================================================================
+
+If inspectable:
+no obvious leak from streams/uploads.
+
+
+================================================================
+PART EK — TEMP FILE GROWTH
+================================================================
+
+Uploads/exports clean temporary artifacts.
+
+
+================================================================
+PART EL — CACHE GROWTH
+================================================================
+
+Server cache bounded/non-authoritative.
+
+
+================================================================
+PART EM — QUERY CACHE CLIENT
+================================================================
+
+No unlimited retention of old user/tenant private caches.
+
+
+================================================================
+PART EN — COST AMPLIFICATION INVENTORY
+================================================================
+
+Identify operations that may create high provider cost:
+
+large downloads.
+large uploads.
+reports.
+exports.
+realtime subscriptions.
+Push fanout.
+auth email resend.
+storage signed URLs.
+frequent polling.
+
+
+================================================================
+PART EO — COST GUARDRAILS
+================================================================
+
+Use product/source-safe bounds.
+
+Examples:
+
+pagination.
+export bounds.
+rate limits.
+retention.
+reconnect backoff.
+no aggressive polling.
+
+No user effort caps unrelated to platform cost/product rules.
+
+
+================================================================
+PART EP — STORAGE COST
+================================================================
+
+Temporary exports cleaned.
+
+Orphan files reconciled.
+
+No duplicate object copies from retries.
+
+
+================================================================
+PART EQ — DATABASE COST
+================================================================
+
+Avoid unnecessary full scans/polling.
+
+Pool sizing sane.
+
+
+================================================================
+PART ER — REALTIME COST
+================================================================
+
+No channel-per-row explosion.
+
+
+================================================================
+PART ES — PUSH COST
+================================================================
+
+No duplicate send loops.
+
+
+================================================================
+PART ET — EMAIL COST
+================================================================
+
+Resend rate limit if actual.
+
+
+================================================================
+PART EU — RETENTION INVENTORY
+================================================================
+
+Classify:
+
+DB academic history.
+Audit.
+Notifications.
+Support.
+files.
+exports.
+device tokens actual.
+logs.
+
+
+================================================================
+PART EV — RETENTION SOURCE
+================================================================
+
+Do not invent legal retention periods.
+
+
+================================================================
+PART EW — EXPORT RETENTION
+================================================================
+
+Use Phase 9 source-backed value/behavior.
+
+
+================================================================
+PART EX — TEMP FILE CLEANUP
+================================================================
+
+Safe.
+
+
+================================================================
+PART EY — ORPHAN STORAGE CLEANUP
+================================================================
+
+Conservative.
+
+Dry-run first if command exists.
+
+
+================================================================
+PART EZ — INVALID DEVICE TOKEN CLEANUP
+================================================================
+
+Actual only.
+
+
+================================================================
+PART FA — EXPIRED AUTH TRANSACTIONS
+================================================================
+
+Cleanup pending OAuth/reset state actual.
+
+
+================================================================
+PART FB — EXPIRED REFRESH SESSIONS
+================================================================
+
+Current architecture cleanup actual.
+
+
+================================================================
+PART FC — CLEANUP JOB ARCHITECTURE
+================================================================
+
+Do not add cron/worker unless source requires.
+
+If cleanup can run opportunistically/admin command/manual ops safely, use actual approach.
+
+
+================================================================
+PART FD — DESTRUCTIVE SCRIPT SAFETY
+================================================================
+
+Audit commands that can:
+
+drop DB.
+reset DB.
+delete storage.
+seed.
+purge exports.
+delete tenant.
+clear sessions.
+
+Production safeguards mandatory.
+
+
+================================================================
+PART FE — ENV GUARD
+================================================================
+
+Destructive commands must reject production unless explicit controlled procedure where absolutely necessary.
+
+
+================================================================
+PART FF — CONFIRMATION
+================================================================
+
+Do not make automated test require user prompt, but production destructive operation should not be easy accidental one-liner.
+
+
+================================================================
+PART FG — TARGET DISPLAY
+================================================================
+
+Safe tooling may print target environment/host without credentials before destructive action.
+
+
+================================================================
+PART FH — BACKUP PRECONDITION
+================================================================
+
+High-risk production DB migration/change should require verified backup/recovery state according to Prompt 6/ops plan.
+
+
+================================================================
+PART FI — RESET SCRIPT
+================================================================
+
+Never use generic DATABASE_URL with destructive reset if it could point production.
+
+
+================================================================
+PART FJ — STORAGE PURGE
+================================================================
+
+No raw bucket wipe command in normal app scripts.
+
+
+================================================================
+PART FK — PLATFORM ADMIN DANGEROUS ACTIONS
+================================================================
+
+No new "delete all tenant data" operational UI unless source requires.
+
+Out of scope.
+
+
+================================================================
+PART FL — AUDIT DANGEROUS OPERATIONS
+================================================================
+
+If existing admin destructive operations:
+ensure audit/source policy.
+
+
+================================================================
+PART FM — SECURITY HEADERS RECHECK
+================================================================
+
+CSP.
+HSTS actual.
+nosniff.
+referrer.
+permissions policy.
+
+No regression.
+
+
+================================================================
+PART FN — CORS RECHECK
+================================================================
+
+Attack suffix/path/port.
+
+
+================================================================
+PART FO — CSRF RECHECK
+================================================================
+
+State-changing endpoints.
+
+
+================================================================
+PART FP — SESSION RECHECK
+================================================================
+
+Rotation/replay/logout.
+
+
+================================================================
+PART FQ — JWT RECHECK
+================================================================
+
+Signature/issuer/audience.
+
+
+================================================================
+PART FR — DEEP LINK RECHECK
+================================================================
+
+No external/open redirect.
+
+
+================================================================
+PART FS — FILE SECURITY RECHECK
+================================================================
+
+Peer/cross-Tenant/object-key guessing.
+
+
+================================================================
+PART FT — REPORT SECURITY RECHECK
+================================================================
+
+Filters not authorization.
+
+
+================================================================
+PART FU — GRADE SECURITY RECHECK
+================================================================
+
+Unreleased privacy.
+
+
+================================================================
+PART FV — ASSESSMENT SECURITY RECHECK
+================================================================
+
+Answer key.
+
+
+================================================================
+PART FW — SUPPORT SECURITY RECHECK
+================================================================
+
+Internal notes.
+
+
+================================================================
+PART FX — NOTIFICATION SECURITY RECHECK
+================================================================
+
+Audience.
+
+
+================================================================
+PART FY — PLATFORM ADMIN RECHECK
+================================================================
+
+No implicit academic access.
+
+
+================================================================
+PART FZ — RLS RECHECK
+================================================================
+
+Runtime role and transaction-local context.
+
+
+================================================================
+PART GA — RATE LIMIT HEADERS
+================================================================
+
+If current API exposes:
+do not leak internal config unnecessarily.
+
+Use standard behavior.
+
+
+================================================================
+PART GB — RATE LIMIT 429
+================================================================
+
+Client must not treat as auth failure.
+
+
+================================================================
+PART GC — RETRY-AFTER
+================================================================
+
+If actual:
+reasonable.
+
+
+================================================================
+PART GD — DISTRIBUTED RATE LIMIT DECISION
+================================================================
+
+If API actually scales to >1 instance:
+
+decide whether current process-local limiter is:
+
+acceptable approximate protection
+or
+security blocker requiring shared state.
+
+Use actual threats.
+
+Do not add Redis unless needed.
+
+
+================================================================
+PART GE — SHARED STORE IF REQUIRED
+================================================================
+
+If and only if correctness/security demands it:
+choose source-backed minimal provider compatible with deployment.
+
+Could be host/provider-native existing facility.
+
+Do not assume Redis.
+
+
+================================================================
+PART GF — RATE LIMIT FAILURE MODE
+================================================================
+
+If limiter store unavailable:
+decide fail-open vs fail-closed per endpoint.
+
+Auth-sensitive endpoints may differ from normal API.
+
+Source/security first.
+
+
+================================================================
+PART GG — CIRCUIT BREAKERS
+================================================================
+
+Do not add generic circuit-breaker library unless actual repeated provider failure causes cascading issues.
+
+Simple bounded timeout/backoff may suffice.
+
+
+================================================================
+PART GH — BULKHEADS
+================================================================
+
+Do not overengineer.
+
+But ensure expensive export/upload doesn't monopolize all DB connections if actual.
+
+
+================================================================
+PART GI — REQUEST CONCURRENCY
+================================================================
+
+If host/framework supports:
+bound high-cost routes where necessary.
+
+
+================================================================
+PART GJ — REPORT CONCURRENCY
+================================================================
+
+If expensive:
+limit per user/tenant/source-backed.
+
+No giant queue unless needed.
+
+
+================================================================
+PART GK — EXPORT CONCURRENCY
+================================================================
+
+Same.
+
+
+================================================================
+PART GL — UPLOAD CONCURRENCY
+================================================================
+
+Same.
+
+
+================================================================
+PART GM — ASSESSMENT CONCURRENCY
+================================================================
+
+Preserve correctness, not arbitrary rate cap.
+
+
+================================================================
+PART GN — DATABASE INDEX CHECK
+================================================================
+
+Review actual slow query evidence before new indexes.
+
+If actual high-cost critical query lacks necessary index:
+add source-backed migration and test.
+
+Do not add speculative indexes everywhere.
+
+
+================================================================
+PART GO — INDEX WRITE COST
+================================================================
+
+Do not over-index.
+
+
+================================================================
+PART GP — EXPLAIN
+================================================================
+
+Use EXPLAIN/EXPLAIN ANALYZE only on safe test data/environment.
+
+Do not leak production private data.
+
+
+================================================================
+PART GQ — QUERY TIMEOUT BOUNDS
+================================================================
+
+If current report/export query can run indefinitely:
+bound safely.
+
+Do not set too-low global timeout.
+
+
+================================================================
+PART GR — STREAMING EXPORT
+================================================================
+
+If actual large export:
+prefer memory-safe implementation.
+
+Do not redesign if bounded dataset already safe.
+
+
+================================================================
+PART GS — PAGINATION MAX
+================================================================
+
+Server-enforced max.
+
+Client cannot request million-row page.
+
+
+================================================================
+PART GT — SEARCH
+================================================================
+
+Bound search length/complexity.
+
+No regex/ReDoS if actual dynamic regex used.
+
+
+================================================================
+PART GU — REGEX AUDIT
+================================================================
+
+Search security-sensitive regex for catastrophic backtracking if user-controlled input.
+
+Fix only actual issue.
+
+
+================================================================
+PART GV — JSON BODY SIZE
+================================================================
+
+Bound.
+
+
+================================================================
+PART GW — FORM/MULTIPART BODY SIZE
+================================================================
+
+Bound to source-backed file max.
+
+
+================================================================
+PART GX — COMPRESSION BOMB
+================================================================
+
+If server decompresses user archives:
+audit.
+
+If no archive processing:
+N/A.
+
+
+================================================================
+PART GY — PDF PROCESSING
+================================================================
+
+If server parses PDFs:
+bound size/time.
+
+Do not trust malformed PDFs.
+
+If only stores/streams:
+N/A.
+
+
+================================================================
+PART GZ — IMAGE PROCESSING
+================================================================
+
+If source-backed transformations:
+bound dimensions/size.
+
+Otherwise N/A.
+
+
+================================================================
+PART HA — CSV FORMULA INJECTION
+================================================================
+
+Phase 9 exports:
+review Excel/CSV cells beginning with:
+
+=
++
+-
+@
+
+if user-generated content can appear.
+
+Mitigate according to current export strategy without corrupting legitimate data semantics.
+
+
+================================================================
+PART HB — XLSX FORMULA INJECTION
+================================================================
+
+Same.
+
+
+================================================================
+PART HC — PDF EXPORT INJECTION
+================================================================
+
+User text treated as text, not executable HTML/script.
+
+
+================================================================
+PART HD — ZIP SLIP
+================================================================
+
+If app extracts archives:
+block.
+
+If not:
+N/A.
+
+
+================================================================
+PART HE — SSRF
+================================================================
+
+Search server-side URL fetch behavior.
+
+Potential sources:
+
+external embeds.
+OAuth.
+webhooks actual.
+remote file import actual.
+
+If no arbitrary server fetch:
+N/A.
+
+If present:
+strict allowlist/protocol/IP safeguards.
+
+
+================================================================
+PART HF — OPEN REDIRECT
+================================================================
+
+Re-run auth/deep-link tests.
+
+
+================================================================
+PART HG — HOST HEADER INJECTION
+================================================================
+
+Re-run.
+
+
+================================================================
+PART HH — HEADER INJECTION
+================================================================
+
+Filename and redirect values.
+
+
+================================================================
+PART HI — XSS
+================================================================
+
+Notifications.
+Support.
+user names.
+filenames.
+announcements.
+
+Phase 10 UI remains safe.
+
+
+================================================================
+PART HJ — SQL INJECTION
+================================================================
+
+Dynamic filters/sorts/reports.
+
+Use Drizzle parameterization/allowlists.
+
+
+================================================================
+PART HK — SORT FIELD INJECTION
+================================================================
+
+Server maps allowed sort keys.
+
+Do not interpolate raw column names from user.
+
+
+================================================================
+PART HL — EXPORT FIELD SELECTION
+================================================================
+
+Authorized allowlist.
+
+
+================================================================
+PART HM — PATH TRAVERSAL
+================================================================
+
+Storage/local provider.
+
+
+================================================================
+PART HN — COMMAND INJECTION
+================================================================
+
+Deployment/export/file utilities.
+
+No shell command using raw user input.
+
+
+================================================================
+PART HO — PROTOTYPE POLLUTION
+================================================================
+
+No unsafe deep-merge of untrusted objects.
+
+
+================================================================
+PART HP — MASS ASSIGNMENT
+================================================================
+
+Zod DTOs restrict fields.
+
+Client cannot submit role/tenant/owner fields to privileged mutations unless expected.
+
+
+================================================================
+PART HQ — IDOR
+================================================================
+
+Representative resource IDs:
+
+grade.
+attendance.
+submission.
+file.
+support ticket.
+report.
+notification.
+
+Cross-user/tenant blocked.
+
+
+================================================================
+PART HR — ENUMERATION
+================================================================
+
+Private resource existence not leaked unnecessarily.
+
+
+================================================================
+PART HS — TIMING
+================================================================
+
+No need for exotic constant-time resource existence protections beyond auth credentials/security primitives.
+
+Do not overengineer.
+
+
+================================================================
+PART HT — PASSWORD SECURITY
+================================================================
+
+Local provider hash current secure.
+
+Production provider owns production password path actual.
+
+No plaintext.
+
+
+================================================================
+PART HU — TOKEN ENTROPY
+================================================================
+
+Local reset/refresh/OAuth opaque tokens:
+cryptographically secure.
+
+No Math.random.
+
+
+================================================================
+PART HV — RANDOM IDS
+================================================================
+
+Use secure UUID/crypto source.
+
+
+================================================================
+PART HW — CLOCK DEPENDENCE
+================================================================
+
+Server time canonical.
+
+No client-only expiry security.
+
+
+================================================================
+PART HX — AUDIT INTEGRITY
+================================================================
+
+Application Audit records remain immutable/source-backed.
+
+Do not allow ordinary tenant user to edit Audit history.
+
+
+================================================================
+PART HY — AUDIT AVAILABILITY
+================================================================
+
+Audit insert failure behavior according to current transaction semantics.
+
+Do not silently ignore critical audit where source requires.
+
+
+================================================================
+PART HZ — LOG VS AUDIT
+================================================================
+
+Still separate.
+
+
+================================================================
+PART IA — BACKUP RESTORE AUTHORIZATION
+================================================================
+
+Restored DB must not accidentally reset RLS/grants.
+
+Test.
+
+
+================================================================
+PART IB — RESTORE SECRETS
+================================================================
+
+Backups do not need current deployment secrets in DB unless schema legitimately stores encrypted operational values.
+
+Avoid.
+
+
+================================================================
+PART IC — BACKUP ENV MIXUP
+================================================================
+
+Restore tooling must require explicit target.
+
+No default production destination.
+
+
+================================================================
+PART ID — SNAPSHOT AGE
+================================================================
+
+If managed backup actual:
+record actual retention/status only if verified.
+
+
+================================================================
+PART IE — RPO GAP
+================================================================
+
+If backup interval unknown:
+do not claim zero data loss.
+
+
+================================================================
+PART IF — DISASTER RECOVERY CLAIM
+================================================================
+
+Only say READY if restore path actually demonstrated at repository/local/provider level required by source.
+
+
+================================================================
+PART IG — STORAGE RECOVERY GAP
+================================================================
+
+If provider lacks verified backup for critical files:
+this may remain a Phase-12 blocker depending Master Architecture/business requirements.
+
+Do not hide.
+
+
+================================================================
+PART IH — AUTH PROVIDER RECOVERY
+================================================================
+
+External provider outage not solved by DB backup.
+
+Application identity mapping preserved.
+
+
+================================================================
+PART II — DOMAIN PROVIDER LOSS
+================================================================
+
+If Supabase project itself unavailable:
+recovery depends provider backups/config.
+
+Document honestly.
+
+
+================================================================
+PART IJ — REGION OUTAGE
+================================================================
+
+Do not invent multi-region failover unless source requires.
+
+Single-region limitation can be accepted/documented if source allows.
+
+
+================================================================
+PART IK — HIGH AVAILABILITY
+================================================================
+
+Do not claim multi-region HA.
+
+
+================================================================
+PART IL — SINGLE POINTS OF FAILURE
+================================================================
+
+List actual:
+
+single API instance.
+single DB region.
+single storage provider.
+single auth provider.
+
+Only if true.
+
+No need to eliminate every SPOF unless source requires.
+
+
+================================================================
+PART IM — OPERATIONAL ACCEPTANCE
+================================================================
+
+Classify each SPOF:
+
+ACCEPTED
+MITIGATED
+BLOCKER
+DEFERRED.
+
+
+================================================================
+PART IN — COST BUDGET
+================================================================
+
+If no explicit budget:
+do not invent currency limits.
+
+Identify variable-cost dimensions only.
+
+
+================================================================
+PART IO — RESOURCE ALERT THRESHOLDS
+================================================================
+
+Do not invent hard alert thresholds without baseline.
+
+Use host/provider defaults/source if actual.
+
+
+================================================================
+PART IP — PERFORMANCE BASELINE
+================================================================
+
+Record actual test results only.
+
+No arbitrary target like "p95 < 200ms" unless source defines.
+
+
+================================================================
+PART IQ — REGRESSION DETECTION
+================================================================
+
+Compare before/after Prompt 7 if measurable.
+
+Do not manufacture numbers.
+
+
+================================================================
+PART IR — CLIENT PERFORMANCE
+================================================================
+
+Prompt 7 primarily production backend/ops.
+
+Still ensure no new heavy client polling/listeners.
+
+
+================================================================
+PART IS — WEB BUNDLE SIZE
+================================================================
+
+Do not optimize unless Prompt 7 changes cause clear regression.
+
+
+================================================================
+PART IT — NATIVE PERFORMANCE
+================================================================
+
+No new background loops.
+
+
+================================================================
+PART IU — BATTERY / NETWORK
+================================================================
+
+Realtime reconnect/polling must remain bounded.
+
+
+================================================================
+PART IV — OFFLINE
+================================================================
+
+No false offline success.
+
+Mutations not queued blindly unless source explicitly supports.
+
+
+================================================================
+PART IW — RETRY QUEUE
+================================================================
+
+Do not add offline mutation queue.
+
+
+================================================================
+PART IX — USER-FACING FAILURE UX
+================================================================
+
+Provider outage should map to existing localized safe errors.
+
+No raw technical details.
+
+
+================================================================
+PART IY — ADMIN OPERATIONAL UX
+================================================================
+
+Do not add huge admin monitoring dashboard unless source requires.
+
+Ops can use logs/host provider.
+
+
+================================================================
+PART IZ — RUNBOOK STORAGE
+================================================================
+
+Use existing docs location.
+
+Minimal concise operational docs.
+
+No giant generated report.
+
+
+================================================================
+PART JA — REQUIRED RUNBOOKS
+================================================================
+
+At minimum, if source warrants:
+
+1. deploy/rollback.
+2. DB backup/restore.
+3. leaked secret rotation.
+4. DB outage.
+5. storage outage.
+6. auth provider outage.
+7. bad migration.
+8. DNS/TLS failure.
+
+Push/Realtime runbook if actual.
+
+
+================================================================
+PART JB — RUNBOOK CREDENTIALS
+================================================================
+
+No secret values.
+
+
+================================================================
+PART JC — RUNBOOK COMMANDS
+================================================================
+
+Commands should use placeholders/env names.
+
+Do not include destructive production command without safeguards/context.
+
+
+================================================================
+PART JD — RUNBOOK OWNERS
+================================================================
+
+Do not invent team roles/people if unknown.
+
+
+================================================================
+PART JE — RUNBOOK CONTACTS
+================================================================
+
+Do not invent.
+
+
+================================================================
+PART JF — OPERATIONAL CHECKLIST
+================================================================
+
+Concise predeploy/postdeploy.
+
+Reuse Prompt 6.
+
+
+================================================================
+PART JG — INCIDENT DATA PRESERVATION
+================================================================
+
+Do not delete logs/audit evidence during incident cleanup unnecessarily.
+
+
+================================================================
+PART JH — USER DATA BREACH
+================================================================
+
+No legal/compliance process invention if source doesn't specify jurisdictional requirements.
+
+But flag breach as severe security incident.
+
+
+================================================================
+PART JI — COMPROMISED SESSION
+================================================================
+
+Current session revocation mechanics.
+
+
+================================================================
+PART JJ — ALL-SESSION INVALIDATION
+================================================================
+
+Only if source/current backend supports.
+
+If not:
+document limitation.
+
+Do not invent global logout feature unless required.
+
+
+================================================================
+PART JK — DB CREDENTIAL LEAK
+================================================================
+
+Rotate immediately.
+
+API restart/rollout.
+
+Revoke old credential.
+
+Review unauthorized access signs.
+
+
+================================================================
+PART JL — SERVICE ROLE LEAK
+================================================================
+
+Highest priority.
+
+Rotate.
+audit storage/auth operations.
+scan bundles/repo/logs.
+
+
+================================================================
+PART JM — OAUTH SECRET LEAK
+================================================================
+
+Rotate provider secret.
+
+No client change unless public ID changed.
+
+
+================================================================
+PART JN — SIGNING SECRET LEAK
+================================================================
+
+Potential session/JWT invalidation.
+
+Document actual impact.
+
+
+================================================================
+PART JO — APNS/FCM LEAK
+================================================================
+
+Actual only.
+
+
+================================================================
+PART JP — BACKUP CREDENTIAL LEAK
+================================================================
+
+If actual.
+
+
+================================================================
+PART JQ — DEPLOYMENT TOKEN LEAK
+================================================================
+
+If CI/host token actual.
+
+Rotate externally.
+
+
+================================================================
+PART JR — ERROR TRACKING TOKEN LEAK
+================================================================
+
+Only actual.
+
+
+================================================================
+PART JS — NO SECRET IN URL
+================================================================
+
+Credentials/tokens not in query strings except unavoidable one-time OAuth/reset callback tokens source-backed.
+
+Those must be redacted from logs.
+
+
+================================================================
+PART JT — REFERER
+================================================================
+
+Callback/token pages use safe referrer policy.
+
+
+================================================================
+PART JU — BROWSER HISTORY
+================================================================
+
+Clean sensitive callback parameters after processing where Prompt 4 established.
+
+
+================================================================
+PART JV — RATE LIMIT AUTHORIZED ATTACK
+================================================================
+
+Authenticated malicious user can still abuse expensive endpoints.
+
+Rate limits/resource bounds not only IP-based.
+
+
+================================================================
+PART JW — TENANT FAIRNESS
+================================================================
+
+One tenant should not starve all others through huge exports/uploads where source scale warrants.
+
+Do not build quota billing system unless required.
+
+
+================================================================
+PART JX — BULK OPERATIONS
+================================================================
+
+Bound input count.
+
+No array of 1,000,000 IDs.
+
+
+================================================================
+PART JY — IN CLAUSE
+================================================================
+
+Bound filter arrays.
+
+
+================================================================
+PART JZ — SEARCH QUERY LENGTH
+================================================================
+
+Bound.
+
+
+================================================================
+PART KA — DATE RANGE
+================================================================
+
+Reports:
+source-backed bounds.
+
+
+================================================================
+PART KB — OFFSET ABUSE
+================================================================
+
+Huge offset may be expensive.
+
+If actual issue:
+limit or use current cursor strategy.
+
+
+================================================================
+PART KC — SORT ABUSE
+================================================================
+
+Only indexed/allowed fields if current server supports.
+
+
+================================================================
+PART KD — EXPORT FORMAT ABUSE
+================================================================
+
+CSV/XLSX/PDF same authorization and row limits.
+
+
+================================================================
+PART KE — PDF EXPORT RESOURCE USE
+================================================================
+
+Bound memory/CPU.
+
+
+================================================================
+PART KF — CSV INJECTION
+================================================================
+
+Test.
+
+
+================================================================
+PART KG — XLSX INJECTION
+================================================================
+
+Test.
+
+
+================================================================
+PART KH — SUPPORT ATTACHMENT ABUSE
+================================================================
+
+File type/size + rate.
+
+
+================================================================
+PART KI — NOTIFICATION MARK-READ ABUSE
+================================================================
+
+Only own notifications.
+
+
+================================================================
+PART KJ — MARK-ALL-READ
+================================================================
+
+Own scope only.
+
+
+================================================================
+PART KK — PUSH TOKEN ABUSE
+================================================================
+
+If actual:
+registration rate + own auth.
+
+
+================================================================
+PART KL — REALTIME SUBSCRIPTION ABUSE
+================================================================
+
+No arbitrary channel/resource IDs granting data.
+
+
+================================================================
+PART KM — SESSION CREATION ABUSE
+================================================================
+
+Login/refresh bounded.
+
+
+================================================================
+PART KN — OAUTH CALLBACK REPLAY
+================================================================
+
+Still blocked.
+
+
+================================================================
+PART KO — CSRF LOAD
+================================================================
+
+Invalid CSRF doesn't trigger expensive backend work first.
+
+
+================================================================
+PART KP — RLS AS BACKSTOP
+================================================================
+
+Over-broad app query still cross-tenant blocked.
+
+
+================================================================
+PART KQ — RLS PERFORMANCE
+================================================================
+
+Policies should not cause catastrophic query behavior on representative data.
+
+If actual slow:
+optimize safely.
+
+
+================================================================
+PART KR — INDEXES FOR RLS
+================================================================
+
+Tenant/resource columns indexed where current schema/query load needs.
+
+Only actual evidence/source.
+
+
+================================================================
+PART KS — DATABASE VACUUM
+================================================================
+
+Managed provider normal behavior.
+
+No custom tuning without evidence.
+
+
+================================================================
+PART KT — DB STORAGE GROWTH
+================================================================
+
+Identify high-growth tables:
+
+Audit.
+Notifications.
+refresh sessions.
+device tokens actual.
+Support.
+attempts.
+
+No arbitrary purge.
+
+
+================================================================
+PART KU — AUDIT GROWTH
+================================================================
+
+Retention source-backed.
+
+
+================================================================
+PART KV — REFRESH SESSION CLEANUP
+================================================================
+
+Expired records cleanup actual.
+
+
+================================================================
+PART KW — OAUTH TRANSACTION CLEANUP
+================================================================
+
+Expired rows actual.
+
+
+================================================================
+PART KX — RESET TOKENS CLEANUP
+================================================================
+
+Actual.
+
+
+================================================================
+PART KY — NOTIFICATION RETENTION
+================================================================
+
+Actual.
+
+
+================================================================
+PART KZ — DEVICE TOKEN RETENTION
+================================================================
+
+Actual/N/A.
+
+
+================================================================
+PART LA — STORAGE OBJECT GROWTH
+================================================================
+
+Orphan/temporary cleanup.
+
+
+================================================================
+PART LB — EXPORT FILE GROWTH
+================================================================
+
+Source-backed expiry.
+
+
+================================================================
+PART LC — LOCAL TEMP GROWTH
+================================================================
+
+Clean.
+
+
+================================================================
+PART LD — CRON REQUIREMENT
+================================================================
+
+If cleanup genuinely requires scheduled work:
+determine source-backed minimal scheduler compatible with host.
+
+Do not install queue framework merely for cron.
+
+
+================================================================
+PART LE — MANUAL MAINTENANCE COMMAND
+================================================================
+
+If acceptable at current scale:
+document.
+
+Do not pretend automatic.
+
+
+================================================================
+PART LF — PROVIDER-NATIVE SCHEDULER
+================================================================
+
+Use only if actual host/source supports and needed.
+
+
+================================================================
+PART LG — DATABASE SCHEDULER
+================================================================
+
+Do not move application domain cleanup into DB cron unless source supports.
+
+
+================================================================
+PART LH — SAFE CLEANUP QUERY
+================================================================
+
+Bound batches.
+
+No table-locking huge delete if large data.
+
+
+================================================================
+PART LI — BATCH DELETE
+================================================================
+
+If actual high-volume cleanup:
+bounded.
+
+Otherwise no premature optimization.
+
+
+================================================================
+PART LJ — SOFT DELETE RETENTION
+================================================================
+
+Source rules.
+
+
+================================================================
+PART LK — DATA DELETION REQUESTS
+================================================================
+
+Do not invent privacy/legal workflow.
+
+Out of scope unless product source defines.
+
+
+================================================================
+PART LL — AUDIT VS DELETION
+================================================================
+
+Preserve source integrity.
+
+
+================================================================
+PART LM — SECURITY DEPENDENCY AUDIT
+================================================================
+
+Run current package security/audit mechanism if available and useful.
+
+Do not automatically upgrade major versions.
+
+
+================================================================
+PART LN — VULNERABILITY TRIAGE
+================================================================
+
+Classify actual findings:
+
+runtime reachable.
+dev-only.
+transitive.
+false/non-applicable.
+
+Fix exploitable production issues safely.
+
+
+================================================================
+PART LO — AUTO-FIX
+================================================================
+
+Do not run broad `npm audit fix --force` / major upgrades blindly.
+
+
+================================================================
+PART LP — LOCKFILE INTEGRITY
+================================================================
+
+Preserve.
+
+
+================================================================
+PART LQ — MALICIOUS PACKAGE SCRIPTS
+================================================================
+
+No new questionable dependencies.
+
+
+================================================================
+PART LR — SUPPLY CHAIN
+================================================================
+
+Use existing pinned lockfile/frozen install.
+
+
+================================================================
+PART LS — CI PR SECRETS
+================================================================
+
+Recheck.
+
+
+================================================================
+PART LT — DEPLOY TOKEN SCOPE
+================================================================
+
+If actual:
+least privilege where provider supports.
+
+External configuration may remain manual.
+
+
+================================================================
+PART LU — DATABASE CREDENTIAL PRIVILEGE
+================================================================
+
+Prompt 2 runtime vs migration separation.
+
+
+================================================================
+PART LV — STORAGE SERVICE ROLE SCOPE
+================================================================
+
+Provider may be broad; Fastify auth mandatory.
+
+No client exposure.
+
+
+================================================================
+PART LW — PLATFORM ADMIN SECURITY
+================================================================
+
+Re-run separate operational plane.
+
+
+================================================================
+PART LX — ADMIN SENSITIVE ROUTES
+================================================================
+
+Rate-limit/audit as source-backed.
+
+No public access.
+
+
+================================================================
+PART LY — IMPERSONATION
+================================================================
+
+Do not add.
+
+
+================================================================
+PART LZ — MFA
+================================================================
+
+Do not add unless source requires.
+
+
+================================================================
+PART MA — IP ALLOWLIST
+================================================================
+
+Do not add unless ops/source requires.
+
+
+================================================================
+PART MB — VPN
+================================================================
+
+Do not add.
+
+
+================================================================
+PART MC — WAF
+================================================================
+
+If host has built-in protection:
+can document.
+
+Do not add vendor.
+
+
+================================================================
+PART MD — BOT PROTECTION
+================================================================
+
+Only actual auth abuse needs.
+
+Rate limits may suffice.
+
+
+================================================================
+PART ME — CAPTCHA
+================================================================
+
+Do not add unless source-backed.
+
+
+================================================================
+PART MF — DOS LIMITS
+================================================================
+
+At application layer:
+
+body limits.
+pagination.
+rate limits.
+timeouts.
+bounded concurrency.
+
+
+================================================================
+PART MG — DDOS
+================================================================
+
+Application cannot fully solve network-level DDoS.
+
+Hosting/provider capability classification only.
+
+Do not promise.
+
+
+================================================================
+PART MH — TLS SECURITY
+================================================================
+
+Provider managed.
+
+No custom weak cipher config unless host exposes/source requires.
+
+
+================================================================
+PART MI — HTTPS REDIRECT LOOP
+================================================================
+
+Trusted proxy config verified.
+
+
+================================================================
+PART MJ — COOKIE SECURE LOOP
+================================================================
+
+Same.
+
+
+================================================================
+PART MK — DNS TTL / FAILOVER
+================================================================
+
+Do not overengineer.
+
+
+================================================================
+PART ML — BAD DEPLOY RECOVERY TEST
+================================================================
+
+In local/staging:
+simulate bad config.
+
+Readiness fails.
+rollback previous config/build.
+
+
+================================================================
+PART MM — BAD MIGRATION RECOVERY
+================================================================
+
+Use isolated DB.
+
+Migration failure stops rollout.
+
+No half-start API.
+
+
+================================================================
+PART MN — API VERSION ROLLBACK
+================================================================
+
+Previous compatible version.
+
+No DB down migration automatically.
+
+
+================================================================
+PART MO — WEB VERSION ROLLBACK
+================================================================
+
+Previous static artifact.
+
+
+================================================================
+PART MP — NATIVE OLD CLIENT
+================================================================
+
+Production API still compatible with installed older app/source-supported version.
+
+
+================================================================
+PART MQ — API CONTRACT BREAK CHECK
+================================================================
+
+Prompt 2–7 did not remove/change required routes incompatibly.
+
+
+================================================================
+PART MR — SCHEMA BACKWARD COMPATIBILITY
+================================================================
+
+Deploy migration/API ordering safe.
+
+
+================================================================
+PART MS — FEATURE FLAGS
+================================================================
+
+Not authorization.
+
+Can stage infrastructure only if existing.
+
+
+================================================================
+PART MT — MAINTENANCE MODE
+================================================================
+
+Do not add unless actual recovery requires/source-backed.
+
+
+================================================================
+PART MU — READ-ONLY MODE
+================================================================
+
+Do not invent unless source requires.
+
+
+================================================================
+PART MV — INCIDENT FEATURE DISABLE
+================================================================
+
+Use existing feature flags only if safe.
+
+No hidden bypass.
+
+
+================================================================
+PART MW — DATA CORRUPTION DETECTION
+================================================================
+
+Use constraints/invariants/tests.
+
+No new checksum system.
+
+
+================================================================
+PART MX — DOMAIN INVARIANTS
+================================================================
+
+Re-run:
+
+Academic Year.
+Grades.
+Attendance.
+Assessments.
+Assignments.
+Notifications.
+Support.
+Reports.
+
+
+================================================================
+PART MY — ARABIC DATA
+================================================================
+
+Restore/load tests include Arabic.
+
+
+================================================================
+PART MZ — TIMEZONE
+================================================================
+
+Production load/restart does not change date semantics.
+
+
+================================================================
+PART NA — CLOCK SKEW
+================================================================
+
+Auth expiry bounded.
+
+No client time authority.
+
+
+================================================================
+PART NB — NATIVE NETWORK FLAPPING
+================================================================
+
+No refresh/reconnect storms.
+
+
+================================================================
+PART NC — NATIVE BACKGROUND
+================================================================
+
+No uncontrolled work/battery drain.
+
+
+================================================================
+PART ND — PUSH BACKGROUND
+================================================================
+
+Only actual.
+
+
+================================================================
+PART NE — SERVICE WORKER
+================================================================
+
+No stale private cache across users.
+
+
+================================================================
+PART NF — USER A→B UNDER LOAD
+================================================================
+
+Run concurrent identity-switch/cache tests.
+
+
+================================================================
+PART NG — TENANT A→B UNDER LOAD
+================================================================
+
+No stale result.
+
+
+================================================================
+PART NH — PERSONA DOWNGRADE UNDER LOAD
+================================================================
+
+No privileged result.
+
+
+================================================================
+PART NI — FILE DOWNLOAD LATE RESULT
+================================================================
+
+No cross-user UI leak.
+
+
+================================================================
+PART NJ — REPORT LATE RESULT
+================================================================
+
+No old tenant report visible.
+
+
+================================================================
+PART NK — REALTIME LATE EVENT
+================================================================
+
+Ignored under new context.
+
+
+================================================================
+PART NL — AUTH LATE REFRESH
+================================================================
+
+Prompt 4 safety.
+
+
+================================================================
+PART NM — PUSH LATE TAP
+================================================================
+
+Current auth reauthorizes.
+
+
+================================================================
+PART NN — FAILOVER CLAIM
+================================================================
+
+Do not claim automated failover if none.
+
+
+================================================================
+PART NO — MANUAL RECOVERY
+================================================================
+
+Acceptable if source scale allows and documented.
+
+
+================================================================
+PART NP — SINGLE-REGION LIMITATION
+================================================================
+
+Classify honestly.
+
+
+================================================================
+PART NQ — SINGLE-PROVIDER LIMITATION
+================================================================
+
+Classify.
+
+
+================================================================
+PART NR — COST / COMPLEXITY TRADEOFF
+================================================================
+
+Do not add second provider merely for redundancy unless source requires.
+
+
+================================================================
+PART NS — SECURITY VS AVAILABILITY
+================================================================
+
+Fail closed for authorization/secrets.
+
+Optional delivery providers may fail open in sense core app continues.
+
+
+================================================================
+PART NT — AUTH PROVIDER FAILURE
+================================================================
+
+Never accept unverifiable identity just for availability.
+
+
+================================================================
+PART NU — DB FAILURE
+================================================================
+
+Never return stale privileged data as fresh success unless explicit safe cache architecture exists.
+
+
+================================================================
+PART NV — STORAGE FAILURE
+================================================================
+
+Never return nonexistent file as success.
+
+
+================================================================
+PART NW — REALTIME FAILURE
+================================================================
+
+API fallback.
+
+
+================================================================
+PART NX — PUSH FAILURE
+================================================================
+
+In-app notification.
+
+
+================================================================
+PART NY — EMAIL FAILURE
+================================================================
+
+Reset/verification failure safely reported if actual.
+
+
+================================================================
+PART NZ — AUDIT FAILURE
+================================================================
+
+Source transaction semantics.
+
+
+================================================================
+PART OA — HEALTH CHECK LOAD
+================================================================
+
+Health endpoints cheap.
+
+Do not let probe itself overload DB/provider.
+
+
+================================================================
+PART OB — READINESS FLAPPING
+================================================================
+
+Avoid expensive remote checks that cause unstable readiness.
+
+Use actual critical dependency model.
+
+
+================================================================
+PART OC — LOG FLOOD
+================================================================
+
+Repeated provider failure should not create unbounded massive logs.
+
+Use normal structured logging/rate if current framework supports.
+
+Do not hide errors entirely.
+
+
+================================================================
+PART OD — SENSITIVE ERROR FLOOD
+================================================================
+
+Still redacted.
+
+
+================================================================
+PART OE — REQUEST ID COLLISION
+================================================================
+
+Use secure/unique enough ID source.
+
+
+================================================================
+PART OF — LOG INJECTION
+================================================================
+
+User input in logs structured/escaped.
+
+No newline-based fake log lines where logger handles structured fields.
+
+
+================================================================
+PART OG — CONTROL CHARACTERS
+================================================================
+
+Filenames/user agents/messages not used unsafely in plain logs.
+
+
+================================================================
+PART OH — OPERATIONAL AUDIT
+================================================================
+
+Deployment/incident docs distinguish infrastructure logs from app Audit.
+
+
+================================================================
+PART OI — PERFORMANCE TEST REPEATABILITY
+================================================================
+
+Use same dataset/config where possible.
+
+Do not require exact timing equality.
+
+
+================================================================
+PART OJ — PERFORMANCE GATE
+================================================================
+
+No severe regression caused by Prompt 7 changes.
+
+If baseline unavailable:
+report actual measurements without invented SLA.
+
+
+================================================================
+PART OK — MEMORY GATE
+================================================================
+
+No obvious leak/unbounded growth.
+
+
+================================================================
+PART OL — CONNECTION GATE
+================================================================
+
+Pool recovers after load.
+
+
+================================================================
+PART OM — ERROR RATE GATE
+================================================================
+
+Within supported load, no unexplained error burst.
+
+Use actual observed values only.
+
+
+================================================================
+PART ON — OVERLOAD GATE
+================================================================
+
+Beyond supported load:
+degrade safely, not cross-tenant leak/data corruption.
+
+
+================================================================
+PART OO — LOAD SECURITY
+================================================================
+
+Heavy concurrent requests must not break tenant context isolation.
+
+
+================================================================
+PART OP — RLS LOAD TEST
+================================================================
+
+A/B transactions under pool reuse.
+
+
+================================================================
+PART OQ — REPORT AUTH LOAD TEST
+================================================================
+
+Multiple tenants concurrently.
+
+
+================================================================
+PART OR — STORAGE AUTH LOAD TEST
+================================================================
+
+Multiple users.
+
+
+================================================================
+PART OS — AUTH REFRESH LOAD TEST
+================================================================
+
+No refresh stampede per client simulation.
+
+
+================================================================
+PART OT — JWKS LOAD
+================================================================
+
+Unknown KID bounded refresh.
+
+No provider stampede.
+
+
+================================================================
+PART OU — REALTIME RECONNECT LOAD
+================================================================
+
+No thundering herd if actual.
+
+
+================================================================
+PART OV — PUSH BULK LOAD
+================================================================
+
+Fake provider only.
+
+
+================================================================
+PART OW — EMAIL RESEND LOAD
+================================================================
+
+Fake/local provider.
+
+
+================================================================
+PART OX — DATABASE BACKUP UNDER LOAD
+================================================================
+
+Do not test on real production destructively.
+
+Managed provider handles actual.
+
+Local logical backup consistency test sufficient/source-backed.
+
+
+================================================================
+PART OY — RESTORE LATEST MIGRATIONS
+================================================================
+
+Mandatory.
+
+
+================================================================
+PART OZ — RESTORE OLDER BACKUP
+================================================================
+
+If source-backed migration compatibility requires:
+restore previous schema backup then upgrade.
+
+Otherwise N/A.
+
+
+================================================================
+PART PA — RESTORE + CURRENT APP
+================================================================
+
+After restore/migrate:
+current API works.
+
+
+================================================================
+PART PB — RESTORE AUTH
+================================================================
+
+Local/test identity/session data expected.
+
+Do not use old expired session as success criterion.
+
+
+================================================================
+PART PC — RESTORE FILE METADATA
+================================================================
+
+Correct references.
+
+
+================================================================
+PART PD — RESTORE STORAGE OBJECT AVAILABILITY
+================================================================
+
+Only if storage backup/recovery test environment supports.
+
+Otherwise classify separately.
+
+
+================================================================
+PART PE — DISASTER DRILL
+================================================================
+
+At least local/staging synthetic:
+
+DB backup.
+destroy/replace isolated DB.
+restore.
+validate.
+start API.
+
+Never real production destructive.
+
+
+================================================================
+PART PF — SECRET ROTATION DRILL
+================================================================
+
+Using fake/local secrets where possible:
+
+change secret/config.
+restart/reload.
+verify old credential no longer accepted where simulation supports.
+
+No real credential rotation unless explicitly safe/authorized.
+
+
+================================================================
+PART PG — DB CREDENTIAL ROTATION TEST
+================================================================
+
+Could use local DB user if practical.
+
+Otherwise procedure validation.
+
+
+================================================================
+PART PH — JWT SECRET ROTATION TEST
+================================================================
+
+Only if app-issued secret actual.
+
+Use test environment.
+
+
+================================================================
+PART PI — PROVIDER SECRET ROTATION
+================================================================
+
+External provider actual/deferred.
+
+
+================================================================
+PART PJ — DEPLOYMENT ROLLBACK DRILL
+================================================================
+
+Local/staging:
+
+deploy current.
+simulate bad version/config.
+restore previous artifact/config.
+
+No production user impact.
+
+
+================================================================
+PART PK — FORWARD FIX DRILL
+================================================================
+
+Use migration fixture if applicable.
+
+No unnecessary destructive reverse migration.
+
+
+================================================================
+PART PL — OPERATIONS DOC STATUS
+================================================================
+
+Minimal docs updated.
+
+No giant generated text dump.
+
+
+================================================================
+PART PM — REQUIRED DEFERRED EXTERNALS
+================================================================
+
+Clearly separate:
+
+actual verified.
+repository-ready.
+provider-console required.
+manual production op.
+physical-device validation.
+
+No fake closure.
+
+
+================================================================
+PART PN — PROMPT-7 COMPLETION RULE
+================================================================
+
+Prompt 7 can be COMPLETE if:
+
+all repository/local/staging hardening gates pass,
+all source-required operational architecture is complete,
+and any remaining external provider-only validation is explicitly allowed to defer.
+
+If Master Architecture requires real production verification for a gate:
+deferred external = blocker.
+
+
+================================================================
+PART PO — DATABASE MIGRATION EXPECTATION
+================================================================
+
+Expected:
+0.
+
+A migration is allowed only for an actual hardening fix such as:
+
+required index.
+constraint.
+device token policy actual.
+security policy fix.
+
+Do not create migration for docs/ops.
+
+
+================================================================
+PART PP — DEPENDENCY EXPECTATION
+================================================================
+
+Expected:
+0 or minimal dev-only tooling.
+
+Do not add:
+
+Redis
+BullMQ
+Kafka
+RabbitMQ
+Sentry
+Datadog
+New Relic
+Prometheus server
+Grafana
+WAF client
+cloud backup SDK
+chaos framework
+
+without source-backed need.
+
+
+================================================================
+PART PQ — SECURITY AUDIT TOOL
+================================================================
+
+Use existing package manager audit/static tooling.
+
+Do not install huge scanner.
+
+
+================================================================
+PART PR — LOAD TOOL
+================================================================
+
+If existing:
+reuse.
+
+If not:
+simple local script/test may suffice.
+
+No runtime dependency.
+
+
+================================================================
+PART PS — DOCUMENTATION
+================================================================
+
+Update existing production readiness/operations docs minimally with ACTUAL:
+
+1. threat model summary.
+2. rate limits.
+3. high-cost endpoints.
+4. DB pool limits.
+5. provider outage behavior.
+6. backup/restore procedure.
+7. storage recovery status.
+8. secret rotation procedures.
+9. rollback/forward-fix.
+10. incident runbooks.
+11. RTO/RPO actual/undefined.
+12. single points of failure.
+13. accepted/deferred operational risks.
+14. load/performance baseline.
+15. cost-amplification controls.
+16. cleanup/retention.
+17. Prompt-8 closure handoff.
+
+Do NOT create a giant standalone security report.
+
+
+================================================================
+PART PT — NO SECRETS IN DOCS
+================================================================
+
+Names/placeholders only.
+
+
+================================================================
+PART PU — GIT BOUNDARY
+================================================================
+
+DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+Preserve unrelated worktree changes.
+
+
+================================================================
+PART PV — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+1. declaring backup healthy without restore.
+2. load-testing real production destructively.
+3. sending mass real Push.
+4. spamming real emails.
+5. exhausting real production DB.
+6. disabling rate limits for tests and forgetting them.
+7. using wildcard CORS.
+8. weakening CSRF.
+9. widening RLS.
+10. bypassing authorization under overload.
+11. retrying mutations blindly.
+12. adding Redis without demonstrated need.
+13. adding queue without source-backed need.
+14. adding monitoring vendor automatically.
+15. claiming HA with one instance.
+16. claiming multi-instance safety with process-local canonical state.
+17. claiming PITR without provider verification.
+18. claiming storage backup without verification.
+19. inventing RTO/RPO.
+20. deleting Audit/history for cost savings.
+21. deleting academic files by arbitrary retention.
+22. hard-deleting orphan candidates without conservative check.
+23. using real private data in load fixtures.
+24. logging full private payload for debugging.
+25. using production service-role in local performance test.
+26. making provider outage fail-open for authorization.
+27. using HTTP fallback during TLS failure.
+28. using hardcoded IP during DNS failure.
+29. auto-down-migrating production DB.
+30. mass session invalidation without understanding impact.
+31. adding arbitrary admin backdoor for incident response.
+32. breaking local development.
+33. making large unrelated dependency upgrades.
+34. committing/pushing.
+
+
+================================================================
+PART PW — BLOCKING CONDITIONS
+================================================================
+
+Prompt 7 is NOT COMPLETE if:
+
+1. backup restore test fails.
+2. latest schema cannot be restored cleanly.
+3. RLS/security breaks after restore.
+4. production destructive commands can easily hit wrong environment.
+5. database pool leaks connections.
+6. tenant context leaks under load.
+7. Student peer isolation fails under concurrency.
+8. Teacher cross-Offering isolation fails.
+9. cross-Tenant isolation fails.
+10. Platform Admin academic boundary fails.
+11. supported report/export path is effectively unbounded and can exhaust server.
+12. supported file path causes severe unbounded memory behavior.
+13. provider outage leads to authorization bypass.
+14. DB outage returns false success.
+15. storage failure creates false-ready file metadata.
+16. Realtime outage breaks canonical app.
+17. Push outage breaks canonical Notifications where Push actual.
+18. process restart loses canonical state.
+19. actual multi-instance topology relies on unsafe process-local state.
+20. rate limit can be bypassed trivially by forwarded-header spoofing.
+21. auth/password reset abuse is unbounded.
+22. malicious user can trigger arbitrary Push fanout.
+23. service/provider secret cannot be rotated without code change.
+24. leaked credential response path is absent for source-required secrets.
+25. rollback procedure can cause data loss.
+26. DB down-migration is the only recovery strategy.
+27. severe runtime vulnerability is found and left unresolved.
+28. required cleanup can delete canonical records/files unsafely.
+29. Prompt 2–6 regressions appear.
+30. Typecheck/build/test fails due Prompt-7 changes.
+
+
+================================================================
+PART PX — QUALITY GATES
+================================================================
+
+Required:
+
+1. Master Architecture Hardening Reconciliation:
+PASS.
+
+2. Prompt-6 Deployment Baseline Reused:
+PASS.
+
+3. Threat Model:
+PASS.
+
+4. Attack Surface Inventory:
+PASS.
+
+5. Auth Abuse Controls:
+PASS.
+
+6. Password Reset Abuse:
+PASS.
+
+7. OAuth Abuse:
+PASS / N/A.
+
+8. Upload Abuse:
+PASS.
+
+9. Report Abuse:
+PASS.
+
+10. Export Abuse:
+PASS.
+
+11. Rate Limiting:
+PASS.
+
+12. Forwarded-IP Spoof:
+BLOCKED / N/A.
+
+13. Rate-Limit Bypass:
+0 known critical.
+
+14. DB Pool Pressure:
+PASS.
+
+15. Pool Recovery:
+PASS.
+
+16. Connection Leak:
+0.
+
+17. Transaction Leak:
+0.
+
+18. Tenant Context Leak Under Load:
+0.
+
+19. Long Transaction Audit:
+PASS.
+
+20. Query Bounds:
+PASS.
+
+21. Pagination:
+PASS.
+
+22. Supported Report Load:
+PASS.
+
+23. Supported Export Load:
+PASS.
+
+24. Supported Upload Load:
+PASS.
+
+25. Memory Behavior:
+PASS.
+
+26. Provider Timeouts:
+PASS.
+
+27. Blind Stateful Retry:
+0.
+
+28. DB Outage:
+SAFE.
+
+29. Storage Outage:
+SAFE.
+
+30. Auth Provider Outage:
+SAFE.
+
+31. Realtime Outage:
+SAFE / N/A.
+
+32. Push Outage:
+SAFE / N/A.
+
+33. Restart Recovery:
+PASS.
+
+34. Multi-Instance:
+PASS / N/A / LIMITATION DOCUMENTED.
+
+35. Process-Local Canonical State:
+0.
+
+36. Backup:
+PASS.
+
+37. Restore:
+PASS.
+
+38. Restored RLS:
+PASS.
+
+39. Restored Domain Integrity:
+PASS.
+
+40. Storage Recovery:
+PASS / DEFERRED-EXTERNAL / documented limitation.
+
+41. PITR:
+PASS / DEFERRED / N/A.
+
+42. Secret Rotation Architecture:
+PASS.
+
+43. DB Secret Rotation:
+PASS procedure / actual.
+
+44. Storage Service Secret Rotation:
+PASS.
+
+45. Auth Secret Rotation:
+PASS.
+
+46. OAuth Secret Rotation:
+PASS / N/A.
+
+47. Push Secret Rotation:
+PASS / N/A.
+
+48. Compromised Secret Runbook:
+PASS.
+
+49. Deployment Rollback:
+PASS.
+
+50. DB Forward-Fix Strategy:
+PASS.
+
+51. Disaster Recovery:
+PASS / source-backed limitations documented.
+
+52. RTO:
+DEFINED / UNDEFINED SOURCE DOES NOT SPECIFY.
+
+53. RPO:
+DEFINED / UNDEFINED SOURCE DOES NOT SPECIFY.
+
+54. Incident Runbooks:
+PASS.
+
+55. Logging Privacy:
+PASS.
+
+56. Secret Logs:
+0.
+
+57. Private Payload Overlogging:
+0 critical.
+
+58. Security Dependency Audit:
+PASS.
+
+59. Critical Runtime Vulnerabilities:
+0 unresolved.
+
+60. Cost Amplification Review:
+PASS.
+
+61. Retention Review:
+PASS.
+
+62. Cleanup Safety:
+PASS.
+
+63. Destructive Production Guardrails:
+PASS.
+
+64. Student Peer:
+BLOCKED.
+
+65. Teacher Cross-Offering:
+BLOCKED.
+
+66. Tenant Admin Cross-Tenant:
+BLOCKED.
+
+67. Platform Admin Implicit Academic:
+BLOCKED.
+
+68. RLS:
+PASS.
+
+69. Prompt-6 Regression:
+PASS.
+
+70. Prompt-5 Regression:
+PASS.
+
+71. Prompt-4 Regression:
+PASS.
+
+72. Prompt-3 Regression:
+PASS.
+
+73. Prompt-2 Regression:
+PASS.
+
+74. Phase-11 Regression:
+PASS.
+
+75. Phase-10 Regression:
+PASS.
+
+76. Phase-9 Regression:
+PASS.
+
+77. Typecheck:
+PASS.
+
+78. Lint:
+PASS.
+
+79. Web Build:
+PASS.
+
+80. API Build:
+PASS.
+
+81. Shared Build:
+PASS / N/A.
+
+82. OpenAPI:
+PASS / NOT AFFECTED.
+
+83. db:check:
+PASS.
+
+84. db:generate:
+CLEAN.
+
+85. New Migration:
+NONE expected / exact source-backed.
+
+86. Runtime Dependency Delta:
+0 expected/minimal justified.
+
+87. Required Operational Blockers:
+0.
+
+
+================================================================
+PART PY — REPEATABILITY
+================================================================
+
+Repeat high-risk paths twice:
+
+1. Student peer under concurrency:
+BLOCKED x2.
+
+2. Teacher cross-Offering:
+BLOCKED x2.
+
+3. cross-Tenant:
+BLOCKED x2.
+
+4. Platform Admin academic:
+BLOCKED x2.
+
+5. tenant context pool reuse:
+PASS x2.
+
+6. DB pool saturation/recovery:
+PASS x2.
+
+7. DB outage/recovery:
+PASS x2.
+
+8. Storage outage:
+SAFE x2.
+
+9. Realtime outage:
+SAFE x2 / N/A.
+
+10. Push outage:
+SAFE x2 / N/A.
+
+11. report upper supported bound:
+PASS x2.
+
+12. export upper supported bound:
+PASS x2.
+
+13. upload bounded load:
+PASS x2.
+
+14. auth abuse/rate limiting:
+PASS x2.
+
+15. forwarded-header spoof:
+BLOCKED x2 / N/A.
+
+16. backup:
+PASS x2 where practical.
+
+17. restore:
+PASS x2.
+
+18. restored RLS:
+PASS x2.
+
+19. secret scan:
+PASS x2.
+
+20. destructive-command safeguards:
+PASS x2.
+
+21. graceful restart:
+PASS x2.
+
+22. User A→B under load:
+PASS x2.
+
+23. Tenant A→B under load:
+PASS x2.
+
+24. prompt 2–6 representative regression:
+PASS x2.
+
+25. local development:
+PASS x2.
+
+26. required flaky tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-6 production state re-read
+[ ] Master Architecture hardening requirements re-read
+[ ] no hypothetical scale/vendor assumptions
+
+THREAT MODEL
+[ ] unauthenticated attacker
+[ ] malicious Student
+[ ] Teacher compromise
+[ ] Tenant Admin compromise
+[ ] Platform Admin misuse
+[ ] cross-Tenant attack
+[ ] stolen session
+[ ] leaked secret
+[ ] malicious upload
+[ ] resource exhaustion
+[ ] provider outage
+[ ] operational mistake
+
+ATTACK SURFACE
+[ ] auth
+[ ] API
+[ ] files
+[ ] reports
+[ ] exports
+[ ] Support
+[ ] Notifications
+[ ] Realtime actual/N/A
+[ ] Push actual/N/A
+[ ] health
+[ ] OAuth
+[ ] password reset
+[ ] deep links
+
+RATE LIMITS
+[ ] login
+[ ] refresh
+[ ] password reset
+[ ] verification
+[ ] OAuth
+[ ] general API
+[ ] uploads
+[ ] reports
+[ ] exports
+[ ] Support
+[ ] Push token actual/N/A
+[ ] proxy-safe client identity
+
+ABUSE
+[ ] brute force
+[ ] account enumeration
+[ ] reset spam
+[ ] upload abuse
+[ ] report abuse
+[ ] export abuse
+[ ] notification abuse
+[ ] realtime subscription abuse
+[ ] Push fanout abuse actual/N/A
+
+DATABASE
+[ ] pool size
+[ ] pool exhaustion
+[ ] timeout
+[ ] no connection leak
+[ ] no transaction leak
+[ ] long transaction audit
+[ ] deadlock safety
+[ ] query bounds
+[ ] pagination
+[ ] indexes based on actual evidence
+[ ] tenant context load-safe
+[ ] RLS load-safe
+
+REPORTS / EXPORTS
+[ ] bounded
+[ ] authorization
+[ ] upper supported load
+[ ] no memory explosion
+[ ] concurrency
+[ ] CSV formula injection
+[ ] XLSX formula injection
+[ ] private outputs
+
+FILES
+[ ] upload size
+[ ] concurrency
+[ ] streaming/backpressure
+[ ] timeout
+[ ] malicious filename
+[ ] MIME
+[ ] traversal
+[ ] storage outage
+[ ] partial failure
+[ ] orphan cleanup
+[ ] no false-ready metadata
+
+AUTH
+[ ] login abuse
+[ ] reset abuse
+[ ] refresh
+[ ] replay
+[ ] JWT
+[ ] OAuth
+[ ] User A→B
+[ ] provider outage
+[ ] secret rotation
+[ ] no fail-open identity
+
+REALTIME
+[ ] source-backed/N/A
+[ ] reconnect bound
+[ ] outage safe
+[ ] no canonical data dependence
+[ ] no listener leak
+[ ] multi-instance actual
+
+PUSH
+[ ] source-backed/N/A
+[ ] provider outage safe
+[ ] in-app Notification survives
+[ ] token abuse safe
+[ ] no real bulk Push tests
+[ ] secret rotation actual/N/A
+
+BACKUP
+[ ] DB backup
+[ ] production status honest
+[ ] private
+[ ] no repo backup artifact
+[ ] retention actual
+
+RESTORE
+[ ] separate isolated DB
+[ ] latest schema
+[ ] RLS
+[ ] functions/triggers
+[ ] domain data
+[ ] authorization
+[ ] current API starts
+[ ] actual x2 where practical
+
+STORAGE RECOVERY
+[ ] DB backup distinction
+[ ] critical files
+[ ] temporary exports
+[ ] provider capability actual/deferred
+[ ] missing object safe
+
+PITR
+[ ] actual/N/A/deferred
+[ ] no false claim
+
+DISASTER RECOVERY
+[ ] DB
+[ ] Storage
+[ ] bad API deploy
+[ ] bad Web deploy
+[ ] leaked DB secret
+[ ] leaked service role
+[ ] OAuth secret leak
+[ ] DNS/TLS
+[ ] Realtime actual/N/A
+[ ] Push actual/N/A
+
+RTO / RPO
+[ ] source-defined OR explicitly undefined
+[ ] no invented SLA
+
+SECRET ROTATION
+[ ] DB
+[ ] Storage
+[ ] Auth
+[ ] app JWT actual
+[ ] Google actual
+[ ] Apple actual
+[ ] APNs actual/N/A
+[ ] FCM actual/N/A
+[ ] deployment token actual
+[ ] no code change required for normal rotation
+
+INCIDENT RESPONSE
+[ ] severity model concise
+[ ] containment
+[ ] secret rotation
+[ ] recovery
+[ ] validation
+[ ] evidence preservation
+[ ] no secret values in docs
+
+ROLLBACK
+[ ] Web
+[ ] API
+[ ] config
+[ ] DB forward-fix
+[ ] no automatic destructive down migration
+[ ] bad migration stops rollout
+
+LOAD
+[ ] representative read load
+[ ] auth load local/fake
+[ ] report load
+[ ] export load
+[ ] file upload/download load
+[ ] notification load
+[ ] realtime actual/N/A
+[ ] Push fake-provider load actual/N/A
+
+PERFORMANCE
+[ ] actual baseline only
+[ ] no invented SLA
+[ ] latency recorded if available
+[ ] error rate
+[ ] memory
+[ ] CPU obvious issues
+[ ] connection pressure
+[ ] no severe regression
+
+MULTI-INSTANCE
+[ ] actual topology
+[ ] OAuth state
+[ ] rate limit state
+[ ] realtime
+[ ] jobs
+[ ] caches
+[ ] upload state
+[ ] export state
+[ ] no false support claim
+
+PROCESS RESTART
+[ ] DB reconnect
+[ ] canonical state preserved
+[ ] storage consistency
+[ ] realtime reconnect
+[ ] Push canonicality
+[ ] auth safety
+
+PROVIDER OUTAGES
+[ ] DB
+[ ] Storage
+[ ] Auth
+[ ] Realtime
+[ ] Push
+[ ] DNS
+[ ] TLS
+[ ] safe degradation
+
+RETRY
+[ ] safe reads
+[ ] bounded
+[ ] no blind mutation retry
+[ ] 429 backoff
+[ ] 5xx classification
+[ ] provider timeout
+
+COST
+[ ] DB queries
+[ ] uploads
+[ ] downloads
+[ ] exports
+[ ] polling
+[ ] realtime
+[ ] Push
+[ ] auth email
+[ ] retention
+[ ] no unnecessary infra
+
+RETENTION
+[ ] academic DB
+[ ] Audit
+[ ] Notifications
+[ ] Support
+[ ] files
+[ ] exports
+[ ] sessions
+[ ] OAuth state
+[ ] device tokens actual/N/A
+[ ] logs
+[ ] no invented legal periods
+
+CLEANUP
+[ ] expired sessions
+[ ] OAuth/reset state actual
+[ ] exports
+[ ] temporary files
+[ ] orphan storage
+[ ] invalid Push tokens actual
+[ ] bounded delete
+[ ] dry-run where destructive
+[ ] no canonical data deletion
+
+DESTRUCTIVE SAFETY
+[ ] DB reset guard
+[ ] storage purge guard
+[ ] production env guard
+[ ] no startup wipe
+[ ] no raw bucket wipe
+[ ] backup prerequisite for risky migration
+[ ] no generic DATABASE_URL destructive script
+
+VULNERABILITIES
+[ ] package/security audit actual
+[ ] production-reachable findings triaged
+[ ] no forced major audit-fix
+[ ] critical runtime unresolved 0
+
+WEB SECURITY
+[ ] XSS
+[ ] open redirect
+[ ] Host header
+[ ] header injection
+[ ] private cache
+[ ] CSP
+[ ] CORS
+[ ] CSRF
+
+SERVER SECURITY
+[ ] SQL injection
+[ ] sort-field allowlists
+[ ] mass assignment
+[ ] IDOR
+[ ] SSRF actual/N/A
+[ ] command injection
+[ ] path traversal
+[ ] body limits
+
+AUTHORIZATION
+[ ] Student own
+[ ] Student peer blocked
+[ ] Teacher managed
+[ ] cross-Offering blocked
+[ ] Tenant Admin own
+[ ] cross-Tenant blocked
+[ ] Platform Admin operational-only academic boundary
+
+RLS
+[ ] runtime role
+[ ] transaction-local
+[ ] no bypass
+[ ] concurrent tenant isolation
+
+OPERATIONS
+[ ] logs
+[ ] request IDs
+[ ] health
+[ ] readiness
+[ ] graceful shutdown
+[ ] runbooks
+[ ] rollback
+[ ] restore
+[ ] secret rotation
+
+OBSERVABILITY
+[ ] startup failures diagnosable
+[ ] DB failures diagnosable
+[ ] Storage failures diagnosable
+[ ] Auth failures diagnosable
+[ ] 5xx diagnosable
+[ ] no private data leak
+[ ] no vendor invented
+
+NATIVE
+[ ] network flapping
+[ ] resume
+[ ] User A→B
+[ ] no listener leak
+[ ] no token persistence regression
+[ ] Push actual/N/A
+
+PWA
+[ ] no cross-user cached data
+[ ] no auth cache
+[ ] stale shell safe
+
+PHASE-12 P6
+[ ] deployment preserved
+
+PHASE-12 P5
+[ ] realtime/notifications/push preserved
+
+PHASE-12 P4
+[ ] auth preserved
+
+PHASE-12 P3
+[ ] storage preserved
+
+PHASE-12 P2
+[ ] DB/RLS preserved
+
+PHASE-11
+[ ] Native regression
+
+PHASE-10
+[ ] i18n
+[ ] RTL
+[ ] accessibility
+[ ] responsive
+
+PHASE-9
+[ ] Reports/Exports
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS/N/A
+
+DB
+[ ] db:check PASS
+[ ] db:generate CLEAN
+[ ] intended migration only
+[ ] no schema drift
+
+OPENAPI
+[ ] PASS / NOT AFFECTED
+
+DEPENDENCIES
+[ ] minimal
+[ ] no Redis unless proven required
+[ ] no queue unless proven required
+[ ] no monitoring vendor unless source-backed
+[ ] no major security auto-upgrade
+[ ] no unrelated dependency
+
+TESTS
+[ ] security
+[ ] abuse/rate limiting
+[ ] pool pressure
+[ ] concurrency
+[ ] provider outages
+[ ] backup
+[ ] restore
+[ ] secret scan
+[ ] rollback
+[ ] performance/load
+[ ] authorization
+[ ] actual counts only
+
+REPEATABILITY
+[ ] tenant isolation x2
+[ ] pool recovery x2
+[ ] outages x2
+[ ] supported load x2
+[ ] restore x2
+[ ] security x2
+[ ] secret scan x2
+[ ] destructive guard x2
+[ ] restart x2
+[ ] local dev x2
+[ ] flaky required tests 0
+
+EXTERNAL
+[ ] no fabricated provider capabilities
+[ ] production backup status honest
+[ ] storage recovery status honest
+[ ] PITR status honest
+[ ] alerting status honest
+[ ] real provider outage drills only if safe
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET RESILIENCE ARCHITECTURE
+================================================================
+
+REQUEST
+   │
+   ▼
+RATE / SIZE / INPUT BOUNDS
+   │
+   ▼
+AUTHENTICATION
+   │
+   ▼
+AUTHORIZATION
+   │
+   ▼
+DOMAIN LOGIC
+   │
+   ▼
+BOUNDED DB / PROVIDER OPERATION
+   │
+   ├── TIMEOUTS
+   ├── SAFE RETRIES ONLY
+   ├── RESOURCE LIMITS
+   └── FAIL-CLOSED SECURITY
+   │
+   ▼
+CANONICAL STATE
+
+
+================================================================
+PROVIDER OUTAGE TARGET
+================================================================
+
+REALTIME DOWN
+→ API STILL WORKS
+
+PUSH DOWN
+→ IN-APP NOTIFICATIONS STILL EXIST
+
+STORAGE DOWN
+→ FILE OPERATION FAILS SAFELY
+→ OTHER DOMAINS CONTINUE WHERE POSSIBLE
+
+AUTH PROVIDER DOWN
+→ NO FAKE LOGIN
+
+DB DOWN
+→ READINESS FAILS
+→ NO FALSE SUCCESS
+
+
+================================================================
+RECOVERY TARGET
+================================================================
+
+INCIDENT
+   │
+   ▼
+CONTAIN
+   │
+   ▼
+BACKUP / RECOVERY SOURCE
+   │
+   ▼
+RESTORE ISOLATED
+   │
+   ▼
+VALIDATE
+   │
+   ├── SCHEMA
+   ├── RLS
+   ├── AUTHORIZATION
+   ├── DOMAIN INVARIANTS
+   └── DATA
+   │
+   ▼
+CONTROLLED CUTOVER
+
+
+================================================================
+SECRET-COMPROMISE TARGET
+================================================================
+
+LEAK DETECTED
+   │
+   ▼
+ROTATE CREDENTIAL
+   │
+   ▼
+UPDATE SECRET STORE
+   │
+   ▼
+ROLL API / SERVICES
+   │
+   ▼
+REVOKE OLD
+   │
+   ▼
+AUDIT IMPACT
+   │
+   ▼
+SESSION INVALIDATION IF REQUIRED
+
+
+No source-code edit should be required for normal secret rotation.
+
+
+================================================================
+LOAD TARGET
+================================================================
+
+SUPPORTED LOAD
+    │
+    ▼
+BOUNDED LATENCY / RESOURCE USE
+    │
+    ▼
+NO TENANT LEAK
+    │
+    ▼
+NO DATA CORRUPTION
+    │
+    ▼
+NO CONNECTION LEAK
+
+
+OVERLOAD
+    │
+    ▼
+TIMEOUT / RATE LIMIT / SAFE FAILURE
+
+
+Never:
+overload → authorization bypass.
+
+
+================================================================
+BACKUP TARGET
+================================================================
+
+DATABASE
+   │
+   ▼
+BACKUP
+   │
+   ▼
+RESTORE TEST
+   │
+   ▼
+RLS + DOMAIN VALIDATION
+
+
+STORAGE OBJECTS
+are a separate recovery concern.
+
+DB backup alone is not file recovery.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do NOT create a giant standalone Production Security/Operations report.
+
+Return only a concise terminal summary with ACTUAL repository/test/environment results.
+
+Do NOT fabricate:
+
+- provider backup capabilities,
+- PITR,
+- alerting,
+- load-test numbers,
+- latency,
+- throughput,
+- RTO,
+- RPO,
+- multi-instance safety,
+- failover,
+- test counts,
+- PASS states.
+
+
+FIRST LINE MUST BE:
+
+PHASE 12 — PROMPT 7: COMPLETE
+
+or
+
+PHASE 12 — PROMPT 7: NOT COMPLETE
+
+
+Use approximately this format:
+
+
+PHASE 12 — PROMPT 7: COMPLETE
+or
+PHASE 12 — PROMPT 7: NOT COMPLETE
+
+
+Production Security / Operations Hardening:
+<PASS / NOT COMPLETE>
+
+
+Prompt-6 Prerequisite:
+<READY / NOT READY>
+
+
+Master Architecture Hardening Reconciliation:
+<PASS / FAIL>
+
+
+Threat Model:
+<PASS / FAIL>
+
+
+Production Topology Hardened:
+<PASS / FAIL>
+
+
+Rate Limiting:
+<PASS / FAIL>
+
+Login:
+<actual>
+
+Refresh:
+<actual>
+
+Password Reset:
+<actual>
+
+OAuth:
+<actual / N/A>
+
+Uploads:
+<actual>
+
+Reports:
+<actual>
+
+Exports:
+<actual>
+
+Support:
+<actual>
+
+Push Registration:
+<actual / N/A>
+
+
+Rate-Limit Store:
+<process-local / shared / actual>
+
+Actual Multi-Instance Requirement:
+<YES / NO / DEFERRED>
+
+
+Forwarded-IP Spoof:
+<BLOCKED / N/A / FAIL>
+
+Rate-Limit Critical Bypass:
+<0 OR exact blockers>
+
+
+Authentication Abuse:
+<PASS / FAIL>
+
+Brute Force:
+<BOUNDED / FAIL>
+
+Account Enumeration:
+<SAFE / FAIL>
+
+Reset Spam:
+<BOUNDED / FAIL>
+
+OAuth Pending Transaction Abuse:
+<BOUNDED / N/A / FAIL>
+
+
+Upload Abuse:
+<PASS / FAIL>
+
+File Size Bound:
+<actual>
+
+Concurrency Bound:
+<actual>
+
+MIME/Traversal:
+<PASS / FAIL>
+
+
+Report Abuse:
+<PASS / FAIL>
+
+Unbounded Query:
+<0 OR exact>
+
+Maximum Supported Scope:
+<actual source-backed>
+
+Pagination:
+<PASS / FAIL>
+
+
+Export Abuse:
+<PASS / FAIL>
+
+Bounded Rows/Scope:
+<actual>
+
+Concurrency:
+<actual>
+
+CSV Formula Injection:
+<SAFE / N/A / FAIL>
+
+XLSX Formula Injection:
+<SAFE / N/A / FAIL>
+
+
+Database Pool:
+<PASS / FAIL>
+
+Pool Max:
+<actual>
+
+Pool Saturation:
+<SAFE / FAIL>
+
+Connection Timeout:
+<actual>
+
+Pool Recovery:
+<PASS / FAIL>
+
+Connection Leak:
+0
+
+Transaction Leak:
+0
+
+
+Tenant Context Under Load:
+<PASS / FAIL>
+
+Cross-Tenant Leak:
+0
+
+
+Long Transactions:
+<0 critical / exact>
+
+External Provider Calls Inside DB Transaction:
+<0 unsafe / exact>
+
+
+Deadlock Handling:
+<SAFE / N/A / FAIL>
+
+Blind Mutation Retry:
+0
+
+
+Query Bounds:
+<PASS / FAIL>
+
+Unbounded List Endpoints:
+<0 OR exact>
+
+Dangerous Sort/Filter Injection:
+0
+
+
+Load / Performance:
+<PASS / FAIL>
+
+Environment:
+<actual>
+
+Dataset:
+<synthetic / actual safe>
+
+Representative Concurrent Load:
+<actual>
+
+Report Load:
+<actual result>
+
+Export Load:
+<actual result>
+
+Upload Load:
+<actual result>
+
+Download Load:
+<actual result>
+
+Realtime Load:
+<actual / N/A>
+
+Push Load:
+<fake-provider actual / N/A>
+
+
+Latency Measurements:
+<actual values if measured / NOT MEASURED>
+
+Throughput:
+<actual if measured / NOT MEASURED>
+
+Invented SLA:
+NO
+
+
+Memory:
+<PASS / exact blocker>
+
+CPU:
+<PASS / exact blocker>
+
+Event-Loop Blocking:
+<0 critical / exact>
+
+Unbounded Memory Growth:
+<0 / exact>
+
+
+Provider Timeouts:
+<PASS / FAIL>
+
+Database:
+<actual>
+
+Storage:
+<actual>
+
+Auth:
+<actual>
+
+Realtime:
+<actual / N/A>
+
+Push:
+<actual / N/A>
+
+
+Database Outage:
+<SAFE / FAIL>
+
+Readiness During DB Outage:
+<NOT READY AS EXPECTED / actual>
+
+Recovery After DB Return:
+<PASS / FAIL>
+
+
+Storage Outage:
+<SAFE / FAIL>
+
+False-Ready File Metadata:
+0
+
+
+Auth Provider Outage:
+<SAFE / FAIL>
+
+Fake Login:
+NO
+
+
+Realtime Outage:
+<SAFE / N/A / FAIL>
+
+Canonical API Still Works:
+<YES / FAIL>
+
+
+Push Outage:
+<SAFE / N/A / FAIL>
+
+Canonical Notification Preserved:
+<YES / N/A / FAIL>
+
+
+DNS Failure:
+<SAFE OPERATIONAL FAILURE / actual>
+
+HTTP Downgrade:
+NO
+
+
+TLS Failure:
+<FAIL-CLOSED / actual>
+
+HTTP Downgrade:
+NO
+
+
+Process Restart:
+<PASS / FAIL>
+
+Canonical State Lost:
+NO
+
+Database Recovery:
+<PASS / FAIL>
+
+Realtime Recovery:
+<PASS / N/A / FAIL>
+
+
+Multi-Instance:
+<PASS / N/A / LIMITATION DOCUMENTED / FAIL>
+
+Process-Local Canonical State:
+0
+
+Process-Local Security State Risks:
+<0 OR exact>
+
+OAuth Multi-Instance:
+<PASS / N/A / exact limitation>
+
+Realtime Multi-Instance:
+<PASS / N/A / exact limitation>
+
+Rate-Limit Multi-Instance:
+<actual>
+
+
+Backup:
+<PASS / FAIL>
+
+Database Backup:
+<actual>
+
+Production Managed Backup:
+<VERIFIED / DEFERRED-EXTERNAL / UNKNOWN>
+
+Backup Retention:
+<actual / UNKNOWN>
+
+Backup Artifact In Repo:
+NO
+
+
+Restore:
+<PASS / FAIL>
+
+Restore Target:
+<isolated local/staging actual>
+
+Schema:
+<PASS / FAIL>
+
+Constraints:
+<PASS / FAIL>
+
+RLS:
+<PASS / FAIL>
+
+Functions/Triggers:
+<PASS / N/A / FAIL>
+
+Domain Data:
+<PASS / FAIL>
+
+Current API After Restore:
+<PASS / FAIL>
+
+
+Restore Repeatability:
+<PASS x2 / actual>
+
+
+PITR:
+<VERIFIED / DEFERRED / N/A>
+
+
+Storage Recovery:
+<PASS / DEFERRED-EXTERNAL / LIMITATION DOCUMENTED / FAIL>
+
+DB Backup Covers Files:
+NO
+
+Critical Academic File Recovery:
+<actual>
+
+Temporary Export Recovery:
+<REGENERABLE / actual>
+
+
+Disaster Recovery:
+<PASS / LIMITATION DOCUMENTED / FAIL>
+
+
+RTO:
+<actual / UNDEFINED BY SOURCE>
+
+RPO:
+<actual / UNDEFINED BY SOURCE>
+
+Invented SLA:
+NO
+
+
+Secret Rotation:
+<PASS / FAIL>
+
+DB Credential:
+<PASS / actual>
+
+Storage Service Credential:
+<PASS / actual>
+
+Auth Service Credential:
+<PASS / actual>
+
+App JWT Secret:
+<PASS / N/A / limitation>
+
+Google Secret:
+<PASS / N/A / deferred>
+
+Apple Key:
+<PASS / N/A / deferred>
+
+APNs:
+<PASS / N/A / deferred>
+
+FCM:
+<PASS / N/A / deferred>
+
+
+Code Change Required For Normal Secret Rotation:
+NO
+
+
+Compromised Secret Runbook:
+<PASS / FAIL>
+
+
+Repository Secret Scan:
+<PASS / FAIL>
+
+Web Bundle Secret Scan:
+<PASS / FAIL>
+
+Native Bundle Secret Scan:
+<PASS / FAIL>
+
+Log Secret Scan:
+<PASS / FAIL>
+
+
+Critical Secret Findings:
+<0 OR redacted exact blockers>
+
+
+Logging Privacy:
+<PASS / FAIL>
+
+Authorization Logs:
+0
+
+Refresh Token Logs:
+0
+
+DB URL Logs:
+0
+
+Signed URL Logs:
+0
+
+Push Token Logs:
+0
+
+Private Support Body Overlogging:
+<0 / exact>
+
+Assessment Answer Overlogging:
+<0 / exact>
+
+
+Observability:
+<PASS / actual>
+
+External Vendor Added:
+<NO / exact source-backed>
+
+Startup Failure Diagnosable:
+<YES / FAIL>
+
+DB Failure Diagnosable:
+<YES / FAIL>
+
+Storage Failure Diagnosable:
+<YES / FAIL>
+
+Auth Failure Diagnosable:
+<YES / FAIL>
+
+5xx Diagnosable:
+<YES / FAIL>
+
+
+Alerting:
+<actual / N/A / DEFERRED>
+
+Invented Alerting Vendor:
+NO
+
+
+Incident Runbooks:
+<PASS / FAIL>
+
+Database:
+<PASS / FAIL>
+
+Storage:
+<PASS / FAIL>
+
+Auth/Secret Leak:
+<PASS / FAIL>
+
+Deployment:
+<PASS / FAIL>
+
+DNS/TLS:
+<PASS / FAIL>
+
+Realtime:
+<PASS / N/A>
+
+Push:
+<PASS / N/A>
+
+
+Rollback:
+<PASS / FAIL>
+
+Web:
+<actual>
+
+API:
+<actual>
+
+Automatic Destructive DB Down-Migration:
+NO
+
+DB Forward-Fix:
+<PASS / FAIL>
+
+
+Rollback Drill:
+<PASS / N/A / FAIL>
+
+
+Retention:
+<PASS / FAIL>
+
+Audit:
+<actual>
+
+Notifications:
+<actual>
+
+Support:
+<actual>
+
+Files:
+<actual>
+
+Exports:
+<actual>
+
+Refresh Sessions:
+<actual>
+
+OAuth Transactions:
+<actual>
+
+Device Tokens:
+<actual / N/A>
+
+Logs:
+<actual>
+
+
+Cleanup:
+<PASS / FAIL>
+
+Temporary Files:
+<PASS / N/A>
+
+Exports:
+<PASS / N/A>
+
+Orphan Storage:
+<PASS / N/A>
+
+Expired Auth State:
+<PASS / N/A>
+
+Invalid Push Tokens:
+<PASS / N/A>
+
+Blind Destructive Sweep:
+NO
+
+
+Destructive Production Safeguards:
+<PASS / FAIL>
+
+Database Reset Can Accidentally Hit Production:
+NO
+
+Storage Purge Can Accidentally Hit Production:
+NO
+
+Startup Wipe:
+NO
+
+Raw Production Bucket Wipe Script:
+NO
+
+
+Security Dependency Audit:
+<PASS / FAIL>
+
+Critical Runtime Vulnerabilities:
+<0 OR exact>
+
+High Runtime Vulnerabilities:
+<actual>
+
+Forced Major Auto-Fix Used:
+NO
+
+
+XSS:
+<PASS / FAIL>
+
+SQL Injection:
+<PASS / FAIL>
+
+Sort/Filter Injection:
+<PASS / FAIL>
+
+Mass Assignment:
+<PASS / FAIL>
+
+IDOR:
+<PASS / FAIL>
+
+SSRF:
+<PASS / N/A / FAIL>
+
+Command Injection:
+<PASS / N/A / FAIL>
+
+Path Traversal:
+<PASS / FAIL>
+
+Open Redirect:
+<PASS / FAIL>
+
+Host Header Injection:
+<PASS / FAIL>
+
+Header Injection:
+<PASS / FAIL>
+
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+Authorization Under Load:
+<PASS / FAIL>
+
+RLS Under Load:
+<PASS / FAIL>
+
+
+User A → User B Under Load:
+<PASS / FAIL>
+
+Tenant A → Tenant B Under Load:
+<PASS / FAIL>
+
+Persona Downgrade Under Load:
+<PASS / FAIL>
+
+
+Cost Amplification Review:
+<PASS / FAIL>
+
+Unbounded Upload Cost Path:
+<0 OR exact>
+
+Unbounded Download Cost Path:
+<0 OR exact>
+
+Unbounded Report Cost Path:
+<0 OR exact>
+
+Unbounded Export Cost Path:
+<0 OR exact>
+
+Realtime Channel Explosion:
+<0 / N/A / exact>
+
+Push Duplicate Fanout:
+<0 / N/A / exact>
+
+
+Single Points Of Failure:
+<actual concise list>
+
+
+Accepted Operational Limitations:
+<actual / NONE>
+
+
+Deferred External Operational Validation:
+<actual / NONE>
+
+
+Prompt-6 Regression:
+<PASS / FAIL>
+
+Prompt-5 Regression:
+<PASS / FAIL>
+
+Prompt-4 Regression:
+<PASS / FAIL>
+
+Prompt-3 Regression:
+<PASS / FAIL>
+
+Prompt-2 Regression:
+<PASS / FAIL>
+
+Phase-11 Regression:
+<PASS / FAIL>
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+New Migration:
+<actual / NONE>
+
+Unexpected Migration:
+0
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+Redis Added:
+<NO / exact source-backed>
+
+Queue Framework Added:
+<NO / exact source-backed>
+
+Monitoring Vendor Added:
+NO unless source-backed
+
+Chaos Framework Added:
+NO
+
+Unrelated Major Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Shared Build:
+<PASS / N/A / FAIL>
+
+
+Security Focused Tests:
+<actual commands + actual counts/results>
+
+Rate-Limit / Abuse Tests:
+<actual>
+
+Database Pressure Tests:
+<actual>
+
+Provider Failure Tests:
+<actual>
+
+Backup / Restore Tests:
+<actual>
+
+Load / Performance Tests:
+<actual>
+
+Full Regression:
+<actual commands + actual counts/results>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Student Peer Concurrent:
+<BLOCKED x2 / FAIL>
+
+Teacher Cross-Offering:
+<BLOCKED x2 / FAIL>
+
+Cross-Tenant:
+<BLOCKED x2 / FAIL>
+
+Platform Admin Academic:
+<BLOCKED x2 / FAIL>
+
+Tenant Pool Reuse:
+<PASS x2 / FAIL>
+
+DB Pool Saturation/Recovery:
+<PASS x2 / FAIL>
+
+DB Outage/Recovery:
+<PASS x2 / FAIL>
+
+Storage Outage:
+<SAFE x2 / FAIL>
+
+Realtime Outage:
+<SAFE x2 / N/A / FAIL>
+
+Push Outage:
+<SAFE x2 / N/A / FAIL>
+
+Report Supported Bound:
+<PASS x2 / FAIL>
+
+Export Supported Bound:
+<PASS x2 / FAIL>
+
+Upload Supported Bound:
+<PASS x2 / FAIL>
+
+Rate Limit:
+<PASS x2 / FAIL>
+
+Forwarded Header Spoof:
+<BLOCKED x2 / N/A / FAIL>
+
+Backup:
+<PASS x2 / actual>
+
+Restore:
+<PASS x2 / FAIL>
+
+Restored RLS:
+<PASS x2 / FAIL>
+
+Secret Scan:
+<PASS x2 / FAIL>
+
+Destructive Guard:
+<PASS x2 / FAIL>
+
+Restart:
+<PASS x2 / FAIL>
+
+User A→B:
+<PASS x2 / FAIL>
+
+Tenant A→B:
+<PASS x2 / FAIL>
+
+Prompt 2–6 Regression:
+<PASS x2 / FAIL>
+
+Local Development:
+<PASS x2 / FAIL>
+
+Flaky Required Tests:
+<actual>
+
+
+Known Security Blockers:
+<0 OR exact>
+
+Known Rate-Limit/Abuse Blockers:
+<0 OR exact>
+
+Known Database Pressure Blockers:
+<0 OR exact>
+
+Known Provider-Outage Blockers:
+<0 OR exact>
+
+Known Backup/Restore Blockers:
+<0 OR exact>
+
+Known Storage-Recovery Blockers:
+<0 OR exact>
+
+Known Secret-Rotation Blockers:
+<0 OR exact>
+
+Known Rollback/Recovery Blockers:
+<0 OR exact>
+
+Known Multi-Instance Blockers:
+<0 OR exact>
+
+Known Performance/Load Blockers:
+<0 OR exact>
+
+Known Cost-Amplification Blockers:
+<0 OR exact>
+
+Known Operational Runbook Blockers:
+<0 OR exact>
+
+Known External Dependencies:
+<actual / NONE>
+
+
+Production User Data Used For Destructive Tests:
+NO
+
+Mass Real Push Sent:
+NO
+
+Mass Real Email Sent:
+NO
+
+Production DB Intentionally Saturated:
+NO
+
+
+Store Submission:
+NONE
+
+App Store Release:
+NONE
+
+Play Store Release:
+NONE
+
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-12 Prompt-7 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-7 gates pass:
+
+READY FOR PHASE 12 PROMPT 8
+
+Otherwise:
+
+NOT READY FOR PHASE 12 PROMPT 8
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 12 — PROMPT 8/~8
+
+FINAL PHASE-12 INTEGRATED CLOSURE
++
+MASTER ARCHITECTURE PRODUCTION INFRASTRUCTURE RECONCILIATION
++
+PROMPTS 1–7 FULL AUDIT
++
+DATABASE
++
+STORAGE
++
+AUTH
++
+REALTIME
++
+NOTIFICATIONS
++
+PUSH IF SOURCE-BACKED
++
+WEB DEPLOYMENT
++
+API DEPLOYMENT
++
+DOMAINS
++
+DNS
++
+TLS
++
+CORS
++
+CSP
++
+COOKIES
++
+CSRF
++
+SECRETS
++
+HEALTH
++
+LOGGING
++
+OBSERVABILITY
++
+BACKUP
++
+RESTORE
++
+DISASTER RECOVERY
++
+SECRET ROTATION
++
+RATE LIMITING
++
+LOAD
++
+PERFORMANCE
++
+COST
++
+NATIVE PRODUCTION CONFIG
++
+AASA / ASSETLINKS
++
+FULL AUTHORIZATION MATRIX
++
+FULL RLS MATRIX
++
+FULL REGRESSION
++
+FRESH INSTALL
++
+FRESH DATABASE
++
+UPGRADE DATABASE
++
+PRODUCTION-LIKE DEPLOY
++
+FINAL EXTERNAL-DEPENDENCY LEDGER
++
+FORMAL PHASE 12 CLOSED / NOT CLOSED
+
+
+Prompt 8 will be the formal closure gate for all Production Infrastructure work.
+
+It must NOT automatically say CLOSED.
+
+It may say:
+
+PHASE 12 — CLOSED
+
+ONLY if every source-required Phase-12 gate is actually satisfied.
+
+Otherwise it must say:
+
+PHASE 12 — NOT CLOSED
+
+and list the exact remaining blockers.
+
+Do not begin Phase 12 Prompt 8 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

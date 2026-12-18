@@ -1,0 +1,1880 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 7 OF 11
+# ATTENDANCE + ASSIGNMENTS + ASSESSMENTS + GRADES
+
+You are now authorized to begin:
+
+# PHASE 7 — ATTENDANCE, ASSIGNMENTS, ASSESSMENTS & GRADES
+
+This phase hardens the main academic workflows used by Students, Teachers, and academic administrators.
+
+Campus already contains substantial backend functionality for:
+
+- Attendance
+- Assignments
+- Assignment Submissions
+- Assessments
+- Assessment Attempts
+- Questions/Answers
+- Scoring
+- Grades
+- Grade History
+- Grade visibility/release concepts
+
+The purpose of Phase 7 is NOT to replace these systems.
+
+The purpose is to:
+
+# VERIFY, HARDEN, COMPLETE, AND TEST THE EXISTING ACADEMIC WORKFLOW ENGINE.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before modifying anything:
+
+Read the ACTUAL Phase 6 result.
+
+Proceed only if Phase 6 ended with:
+
+`READY FOR PHASE 7 — ATTENDANCE, ASSIGNMENTS, ASSESSMENTS & GRADES`
+
+If Phase 6 contains unresolved blockers:
+
+STOP.
+
+Do not bypass them.
+
+---
+
+# 2. PRIMARY OBJECTIVES
+
+Phase 7 must deeply review and harden:
+
+## Attendance
+- session attendance
+- attendance states
+- teacher scope
+- student visibility
+- admin scope
+- duplicate records
+- missing records
+- updates
+- summaries
+- percentages
+
+## Assignments
+- creation
+- publication
+- visibility
+- due dates
+- submission eligibility
+- late behavior
+- attachments
+- ownership
+
+## Assignment Submissions
+- create
+- resubmit
+- duplicate prevention
+- deadline behavior
+- student ownership
+- teacher access
+- grading connections if present
+
+## Assessments
+- creation
+- scheduling
+- availability
+- question visibility
+- duration
+- attempts
+- scoring
+- result visibility
+
+## Assessment Attempts
+- start
+- resume if supported
+- active attempt
+- submit
+- timeout
+- duplicate attempts
+- concurrency
+- answer persistence
+
+## Grades
+- grade items
+- values
+- zero vs missing
+- teacher editing
+- history
+- release
+- student visibility
+- canonical calculations
+
+---
+
+# 3. DATABASE BOUNDARY
+
+The dedicated Database phase comes later.
+
+Do NOT:
+
+- create migrations
+- edit migrations
+- add grade tables
+- add attempt tables
+- add indexes
+- alter constraints
+- modify RLS
+- change schema
+- add weighted-grade columns
+
+If a correct workflow fix requires database changes:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Do not redesign the database during Phase 7.
+
+---
+
+# 4. PRODUCT-SCOPE BOUNDARY
+
+Do NOT invent:
+
+- GPA
+- cumulative GPA
+- weighted categories
+- degree classification
+- final transcript approval
+- rubric engine
+- plagiarism detection
+- proctoring
+- AI grading
+- question-generation AI
+
+unless already source-backed.
+
+Record unsupported concepts as:
+
+`PRODUCT GAP`
+
+---
+
+# 5. SAFE LOCAL DATABASE
+
+Use only the verified isolated loopback-local PostgreSQL test environment.
+
+Never use:
+
+- remote `.env` database
+- hosted Supabase production
+- shared development database
+- production data
+
+Reconfirm the target before DB-backed tests.
+
+---
+
+# 6. START WITH WORKFLOW MAP
+
+Before editing code, map the actual existing flows.
+
+### Attendance
+
+Timetable/session
+→ roster
+→ attendance record
+→ update
+→ summary/report
+
+### Assignment
+
+Offering
+→ assignment
+→ publish/visibility
+→ student submission
+→ teacher review/grading if supported
+
+### Assessment
+
+Offering
+→ assessment
+→ questions
+→ availability
+→ attempt
+→ answers
+→ submit
+→ scoring
+→ result/release
+
+### Grades
+
+grade item
+→ value
+→ update/history
+→ release
+→ student view
+→ report
+
+Do not modify until the canonical flows are understood.
+
+---
+
+# 7. AUTHORIZATION FOUNDATION
+
+Use Phase 2 resource-level authorization.
+
+A role alone must not grant unrestricted access.
+
+Examples:
+
+Teacher
+≠ access to every student.
+
+Student
+≠ access to other students.
+
+Platform Admin
+≠ automatic access to tenant academic data.
+
+---
+
+# 8. ACADEMIC STRUCTURE FOUNDATION
+
+Use Phase 6 canonical academic relationships.
+
+Do not duplicate offering/enrollment/teaching-assignment validation.
+
+Workflow access should derive from canonical:
+
+- Offering
+- Enrollment
+- Teaching Assignment
+- Academic Year/Term context
+
+where appropriate.
+
+---
+
+# ATTENDANCE
+
+# 9. ATTENDANCE DOMAIN INVENTORY
+
+Inspect actual Attendance model/services/routes.
+
+Determine:
+
+- attendance session source
+- allowed statuses
+- who records attendance
+- whether records are created individually or in bulk
+- update behavior
+- summary behavior
+- report integration
+
+Use actual source semantics.
+
+---
+
+# 10. ATTENDANCE STATUS SEMANTICS
+
+Preserve current states.
+
+Known concepts may include:
+
+- present
+- absent
+- late
+- excused
+
+Use actual enum values.
+
+Do not add new states.
+
+---
+
+# 11. MISSING ATTENDANCE RECORD
+
+Critical rule:
+
+# MISSING RECORD MUST NOT SILENTLY EQUAL ABSENCE
+
+unless canonical existing domain logic explicitly defines it that way.
+
+Audit:
+
+- summaries
+- percentages
+- reports
+- student views
+
+Make missing-state handling consistent.
+
+---
+
+# 12. ZERO / FALSE VALUES
+
+Do not use truthiness incorrectly.
+
+Examples:
+
+- 0 absences
+- 0 late
+- 0 percentage
+- false flags
+
+must remain legitimate values.
+
+---
+
+# 13. ATTENDANCE TEACHER SCOPE
+
+A Teacher should only record/update attendance for sessions within their authorized Teaching Assignment scope.
+
+Test:
+
+Teacher A → Offering A → allowed.
+
+Teacher A → unrelated Offering B → denied.
+
+---
+
+# 14. ATTENDANCE STUDENT ACCESS
+
+A Student may read their own authorized attendance where supported.
+
+Student A must not access Student B attendance by changing:
+
+- studentId
+- enrollmentId
+- sessionId
+- offeringId
+
+---
+
+# 15. ATTENDANCE ADMIN ACCESS
+
+Tenant Admin access should follow explicit capability scope and tenant boundary.
+
+Do not hardcode admin bypass if capability architecture already exists.
+
+---
+
+# 16. PLATFORM ADMIN
+
+Preserve the Platform Admin boundary.
+
+Platform Admin does not automatically read arbitrary tenant attendance.
+
+---
+
+# 17. ATTENDANCE DUPLICATES
+
+Ensure the same Student/Session combination does not create duplicate logical attendance records where current model forbids it.
+
+If DB uniqueness exists:
+
+handle conflicts cleanly.
+
+If not:
+
+add safe service-level protection and record DB dependency.
+
+---
+
+# 18. BULK ATTENDANCE
+
+If bulk marking exists:
+
+audit:
+
+- authorization
+- roster scope
+- transaction behavior
+- partial failure
+- duplicates
+- invalid student IDs
+
+Do not invent bulk APIs.
+
+---
+
+# 19. ATTENDANCE TRANSACTIONS
+
+If multiple attendance records are submitted as one logical operation:
+
+ensure atomicity according to existing product behavior.
+
+Avoid partially saving a class roster when the operation should be atomic.
+
+---
+
+# 20. ATTENDANCE CALCULATIONS
+
+Identify canonical calculation path for:
+
+- present count
+- absence count
+- late count
+- attendance percentage
+
+Avoid duplicated formulas across:
+
+- Attendance service
+- Reports
+- frontend
+
+Do not rewrite Reports deeply yet; Phase 10 will consolidate.
+
+---
+
+# ASSIGNMENTS
+
+# 21. ASSIGNMENT DOMAIN INVENTORY
+
+Inspect:
+
+- assignment creation
+- offering relationship
+- publish state
+- open/due dates
+- instructions
+- attachments
+- visibility
+- submission rules
+- grading if connected
+
+Do not assume fields not present.
+
+---
+
+# 22. ASSIGNMENT CREATION AUTHORIZATION
+
+Only appropriately authorized Teacher/Admin users should create assignments for an Offering.
+
+Teacher must actually belong to that Offering where current policy requires it.
+
+---
+
+# 23. ASSIGNMENT TENANT CONSISTENCY
+
+Verify:
+
+Assignment
+→ Offering
+→ Tenant
+
+cannot mix cross-tenant IDs.
+
+---
+
+# 24. ASSIGNMENT VISIBILITY
+
+Draft/unpublished assignments should not become visible to Students unless product semantics allow it.
+
+Enforce server-side.
+
+Do not rely on frontend hiding.
+
+---
+
+# 25. ASSIGNMENT DATES
+
+Validate source-backed date rules such as:
+
+- publish/open date
+- due date
+- close date if real
+
+Do not invent date concepts.
+
+Reject logically invalid sequences.
+
+---
+
+# 26. LATE SUBMISSIONS
+
+Determine actual product semantics.
+
+Possible states:
+
+- allowed
+- blocked
+- accepted but marked late
+
+Use existing behavior.
+
+Do not invent a new policy.
+
+---
+
+# 27. ASSIGNMENT EDITING
+
+Inspect whether Teachers may edit assignments after Students have submitted.
+
+If product has restrictions:
+
+enforce them.
+
+Do not invent immutable behavior without evidence.
+
+---
+
+# ASSIGNMENT SUBMISSIONS
+
+# 28. SUBMISSION INVENTORY
+
+Inspect actual Submission model.
+
+Determine:
+
+- one submission vs multiple
+- resubmission
+- text
+- files
+- submittedAt
+- status
+- ownership
+- grade relationship
+
+---
+
+# 29. STUDENT OWNERSHIP
+
+A Student may submit only for themselves unless product explicitly supports delegation.
+
+Never trust client-provided user/student ownership blindly.
+
+Derive identity from authenticated context where appropriate.
+
+---
+
+# 30. SUBMISSION ELIGIBILITY
+
+Verify:
+
+Student
+→ enrolled in Offering
+→ Assignment belongs to Offering
+→ Assignment visible/open
+
+before accepting submission.
+
+Use source-backed rules.
+
+---
+
+# 31. CROSS-STUDENT ACCESS
+
+Student A must not:
+
+- read
+- update
+- delete
+- resubmit
+
+Student B's submission.
+
+Add explicit regression tests.
+
+---
+
+# 32. TEACHER SUBMISSION ACCESS
+
+Teacher should only access submissions for authorized Offerings.
+
+Do not allow Teacher role alone to read institution-wide submissions.
+
+---
+
+# 33. DUPLICATE SUBMISSIONS
+
+If only one logical submission is allowed:
+
+protect against concurrent duplicate requests.
+
+If resubmission is supported:
+
+follow actual lifecycle.
+
+---
+
+# 34. CONCURRENT SUBMISSION
+
+Test two near-simultaneous submission requests where meaningful.
+
+Ensure resulting state matches canonical semantics.
+
+---
+
+# 35. DEADLINE RACE
+
+Server time must be authoritative for deadline enforcement.
+
+Do not trust client timestamp.
+
+Test boundary behavior where practical.
+
+---
+
+# 36. SUBMISSION ATTACHMENTS
+
+Verify attachment relationships and authorization.
+
+Deep storage hardening remains Phase 8.
+
+Phase 7 should ensure a Student cannot attach/use another user's private file merely by supplying its ID.
+
+---
+
+# ASSESSMENTS
+
+# 37. ASSESSMENT DOMAIN INVENTORY
+
+Inspect:
+
+- Assessment
+- Questions
+- Options
+- answer keys
+- schedule
+- duration
+- attempts
+- answers
+- scoring
+- result release
+
+Use actual repository semantics.
+
+---
+
+# 38. ASSESSMENT VISIBILITY
+
+Students must only receive an Assessment when:
+
+- they are authorized/enrolled
+- availability rules permit access
+- publication/status rules permit access
+
+Do not expose draft assessments.
+
+---
+
+# 39. ANSWER-KEY PRIVACY
+
+CRITICAL:
+
+Correct answers must NOT be sent to Students before product policy permits.
+
+Audit:
+
+- assessment DTO
+- question DTO
+- options
+- attempt start response
+- results
+- OpenAPI schemas
+
+Any pre-release answer-key exposure is High/Critical depending on impact.
+
+Fix immediately.
+
+---
+
+# 40. QUESTION BANK RELATIONSHIP
+
+If Assessment questions reference a shared Question Bank:
+
+preserve that architecture.
+
+Do not expand standalone Question Bank product functionality here.
+
+---
+
+# 41. ASSESSMENT AVAILABILITY
+
+Verify actual:
+
+- opensAt
+- closesAt
+- duration
+- status
+
+where present.
+
+Server must enforce availability.
+
+Frontend countdown is not security.
+
+---
+
+# 42. SERVER TIME
+
+Use server/database canonical time.
+
+Do not trust browser time to authorize starting/submitting attempts.
+
+---
+
+# 43. ASSESSMENT ATTEMPT START
+
+Audit start behavior.
+
+Verify:
+
+- student is eligible
+- assessment is available
+- attempt limit allows start
+- an active attempt is handled consistently
+- timing begins authoritatively
+
+---
+
+# 44. ACTIVE ATTEMPT
+
+If only one active attempt is allowed:
+
+ensure concurrent starts cannot create multiple active attempts.
+
+Use existing transaction/locking architecture.
+
+---
+
+# 45. ATTEMPT LIMIT
+
+If assessment supports max attempts:
+
+enforce server-side.
+
+Do not add max-attempt functionality if not source-backed.
+
+---
+
+# 46. ATTEMPT RESUME
+
+If resume is supported:
+
+verify:
+
+- same Student
+- same active Attempt
+- remaining time is computed server-side
+- answer-key data remains hidden
+
+If resume is unsupported:
+
+do not invent it.
+
+---
+
+# 47. ANSWER PERSISTENCE
+
+Inspect how answers are saved.
+
+Potential models:
+
+- save per answer
+- save entire attempt
+- autosave
+
+Use actual behavior.
+
+Ensure ownership and Attempt state are checked.
+
+---
+
+# 48. ATTEMPT SUBMISSION
+
+Submission should be:
+
+- authorized
+- atomic where required
+- protected from duplicate finalization
+- time-aware
+- consistent under retry
+
+---
+
+# 49. DOUBLE SUBMISSION
+
+Two final-submit requests must not produce:
+
+- duplicate scores
+- duplicate grade items
+- duplicate side effects
+
+where current architecture expects one final submission.
+
+Add concurrency/regression tests.
+
+---
+
+# 50. TIMEOUT
+
+If Assessment duration expires:
+
+determine canonical behavior.
+
+Possible source-backed semantics:
+
+- reject further answers
+- auto-submit
+- mark expired
+
+Do not invent.
+
+Server must remain authoritative.
+
+---
+
+# 51. ATTEMPT CONCURRENCY
+
+Deeply review:
+
+- locking
+- transaction
+- state check
+- finalization
+
+The goal is deterministic final state.
+
+---
+
+# 52. SCORING
+
+Identify canonical scoring service/path.
+
+Avoid different scoring formulas in:
+
+- attempt service
+- result endpoint
+- report
+- frontend
+
+Backend should remain authoritative.
+
+---
+
+# 53. AUTO-SCORING
+
+If objective question types are auto-scored:
+
+verify:
+
+- correct key usage
+- unanswered behavior
+- zero score
+- invalid answer handling
+
+Do not add new question types.
+
+---
+
+# 54. MANUAL SCORING
+
+If manual grading exists:
+
+verify only authorized Teacher/Admin can alter score.
+
+If unsupported:
+
+do not invent it.
+
+---
+
+# 55. SCORE BOUNDS
+
+Ensure scores cannot exceed canonical allowed maximum or become invalid negative values unless domain explicitly permits adjustments.
+
+Use existing model.
+
+---
+
+# 56. RESULT RELEASE
+
+The earlier audit suggested independent assessment-result release behavior may be incomplete/unclear.
+
+Inspect current source.
+
+Determine actual rules for:
+
+- when Student sees score
+- when Student sees answers
+- when Student sees correct answers
+- whether result is immediate or release-controlled
+
+Do not invent release workflow without evidence.
+
+---
+
+# 57. RESULT PRIVACY
+
+Even if score is visible:
+
+answer key/explanations may have different visibility rules.
+
+Respect current policy.
+
+---
+
+# GRADES
+
+# 58. GRADE DOMAIN INVENTORY
+
+Inspect:
+
+- grade items
+- grade records
+- published/released state
+- history
+- comments if real
+- relationships to assignment/assessment
+- manual grades
+
+Do not assume advanced gradebook concepts.
+
+---
+
+# 59. ZERO VS MISSING GRADE
+
+CRITICAL semantic distinction:
+
+# GRADE 0 ≠ NO GRADE
+
+Audit all grade APIs/calculations.
+
+Never use truthy checks that turn 0 into missing.
+
+---
+
+# 60. GRADE OWNERSHIP
+
+A Student must only read their own grade records except where product explicitly supports group/public output.
+
+---
+
+# 61. TEACHER GRADE SCOPE
+
+Teacher may update grades only within authorized Offering/assessment/assignment context.
+
+Teacher role alone is insufficient.
+
+---
+
+# 62. GRADE ADMIN ACCESS
+
+Tenant Admin capability governs broader grade access according to existing product policy.
+
+Keep tenant scope.
+
+---
+
+# 63. GRADE HISTORY
+
+If history/audit exists:
+
+ensure grade update preserves canonical history.
+
+Do not overwrite historical data silently if architecture expects history.
+
+---
+
+# 64. GRADE UPDATE TRANSACTION
+
+Where grade change writes:
+
+- current grade
+- history
+- audit
+
+ensure logical atomicity where current architecture supports it.
+
+---
+
+# 65. GRADE RELEASE
+
+Inspect actual release/publish semantics.
+
+Do not expose draft/unreleased grades to Students.
+
+If the backend currently separates stored vs published view:
+
+preserve and harden it.
+
+---
+
+# 66. RELEASE AUTHORIZATION
+
+Only authorized Teacher/Admin users should release grades.
+
+Do not let Students control release flags.
+
+---
+
+# 67. BULK GRADE ENTRY
+
+If source-backed:
+
+audit:
+
+- row ownership
+- offering scope
+- value validation
+- transaction/partial failure
+- history
+
+Do not invent bulk grade entry.
+
+---
+
+# 68. GRADE CALCULATIONS
+
+Identify canonical backend calculations.
+
+Do not add:
+
+- weighted category system
+- GPA
+- cumulative GPA
+
+unless already present.
+
+---
+
+# 69. REPORT CALCULATION DUPLICATION
+
+If Reports duplicate grade calculation:
+
+record for Phase 10.
+
+Do not perform large report rewrite now.
+
+---
+
+# 70. CROSS-DOMAIN INTEGRITY
+
+Review relationships such as:
+
+Assignment
+→ Offering
+
+Submission
+→ Assignment + Student
+
+Assessment
+→ Offering
+
+Attempt
+→ Assessment + Student
+
+Grade
+→ Student + academic source
+
+Ensure combinations are valid.
+
+---
+
+# 71. CROSS-TENANT RELATIONSHIPS
+
+Explicitly test cross-tenant combinations.
+
+Examples:
+
+Tenant A Student + Tenant B Assignment
+
+Tenant A Assessment + Tenant B Offering
+
+Tenant A Grade + Tenant B Student
+
+Must fail safely.
+
+---
+
+# 72. SERVER-CONTROLLED OWNERSHIP
+
+Do not trust user IDs supplied in request body where authenticated identity should determine ownership.
+
+Examples:
+
+- submission student ID
+- attempt student ID
+
+Use canonical identity/enrollment resolution.
+
+---
+
+# 73. MASS ASSIGNMENT
+
+Review create/update DTOs.
+
+Clients must not arbitrarily set:
+
+- score owner
+- institution ID
+- createdBy
+- releasedBy
+- submission owner
+- attempt state
+- server timestamps
+
+Use allow-listed validated input.
+
+---
+
+# 74. IDEMPOTENCY
+
+Inspect high-risk mutations:
+
+- attendance bulk save
+- submission
+- attempt final submit
+- grade release
+
+Use domain-specific duplicate protection.
+
+Do not create a universal Idempotency-Key platform unless clearly required.
+
+---
+
+# 75. RETRIES
+
+Frontend/network retries must not duplicate final academic actions.
+
+Be especially careful with:
+
+- assessment submission
+- assignment submission
+- grade release
+
+Add regression tests for relevant cases.
+
+---
+
+# 76. TRANSACTION SAFETY
+
+Review multi-write workflows.
+
+Use current transaction architecture for operations whose partial failure would corrupt state.
+
+---
+
+# 77. LOCKING
+
+Use locking only where race conditions genuinely require it.
+
+Do not lock broad tables unnecessarily.
+
+---
+
+# 78. AUDIT
+
+Preserve existing Audit behavior for important academic actions where source-backed.
+
+Examples:
+
+- grade change
+- grade release
+- attendance change
+
+Do not log sensitive answer content unnecessarily.
+
+---
+
+# 79. NOTIFICATIONS
+
+Do not invent new notifications.
+
+If current workflows already trigger notifications:
+
+ensure Phase 3/4 background delivery integration remains correct.
+
+External provider failure should not corrupt the academic transaction.
+
+---
+
+# 80. FILES
+
+Phase 8 will perform deep storage hardening.
+
+Phase 7 should only ensure workflow ownership of attachments is correct.
+
+---
+
+# 81. API CONTRACTS
+
+Use Phase 1 standards for:
+
+- validation
+- response envelopes
+- errors
+- pagination
+- OpenAPI
+
+Do not introduce workflow-specific inconsistent contracts.
+
+---
+
+# 82. ERRORS
+
+Use predictable error categories.
+
+Examples:
+
+- forbidden
+- unavailable
+- deadline passed
+- already submitted
+- conflict
+- not found
+
+Do not expose raw SQL errors.
+
+---
+
+# 83. OPENAPI
+
+Update schemas/docs for touched endpoints.
+
+Ensure answer-key/private fields are not documented as Student-visible where they are not returned.
+
+---
+
+# 84. NEGATIVE TESTING
+
+Phase 7 requires strong negative tests.
+
+Do not test only happy paths.
+
+---
+
+# 85. ATTENDANCE TEST MATRIX
+
+Add/strengthen representative tests for:
+
+- valid teacher save
+- unauthorized teacher
+- Student A cannot read Student B
+- cross-tenant denial
+- duplicate behavior
+- missing record semantics
+- zero counts/percentages
+
+---
+
+# 86. ASSIGNMENT TEST MATRIX
+
+Test:
+
+- authorized create
+- unauthorized create
+- draft visibility
+- invalid dates
+- cross-tenant Offering
+- Student visibility
+- due-date rules
+
+---
+
+# 87. SUBMISSION TEST MATRIX
+
+Test:
+
+- eligible Student
+- non-enrolled Student denied
+- cross-student access denied
+- late behavior
+- duplicate/concurrent submission
+- attachment ownership where applicable
+
+---
+
+# 88. ASSESSMENT TEST MATRIX
+
+Test:
+
+- unavailable assessment
+- available assessment
+- unauthorized Student
+- answer-key privacy
+- invalid time window
+- attempt limit if source-backed
+
+---
+
+# 89. ATTEMPT TEST MATRIX
+
+Test:
+
+- start
+- concurrent start
+- save answer
+- final submit
+- duplicate final submit
+- timeout/expiry if source-backed
+- wrong Student
+- cross-tenant access
+
+---
+
+# 90. SCORING TESTS
+
+Test canonical scoring edge cases:
+
+- all correct
+- all incorrect
+- unanswered
+- zero
+- boundary maximum
+
+Use actual question types.
+
+---
+
+# 91. GRADE TEST MATRIX
+
+Test:
+
+- teacher authorized update
+- unauthorized teacher
+- Student own grade
+- other Student denied
+- zero grade
+- missing grade
+- release visibility
+- history where source-backed
+
+---
+
+# 92. CONCURRENCY TESTS
+
+Use deterministic DB-backed tests where possible.
+
+Prioritize:
+
+- duplicate Attempt start
+- duplicate Attempt finalization
+- duplicate Submission
+- conflicting Grade update if current model supports protection
+
+Avoid flaky sleeps.
+
+---
+
+# 93. TEST CLOCK
+
+Where time-sensitive behavior exists:
+
+use fake/injected time if existing architecture supports it.
+
+Avoid tests dependent on real waiting.
+
+---
+
+# 94. PERFORMANCE
+
+Review obvious issues such as:
+
+- loading full class roster unnecessarily
+- N+1 grade/student queries
+- unbounded attempts
+- unbounded submissions
+
+Fix straightforward backend issues.
+
+Indexes/schema changes go to Database Phase.
+
+---
+
+# 95. DATA LIMITS
+
+Preserve existing safe roster/report limits.
+
+Do not silently truncate academic data.
+
+If limit is exceeded:
+
+prefer explicit bounded/error behavior according to existing conventions.
+
+---
+
+# 96. DATABASE PHASE HANDOFF
+
+Record actual needs such as:
+
+- unique Student/Session attendance constraint
+- active Attempt uniqueness
+- Submission uniqueness
+- grade uniqueness
+- indexes
+- historical constraints
+- RLS-related workflow policies
+
+Do not implement them.
+
+---
+
+# 97. PRODUCT GAP HANDOFF
+
+Explicitly separate unsupported concepts:
+
+- weighted grade categories
+- GPA
+- transcript
+- rubric engine
+- plagiarism
+- proctoring
+
+Do not treat them as defects.
+
+---
+
+# 98. PHASE 8 BOUNDARY
+
+Deep file/storage security belongs to Phase 8.
+
+Do not expand beyond attachment-resource authorization.
+
+---
+
+# 99. PHASE 9 BOUNDARY
+
+Full Notifications/Support/Audit domain hardening remains Phase 9.
+
+---
+
+# 100. PHASE 10 BOUNDARY
+
+Report consolidation/calculation reuse remains Phase 10.
+
+---
+
+# 101. TARGETED TESTS
+
+During implementation run focused tests by cluster:
+
+- Attendance
+- Assignments/Submissions
+- Assessments/Attempts
+- Grades
+
+Then run full suite.
+
+---
+
+# 102. FINAL TYPECHECK
+
+Run canonical typecheck after final change.
+
+Must PASS.
+
+---
+
+# 103. FINAL LINT
+
+Run canonical lint.
+
+Must PASS.
+
+---
+
+# 104. FULL TEST SUITE
+
+Run complete repository test workflow using safe isolated local PostgreSQL.
+
+Report fresh counts.
+
+Do not reuse old results.
+
+---
+
+# 105. BUILD
+
+Run canonical supported local/development build.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 106. DB CHECK
+
+Run canonical `db:check`.
+
+Known migration warnings may remain.
+
+Do not edit migrations.
+
+---
+
+# 107. FRONTEND REGRESSION
+
+Because Student/Teacher workflows directly consume these APIs:
+
+ensure relevant web tests remain green in the full repository suite.
+
+Do not modify frontend unnecessarily.
+
+---
+
+# 108. DATABASE SAFETY
+
+No remote DB.
+
+No production data.
+
+No schema changes.
+
+No migration edits.
+
+---
+
+# 109. GIT SAFETY
+
+Unless explicitly authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Source edits may remain in working tree.
+
+---
+
+# 110. NO DEPLOYMENT
+
+Do not deploy.
+
+Do not modify production providers or production environment.
+
+---
+
+# 111. PHASE 7 SUCCESS CRITERIA
+
+Phase 7 may be marked COMPLETE only if:
+
+1. Attendance semantics are verified.
+2. Missing attendance is not incorrectly treated as absence.
+3. Attendance authorization is resource-aware.
+4. Assignment lifecycle and visibility are enforced.
+5. Submission ownership is server-authoritative.
+6. Submission deadline behavior is canonical.
+7. Duplicate/concurrent submission behavior is safe.
+8. Assessment availability is server-enforced.
+9. Answer keys are protected.
+10. Assessment attempt ownership is enforced.
+11. Concurrent Attempt start/finalization is safe.
+12. Server is authoritative for timing.
+13. Scoring has one canonical backend path.
+14. Zero score remains distinct from missing score.
+15. Grade zero remains distinct from missing grade.
+16. Grade visibility/release is enforced.
+17. Teacher grade scope is resource-aware.
+18. Student privacy is protected.
+19. Cross-tenant workflow relationships are rejected.
+20. Relevant multi-write workflows are transaction-safe.
+21. Meaningful negative/concurrency tests exist.
+22. No unsupported GPA/weighted-grade/product system was invented.
+23. No schema/migration changes occurred.
+24. Typecheck passes.
+25. Lint passes.
+26. Full tests pass after final changes.
+27. Build passes.
+28. No Critical/High Phase 7 defect remains.
+
+---
+
+# 112. REQUIRED FINAL RESPONSE — FIRST LINE
+
+First line exactly:
+
+`PHASE 7 — COMPLETE`
+
+or:
+
+`PHASE 7 — NOT COMPLETE`
+
+---
+
+# 113. REQUIRED FINAL RESPONSE — STARTING STATE
+
+Report:
+
+### Starting state
+- Phase 6 readiness consumed
+- branch
+- starting HEAD
+- working-tree state
+- safe local test DB strategy
+
+---
+
+# 114. REQUIRED FINAL RESPONSE — WORKFLOW MATRIX
+
+Provide:
+
+| Domain | Previous State | Final State | Main Hardening | Remaining Gap |
+|---|---|---|---|---|
+| Attendance | | | | |
+| Assignments | | | | |
+| Submissions | | | | |
+| Assessments | | | | |
+| Attempts | | | | |
+| Scoring | | | | |
+| Grades | | | | |
+
+Use actual evidence.
+
+---
+
+# 115. REQUIRED FINAL RESPONSE — IMPLEMENTED CHANGES
+
+For each meaningful change:
+
+- file/module
+- previous issue
+- implementation
+- compatibility impact
+
+---
+
+# 116. REQUIRED FINAL RESPONSE — ATTENDANCE
+
+Report:
+
+- statuses
+- missing-record behavior
+- Teacher scope
+- Student scope
+- duplicate behavior
+- calculations
+
+---
+
+# 117. REQUIRED FINAL RESPONSE — ASSIGNMENTS / SUBMISSIONS
+
+Report:
+
+- lifecycle
+- visibility
+- due-date behavior
+- late behavior
+- resubmission behavior
+- ownership
+- concurrency/duplicate protection
+- attachment authorization status
+
+---
+
+# 118. REQUIRED FINAL RESPONSE — ASSESSMENTS / ATTEMPTS
+
+Report:
+
+- availability
+- attempt start
+- active attempt
+- timing
+- answer persistence
+- final submission
+- duplicate finalization protection
+- scoring
+- result visibility
+- answer-key protection
+
+---
+
+# 119. REQUIRED FINAL RESPONSE — GRADES
+
+Report:
+
+- grade model
+- zero vs missing
+- Teacher edit scope
+- history
+- release
+- Student visibility
+- canonical calculation path
+- unsupported advanced grade concepts
+
+---
+
+# 120. REQUIRED FINAL RESPONSE — AUTHORIZATION
+
+Report verified behavior for:
+
+- Student
+- Teacher
+- Tenant Admin
+- Platform Admin
+
+across the Phase 7 workflows.
+
+---
+
+# 121. REQUIRED FINAL RESPONSE — CONCURRENCY
+
+List actual concurrency-sensitive workflows tested and the protection used.
+
+Do not claim broad concurrency safety beyond evidence.
+
+---
+
+# 122. REQUIRED FINAL RESPONSE — TESTS
+
+Report fresh:
+
+### Targeted Phase 7 tests
+- files
+- tests
+- PASS/FAIL
+
+### Concurrency tests
+- tests
+- PASS/FAIL
+
+### Typecheck
+- PASS/FAIL
+
+### Lint
+- PASS/FAIL
+
+### Full repository tests
+- files
+- tests
+- passed
+- failed
+- skipped
+
+### Build
+- PASS/FAIL
+
+### OpenAPI
+- PASS/FAIL
+
+### db:check
+- PASS/FAIL + known warnings
+
+---
+
+# 123. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Confirm:
+
+- loopback-local isolated test DB used
+- remote database contacted? YES/NO
+- production data touched? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+
+---
+
+# 124. REQUIRED FINAL RESPONSE — DATABASE PHASE HANDOFF
+
+List all actual workflow-related database dependencies discovered.
+
+Do not solve them.
+
+---
+
+# 125. REQUIRED FINAL RESPONSE — PHASE 8 HANDOFF
+
+List file/storage issues intentionally deferred to:
+
+# PHASE 8 — CONTENT, FILES & STORAGE SECURITY
+
+---
+
+# 126. REQUIRED FINAL RESPONSE — PHASE 10 HANDOFF
+
+List report/calculation duplication intentionally deferred to Phase 10.
+
+---
+
+# 127. REQUIRED FINAL RESPONSE — PRODUCT GAPS
+
+List unsupported features deliberately not implemented.
+
+Do not count them as Phase 7 defects.
+
+---
+
+# 128. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree status
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 129. PHASE 8 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 8 — CONTENT, FILES & STORAGE SECURITY`
+
+or:
+
+`NOT READY FOR PHASE 8`
+
+If NOT READY:
+
+list only exact Phase 7 blockers.
+
+DO NOT begin Phase 8 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 7 now.
+
+Read the ACTUAL Phase 6 result first.
+
+Inspect Attendance, Assignments, Submissions, Assessments, Attempts, Scoring, and Grades before modifying code.
+
+Preserve the existing product semantics.
+
+Use Phase 6 Academic Core relationships and Phase 2 authorization as canonical foundations.
+
+Protect Student privacy and Teacher scope.
+
+Treat server time/state as authoritative.
+
+Prevent duplicate academic mutations and race-condition corruption.
+
+Protect Assessment answer keys.
+
+Preserve zero vs missing semantics.
+
+Use only the safe isolated local PostgreSQL test environment.
+
+Do not modify database schema or migrations.
+
+Do not invent GPA, weighted grading, proctoring, plagiarism, or AI grading.
+
+Run targeted tests and then the complete fresh quality pipeline after the final source change.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Return the required Phase 7 report and stop at the Phase 8 readiness decision.
+
+DO NOT BEGIN PHASE 8.

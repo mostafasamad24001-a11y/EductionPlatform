@@ -1,0 +1,3409 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# FINAL BACKEND AUDIT
+# INDEPENDENT VERIFICATION & OFFICIAL CLOSURE DECISION
+
+You are now authorized to begin:
+
+# FINAL BACKEND AUDIT — BACKEND APPLICATION LAYER
+
+This is the independent final audit of the entire Campus Education Platform backend.
+
+The implementation program consisted of:
+
+- Phase 0 — Backend Baseline Verification
+- Phase 0.5 — Safe Local PostgreSQL & Full Integration Baseline
+- Phase 1 — Backend Foundation & API Contract Cleanup
+- Phase 2 — Authentication, Authorization & Tenant Security Hardening
+- Phase 3 — Background Jobs & Reliable Notification Processing
+- Phase 4 — Notification Delivery Providers
+- Phase 5 — Calendar, Holidays & Scheduling Completion
+- Phase 6 — Academic Core Hardening
+- Phase 7 — Attendance, Assignments, Assessments & Grades
+- Phase 8 — Content, Files & Storage Security
+- Phase 9 — Communications, Support & Audit Hardening
+- Phase 10 — Reports, Exports & API Consolidation
+- Phase 11 — Operations, Performance & Final Backend Hardening
+
+All implementation phases should now be complete.
+
+However, their reported completion does NOT automatically establish that the entire backend is ready for official closure.
+
+This audit must independently verify the actual current repository.
+
+The primary objective is:
+
+# DETERMINE WHETHER THE CAMPUS BACKEND APPLICATION LAYER CAN BE OFFICIALLY CLOSED.
+
+Do not assume success.
+
+Prove it through source inspection, fresh verification, runtime checks, integration evidence, and accurate reporting.
+
+---
+
+# SECTION A — AUDIT AUTHORITY AND BOUNDARIES
+
+# 1. ENTRY REQUIREMENT
+
+Read the ACTUAL Phase 11 completion report.
+
+Proceed only if it ended with:
+
+`READY FOR FINAL BACKEND AUDIT — BACKEND APPLICATION LAYER`
+
+If unresolved Phase 11 blockers remain:
+
+STOP.
+
+Report the exact blockers.
+
+Do not bypass them.
+
+---
+
+# 2. INDEPENDENT AUDITOR ROLE
+
+During this stage, act as an independent senior:
+
+- Backend Architect
+- Backend Security Auditor
+- API Contract Auditor
+- Quality Assurance Engineer
+- Software Reliability Engineer
+- Technical Release Auditor
+
+Your responsibility is to verify implementation quality, not defend previous implementation decisions.
+
+Challenge assumptions.
+
+Inspect actual behavior.
+
+Do not treat previous reports as unquestionable evidence.
+
+---
+
+# 3. READ-ONLY AUDIT
+
+This is a READ-ONLY source audit.
+
+Do NOT:
+
+- modify application source code
+- implement missing features
+- refactor services
+- fix discovered bugs
+- change API contracts
+- modify frontend source
+- edit tests
+- change test expectations
+- update dependencies
+- change tracked configuration
+- create migrations
+- edit migrations
+- modify database schema
+- change RLS
+- change database roles
+
+You may execute existing verification tools and inspect the repository.
+
+If you discover defects, document them.
+
+Do not fix them automatically.
+
+---
+
+# 4. ALLOWED VERIFICATION ACTIVITIES
+
+You may:
+
+- inspect source files
+- inspect existing documentation
+- inspect existing phase reports
+- inspect Git state using read-only commands
+- run existing automated tests
+- run typecheck
+- run lint
+- run build
+- run database integrity checks
+- inspect generated OpenAPI
+- inspect runtime route registrations
+- run safe local API smoke tests
+- run safe local worker smoke tests
+- execute bounded read-only local diagnostics
+- use isolated disposable fixtures
+- generate temporary ignored build/test outputs
+
+Existing migrations may be applied ONLY through the approved isolated local test-preparation workflow.
+
+Do not alter migration source files.
+
+---
+
+# 5. NO AUTOMATIC REPAIR
+
+If an issue is discovered:
+
+1. Identify it.
+2. Verify it.
+3. Classify severity.
+4. Provide source evidence.
+5. Explain the impact.
+6. Identify the appropriate repair.
+7. Determine whether it blocks backend closure.
+
+Do not implement the repair during this audit.
+
+A separate remediation stage may be authorized after reviewing the audit report.
+
+---
+
+# 6. NO SCOPE EXPANSION
+
+Do not classify unsupported future products as incomplete existing features.
+
+Examples may include:
+
+- finance
+- payments
+- admissions
+- facilities management
+- inventory
+- contracts
+- AI features
+- offline synchronization
+- advanced GPA
+- transcripts
+- surveys
+- accreditation
+- mobile push
+- direct messaging
+- external calendar integrations
+- PDF/XLSX reporting
+
+Only evaluate them as product gaps unless explicitly included in the approved current implementation scope.
+
+---
+
+# 7. DATABASE STAGE BOUNDARY
+
+The dedicated Database Completion stage comes AFTER backend closure.
+
+This audit must not redesign or complete the database.
+
+Database-related requirements must remain visible in the Database Dependency Ledger.
+
+Application-level backend closure does not mean database-level production readiness.
+
+---
+
+# 8. PRODUCTION BOUNDARY
+
+Do NOT:
+
+- deploy the API
+- deploy workers
+- deploy the frontend
+- modify production databases
+- modify hosted Supabase
+- configure real providers
+- provision infrastructure
+- change DNS
+- alter production secrets
+- send real communications
+
+Production readiness is a separate future decision.
+
+---
+
+# 9. GIT SAFETY
+
+Do NOT execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Read-only Git commands are allowed.
+
+Preserve all implementation changes from Phases 1–11.
+
+---
+
+# SECTION B — BASELINE AND EVIDENCE
+
+# 10. ORIGINAL VERIFIED BASELINE
+
+Phase 0.5 established the following verified baseline:
+
+- PostgreSQL 16.9
+- 47 existing migrations applied successfully to a fresh local test database
+- 398 test files
+- 5,977 passing tests
+- 0 failed tests
+- 0 skipped tests
+- Typecheck PASS
+- Lint PASS
+- Build PASS
+- db:check PASS with known migration-order warnings
+
+Use this as the historical baseline.
+
+Do not reuse it as final audit evidence.
+
+---
+
+# 11. CURRENT REPOSITORY STATE
+
+Capture before beginning the audit:
+
+- current branch
+- current HEAD
+- working-tree status
+- staged changes
+- unstaged changes
+- untracked files
+- relevant implementation changes
+- repository-declared toolchain
+- actual installed toolchain
+
+Do not modify Git state.
+
+---
+
+# 12. HISTORICAL PHASE EVIDENCE
+
+Locate and review available actual completion reports for Phases 0–11, including Phase 0.5.
+
+For each phase identify:
+
+- original objective
+- implemented changes
+- reported tests
+- completion status
+- deferred findings
+- dependencies
+- unresolved blockers
+
+If a report is unavailable:
+
+mark:
+
+`HISTORICAL COMPLETION EVIDENCE UNAVAILABLE`
+
+Do not fabricate historical verification.
+
+---
+
+# 13. CURRENT EVIDENCE TAKES PRIORITY
+
+An earlier phase marked COMPLETE does not override a defect found in current source.
+
+If current behavior contradicts an earlier report:
+
+document the discrepancy.
+
+If historical evidence is missing, current independent verification may establish present behavior, but it must not be represented as proof that the historical phase report existed.
+
+---
+
+# 14. EVIDENCE CLASSIFICATION
+
+For every meaningful audit conclusion, distinguish:
+
+- SOURCE VERIFIED
+- AUTOMATED TEST VERIFIED
+- LOCAL RUNTIME VERIFIED
+- MOCK PROVIDER VERIFIED
+- DOCUMENTATION ONLY
+- INFERRED FROM SOURCE
+- NOT VERIFIED
+- NOT APPLICABLE
+
+Do not treat these categories as equivalent.
+
+---
+
+# 15. AUDIT FINDING SEVERITY
+
+Use the following severity definitions.
+
+## CRITICAL
+
+Examples:
+
+- authentication bypass
+- cross-tenant private data exposure
+- privilege escalation
+- exposure of credentials
+- destructive data-integrity failure
+
+## HIGH
+
+Examples:
+
+- major supported workflow failure
+- serious authorization weakness
+- substantial academic state corruption
+- incorrect assessment or grade visibility
+- required backend functionality with no working execution path
+
+## MEDIUM
+
+Examples:
+
+- limited correctness defect
+- significant missing regression coverage
+- bounded operational reliability issue
+- important maintainability problem
+
+## LOW
+
+Examples:
+
+- minor consistency issue
+- documentation gap
+- harmless technical debt
+
+## INFORMATIONAL
+
+Examples:
+
+- verified architectural limitation
+- future optimization opportunity
+- unsupported optional product feature
+
+Use actual impact rather than inflating severity.
+
+---
+
+# 16. FINDING IDENTIFIERS
+
+Use stable identifiers:
+
+`FBA-SEC-001`
+
+`FBA-API-001`
+
+`FBA-ACA-001`
+
+`FBA-FILE-001`
+
+`FBA-OPS-001`
+
+`FBA-TEST-001`
+
+`FBA-DB-001`
+
+`FBA-INFRA-001`
+
+`FBA-PROVIDER-001`
+
+For each finding include:
+
+- ID
+- severity
+- domain
+- evidence
+- actual impact
+- recommended remediation
+- responsible future stage
+- closure-blocking status
+
+---
+
+# SECTION C — SAFE VERIFICATION ENVIRONMENT
+
+# 17. LOCAL DATABASE REQUIREMENT
+
+Phase 0.5 established a safe local PostgreSQL environment.
+
+Previously observed configuration:
+
+- host: `127.0.0.1`
+- port: `55432`
+- development database: `education_platform_dev`
+- isolated test database: `campus_phase05_test_20261123`
+
+These are historical observations.
+
+Verify the current configuration before use.
+
+Do not assume the database still exists or remains safe.
+
+---
+
+# 18. REMOTE DATABASE PROHIBITION
+
+The default `.env` previously contained a remote database target.
+
+Never run DB-mutating verification using that default target.
+
+Use explicit process-level local test configuration.
+
+Do not modify live `.env` files.
+
+---
+
+# 19. DATABASE SAFETY CHECKS
+
+Before database-backed tests verify:
+
+- loopback-local target
+- test-only database
+- separate development database
+- no production data
+- canonical repository safety guards enabled
+- approved test confirmation setting where required
+
+If any safety check fails:
+
+do not run the affected tests.
+
+Report the blocker.
+
+---
+
+# 20. PROVIDER SAFETY
+
+Use only:
+
+- local providers
+- fake providers
+- mocked HTTP clients
+- test authentication keys
+- isolated storage directories
+
+Do not contact live:
+
+- Supabase Auth
+- Supabase Storage
+- email providers
+- SMS providers
+- push providers
+- production databases
+
+---
+
+# 21. TEST DATA SAFETY
+
+Use isolated test fixtures only.
+
+Do not read, export, modify, or delete real user records.
+
+Do not modify existing development data unnecessarily.
+
+Do not perform destructive cleanup outside disposable test resources.
+
+---
+
+# SECTION D — BACKEND ARCHITECTURE AUDIT
+
+# 22. ACTUAL ARCHITECTURE INVENTORY
+
+Inspect the final monorepo structure.
+
+Identify:
+
+- API application
+- web application
+- database package
+- shared package
+- infrastructure definitions
+- test packages
+- operational scripts
+- documentation
+
+Confirm the actual framework and library choices.
+
+Do not assume earlier version numbers remain current.
+
+---
+
+# 23. APPLICATION COMPOSITION
+
+Inspect the canonical Fastify application composition.
+
+Verify:
+
+- plugins
+- hooks
+- route registration
+- authentication
+- authorization
+- error handling
+- configuration
+- health endpoints
+- background processing
+- shutdown hooks
+
+Check for missing or duplicate initialization.
+
+---
+
+# 24. DOMAIN ARCHITECTURE
+
+Verify that important domains retain understandable boundaries.
+
+Inspect:
+
+- routes
+- services
+- authorization policies
+- shared contracts
+- persistence access
+- provider adapters
+
+Do not require architectural patterns that are not needed by the current repository.
+
+---
+
+# 25. ROUTE INVENTORY
+
+Generate an accurate inventory of active backend routes.
+
+Distinguish:
+
+- source-level route declarations
+- runtime registered routes
+- OpenAPI operations
+- automatically generated HEAD/OPTIONS routes
+- compatibility routes
+- unregistered route modules
+
+Do not present a raw source search count as the actual runtime API count.
+
+---
+
+# 26. RUNTIME ROUTE REGISTRATION
+
+Where tooling allows, inspect the actual running or constructed Fastify application.
+
+Verify important routes are reachable through normal application composition.
+
+Pay special attention to routes previously identified as unregistered.
+
+---
+
+# 27. DEAD OR UNREACHABLE CODE
+
+Identify meaningful source-backed functionality that appears:
+
+- unregistered
+- unreachable
+- unused
+- duplicated
+- abandoned
+
+Determine whether it represents:
+
+- a real supported functionality gap
+- an intentional compatibility implementation
+- harmless unused code
+- an unsupported future product concept
+
+Do not delete anything.
+
+---
+
+# 28. PLACEHOLDER DETECTION
+
+Search relevant backend source for:
+
+- TODO
+- FIXME
+- NOT_IMPLEMENTED
+- placeholder
+- mock
+- fake
+- stub
+- hardcoded responses
+- unconditional success responses
+- empty implementations
+- artificial delays
+
+Inspect context.
+
+Do not treat every occurrence as a defect.
+
+Distinguish legitimate test fixtures from production-path placeholders.
+
+---
+
+# 29. FALSE SUCCESS DETECTION
+
+Pay particular attention to operations that may return success without completing the intended action.
+
+Examples:
+
+- file upload marked complete without object verification
+- notification marked sent without a real delivery result
+- academic mutation reported successful after rollback
+- report endpoint returning empty success after database failure
+- worker marking unfinished work complete
+
+Report any confirmed findings.
+
+---
+
+# SECTION E — PHASE 1 API FOUNDATION AUDIT
+
+# 30. REQUEST VALIDATION
+
+Review the final validation architecture.
+
+Verify representative:
+
+- path parameters
+- query parameters
+- mutation bodies
+- enum values
+- IDs
+- date ranges
+- numeric bounds
+- boolean parsing
+- pagination
+- sorting
+
+Check that touched routes use appropriate canonical validation.
+
+---
+
+# 31. SUCCESS RESPONSE CONTRACTS
+
+Inspect canonical success envelopes and specialized response types.
+
+Verify consistency without incorrectly forcing:
+
+- CSV exports
+- binary downloads
+- redirects
+- streams
+- health endpoints
+
+into ordinary JSON envelopes.
+
+---
+
+# 32. ERROR ARCHITECTURE
+
+Verify:
+
+- validation errors
+- authentication errors
+- authorization errors
+- not-found errors
+- conflict errors
+- provider errors
+- database failures
+- unexpected errors
+
+remain predictable and safe.
+
+---
+
+# 33. ERROR PRIVACY
+
+Client-facing errors must not expose:
+
+- SQL statements
+- connection strings
+- stack traces
+- secrets
+- provider credentials
+- filesystem paths
+- unrelated tenant information
+
+Inspect actual error serialization.
+
+---
+
+# 34. API PAGINATION
+
+Verify important list endpoints remain:
+
+- bounded
+- correctly filtered
+- deterministically ordered
+- compatible with existing consumers
+
+Total counts must reflect authorized scope.
+
+---
+
+# 35. SHARED CONTRACTS
+
+Inspect meaningful shared DTO/schema usage.
+
+Verify the API and frontend do not rely on conflicting definitions for the same public contract.
+
+---
+
+# 36. OPENAPI ACCURACY
+
+Compare current OpenAPI with actual active routes.
+
+Verify:
+
+- route paths
+- methods
+- input schemas
+- response schemas
+- authentication declarations
+- specialized response types
+- legacy routes
+
+Do not claim perfect coverage unless verified.
+
+---
+
+# SECTION F — PHASE 2 SECURITY AUDIT
+
+# 37. AUTHENTICATION INVENTORY
+
+Inspect the final authentication architecture.
+
+Identify:
+
+- hosted authentication
+- local authentication
+- token verification
+- application identity mapping
+- session/cookie handling
+- authentication hooks
+- invitation flows where applicable
+
+---
+
+# 38. HOSTED TOKEN VERIFICATION
+
+Inspect actual verification of:
+
+- JWT signature
+- issuer
+- audience
+- expiration
+- subject
+- key selection
+- invalid tokens
+- JWKS behavior
+
+Use source and local test evidence.
+
+Do not contact production identity providers.
+
+---
+
+# 39. LOCAL AUTH SAFETY
+
+Verify local development authentication cannot accidentally become an unrestricted production authentication path.
+
+Inspect environment guardrails and configuration validation.
+
+---
+
+# 40. ACCOUNT IDENTITY
+
+Verify external identity mapping does not improperly:
+
+- attach to another user
+- merge unrelated accounts
+- create tenant membership
+- grant privileged roles
+
+based on untrusted input.
+
+---
+
+# 41. INVITATION SECURITY
+
+Where invitation workflows exist, verify:
+
+- expiry
+- one-time use
+- tenant scope
+- intended identity restrictions
+- role restrictions
+- revoked invitation behavior
+
+Use actual supported semantics.
+
+---
+
+# 42. AUTHORIZATION FOUNDATION
+
+Inspect the final role/capability architecture.
+
+Verify privileged routes do not bypass canonical authorization checks.
+
+Record actual capability definitions rather than assuming the original count is unchanged.
+
+---
+
+# 43. TENANT CONTEXT
+
+Verify tenant context derives from validated server-side relationships.
+
+A caller must not gain access to another institution merely by providing its identifier.
+
+---
+
+# 44. ACTIVE MEMBERSHIP
+
+Verify missing, inactive, suspended, or revoked membership cannot improperly authorize tenant operations.
+
+Use current status definitions.
+
+---
+
+# 45. RESOURCE-LEVEL AUTHORIZATION
+
+Capability checks alone are insufficient for many private academic resources.
+
+Verify authorization also accounts for:
+
+- student ownership
+- academic enrollment
+- offering enrollment
+- teaching assignment
+- resource relationships
+- tenant scope
+
+where appropriate.
+
+---
+
+# 46. STUDENT PRIVACY
+
+Verify Students cannot access another Student's private:
+
+- attendance
+- assignment submissions
+- assessment attempts
+- grades
+- notifications
+- support cases
+- private files
+
+Use actual supported API surfaces.
+
+---
+
+# 47. TEACHER SCOPE
+
+Verify Teachers cannot gain access to unrelated academic resources merely because they have the Teacher role.
+
+Use Teaching Assignment and resource-scope evidence.
+
+---
+
+# 48. TENANT ADMIN SCOPE
+
+Tenant Admin authority must remain within the authorized institution.
+
+Verify representative cross-tenant denials.
+
+---
+
+# 49. PLATFORM ADMIN BOUNDARY
+
+This is a mandatory closure requirement.
+
+Verify:
+
+`Platform Admin does not automatically receive unrestricted tenant academic access.`
+
+Inspect representative:
+
+- grades
+- attendance
+- assessment attempts
+- submissions
+- private academic content
+- files
+- reports
+- exports
+
+Legitimate platform-level operations must remain distinct.
+
+---
+
+# 50. IDOR VERIFICATION
+
+Review representative identifier-based endpoints for:
+
+- cross-user access
+- cross-tenant access
+- mismatched parent/child identifiers
+
+Use source-backed negative tests and safe isolated runtime verification.
+
+Do not probe production.
+
+---
+
+# 51. MASS ASSIGNMENT
+
+Inspect high-risk mutations for improper client control of:
+
+- roles
+- tenant IDs
+- ownership
+- server timestamps
+- publication state
+- grade ownership
+- attempt state
+- staff-only visibility
+
+Verify validated allow-listed inputs.
+
+---
+
+# 52. CSRF
+
+Verify CSRF behavior for applicable cookie-authenticated mutation flows.
+
+Do not mechanically require CSRF for unrelated Bearer-token flows.
+
+---
+
+# 53. CORS
+
+Verify:
+
+- explicit allowed origins
+- credential handling
+- unsafe wildcard behavior
+- production configuration guards
+
+Use local tests.
+
+---
+
+# 54. RATE LIMITING
+
+Inspect security-sensitive limits for:
+
+- authentication
+- invitations
+- uploads
+- exports
+- support
+- other source-backed sensitive operations
+
+Distinguish process-local from distributed guarantees.
+
+---
+
+# 55. LOG REDACTION
+
+Verify authentication credentials and sensitive information are not leaked through application logs.
+
+Inspect actual configuration and existing regression tests.
+
+---
+
+# 56. SECURITY CLOSURE RULE
+
+Any confirmed unresolved Critical or High application-level security finding blocks official backend closure.
+
+Do not defer an application-level authorization defect merely by labeling it a Database dependency.
+
+---
+
+# SECTION G — PHASES 3 AND 4 BACKGROUND JOBS AND PROVIDERS
+
+# 57. BACKGROUND EXECUTION INVENTORY
+
+Inspect the actual final worker architecture.
+
+Identify:
+
+- runtime entrypoint
+- startup configuration
+- polling
+- job claiming
+- batch limits
+- leases
+- retry scheduling
+- terminal failure
+- shutdown
+
+Verify deferred work has an actual execution path.
+
+---
+
+# 58. PERSISTENCE AND RESTART
+
+Verify durable deferred work remains recoverable after process restart according to the existing persisted model.
+
+Do not treat an in-memory queue as durable persistence.
+
+---
+
+# 59. CONCURRENT WORKERS
+
+Inspect existing concurrency tests and claim/lease implementation.
+
+Verify the actual guarantee against simultaneous processing.
+
+Distinguish exclusive active leases from exactly-once external delivery.
+
+---
+
+# 60. STALE LEASES
+
+Verify stale or abandoned work can recover where the current data model supports it.
+
+Report remaining limitations.
+
+---
+
+# 61. RETRY AND BACKOFF
+
+Verify:
+
+- retryable failures
+- terminal failures
+- maximum attempts
+- bounded backoff
+- retry scheduling
+- poison-job handling
+
+Do not allow indefinite uncontrolled retry loops.
+
+---
+
+# 62. SCHEDULER
+
+Verify the scheduler runtime exists where required.
+
+Identify actual active reminder policies.
+
+If no production policies exist, report zero.
+
+Do not invent policy coverage.
+
+---
+
+# 63. TRANSACTION COORDINATION
+
+Inspect notification generation relative to canonical business transactions.
+
+Verify rolled-back domain operations do not produce misleading successful notifications.
+
+---
+
+# 64. DELIVERY PROVIDER INVENTORY
+
+Identify actual supported channels and adapters.
+
+For each distinguish:
+
+- internal in-app behavior
+- test provider
+- local provider
+- production-capable implementation
+- live-configured provider
+- live-verified provider
+
+These are different states.
+
+---
+
+# 65. PROVIDER CONFIGURATION
+
+Verify invalid or unsupported production provider configuration fails safely.
+
+Fake providers must not silently masquerade as successful real delivery.
+
+---
+
+# 66. PROVIDER FAILURE MAPPING
+
+Verify supported adapters map:
+
+- success
+- temporary failure
+- timeout
+- throttling
+- permanent failure
+- configuration failure
+
+into the actual worker retry model.
+
+---
+
+# 67. EXACTLY-ONCE LIMITATIONS
+
+Do not claim exactly-once external delivery unless proven end to end.
+
+Document actual duplicate protection and unavoidable ambiguity.
+
+---
+
+# 68. LIVE PROVIDER LIMITATIONS
+
+Local/mock provider verification is sufficient evidence for appropriate application-level adapter tests.
+
+It is not proof of:
+
+- valid production credentials
+- verified sender/domain
+- provider account readiness
+- real message delivery
+- production network availability
+
+Carry these items into the Provider Verification Ledger.
+
+---
+
+# SECTION H — PHASE 5 CALENDAR AND SCHEDULING
+
+# 69. CALENDAR ROUTE REGISTRATION
+
+Verify previously unregistered Calendar routes are now registered if their completion was approved.
+
+Inspect normal application composition.
+
+Do not test only isolated route modules.
+
+---
+
+# 70. CALENDAR READ MODEL
+
+Identify actual canonical data sources.
+
+Verify Calendar projections do not create competing writable copies of timetable data without source-backed justification.
+
+---
+
+# 71. CALENDAR AUTHORIZATION
+
+Verify Student, Teacher and Admin Calendar visibility follows actual resource scope.
+
+Test representative cross-tenant restrictions.
+
+---
+
+# 72. DATE RANGE VALIDATION
+
+Verify:
+
+- valid dates
+- start/end ordering
+- bounded ranges
+- deterministic output ordering
+
+Use actual API contracts.
+
+---
+
+# 73. RECURRENCE
+
+Inspect recurrence expansion.
+
+Verify requested ranges prevent unbounded generation.
+
+Report actual supported recurrence patterns and timezone assumptions.
+
+---
+
+# 74. HOLIDAY API
+
+Verify supported Holiday functionality has actual registered routes and appropriate authorization.
+
+Do not invent unsupported Holiday operations.
+
+---
+
+# 75. HOLIDAY SIDE EFFECTS
+
+Verify Holidays do not automatically modify unrelated academic schedules unless current product semantics explicitly define such behavior.
+
+---
+
+# SECTION I — PHASE 6 ACADEMIC CORE
+
+# 76. ACADEMIC DOMAIN INVENTORY
+
+Review:
+
+- Academic Years
+- Terms
+- Programs
+- Levels
+- Cohorts
+- Subjects
+- Offerings
+- Academic Enrollments
+- Offering Enrollments
+- Teaching Assignments
+- Academic Year Rollover
+
+For each identify:
+
+- routes
+- services
+- lifecycle
+- authorization
+- validation
+- test coverage
+- remaining dependencies
+
+---
+
+# 77. ACADEMIC YEAR INTEGRITY
+
+Verify actual lifecycle and date rules.
+
+Review current/active year selection.
+
+Do not assume uniqueness rules that are not part of the approved domain.
+
+---
+
+# 78. TERM INTEGRITY
+
+Verify Terms remain linked to the correct Academic Year and tenant.
+
+Check date boundaries where required by domain semantics.
+
+---
+
+# 79. PROGRAM AND LEVEL INTEGRITY
+
+Verify Level/Program relationships.
+
+Inspect whether updates can create inconsistent historical or parent relationships.
+
+---
+
+# 80. COHORT INTEGRITY
+
+Verify Cohort relationships are validated against applicable:
+
+- Academic Year
+- Program
+- Level
+- institution
+
+Use actual model fields.
+
+---
+
+# 81. SUBJECT VS OFFERING
+
+Verify canonical Subject definitions remain distinct from contextual Subject Offerings.
+
+Do not conflate these concepts.
+
+---
+
+# 82. OFFERING INTEGRITY
+
+Verify Offering parent relationships are consistent.
+
+Inspect cross-tenant and incompatible-context test coverage.
+
+---
+
+# 83. ACADEMIC ENROLLMENTS
+
+Verify broader academic placement is:
+
+- correctly authorized
+- tenant-consistent
+- relationship-consistent
+- historically appropriate
+
+---
+
+# 84. OFFERING ENROLLMENTS
+
+Verify enrollment into a specific Offering remains distinct from broader academic enrollment.
+
+Review duplicate and eligibility behavior.
+
+---
+
+# 85. TEACHING ASSIGNMENTS
+
+Verify assignment eligibility and authorization.
+
+Teacher scope must derive from actual authorized teaching relationships where required.
+
+---
+
+# 86. DUPLICATE PROTECTION
+
+Inspect representative concurrent or repeated academic mutations.
+
+Distinguish:
+
+- application-level checks
+- transaction protection
+- database-enforced uniqueness
+- unresolved database constraints
+
+Do not claim race-condition protection based solely on a preliminary existence check.
+
+---
+
+# 87. ACADEMIC YEAR ROLLOVER
+
+Perform a dedicated independent review.
+
+Verify:
+
+- preview behavior
+- preview does not mutate data
+- source/target validation
+- tenant scope
+- authorization
+- execution transaction
+- conflict handling
+- duplicate execution
+- historical source preservation
+- actual carried entities
+
+---
+
+# 88. ROLLOVER TEST EVIDENCE
+
+Phase 0.5 previously identified a dedicated rollover coverage gap.
+
+Verify Phase 6 addressed it.
+
+Locate actual tests covering relevant rollover behaviors.
+
+Do not assume a migration test proves service-level rollover correctness.
+
+---
+
+# 89. HISTORICAL INTEGRITY
+
+Review whether academic structural updates can incorrectly reinterpret historical:
+
+- grades
+- attendance
+- assessments
+- assignments
+- enrollments
+
+Record database-dependent protection separately.
+
+---
+
+# SECTION J — PHASE 7 ACADEMIC WORKFLOWS
+
+# 90. ATTENDANCE
+
+Verify:
+
+- session relationship
+- roster relationship
+- supported statuses
+- Teacher scope
+- Student ownership
+- bulk behavior where supported
+- duplicate protection
+- summaries
+
+---
+
+# 91. MISSING ATTENDANCE
+
+Verify missing/unrecorded attendance remains distinct from absence according to canonical product rules.
+
+Inspect:
+
+- domain APIs
+- personal attendance
+- reports
+- exports
+
+---
+
+# 92. ASSIGNMENTS
+
+Verify actual:
+
+- creation authorization
+- offering relationship
+- draft visibility
+- publication
+- dates
+- student eligibility
+- attachment relationships
+
+---
+
+# 93. ASSIGNMENT SUBMISSIONS
+
+Verify:
+
+- ownership
+- enrollment eligibility
+- deadline policy
+- late behavior
+- resubmission semantics
+- duplicate protection
+- teacher access
+- attachment authorization
+
+---
+
+# 94. ASSESSMENTS
+
+Verify:
+
+- authorized creation
+- availability
+- publication
+- enrollment scope
+- attempt rules
+- question visibility
+
+---
+
+# 95. ASSESSMENT ANSWER-KEY PRIVACY
+
+This is a mandatory security gate.
+
+Inspect all Student-facing assessment projections.
+
+Verify correct answers are not exposed before the applicable release policy permits.
+
+Include:
+
+- assessment detail
+- attempt start
+- answer saving
+- attempt resume
+- final results
+- reports
+- exports
+
+where supported.
+
+---
+
+# 96. SERVER-AUTHORITATIVE TIMING
+
+Verify assessment and submission timing decisions are not based on untrusted client clocks.
+
+Inspect actual deadline and duration logic.
+
+---
+
+# 97. ASSESSMENT ATTEMPTS
+
+Verify:
+
+- attempt start
+- ownership
+- active attempt behavior
+- maximum attempts where supported
+- answer persistence
+- final submission
+- timeout semantics
+- result state
+
+---
+
+# 98. ATTEMPT CONCURRENCY
+
+Inspect actual tests and implementation for:
+
+- simultaneous attempt starts
+- repeated final submissions
+- concurrent finalization
+- duplicate scoring or grade side effects
+
+Do not claim guarantees beyond evidence.
+
+---
+
+# 99. SCORING
+
+Verify canonical scoring remains consistent.
+
+Test evidence should distinguish:
+
+- correct answers
+- incorrect answers
+- unanswered questions
+- legitimate zero scores
+- missing results
+
+Use actual supported question types.
+
+---
+
+# 100. GRADES
+
+Verify:
+
+- grade item relationships
+- grade ownership
+- Teacher scope
+- value bounds
+- grade updates
+- grade history
+- release
+- Student visibility
+
+---
+
+# 101. ZERO VS MISSING
+
+Verify:
+
+`Grade 0 is not equivalent to no grade.`
+
+Check actual APIs, reports and exports.
+
+---
+
+# 102. GRADE RELEASE PRIVACY
+
+Student-facing endpoints must not disclose unreleased grades where release is required by current product policy.
+
+Verify representative direct and indirect access paths.
+
+---
+
+# 103. ACADEMIC WORKFLOW ATOMICITY
+
+Review important multi-write workflows.
+
+Verify application transaction behavior and actual regression tests.
+
+Do not claim database-level guarantees not established by current constraints and roles.
+
+---
+
+# SECTION K — PHASE 8 CONTENT, FILES AND STORAGE
+
+# 104. LEARNING CONTENT
+
+Verify:
+
+- creation
+- authorization
+- publication
+- visibility
+- resource scope
+- external links
+- attachments
+- removal behavior
+
+---
+
+# 105. FILE LIFECYCLE
+
+Inspect actual:
+
+- metadata creation
+- upload initiation
+- object upload
+- completion
+- association
+- download
+- deletion
+- failure handling
+
+---
+
+# 106. FILE AUTHORIZATION
+
+Mandatory principle:
+
+`File ID or storage object key alone must not grant access.`
+
+Verify authorization resolves through the correct owning resource or explicit upload-owner lifecycle.
+
+---
+
+# 107. FILE PRIVACY
+
+Review representative:
+
+- cross-tenant file access
+- cross-student file access
+- unrelated Teacher access
+- draft content attachments
+- private submission attachments
+- internal support note attachments
+
+---
+
+# 108. UPLOAD VALIDATION
+
+Verify actual protection for:
+
+- file size
+- MIME type
+- filename
+- object key
+- upload ownership
+- completion
+- actual object existence where supported
+
+Distinguish client metadata validation from verified content inspection.
+
+---
+
+# 109. PATH TRAVERSAL
+
+Inspect local storage path handling.
+
+Verify containment within the configured storage root.
+
+Use existing safe tests.
+
+---
+
+# 110. SIGNED URLS
+
+Verify:
+
+- authorization before signing
+- exact object scope
+- expiration
+- secret-safe logging
+- actual revocation limitations
+
+Do not claim issued signed URLs can always be revoked immediately.
+
+---
+
+# 111. STORAGE PROVIDERS
+
+Review local and Supabase storage adapters.
+
+Verify their application contracts.
+
+Do not claim live bucket security from local/mock tests.
+
+---
+
+# 112. STORAGE DELETION
+
+Review reference-aware deletion and partial-failure behavior.
+
+Do not claim atomic transactions across PostgreSQL and external object storage.
+
+---
+
+# 113. ORPHAN HANDLING
+
+Verify actual incomplete-upload and orphan-cleanup mechanisms.
+
+Identify remaining Database or Infrastructure requirements.
+
+Do not execute destructive cleanup against real data.
+
+---
+
+# 114. MALWARE SCANNING
+
+Report whether actual malware scanning exists.
+
+Do not represent extension checks, MIME checks or file signature checks as comprehensive antivirus protection.
+
+---
+
+# SECTION L — PHASE 9 COMMUNICATIONS, SUPPORT AND AUDIT
+
+# 115. NOTIFICATION RECIPIENTS
+
+Verify recipient resolution remains authorized and tenant-consistent.
+
+Inspect deduplication behavior.
+
+---
+
+# 116. NOTIFICATION READ STATE
+
+Verify read/unread state is correctly recipient-specific.
+
+Review mark-read, mark-all-read and unread-count behavior where supported.
+
+---
+
+# 117. NOTIFICATION PRIVACY
+
+Verify one user cannot retrieve or modify another user's notifications.
+
+Receiving a notification must not bypass authorization of its related resource.
+
+---
+
+# 118. ANNOUNCEMENTS
+
+Verify actual:
+
+- lifecycle
+- publication authorization
+- audience types
+- audience validation
+- draft privacy
+- published visibility
+- archive behavior
+
+---
+
+# 119. ANNOUNCEMENT AUDIENCE BOUNDARY
+
+Verify unrelated Students, Teachers or institutions cannot receive restricted announcements through identifier or filter manipulation.
+
+---
+
+# 120. SUPPORT CASES
+
+Verify:
+
+- requester ownership
+- staff authorization
+- tenant/platform support boundaries
+- replies
+- attachments
+- status transitions
+- private metadata
+
+---
+
+# 121. INTERNAL SUPPORT NOTES
+
+Mandatory privacy gate.
+
+Verify ordinary requesters cannot access internal staff notes through:
+
+- case details
+- reply lists
+- summaries
+- counts where protected
+- attachments
+- notifications
+- realtime events
+- reports
+- exports
+
+Inspect actual supported surfaces.
+
+---
+
+# 122. AUDIT GENERATION
+
+Verify important source-backed audit events use correct:
+
+- actor
+- tenant
+- action
+- resource
+- timestamp
+- safe metadata
+
+---
+
+# 123. AUDIT METADATA
+
+Verify audit records exclude secrets and unnecessary private information.
+
+Inspect actual construction and serialization.
+
+---
+
+# 124. AUDIT INTEGRITY
+
+Verify ordinary application APIs do not permit unauthorized audit modification or deletion.
+
+A local trigger test does not prove immutability under the future production runtime role.
+
+Carry forward mandatory database-level verification.
+
+---
+
+# 125. AUDIT RETRIEVAL
+
+Verify explicit authorization, tenant filtering, pagination and safe metadata exposure.
+
+---
+
+# 126. REALTIME PRIVACY
+
+Inspect the actual SSE/event architecture.
+
+Verify user and tenant routing, payload minimization and subscription authentication.
+
+---
+
+# 127. REALTIME RELIABILITY
+
+Verify disconnect cleanup and canonical REST recovery when realtime hints are missed.
+
+Distinguish process-local event delivery from distributed delivery.
+
+---
+
+# SECTION M — PHASE 10 REPORTS AND EXPORTS
+
+# 128. REPORT INVENTORY
+
+Identify every active source-backed report family.
+
+Verify their actual routes, canonical data sources and consumers.
+
+---
+
+# 129. REPORTS V1 / V2
+
+Verify:
+
+- canonical versions
+- active compatibility routes
+- shared internal logic
+- legitimate contract differences
+- existing frontend consumers
+
+Do not require removal of active V1 routes.
+
+---
+
+# 130. CALCULATION PARITY
+
+Review whether equivalent metrics use consistent canonical calculations.
+
+Pay particular attention to:
+
+- attendance
+- assignments
+- assessments
+- grades
+
+Do not require numerical parity for intentionally different metric definitions.
+
+---
+
+# 131. REPORT AUTHORIZATION
+
+Verify report access remains resource-aware.
+
+Filters must narrow authorized data, never broaden access.
+
+---
+
+# 132. REPORT PRIVACY
+
+Verify reports preserve:
+
+- Student ownership
+- Teacher scope
+- tenant isolation
+- grade release
+- assessment answer-key privacy
+- staff-only support information where applicable
+
+---
+
+# 133. CSV EXPORT AUTHORIZATION
+
+Verify CSV exports do not provide broader data access than corresponding authorized reports.
+
+Distinguish paginated JSON results from full authorized filtered exports.
+
+---
+
+# 134. CSV SECURITY
+
+Verify:
+
+- formula-injection protection
+- textual value escaping
+- quote handling
+- comma handling
+- line-break handling
+- Unicode
+- Arabic content
+- legitimate numeric zero
+
+---
+
+# 135. EXPORT LIMITS
+
+Verify explicit bounded export behavior.
+
+No silent truncation.
+
+No fabricated data.
+
+Inspect memory and response-header protections where supported.
+
+---
+
+# SECTION N — PHASE 11 OPERATIONS AND PERFORMANCE
+
+# 136. CONFIGURATION VALIDATION
+
+Inspect required environment settings.
+
+Verify invalid production-like configuration cannot silently disable:
+
+- authentication
+- authorization
+- provider safety
+- storage security
+- required persistence
+
+---
+
+# 137. STARTUP
+
+Verify application startup order and mandatory initialization.
+
+Check for duplicate worker or pool creation.
+
+---
+
+# 138. HEALTH AND READINESS
+
+Verify actual liveness and readiness behavior.
+
+Readiness must reflect required dependency availability.
+
+Health responses must not expose secrets.
+
+---
+
+# 139. SHUTDOWN
+
+Inspect:
+
+- request handling
+- worker shutdown
+- scheduler shutdown
+- SSE cleanup
+- timer cleanup
+- database pool closure
+
+Review actual tests.
+
+---
+
+# 140. DATABASE CONNECTION LIFECYCLE
+
+Verify canonical pool management and transaction connection handling.
+
+Inspect for obvious connection leaks or unnecessary pool creation.
+
+---
+
+# 141. QUERY EFFICIENCY
+
+Review representative high-frequency and expensive backend queries.
+
+Inspect:
+
+- N+1 patterns
+- duplicate queries
+- unbounded reads
+- unnecessarily broad projections
+- unnecessary repeated calculations
+
+Document actual findings.
+
+Do not implement optimizations.
+
+---
+
+# 142. PERFORMANCE CLAIMS
+
+Report only measurements actually obtained.
+
+Do not claim:
+
+- production p95 latency
+- maximum concurrent users
+- production scalability
+- infrastructure cost savings
+- throughput improvements
+
+without evidence.
+
+---
+
+# 143. REQUEST AND PROVIDER TIMEOUTS
+
+Inspect actual timeout behavior.
+
+Identify unbounded or unsafe operations where confirmed.
+
+---
+
+# 144. RATE-LIMIT OPERATIONS
+
+Verify actual rate-limit storage and memory cleanup.
+
+Report distributed limitations accurately.
+
+---
+
+# 145. WORKER OPERATIONS
+
+Verify controlled startup, polling, retry behavior, failure recovery and shutdown.
+
+---
+
+# 146. LOGGING
+
+Review:
+
+- structured logging
+- request correlation
+- worker correlation
+- error visibility
+- redaction
+- sensitive data handling
+
+---
+
+# 147. DEPENDENCY SECURITY
+
+Inspect actual dependency-security verification from Phase 11.
+
+Where a fresh read-only dependency audit can safely execute using an approved registry, run it.
+
+Do not install or update packages.
+
+If current advisory verification is unavailable, report that limitation.
+
+Do not state that the backend has zero dependency vulnerabilities without evidence.
+
+---
+
+# 148. TOOLCHAIN
+
+Compare actual Node and pnpm versions with repository declarations.
+
+Report remaining discrepancies and their verified impact.
+
+---
+
+# 149. OPERATIONAL DOCUMENTATION
+
+Review the actual backend runbook and configuration documentation.
+
+Verify commands and procedures correspond to implemented behavior.
+
+Pay particular attention to safe isolated local test instructions.
+
+---
+
+# 150. MULTI-INSTANCE LIMITATIONS
+
+Inspect:
+
+- worker coordination
+- scheduler coordination
+- process-local rate limiting
+- process-local SSE
+- process-local caches
+- database pool sizing
+- storage architecture
+
+Do not claim distributed guarantees from single-process verification.
+
+---
+
+# SECTION O — FRONTEND AND BACKEND COMPATIBILITY
+
+# 151. FRONTEND CLOSURE BOUNDARY
+
+The frontend was previously formally closed within its approved scope.
+
+Do not reopen frontend visual development.
+
+This audit should verify API compatibility only.
+
+---
+
+# 152. API CONSUMER INVENTORY
+
+Inspect relevant frontend consumers across:
+
+- authentication
+- Student workflows
+- Teacher workflows
+- Tenant Admin workflows
+- Platform Admin workflows
+- academic administration
+- content/files
+- support
+- notifications
+- reports
+
+---
+
+# 153. CONTRACT DRIFT
+
+Search for meaningful mismatches between frontend expectations and actual backend contracts.
+
+Examples:
+
+- missing route
+- incorrect HTTP method
+- renamed field
+- response envelope mismatch
+- incompatible enum
+- invalid query parameter
+- outdated pagination contract
+
+---
+
+# 154. MOCKED FRONTEND FUNCTIONALITY
+
+Identify actual frontend functionality that still depends on:
+
+- fixtures
+- mock adapters
+- placeholder data
+- hardcoded success
+- unsupported API endpoints
+
+Distinguish approved demonstration behavior from incomplete supported integration.
+
+Do not assume passing frontend tests prove real backend integration.
+
+---
+
+# 155. UNSUPPORTED ACTIONS
+
+If an approved existing frontend action appears to promise working functionality but has no implemented backend path, investigate and classify the gap.
+
+Do not automatically implement it.
+
+---
+
+# 156. NATIVE LIMITATION
+
+Do not claim physical mobile device or native application verification based solely on shared web/API tests.
+
+Native-device verification remains a later stage.
+
+---
+
+# 157. FULL INTEGRATION BOUNDARY
+
+This audit may verify representative local frontend/API contract compatibility.
+
+It does not replace the later dedicated:
+
+`FULL SYSTEM INTEGRATION AUDIT`
+
+Report this distinction explicitly.
+
+---
+
+# SECTION P — END-TO-END WORKFLOW VERIFICATION
+
+# 158. WORKFLOW COVERAGE
+
+Inspect existing integration coverage for actual source-backed workflows.
+
+Where safe and practical, execute representative local end-to-end API flows using isolated fixtures.
+
+Do not edit source or create permanent testing infrastructure.
+
+---
+
+# 159. STUDENT WORKFLOW
+
+Verify supported representative:
+
+- authentication
+- authorized academic context
+- timetable/calendar
+- learning content
+- attendance visibility
+- assignment visibility
+- assignment submission
+- assessment attempt
+- released grade visibility
+- notifications
+- own support case
+
+Use actual available APIs.
+
+---
+
+# 160. TEACHER WORKFLOW
+
+Verify supported representative:
+
+- authentication
+- assigned Offering access
+- roster visibility
+- attendance management
+- assignment management
+- submission review
+- assessment management
+- grade entry
+- grade release
+- authorized reports
+
+Use actual source-backed semantics.
+
+---
+
+# 161. TENANT ADMIN WORKFLOW
+
+Verify supported representative:
+
+- institution context
+- memberships
+- Academic Years
+- Terms
+- Programs
+- Levels
+- Cohorts
+- Subjects
+- Offerings
+- enrollment
+- Teaching Assignments
+- Holidays
+- announcements
+- reports
+- audit access
+
+---
+
+# 162. PLATFORM ADMIN WORKFLOW
+
+Verify legitimate platform-level administration.
+
+Also verify that platform authority does not automatically grant arbitrary tenant academic access.
+
+---
+
+# 163. BACKGROUND WORKFLOW
+
+Verify representative:
+
+- canonical notification creation
+- deferred work
+- worker processing
+- simulated retryable failure
+- successful retry
+- terminal failure where supported
+
+Use fake/local providers only.
+
+---
+
+# 164. FILE WORKFLOW
+
+Verify representative:
+
+- authorized upload
+- completion where supported
+- attachment association
+- authorized download
+- unauthorized download denial
+
+Use isolated local test objects only.
+
+---
+
+# 165. WORKFLOW EVIDENCE
+
+For every workflow report whether it was:
+
+- executed end to end during the final audit
+- verified through fresh existing integration tests
+- inspected in source only
+- not verified
+
+Do not imply manual runtime execution occurred if only source/tests were inspected.
+
+---
+
+# SECTION Q — FINAL QUALITY PIPELINE
+
+# 166. FRESH TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or the current canonical equivalent.
+
+Report actual output status for all packages.
+
+---
+
+# 167. FRESH LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+or current canonical equivalent.
+
+Do not suppress errors.
+
+---
+
+# 168. SAFE TEST PREPARATION
+
+Use the canonical isolated local test preparation workflow.
+
+Reconfirm local database safety.
+
+Do not use the default remote database.
+
+Report actual migration preparation results.
+
+---
+
+# 169. FULL REPOSITORY TEST SUITE
+
+Run the complete canonical:
+
+`corepack pnpm run test`
+
+or current equivalent.
+
+The full run must include all actual configured packages and integration suites.
+
+Report separately:
+
+- API
+- Database unit
+- Database integration
+- Web
+- Shared tests if currently present
+- any additional configured suites
+
+Do not exclude failing suites.
+
+Do not weaken test execution.
+
+---
+
+# 170. TEST COUNTS
+
+Report exact:
+
+- test files
+- total tests
+- passed
+- failed
+- skipped
+- excluded suites if any
+- process exit status
+
+Do not combine targeted reruns into the full-suite total.
+
+---
+
+# 171. FAILURE HANDLING
+
+If a test fails:
+
+- preserve the failure
+- investigate its category
+- rerun the targeted test only if useful for diagnosis
+- report original and subsequent results
+
+Do not edit tests.
+
+Do not simply label failures as flaky without evidence.
+
+---
+
+# 172. INTEGRATION TEST REQUIREMENT
+
+A unit-only test pass is insufficient for official backend closure when database-backed integration testing is required.
+
+If the full integration suite cannot execute safely:
+
+report the limitation as a closure blocker.
+
+---
+
+# 173. FRESH BUILD
+
+Run the canonical supported development/local build using the verified safe configuration.
+
+Report:
+
+- actual command
+- configuration category
+- build status
+- warnings
+- failed packages if any
+
+Do not deploy.
+
+---
+
+# 174. OPENAPI VERIFICATION
+
+Run current OpenAPI contract checks.
+
+Report actual verification scope.
+
+---
+
+# 175. DATABASE INTEGRITY CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current equivalent.
+
+Report actual warnings.
+
+Do not modify migrations.
+
+---
+
+# 176. KNOWN MIGRATION WARNINGS
+
+Previously identified warnings involved:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+Verify whether these remain.
+
+Do not assume fresh migration success proves existing-database upgrade safety.
+
+Carry forward actual warnings into the Database Dependency Ledger.
+
+---
+
+# 177. LOCAL API SMOKE TEST
+
+Where safe, verify actual local runtime:
+
+- liveness
+- readiness
+- protected endpoint authentication
+- representative authorized access
+- representative unauthorized access denial
+
+Use verified local configuration only.
+
+Do not connect to the remote default database.
+
+---
+
+# 178. LOCAL WORKER SMOKE TEST
+
+Where practical, verify actual worker runtime startup and shutdown using isolated local fixtures and fake providers.
+
+Do not send real messages.
+
+If already sufficiently exercised by runtime integration tests, report that evidence precisely.
+
+---
+
+# 179. AUDIT STATE INTEGRITY
+
+After all verification, compare the final source and Git state with the initial audit state.
+
+Confirm that:
+
+- source files were not modified
+- tracked configuration was not modified
+- tests were not modified
+- migrations were not modified
+- no Git mutation occurred
+
+Report any unexpected differences.
+
+---
+
+# SECTION R — CONSOLIDATED HANDOFF LEDGERS
+
+# 180. DATABASE DEPENDENCY LEDGER
+
+Consolidate every unresolved actual Database dependency originating from Phases 0–11 and this final audit.
+
+Include at minimum the status of:
+
+- migration-order warnings
+- fresh migration-chain verification
+- existing-database upgrade verification
+- production runtime database role
+- database privileges
+- BYPASSRLS
+- table ownership
+- FORCE ROW LEVEL SECURITY where applicable
+- request-to-database identity propagation
+- tenant context propagation
+- connection-pool isolation
+- RLS policy enforcement
+- audit immutability
+- academic relationship constraints
+- uniqueness and concurrency constraints
+- indexes and query performance
+- historical academic integrity
+- durable idempotency requirements
+- file reference integrity
+- orphan cleanup
+- retention
+- backup and restore
+
+Only present items as confirmed defects where evidence exists.
+
+Otherwise classify them as verification requirements.
+
+---
+
+# 181. DATABASE FINDING FORMAT
+
+For each database item report:
+
+- ID
+- originating phase
+- severity
+- evidence
+- affected domain
+- current application-level protection
+- required Database Phase action
+- future verification
+- whether it blocks production readiness
+
+Do not implement these items.
+
+---
+
+# 182. PROVIDER DEPENDENCY LEDGER
+
+Consolidate actual remaining production provider requirements.
+
+Possible categories:
+
+- Supabase Auth
+- Supabase Storage
+- approved email provider
+- approved SMS provider if actually implemented
+- other existing approved providers
+
+For each distinguish:
+
+- implementation
+- local tests
+- mock verification
+- required configuration
+- live verification
+- production activation status
+
+Do not reveal credentials.
+
+---
+
+# 183. INFRASTRUCTURE DEPENDENCY LEDGER
+
+Consolidate actual infrastructure needs.
+
+Potential categories:
+
+- production process supervision
+- distributed rate limiting
+- distributed realtime
+- production monitoring
+- log aggregation
+- database sizing
+- worker supervision
+- reverse proxy configuration
+- TLS
+- backup/restore infrastructure
+- storage security
+
+Classify each as:
+
+- mandatory before production
+- required for multi-instance deployment
+- recommended
+- optional
+
+---
+
+# 184. PRODUCT GAP LEDGER
+
+List unsupported product capabilities deliberately excluded from the approved backend program.
+
+Do not mix these with broken existing features.
+
+Explain the distinction where ambiguity exists.
+
+---
+
+# 185. APPLICATION DEBT LEDGER
+
+List remaining actual backend application-level defects or technical debt.
+
+For each include:
+
+- severity
+- evidence
+- impact
+- recommended action
+- closure-blocking status
+
+Do not hide application defects inside infrastructure or Database ledgers.
+
+---
+
+# SECTION S — FINAL CLOSURE DECISION
+
+# 186. APPLICATION-LAYER CLOSURE DEFINITION
+
+Official backend application-layer closure means:
+
+- approved source-backed backend functionality is implemented
+- current backend architecture is coherent
+- mandatory authorization boundaries are enforced
+- required API contracts are supported
+- important workflow behavior is verified
+- required automated tests pass
+- local integration tests pass
+- no unresolved Critical or High application-level blockers remain
+- remaining dependencies are accurately classified
+
+It does NOT automatically mean:
+
+- Database complete
+- production RLS verified
+- live providers verified
+- production infrastructure complete
+- production deployment successful
+- native devices verified
+- full system integration approved
+- release approved
+
+---
+
+# 187. MANDATORY CLOSURE BLOCKERS
+
+Backend closure must be rejected if any of the following remain:
+
+1. Confirmed Critical application-level security vulnerability.
+2. Confirmed High application-level security vulnerability.
+3. Major approved backend feature missing its execution path.
+4. Major academic workflow failure.
+5. Cross-tenant private data exposure.
+6. Unauthorized access to another Student's private data.
+7. Unrestricted Teacher access beyond authorized scope.
+8. Platform Admin academic authorization bypass.
+9. Premature assessment answer-key exposure.
+10. Unauthorized unreleased grade disclosure.
+11. Private file authorization bypass.
+12. Internal support note privacy exposure.
+13. Major report/export authorization bypass.
+14. Required full integration suite fails or cannot be safely executed.
+15. Typecheck fails.
+16. Lint fails.
+17. Required build fails.
+18. Required runtime verification exposes an unresolved blocker.
+19. Source-backed approved functionality is demonstrably false or placeholder-only.
+20. A material evidence gap prevents independent verification of a mandatory closure requirement.
+
+---
+
+# 188. DATABASE DEPENDENCIES AND CLOSURE
+
+A separately assigned database requirement may remain open without blocking application-layer closure only if:
+
+- the application-level behavior is correctly implemented,
+- current application-level security is not bypassed,
+- the remaining database limitation is explicitly documented,
+- its ownership is clear,
+- production readiness is not incorrectly claimed.
+
+Do not automatically treat every database dependency as non-blocking.
+
+Evaluate its actual impact.
+
+---
+
+# 189. PROVIDER DEPENDENCIES AND CLOSURE
+
+Missing live production credentials may remain open if:
+
+- the approved provider adapter is implemented,
+- configuration is validated,
+- local/mock behavior is verified,
+- external delivery failures are handled correctly,
+- no fake production success is claimed.
+
+A genuinely missing required application-level provider implementation may still block closure.
+
+---
+
+# 190. MEDIUM AND LOW FINDINGS
+
+Medium or Low findings do not automatically block closure.
+
+For each remaining item explain:
+
+- why it is non-blocking
+- its operational impact
+- future ownership
+- recommended remediation
+
+Do not downgrade a serious defect simply to obtain closure.
+
+---
+
+# 191. SCORING METHODOLOGY
+
+Provide an evidence-based score out of 100 for the backend application layer.
+
+Use this weighted rubric:
+
+| Category | Maximum Points |
+|---|---:|
+| Architecture & Maintainability | 10 |
+| API Contracts & Validation | 8 |
+| Authentication & Authorization | 18 |
+| Academic Core | 10 |
+| Academic Workflows | 16 |
+| Content & Storage Security | 8 |
+| Communications, Support & Audit | 7 |
+| Reports & Exports | 6 |
+| Background Processing & Providers | 5 |
+| Operations & Reliability | 5 |
+| Automated Testing & Verification | 7 |
+| TOTAL | 100 |
+
+For each category report:
+
+- points awarded
+- evidence
+- deductions
+- verification limitations
+
+Do not award points solely because a previous prompt was issued.
+
+This score is an audit assessment, not a mathematical guarantee of software correctness.
+
+---
+
+# 192. SCORE DOES NOT OVERRIDE BLOCKERS
+
+A high numerical score must not override a mandatory closure blocker.
+
+A backend with a score of 98/100 may still fail closure if an unresolved Critical or High application-level defect exists.
+
+The closure decision must follow evidence and mandatory requirements, not the score alone.
+
+---
+
+# 193. FINAL VERDICT OPTIONS
+
+Use one of the following verdicts:
+
+## PASS — BACKEND APPLICATION LAYER APPROVED FOR CLOSURE
+
+All mandatory application-layer closure requirements pass.
+
+## FAIL — BACKEND APPLICATION LAYER NOT APPROVED FOR CLOSURE
+
+One or more mandatory closure requirements fail.
+
+## BLOCKED — INSUFFICIENT VERIFICATION EVIDENCE
+
+Required verification could not be safely or successfully completed.
+
+Do not create a misleading PASS based on incomplete mandatory evidence.
+
+---
+
+# SECTION T — REQUIRED FINAL AUDIT REPORT
+
+# 194. FIRST LINE
+
+Start the final report with exactly one of:
+
+`FINAL BACKEND AUDIT — PASS`
+
+`FINAL BACKEND AUDIT — FAIL`
+
+`FINAL BACKEND AUDIT — BLOCKED`
+
+---
+
+# 195. EXECUTIVE SUMMARY
+
+Provide a concise executive summary covering:
+
+- final verdict
+- application-layer audit score
+- overall backend implementation status
+- mandatory verification results
+- remaining Critical findings
+- remaining High findings
+- remaining Database dependencies
+- remaining Provider dependencies
+- remaining Infrastructure dependencies
+- recommended next stage
+
+Do not claim production readiness.
+
+---
+
+# 196. AUDIT METHODOLOGY
+
+Report:
+
+- source areas inspected
+- historical reports reviewed
+- actual verification activities
+- automated tests executed
+- local runtime checks executed
+- unavailable evidence
+- scope limitations
+
+---
+
+# 197. CURRENT ARCHITECTURE
+
+Report actual:
+
+- workspace structure
+- backend framework
+- database architecture
+- authentication architecture
+- authorization architecture
+- provider architecture
+- worker architecture
+- storage architecture
+- realtime architecture
+- shared-contract architecture
+
+Do not expose secrets.
+
+---
+
+# 198. PHASE-BY-PHASE VERIFICATION MATRIX
+
+Provide:
+
+| Phase | Historical Status | Independent Current Verification | Findings | Verdict |
+|---|---|---|---|---|
+| Phase 0 — Baseline | | | | |
+| Phase 0.5 — Local Integration Baseline | | | | |
+| Phase 1 — API Foundation | | | | |
+| Phase 2 — Security | | | | |
+| Phase 3 — Background Jobs | | | | |
+| Phase 4 — Providers | | | | |
+| Phase 5 — Calendar | | | | |
+| Phase 6 — Academic Core | | | | |
+| Phase 7 — Academic Workflows | | | | |
+| Phase 8 — Files & Storage | | | | |
+| Phase 9 — Communications, Support & Audit | | | | |
+| Phase 10 — Reports & Exports | | | | |
+| Phase 11 — Operations & Performance | | | | |
+
+Use actual evidence.
+
+---
+
+# 199. COMPLETE DOMAIN INVENTORY
+
+Provide a matrix of all approved source-backed backend domains.
+
+For each include:
+
+- domain
+- active API status
+- implementation status
+- authorization status
+- test verification
+- runtime verification
+- remaining limitation
+
+Do not omit partial supported domains.
+
+---
+
+# 200. API INVENTORY
+
+Report:
+
+- actual runtime registered route count if obtainable
+- actual OpenAPI operation count
+- version distribution
+- relevant compatibility routes
+- unregistered route candidates
+- route/documentation mismatches
+
+Explain the counting methodology.
+
+Do not fabricate exact counts.
+
+---
+
+# 201. SECURITY VERIFICATION MATRIX
+
+Provide:
+
+| Security Requirement | Result | Evidence | Remaining Limitation |
+|---|---|---|---|
+| Authentication | | | |
+| Hosted JWT Verification | | | |
+| Local Auth Production Guard | | | |
+| Active Membership | | | |
+| Tenant Isolation | | | |
+| RBAC | | | |
+| Resource Authorization | | | |
+| Student Privacy | | | |
+| Teacher Scope | | | |
+| Platform Admin Boundary | | | |
+| CSRF | | | |
+| CORS | | | |
+| Rate Limiting | | | |
+| File Authorization | | | |
+| Answer-Key Privacy | | | |
+| Grade Release Privacy | | | |
+| Internal Support Notes | | | |
+| Report/Export Authorization | | | |
+| Secret Redaction | | | |
+
+---
+
+# 202. WORKFLOW VERIFICATION MATRIX
+
+Provide:
+
+| Workflow | Source Verified | Automated Test Verified | Runtime Verified | Verdict |
+|---|---|---|---|---|
+| Student | | | | |
+| Teacher | | | | |
+| Tenant Admin | | | | |
+| Platform Admin | | | | |
+| Academic Rollover | | | | |
+| Attendance | | | | |
+| Assignment Submission | | | | |
+| Assessment Attempt | | | | |
+| Grade Release | | | | |
+| Content/File Lifecycle | | | | |
+| Notification Processing | | | | |
+| Announcements | | | | |
+| Support | | | | |
+| Audit | | | | |
+| Reports/CSV | | | | |
+
+Clearly mark unverified behavior.
+
+---
+
+# 203. FINDINGS REGISTER
+
+List every meaningful newly identified or remaining finding.
+
+Group by:
+
+- Critical
+- High
+- Medium
+- Low
+- Informational
+
+For each use its stable finding ID and required evidence fields.
+
+---
+
+# 204. BLOCKER COUNTS
+
+Explicitly report:
+
+`Critical application-level findings remaining: N`
+
+`High application-level findings remaining: N`
+
+`Medium application-level findings remaining: N`
+
+`Low application-level findings remaining: N`
+
+`Mandatory closure evidence gaps remaining: N`
+
+Report unresolved Database, Provider and Infrastructure findings separately.
+
+---
+
+# 205. FRESH TEST RESULTS
+
+Provide:
+
+| Suite | Files | Tests | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|---:|
+| API | | | | | |
+| Database Unit | | | | | |
+| Database Integration | | | | | |
+| Web | | | | | |
+| Other Actual Suites | | | | | |
+| TOTAL | | | | | |
+
+Only include actual executed results.
+
+---
+
+# 206. QUALITY GATE MATRIX
+
+Provide:
+
+| Quality Gate | Result | Evidence |
+|---|---|---|
+| Typecheck | | |
+| Lint | | |
+| Full API Tests | | |
+| Database Unit Tests | | |
+| Database Integration Tests | | |
+| Web Tests | | |
+| Full Root Test Workflow | | |
+| Build | | |
+| OpenAPI | | |
+| db:check | | |
+| Local API Smoke | | |
+| Worker Verification | | |
+| Source Integrity | | |
+
+Use:
+
+- PASS
+- FAIL
+- BLOCKED
+- NOT EXECUTED
+- NOT APPLICABLE
+
+Do not convert unexecuted checks into PASS.
+
+---
+
+# 207. HISTORICAL BASELINE COMPARISON
+
+Compare actual final audit results with Phase 0.5.
+
+| Metric | Phase 0.5 | Final Backend Audit |
+|---|---|---|
+| Test Files | 398 | Actual |
+| Tests | 5,977 | Actual |
+| Failed Tests | 0 | Actual |
+| Skipped Tests | 0 | Actual |
+| Typecheck | PASS | Actual |
+| Lint | PASS | Actual |
+| Build | PASS | Actual |
+| db:check | PASS with warnings | Actual |
+
+Explain meaningful changes.
+
+---
+
+# 208. PERFORMANCE AND OPERATIONS REPORT
+
+Report:
+
+- actual performance findings
+- actual measurements if obtained
+- connection architecture
+- worker reliability
+- rate-limit limitations
+- realtime limitations
+- health/readiness status
+- operational documentation status
+
+Mark unmeasured production performance explicitly.
+
+---
+
+# 209. FRONTEND CONTRACT COMPATIBILITY REPORT
+
+Report:
+
+- consumer compatibility evidence
+- actual contract mismatches if any
+- unsupported frontend actions if any
+- fixture/mock-only limitations
+- remaining full integration requirements
+
+Do not declare the full system integrated merely because backend and frontend test suites pass separately.
+
+---
+
+# 210. BACKEND AUDIT SCORE
+
+Provide the complete weighted score breakdown.
+
+| Category | Maximum | Awarded | Evidence / Deductions |
+|---|---:|---:|---|
+| Architecture & Maintainability | 10 | | |
+| API Contracts & Validation | 8 | | |
+| Authentication & Authorization | 18 | | |
+| Academic Core | 10 | | |
+| Academic Workflows | 16 | | |
+| Content & Storage Security | 8 | | |
+| Communications, Support & Audit | 7 | | |
+| Reports & Exports | 6 | | |
+| Background Processing & Providers | 5 | | |
+| Operations & Reliability | 5 | | |
+| Automated Testing & Verification | 7 | | |
+| TOTAL | 100 | | |
+
+Do not manufacture an inflated perfect score.
+
+Explain every deduction and distinguish application-layer assessment from production readiness.
+
+---
+
+# 211. DATABASE COMPLETION HANDOFF
+
+Provide the full consolidated:
+
+`DATABASE COMPLETION — FINAL DEPENDENCY LEDGER`
+
+Include originating phases, severity, evidence, necessary database work and required verification.
+
+This must be suitable as an input to the upcoming Database Discovery stage.
+
+---
+
+# 212. PROVIDER HANDOFF
+
+Provide:
+
+`PROVIDER ACTIVATION & VERIFICATION — FINAL LEDGER`
+
+---
+
+# 213. INFRASTRUCTURE HANDOFF
+
+Provide:
+
+`PRODUCTION INFRASTRUCTURE — FINAL DEPENDENCY LEDGER`
+
+---
+
+# 214. PRODUCT GAPS
+
+Provide the separately classified unsupported product capabilities.
+
+Do not inflate backend defect counts with unapproved features.
+
+---
+
+# 215. REMEDIATION PLAN IF REQUIRED
+
+If the audit verdict is FAIL or BLOCKED:
+
+provide a prioritized remediation plan.
+
+For each required action include:
+
+- finding ID
+- severity
+- affected files/modules
+- recommended correction
+- expected regression tests
+- whether source, environment, Database or Infrastructure work is needed
+
+Do not execute the plan.
+
+Do not begin a remediation phase automatically.
+
+---
+
+# 216. READINESS SEPARATION
+
+Provide the following status matrix:
+
+| Project Layer | Status | Explanation |
+|---|---|---|
+| Frontend Implementation | | |
+| Backend Application Layer | | |
+| Database Completion | | |
+| Database Production Security | | |
+| Live Provider Verification | | |
+| Production Infrastructure | | |
+| Full System Integration | | |
+| Native/Physical Device Verification | | |
+| Production Deployment | | |
+| Release Approval | | |
+
+Do not mark unverified layers complete.
+
+---
+
+# 217. DATABASE SAFETY REPORT
+
+Confirm:
+
+- isolated loopback-local test database used? YES/NO
+- remote database contacted? YES/NO
+- production data accessed? YES/NO
+- production data modified? YES/NO
+- schema source changed? YES/NO
+- migration files changed? YES/NO
+- RLS changed? YES/NO
+- database roles changed? YES/NO
+
+Report any unexpected behavior honestly.
+
+---
+
+# 218. SOURCE INTEGRITY REPORT
+
+Confirm:
+
+- application source changed? YES/NO
+- frontend source changed? YES/NO
+- tests changed? YES/NO
+- dependencies changed? YES/NO
+- tracked configuration changed? YES/NO
+- implementation repair performed? YES/NO
+
+Expected answer for this read-only audit:
+
+NO.
+
+---
+
+# 219. PROVIDER AND INFRASTRUCTURE SAFETY
+
+Confirm:
+
+- real external communications sent? YES/NO
+- production storage contacted? YES/NO
+- production authentication provider contacted? YES/NO
+- production secrets modified? YES/NO
+- production infrastructure changed? YES/NO
+- deployment performed? YES/NO
+
+---
+
+# 220. GIT REPORT
+
+Report:
+
+- initial branch
+- final branch
+- initial HEAD
+- final HEAD
+- initial working-tree state
+- final working-tree state
+- unexpected differences if any
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 221. FINAL CLOSURE STATEMENT
+
+If all mandatory backend application-layer closure requirements pass, conclude with:
+
+`BACKEND APPLICATION LAYER — APPROVED FOR OFFICIAL CLOSURE`
+
+followed by:
+
+`READY FOR DATABASE DISCOVERY & AUDIT`
+
+If application-level blockers remain, conclude with:
+
+`BACKEND APPLICATION LAYER — NOT APPROVED FOR CLOSURE`
+
+followed by:
+
+`REMEDIATION REQUIRED BEFORE DATABASE STAGE`
+
+If mandatory verification could not be completed, conclude with:
+
+`BACKEND APPLICATION LAYER — CLOSURE BLOCKED BY INSUFFICIENT VERIFICATION`
+
+followed by the exact verification blockers.
+
+Do not begin the Database stage.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+Begin the independent Final Backend Audit now.
+
+Read the actual Phase 11 completion report first.
+
+Inspect and challenge the complete current Campus backend implementation.
+
+Verify all approved source-backed domains.
+
+Review the actual results and outstanding findings from Phases 0–11.
+
+Verify active route registration, API contracts, authentication, tenant isolation, RBAC, resource authorization, academic relationships, academic workflows, background processing, providers, content, files, storage, notifications, announcements, support, audit, reports, exports, operational reliability and frontend contract compatibility.
+
+Treat Student privacy, Teacher resource scope, Platform Admin boundaries, assessment answer-key protection, released-grade visibility, private file access, internal support notes and report/export authorization as mandatory security gates.
+
+Inspect current code rather than blindly trusting historical reports.
+
+Run fresh typecheck, lint, the full repository test workflow including database integration, build, OpenAPI verification, db:check and safe representative local runtime verification.
+
+Use only a verified isolated loopback-local PostgreSQL test database and local/mock providers.
+
+Do not modify source code.
+
+Do not fix discovered defects.
+
+Do not edit tests.
+
+Do not update dependencies.
+
+Do not modify database schema, migrations, RLS or database roles.
+
+Do not access production data.
+
+Do not contact production providers.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Classify findings honestly.
+
+Consolidate Database, Provider, Infrastructure and Product dependencies.
+
+Provide the evidence-based weighted backend application-layer score out of 100.
+
+A high score must never override a mandatory closure blocker.
+
+Return the complete Final Backend Audit report.
+
+If the evidence supports closure, approve the Backend Application Layer for official closure and mark it ready for Database Discovery & Audit.
+
+Otherwise return the exact blockers and a prioritized remediation recommendation.
+
+Stop after the audit report.
+
+DO NOT IMPLEMENT REMEDIATION.
+
+DO NOT BEGIN DATABASE DISCOVERY.
+
+DO NOT BEGIN DATABASE IMPLEMENTATION.
+
+DO NOT DEPLOY.
+
+DO NOT CLAIM PRODUCTION READINESS.
+
+DO NOT APPROVE RELEASE.

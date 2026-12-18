@@ -1,0 +1,1193 @@
+# CAMPUS EDUCATION PLATFORM
+# FINAL FRONTEND AUDIT — CLOSURE PASS
+# AUTHENTICATED VISUAL QA + RESPONSIVE/RTL/A11Y VERIFICATION + SAFE BUNDLE HARDENING + FINAL REGRESSION + FRONTEND CLOSURE
+
+The previous Final Frontend Audit completed with:
+
+`FINAL FRONTEND AUDIT — NOT PASSED`
+
+and:
+
+`FRONTEND REDESIGN — NOT CLOSED`
+
+However:
+
+- Critical frontend blockers: **0**
+- High frontend blockers: **0**
+- Medium frontend blockers: **2**
+- Typecheck: PASS
+- Lint: PASS
+- Web tests: 183 files / 2,084 tests PASS before the final CSS-only changes
+- Optimized development-target build: PASS
+
+The only remaining frontend closure issues are:
+
+1. Authenticated visual verification was not completed across representative desktop/tablet/mobile + Arabic RTL/English LTR + accessibility interaction.
+2. The initial JavaScript chunk is approximately **1,109.62 kB / 305.08 kB gzip**, above Vite’s warning threshold.
+3. The full web tests must be rerun after the final CSS changes before frontend closure.
+
+This prompt exists ONLY to resolve those closure gaps.
+
+Do NOT restart the frontend redesign.
+
+Do NOT reopen Batches 1–14.
+
+Do NOT add new product features.
+
+Do NOT modify backend business architecture unless a genuine frontend-blocking defect absolutely requires a minimal compatibility fix.
+
+---
+
+# 1. PRIMARY OBJECTIVE
+
+Close the Final Frontend Audit honestly.
+
+Perform:
+
+A. Authenticated visual QA  
+B. Responsive QA  
+C. Arabic RTL QA  
+D. English LTR QA  
+E. Accessibility interaction QA  
+F. Safe initial-bundle analysis and code splitting  
+G. Full frontend regression after all final changes  
+H. Final closure decision
+
+The expected result is either:
+
+`FINAL FRONTEND AUDIT — PASSED`
+
+or a precise remaining blocker report.
+
+Do not force PASS.
+
+---
+
+# 2. PRESERVE THE VERIFIED BASELINE
+
+Start by inspecting the current repository state.
+
+Record read-only:
+
+- current branch,
+- current HEAD,
+- working-tree status,
+- modified frontend files.
+
+The previous audit reported:
+
+- branch: `main`
+- HEAD at that time: `f913cf9b8721df9402441a7cc344fd160e61f8f8`
+- dirty files: `batch10.css`, `global.css`
+
+Do NOT assume this is still current.
+
+Inspect actual current state.
+
+Do not discard existing changes.
+
+---
+
+# 3. GIT SAFETY — ABSOLUTE
+
+Do NOT execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Do not mutate Git history.
+
+Do not discard unrelated work.
+
+---
+
+# 4. NO NEW FEATURE WORK
+
+Do NOT implement previously unsupported concepts such as:
+
+- AI Assistant
+- full Offline Sync
+- Dashboard Builder
+- Admissions
+- Finance
+- Inventory
+- Contracts
+- Forums
+- Virtual Classes
+- Learning Paths
+- Surveys
+- Accreditation
+- Academic Mail
+
+Their absence is NOT a frontend-closure blocker.
+
+---
+
+# 5. AUTHENTICATED VISUAL QA IS NOW REQUIRED
+
+The previous audit inspected only the logged-out sign-in experience visually.
+
+That is insufficient for final frontend closure.
+
+You must now visually inspect representative authenticated routes using the EXISTING legitimate local authentication/test mechanism.
+
+Use only:
+
+- existing local-demo auth,
+- existing test users,
+- existing seeded/local accounts,
+- existing supported repository test tooling.
+
+Do NOT bypass authentication.
+
+Do NOT disable route guards.
+
+Do NOT hardcode a fake session.
+
+Do NOT alter production authentication behavior just to enter protected pages.
+
+---
+
+# 6. IF LOCAL AUTHENTICATED QA IS POSSIBLE
+
+Use the legitimate local/demo/test authentication flow.
+
+Identify representative personas supported by the current repository, ideally:
+
+- Student
+- Teacher
+- Tenant Admin
+- Platform Admin
+
+Do not invent accounts or roles that do not exist.
+
+Use only the minimum personas necessary to exercise distinct frontend layouts.
+
+---
+
+# 7. IF A PERSONA CANNOT BE AUTHENTICATED LOCALLY
+
+Do not fake it.
+
+Classify:
+
+`ENVIRONMENT-LIMITED — AUTHENTICATED PERSONA UNAVAILABLE`
+
+and determine whether available automated component/route tests plus source review are enough to establish frontend closure for that persona.
+
+A missing external provider must not be misreported as a visual PASS.
+
+---
+
+# 8. REPRESENTATIVE AUTHENTICATED ROUTES
+
+Inspect a meaningful representative set of source-backed screens.
+
+Do not manually inspect all 117 route declarations individually if shared layouts/components make that unnecessary.
+
+At minimum cover representative examples from:
+
+## Shell / Dashboard
+- authenticated App Shell
+- role-aware dashboard
+
+## Student/Academic
+- Timetable
+- Attendance
+- Assignments
+- Assessments
+- Grades
+- Learning Content
+
+## Administration
+- Users
+- Reports
+- Settings
+- Academic Years / Programs / Cohorts / Subjects / Offerings
+- Teaching Assignments
+- Rollover where accessible
+
+## Utility
+- Notifications
+- Support
+- Profile
+
+## Governance
+- Roles & Permissions
+- Audit Log where accessible
+
+Use real routes from the repository.
+
+---
+
+# 9. DESKTOP VISUAL QA
+
+Inspect representative protected screens at a desktop/laptop viewport.
+
+Suggested representative widths:
+
+- 1280
+- 1440
+
+Verify:
+
+- AppShell proportions
+- sidebar
+- top bar
+- page header
+- content width
+- cards
+- tables
+- forms
+- filters
+- dialogs
+- charts
+- no overlap
+- no clipping
+- no unintended horizontal scroll
+- no legacy visual fragments
+
+Record actual PASS/FAIL findings.
+
+---
+
+# 10. TABLET VISUAL QA
+
+Inspect representative authenticated screens around:
+
+- 768 × representative portrait height
+- 1024 × representative landscape height
+
+Prioritize:
+
+- Dashboard
+- Attendance
+- Grades
+- Users/admin table
+- Academic administration
+- Settings
+
+Verify:
+
+- navigation transition
+- table behavior
+- card wrapping
+- form widths
+- modal/sheet behavior
+- touch-friendly controls
+- no broken desktop/mobile hybrid state
+
+---
+
+# 11. MOBILE VISUAL QA
+
+Inspect representative authenticated screens around:
+
+- 360 px
+- 390/402 px
+- 430 px
+
+Prioritize:
+
+- Dashboard
+- Timetable
+- Attendance
+- Assignments
+- Assessments
+- Grades
+- Content
+- Notifications
+- Profile
+- Support
+
+Verify:
+
+- safe layout
+- bottom navigation
+- top header
+- scrolling
+- touch targets
+- cards
+- no clipped Arabic
+- no overflowing tables
+- no actions hidden under fixed navigation
+- dialogs/sheets fit viewport
+
+---
+
+# 12. ARABIC RTL AUTHENTICATED QA
+
+Switch the authenticated product to Arabic using the real localization flow.
+
+Inspect representative pages.
+
+Verify actual rendered behavior for:
+
+- sidebar direction
+- mobile navigation
+- page headers
+- back arrows
+- tables
+- filters
+- segmented controls
+- forms
+- dialogs
+- status badges
+- charts
+- technical strings
+- dates
+- version numbers
+- emails/URLs/codes
+
+Do NOT assume source-level RTL rules are enough.
+
+Rendered output must be inspected where environment permits.
+
+---
+
+# 13. RTL TECHNICAL STRINGS
+
+Verify that these do NOT render backwards:
+
+- emails
+- URLs
+- subject codes
+- room codes
+- IDs
+- timestamps
+- file names
+- version numbers
+- percentages where direction matters
+
+Use appropriate bidi isolation/logical layout where genuine defects are found.
+
+---
+
+# 14. ENGLISH LTR AUTHENTICATED QA
+
+Switch the same representative surfaces to English.
+
+Verify:
+
+- left-to-right layout
+- labels
+- alignment
+- sidebar
+- icons
+- forms
+- tables
+- dialogs
+- long English strings
+- no inherited RTL artifacts
+
+Fix systemic/shared issues where found.
+
+---
+
+# 15. ACCESSIBILITY INTERACTION QA
+
+Perform the strongest accessibility verification available in the environment.
+
+At minimum manually/source-verify representative authenticated surfaces for:
+
+- logical heading structure
+- landmarks
+- keyboard navigation
+- visible focus
+- button labels
+- input labels
+- dialog focus
+- Escape behavior
+- touch target size
+- status text not color-only
+- reduced-motion handling
+- browser zoom resilience
+
+Do not claim screen-reader PASS if no screen reader was actually used.
+
+---
+
+# 16. KEYBOARD QA
+
+Using browser automation/manual interaction where available, verify representative flows can be navigated with keyboard.
+
+Test at minimum:
+
+- sidebar/navigation
+- one form
+- one table/action menu
+- one dialog
+- tabs/segmented controls
+- support or settings navigation
+
+Look for:
+
+- invisible focus
+- inaccessible icon actions
+- focus traps
+- impossible dismissal
+- incorrect tab order
+
+---
+
+# 17. DIALOG / SHEET QA
+
+Inspect at least representative:
+
+- standard dialog
+- destructive confirmation
+- mobile sheet if present
+
+Verify:
+
+- focus entry
+- close behavior
+- viewport fit
+- RTL/LTR
+- mobile keyboard avoidance where applicable
+
+---
+
+# 18. BROWSER ZOOM
+
+Inspect representative authenticated page around:
+
+- 200% zoom where practical
+
+Look for:
+
+- clipped navigation
+- hidden actions
+- overlapping cards
+- unusable fixed heights.
+
+Fix genuine systemic issues.
+
+---
+
+# 19. DO NOT CREATE VISUAL QA PASS FROM SOURCE REVIEW ALONE
+
+For any category where actual rendered authenticated verification is possible:
+
+perform it.
+
+Do not state:
+
+`PASS`
+
+solely because CSS rules appear correct.
+
+If environment prevents a check:
+
+mark it honestly as environment-limited.
+
+---
+
+# 20. VISUAL QA FIX POLICY
+
+You may fix frontend defects found during visual QA, including:
+
+- responsive layout
+- RTL direction
+- spacing
+- clipping
+- overflow
+- component sizing
+- focus styles
+- accessible names
+- form layout
+- mobile navigation collisions
+- table responsiveness
+
+Prefer shared fixes over route-specific hacks.
+
+---
+
+# 21. DO NOT BROADLY REDESIGN
+
+Do not use visual QA findings to start another art-direction pass.
+
+Only correct real inconsistencies/bugs.
+
+---
+
+# 22. INITIAL JAVASCRIPT BUNDLE — ANALYZE BEFORE CHANGING
+
+The previous build produced approximately:
+
+`1,109.62 kB`
+
+for the main JS chunk.
+
+Do NOT blindly add `manualChunks`.
+
+First inspect:
+
+- Vite build output
+- route/lazy-loading structure
+- imports entering the initial bundle
+- large dependencies
+- application shell dependencies
+- chart/editor/report/native/admin libraries
+- duplicated dependencies if any
+
+Identify actual causes.
+
+---
+
+# 23. BUNDLE GOAL
+
+The goal is NOT merely to make Vite’s warning disappear.
+
+The goal is to reduce unnecessary initial JavaScript without:
+
+- breaking routes,
+- duplicating huge dependencies,
+- causing loading waterfalls everywhere,
+- harming UX,
+- weakening maintainability.
+
+---
+
+# 24. EXISTING ROUTE LAZY LOADING
+
+The previous audit reported:
+
+- 105 lazy-loaded page exports
+
+Therefore substantial route splitting already exists.
+
+Inspect why the main chunk remains large despite lazy pages.
+
+Look for genuinely global imports.
+
+---
+
+# 25. LIKELY BUNDLE CONTRIBUTORS
+
+Inspect actual bundle composition rather than assuming.
+
+Potential examples could include:
+
+- chart libraries
+- PDF/report libraries
+- rich editors
+- date libraries
+- icon packages
+- localization resources
+- shared admin dependencies
+- native adapters
+- large data utilities
+
+Do not remove or replace a library without evidence.
+
+---
+
+# 26. SAFE CODE SPLITTING
+
+Possible safe improvements may include:
+
+- moving heavy feature-only imports behind existing lazy routes,
+- lazy-loading heavy charts/editors/viewers,
+- removing accidental barrel imports that pull large modules globally,
+- narrowing icon imports,
+- eliminating obvious duplicate imports,
+- separating truly large independent vendor groups if justified.
+
+Use actual repository architecture.
+
+---
+
+# 27. MANUAL CHUNKS
+
+Use Vite/Rollup `manualChunks` ONLY if it produces a meaningful architecture-aligned improvement.
+
+Do not create dozens of micro-chunks.
+
+Do not split core React/router/query packages arbitrarily if this worsens runtime loading.
+
+---
+
+# 28. CHUNK WARNING
+
+Do NOT “fix” the warning solely by increasing:
+
+`chunkSizeWarningLimit`
+
+unless analysis proves the bundle size is intentional and already appropriately split.
+
+Raising the threshold is not optimization.
+
+---
+
+# 29. BUNDLE EVIDENCE
+
+After optimization, record:
+
+- main entry JS size
+- gzip size
+- major generated chunks
+- largest lazy chunks
+- whether Vite warning remains
+
+Compare against the pre-optimization:
+
+`1,109.62 kB / 305.08 kB gzip`
+
+Do not fabricate improvements.
+
+---
+
+# 30. ACCEPTABLE OUTCOME
+
+A closure PASS does NOT require an arbitrary sub-500 kB main chunk if:
+
+- the remaining bundle is justified,
+- route splitting is already appropriate,
+- no avoidable heavy module remains in initial load,
+- performance is reasonable,
+- the warning is accurately documented.
+
+However, make a serious best-effort optimization first.
+
+---
+
+# 31. DO NOT REMOVE REQUIRED FUNCTIONALITY FOR SIZE
+
+Never remove:
+
+- localization,
+- accessibility,
+- authentication,
+- necessary AppShell functionality,
+- real source-backed features
+
+merely to reduce bytes.
+
+---
+
+# 32. NO NEW DEPENDENCY FOR BUNDLE ANALYSIS UNLESS NECESSARY
+
+Use existing Vite/Rollup tooling where possible.
+
+If bundle visualization tooling already exists, use it.
+
+Do not add a large new dependency solely for one audit unless truly necessary.
+
+---
+
+# 33. CSS SIZE
+
+Previous CSS output:
+
+`221.71 kB / 36.93 kB gzip`
+
+Inspect only for obvious accidental duplication.
+
+Do not start a risky CSS rewrite.
+
+---
+
+# 34. CSS CASCADE
+
+The previous audit noted layered repeated selectors.
+
+This alone is NOT a blocker.
+
+Only consolidate selectors where:
+
+- duplicates are obvious,
+- behavior is redundant,
+- cleanup is safe.
+
+Do not rewrite the complete stylesheet architecture.
+
+---
+
+# 35. FINAL CSS CHANGES MUST BE TESTED
+
+The previous 2,084-test run occurred BEFORE the last CSS-only changes.
+
+Therefore after all closure changes, rerun the full relevant web regression.
+
+This is mandatory.
+
+---
+
+# 36. REQUIRED FINAL TEST SEQUENCE
+
+Use repository canonical commands.
+
+At minimum execute the real equivalents of:
+
+1. Web typecheck
+2. Web lint
+3. Full web test suite
+4. Frontend optimized build
+
+Use actual project scripts.
+
+Do not invent command names if repository scripts differ.
+
+---
+
+# 37. TEST RESULT MUST BE CURRENT
+
+The final closure decision must use test results from AFTER all closure code/CSS changes.
+
+Do not cite the earlier 2,084-test run as final evidence without rerunning it.
+
+---
+
+# 38. FAILED TEST POLICY
+
+If final changes cause a failure:
+
+investigate it.
+
+Do not update tests merely to accept broken behavior.
+
+Only update a test when expected frontend behavior legitimately changed and remains correct.
+
+---
+
+# 39. TYPECHECK
+
+Must pass for frontend closure.
+
+Do not hide TypeScript errors with broad `any` casts.
+
+---
+
+# 40. LINT
+
+Must pass for frontend closure unless a genuine pre-existing/tooling limitation is specifically documented and does not represent a frontend correctness problem.
+
+Do not disable rules just to pass.
+
+---
+
+# 41. OPTIMIZED BUILD
+
+Run the strongest build supported by the actual available environment.
+
+The previous audit used:
+
+- `VITE_AUTH_MODE=local`
+- `VITE_BUILD_TARGET=development`
+- production-mode optimization
+
+because hosted production credentials/configuration were unavailable.
+
+Continue to distinguish clearly between:
+
+**optimized local/development-target build**
+
+and:
+
+**real hosted production build.**
+
+Do not mislabel them.
+
+---
+
+# 42. HOSTED PRODUCTION CONFIG IS NOT REQUIRED FOR FRONTEND VISUAL CLOSURE
+
+If hosted auth/provider configuration remains unavailable:
+
+do not block frontend closure solely for that reason.
+
+That belongs to production/release verification.
+
+But the local optimized frontend build must pass.
+
+---
+
+# 43. AUTHENTICATED QA MUST NOT REQUIRE PRODUCTION AUTH
+
+Use the legitimate local supported authentication path where available.
+
+Do not wait for hosted provider configuration if local authenticated QA is possible.
+
+---
+
+# 44. REPRESENTATIVE SCREENSHOT/EVIDENCE
+
+If the environment allows browser screenshots, capture or inspect representative rendered authenticated states for QA.
+
+This is internal verification evidence.
+
+Do not create a huge design report unless needed.
+
+---
+
+# 45. VISUAL DEFECT SEVERITY
+
+Classify actual defects discovered:
+
+### CRITICAL
+Frontend unusable or privacy/security-impacting.
+
+### HIGH
+Major route/navigation/responsive/a11y failure.
+
+### MEDIUM
+Important quality problem with workaround.
+
+### LOW
+Minor polish.
+
+Fix all Critical and High frontend defects.
+
+Fix Medium where practical for closure.
+
+---
+
+# 46. ENVIRONMENT-LIMITED CHECKS
+
+Keep a separate category:
+
+`ENVIRONMENT-LIMITED`
+
+Examples:
+
+- physical iOS VoiceOver
+- physical Android TalkBack
+- true native device safe-area verification
+
+if devices/tooling are unavailable.
+
+These must NOT be incorrectly counted as frontend code defects.
+
+---
+
+# 47. PHYSICAL DEVICE QA
+
+Do not make frontend closure depend on physical iOS/Android testing if the current environment cannot execute it and the responsive/native architecture remains source/test verified.
+
+Record the limitation for later native/release QA.
+
+---
+
+# 48. ACCESSIBILITY CLOSURE RULE
+
+Frontend closure may pass without a physical screen-reader session if:
+
+- there is no known Critical/High accessibility defect,
+- semantic/source review is strong,
+- keyboard/focus verification is completed where possible,
+- unavailable physical screen-reader QA is explicitly classified.
+
+Do not claim full accessibility certification.
+
+---
+
+# 49. BUNDLE CLOSURE RULE
+
+The previous bundle warning remains a Medium blocker only if avoidable initial-load bloat remains after serious analysis.
+
+If bundle architecture is appropriately split and remaining size is justified:
+
+document the result and resolve the blocker.
+
+Do not keep a Medium blocker open solely because a generic warning threshold exists.
+
+---
+
+# 50. DO NOT CHANGE PRODUCT SEMANTICS
+
+Do not change:
+
+- authorization
+- grading
+- attendance
+- assessment lifecycle
+- enrollment
+- reports
+- storage rules
+- support permissions
+
+to satisfy frontend closure.
+
+---
+
+# 51. DO NOT INTRODUCE FAKE DATA FOR QA
+
+Use current local/demo/test data.
+
+Empty states are valid QA states.
+
+---
+
+# 52. NO BACKEND FEATURE EXPANSION
+
+If visual QA exposes a missing backend capability:
+
+record:
+
+`PRODUCT/BACKEND GAP`
+
+Do not expand scope.
+
+---
+
+# 53. FINAL FRONTEND CLOSURE CRITERIA
+
+Declare PASSED only when all of the following are true:
+
+1. Critical frontend blockers = 0
+2. High frontend blockers = 0
+3. Previously identified authenticated visual-verification gap is resolved as far as current environment allows
+4. Desktop protected UI has representative rendered verification
+5. Tablet protected UI has representative rendered verification
+6. Mobile protected UI has representative rendered verification
+7. Arabic RTL protected UI has representative rendered verification
+8. English LTR protected UI has representative rendered verification
+9. No major accessibility interaction issue is known
+10. Bundle composition has been seriously reviewed
+11. Avoidable initial-bundle bloat has been corrected where safe
+12. Remaining bundle size is either improved or technically justified
+13. Current typecheck passes
+14. Current lint passes
+15. Current full web tests pass after all final changes
+16. Current optimized frontend build passes
+17. No frontend Critical/High blocker remains
+18. Any remaining environment-only native QA is separately documented
+19. Unsupported product concepts remain omitted rather than faked
+20. No Git mutation was performed
+
+---
+
+# 54. CURRENT TEST COUNT
+
+Do not assume the final test count must remain exactly:
+
+`2,084`
+
+Tests may legitimately change.
+
+Report the ACTUAL current test count after the final run.
+
+Never fabricate it.
+
+---
+
+# 55. CURRENT ROUTE COUNT
+
+Likewise, do not assume exactly:
+
+- 117 route declarations
+- 105 lazy page exports
+
+unless current inspection confirms those numbers.
+
+Use actual current values.
+
+---
+
+# 56. FINAL SUMMARY FORMAT
+
+The very first line must be exactly:
+
+`FINAL FRONTEND AUDIT — PASSED`
+
+or:
+
+`FINAL FRONTEND AUDIT — NOT PASSED`
+
+Then provide concise actual evidence.
+
+Use this structure:
+
+### Audit closure inputs
+- Previous Medium blockers
+- Resolution status
+
+### Repository
+- Branch
+- HEAD
+- Working tree
+
+### Authenticated visual QA
+- Authentication method used
+- Personas inspected
+- Protected routes inspected
+- Desktop status
+- Tablet status
+- Mobile status
+
+### Arabic RTL
+- Actual rendered verification
+- Issues fixed
+- Remaining limitation
+
+### English LTR
+- Actual rendered verification
+- Issues fixed
+
+### Accessibility
+- Keyboard
+- Focus
+- Dialog
+- Zoom
+- Reduced motion
+- Screen-reader availability
+- Remaining limitations
+
+### Bundle analysis
+- Previous main JS size
+- Root cause(s)
+- Changes made
+- New main JS size
+- New gzip size
+- Largest chunks
+- Warning status
+- Technical justification if warning remains
+
+### CSS
+- Actual output size
+- Safe consolidations performed
+- No broad rewrite confirmation
+
+### Typecheck
+- command
+- actual PASS/FAIL
+
+### Lint
+- command
+- actual PASS/FAIL
+
+### Tests
+- command
+- files
+- tests
+- PASS/FAIL
+- confirm run occurred after final code/CSS changes
+
+### Frontend build
+- exact target/mode
+- result
+- production limitation if applicable
+
+### Remaining frontend blockers
+- Critical
+- High
+- Medium
+- Low
+
+### Environment-limited checks
+- exact list
+
+### Product/backend gaps
+- concise list only
+- do not count them as frontend defects unless they actually break source-backed UI
+
+### Unsupported reference concepts intentionally omitted
+- concise list
+
+### Git safety
+Confirm:
+- no commit
+- no push
+- no tag
+- no reset/clean/stash/restore
+
+---
+
+# 57. PASS CONDITION
+
+If closure criteria are satisfied, end with exactly:
+
+`FRONTEND REDESIGN — 14/14 BATCHES CLOSED`
+
+`FRONTEND READY FOR NEXT DEVELOPMENT STAGE`
+
+Do NOT append:
+
+- production approved,
+- release approved,
+- App Store ready,
+- Play Store ready
+
+unless separately proven.
+
+---
+
+# 58. FAILURE CONDITION
+
+If a real Critical or High frontend blocker remains, or required current regression fails, end with:
+
+`FRONTEND REDESIGN — NOT CLOSED`
+
+Then list exact blockers.
+
+If only environment-limited physical-device checks remain while repository/browser frontend closure criteria are genuinely satisfied:
+
+do NOT automatically fail.
+
+Classify those separately for later native/release QA.
+
+---
+
+# 59. FINAL PRINCIPLE
+
+This is the last frontend closure pass.
+
+Do not search for reasons to prolong the redesign indefinitely.
+
+At the same time, do not force PASS.
+
+Resolve the two real Medium blockers identified in the previous audit:
+
+**authenticated visual verification**
+
+and
+
+**initial-bundle review**
+
+then rerun the full current regression.
+
+Judge closure based on evidence.
+
+The desired outcome is a frontend that genuinely behaves as:
+
+**one coherent, premium, responsive, accessible, bilingual Campus Education Platform.**
+
+---
+
+# FINAL INSTRUCTION
+
+Begin the Final Frontend Audit Closure Pass now.
+
+First inspect the current repository and current Git state.
+
+Then perform legitimate authenticated rendered QA across representative Desktop, Tablet, Mobile, Arabic RTL, and English LTR surfaces.
+
+Fix genuine frontend issues found.
+
+Analyze the initial JavaScript bundle and perform safe architecture-aligned code splitting where justified.
+
+Do not merely raise the Vite warning threshold.
+
+Rerun typecheck, lint, the FULL web test suite, and the optimized frontend build AFTER all final changes.
+
+Do not add unsupported product features.
+
+Do not expand into backend work.
+
+Do not perform Git mutation.
+
+Then make the final evidence-based decision:
+
+`FINAL FRONTEND AUDIT — PASSED`
+
+or
+
+`FINAL FRONTEND AUDIT — NOT PASSED`.

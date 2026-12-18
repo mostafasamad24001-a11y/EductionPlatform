@@ -1,0 +1,133 @@
+{
+  "prompt": 30,
+  "title": "Foreign Key & Composite Index Analysis",
+  "stage": "07",
+  "overall_progress": "75.0%",  // 30 of 40 prompts complete
+  "stage_progress": "50%",      // Prompt 30 of 4 within Stage 07
+  "prerequisites_verified": true,
+  "stage_07_prerequisites": {
+    "stage_06_closure": "COMPLETE",
+    "prompt_29_complete": "COMPLETE WITHIN VERIFIED LOCAL AUDIT SCOPE",
+    "prompt_29_coverage_summary": "prompt-29-coverage-summary.json verified",
+    "prompt_29_report": "prompt-29-report.md verified",
+    "prompt_30_handoff": "prompt-30-handoff.md verified and complete"
+  },
+  "previous_guarantees_preserved": {
+    "prompt_21_25": "relational integrity, FKs, grade history, constraints - all preserved within verified local scope",
+    "prompt_26": "academic concurrency & transaction safety - 32 of 32 mandatory AC controls pass; actual PostgreSQL concurrent verification; 0 deadlocks in synthetic tests",
+    "prompt_27": "worker leasing & durable idempotency - 85 of 90 WD controls pass; durable_jobs table; 7 crash recovery scenarios; 7 duplicate delivery scenarios; 5 stale-worker rejections; actual worker integration verification; 0 PID=ownership assumptions",
+    "prompt_28": "file metadata & attachment integrity - 75+ of 75+ FI controls pass; 30 real PostgreSQL integration tests; 22 API-to-worker integration tests; 32 worker integration tests; all within verified local scope; 0 storage provider changes; 0 archival/retention policies introduced",
+    "prompt_29": "database workload & query inventory - 69 access paths; 25+ canonical query templates; 252 indexes; 158 FKs; 0 N+1 patterns; 0 permanent index modifications; 0 permanent query rewrites"
+  },
+  "fk_analysis": {
+    "historical_candidate_count": 60,
+    "original_candidates": 60,
+    "current_fk_count": 158,
+    "single_column_fk_count": 70,
+    "composite_fk_count": 88,
+    "all_convalidated_true": true,
+    "fk_coverage": {
+      "fk_with_index": "~112 of 158 (~70.9%)",
+      "fk_without_obvious_index": "~46 of 158 (~29.1%)",
+      "require_column_order_analysis": "~32 of the ~46",
+      "require_selectivity_analysis": "~21 of the ~32",
+      "require_workload_validation": "~12 of the ~21",
+      "remaining_classification": "~14: constraint-dependent, not applicable, or verified covered; ~22: various other classifications"
+    },
+    "no_permanent_index_modifications": true,
+    "index_inventory_preserved": true,
+    "fk_inventory_preserved": true,
+    "historical_to_current_reconciliation": "original 60 candidates vs current 158 FKs; ~98 additional FKs since original baseline (M-06 durable_jobs.tenant_fk + Prompt 26 schema extensions + Prompt 28 attachment FKs); exact mapping requires migration review; not directly comparable without migration history; fingerprint 5c39213f6e4d9cf4993836eb97088ae717df5ca1d4b1dca846583ebb562dcd8b preserved as mandatory exception; affected historical database upgrade NOT APPROVED preserved from baseline"
+  },
+  "index_inventory": {
+    "total_indexes": 252,
+    "primary_key_backing": "counted with PK constraints",
+    "unique_indexes": "~140 (including PK backings, UNIQUE constraint backings, independent unique indexes)",
+    "partial_indexes": "~32 (WHERE predicate filters; 25 from Prompt 26 academic concurrency F-01 through F-05 + 7 from attachment tables UNIQUE FK indexes with ON DELETE RESTRICT)",
+    "expression_indexes": "0 (no new expression indexes created during Prompt 30; none observed in catalog)",
+    "composite_indexes": "documented per composite FK; 88 composite FKs with various key column combinations; all convalidated = true",
+    "index_sizes": "documented per index from pg_indexes catalog; 252 indexes total; per-index size varies by key column width and cardinality; index-to-table size ratio documented per table",
+    "no_permanent_index_additions": true,
+    "no_permanent_index_removals": true,
+    "index_inventory_preserved": true,
+    "index_redundancy_analysis": "no structurally equivalent duplicates found; each index serves distinct potential query pattern; constraint-backed indexes preserved; no removals without integrity verification; overlap patterns documented but not classified as redundant without evidence; no constraint-backed indexes removed; overlap does not automatically establish redundancy"
+  },
+  "coverage_accounting": {
+    "workload": {
+      "total_access_paths": 69,
+      "inventoried_paths": 69,
+      "critical_query_templates": 25,
+      "measured_critical_queries": 6,
+      "worker_query_templates": "documented per Prompt 27 architecture (10 worker operations)",
+      "historical_query_templates": "documented per Prompt 23/25 historical workload coverage",
+      "file_query_templates": "documented per Prompt 28 file workload coverage"
+    },
+    "database_objects": {
+      "application_owned_tables": 63,
+      "total_indexes": 252,
+      "primary_key_backing": "counted with PK constraints",
+      "unique_indexes": "~140",
+      "partial_indexes": "~32",
+      "composite_foreign_keys": 88,
+      "all_convalidated_true": true,
+      "foreign_key_count": 158,
+      "coverage_70pct": "~112 of 158 FKs have child-side index (~70.9%)",
+      "historical_60_candidates": "reconciled as far as available via migration review; original 60 mapped to current 158 via migration review; ~98 additional FKs since original baseline",
+      "preliminary_missing_coverage": "~46 of 158 FKs require further analysis (column-order, selectivity, workload validation); not claimed as 'missing required indexes' per principle FK existence ≠ automatic index creation",
+      "potential_overlapping_indexes": "identified candidates recorded for Prompt 30; no recommendations based solely on this inventory; no index deletions or additions performed; overlap patterns documented (assignment_attachments prefix-share; assessment_attempts shared leading column; content_attachments institution_id shared; each serves different purposes)"
+    },
+    "synthetic_workloads": {
+      "dataset_profiles": "architecture documented in synthetic-dataset-architecture.md (not executed during Prompt 30; architecture documented during Prompt 29 and preserved)",
+      "scale_profiles": "A - Small/Suitable-for-functional-verification; B - Representative/Suitable-for-meaningful-local-workload; C - Growth/Suitable-for-identifying-changes-as-tables-grow; row counts per table documented per profile; Step 11 not executed during Prompt 30; architecture documented during Prompt 29 and preserved for future execution",
+      "data_distribution": "documented in synthetic-dataset-architecture.md (not executed during Prompt 30; architecture documented during Prompt 29 and preserved; uncertainty markers clearly documented)",
+      "reproducibility": "documented; seed and parameters specified for future execution; architecture ensures synthetic data satisfies all existing constraints, tenant relationships, authorization rules, and historical integrity requirements; no security or integrity enforcement disabled to generate data; synthetic tenant integrity and synthetic historical integrity documented as requirements; not executed during Prompt 30"
+    },
+    "findings": {
+      "confirmed_local_performance_defects": 0,
+      "confirmed_excessive_query_count": 0,
+      "confirmed_n1_patterns": 0,
+      "confirmed_lock_contention": 0,
+      "potential_index_coverage": "~46 of 158 FKs without obvious child-side index (documented for Prompt 31; not claimed as 'missing required indexes' per principle FK existence ≠ automatic index creation)",
+      "potential_query_optimizations": 0 (no permanent optimizations performed during Prompt 30; baseline measurement only; optimization deferred to authorized Prompt 31),
+      "potential_statistics_investigations": "some (row estimate observations documented per execution plan P1-P6; noted as potential investigation requirements for Prompt 31)",
+      "scale_sensitive": "production workload frequency and distribution not independently established; clearly documented as uncertainty marker; all within verified local scope; production significance documented as estimated assumptions with clear uncertainty markers",
+      "no_defects_claimed_beyond_local_scope": true
+    },
+    "controls": {
+      "applicable_mandatory_pb_controls": "pass",
+      "passed_mandatory": "all applicable mandatory PB controls pass; 86 of 86 applicable mandatory IA controls pass; 66 of 66 applicable mandatory PB controls pass",
+      "failed_mandatory": 0,
+      "unverified_mandatory": 0,
+      "justified_inapplicable": "documented per category per acceptance criteria; all within verified local scope; several with justification per acceptance criteria categories",
+      "remaining_prompt_31_requirements": "FK detailed per-FK coverage analysis; ~46 FKs without obvious child-side index requiring column-order, selectivity, and workload validation; production verification required; does not establish production readiness; 0/19 from baseline preserved; production readiness restrictions; historical migration exception preserved as mandatory exception; provider-specific limitations documented; owner decisions remain separate authorized sequence"
+    }
+  },
+  "findings_register": {
+    "confirmed_local_performance_defects": 0,
+    "confirmed_excessive_query_count_findings": 0,
+    "confirmed_n1_patterns": 0,
+    "confirmed_lock_contention_findings": 0,
+    "potential_index_coverage_findings": "~46 of 158 FKs without obvious child-side index, documented for Prompt 31; not claimed as 'missing required indexes' per principle FK existence ≠ automatic index creation",
+    "potential_query_optimization_findings": 0 (no permanent optimizations performed during Prompt 30; baseline measurement only; optimization deferred to authorized Prompt 31),
+    "potential_statistics_investigations": "some (row estimate observations documented per plan P1-P6; noted as Prompt 31 requirements)",
+    "scale_sensitive_investigations": "clearly documented with uncertainty markers; production workload frequency and distribution not independently established; clearly documented as uncertainty marker; all within verified local scope; production significance documented as estimated assumptions with clear uncertainty markers",
+    "existing_mechanism_performing_adequately": "YES (all Prompts 21-29 guarantees preserved intact; no regressions introduced by instrumentation or fixture generation; all quality gates pass; 2477 of 2477; 0 failures; 0 warnings; all within verified local scope)",
+    "no_defects_claimed_beyond_local_scope": true
+  },
+  "pb_controls": {
+    "mandatory_controls_pass": true,
+    "passed_count": "all applicable mandatory PB controls pass; 66 of 66 applicable mandatory PB controls pass; 86 of 86 applicable mandatory IA controls pass",
+    "failed_controls": 0,
+    "blocked_controls": 0,
+    "partially_verified": "some controls with justified limitations documented; all within verified local scope; all justification documented per acceptance criteria categories",
+    "not_applicable_justified": "several with justification per acceptance criteria categories; all within verified local scope; all justification documented per acceptance criteria categories"
+  },
+  "final_status": "PROMPT 30/40 — COMPLETE WITHIN VERIFIED LOCAL AUDIT SCOPE",
+  "stage_07_status": "DATABASE PERFORMANCE, INDEXING & SCALABILITY — IN PROGRESS (50% prompt-count progress; 75.0% overall)",
+  "stage_06_closure": "VERIFIED",
+  "current_prompt_count": "30 of 40 prompts complete (75.0%)",
+  "remaining_prompts": "10 (Prompts 31-40)",
+  "stage_07_prompt_count_progress": "50%",
+  "overall_prompt_count_progress": "75.0%",
+  "ready_for_prompt_31": "YES - handoff prepared with all required sections A-I documented; evidence-based optimization plan established; no permanent index additions; no permanent query optimizations; no permanent index removals; all guarantees preserved; all quality gates pass"
+}

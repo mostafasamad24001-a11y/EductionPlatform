@@ -1,0 +1,6842 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 11 — PROMPT 6/~10
+
+CURRENT MAIN PHASE:
+Phase 11 — CAPACITOR NATIVE COMPLETION
+
+COMPLETED:
+Prompt 1/~10 — Native Architecture Re-Audit + Capacitor Baseline + Web/Native Boundary + iOS/Android Project Health
+Prompt 2/~10 — Native App Shell + Safe Areas + Status Bar + Splash + Viewport + Keyboard Shell Integration
+Prompt 3/~10 — Native Auth + WebView Session + OAuth Callbacks + Deep Links + Session Restoration
+Prompt 4/~10 — Native Navigation + System/Hardware Back + External Links + General Deep-Link Routing
+Prompt 5/~10 — Native Files + Uploads + Downloads + Pickers + Share + Permissions
+
+CURRENT:
+Prompt 6/~10 — NATIVE NETWORK + APP LIFECYCLE + BACKGROUND/FOREGROUND + RESUME RECONCILIATION + STATE PRESERVATION
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+4 Prompts داخل Phase 11.
+
+المتبقي:
+
+Prompt 7/~10
+PUSH NOTIFICATIONS
++
+DEVICE TOKEN LIFECYCLE
++
+FOREGROUND / BACKGROUND / TERMINATED NOTIFICATION HANDLING
++
+NATIVE NOTIFICATION DEEP LINKS
++
+ONLY IF SOURCE-BACKED
+
+Prompt 8/~10
+NATIVE ACCESSIBILITY
++
+PHONE / TABLET
++
+TEXT SCALE
++
+ROTATION
++
+KEYBOARD
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+REAL NATIVE INTERACTION HARDENING
+
+Prompt 9/~10
+PHASE-11 ADVERSARIAL NATIVE HARDENING
+
+Prompt 10/~10
+FINAL PHASE-11 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after successful completion of Phase 11 Prompt 5.
+
+Use the ACTUAL native lifecycle/network findings from Prompt 1 and all architecture implemented in Prompts 2–5.
+
+Do NOT create a second offline system.
+
+Do NOT create a background mutation queue.
+
+Do NOT make the device network signal a source of business truth.
+
+Do NOT silently retry writes when the app returns from background.
+
+Do NOT reset pages just because the app becomes active again.
+
+The canonical architecture remains:
+
+SERVER STATE
++
+CANONICAL API
++
+TANSTACK QUERY / CURRENT QUERY LAYER
++
+NATIVE APP / NETWORK SIGNALS AS HINTS
++
+EXPLICIT RECONCILIATION
+
+
+أهم قاعدة:
+
+OFFLINE SIGNAL
+≠
+PROOF THAT REQUEST CANNOT WORK
+
+و:
+
+ONLINE SIGNAL
+≠
+PROOF THAT SERVER IS REACHABLE
+
+
+لذلك network status هو:
+
+UX / RETRY HINT
+
+وليس authority.
+
+
+وكذلك:
+
+APP RESUME
+≠
+REFETCH EVERYTHING
+
+
+نريد:
+
+APP RESUME
+→ determine elapsed time / stale state / auth state / current route
+→ refresh only safe reads that need reconciliation
+
+
+ولا نريد:
+
+APP RESUME
+→ 100 queries
+→ refresh auth 5 times
+→ submit pending mutation
+→ duplicate upload
+→ duplicate Assessment submit
+
+
+وأهم نقطة:
+
+ACTIVE ASSESSMENT ATTEMPT
+
+يجب أن يكون server attempt هو canonical truth.
+
+إذا الطالب:
+
+starts attempt
+→ locks screen
+→ app background
+→ returns after 20 minutes
+
+لا نريد:
+
+new Attempt
+timer reset
+answers wiped
+auto-submit randomly
+
+نريد:
+
+RESUME
+→ AUTH REVALIDATION
+→ FETCH CANONICAL ATTEMPT
+→ RECONCILE TIMER / ANSWERS / STATUS
+→ CONTINUE SAME ATTEMPT IF ALLOWED
+
+
+وكذلك:
+
+FORM DRAFT
+≠
+SERVER MUTATION
+
+local unsaved UI state يمكن أن يبقى داخل نفس process/session بطريقة آمنة.
+
+لكن لا نحوله تلقائيًا إلى:
+
+persistent offline write queue.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 11 — CAPACITOR NATIVE COMPLETION
+
+PROMPT 6 OF APPROXIMATELY 10
+
+NATIVE NETWORK
++
+APP LIFECYCLE
++
+MASTER-ARCHITECTURE LIFECYCLE RECONCILIATION
++
+PROMPT-1 LIFECYCLE BASELINE REUSE
++
+PROMPT-2 SHELL PRESERVATION
++
+PROMPT-3 AUTH RESUME COORDINATION
++
+PROMPT-4 DEEP-LINK / NAVIGATION COORDINATION
++
+PROMPT-5 FILE OPERATION COORDINATION
++
+APP ACTIVE / INACTIVE
++
+FOREGROUND
++
+BACKGROUND
++
+RESUME
++
+PAUSE
++
+PROCESS RECREATION
++
+COLD START
++
+SCREEN LOCK / UNLOCK
++
+SYSTEM BROWSER RETURN
++
+FILE PICKER RETURN
++
+SHARE SHEET RETURN
++
+NETWORK ONLINE / OFFLINE
++
+CAPACITOR NETWORK WHERE SOURCE-BACKED
++
+BROWSER NETWORK FALLBACK
++
+TANSTACK QUERY ONLINE MANAGER
++
+FOCUS MANAGER
++
+NO SECOND OFFLINE ENGINE
++
+NO DEVICE NETWORK AS AUTHORITY
++
+NETWORK FLAPPING
++
+SAFE READ REFRESH
++
+STALE QUERY RECONCILIATION
++
+NO GLOBAL REFRESH STORM
++
+NO MUTATION REPLAY
++
+NO BACKGROUND WRITE QUEUE
++
+AUTH SESSION REVALIDATION
++
+SINGLE-FLIGHT REFRESH
++
+DEEP-LINK RESUME COORDINATION
++
+OAUTH RETURN COORDINATION
++
+ASSESSMENT ATTEMPT LIFECYCLE
++
+TIMER RECONCILIATION
++
+ANSWER STATE RECONCILIATION
++
+SUBMISSION STATE
++
+ASSIGNMENT FORM STATE
++
+SUBMISSION FORM STATE
++
+ATTENDANCE EDIT STATE
++
+GRADEBOOK EDIT STATE
++
+SUPPORT COMPOSER STATE
++
+REPORT FILTER STATE
++
+UPLOAD INTERRUPTION
++
+DOWNLOAD INTERRUPTION
++
+PERMISSION RETURN
++
+LONG BACKGROUND DURATION
++
+SHORT BACKGROUND DURATION
++
+APP TERMINATION
++
+USER A → B
++
+TENANT SWITCH
++
+PERSONA SWITCH
++
+ACADEMIC YEAR CONTEXT
++
+LATE RESPONSE REJECTION
++
+STALE CALLBACK REJECTION
++
+MEMORY STATE OWNERSHIP
++
+NO PRIVATE PERSISTENT CACHE INVENTION
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+ACCESSIBILITY
++
+BATTERY / PERFORMANCE
++
+NO POLLING STORM
++
+NO DOMAIN SEMANTIC CHANGES
++
+NO CLOUD
++
+NO BACKGROUND WORKER INFRA
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+
+PHASE 11:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+Prompt 5 — COMPLETE
+
+CURRENT:
+Prompt 6 — NATIVE NETWORK + APP LIFECYCLE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 11 — Capacitor Native Completion
+
+CURRENT PROMPT:
+6 of approximately 10
+
+PHASE 11 COMPLETED BEFORE THIS PROMPT:
+5 / ~10
+
+PHASE 11 REMAINING AFTER SUCCESS:
+~4 / ~10
+
+Do not begin Prompt 7 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Make the Education Platform resilient to real iOS/Android lifecycle and network transitions while preserving server state as canonical and preventing duplicate or unsafe mutations.
+
+By the end of this Prompt:
+
+1. app lifecycle events must have one canonical integration point.
+2. native foreground/background state must integrate with existing query/focus behavior.
+3. browser/PWA behavior must remain valid.
+4. network status must integrate with existing UX/query architecture.
+5. there must be no second offline subsystem.
+6. short background/resume must avoid unnecessary refetch storms.
+7. long background/resume must revalidate stale/auth-sensitive state.
+8. expired access token on resume must use Prompt-3 single-flight refresh.
+9. 403 must not become auth refresh.
+10. 429 must not become auth refresh.
+11. safe reads may refetch deliberately.
+12. non-idempotent mutations must not replay automatically.
+13. active Assessment must reconcile with canonical server Attempt.
+14. Attempt timer must not reset due app background.
+15. answers must not disappear due resume.
+16. submitted/finalized Attempt must not reopen as active.
+17. interrupted forms must preserve reasonable in-memory UI state during same process.
+18. process death must not be faked as if drafts were persisted unless architecture actually supports persistence.
+19. Attendance edits must not automatically save on resume.
+20. Gradebook edits must not automatically save/release on resume.
+21. Support composer text must not become duplicate reply.
+22. uploads/downloads must reconcile safely after interruption.
+23. file picker/share/system-browser return must not trigger duplicate route/auth/network work.
+24. deep-link/OAuth resume must coordinate with Prompt 3–4.
+25. stale responses from previous user/tenant/persona must be rejected.
+26. network flapping must not generate query/polling storms.
+27. no private data may remain visible when current auth cannot be verified safely.
+28. Arabic/English and RTL/LTR state must remain stable.
+29. responsive/native shell must not remount on lifecycle transitions unnecessarily.
+30. Web/PWA must not regress.
+
+
+================================================================
+ABSOLUTE RULE 1 — SERVER STATE IS CANONICAL
+================================================================
+
+Do not make:
+
+device lifecycle state
+network state
+React local state
+Native plugin state
+
+the authority for academic data.
+
+
+================================================================
+ABSOLUTE RULE 2 — OFFLINE IS A TRANSPORT CONDITION
+================================================================
+
+Do not create business states like:
+
+Assignment = offline-completed
+Attendance = offline-saved
+Grade = offline-finalized
+
+unless authoritative source explicitly defines offline-first workflows.
+
+This Prompt must not invent them.
+
+
+================================================================
+ABSOLUTE RULE 3 — NO BACKGROUND MUTATION QUEUE
+================================================================
+
+Do not queue/replay:
+
+Assignment submissions
+Assessment submissions
+Attendance writes
+Grade saves/finalization/releases
+Support replies
+Export creation
+Uploads
+
+automatically after reconnect/resume.
+
+
+================================================================
+ABSOLUTE RULE 4 — SAFE READS AND WRITES ARE DIFFERENT
+================================================================
+
+GET/refetch:
+may be retried/refetched according to query policy.
+
+POST/PATCH/DELETE:
+must not replay blindly.
+
+
+================================================================
+ABSOLUTE RULE 5 — APP RESUME MUST BE COORDINATED
+================================================================
+
+Do not let:
+
+auth provider
+query focus manager
+Network plugin
+App lifecycle listener
+page-level useEffect
+Assessment page
+Notification page
+
+each independently perform full refresh on one resume event.
+
+
+================================================================
+ABSOLUTE RULE 6 — NETWORK SIGNAL IS A HINT
+================================================================
+
+`connected = true`
+
+does not prove:
+API reachable.
+
+`connected = false`
+
+does not necessarily imply:
+every cached UI should disappear.
+
+
+================================================================
+ABSOLUTE RULE 7 — SHORT BACKGROUND ≠ COLD START
+================================================================
+
+Do not bootstrap whole application from scratch after every app switch.
+
+
+================================================================
+ABSOLUTE RULE 8 — PROCESS DEATH ≠ NORMAL RESUME
+================================================================
+
+If JS process is gone:
+use canonical cold-start path.
+
+Do not pretend in-memory state survived.
+
+
+================================================================
+ABSOLUTE RULE 9 — ASSESSMENT ATTEMPT MUST NEVER DUPLICATE
+================================================================
+
+Resume/process changes must not create a second Attempt for the same active server Attempt.
+
+
+================================================================
+ABSOLUTE RULE 10 — CONTEXT CHANGE INVALIDATES STALE RESULTS
+================================================================
+
+Old:
+
+user
+tenant
+persona
+Academic Year
+Offering
+
+responses cannot update new-context UI.
+
+
+================================================================
+PART A — PROMPT-1 BASELINE REUSE
+================================================================
+
+1. Read actual Prompt-1 findings for:
+
+App lifecycle.
+
+2. Network.
+
+3. existing Capacitor plugins.
+
+4. query manager.
+
+5. browser online/offline.
+
+6. process recreation.
+
+7. Assessment lifecycle risks.
+
+8. file-operation risks.
+
+Do not repeat unrelated native audit.
+
+
+================================================================
+PART B — MASTER ARCHITECTURE LIFECYCLE RE-READ
+================================================================
+
+Search authoritative source for:
+
+9. offline.
+
+10. online.
+
+11. resume.
+
+12. lifecycle.
+
+13. background.
+
+14. foreground.
+
+15. reconnect.
+
+16. Assessment timer.
+
+17. Attempt.
+
+18. autosave.
+
+19. draft.
+
+20. file upload.
+
+21. notifications.
+
+22. native network.
+
+23. app state.
+
+Do not invent offline-first requirements.
+
+
+================================================================
+PART C — CURRENT QUERY ARCHITECTURE
+================================================================
+
+Inspect actual:
+
+24. TanStack Query version/config.
+
+25. QueryClient.
+
+26. default staleTime.
+
+27. retry.
+
+28. refetchOnWindowFocus.
+
+29. refetchOnReconnect.
+
+30. networkMode.
+
+31. onlineManager.
+
+32. focusManager.
+
+33. polling/refetchInterval.
+
+34. cache keys.
+
+35. query cancellation.
+
+
+================================================================
+PART D — CURRENT LIFECYCLE INVENTORY
+================================================================
+
+Search for:
+
+36. App.addListener.
+
+37. appStateChange.
+
+38. pause.
+
+39. resume.
+
+40. visibilitychange.
+
+41. document.hidden.
+
+42. window focus.
+
+43. blur.
+
+44. Network plugin.
+
+45. online/offline event listeners.
+
+46. custom reconnect hooks.
+
+47. page-level resume effects.
+
+
+================================================================
+PART E — CENTRAL LIFECYCLE COORDINATOR
+================================================================
+
+Prefer one thin integration layer.
+
+Conceptually:
+
+NATIVE APP STATE
+       │
+       ▼
+LIFECYCLE ADAPTER
+       │
+       ├── QUERY FOCUS
+       ├── AUTH STALENESS
+       ├── ROUTE-SPECIFIC SAFE RECONCILIATION
+       └── FILE / DEEP LINK COORDINATION
+
+
+Do NOT create a global service that knows all domain logic directly.
+
+
+================================================================
+PART F — WEB LIFECYCLE ADAPTER
+================================================================
+
+Web/PWA should continue using normal:
+
+visibility
+focus
+online/offline
+
+semantics through current query architecture.
+
+Native plugin code must not run unnecessarily in Web.
+
+
+================================================================
+PART G — NATIVE APP STATE
+================================================================
+
+Determine actual events available in current Capacitor version.
+
+Classify:
+
+48. active.
+
+49. inactive/background.
+
+50. resume.
+
+51. pause.
+
+52. URL-open.
+
+Do not depend on undocumented behavior.
+
+
+================================================================
+PART H — APP STATE SOURCE
+================================================================
+
+Have one canonical application-facing app activity state.
+
+Do not store it in DB.
+
+Do not use it for authorization.
+
+
+================================================================
+PART I — BACKGROUND TIMESTAMP
+================================================================
+
+If needed, record in-memory/time metadata:
+
+53. when app became inactive.
+
+54. when active again.
+
+Used only for staleness decisions.
+
+Do not persist sensitive state.
+
+
+================================================================
+PART J — SHORT VS LONG BACKGROUND
+================================================================
+
+Use actual architecture/timing semantics rather than arbitrary huge complexity.
+
+A small configurable/source-backed threshold may inform:
+
+55. whether auth freshness check needed.
+
+56. whether critical queries should refetch.
+
+Do not make academic business rules depend solely on this threshold.
+
+
+================================================================
+PART K — NO MAGIC SECURITY TIMEOUT
+================================================================
+
+Session validity is server/token authority.
+
+Background duration only helps decide when to check.
+
+
+================================================================
+PART L — QUERY FOCUS MANAGER
+================================================================
+
+If TanStack Query supports focusManager:
+
+57. map native app active state correctly.
+
+58. avoid double focus events.
+
+59. Web behavior unchanged.
+
+60. no refetch while app truly backgrounded unless source explicitly wants.
+
+
+================================================================
+PART M — QUERY ONLINE MANAGER
+================================================================
+
+If native Network plugin is used:
+
+61. integrate with TanStack onlineManager rather than creating parallel online flags everywhere.
+
+62. Web uses browser default/event source.
+
+63. Native uses actual network signal where useful.
+
+64. maintain fallback if plugin unavailable.
+
+
+================================================================
+PART N — NETWORK PLUGIN DECISION
+================================================================
+
+If Prompt 1 found Network plugin unnecessary:
+do not add.
+
+If actual Native WebView/browser online events are unreliable and source needs reliable status:
+add official compatible plugin minimally.
+
+Match Capacitor major.
+
+
+================================================================
+PART O — NO SECOND NETWORK CONTEXT
+================================================================
+
+Avoid:
+
+NetworkProvider
++
+Query onlineManager
++
+OfflineContext
++
+per-page navigator.onLine
+
+all competing.
+
+One canonical presentation/query signal.
+
+
+================================================================
+PART P — NETWORK STATE UX
+================================================================
+
+Reuse Prompt-5 global UX:
+
+65. offline banner / actual.
+
+66. network failure.
+
+67. retry.
+
+68. stale data indication / actual.
+
+Do not create native modal for every disconnect.
+
+
+================================================================
+PART Q — OFFLINE BANNER
+================================================================
+
+If current product has one:
+
+69. avoid duplicate banner.
+
+70. localize en/ar.
+
+71. do not cover native safe area.
+
+72. accessible announcement without spam.
+
+
+================================================================
+PART R — NETWORK FLAPPING
+================================================================
+
+Simulate:
+
+online
+offline
+online
+offline
+online rapidly.
+
+Expected:
+
+73. no query storm.
+
+74. no auth refresh storm.
+
+75. no mutation replay.
+
+76. no repeated toast storm.
+
+
+================================================================
+PART S — SERVER UNREACHABLE WHILE OS SAYS ONLINE
+================================================================
+
+77. normal network errors still work.
+
+78. do not show "connected" as proof of server success.
+
+
+================================================================
+PART T — OS SAYS OFFLINE BUT CACHED DATA EXISTS
+================================================================
+
+If authorized current identity/context is still known:
+
+79. cached read UI may remain according to existing query policy.
+
+80. clearly avoid pretending mutation succeeded.
+
+Do not wipe entire screen purely from connectivity signal.
+
+
+================================================================
+PART U — AUTH UNCERTAINTY
+================================================================
+
+If app is relaunched and session cannot be verified because network unavailable:
+
+81. do not expose stale private persisted data unless architecture explicitly permits secure offline access.
+
+Current architecture is not to invent private offline mode.
+
+Use neutral/offline authentication state safely.
+
+
+================================================================
+PART V — APP BACKGROUND
+================================================================
+
+On transition to background:
+
+82. do not submit anything.
+
+83. do not auto-save domain mutations unless existing canonical autosave explicitly exists.
+
+84. stop/reduce unnecessary polling.
+
+85. preserve in-memory UI state where process survives.
+
+86. allow OS to suspend.
+
+
+================================================================
+PART W — APP FOREGROUND
+================================================================
+
+On transition active:
+
+87. coordinate one resume cycle.
+
+88. revalidate auth if needed.
+
+89. update query focus.
+
+90. reconcile route-specific critical state.
+
+91. avoid full-app remount.
+
+
+================================================================
+PART X — RESUME GENERATION / TOKEN
+================================================================
+
+Use a monotonic resume/context generation concept if helpful.
+
+Late async work from previous lifecycle/context must not overwrite current state.
+
+Do not overengineer if existing request cancellation/query keys already solve it.
+
+
+================================================================
+PART Y — RESUME SINGLE-FLIGHT
+================================================================
+
+Multiple active events in quick succession should result in one coordinated resume pass.
+
+No duplicate:
+
+92. refresh.
+
+93. Assessment fetch.
+
+94. notification fetch.
+
+95. report refetch.
+
+
+================================================================
+PART Z — AUTH ON RESUME
+================================================================
+
+Reuse Prompt-3 canonical logic.
+
+96. valid access/session → continue.
+
+97. stale/expired access → one refresh.
+
+98. invalid refresh → coherent sign-out.
+
+99. network failure → safe uncertain/offline handling.
+
+No second auth system.
+
+
+================================================================
+PART AA — 403 ON RESUME
+================================================================
+
+Does NOT mean expired session.
+
+No refresh loop.
+
+
+================================================================
+PART AB — 429 ON RESUME
+================================================================
+
+Does NOT trigger auth refresh.
+
+No aggressive retry.
+
+
+================================================================
+PART AC — USER LOGGED OUT SERVER-SIDE
+================================================================
+
+If refresh/session invalid on resume:
+
+100. clear sensitive UI.
+
+101. clear identity-scoped cache.
+
+102. signed-out state.
+
+
+================================================================
+PART AD — USER A → B DURING APP SUSPENSION
+================================================================
+
+If identity changes through canonical session state:
+old cached/private state must not survive into new identity.
+
+
+================================================================
+PART AE — QUERY REFRESH POLICY
+================================================================
+
+Classify queries:
+
+103. auth/session critical.
+
+104. current-user capability critical.
+
+105. active Assessment critical.
+
+106. active Attendance editing context.
+
+107. current Notification count.
+
+108. normal list queries.
+
+109. static config.
+
+110. historical/report data.
+
+Use different freshness behavior where existing architecture supports.
+
+
+================================================================
+PART AF — DO NOT REFETCH EVERYTHING
+================================================================
+
+Avoid global:
+
+queryClient.invalidateQueries()
+
+on every resume without filter.
+
+That causes:
+
+network storm
+battery use
+duplicate loading
+race risk.
+
+
+================================================================
+PART AG — SAFE READ REFRESH
+================================================================
+
+Refetch targeted stale queries according to:
+
+111. query stale status.
+
+112. elapsed background time.
+
+113. active route.
+
+114. security sensitivity.
+
+115. actual product need.
+
+
+================================================================
+PART AH — ACTIVE ROUTE PRIORITY
+================================================================
+
+Foreground page may need immediate reconciliation.
+
+Inactive unrelated pages can remain lazy until used.
+
+
+================================================================
+PART AI — NOTIFICATION COUNT
+================================================================
+
+If current app shows unread badge:
+resume/reconnect may refresh once.
+
+No rapid polling storm.
+
+
+================================================================
+PART AJ — REPORTS
+================================================================
+
+Do not regenerate reports automatically simply because app resumed.
+
+If visible report query is stale:
+normal safe refetch may occur.
+
+
+================================================================
+PART AK — EXPORT JOBS
+================================================================
+
+If async exports actual:
+status polling may resume while page active.
+
+Do not recreate job.
+
+
+================================================================
+PART AL — ASSIGNMENT LIST
+================================================================
+
+Safe read may refetch if stale.
+
+No submission mutation.
+
+
+================================================================
+PART AM — SUPPORT THREAD
+================================================================
+
+Visible thread safe read may reconcile messages.
+
+Draft composer must not duplicate reply.
+
+
+================================================================
+PART AN — ACTIVE ATTENDANCE PAGE
+================================================================
+
+Visible roster/session may refetch safely if not dirty.
+
+If local unsaved edits exist:
+do not overwrite blindly.
+
+
+================================================================
+PART AO — GRADEBOOK PAGE
+================================================================
+
+Visible grade data may have remote changes.
+
+If local dirty edits:
+do not overwrite silently.
+
+Use existing conflict/version semantics.
+
+
+================================================================
+PART AP — DIRTY STATE PRINCIPLE
+================================================================
+
+SAFE READ REFRESH
+must not destroy local unsaved user input.
+
+
+================================================================
+PART AQ — LOCAL DRAFT OWNERSHIP
+================================================================
+
+In-process drafts can remain React/form state.
+
+Do not persist globally just for lifecycle support.
+
+
+================================================================
+PART AR — PROCESS SURVIVAL
+================================================================
+
+If app process survives background:
+draft should stay naturally.
+
+Do not reset component tree on resume.
+
+
+================================================================
+PART AS — PROCESS DEATH
+================================================================
+
+If app is killed:
+in-memory draft is lost unless product already has canonical draft persistence.
+
+Do not fabricate persistence and then claim guaranteed recovery.
+
+
+================================================================
+PART AT — DRAFT DISCLOSURE
+================================================================
+
+If no persistent draft:
+do not misleadingly promise "your draft is always saved."
+
+
+================================================================
+PART AU — ASSESSMENT SOURCE OF TRUTH
+================================================================
+
+Inspect actual Attempt architecture:
+
+116. start.
+
+117. active status.
+
+118. server time fields.
+
+119. duration.
+
+120. answers persistence model.
+
+121. autosave if actual.
+
+122. submit.
+
+123. grading.
+
+
+================================================================
+PART AV — ASSESSMENT TIMER
+================================================================
+
+Timer must be based on canonical timestamps/deadline/server semantics, not solely decrementing local seconds.
+
+Background suspension should not pause academic timer unless source explicitly says timer pauses.
+
+
+================================================================
+PART AW — TIMER RESUME
+================================================================
+
+On resume:
+
+124. fetch/reconcile server Attempt/time if needed.
+
+125. compute remaining time from canonical timing.
+
+126. no reset to full duration.
+
+127. no negative infinite timer.
+
+
+================================================================
+PART AX — DEVICE CLOCK
+================================================================
+
+Do not trust mutable device clock as sole Assessment authority if server timing exists.
+
+Use canonical server timestamps/current architecture.
+
+
+================================================================
+PART AY — TIMER EXPIRY WHILE BACKGROUND
+================================================================
+
+If Attempt expires while app backgrounded:
+
+128. on resume fetch canonical status.
+
+129. do not reopen as active.
+
+130. follow source-defined auto-submit/expiry semantics.
+
+Do not invent client-side submit if server owns expiry.
+
+
+================================================================
+PART AZ — ATTEMPT ALREADY SUBMITTED ELSEWHERE
+================================================================
+
+On resume:
+reconcile to submitted/result state.
+
+Do not keep editable stale Attempt.
+
+
+================================================================
+PART BA — ATTEMPT ANSWERS
+================================================================
+
+If answers are persisted server-side:
+refetch/merge according to canonical model.
+
+If answers are only local until submit:
+do not overwrite existing local state from stale refetch.
+
+Use actual architecture.
+
+
+================================================================
+PART BB — ANSWER AUTOSAVE
+================================================================
+
+If existing autosave:
+audit resume behavior.
+
+Do not duplicate autosave events.
+
+If no autosave:
+do not invent in this prompt unless source requires.
+
+
+================================================================
+PART BC — ATTEMPT IDENTITY
+================================================================
+
+Resume must continue same Attempt ID.
+
+Never call Start Attempt automatically just because page mounts after resume.
+
+
+================================================================
+PART BD — START ATTEMPT DOUBLE-CALL
+================================================================
+
+Guard against:
+
+app background during start request
+resume
+page mount
+start called again.
+
+Canonical server result/refetch must decide.
+
+
+================================================================
+PART BE — SUBMIT ATTEMPT
+================================================================
+
+If submit request was in-flight when backgrounded:
+
+131. do not resend blindly on resume.
+
+132. query canonical Attempt state.
+
+133. if submitted → show submitted.
+
+134. if still active → surface safe explicit retry/continue based on actual response semantics.
+
+
+================================================================
+PART BF — SUBMIT TIMEOUT
+================================================================
+
+Uncertain outcome:
+refetch Attempt.
+
+No automatic duplicate submit.
+
+
+================================================================
+PART BG — ASSESSMENT PROCESS DEATH
+================================================================
+
+On cold restart:
+route/session may restore according to current app.
+
+If active server Attempt exists:
+open/continue same Attempt when user navigates/route restores.
+
+No duplicate.
+
+
+================================================================
+PART BH — ASSESSMENT OFFLINE
+================================================================
+
+Do not invent full offline Assessment capability.
+
+If network unavailable:
+use current/source behavior.
+
+If answers require server writes:
+show safe state.
+
+No false "saved."
+
+
+================================================================
+PART BI — ASSESSMENT NETWORK RECONNECT
+================================================================
+
+Do not auto-submit.
+
+If autosave exists:
+use canonical bounded/idempotent mechanism only.
+
+Otherwise user continues with explicit save/submit semantics.
+
+
+================================================================
+PART BJ — ASSESSMENT DEEP LINK ON RESUME
+================================================================
+
+Prompt-4 navigation safeguards remain.
+
+Do not interrupt active Attempt with unrelated incoming link contrary to current guard.
+
+
+================================================================
+PART BK — ASSIGNMENT FORM LIFECYCLE
+================================================================
+
+Audit:
+
+135. create/edit Assignment.
+
+136. Student submission forms.
+
+137. text inputs.
+
+138. attachment selection.
+
+On short background:
+in-memory state preserved.
+
+On resume:
+do not overwrite with refetch while dirty.
+
+
+================================================================
+PART BL — ASSIGNMENT SUBMISSION IN-FLIGHT
+================================================================
+
+If request uncertain:
+canonical refetch.
+
+No duplicate submission.
+
+
+================================================================
+PART BM — FILE UPLOAD IN-FLIGHT
+================================================================
+
+Reuse Prompt-5 rules.
+
+139. foreground-only if actual.
+
+140. background may suspend/fail.
+
+141. resume does not claim success.
+
+142. refetch attachment/resource state.
+
+143. explicit retry if needed.
+
+
+================================================================
+PART BN — DOWNLOAD IN-FLIGHT
+================================================================
+
+If Native OS/plugin transfer was foreground-only:
+resume should reconcile local operation state.
+
+Do not duplicate automatically.
+
+
+================================================================
+PART BO — FILE PICKER RETURN
+================================================================
+
+File picker may background app.
+
+Lifecycle handler must not interpret this as:
+
+long app absence
+→ aggressive auth/query reset
+
+unless actually needed.
+
+
+================================================================
+PART BP — SHARE SHEET RETURN
+================================================================
+
+Same.
+
+
+================================================================
+PART BQ — SYSTEM BROWSER RETURN
+================================================================
+
+Ordinary external browsing:
+restore same app route/state.
+
+OAuth:
+Prompt-3 callback coordinator has priority.
+
+
+================================================================
+PART BR — OAUTH RETURN RACE
+================================================================
+
+Avoid:
+
+resume handler refresh
++
+OAuth callback handler refresh
++
+page bootstrap refresh
+
+all simultaneously.
+
+Use canonical auth single-flight/coordinator.
+
+
+================================================================
+PART BS — DEEP LINK RETURN
+================================================================
+
+Incoming App URL during activation:
+Prompt-4 canonical route handler should process once.
+
+Lifecycle event should not separately navigate.
+
+
+================================================================
+PART BT — PERMISSION SETTINGS RETURN
+================================================================
+
+If user went to system Settings due denied permission:
+
+144. app resume.
+
+145. do not globally refresh domain.
+
+146. specific permission flow may recheck when user retries/current flow expects.
+
+
+================================================================
+PART BU — SCREEN LOCK
+================================================================
+
+Locking device may trigger inactive/background.
+
+On unlock:
+same resume policy.
+
+No logout solely because screen locked unless session truly expired.
+
+
+================================================================
+PART BV — PHONE CALL / INTERRUPTION
+================================================================
+
+Short interruption:
+no full bootstrap.
+
+State preserved.
+
+
+================================================================
+PART BW — CONTROL CENTER / NOTIFICATION SHADE
+================================================================
+
+Do not overreact to transient inactive events.
+
+Use actual active/background semantics.
+
+
+================================================================
+PART BX — APP SWITCHER
+================================================================
+
+Backgrounded app should stop unnecessary active polling.
+
+Resume deliberate.
+
+
+================================================================
+PART BY — LONG BACKGROUND
+================================================================
+
+After long duration:
+
+147. auth freshness likely checked.
+
+148. active critical route refetched.
+
+149. stale query data reconciled.
+
+150. no mutation replay.
+
+
+================================================================
+PART BZ — SHORT BACKGROUND
+================================================================
+
+Avoid unnecessary full query invalidation.
+
+
+================================================================
+PART CA — POLLING
+================================================================
+
+Audit all `refetchInterval`.
+
+151. Notifications.
+
+152. Export status.
+
+153. Support / if polling.
+
+154. dashboards.
+
+155. others.
+
+While background:
+pause unless source requires and runtime actually supports.
+
+Do not assume JS background timers are reliable.
+
+
+================================================================
+PART CB — POLLING RESUME
+================================================================
+
+When active:
+resume with bounded cadence.
+
+Do not issue all missed intervals.
+
+
+================================================================
+PART CC — POLLING + NETWORK OFFLINE
+================================================================
+
+Pause/suppress according to query online state.
+
+No error spam.
+
+
+================================================================
+PART CD — POLLING + 429
+================================================================
+
+Honor bounded backoff/canonical behavior.
+
+No storm.
+
+
+================================================================
+PART CE — WEBSOCKET / REALTIME
+================================================================
+
+If current app has realtime abstraction:
+
+156. audit background behavior.
+
+157. reconnect.
+
+158. semantic invalidation only.
+
+159. no duplicate connections.
+
+160. no trusted payload authorization.
+
+Do not build new realtime provider.
+
+
+================================================================
+PART CF — SOCKET.IO
+================================================================
+
+If actual current architecture uses Socket.IO:
+inspect connection lifecycle.
+
+On background:
+follow current resource/battery policy.
+
+On resume:
+one reconnect.
+
+No duplicate listeners.
+
+
+================================================================
+PART CG — REALTIME DUPLICATE LISTENERS
+================================================================
+
+Mount/resume cycles must not accumulate:
+
+161. notifications listeners.
+
+162. support listeners.
+
+163. others.
+
+
+================================================================
+PART CH — REALTIME + QUERY
+================================================================
+
+Realtime event should trigger narrow invalidation/reconciliation.
+
+Do not directly treat event payload as canonical sensitive data if existing architecture uses hints only.
+
+
+================================================================
+PART CI — OFFLINE STATUS PERSISTENCE
+================================================================
+
+Do not persist online/offline status.
+
+It becomes stale immediately.
+
+
+================================================================
+PART CJ — LAST ACTIVE TIMESTAMP
+================================================================
+
+If persisted across process restart:
+only if needed and non-sensitive.
+
+Generally in-memory sufficient.
+
+Do not use as session authority.
+
+
+================================================================
+PART CK — APP STATE STORAGE
+================================================================
+
+Do not persist:
+
+active/inactive
+network state
+pending mutations
+
+as source of truth.
+
+
+================================================================
+PART CL — USER A→B STALE REQUEST
+================================================================
+
+Scenario:
+
+User A
+→ request pending
+→ logout
+→ User B login
+→ A response arrives
+
+Must be ignored/isolated.
+
+Use:
+
+query keys
+abort/cancel
+identity generation
+or current architecture.
+
+
+================================================================
+PART CM — TENANT A→B STALE REQUEST
+================================================================
+
+Same.
+
+
+================================================================
+PART CN — PERSONA ADMIN→STUDENT STALE REQUEST
+================================================================
+
+Privileged response cannot populate Student UI.
+
+
+================================================================
+PART CO — ACADEMIC YEAR SWITCH STALE REQUEST
+================================================================
+
+Old Year result must not overwrite current Year data.
+
+
+================================================================
+PART CP — OFFERING SWITCH STALE REQUEST
+================================================================
+
+Same.
+
+
+================================================================
+PART CQ — LATE RESUME QUERY
+================================================================
+
+Old resume pass cannot update state after another identity/context switch.
+
+
+================================================================
+PART CR — CONTEXT GENERATION
+================================================================
+
+If current architecture lacks reliable stale-result protection:
+introduce minimal context identity/version where needed.
+
+Do not create global complex event bus.
+
+
+================================================================
+PART CS — QUERY KEYS
+================================================================
+
+Reverify include:
+
+163. user/identity where response varies.
+
+164. tenant.
+
+165. persona.
+
+166. Academic Year.
+
+167. Offering.
+
+168. resource IDs.
+
+No reliance solely on component route.
+
+
+================================================================
+PART CT — PRIVATE QUERY PERSISTENCE
+================================================================
+
+Do not introduce persisted Query cache for private data.
+
+If existing persistence exists:
+audit strict identity isolation.
+
+Do not expand it in this prompt.
+
+
+================================================================
+PART CU — REACT QUERY CACHE ON BACKGROUND
+================================================================
+
+Do not clear cache merely because app backgrounds.
+
+That would cause unnecessary reload and state loss.
+
+
+================================================================
+PART CV — REACT QUERY CACHE ON LOGOUT
+================================================================
+
+Prompt-3 identity-scoped cleanup remains.
+
+
+================================================================
+PART CW — RETRY POLICY
+================================================================
+
+Audit global query retries.
+
+169. safe reads bounded.
+
+170. 4xx generally not repeatedly retried.
+
+171. 401 handled by auth architecture.
+
+172. 403 no retry-to-auth.
+
+173. 429 bounded/honor actual policy.
+
+174. network safe query retry bounded.
+
+Writes:
+no generic automatic retry unless proven idempotent.
+
+
+================================================================
+PART CX — ONLINE RECONNECT RETRY
+================================================================
+
+Safe queries may refetch.
+
+Pending mutation must not automatically replay just because network returned.
+
+
+================================================================
+PART CY — MUTATION OBJECT STATE
+================================================================
+
+TanStack mutation may remain errored.
+
+Reconnect should not auto-call mutate again unless current source-backed idempotent mutation explicitly does.
+
+
+================================================================
+PART CZ — ATTENDANCE EDITS
+================================================================
+
+Audit current UI.
+
+If teacher selects local Attendance values before saving:
+
+175. background preserves in-memory changes if process survives.
+
+176. resume does not auto-save.
+
+177. if remote session changed, detect conflict/refetch carefully.
+
+178. do not overwrite dirty local edits silently.
+
+
+================================================================
+PART DA — ATTENDANCE SAVE IN-FLIGHT
+================================================================
+
+Uncertain outcome:
+refetch canonical session/records.
+
+No duplicate save.
+
+
+================================================================
+PART DB — GRADEBOOK EDITS
+================================================================
+
+Same:
+
+179. dirty values.
+
+180. background.
+
+181. remote changes.
+
+182. conflict.
+
+183. no auto-finalize/release.
+
+
+================================================================
+PART DC — GRADE SAVE IN-FLIGHT
+================================================================
+
+Uncertain:
+refetch/version conflict.
+
+No duplicate mutation.
+
+
+================================================================
+PART DD — GRADE FINALIZE / RELEASE
+================================================================
+
+Never automatically retry on resume/reconnect.
+
+
+================================================================
+PART DE — SUPPORT COMPOSER
+================================================================
+
+184. unsent text stays in-memory if process survives.
+
+185. resume does not send.
+
+186. incoming messages may reconcile safely.
+
+187. if send was uncertain, refetch before retry.
+
+No duplicate reply.
+
+
+================================================================
+PART DF — REPORT FILTERS
+================================================================
+
+188. background/resume preserves filter state.
+
+189. visible report query may refetch without resetting filters.
+
+
+================================================================
+PART DG — ADMIN FORMS
+================================================================
+
+190. preserve dirty local values.
+
+191. no background autosubmit.
+
+192. context changes handled safely.
+
+
+================================================================
+PART DH — TENANT SWITCH WHILE BACKGROUND
+================================================================
+
+If not possible UI-wise, still test context stale async path.
+
+No Tenant A result in B.
+
+
+================================================================
+PART DI — PERSONA SWITCH
+================================================================
+
+Same.
+
+
+================================================================
+PART DJ — LOCALE SWITCH
+================================================================
+
+Lifecycle should not reset locale.
+
+Arabic remains Arabic across background/resume.
+
+
+================================================================
+PART DK — RTL/LTR
+================================================================
+
+No direction flash/remount from resume.
+
+
+================================================================
+PART DL — APP SHELL
+================================================================
+
+Prompt-2 safe area/status bar/splash must remain stable after background/foreground.
+
+No splash on every resume unless actual native OS launch behavior.
+
+
+================================================================
+PART DM — SPLASH ON RESUME
+================================================================
+
+Do NOT show launch splash again for ordinary resume.
+
+
+================================================================
+PART DN — STATUS BAR ON RESUME
+================================================================
+
+If OS resets status bar style:
+reapply minimally at shell/platform layer only if actual platform requires.
+
+No route-level storm.
+
+
+================================================================
+PART DO — KEYBOARD ON BACKGROUND
+================================================================
+
+If keyboard was open:
+return state should be sane.
+
+Do not programmatically refocus and reopen keyboard unless user state naturally does so.
+
+
+================================================================
+PART DP — MODAL ON BACKGROUND
+================================================================
+
+If modal remains in same process:
+preserve unless security/current route change invalidates it.
+
+No duplicate modal.
+
+
+================================================================
+PART DQ — DRAWER ON BACKGROUND
+================================================================
+
+Preserve/close according to current UX; not security-critical.
+
+Do not route reset.
+
+
+================================================================
+PART DR — SENSITIVE PAGE ON LONG BACKGROUND
+================================================================
+
+Session authorization must be revalidated if needed before allowing stale sensitive mutations.
+
+Do not invent app-lock/biometric screen.
+
+
+================================================================
+PART DS — SCREENSHOT / APP SWITCHER PRIVACY
+================================================================
+
+Do NOT add screenshot blocking/privacy blur unless Master Architecture explicitly requires.
+
+Not part of default lifecycle scope.
+
+
+================================================================
+PART DT — IOS SCENE / ACTIVITY
+================================================================
+
+Use actual Capacitor abstraction.
+
+Do not build direct native SceneDelegate lifecycle duplicate unless plugin cannot provide required event.
+
+
+================================================================
+PART DU — ANDROID ACTIVITY
+================================================================
+
+Same.
+
+No custom MainActivity lifecycle logic unless actual Capacitor gap requires.
+
+
+================================================================
+PART DV — PROCESS RECREATION
+================================================================
+
+Android may recreate Activity.
+
+Canonical Web app cold-start handles:
+
+193. locale.
+
+194. auth.
+
+195. tenant/persona.
+
+196. route/deep link.
+
+197. server state.
+
+Do not rely on static JS globals as durable storage.
+
+
+================================================================
+PART DW — MEMORY WARNING
+================================================================
+
+Do not add custom handling unless source/current plugin exposes need.
+
+Avoid keeping huge file buffers from Prompt 5.
+
+
+================================================================
+PART DX — UPLOAD MEMORY
+================================================================
+
+On background:
+release finished/stale Blob references when safe.
+
+Do not destroy selected in-progress File object needed for explicit recovery if process survives.
+
+
+================================================================
+PART DY — DOWNLOAD TEMP FILE
+================================================================
+
+Prompt-5 cleanup remains.
+
+Lifecycle may opportunistically clean stale app-owned temp files at cold start, not on every brief resume.
+
+
+================================================================
+PART DZ — TEMP CLEANUP + SHARE
+================================================================
+
+Do not delete file while OS share/viewer still needs it.
+
+
+================================================================
+PART EA — LOCAL NOTIFICATION / PUSH
+================================================================
+
+Not Prompt 6.
+
+Do not add push/local notification behavior.
+
+Prompt 7 decides source-backed push.
+
+
+================================================================
+PART EB — NETWORK STATUS UI TEXT
+================================================================
+
+Any new strings require en/ar:
+
+198. Offline.
+
+199. Connection restored / if actual.
+
+200. Unable to reach server.
+
+201. Retry.
+
+Avoid toast spam on every fluctuation.
+
+
+================================================================
+PART EC — NETWORK RESTORED TOAST
+================================================================
+
+Only if existing UX pattern/source supports.
+
+Do not show a toast every time Wi-Fi changes.
+
+
+================================================================
+PART ED — ACCESSIBILITY NETWORK STATUS
+================================================================
+
+Offline announcement should not repeatedly interrupt screen reader during flapping.
+
+Use appropriate live region politeness if actual.
+
+
+================================================================
+PART EE — ACCESSIBILITY RESUME
+================================================================
+
+Do not steal focus on app resume due background refetch.
+
+Focus stays where logically valid.
+
+
+================================================================
+PART EF — FOCUS AFTER AUTH EXPIRY
+================================================================
+
+If session expires:
+new signed-out/error page receives logical focus as Prompt-10 architecture.
+
+
+================================================================
+PART EG — FOCUS AFTER ASSESSMENT STATUS CHANGE
+================================================================
+
+If server says Attempt submitted/expired:
+focus new status/page heading, not stale answer control.
+
+
+================================================================
+PART EH — REDUCED MOTION
+================================================================
+
+No new resume animations.
+
+
+================================================================
+PART EI — PERFORMANCE
+================================================================
+
+Avoid resume work causing:
+
+202. massive render loop.
+
+203. all-query invalidation.
+
+204. repeated listener setup.
+
+205. multiple socket reconnects.
+
+206. multiple auth refreshes.
+
+
+================================================================
+PART EJ — BATTERY
+================================================================
+
+Background polling should not continue needlessly.
+
+No high-frequency network plugin polling; use events.
+
+
+================================================================
+PART EK — EVENT LISTENER OWNERSHIP
+================================================================
+
+Lifecycle/network listeners registered once at platform integration layer.
+
+No per-page App/Network listener unless page-specific and properly cleaned.
+
+
+================================================================
+PART EL — LISTENER CLEANUP
+================================================================
+
+207. App state.
+
+208. Network status.
+
+209. browser visibility.
+
+210. online/offline.
+
+211. realtime.
+
+No accumulation after route/locale/persona changes.
+
+
+================================================================
+PART EM — HMR SAFETY
+================================================================
+
+Development remount should not duplicate listeners.
+
+
+================================================================
+PART EN — EVENT ORDERING
+================================================================
+
+Native platforms may emit:
+
+pause
+resume
+appStateChange
+
+in varying sequences.
+
+Coordinator should be idempotent.
+
+Do not depend on exact event pair count.
+
+
+================================================================
+PART EO — DUPLICATE ACTIVE EVENT
+================================================================
+
+Two "active" events:
+one logical resume cycle if same transition.
+
+
+================================================================
+PART EP — NETWORK EVENT BEFORE APP ACTIVE
+================================================================
+
+Do not run full foreground reconciliation while app still backgrounded unless needed.
+
+
+================================================================
+PART EQ — APP ACTIVE BEFORE NETWORK EVENT
+================================================================
+
+Resume can proceed with current network knowledge; later network event triggers bounded safe query behavior.
+
+No race storm.
+
+
+================================================================
+PART ER — OAUTH APP ACTIVE ORDER
+================================================================
+
+App may activate before callback URL event.
+
+Do not sign user out/declare OAuth failed in that gap.
+
+Prompt-3 transaction remains pending.
+
+
+================================================================
+PART ES — FILE PICKER APP ACTIVE ORDER
+================================================================
+
+Same:
+picker return event/promise may resolve just after active event.
+
+Do not invalidate operation prematurely.
+
+
+================================================================
+PART ET — SHARE SHEET APP ACTIVE ORDER
+================================================================
+
+Same.
+
+
+================================================================
+PART EU — AUTH REFRESH + DEEP LINK
+================================================================
+
+Deep-link routing waits for canonical auth readiness.
+
+Lifecycle resume cannot route private target early.
+
+
+================================================================
+PART EV — AUTH REFRESH + USER LOGOUT
+================================================================
+
+If logout occurs while resume refresh pending:
+late refresh cannot re-authenticate old user in UI.
+
+Use generation/cancellation semantics.
+
+
+================================================================
+PART EW — REFRESH + USER B LOGIN
+================================================================
+
+Old User A refresh response must not overwrite B.
+
+
+================================================================
+PART EX — QUERY ABORT
+================================================================
+
+Use AbortSignal/current query cancellation where supported.
+
+Still combine with context-key isolation because network cancellation is not guaranteed.
+
+
+================================================================
+PART EY — STALE MUTATION RESPONSE
+================================================================
+
+If old Tenant mutation response arrives after switch:
+do not display success in new Tenant.
+
+Server mutation itself may have succeeded; UI must reconcile original context safely.
+
+
+================================================================
+PART EZ — MUTATION TOAST CONTEXT
+================================================================
+
+Toast should be scoped to operation context.
+
+Do not show:
+
+"Grade saved"
+
+for Tenant A after UI switched to B without clear safe handling.
+
+
+================================================================
+PART FA — APP BADGE
+================================================================
+
+Out of scope unless existing feature.
+
+Push badge behavior Prompt 7.
+
+
+================================================================
+PART FB — NATIVE NETWORK TYPE
+================================================================
+
+Do not use Wi-Fi/cellular type to change academic permissions or file limits.
+
+Could be informational only if source uses it.
+
+Do not invent.
+
+
+================================================================
+PART FC — METERED NETWORK
+================================================================
+
+Do not add data-saver policy unless source requires.
+
+
+================================================================
+PART FD — WIFI-ONLY DOWNLOAD
+================================================================
+
+Do not invent.
+
+
+================================================================
+PART FE — ROAMING
+================================================================
+
+Do not collect/use unless source requires.
+
+
+================================================================
+PART FF — VPN
+================================================================
+
+No special behavior.
+
+
+================================================================
+PART FG — CAPTIVE PORTAL
+================================================================
+
+OS may report connected but API fail.
+
+Handled as normal network/server failure.
+
+
+================================================================
+PART FH — DNS FAILURE
+================================================================
+
+Normalize as network error.
+
+No raw message.
+
+
+================================================================
+PART FI — TLS FAILURE
+================================================================
+
+Do not downgrade to HTTP.
+
+Show safe connectivity error.
+
+
+================================================================
+PART FJ — CLOCK CHANGE
+================================================================
+
+Assessment timer must remain canonical-server-based where supported.
+
+Device clock edits should not grant extra time.
+
+
+================================================================
+PART FK — TIMEZONE CHANGE
+================================================================
+
+Date/time display may update according to existing formatting rules.
+
+Academic timestamps remain canonical.
+
+No Attempt reset.
+
+
+================================================================
+PART FL — DAY CHANGE WHILE BACKGROUND
+================================================================
+
+On resume:
+calendar/dashboard/streak-like concepts only if source-backed.
+
+For Education Platform:
+refresh date-sensitive safe reads only where actual product needs.
+
+Do not invent daily logic.
+
+
+================================================================
+PART FM — ACADEMIC YEAR CHANGE SERVER-SIDE
+================================================================
+
+Long-running app may resume after admin changed active Academic Year.
+
+Reconcile canonical config if relevant.
+
+Do not silently keep unauthorized obsolete current Year for writes.
+
+
+================================================================
+PART FN — FEATURE FLAG CHANGE
+================================================================
+
+On long resume, source-backed tenant config may change.
+
+Safe refetch can update navigation/features.
+
+Feature flag still not authorization.
+
+
+================================================================
+PART FO — PERMISSION CHANGE SERVER-SIDE
+================================================================
+
+Teacher/admin permission may be revoked while backgrounded.
+
+On resume:
+capability/resource queries revalidate according to freshness.
+
+No privileged stale mutation.
+
+
+================================================================
+PART FP — MEMBERSHIP REMOVED
+================================================================
+
+If current tenant membership removed:
+route/navigation should transition safely after revalidation.
+
+No stale access.
+
+
+================================================================
+PART FQ — ACCOUNT DISABLED
+================================================================
+
+Canonical auth/backend response controls.
+
+No native bypass.
+
+
+================================================================
+PART FR — ACTIVE SESSION ON MULTIPLE DEVICES
+================================================================
+
+Do not invent device-exclusive login.
+
+If server session invalidated:
+resume detects canonically.
+
+
+================================================================
+PART FS — MULTI-TAB WEB
+================================================================
+
+Native lifecycle code must not break existing browser multi-tab logic.
+
+No native listeners in Web.
+
+
+================================================================
+PART FT — PWA VISIBILITY
+================================================================
+
+PWA uses browser visibility/focus.
+
+Do not require Capacitor App plugin.
+
+
+================================================================
+PART FU — WEB REFETCH ON FOCUS
+================================================================
+
+Preserve current/source behavior.
+
+Do not globally disable because Native has custom focus integration.
+
+
+================================================================
+PART FV — NATIVE FOCUS MANAGER
+================================================================
+
+If implementing TanStack custom event listener:
+ensure Web listener remains functional in Web build.
+
+
+================================================================
+PART FW — ONLINE MANAGER CLEANUP
+================================================================
+
+If replacing default event listener for Native, do it only under native platform.
+
+Web remains default/canonical browser behavior.
+
+
+================================================================
+PART FX — NETWORK ERROR NORMALIZATION
+================================================================
+
+Map actual:
+
+212. offline.
+
+213. timeout.
+
+214. DNS/TLS/generic fetch failure.
+
+215. 5xx.
+
+Do not treat 5xx as offline.
+
+
+================================================================
+PART FY — RETRY BUTTON
+================================================================
+
+Explicit retry re-runs safe query.
+
+For mutations:
+must respect mutation-specific safe retry/idempotency.
+
+
+================================================================
+PART FZ — AUTOMATIC RECONNECT
+================================================================
+
+Safe stale queries may refetch.
+
+No automatic mutation replay.
+
+
+================================================================
+PART GA — QUERY CACHE + OFFLINE
+================================================================
+
+Do not mark stale cached data as fresh simply because offline.
+
+Use actual query metadata.
+
+
+================================================================
+PART GB — DATA STALENESS LABEL
+================================================================
+
+Only add if current UX/source requires.
+
+Do not clutter product.
+
+
+================================================================
+PART GC — ASSESSMENT LIFECYCLE TEST MATRIX
+================================================================
+
+Test:
+
+216. background 5 seconds.
+
+217. background longer period.
+
+218. screen lock.
+
+219. network lost while background.
+
+220. resume online.
+
+221. resume offline.
+
+222. token expired.
+
+223. Attempt expired.
+
+224. Attempt submitted elsewhere.
+
+225. submit request uncertain.
+
+226. process restart.
+
+227. deep link during Attempt.
+
+228. locale change.
+
+229. orientation change.
+
+No duplicate Attempt.
+
+
+================================================================
+PART GD — ASSESSMENT TIMER TESTS
+================================================================
+
+230. no reset.
+
+231. correct elapsed time.
+
+232. no client pause exploit.
+
+233. server expiry respected.
+
+234. device clock change resistance according to architecture.
+
+
+================================================================
+PART GE — ASSESSMENT ANSWER TESTS
+================================================================
+
+235. local unsaved.
+
+236. server-saved if actual.
+
+237. resume merge.
+
+238. stale response.
+
+239. no answer loss.
+
+
+================================================================
+PART GF — ASSIGNMENT FORM TESTS
+================================================================
+
+240. dirty form.
+
+241. background/resume.
+
+242. network offline.
+
+243. remote refetch.
+
+244. no overwrite.
+
+245. no auto-submit.
+
+
+================================================================
+PART GG — SUBMISSION TESTS
+================================================================
+
+246. submit in-flight.
+
+247. background.
+
+248. timeout.
+
+249. resume.
+
+250. canonical state.
+
+251. duplicate submission 0.
+
+
+================================================================
+PART GH — ATTENDANCE TESTS
+================================================================
+
+252. dirty edits.
+
+253. background.
+
+254. remote change.
+
+255. save uncertain.
+
+256. no auto-save.
+
+257. no duplicate save.
+
+
+================================================================
+PART GI — GRADEBOOK TESTS
+================================================================
+
+258. dirty grade.
+
+259. background.
+
+260. remote conflict.
+
+261. save uncertain.
+
+262. finalize/release never auto-retried.
+
+
+================================================================
+PART GJ — SUPPORT TESTS
+================================================================
+
+263. draft text.
+
+264. background.
+
+265. incoming message.
+
+266. send uncertain.
+
+267. no duplicate reply.
+
+
+================================================================
+PART GK — REPORT TESTS
+================================================================
+
+268. filters preserved.
+
+269. background.
+
+270. resume stale read.
+
+271. no filter reset.
+
+272. no duplicate export creation.
+
+
+================================================================
+PART GL — FILE UPLOAD TESTS
+================================================================
+
+273. picker causes background.
+
+274. upload active then background.
+
+275. resume.
+
+276. process kill.
+
+277. uncertain outcome.
+
+278. no duplicate upload.
+
+
+================================================================
+PART GM — DOWNLOAD TESTS
+================================================================
+
+279. download active.
+
+280. background.
+
+281. external viewer.
+
+282. return.
+
+283. no duplicate download/open.
+
+
+================================================================
+PART GN — NETWORK TESTS
+================================================================
+
+284. online→offline.
+
+285. offline→online.
+
+286. rapid flap.
+
+287. API unreachable but network online.
+
+288. app background while offline.
+
+289. resume online.
+
+290. resume offline.
+
+
+================================================================
+PART GO — AUTH RESUME TESTS
+================================================================
+
+291. valid access.
+
+292. expired access + valid refresh.
+
+293. invalid refresh.
+
+294. network failure.
+
+295. concurrent active events.
+
+296. logout during refresh.
+
+297. User B login while old refresh resolves.
+
+
+================================================================
+PART GP — DEEP LINK RESUME TESTS
+================================================================
+
+298. cold incoming link.
+
+299. warm backgrounded app link.
+
+300. resume + link event ordering.
+
+301. duplicate link.
+
+302. unauthorized route.
+
+
+================================================================
+PART GQ — OAUTH RETURN TESTS
+================================================================
+
+303. app background via system browser.
+
+304. active event before callback.
+
+305. callback before/with active event.
+
+306. no duplicate refresh.
+
+307. no premature OAuth failure.
+
+
+================================================================
+PART GR — FILE PICKER RETURN TESTS
+================================================================
+
+308. active event before picker promise resolves.
+
+309. context unchanged.
+
+310. logout before picker returns.
+
+311. tenant switch.
+
+312. result discarded safely when stale.
+
+
+================================================================
+PART GS — SHARE SHEET RETURN TESTS
+================================================================
+
+313. no route reset.
+
+314. no auth refresh storm.
+
+315. temp file cleanup safe.
+
+
+================================================================
+PART GT — POLLING TESTS
+================================================================
+
+316. active.
+
+317. background.
+
+318. resume.
+
+319. offline.
+
+320. 429.
+
+No missed-interval burst.
+
+
+================================================================
+PART GU — SOCKET/REALTIME TESTS
+================================================================
+
+If actual:
+
+321. background.
+
+322. resume.
+
+323. reconnect.
+
+324. listener count.
+
+325. duplicate event.
+
+326. semantic invalidation.
+
+
+================================================================
+PART GV — STALE RESPONSE TESTS
+================================================================
+
+327. User A→B.
+
+328. Tenant A→B.
+
+329. Persona Admin→Student.
+
+330. Year A→B.
+
+331. Offering A→B.
+
+332. route A→B.
+
+Old result never populates new context.
+
+
+================================================================
+PART GW — LATE MUTATION TOAST TEST
+================================================================
+
+333. Tenant A mutation.
+
+334. switch B.
+
+335. A response.
+
+No misleading B toast.
+
+
+================================================================
+PART GX — CACHE TESTS
+================================================================
+
+336. background does not wipe normal cache.
+
+337. logout clears protected identity cache.
+
+338. tenant switch isolates.
+
+339. persona switch isolates.
+
+340. reconnect safe.
+
+
+================================================================
+PART GY — OFFLINE PRIVATE DATA TEST
+================================================================
+
+If app cold-starts offline:
+must not expose previously persisted private data unless architecture already securely supports offline access.
+
+Expected default:
+none.
+
+
+================================================================
+PART GZ — SERVICE WORKER
+================================================================
+
+If PWA actual:
+
+341. static cache okay.
+
+342. private API not offline-cached.
+
+343. native lifecycle not dependent on SW.
+
+
+================================================================
+PART HA — NATIVE APP PLUGIN
+================================================================
+
+If lifecycle requires App plugin and existing project has it:
+reuse.
+
+If absent and actual Capacitor lifecycle cannot be implemented without:
+add official matching version only.
+
+No unrelated capability.
+
+
+================================================================
+PART HB — NATIVE NETWORK PLUGIN
+================================================================
+
+Same:
+only if justified from Prompt 1/current environment.
+
+
+================================================================
+PART HC — PLUGIN LISTENER COUNT
+================================================================
+
+App:
+one canonical lifecycle listener set.
+
+Network:
+one canonical listener set.
+
+No page duplicates.
+
+
+================================================================
+PART HD — PLUGIN ERROR SAFETY
+================================================================
+
+If plugin unavailable:
+Web fallback.
+
+No crash.
+
+
+================================================================
+PART HE — ANDROID STATIC VALIDATION
+================================================================
+
+Lifecycle/network plugin addition should not add dangerous permissions.
+
+Network state normally should not require broad dangerous permission.
+
+Inspect manifest.
+
+
+================================================================
+PART HF — IOS STATIC VALIDATION
+================================================================
+
+No unrelated privacy usage descriptions.
+
+
+================================================================
+PART HG — ANDROID DOZE / BACKGROUND
+================================================================
+
+Do not promise background JS execution.
+
+Design assumes app may be suspended.
+
+
+================================================================
+PART HH — IOS SUSPENSION
+================================================================
+
+Same.
+
+Do not rely on timers running in background.
+
+
+================================================================
+PART HI — BACKGROUND TIMER PROHIBITION
+================================================================
+
+Assessment timer logic must not depend on setInterval continuing while backgrounded.
+
+
+================================================================
+PART HJ — FOREGROUND TIMER
+================================================================
+
+UI interval may update display while active, but underlying remaining-time calculation uses canonical deadline/timestamps.
+
+
+================================================================
+PART HK — PROCESS KILL TEST LIMITATION
+================================================================
+
+If real process-kill cannot be automated in Replit/browser test:
+simulate cold restart via fresh app/query state and document real-device limitation.
+
+Do not fabricate physical test.
+
+
+================================================================
+PART HL — NETWORK HARDWARE TEST LIMITATION
+================================================================
+
+If physical airplane-mode testing unavailable:
+use plugin mocks/browser events plus integration tests and document manual-device check.
+
+
+================================================================
+PART HM — SECURITY
+================================================================
+
+Lifecycle must not:
+
+344. bypass auth because data cached.
+
+345. bypass tenant checks because offline.
+
+346. permit stale Admin action after persona downgrade.
+
+347. expose peer data from cache.
+
+348. replay signed request.
+
+
+================================================================
+PART HN — PRIVACY
+================================================================
+
+When auth becomes invalid:
+private content should no longer remain presented as authorized.
+
+Avoid lingering:
+
+Grade
+Attendance
+Support internal notes
+Reports
+Submission
+Assessment answers.
+
+
+================================================================
+PART HO — PLATFORM ADMIN BOUNDARY
+================================================================
+
+Long resume cannot convert Platform Admin into tenant academic context.
+
+Normal authorization remains.
+
+
+================================================================
+PART HP — STUDENT BOUNDARY
+================================================================
+
+Cached Teacher/Admin query cannot surface after account/persona change.
+
+
+================================================================
+PART HQ — TEACHER BOUNDARY
+================================================================
+
+Old Offering roster cannot appear after current Offering/permission changes without proper authorization.
+
+
+================================================================
+PART HR — RLS
+================================================================
+
+No lifecycle-specific database path.
+
+All API reads/writes go through canonical auth/RLS.
+
+
+================================================================
+PART HS — NO DATABASE OFFLINE QUEUE
+================================================================
+
+Do not create:
+
+pending_mutations
+offline_actions
+sync_queue
+
+tables.
+
+Out of scope.
+
+
+================================================================
+PART HT — NO LOCAL QUEUE
+================================================================
+
+Do not create persistent IndexedDB/Preferences mutation queue either.
+
+
+================================================================
+PART HU — NO BACKGROUND SYNC API
+================================================================
+
+Do not add Service Worker Background Sync for domain writes.
+
+
+================================================================
+PART HV — NO WORKMANAGER / BGPROCESSING
+================================================================
+
+Do not add Android WorkManager or iOS BGTaskScheduler for academic mutations.
+
+Not source-backed.
+
+
+================================================================
+PART HW — NO PERIODIC BACKGROUND FETCH
+================================================================
+
+No.
+
+
+================================================================
+PART HX — NOTIFICATIONS
+================================================================
+
+Prompt 7.
+
+Do not start push work.
+
+
+================================================================
+PART HY — LOCALIZATION
+================================================================
+
+Any new network/lifecycle copy:
+English + Arabic.
+
+No raw plugin error text.
+
+
+================================================================
+PART HZ — RTL
+================================================================
+
+Network banner/toasts and resumed UI preserve RTL.
+
+No direction reset.
+
+
+================================================================
+PART IA — ACCESSIBILITY
+================================================================
+
+346. offline banner announced once appropriately.
+
+347. retry button keyboard accessible.
+
+348. focus not stolen by silent refetch.
+
+349. loading overlay not unnecessarily blocking whole app.
+
+350. session-expired transition focus logical.
+
+
+================================================================
+PART IB — LOADING UX
+================================================================
+
+Background query refetch should use subtle existing refetch indicator, not replace visible content with full skeleton unless query architecture already does.
+
+
+================================================================
+PART IC — RESUME UX
+================================================================
+
+Do not flash:
+
+full splash
+login
+loading screen
+
+for every normal resume when valid session/cached context exists.
+
+
+================================================================
+PART ID — AUTH REVALIDATION UI
+================================================================
+
+If refresh is quick:
+avoid jarring full-screen auth flash.
+
+If identity uncertain/security-sensitive:
+use existing neutral boundary safely.
+
+
+================================================================
+PART IE — NETWORK RESTORE UX
+================================================================
+
+No global page remount.
+
+
+================================================================
+PART IF — ERROR BOUNDARY
+================================================================
+
+Plugin/network/lifecycle exception should not crash root.
+
+Normalize and fix.
+
+
+================================================================
+PART IG — PERFORMANCE METRICS
+================================================================
+
+Do not add analytics.
+
+Internal tests may count:
+
+351. query calls.
+
+352. refresh calls.
+
+353. event listener counts.
+
+for regression.
+
+
+================================================================
+PART IH — QUERY STORM GATE
+================================================================
+
+Define representative test:
+
+one resume event
+→ bounded expected queries.
+
+Do not assert arbitrary universal count; compare actual intentional list.
+
+
+================================================================
+PART II — AUTH REFRESH STORM GATE
+================================================================
+
+One resume with many expired safe queries:
+one refresh.
+
+
+================================================================
+PART IJ — RECONNECT STORM GATE
+================================================================
+
+One offline→online transition:
+bounded safe refetches.
+
+No duplicate from:
+
+Network listener
+onlineManager
+window event
+page effect.
+
+
+================================================================
+PART IK — LIFECYCLE EVENT DEDUPE
+================================================================
+
+Use transition state:
+inactive→active.
+
+Repeated active while already active should not trigger full resume again.
+
+
+================================================================
+PART IL — NETWORK EVENT DEDUPE
+================================================================
+
+connected=true repeated:
+no repeated reconnect workflow.
+
+
+================================================================
+PART IM — TIMESTAMP MONOTONICITY
+================================================================
+
+For elapsed app-background duration, prefer monotonic timing where available within process; wall clock acceptable only for non-security hint.
+
+Do not use it as Assessment authority.
+
+
+================================================================
+PART IN — DATE/TIME
+================================================================
+
+Assessment domain timestamps remain server/canonical.
+
+Calendar/date display can update on resume naturally.
+
+
+================================================================
+PART IO — ORIENTATION
+================================================================
+
+Orientation change does NOT equal lifecycle resume/domain refresh.
+
+Do not trigger refetch storm on resize/orientation.
+
+
+================================================================
+PART IP — KEYBOARD
+================================================================
+
+Keyboard show/hide does NOT equal app background/network change.
+
+
+================================================================
+PART IQ — SYSTEM BROWSER
+================================================================
+
+Ordinary browser return may generate resume.
+
+Do not automatically reload route.
+
+
+================================================================
+PART IR — APP ROUTE PRESERVATION
+================================================================
+
+Normal background/resume:
+same route.
+
+Only auth/context invalidation may redirect.
+
+
+================================================================
+PART IS — SCROLL PRESERVATION
+================================================================
+
+Do not reset scroll on resume.
+
+Route-level refetch should retain view where practical.
+
+
+================================================================
+PART IT — MODAL PRESERVATION
+================================================================
+
+Do not close modal on every resume unless external system flow requires it or auth/context became invalid.
+
+
+================================================================
+PART IU — DIRTY FORM PRESERVATION
+================================================================
+
+No rerender/remount that resets form.
+
+
+================================================================
+PART IV — QUERY PROVIDER STABILITY
+================================================================
+
+Do not recreate QueryClient on app state changes.
+
+
+================================================================
+PART IW — AUTH PROVIDER STABILITY
+================================================================
+
+Do not recreate AuthProvider/session manager on each active event.
+
+
+================================================================
+PART IX — ROUTER STABILITY
+================================================================
+
+Do not recreate Router on resume.
+
+
+================================================================
+PART IY — I18N PROVIDER STABILITY
+================================================================
+
+Do not recreate locale provider on resume.
+
+
+================================================================
+PART IZ — QUERY PERSISTENCE
+================================================================
+
+No new query persistence plugin.
+
+
+================================================================
+PART JA — MEMORY LEAK AUDIT
+================================================================
+
+Repeated background/resume x20 simulated:
+
+354. listener count stable.
+
+355. timers stable.
+
+356. socket count stable.
+
+357. no giant retained file blobs.
+
+358. no duplicate onlineManager callbacks.
+
+
+================================================================
+PART JB — TIMER LEAK AUDIT
+================================================================
+
+Assessment UI timer interval:
+exactly one while needed.
+
+No accumulation after background/resume/navigation.
+
+
+================================================================
+PART JC — SUPPORT POLLING LEAK
+================================================================
+
+If actual:
+one.
+
+
+================================================================
+PART JD — EXPORT POLLING LEAK
+================================================================
+
+If actual:
+one per active job/page according to architecture.
+
+
+================================================================
+PART JE — NOTIFICATION POLLING LEAK
+================================================================
+
+If actual:
+bounded.
+
+
+================================================================
+PART JF — NETWORK LISTENER LEAK
+================================================================
+
+0 duplicates.
+
+
+================================================================
+PART JG — APP STATE LISTENER LEAK
+================================================================
+
+0 duplicates.
+
+
+================================================================
+PART JH — SOCKET LISTENER LEAK
+================================================================
+
+0 duplicates.
+
+
+================================================================
+PART JI — APP CLOSE
+================================================================
+
+No need to send "offline" mutation to server simply because app closes.
+
+Do not rely on unload request.
+
+
+================================================================
+PART JJ — BEFOREUNLOAD
+================================================================
+
+Web unsaved-form semantics may remain.
+
+Do not add Native dependency.
+
+
+================================================================
+PART JK — PAGE VISIBILITY
+================================================================
+
+Web-specific visibility should not double-trigger Native lifecycle if both fire in WebView.
+
+Coordinate platform-specific source.
+
+
+================================================================
+PART JL — ACTIVE SOURCE PRIORITY
+================================================================
+
+Native:
+prefer canonical App plugin state if used.
+
+Web:
+visibility/focus.
+
+Do not merge both blindly.
+
+
+================================================================
+PART JM — NETWORK SOURCE PRIORITY
+================================================================
+
+Native:
+use justified Network plugin if adopted.
+
+Web:
+browser onlineManager/default.
+
+No two network event pipelines simultaneously on Native unless deduped intentionally.
+
+
+================================================================
+PART JN — APP START
+================================================================
+
+Cold start is not treated as "resume from background" for route-specific dirty-state logic.
+
+
+================================================================
+PART JO — APP RESTART
+================================================================
+
+Initialize from canonical persisted safe preferences/auth refresh.
+
+No stale in-memory operation restoration.
+
+
+================================================================
+PART JP — DOWNLOAD TEMP CLEANUP AT START
+================================================================
+
+Prompt-5 app-owned stale temp cleanup may run at startup if safe.
+
+Do not block auth/page startup on expensive cleanup.
+
+
+================================================================
+PART JQ — UPLOAD ORPHAN RECONCILIATION
+================================================================
+
+Server/storage architecture handles orphans.
+
+Client restart does not invent "resume upload" unless source supports resumable uploads.
+
+
+================================================================
+PART JR — RESUMABLE UPLOAD
+================================================================
+
+Do not add unless existing architecture already supports.
+
+If actual:
+reuse canonical upload session/offset protocol.
+
+No custom native-only resumable scheme.
+
+
+================================================================
+PART JS — NETWORK TYPE CHANGE
+================================================================
+
+Wi-Fi↔cellular with connected=true:
+should not trigger full app reset.
+
+
+================================================================
+PART JT — IP CHANGE
+================================================================
+
+No special logic.
+
+
+================================================================
+PART JU — SESSION COOKIE
+================================================================
+
+Prompt-3 Native cookie behavior preserved across background/process restart as actual platform supports.
+
+No new token storage.
+
+
+================================================================
+PART JV — CSRF
+================================================================
+
+No change.
+
+Resume does not regenerate/disable incorrectly.
+
+
+================================================================
+PART JW — OAUTH TRANSACTION
+================================================================
+
+Pending OAuth transaction survives its intended browser round trip according to Prompt 3.
+
+Lifecycle coordinator does not clear prematurely.
+
+
+================================================================
+PART JX — OAUTH EXPIRY
+================================================================
+
+Still bounded by transaction expiry, not background duration alone.
+
+
+================================================================
+PART JY — PENDING DEEP LINK
+================================================================
+
+Prompt-3/4 safe intent remains.
+
+Lifecycle event does not process twice.
+
+
+================================================================
+PART JZ — NOTIFICATION TARGET
+================================================================
+
+Push later feeds same route pipeline.
+
+No work now beyond not breaking it.
+
+
+================================================================
+PART KA — FULLSCREEN
+================================================================
+
+No automatic fullscreen change on resume.
+
+
+================================================================
+PART KB — STATUS BAR
+================================================================
+
+Prompt-2 behavior remains.
+
+
+================================================================
+PART KC — SAFE AREA
+================================================================
+
+Unchanged.
+
+
+================================================================
+PART KD — KEYBOARD
+================================================================
+
+Prompt-2 resize remains.
+
+
+================================================================
+PART KE — FILE PERMISSIONS
+================================================================
+
+Prompt-5 permission state remains OS-owned.
+
+No permission polling on every resume.
+
+
+================================================================
+PART KF — CAMERA / PHOTO RETURN
+================================================================
+
+If source-backed:
+return flow handled without global refresh storm.
+
+
+================================================================
+PART KG — LOCAL FILE URI LIFETIME
+================================================================
+
+If picker URI expires after process death:
+do not pretend selected file persisted.
+
+User reselects if needed.
+
+
+================================================================
+PART KH — SUPPORT DRAFT PERSISTENCE
+================================================================
+
+Do not add persistent draft unless source already has it.
+
+
+================================================================
+PART KI — ASSIGNMENT DRAFT PERSISTENCE
+================================================================
+
+Same.
+
+
+================================================================
+PART KJ — GRADEBOOK DRAFT PERSISTENCE
+================================================================
+
+Never persist privileged unsaved grades locally unless existing architecture/source explicitly requires.
+
+
+================================================================
+PART KK — ATTENDANCE DRAFT PERSISTENCE
+================================================================
+
+Same.
+
+
+================================================================
+PART KL — ASSESSMENT ANSWER PERSISTENCE
+================================================================
+
+Use actual canonical architecture only.
+
+Do not invent localStorage answer cache.
+
+
+================================================================
+PART KM — SESSION STORAGE
+================================================================
+
+Do not use it for domain drafts as a shortcut unless current app already does and is source-approved.
+
+Audit sensitive content.
+
+
+================================================================
+PART KN — LOCALSTORAGE
+================================================================
+
+No new sensitive lifecycle persistence.
+
+
+================================================================
+PART KO — PREFERENCES
+================================================================
+
+Presentation preferences only.
+
+No Grades/Attendance/Assessment drafts.
+
+
+================================================================
+PART KP — FILESYSTEM
+================================================================
+
+Prompt-5 temp files only.
+
+No domain-state persistence.
+
+
+================================================================
+PART KQ — APP STATE SECURITY TEST
+================================================================
+
+Tamper lifecycle/network mock state.
+
+Must not grant authorization.
+
+
+================================================================
+PART KR — OFFLINE TAMPERING
+================================================================
+
+Force `connected=true`.
+
+Server still enforces auth/resource policy.
+
+
+================================================================
+PART KS — RESUME TAMPERING
+================================================================
+
+Manually trigger resume handler repeatedly.
+
+No duplicate mutation/auth escalation.
+
+
+================================================================
+PART KT — CONTEXT TAMPERING
+================================================================
+
+Old tenant/persona payload cannot become current merely due resume.
+
+
+================================================================
+PART KU — NETWORK HEADER
+================================================================
+
+Do not send "X-Native-Online: true" as authorization.
+
+
+================================================================
+PART KV — API PROTOCOL
+================================================================
+
+Expected changes:
+0.
+
+Lifecycle/network belongs client/platform integration.
+
+Do not create `/app-resume` endpoint.
+
+
+================================================================
+PART KW — SERVER PRESENCE
+================================================================
+
+Do not add online-presence system.
+
+
+================================================================
+PART KX — LAST-SEEN
+================================================================
+
+Do not update "last seen" every foreground unless source already has feature.
+
+
+================================================================
+PART KY — ANALYTICS
+================================================================
+
+No app-open analytics.
+
+
+================================================================
+PART KZ — DATABASE
+================================================================
+
+Expected migration:
+0.
+
+Do not create:
+
+359. app_session_state.
+
+360. offline_queue.
+
+361. lifecycle_event.
+
+362. network_state.
+
+363. pending_mutation.
+
+364. app_resume_log.
+
+
+================================================================
+PART LA — OPENAPI
+================================================================
+
+Expected:
+NOT AFFECTED.
+
+If API change somehow required:
+justify explicitly and update schemas.
+
+
+================================================================
+PART LB — DEPENDENCY POLICY
+================================================================
+
+Expected:
+0 new dependencies or minimal official Capacitor App/Network plugin only if objectively required and absent.
+
+No:
+
+Redux offline
+offline queue library
+background sync framework
+WorkManager wrapper
+BGTask framework
+new state manager.
+
+
+================================================================
+PART LC — NATIVE APP PLUGIN VERSION
+================================================================
+
+If added:
+match existing Capacitor major.
+
+
+================================================================
+PART LD — NETWORK PLUGIN VERSION
+================================================================
+
+Same.
+
+
+================================================================
+PART LE — ANDROID PERMISSIONS
+================================================================
+
+Network/lifecycle integration should not add dangerous permissions.
+
+Inspect merged manifest.
+
+
+================================================================
+PART LF — IOS PRIVACY
+================================================================
+
+No new usage-description permission expected.
+
+
+================================================================
+PART LG — CAPACITOR SYNC
+================================================================
+
+If native plugin/config changes:
+
+365. fresh Web build.
+
+366. sync.
+
+367. inspect native diff.
+
+368. no unrelated permission.
+
+
+================================================================
+PART LH — IOS COMPILE
+================================================================
+
+If Xcode available:
+debug compile.
+
+Otherwise:
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+
+================================================================
+PART LI — ANDROID COMPILE
+================================================================
+
+If toolchain available:
+debug compile.
+
+Otherwise:
+environment limitation.
+
+
+================================================================
+PART LJ — WEB BUILD
+================================================================
+
+PASS.
+
+
+================================================================
+PART LK — TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART LL — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART LM — ARCHITECTURE
+================================================================
+
+Verify:
+
+369. domain layer does not import App/Network plugin.
+
+370. API does not import Capacitor.
+
+371. lifecycle coordinator in Web/platform layer.
+
+372. query integration remains centralized.
+
+373. no duplicate auth manager.
+
+374. no duplicate network manager.
+
+
+================================================================
+PART LN — MODULE BOUNDARIES
+================================================================
+
+PASS.
+
+
+================================================================
+PART LO — PHASE-5 FILE REGRESSION
+================================================================
+
+Prompt-5 file lifecycle remains secure.
+
+No duplicate upload/download from resume.
+
+
+================================================================
+PART LP — PROMPT-3 AUTH REGRESSION
+================================================================
+
+375. single-flight refresh.
+
+376. logout.
+
+377. OAuth callback.
+
+378. User A→B.
+
+379. no token persistence.
+
+
+================================================================
+PART LQ — PROMPT-4 NAVIGATION REGRESSION
+================================================================
+
+380. app URL.
+
+381. system browser.
+
+382. Back.
+
+383. route preservation.
+
+
+================================================================
+PART LR — PROMPT-2 SHELL REGRESSION
+================================================================
+
+384. no splash on resume.
+
+385. status bar.
+
+386. safe area.
+
+387. keyboard.
+
+
+================================================================
+PART LS — PHASE-10 REGRESSION
+================================================================
+
+388. localization.
+
+389. RTL.
+
+390. IA.
+
+391. UX states.
+
+392. responsive.
+
+393. accessibility.
+
+394. stale-response protections.
+
+
+================================================================
+PART LT — PHASE-9 REGRESSION
+================================================================
+
+395. Reports.
+
+396. Export jobs/status.
+
+397. private downloads.
+
+398. no duplicate export mutation.
+
+
+================================================================
+PART LU — AUTHORIZATION REGRESSION
+================================================================
+
+399. Student own.
+
+400. Student peer blocked.
+
+401. Teacher managed Offering.
+
+402. Teacher cross-Offering blocked.
+
+403. Tenant Admin own.
+
+404. cross-Tenant blocked.
+
+405. Platform Admin academic boundary.
+
+
+================================================================
+PART LV — RLS REPRESENTATIVE
+================================================================
+
+PASS.
+
+
+================================================================
+PART LW — FULL TEST FOCUS
+================================================================
+
+Build deterministic tests for:
+
+406. lifecycle transition.
+
+407. focus manager.
+
+408. online manager.
+
+409. short resume.
+
+410. long resume.
+
+411. offline→online.
+
+412. network flap.
+
+413. auth expiry.
+
+414. stale identity response.
+
+415. Assessment.
+
+416. forms.
+
+417. upload.
+
+418. polling.
+
+
+================================================================
+PART LX — SHORT RESUME TEST
+================================================================
+
+background briefly
+→ active
+
+Expected:
+no full app bootstrap
+no route reset
+no mutation
+bounded safe refetch.
+
+
+================================================================
+PART LY — LONG RESUME TEST
+================================================================
+
+background long enough for stale auth/data
+→ active
+
+Expected:
+single auth revalidation as needed
+targeted safe reconciliation.
+
+
+================================================================
+PART LZ — DUPLICATE ACTIVE TEST
+================================================================
+
+active event x5.
+
+Expected one logical resume while state already active.
+
+
+================================================================
+PART MA — BACKGROUND POLLING TEST
+================================================================
+
+Pollers pause/reduce according to architecture.
+
+No interval catch-up burst.
+
+
+================================================================
+PART MB — RECONNECT TEST
+================================================================
+
+offline→online.
+
+Expected safe stale query recovery only.
+
+
+================================================================
+PART MC — RECONNECT MUTATION TEST
+================================================================
+
+Failed Submission mutation remains failed/pending user action.
+
+Does NOT auto-fire.
+
+
+================================================================
+PART MD — APP RESTART TEST
+================================================================
+
+Fresh QueryClient + AuthProvider + Router.
+
+No in-memory draft assumed.
+
+Valid server session restores canonically.
+
+
+================================================================
+PART ME — ASSESSMENT START RACE
+================================================================
+
+Start request in-flight
+→ background
+→ resume
+
+No second start request.
+
+
+================================================================
+PART MF — ASSESSMENT SUBMIT RACE
+================================================================
+
+Submit in-flight
+→ background
+→ timeout
+→ resume
+
+Refetch canonical Attempt.
+
+No second submit.
+
+
+================================================================
+PART MG — ATTEMPT EXPIRED BACKGROUND
+================================================================
+
+Resume shows canonical expired/submitted behavior.
+
+
+================================================================
+PART MH — TIMER TEST
+================================================================
+
+Background 60 simulated seconds.
+
+Remaining time reflects canonical elapsed time, not paused interval.
+
+
+================================================================
+PART MI — DEVICE CLOCK TEST
+================================================================
+
+If architecture uses server deadline:
+alter local clock mock and verify no unauthorized extra time.
+
+
+================================================================
+PART MJ — DIRTY FORM REFRESH TEST
+================================================================
+
+Safe query refetch does not overwrite unsaved local inputs.
+
+
+================================================================
+PART MK — SUPPORT DUPLICATE TEST
+================================================================
+
+Uncertain send + resume:
+no duplicate message.
+
+
+================================================================
+PART ML — ATTENDANCE DUPLICATE TEST
+================================================================
+
+Uncertain save + resume:
+no duplicate write.
+
+
+================================================================
+PART MM — GRADE FINALIZE TEST
+================================================================
+
+Uncertain finalize + resume:
+no automatic second finalize.
+
+
+================================================================
+PART MN — EXPORT CREATE TEST
+================================================================
+
+Uncertain export creation + resume:
+no duplicate job.
+
+
+================================================================
+PART MO — FILE UPLOAD TEST
+================================================================
+
+Uncertain upload + resume:
+no duplicate attachment.
+
+
+================================================================
+PART MP — LATE USER A RESPONSE
+================================================================
+
+A query delayed.
+
+Logout A.
+
+Login B.
+
+Resolve A.
+
+B UI must remain clean.
+
+
+================================================================
+PART MQ — LATE TENANT A RESPONSE
+================================================================
+
+Same.
+
+
+================================================================
+PART MR — LATE ADMIN RESPONSE
+================================================================
+
+Admin→Student.
+
+No privileged data.
+
+
+================================================================
+PART MS — NETWORK BANNER TEST
+================================================================
+
+One offline transition:
+one meaningful UX state.
+
+Repeated identical event:
+no spam.
+
+
+================================================================
+PART MT — SCREEN READER NETWORK TEST
+================================================================
+
+Repeated network flap does not announce dozens of messages.
+
+
+================================================================
+PART MU — FOCUS TEST
+================================================================
+
+Background/refetch/resume:
+current input focus remains unless route/auth state legitimately changes.
+
+
+================================================================
+PART MV — SCROLL TEST
+================================================================
+
+No scroll-to-top on normal resume.
+
+
+================================================================
+PART MW — LOCALE TEST
+================================================================
+
+Arabic background/resume:
+Arabic preserved.
+
+English likewise.
+
+
+================================================================
+PART MX — DIRECTION TEST
+================================================================
+
+RTL direction preserved.
+
+
+================================================================
+PART MY — ORIENTATION TEST
+================================================================
+
+Orientation changes do not trigger lifecycle domain reset.
+
+
+================================================================
+PART MZ — KEYBOARD TEST
+================================================================
+
+Keyboard open/close does not trigger lifecycle reconciliation.
+
+
+================================================================
+PART NA — SYSTEM BROWSER TEST
+================================================================
+
+Open external URL
+→ background
+→ return
+
+same route, no refresh storm.
+
+
+================================================================
+PART NB — OAUTH TEST
+================================================================
+
+OAuth browser flow:
+resume/callback coordinated once.
+
+
+================================================================
+PART NC — FILE PICKER TEST
+================================================================
+
+Picker:
+background/return
+→ one result
+→ no global reset.
+
+
+================================================================
+PART ND — SHARE SHEET TEST
+================================================================
+
+Share:
+return
+→ route state preserved.
+
+
+================================================================
+PART NE — MANUAL DEVICE CAVEATS
+================================================================
+
+Do NOT claim real-device verification for:
+
+407. OS process kill.
+
+408. airplane mode.
+
+409. screen lock.
+
+410. iOS suspension.
+
+411. Android Doze.
+
+unless actually tested.
+
+Use deterministic mocks/static/runtime tests available and document manual limitations.
+
+
+================================================================
+PART NF — DOCUMENTATION
+================================================================
+
+Update existing living docs minimally with ACTUAL:
+
+412. lifecycle source.
+
+413. active/background model.
+
+414. Query focus integration.
+
+415. network integration.
+
+416. onlineManager strategy.
+
+417. resume coordinator.
+
+418. short/long resume strategy.
+
+419. auth revalidation.
+
+420. safe query refresh policy.
+
+421. mutation no-replay policy.
+
+422. Assessment Attempt lifecycle.
+
+423. timer reconciliation.
+
+424. dirty form behavior.
+
+425. upload/download interruption behavior.
+
+426. polling/realtime behavior.
+
+427. process-death semantics.
+
+428. stale identity/context protection.
+
+429. known device/manual limitations.
+
+430. Prompt-7 handoff.
+
+Do NOT create a giant standalone lifecycle report.
+
+
+================================================================
+PART NG — GIT BOUNDARY
+================================================================
+
+431. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+432. Preserve unrelated worktree changes.
+
+
+================================================================
+PART NH — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+433. invalidating every query on resume.
+
+434. refreshing auth on every active event unconditionally.
+
+435. retrying failed mutations automatically.
+
+436. building offline mutation queue.
+
+437. adding IndexedDB pending writes.
+
+438. adding background sync.
+
+439. auto-submitting Assessment on resume.
+
+440. starting new Attempt on remount.
+
+441. resetting Assessment timer.
+
+442. trusting device timer exclusively.
+
+443. wiping dirty forms on refetch.
+
+444. auto-saving Attendance/Grades just because app backgrounds.
+
+445. clearing entire cache every background event.
+
+446. displaying stale Admin data after persona downgrade.
+
+447. storing private queries persistently for offline use.
+
+448. using network state as authorization.
+
+449. treating OS connected=true as server healthy.
+
+450. polling in background aggressively.
+
+451. relying on setInterval running while app suspended.
+
+452. adding WorkManager/BGTask.
+
+453. adding push.
+
+454. changing domain formulas.
+
+455. changing Report semantics.
+
+456. weakening auth/RLS.
+
+457. adding cloud.
+
+458. claiming real-device background tests not run.
+
+459. committing/pushing.
+
+
+================================================================
+PART NI — BLOCKING CONDITIONS
+================================================================
+
+Prompt 6 is NOT COMPLETE if:
+
+460. resume can duplicate a stateful mutation.
+
+461. active Assessment can start duplicate Attempt.
+
+462. Assessment timer resets after background.
+
+463. expired/submitted Attempt reopens editable.
+
+464. dirty form is silently overwritten on resume.
+
+465. auth refresh storms occur.
+
+466. network reconnect storms occur.
+
+467. 403 causes auth refresh/logout incorrectly.
+
+468. 429 triggers auth refresh storm.
+
+469. User A late result appears for User B.
+
+470. Tenant A data appears in B.
+
+471. Admin privileged data appears after Student persona switch.
+
+472. file upload duplicates after resume.
+
+473. export job duplicates after reconnect.
+
+474. Support reply duplicates.
+
+475. Grade finalize/release duplicates.
+
+476. Attendance save duplicates.
+
+477. lifecycle listener leaks.
+
+478. network listener leaks.
+
+479. app full-remounts/reset state on normal resume.
+
+480. Web/PWA focus/network behavior regresses.
+
+481. Prompt-3 auth regresses.
+
+482. Prompt-4 routing regresses.
+
+483. Prompt-5 file flows regress.
+
+484. Typecheck/build fails due Prompt-6 work.
+
+
+================================================================
+PART NJ — QUALITY GATES
+================================================================
+
+Required source-backed:
+
+485. Master Architecture Lifecycle Reconciliation:
+PASS.
+
+486. Prompt-1 Baseline Reused:
+PASS.
+
+487. Central Lifecycle Integration:
+PASS.
+
+488. Web Lifecycle:
+PASS.
+
+489. Native Lifecycle:
+PASS / N/A.
+
+490. Query Focus Integration:
+PASS.
+
+491. Network Integration:
+PASS.
+
+492. Single Network Source Per Platform:
+PASS.
+
+493. Offline UX:
+PASS.
+
+494. Network Flapping:
+PASS.
+
+495. Safe Read Reconciliation:
+PASS.
+
+496. Global Refetch Storm:
+0.
+
+497. Background Polling:
+PASS.
+
+498. Resume Polling:
+PASS.
+
+499. Auth Resume:
+PASS.
+
+500. Single-Flight Refresh:
+PASS.
+
+501. 403 Behavior:
+PASS.
+
+502. 429 Behavior:
+PASS.
+
+503. Mutation Auto-Replay:
+0.
+
+504. Background Mutation Queue:
+NONE.
+
+505. Assessment Attempt Reconciliation:
+PASS.
+
+506. Assessment Timer:
+PASS.
+
+507. Duplicate Attempt:
+0.
+
+508. Duplicate Submit:
+0.
+
+509. Assignment Form:
+PASS.
+
+510. Submission:
+PASS.
+
+511. Attendance Dirty State:
+PASS.
+
+512. Gradebook Dirty State:
+PASS.
+
+513. Support Composer:
+PASS.
+
+514. Report Filters:
+PASS.
+
+515. Upload Interruption:
+PASS.
+
+516. Download Interruption:
+PASS.
+
+517. File Picker Return:
+PASS.
+
+518. Share Return:
+PASS.
+
+519. System Browser Return:
+PASS.
+
+520. OAuth Resume Coordination:
+PASS / N/A.
+
+521. Deep-Link Resume Coordination:
+PASS.
+
+522. User A→B Isolation:
+PASS.
+
+523. Tenant Isolation:
+PASS.
+
+524. Persona Isolation:
+PASS / N/A.
+
+525. Academic Year Isolation:
+PASS.
+
+526. Offering Isolation:
+PASS / N/A.
+
+527. Late Response Protection:
+PASS.
+
+528. Process Restart:
+PASS.
+
+529. Arabic:
+PASS.
+
+530. English:
+PASS.
+
+531. RTL:
+PASS.
+
+532. Accessibility:
+PASS.
+
+533. Performance:
+PASS.
+
+534. Listener Leaks:
+0.
+
+535. Prompt-2 Shell Regression:
+PASS.
+
+536. Prompt-3 Auth Regression:
+PASS.
+
+537. Prompt-4 Navigation Regression:
+PASS.
+
+538. Prompt-5 Files Regression:
+PASS.
+
+539. Phase-10 Regression:
+PASS.
+
+540. Phase-9 Regression:
+PASS.
+
+541. Authorization Regression:
+PASS.
+
+542. RLS Representative:
+PASS.
+
+543. Typecheck:
+PASS.
+
+544. Lint:
+PASS.
+
+545. Web Build:
+PASS.
+
+546. API Build:
+PASS.
+
+547. Capacitor Sync:
+PASS / N/A.
+
+548. Android Build:
+PASS / ENV-LIMITED / N/A.
+
+549. iOS Build:
+PASS / ENV-LIMITED / N/A.
+
+550. Architecture:
+PASS.
+
+551. Module Boundaries:
+PASS.
+
+552. OpenAPI:
+NOT AFFECTED / PASS if changed.
+
+553. db:check:
+PASS.
+
+554. db:generate:
+CLEAN.
+
+
+================================================================
+PART NK — REPEATABILITY
+================================================================
+
+Repeat high-risk lifecycle paths twice:
+
+555. Short Resume:
+PASS x2.
+
+556. Long Resume:
+PASS x2.
+
+557. Duplicate Active Events:
+PASS x2.
+
+558. Online→Offline:
+PASS x2.
+
+559. Offline→Online:
+PASS x2.
+
+560. Network Flapping:
+PASS x2.
+
+561. API-Unreachable-While-Online:
+PASS x2.
+
+562. Expired Auth Resume:
+PASS x2.
+
+563. Concurrent Refresh:
+PASS x2.
+
+564. 403 No Refresh:
+PASS x2.
+
+565. 429 No Refresh:
+PASS x2.
+
+566. Mutation No Replay:
+PASS x2.
+
+567. Assessment Background/Resume:
+PASS x2.
+
+568. Assessment Timer:
+PASS x2.
+
+569. Assessment Submit Uncertain:
+PASS x2.
+
+570. Duplicate Attempt:
+0 x2.
+
+571. Dirty Form Preservation:
+PASS x2.
+
+572. Attendance No Auto-Save:
+PASS x2.
+
+573. Grade No Auto-Finalize:
+PASS x2.
+
+574. Support No Duplicate Reply:
+PASS x2.
+
+575. Export No Duplicate Creation:
+PASS x2.
+
+576. Upload No Duplicate:
+PASS x2.
+
+577. File Picker Return:
+PASS x2.
+
+578. System Browser Return:
+PASS x2.
+
+579. OAuth Return:
+PASS x2 / N/A.
+
+580. User A→B Late Response:
+PASS x2.
+
+581. Tenant A→B Late Response:
+PASS x2.
+
+582. Admin→Student Late Response:
+PASS x2 / N/A.
+
+583. Listener Count Stability:
+PASS x2.
+
+584. Polling Stability:
+PASS x2.
+
+585. Web Focus Regression:
+PASS x2.
+
+586. Locale/RTL Resume:
+PASS x2.
+
+587. Local Verify:
+PASS x2 where canonical.
+
+588. Flaky Core Tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-1 lifecycle findings reused
+[ ] Master Architecture lifecycle/network requirements re-read
+[ ] no offline-first feature invented
+[ ] no background-write requirement invented
+
+LIFECYCLE
+[ ] one coordinator
+[ ] active
+[ ] inactive/background
+[ ] resume
+[ ] cold start separate
+[ ] process death separate
+[ ] duplicate events deduped
+[ ] no full app remount
+[ ] route preserved
+
+WEB
+[ ] visibility/focus
+[ ] browser online/offline
+[ ] no Capacitor requirement
+[ ] PWA preserved
+
+NATIVE
+[ ] App plugin actual / N/A
+[ ] lifecycle listener one
+[ ] no listener leaks
+[ ] OS suspension assumptions correct
+[ ] no background timer assumption
+
+NETWORK
+[ ] canonical signal
+[ ] Native Network actual / N/A
+[ ] browser fallback
+[ ] query onlineManager
+[ ] no second OfflineContext
+[ ] connected not server authority
+[ ] server failure while online handled
+[ ] network flap bounded
+
+QUERY FOCUS
+[ ] native active state
+[ ] Web focus preserved
+[ ] no duplicate focus source
+[ ] background query behavior
+[ ] resume safe refetch
+
+REFETCH
+[ ] targeted
+[ ] stale-aware
+[ ] active-route-aware where justified
+[ ] no invalidate-all
+[ ] no storm
+[ ] no route reset
+
+AUTH
+[ ] Prompt-3 flow reused
+[ ] valid session
+[ ] expired access
+[ ] valid refresh
+[ ] invalid refresh
+[ ] network failure
+[ ] single-flight
+[ ] logout race
+[ ] User A→B race
+[ ] 403 no refresh
+[ ] 429 no refresh
+
+MUTATIONS
+[ ] no auto replay
+[ ] no persistent queue
+[ ] no background sync
+[ ] uncertain result refetch/reconcile
+[ ] explicit retry where needed
+
+ASSESSMENT
+[ ] same Attempt
+[ ] no duplicate start
+[ ] timer canonical
+[ ] no timer reset
+[ ] background elapsed accounted
+[ ] server expiry
+[ ] submitted elsewhere
+[ ] answers preserved according to actual model
+[ ] no auto-submit
+[ ] uncertain submit refetched
+[ ] process restart uses canonical server Attempt
+[ ] device clock not sole authority
+
+ASSIGNMENT FORM
+[ ] dirty state preserved same process
+[ ] no auto-submit
+[ ] refetch does not overwrite dirty values
+[ ] process death limitations honest
+
+SUBMISSION
+[ ] in-flight uncertainty
+[ ] no duplicate
+[ ] canonical state refetch
+
+ATTENDANCE
+[ ] dirty edits preserved
+[ ] no auto-save
+[ ] remote conflict handled
+[ ] uncertain save reconciled
+[ ] duplicate save 0
+
+GRADEBOOK
+[ ] dirty edits preserved
+[ ] no auto-save
+[ ] conflict handled
+[ ] no auto-finalize
+[ ] no auto-release
+
+SUPPORT
+[ ] composer preserved same process
+[ ] incoming safe refresh
+[ ] no auto-send
+[ ] duplicate reply 0
+
+REPORTS
+[ ] filters preserved
+[ ] visible stale query may refetch
+[ ] no export duplicate
+
+FILES
+[ ] picker return coordinated
+[ ] upload interruption
+[ ] download interruption
+[ ] share return
+[ ] no duplicate upload/download
+[ ] Prompt-5 temp-file semantics preserved
+
+SYSTEM BROWSER
+[ ] normal external return
+[ ] same route
+[ ] no refresh storm
+[ ] OAuth special flow coordinated
+
+DEEP LINKS
+[ ] Prompt-4 parser
+[ ] app active event not duplicate navigation
+[ ] cold/warm
+[ ] authorization preserved
+
+OAUTH
+[ ] actual / N/A
+[ ] background browser
+[ ] active-before-callback
+[ ] callback-before-active
+[ ] one completion
+[ ] no auth-refresh storm
+
+POLLING
+[ ] inventory
+[ ] paused/reduced background
+[ ] resumed bounded
+[ ] no catch-up burst
+[ ] offline safe
+[ ] 429 safe
+
+REALTIME
+[ ] actual / N/A
+[ ] one connection/listener set
+[ ] background policy
+[ ] reconnect once
+[ ] semantic invalidation only
+[ ] no payload authority escalation
+
+CACHE
+[ ] background does not clear all
+[ ] logout clears private identity data
+[ ] Tenant isolation
+[ ] persona isolation
+[ ] Year/Offering keys
+[ ] no new persisted private cache
+
+STALE RESPONSES
+[ ] User A→B
+[ ] Tenant A→B
+[ ] persona
+[ ] Academic Year
+[ ] Offering
+[ ] route
+[ ] late mutation toast
+[ ] old result rejected
+
+PROCESS DEATH
+[ ] cold-start path
+[ ] no memory assumption
+[ ] no fake draft persistence
+[ ] valid session restore
+[ ] active Attempt canonical
+[ ] temp cleanup safe
+
+SCREEN LOCK
+[ ] no forced logout
+[ ] normal resume
+[ ] auth revalidate only if needed
+
+SHORT BACKGROUND
+[ ] no full bootstrap
+[ ] no full invalidation
+[ ] state preserved
+
+LONG BACKGROUND
+[ ] auth check as needed
+[ ] critical read reconciliation
+[ ] no mutation replay
+
+APP SHELL
+[ ] no splash on resume
+[ ] status bar stable
+[ ] safe area stable
+[ ] keyboard sane
+[ ] no content jump/reset
+
+LOCALIZATION
+[ ] English
+[ ] Arabic
+[ ] new lifecycle strings parity
+[ ] missing keys 0
+[ ] locale preserved
+
+RTL
+[ ] preserved
+[ ] no direction flash
+[ ] offline/network UI correct
+
+ACCESSIBILITY
+[ ] network announcement bounded
+[ ] focus not stolen
+[ ] retry accessible
+[ ] auth-expired focus correct
+[ ] Assessment status focus correct
+
+PERFORMANCE
+[ ] no all-query invalidation
+[ ] no auth storm
+[ ] no reconnect storm
+[ ] no high-frequency network polling
+[ ] background polling reduced
+[ ] listener count stable
+[ ] timer count stable
+[ ] socket count stable
+
+SECURITY
+[ ] network signal not authorization
+[ ] cached Admin data not used after downgrade
+[ ] no offline auth bypass
+[ ] no mutation replay
+[ ] no token persistence added
+[ ] no RLS bypass
+
+PRIVACY
+[ ] private cache not shown after auth invalid
+[ ] User A→B
+[ ] Tenant isolation
+[ ] persona isolation
+[ ] no sensitive persistent offline cache
+
+PROMPT-2
+[ ] shell
+[ ] splash
+[ ] status bar
+[ ] safe area
+[ ] keyboard
+
+PROMPT-3
+[ ] auth
+[ ] single-flight
+[ ] logout
+[ ] OAuth
+[ ] User A→B
+[ ] no token persistence
+
+PROMPT-4
+[ ] back
+[ ] deep links
+[ ] system browser
+[ ] route state
+
+PROMPT-5
+[ ] file picker
+[ ] upload
+[ ] download
+[ ] share
+[ ] temp files
+[ ] no duplicate operations
+
+PHASE-10
+[ ] localization
+[ ] RTL
+[ ] IA
+[ ] UX states
+[ ] responsive
+[ ] accessibility
+[ ] cache/context safety
+
+PHASE-9
+[ ] Reports
+[ ] Export status
+[ ] private artifact
+[ ] no duplicate export job
+
+AUTHORIZATION
+[ ] Student
+[ ] Teacher
+[ ] Tenant Admin
+[ ] Platform Admin
+[ ] cross-Tenant
+[ ] cross-Offering
+
+RLS
+[ ] representative tests
+[ ] no lifecycle-specific bypass
+
+PLUGINS
+[ ] App actual / N/A
+[ ] Network actual / N/A
+[ ] versions compatible
+[ ] no dangerous permission
+[ ] no unrelated plugin
+
+IOS
+[ ] lifecycle static integration actual / N/A
+[ ] network static integration actual / N/A
+[ ] no privacy permission creep
+[ ] compile actual status
+
+ANDROID
+[ ] lifecycle static integration actual / N/A
+[ ] network static integration actual / N/A
+[ ] no dangerous permission creep
+[ ] compile actual status
+
+API
+[ ] protocol unchanged
+[ ] no `/resume` endpoint
+[ ] no lifecycle auth bypass
+[ ] OpenAPI NOT AFFECTED
+
+DB
+[ ] migration 0
+[ ] no offline queue table
+[ ] no lifecycle table
+[ ] no network table
+[ ] no pending mutation table
+[ ] db:check PASS
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] minimal
+[ ] no offline queue framework
+[ ] no WorkManager
+[ ] no BGTask
+[ ] no new state manager
+[ ] no unrelated upgrades
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS
+[ ] Android actual status
+[ ] iOS actual status
+
+REPEATABILITY
+[ ] short resume PASS x2
+[ ] long resume PASS x2
+[ ] duplicate active event PASS x2
+[ ] offline/online PASS x2
+[ ] network flap PASS x2
+[ ] auth resume PASS x2
+[ ] single-flight PASS x2
+[ ] mutation no replay PASS x2
+[ ] Assessment resume PASS x2
+[ ] timer PASS x2
+[ ] duplicate Attempt 0
+[ ] dirty forms PASS x2
+[ ] Attendance no auto-save PASS x2
+[ ] Grade no auto-finalize PASS x2
+[ ] Support no duplicate PASS x2
+[ ] Export no duplicate PASS x2
+[ ] Upload no duplicate PASS x2
+[ ] User A→B late response PASS x2
+[ ] Tenant A→B late response PASS x2
+[ ] listener stability PASS x2
+[ ] Web regression PASS x2
+[ ] Local Verify PASS x2 / actual
+[ ] flaky core tests 0
+
+EXTERNAL
+[ ] no push provider
+[ ] no background worker infrastructure
+[ ] no cloud
+[ ] no production signing
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+LIFECYCLE:
+
+
+IOS / ANDROID
+      │
+      ▼
+APP ACTIVE STATE
+      │
+      ▼
+ONE LIFECYCLE ADAPTER
+      │
+      ├── QUERY FOCUS
+      ├── AUTH STALENESS CHECK
+      ├── ACTIVE ROUTE RECONCILIATION
+      └── NETWORK / FILE / DEEP-LINK COORDINATION
+      │
+      ▼
+SAME APPLICATION STATE
+
+
+No domain restart.
+
+
+================================================================
+NETWORK TARGET
+================================================================
+
+OS / BROWSER NETWORK SIGNAL
+         │
+         ▼
+CANONICAL ONLINE MANAGER
+         │
+         ▼
+QUERY LAYER
+    ┌────┴────────────┐
+    ▼                 ▼
+SAFE READS       STATEFUL MUTATIONS
+    │                 │
+    ▼                 ▼
+BOUNDED REFETCH   NO BLIND REPLAY
+
+
+================================================================
+RESUME TARGET
+================================================================
+
+APP RESUMES
+    │
+    ▼
+DEDUPE RESUME EVENT
+    │
+    ▼
+AUTH NEEDS CHECK?
+    │
+    ├── YES → ONE CANONICAL REFRESH
+    └── NO
+    │
+    ▼
+CURRENT ROUTE / CRITICAL STATE
+    │
+    ▼
+TARGETED SAFE RECONCILIATION
+    │
+    ▼
+CONTINUE SAME UI / DOMAIN STATE
+
+
+Not:
+
+resume
+→ invalidate everything
+→ reset route
+→ replay mutations
+
+
+================================================================
+ASSESSMENT TARGET
+================================================================
+
+ACTIVE SERVER ATTEMPT
+        │
+        ▼
+APP BACKGROUND
+        │
+        ▼
+OS MAY SUSPEND JS
+        │
+        ▼
+APP RESUME
+        │
+        ▼
+AUTH READY
+        │
+        ▼
+FETCH / RECONCILE SAME ATTEMPT
+        │
+        ├── STILL ACTIVE
+        │       └── continue with canonical remaining time
+        │
+        ├── SUBMITTED
+        │       └── show submitted/result state
+        │
+        └── EXPIRED
+                └── canonical expired behavior
+
+
+Never:
+
+resume
+→ Start Attempt
+
+
+================================================================
+DIRTY FORM TARGET
+================================================================
+
+UNSAVED LOCAL FORM
+      │
+      ▼
+APP BACKGROUND
+      │
+      ▼
+PROCESS SURVIVES
+      │
+      ▼
+SAME LOCAL FORM STATE
+
+
+Remote refetch must not silently overwrite dirty values.
+
+
+If process dies:
+
+NO FALSE PROMISE OF PERSISTENCE
+unless product already has canonical draft persistence.
+
+
+================================================================
+MUTATION TARGET
+================================================================
+
+MUTATION IN-FLIGHT
+      │
+      ▼
+NETWORK / BACKGROUND INTERRUPTION
+      │
+      ▼
+OUTCOME UNCERTAIN
+      │
+      ▼
+AUTH / NETWORK RECOVERY
+      │
+      ▼
+REFETCH CANONICAL RESOURCE
+      │
+      ▼
+DETERMINE ACTUAL RESULT
+      │
+      ▼
+EXPLICIT RETRY ONLY IF NEEDED
+
+
+Never:
+
+reconnect
+→ replay POST
+
+
+================================================================
+IDENTITY RACE TARGET
+================================================================
+
+USER A
+  │
+  └── QUERY A PENDING
+          │
+          ▼
+       LOGOUT
+          │
+          ▼
+       USER B
+          │
+          ▼
+    A RESPONSE ARRIVES
+          │
+          X
+    MUST BE REJECTED /
+    ISOLATED FROM B
+
+
+================================================================
+POLLING TARGET
+================================================================
+
+APP ACTIVE
+    │
+    ▼
+NORMAL BOUNDED POLLING
+
+APP BACKGROUND
+    │
+    ▼
+PAUSE / REDUCE
+
+APP ACTIVE AGAIN
+    │
+    ▼
+ONE SAFE RECONCILIATION
+    │
+    ▼
+NORMAL CADENCE
+
+
+No missed-interval burst.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone lifecycle report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- App plugin state
+- Network plugin state
+- staleTime
+- retry policy
+- lifecycle events
+- Assessment timer architecture
+- query counts
+- test counts
+- device behavior
+- build results
+- PASS values
+
+If required Lifecycle/Network blockers remain:
+
+PHASE 11 — PROMPT 6: NOT COMPLETE
+
+and list exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 11 — PROMPT 6: COMPLETE
+or
+PHASE 11 — PROMPT 6: NOT COMPLETE
+
+
+Native Network + App Lifecycle:
+<PASS / NOT COMPLETE>
+
+
+Master Architecture Lifecycle Reconciliation:
+<PASS / FAIL>
+
+Prompt-1 Baseline Reused:
+<PASS / FAIL>
+
+
+Lifecycle Architecture:
+<PASS / FAIL>
+
+Canonical Adapter:
+<actual>
+
+Native App-State Source:
+<actual / N/A>
+
+Web App-State Source:
+<actual>
+
+Duplicate Lifecycle Systems:
+<0 / actual>
+
+
+App Plugin:
+<actual / N/A>
+
+New App Plugin:
+<actual / NONE>
+
+Listener Count:
+<actual>
+
+Listener Leaks:
+<0 / actual>
+
+
+Network Architecture:
+<PASS / FAIL>
+
+Native Network Source:
+<actual / N/A>
+
+Web Network Source:
+<actual>
+
+TanStack onlineManager:
+<actual>
+
+Second Offline System:
+NONE
+
+
+Network Plugin:
+<actual / N/A>
+
+New Network Plugin:
+<actual / NONE>
+
+
+Offline UX:
+<PASS / FAIL>
+
+Offline Banner:
+<actual / N/A>
+
+Raw Network Errors:
+<0 / actual>
+
+Mutation Success While Offline Faked:
+NO
+
+
+Network Flapping:
+<PASS / FAIL>
+
+Refresh Storm:
+<0 / actual>
+
+Toast Storm:
+<0 / actual>
+
+Auth Refresh Storm:
+<0 / actual>
+
+
+Query Focus:
+<PASS / FAIL>
+
+Native Active Integration:
+<actual / N/A>
+
+Web Focus Preserved:
+<YES / FAIL>
+
+Duplicate Focus Refetch:
+<0 / actual>
+
+
+Resume Coordination:
+<PASS / FAIL>
+
+Short Background:
+<actual>
+
+Long Background:
+<actual>
+
+Duplicate Active Events:
+<actual>
+
+Full App Remount:
+NO
+
+Route Reset:
+NO
+
+
+Auth On Resume:
+<PASS / FAIL>
+
+Valid Session:
+<PASS / FAIL>
+
+Expired Access:
+<PASS / FAIL>
+
+Invalid Refresh:
+<PASS / FAIL>
+
+Offline During Revalidation:
+<actual>
+
+Refresh Single Flight:
+<PASS / FAIL>
+
+403 Triggers Refresh:
+NO
+
+429 Triggers Refresh:
+NO
+
+
+Safe Read Reconciliation:
+<PASS / FAIL>
+
+Global Invalidate-All On Resume:
+NO
+
+Targeted Refetch:
+<actual>
+
+Refetch Storm:
+0
+
+
+Mutation Replay:
+PASS
+
+Automatic Stateful Mutation Replay:
+0
+
+Persistent Mutation Queue:
+NONE
+
+Background Sync Queue:
+NONE
+
+
+Assessment Lifecycle:
+<PASS / FAIL>
+
+Canonical Attempt Source:
+<actual>
+
+Resume Same Attempt:
+<PASS / FAIL>
+
+Duplicate Attempt:
+0
+
+Timer Source:
+<actual>
+
+Timer Reset On Resume:
+0
+
+Background Time Accounted:
+<PASS / FAIL>
+
+Device Clock Sole Authority:
+NO
+
+Expired Attempt:
+<PASS / FAIL>
+
+Submitted Elsewhere:
+<PASS / FAIL>
+
+Answer State:
+<actual>
+
+Automatic Submit On Resume:
+NO
+
+Uncertain Submit Reconciliation:
+<PASS / FAIL>
+
+
+Assignment Form Lifecycle:
+<PASS / N/A / FAIL>
+
+Dirty Values Preserved:
+<PASS / FAIL>
+
+Auto Submit:
+NO
+
+Remote Refetch Overwrites Dirty State:
+NO
+
+
+Submission Lifecycle:
+<PASS / N/A / FAIL>
+
+Duplicate Submission After Resume:
+0
+
+
+Attendance Lifecycle:
+<PASS / FAIL>
+
+Dirty Edits:
+<actual>
+
+Auto Save On Resume:
+NO
+
+Uncertain Save:
+<actual>
+
+Duplicate Save:
+0
+
+
+Gradebook Lifecycle:
+<PASS / FAIL>
+
+Dirty Grade State:
+<actual>
+
+Auto Save:
+NO
+
+Auto Finalize:
+NO
+
+Auto Release:
+NO
+
+Conflict Reconciliation:
+<actual>
+
+
+Support Composer:
+<PASS / FAIL>
+
+Draft Preserved Same Process:
+<actual>
+
+Auto Send:
+NO
+
+Duplicate Reply:
+0
+
+
+Reports:
+<PASS / FAIL>
+
+Filters Preserved:
+<PASS / FAIL>
+
+Resume Refetch:
+<actual>
+
+Duplicate Export Job:
+0
+
+
+Uploads:
+<PASS / N/A / FAIL>
+
+Background Behavior:
+<actual>
+
+Resume Reconciliation:
+<actual>
+
+Duplicate Upload:
+0
+
+Background Upload Claimed:
+<NO / actual source-backed>
+
+
+Downloads:
+<PASS / N/A / FAIL>
+
+Background Behavior:
+<actual>
+
+Duplicate Download:
+0
+
+
+File Picker Return:
+<PASS / N/A / FAIL>
+
+Global Resume Reset:
+NO
+
+Stale Context Result:
+<BLOCKED / actual>
+
+
+Share Sheet Return:
+<PASS / N/A / FAIL>
+
+Route Preserved:
+<PASS / FAIL>
+
+
+System Browser Return:
+<PASS / N/A / FAIL>
+
+Route Preserved:
+<PASS / FAIL>
+
+Refresh Storm:
+0
+
+
+OAuth Resume Coordination:
+<PASS / N/A / FAIL>
+
+Duplicate Auth Refresh:
+0
+
+Premature OAuth Failure:
+0
+
+
+Deep-Link Resume Coordination:
+<PASS / FAIL>
+
+Duplicate Navigation:
+0
+
+
+Polling:
+<PASS / N/A / FAIL>
+
+Background:
+<actual>
+
+Resume:
+<actual>
+
+Missed-Interval Burst:
+0
+
+
+Realtime:
+<PASS / N/A / FAIL>
+
+Connections After Resume:
+<actual>
+
+Duplicate Listeners:
+0
+
+Payload Used As Authorization:
+NO
+
+
+Process Restart:
+<PASS / FAIL>
+
+Cold Start Path:
+<actual>
+
+Private Draft Persistence Invented:
+NO
+
+Persistent Private Query Cache Added:
+NO
+
+
+User A → User B:
+<PASS / FAIL>
+
+Late A Response Visible To B:
+0
+
+A Private Cache Visible:
+0
+
+
+Tenant Isolation:
+<PASS / N/A / FAIL>
+
+Late Tenant-A Response Visible In B:
+0
+
+
+Persona Isolation:
+<PASS / N/A / FAIL>
+
+Admin Response Visible In Student Persona:
+0
+
+
+Academic Year Isolation:
+<PASS / FAIL>
+
+Late Old-Year Response Visible:
+0
+
+
+Offering Isolation:
+<PASS / N/A / FAIL>
+
+Late Old-Offering Response Visible:
+0
+
+
+Cache:
+<PASS / FAIL>
+
+Background Clears All Cache:
+NO
+
+Logout Private Cache Clear:
+<PASS / FAIL>
+
+Context-Key Isolation:
+<PASS / FAIL>
+
+
+Locale:
+<PASS / FAIL>
+
+English Resume:
+<PASS / FAIL>
+
+Arabic Resume:
+<PASS / FAIL>
+
+Locale Reset:
+0
+
+
+RTL / LTR:
+<PASS / FAIL>
+
+Direction Reset On Resume:
+0
+
+
+Accessibility:
+<PASS / FAIL>
+
+Offline Announcements:
+<actual>
+
+Focus Stolen By Refetch:
+<0 / actual>
+
+Retry Controls:
+<PASS / FAIL>
+
+Session-Expiry Focus:
+<PASS / FAIL>
+
+
+Performance:
+<PASS / FAIL>
+
+Resume Query Storm:
+0
+
+Network Event Storm:
+0
+
+Listener Growth:
+0
+
+Timer Growth:
+0
+
+Socket Growth:
+<0 / N/A / actual>
+
+
+Prompt-2 Shell Regression:
+<PASS / FAIL>
+
+Splash On Ordinary Resume:
+NO
+
+Status Bar:
+<PASS / FAIL>
+
+Safe Area:
+<PASS / FAIL>
+
+Keyboard:
+<PASS / FAIL>
+
+
+Prompt-3 Auth Regression:
+<PASS / FAIL>
+
+Single Flight:
+<PASS / FAIL>
+
+Logout:
+<PASS / FAIL>
+
+User A→B:
+<PASS / FAIL>
+
+OAuth:
+<PASS / N/A / FAIL>
+
+
+Prompt-4 Navigation Regression:
+<PASS / FAIL>
+
+Back:
+<PASS / FAIL>
+
+Deep Links:
+<PASS / FAIL>
+
+System Browser:
+<PASS / N/A / FAIL>
+
+Route Preservation:
+<PASS / FAIL>
+
+
+Prompt-5 File Regression:
+<PASS / FAIL>
+
+Upload:
+<PASS / N/A / FAIL>
+
+Download:
+<PASS / N/A / FAIL>
+
+Share:
+<PASS / N/A / FAIL>
+
+Temp Files:
+<PASS / N/A / FAIL>
+
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Localization:
+<PASS / FAIL>
+
+RTL:
+<PASS / FAIL>
+
+IA:
+<PASS / FAIL>
+
+UX States:
+<PASS / FAIL>
+
+Responsive:
+<PASS / FAIL>
+
+Accessibility:
+<PASS / FAIL>
+
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / N/A / FAIL>
+
+Duplicate Export Creation:
+0
+
+
+Authorization:
+<PASS / FAIL>
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Tenant Admin Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+RLS Representative:
+<PASS / FAIL>
+
+
+iOS Lifecycle Static Validation:
+<PASS / N/A / FAIL>
+
+New Privacy Permissions:
+NONE
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Android Lifecycle Static Validation:
+<PASS / N/A / FAIL>
+
+New Dangerous Permissions:
+NONE
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Capacitor Sync:
+<PASS / N/A / FAIL>
+
+Unexpected Native Churn:
+<0 / actual>
+
+
+API Protocol Changes:
+<actual / NONE>
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+
+Migration Required:
+NO
+
+New Migration:
+NONE
+
+Offline Queue Tables:
+NONE
+
+Lifecycle Tables:
+NONE
+
+Network State Tables:
+NONE
+
+Pending Mutation Tables:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+App Plugin Added:
+<actual / NONE>
+
+Network Plugin Added:
+<actual / NONE>
+
+Offline Queue Framework:
+NONE
+
+Background Worker Framework:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Short Resume:
+<PASS x2 / FAIL>
+
+Long Resume:
+<PASS x2 / FAIL>
+
+Duplicate Active Events:
+<PASS x2 / FAIL>
+
+Online→Offline:
+<PASS x2 / FAIL>
+
+Offline→Online:
+<PASS x2 / FAIL>
+
+Network Flapping:
+<PASS x2 / FAIL>
+
+API Unreachable While Online:
+<PASS x2 / FAIL>
+
+Auth Resume:
+<PASS x2 / FAIL>
+
+Concurrent Refresh:
+<PASS x2 / FAIL>
+
+403 No Refresh:
+<PASS x2 / FAIL>
+
+429 No Refresh:
+<PASS x2 / FAIL>
+
+Mutation No Replay:
+<PASS x2 / FAIL>
+
+Assessment Resume:
+<PASS x2 / FAIL>
+
+Assessment Timer:
+<PASS x2 / FAIL>
+
+Assessment Submit Uncertain:
+<PASS x2 / FAIL>
+
+Duplicate Attempt:
+<0 / FAIL>
+
+Dirty Form Preservation:
+<PASS x2 / FAIL>
+
+Attendance No Auto-Save:
+<PASS x2 / FAIL>
+
+Grade No Auto-Finalize:
+<PASS x2 / FAIL>
+
+Support No Duplicate:
+<PASS x2 / FAIL>
+
+Export No Duplicate:
+<PASS x2 / FAIL>
+
+Upload No Duplicate:
+<PASS x2 / N/A / FAIL>
+
+File Picker Return:
+<PASS x2 / N/A / FAIL>
+
+System Browser Return:
+<PASS x2 / N/A / FAIL>
+
+OAuth Return:
+<PASS x2 / N/A / FAIL>
+
+User A→B Late Response:
+<PASS x2 / FAIL>
+
+Tenant A→B Late Response:
+<PASS x2 / N/A / FAIL>
+
+Persona Late Response:
+<PASS x2 / N/A / FAIL>
+
+Listener Stability:
+<PASS x2 / FAIL>
+
+Polling Stability:
+<PASS x2 / N/A / FAIL>
+
+Web Regression:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / N/A / FAIL>
+
+Flaky Core Tests:
+<actual>
+
+
+Foreground-Only Operations:
+<actual>
+
+Background Domain Mutation Support:
+NONE
+
+Offline-First Domain Support Added:
+NONE
+
+
+Manual Real-Device Lifecycle Checks Not Performed:
+<actual / NONE>
+
+Known Environment-Only Limitations:
+<actual / NONE>
+
+
+Known Lifecycle Blockers:
+<0 OR exact>
+
+Known Network Blockers:
+<0 OR exact>
+
+Known Assessment Lifecycle Blockers:
+<0 OR exact>
+
+Known Mutation Replay Blockers:
+<0 OR exact>
+
+Known Identity/Context Race Blockers:
+<0 OR exact>
+
+Known Prompt-3 Auth Regressions:
+<0 OR exact>
+
+Known Prompt-4 Navigation Regressions:
+<0 OR exact>
+
+Known Prompt-5 File Regressions:
+<0 OR exact>
+
+Known Web/PWA Regressions:
+<0 OR exact>
+
+
+Cloud:
+NONE
+
+Push Provider:
+NONE
+
+Background Worker Infrastructure:
+NONE
+
+Production Signing:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-11 Prompt-6 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-6 gates pass:
+
+READY FOR PHASE 11 PROMPT 7
+
+Otherwise:
+
+NOT READY FOR PHASE 11 PROMPT 7
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 11 — PROMPT 7/~10
+
+PUSH NOTIFICATIONS
++
+SOURCE-BACKED REQUIREMENT RECONFIRMATION
++
+NO PUSH IF MASTER ARCHITECTURE DOES NOT REQUIRE IT
++
+DEVICE TOKEN REGISTRATION
++
+DEVICE TOKEN ROTATION
++
+USER / DEVICE ASSOCIATION
++
+LOGOUT / USER A→B TOKEN SAFETY
++
+TENANT / PERSONA SAFETY
++
+APNS / FCM PROVIDER ABSTRACTION
++
+FOREGROUND NOTIFICATIONS
++
+BACKGROUND NOTIFICATIONS
++
+TERMINATED-LAUNCH NOTIFICATIONS
++
+PERMISSION REQUEST UX
++
+DENIED / PROVISIONAL / AUTHORIZED STATES
++
+IOS PERMISSION
++
+ANDROID 13+ POST_NOTIFICATIONS
++
+NOTIFICATION CATEGORIES / CHANNELS WHERE SOURCE-BACKED
++
+BADGES WHERE SOURCE-BACKED
++
+NATIVE NOTIFICATION DEEP LINKS
++
+PROMPT-4 SECURE ROUTING REUSE
++
+NO AUTHORIZATION IN PUSH PAYLOAD
++
+NO PRIVATE SENSITIVE PAYLOADS
++
+TOKEN REVOKE / ROTATION
++
+MULTIPLE DEVICES
++
+NO CROSS-USER DELIVERY
++
+LOCALIZATION
++
+RTL
++
+ACCESSIBILITY
++
+NO CLOUD PRODUCTION PROVIDER SETUP YET
+
+
+Prompt 7 will be implemented ONLY if the authoritative Master Architecture and actual repository require Native Push Notifications.
+
+If Push is NOT source-backed, Prompt 7 must formally prove N/A, preserve in-app Notifications, run the relevant regression gates, and mark the prompt COMPLETE without inventing FCM/APNs/OneSignal infrastructure.
+
+Do not begin Phase 11 Prompt 7 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

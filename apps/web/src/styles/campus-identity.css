@@ -1,0 +1,359 @@
+/* Campus identity alignment — layered after the academic media treatment so
+   genuine institution media and the existing route-specific layouts remain. */
+:root {
+  --campus-deep-emerald: #0B4D42;
+  --campus-brand-green: #0E7A6A;
+  --campus-academic-gold: #D4A76A;
+  --campus-light-surface: #F8F9F6;
+  --institution-brand-primary: var(--campus-brand-green);
+  --institution-brand-accent: var(--campus-academic-gold);
+  --app-canvas: var(--campus-light-surface);
+  --app-paper: #fffefa;
+  --surface-glass: rgb(255 255 252 / 76%);
+  --app-shadow: 0 18px 48px rgb(11 77 66 / 8%);
+}
+
+html[lang^="ar"] body,
+html[lang^="ar"] button,
+html[lang^="ar"] input,
+html[lang^="ar"] select,
+html[lang^="ar"] textarea {
+  font-family: var(--campus-font-arabic), var(--campus-font-english), sans-serif;
+}
+
+html:not([lang^="ar"]) body,
+html:not([lang^="ar"]) button,
+html:not([lang^="ar"]) input,
+html:not([lang^="ar"]) select,
+html:not([lang^="ar"]) textarea {
+  font-family: var(--campus-font-english), var(--campus-font-arabic), sans-serif;
+}
+
+.campus-brand {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}
+.campus-brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.campus-brand-mark { width: 1.9rem; height: 1.9rem; }
+.campus-brand-wordmark { width: min(100%, 17rem); height: 5.2rem; }
+.campus-brand.is-inverse { filter: drop-shadow(0 2px 10px rgb(0 0 0 / 12%)); }
+
+.app-frame {
+  position: relative;
+  isolation: isolate;
+  background:
+    url("/brand/system-background.svg") center / cover fixed,
+    var(--app-canvas);
+}
+.app-frame::before {
+  position: fixed;
+  z-index: -1;
+  inset-block-start: -17rem;
+  inset-inline-end: -17rem;
+  width: 36rem;
+  height: 36rem;
+  border: 1px solid rgb(212 167 106 / 33%);
+  border-radius: 46% 54% 63% 37% / 40% 42% 58% 60%;
+  box-shadow:
+    0 0 0 1.2rem rgb(212 167 106 / 4%),
+    0 0 0 3.8rem rgb(14 122 106 / 3%);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-24deg);
+}
+.app-frame::after {
+  position: fixed;
+  z-index: -1;
+  inset-block-end: 4rem;
+  inset-inline-end: 1.25rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  background: url("/brand/academic-pattern.svg") center / contain no-repeat;
+  opacity: .06;
+  content: "";
+  pointer-events: none;
+}
+
+.app-sidebar {
+  border-color: rgb(255 255 255 / 14%);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgb(255 255 255 / 8%), transparent 17rem),
+    linear-gradient(155deg, var(--campus-deep-emerald), color-mix(in srgb, var(--campus-deep-emerald) 84%, #072f29));
+  box-shadow: 0 18px 46px rgb(11 77 66 / 17%), inset 0 1px rgb(255 255 255 / 13%);
+}
+.app-sidebar .app-brand-mark {
+  border: 1px solid rgb(255 255 255 / 13%);
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 10%);
+}
+.app-shell-brand-mark img { width: 100%; height: 100%; padding: .22rem; object-fit: contain; }
+.app-sidebar .app-brand { letter-spacing: -.01em; }
+.app-sidebar .overflow-y-auto { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 24%) transparent; }
+.app-sidebar .overflow-y-auto::-webkit-scrollbar { width: 5px; }
+.app-sidebar .overflow-y-auto::-webkit-scrollbar-thumb { border-radius: 8px; background: rgb(255 255 255 / 24%); }
+.app-sidebar .app-campus-lockup {
+  width: 100%;
+  flex-direction: column;
+  gap: .7rem;
+  padding-block: 1rem;
+}
+.app-shell-campus-wordmark { width: 10.5rem; height: 8.6rem; }
+.app-campus-lockup > span:last-child {
+  max-width: 100%;
+  color: rgb(255 254 250 / 80%);
+  font-size: .75rem;
+}
+.app-sidebar .app-nav-link[aria-current="page"] {
+  border-color: rgb(212 167 106 / 30%);
+  background: linear-gradient(105deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 6%));
+}
+.app-sidebar .app-nav-link[aria-current="page"]::before { background: var(--campus-academic-gold); }
+.app-sidebar .app-utility-stack > * { backdrop-filter: blur(12px); }
+.app-sidebar .app-signout {
+  border-color: rgb(255 255 255 / 20%);
+  background: rgb(255 255 255 / 7%);
+  color: #ffe8df;
+}
+.app-sidebar .app-signout:hover { background: rgb(255 255 255 / 13%); }
+
+.app-desktop-topbar,
+.app-topbar,
+.app-mobile-tabs {
+  border-color: color-mix(in srgb, var(--app-line) 76%, transparent);
+  background: color-mix(in srgb, var(--app-paper) 75%, transparent);
+  backdrop-filter: blur(18px) saturate(1.08);
+}
+.app-mobile-tabs {
+  box-shadow: 0 -8px 30px rgb(11 77 66 / 5%), inset 0 1px rgb(255 255 255 / 72%);
+}
+.app-nav-link[aria-current="page"] {
+  background: linear-gradient(110deg, rgb(14 122 106 / 12%), rgb(14 122 106 / 5%));
+}
+
+.campus-page-mark,
+.academic-page-hero-icon {
+  border-color: color-mix(in srgb, var(--campus-academic-gold) 34%, var(--app-line));
+  background: linear-gradient(145deg, rgb(14 122 106 / 8%), rgb(255 254 250 / 92%));
+}
+.academic-page-hero::after,
+.campus-page-heading::after {
+  background: linear-gradient(180deg, var(--campus-academic-gold), color-mix(in srgb, var(--campus-academic-gold) 35%, transparent));
+}
+.campus-record,
+.work-card,
+.resource-card,
+.campus-form-surface,
+.campus-detail-surface,
+.offering-resource-card {
+  background-color: color-mix(in srgb, var(--app-paper) 82%, transparent);
+  box-shadow: 0 8px 26px rgb(11 77 66 / 5%), inset 0 1px rgb(255 255 255 / 78%);
+  backdrop-filter: blur(10px);
+}
+.campus-page .campus-button-primary,
+.hero-action-button:not(.hero-action-secondary),
+.auth-submit {
+  border-color: var(--institution-brand-primary);
+  background: linear-gradient(135deg, rgb(255 255 255 / 7%), transparent 70%), var(--institution-brand-primary);
+  color: var(--institution-brand-primary-foreground);
+  box-shadow: 0 6px 16px rgb(11 77 66 / 17%), inset 0 1px rgb(255 255 255 / 16%);
+}
+.hero-action-secondary,
+.hero-back-button {
+  border-color: color-mix(in srgb, var(--campus-academic-gold) 43%, var(--app-line));
+  background: color-mix(in srgb, var(--app-paper) 82%, transparent);
+}
+
+.auth-page {
+  background:
+    url("/brand/system-background.svg") center / cover,
+    var(--campus-light-surface);
+}
+.auth-story {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(212 167 106 / 22%);
+  background:
+    linear-gradient(145deg, rgb(11 77 66 / 94%), rgb(7 55 47 / 94%)),
+    url("/campus-banner.webp") 62% center / cover no-repeat;
+  box-shadow: 0 24px 60px rgb(11 77 66 / 17%);
+}
+.auth-story::before {
+  display: block;
+  inset: auto 1.5rem 1.5rem auto;
+  width: 9rem;
+  height: 9rem;
+  border: 0;
+  background: url("/brand/academic-pattern.svg") center / contain no-repeat;
+  opacity: .12;
+  transform: rotate(-18deg);
+}
+.auth-story::after {
+  position: absolute;
+  inset-block-start: -4rem;
+  inset-inline-end: -9rem;
+  width: 25rem;
+  height: 9rem;
+  border-block-start: 2px solid rgb(212 167 106 / 78%);
+  border-radius: 50%;
+  box-shadow: 0 -8px 0 -7px rgb(212 167 106 / 32%), 0 -17px 0 -16px rgb(255 255 255 / 16%);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-18deg);
+}
+.auth-story-lockup {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(100%, 30rem);
+  flex-direction: column;
+  align-items: center;
+  margin-block: auto;
+  padding-block: 2.5rem;
+  text-align: center;
+  animation: auth-brand-arrive 650ms cubic-bezier(.2, .75, .25, 1) both;
+}
+.auth-story-emblem {
+  width: clamp(8.5rem, 14vw, 11.5rem);
+  height: clamp(6rem, 9.5vw, 8rem);
+  margin-block-end: .55rem;
+  filter: drop-shadow(0 7px 18px rgb(0 0 0 / 16%));
+}
+.auth-story-wordmark {
+  color: #fffefa;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 5vw, 4.3rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .98;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 14%);
+}
+.auth-story-wordmark[dir="rtl"] {
+  font-family: var(--campus-font-arabic), sans-serif;
+  font-size: clamp(1.45rem, 2.25vw, 1.8rem);
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.auth-story-caption {
+  margin-block-start: .75rem;
+  color: rgb(255 255 255 / 82%);
+  font-size: clamp(.78rem, 1.2vw, .95rem);
+  font-weight: 500;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+@keyframes auth-brand-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.auth-card {
+  border-color: rgb(11 77 66 / 12%);
+  background: color-mix(in srgb, var(--app-paper) 82%, transparent);
+  box-shadow: 0 25px 70px rgb(11 77 66 / 10%), inset 0 1px rgb(255 255 255 / 85%);
+}
+.auth-title { font-family: var(--font-display); }
+.auth-submit { color: #fffefa; }
+.auth-mobile-brand .app-brand-mark { border: 1px solid rgb(212 167 106 / 36%); }
+
+.dashboard-welcome > .dashboard-welcome-card {
+  border-color: rgb(212 167 106 / 32%);
+  background:
+    linear-gradient(105deg, rgb(11 77 66 / 98%), rgb(7 66 56 / 95%) 64%, rgb(6 57 49 / 93%)),
+    url("/campus-banner.webp") center / cover;
+  box-shadow: 0 18px 42px rgb(11 77 66 / 19%), inset 0 1px rgb(255 255 255 / 13%);
+}
+.dashboard-welcome-card::after {
+  position: absolute;
+  inset-inline-end: 37%;
+  inset-block-end: -5.5rem;
+  width: 13rem;
+  height: 13rem;
+  border: 1px solid rgb(212 167 106 / 21%);
+  border-radius: 48% 52% 63% 37%;
+  box-shadow: 0 0 0 1.4rem rgb(212 167 106 / 4%);
+  content: "";
+  pointer-events: none;
+  transform: rotate(28deg);
+}
+.dashboard-welcome-mark {
+  border-color: rgb(212 167 106 / 48%);
+  background: rgb(255 255 255 / 9%);
+}
+.dashboard-welcome-mark img { padding: .25rem; }
+
+.dark {
+  --app-canvas: #182a26;
+  --app-paper: #223630;
+  --surface-glass: rgb(34 54 48 / 80%);
+}
+.dark .app-frame {
+  background:
+    radial-gradient(ellipse at 95% 0%, rgb(212 167 106 / 9%), transparent 29rem),
+    radial-gradient(ellipse at 14% 88%, rgb(14 122 106 / 9%), transparent 36rem),
+    var(--app-canvas);
+}
+.dark .app-frame::after { opacity: .07; }
+.dark .app-desktop-topbar,
+.dark .app-topbar,
+.dark .app-mobile-tabs { background: rgb(34 54 48 / 82%); }
+.dark .auth-card { background: rgb(34 54 48 / 88%); }
+.dark .auth-page { background: radial-gradient(ellipse at 9% 12%, rgb(14 122 106 / 18%), transparent 40rem), var(--app-canvas); }
+
+@media (max-width: 1023px) {
+  .auth-layout {
+    display: grid;
+    width: 100%;
+    min-height: calc(100dvh - 2rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    justify-items: center;
+  }
+  .auth-story { display: none; }
+  .auth-card { width: min(100%, 36rem); align-self: center; }
+}
+
+@media (max-width: 767px) {
+  .app-frame::after { inset-inline-end: -.8rem; inset-block-end: 5.5rem; width: 5rem; height: 5rem; }
+  .dashboard-welcome-card::after { inset-inline-end: 12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-brand,
+  .app-nav-link,
+  .app-mobile-tab,
+  .campus-page .campus-button-primary,
+  .auth-card,
+  .auth-story-lockup { animation: none; transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-desktop-topbar,
+  .app-topbar,
+  .app-mobile-tabs,
+  .campus-record,
+  .work-card,
+  .resource-card,
+  .campus-form-surface,
+  .campus-detail-surface,
+  .offering-resource-card,
+  .auth-card {
+    background-color: var(--app-paper);
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --app-line: #71877e; --app-muted: #40584f; }
+  .dark { --app-line: #82988e; --app-muted: #cedbd4; }
+  .campus-brand img { filter: contrast(1.08); }
+}

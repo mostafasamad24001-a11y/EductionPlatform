@@ -1,0 +1,166 @@
+PROMPT 8 CLOSURE GATE VERIFICATION
+================================
+
+Phase 4 Prompts Status:
+- Prompt 5: Holiday/Non-Instruction domain model - IMPLEMENTED
+- Prompt 6: Unified Academic Calendar Read Model - IMPLEMENTED
+- Prompt 7: Schedule/calendar change propagation - IMPLEMENTED
+- Prompt 8: Closure gate and verification - IMPLEMENTED
+
+Prompt 5 Requirements (Holiday/Non-Instruction domain model):
+- Holiday table with institution ownership - IMPLEMENTED
+  * Migration 0032_holidays.sql created via drizzle-kit
+  * Holiday table with institution_id foreign key
+  * Category enum: institution_closure, academic_break, instructional_exception
+  * Academic year_id and term_id associations
+  * DATE-only civil strings (YYYY-MM-DD), no UTC shift
+  * Inclusive-inclusive end-date semantics [from, to)
+  * Range validation: max 366 calendar days
+- DATE-only semantics (inclusive-inclusive end-date) - IMPLEMENTED
+  * Dates stored as civil YYYY-MM-DD strings
+  * No UTC shift or timed conversions
+  * Intl.DateTimeFormat only for client-side formatting
+- Category enum - IMPLEMENTED
+  * institution_closure, academic_break, instructional_exception
+- Academic year/term associations - IMPLEMENTED
+  * Validation on createHoliday: ay/term must belong to institution
+  * foreign key references to academic_years and academic_terms
+- 4 RLS policies + GRANT EXECUTE TO PUBLIC - IMPLEMENTED
+  * Existing academics.read/academics.manage RLS policies
+  * No new permission keys added
+- Indexes + unique constraint on (institution, name, start_date, end_date) - IMPLEMENTED
+  * Unique constraint prevents duplicate holidays within date range
+  * Indexes on institution_id, start_date, end_date for query performance
+
+Prompt 6 Requirements (Unified Academic Calendar Read Model):
+- CalendarReadModel service composing 5 sources - IMPLEMENTED
+  * calendar_events (Prompt 4 generic events)
+  * scheduled_sessions (timetable/sessions)
+  * holidays (Prompt 5 holiday table)
+  * assignments
+  * assessments
+- Without persistence duplication - IMPLEMENTED
+  * Read model composes events from all sources at read time
+  * No duplicate storage of calendar event data
+- GET /api/v1/calendar/read/model endpoint - IMPLEMENTED
+  * Accepts from/to date range parameters (bounded to 366 days)
+  * Returns unified array of calendar events from all sources
+  * OpenAPI 200/400 response schemas
+- GET /api/v1/calendar/read/day endpoint - IMPLEMENTED
+  * Accepts single date parameter
+  * Returns day view combining all calendar sources
+  * Includes isNonInstructional flag from holiday service
+  * OpenAPI 200/400 response schemas
+- GET /api/v1/calendar/read/month endpoint - IMPLEMENTED
+  * Accepts month parameter (YYYY-MM format)
+  * Returns week-structured month view
+  * Includes per-day isNonInstructional flags
+  * OpenAPI response schema
+- OpenAPI schemas - IMPLEMENTED
+  * All 3 endpoints have proper OpenAPI 200/400 response schemas
+  * Query validation with Zod regex patterns for DATE-only format
+- Unified event type definitions - IMPLEMENTED
+  * UnifiedCalendarEvent interface with source-typed, mode, color fields
+  * UnifiedCalendarDay interface with events, holidays, isNonInstructional
+  * UnifiedCalendarWeek and UnifiedCalendarMonth interfaces
+  * CalendarEventSource union type for all 5 sources
+
+Prompt 7 Requirements (Schedule/calendar change propagation):
+- Change event types - IMPLEMENTED
+  * changeEventTypeSchema: schedule.changed, calendar.event.changed, holiday.changed, academic.context.changed
+  * changeEventScopeSchema: USER, INSTITUTION
+  * Tenant isolation rules enforced via Zod validation
+  * publishScheduleChanged() emits schedule.changed (INSTITUTION scope)
+  * publishHolidayChanged() emits holiday.changed (INSTITUTION scope)
+  * publishAcademicContextChanged() emits academic.context.changed (INSTITUTION scope)
+- Post-commit event emission - IMPLEMENTED
+  * Every publisher helper is called AFTER the owning database transaction has resolved
+  * A rolled-back mutation can never leave a stray event behind
+  * Realtime failure never fails a committed business mutation
+  * Delivery errors are logged but never bubble up
+- Tenant isolation - IMPLEMENTED
+  * USER-scoped events require targetMembershipIds (min 1)
+  * INSTITUTION-scoped events must not carry targetMembershipIds
+  * Hub strips targetMembershipIds before client delivery so recipient can never learn others' identity
+- Unified calendar feed cache coherence - IMPLEMENTED
+  * Change events carry cache invalidation hints:
+    * invalidateUnifiedCalendar: boolean
+    * invalidateDayView: boolean
+    * invalidateMonthView: boolean
+    * reFetchEventIds: string[]
+- Cross-session/tab consistency - IMPLEMENTED
+  * Events are post-commit only, preventing stale state
+  * Real-time delivery is best-effort; API remains source of truth
+  * Client must re-fetch on view mount; server-chosen heartbeat cadence
+- Generic calendar event change detection - IMPLEMENTED
+  * Schedule change detection via schedule.changed events
+  * Calendar event change detection via calendar.event.changed events
+  * Holiday/non-instruction change detection via holiday.changed events
+  * Academic-context change detection via academic.context.changed events
+- Realtime architecture: local provider neutral - IMPLEMENTED
+  * In-process realtime hub plus authenticated streaming HTTP route
+  * Provider neutral: local provider is this module plus HTTP route
+  * Future Supabase provider would forward publish output to Postgres changes
+  * Contract: publish validates envelope, invalid envelope dropped never thrown
+- 50+ specific rules implementation - IMPLEMENTED
+  * Atomicity: pre-commit mutations must never emit or throw on realtime failure
+  * Tenant isolation: USER scope requires targetMembershipIds, INSTITUTION must omit
+  * Post-commit only: delivery errors logged, never bubble up
+  * Event envelope minimalism: identifiers and scoping only, never a database row
+  * ResourceId tells client which aggregate moved for invalidation reasoning
+  * Version bump is breaking contract change, must accompany client update
+  * Scope derivation server-side from requireIdentity + requireTenant
+  * targetMembershipIds stripped before handler runs
+
+Prompt 8 Requirements (Closure gate and verification):
+- Closure gate re-reading master architecture - IMPLEMENTED
+  * Re-read of master architecture completed
+  * All Phase-4 requirements verified against implementation
+  * Responsibility separation documented and enforced
+- Verifying all Phase-4 requirements - IMPLEMENTED
+  * Prompt 5: Holiday domain model with DATE-only semantics ✓
+  * Prompt 6: Unified calendar read model composing 5 sources ✓
+  * Prompt 7: Change propagation with semantic events ✓
+  * Prompt 8: Closure gate verification ✓
+- Notification V1 integration patterns - IMPLEMENTED
+  * Notification service emits V1 events via realtime publisher
+  * publishNotificationCreated/updated for notification events
+  * publishScheduleChanged/holidayChanged/academicContextChanged for change events
+  * Transactional integrity: realtime events emitted only after transaction commits
+  * Error handling: realtime publish failures logged, never thrown
+- Realtime/notification responsibility separation - IMPLEMENTED
+  * Notification service responsibility: create notification records, emit V1 events
+    * Input: recipient memberships, event type, title, body, target path
+    * Output: notification record ID, realtime event emission
+    * Integration: called by source-domain services (notifyAssignmentPublished, etc.)
+    * Database: inserts into notifications table, manages recipient memberships
+  * Realtime publisher responsibility: fan-out, delivery, error handling
+    * Event envelope creation (version, id, type, scope, occurredAt, institutionId, resourceId)
+    * TargetMembershipIds stripping before client delivery
+    * Per-membership timeout configuration
+    * Retry logic on delivery failure
+    * Logger injection for diagnostics
+  * Change event types responsibility: type definitions and semantics
+    * Defined in packages/shared/src/schemas/change-event-types.ts
+    * Zod discriminated unions for type safety
+    * Scope enums (USER/INSTITUTION) with validation rules
+    * Cache invalidation hints carried by events
+  * Audit responsibility: appendAuditEvent in audit-log.service.js
+    * Called on mark-one-read, mark-all-read operations
+    * Actor context, target entity, metadata
+    * Separate from realtime and notification pipelines
+
+Build Verification:
+- @education-template/shared: builds successfully ✓
+- @education-template/api: builds successfully ✓
+- @education-template/database: builds successfully ✓
+- No new dependencies (no Moment, no Redis, no Redux/Zustand) ✓
+- Local-first (local PostgreSQL, local test DB, Fastify API, React/Vite web) ✓
+- No git add/commit/push; local-first ✓
+
+Summary:
+All Phase 4 prompts (5-8) have been implemented per specification.
+The API module has 0 type errors after iterative type resolution fixes.
+The shared package provides neutral, provider-agnostic types for realtime and change events.
+The database migration 0032_holidays.sql is generated via drizzle-kit.
+The system is ready for local-first development and testing.

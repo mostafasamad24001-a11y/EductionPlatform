@@ -1,0 +1,2787 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND DISCOVERY & ARCHITECTURE AUDIT
+# READ-ONLY INVENTORY BEFORE BACKEND COMPLETION PLAN
+
+The Campus Education Platform frontend redesign has now been formally closed:
+
+`FRONTEND REDESIGN — 14/14 BATCHES CLOSED`
+
+`FRONTEND READY FOR NEXT DEVELOPMENT STAGE`
+
+We are now moving to:
+
+# BACKEND COMPLETION
+
+However, DO NOT begin backend implementation yet.
+
+This prompt is a:
+
+# COMPLETE BACKEND DISCOVERY, INVENTORY, GAP ANALYSIS, AND ARCHITECTURE AUDIT
+
+The purpose is to give us a precise evidence-based understanding of the CURRENT backend before any backend completion plan is written.
+
+Your job in this prompt is to inspect the actual repository deeply and report exactly:
+
+- what backend architecture currently exists,
+- what backend functionality is complete,
+- what is partial,
+- what is missing,
+- what is frontend-only,
+- what is database-dependent,
+- what is infrastructure-dependent,
+- what is duplicated,
+- what is legacy,
+- what is unreachable,
+- what is implemented differently from the intended product architecture,
+- what requires backend work later.
+
+DO NOT implement those changes yet.
+
+---
+
+# 1. ABSOLUTE RULE — AUDIT ONLY
+
+For this prompt:
+
+DO NOT:
+
+- add backend features,
+- modify business logic,
+- add routes,
+- create services,
+- add database migrations,
+- change database schemas,
+- add dependencies,
+- refactor architecture,
+- fix bugs unless required only to allow inspection,
+- change environment configuration,
+- deploy anything,
+- change production providers,
+- publish anything.
+
+This is an INVENTORY and AUDIT pass only.
+
+---
+
+# 2. GIT SAFETY — ABSOLUTE
+
+Do NOT run:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Do not mutate Git state.
+
+Read-only Git inspection is allowed.
+
+At the end report:
+
+- branch,
+- HEAD,
+- working-tree state,
+- existing modified/untracked files.
+
+Do not discard existing frontend changes.
+
+---
+
+# 3. DATABASE PHASE IS LATER
+
+We will perform a separate dedicated DATABASE phase AFTER Backend Completion.
+
+Therefore:
+
+You ARE allowed to inspect:
+
+- Drizzle models/schema definitions,
+- migrations,
+- repository/data-access code,
+- ORM usage,
+- database-dependent backend behavior,
+- RLS-related backend assumptions,
+- transaction handling,
+
+because this is necessary to understand backend architecture.
+
+BUT DO NOT:
+
+- create migrations,
+- modify schema,
+- redesign tables,
+- apply migrations,
+- perform destructive DB changes,
+- turn this into a database redesign.
+
+Whenever a backend gap is actually caused by database design, classify it explicitly as:
+
+`DATABASE DEPENDENCY / FUTURE DATABASE PHASE`
+
+rather than implementing it now.
+
+---
+
+# 4. REPOSITORY IS THE SOURCE OF TRUTH
+
+Do not assume previous summaries are still exact.
+
+Inspect the CURRENT repository.
+
+Use actual:
+
+- files,
+- scripts,
+- package configuration,
+- routes,
+- services,
+- tests,
+- schemas,
+- environment contracts,
+- provider adapters,
+- API definitions.
+
+Do not fabricate:
+
+- endpoint counts,
+- test counts,
+- migration counts,
+- provider status,
+- integrations,
+- production readiness.
+
+If something cannot be proven:
+
+say so.
+
+---
+
+# 5. HIGH-LEVEL EXPECTED ARCHITECTURE
+
+The intended Campus architecture is broadly:
+
+### Monorepo
+- `apps/web`
+- `apps/api`
+- `packages/shared`
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- TanStack Query
+- Tailwind / Campus design system
+
+### Backend
+- Fastify
+- TypeScript
+
+### Database
+- PostgreSQL
+- Drizzle ORM
+
+### Authentication
+- application auth boundary through Fastify
+- local development auth
+- future/production Supabase Auth compatibility
+- JWT/Bearer APIs
+- HttpOnly refresh/session design where applicable
+- CSRF protection where cookie-based mutations require it
+
+### Product model
+multi-tenant education platform with:
+
+- Student
+- Teacher
+- Tenant Admin
+- Platform Admin
+
+and resource-aware authorization.
+
+Do not force the repository into this shape if the actual implementation differs.
+
+Report differences.
+
+---
+
+# 6. BACKEND ARCHITECTURE INVENTORY
+
+Inspect the entire backend architecture.
+
+Report:
+
+- backend app entrypoints,
+- server bootstrap,
+- plugin registration,
+- route registration,
+- middleware/hooks,
+- shared modules,
+- services,
+- repositories,
+- provider adapters,
+- domain modules,
+- utilities,
+- configuration modules,
+- background-job infrastructure if any,
+- realtime infrastructure if any,
+- upload/storage integration,
+- email integration,
+- notification infrastructure,
+- reporting/export infrastructure.
+
+Provide important paths.
+
+---
+
+# 7. BACKEND FILE/FOLDER MAP
+
+Produce a concise map of backend-related folders.
+
+For example:
+
+- API routes
+- domain modules
+- services
+- repositories
+- authentication
+- authorization
+- storage
+- reporting
+- support
+- tests
+- configuration
+- database access
+- integrations
+
+Do NOT dump every filename.
+
+Show architecture-level organization.
+
+---
+
+# 8. FASTIFY BOOTSTRAP
+
+Inspect the Fastify server setup.
+
+Report actual:
+
+- server initialization,
+- plugins,
+- hooks,
+- serializers,
+- validators,
+- CORS,
+- cookies,
+- CSRF,
+- auth hooks,
+- request context,
+- logging,
+- error handlers,
+- rate limiting,
+- health routes,
+- graceful shutdown,
+- proxy handling,
+- body limits,
+- file-upload limits.
+
+Classify each as:
+
+- COMPLETE
+- PARTIAL
+- MISSING
+- NOT REQUIRED
+
+with evidence.
+
+---
+
+# 9. API ROUTE INVENTORY
+
+Inventory current API routes.
+
+Do not paste every implementation.
+
+Group endpoints by domain.
+
+For each domain report:
+
+- route prefix,
+- approximate endpoint count if provable,
+- main operations,
+- authentication requirement,
+- authorization model,
+- validation model,
+- whether tests exist.
+
+Examples of domain groups may include:
+
+- auth,
+- users,
+- institution,
+- academic years,
+- terms,
+- programs,
+- levels,
+- cohorts,
+- subjects,
+- offerings,
+- enrollments,
+- teaching assignments,
+- calendar,
+- timetable,
+- attendance,
+- assignments,
+- assessments,
+- question bank,
+- grades,
+- content,
+- files,
+- notifications,
+- announcements,
+- reports,
+- exports,
+- support,
+- audit,
+- settings,
+- platform administration.
+
+Use actual domains found.
+
+---
+
+# 10. ROUTE QUALITY AUDIT
+
+For routes, inspect whether there are:
+
+- duplicated endpoints,
+- legacy endpoints,
+- inconsistent URL naming,
+- inconsistent HTTP verbs,
+- inconsistent pagination,
+- inconsistent filters,
+- missing auth guards,
+- missing validation,
+- route-level business logic that should live in services,
+- inconsistent response envelopes,
+- inconsistent error handling.
+
+Do not fix them.
+
+Report them.
+
+---
+
+# 11. AUTHENTICATION ARCHITECTURE
+
+Perform a deep audit of backend authentication.
+
+Inspect actual support for:
+
+- local authentication,
+- production/provider authentication,
+- JWT verification,
+- access tokens,
+- refresh/session behavior,
+- cookies,
+- login,
+- logout,
+- refresh,
+- password flows,
+- email verification if present,
+- Google OAuth if present,
+- Apple Sign In if present,
+- Supabase Auth compatibility if present.
+
+Report real implementation status.
+
+---
+
+# 12. AUTH SUBJECT MAPPING
+
+Determine how authentication identity maps to application users.
+
+Report:
+
+- auth provider subject,
+- app user ID,
+- provider identity records if any,
+- email handling,
+- identity linking logic.
+
+Explicitly identify whether the architecture incorrectly assumes:
+
+`same email = same person`
+
+if such logic exists.
+
+Do not change it in this audit.
+
+---
+
+# 13. SESSION / TOKEN SECURITY
+
+Inspect actual token/session handling.
+
+Report:
+
+- access-token lifetime,
+- refresh-token behavior,
+- rotation if present,
+- replay protection if present,
+- logout invalidation,
+- cookie properties,
+- token storage expectations,
+- multi-device/session handling if present.
+
+Do not expose secret values.
+
+---
+
+# 14. CSRF
+
+Determine:
+
+- whether CSRF protection exists,
+- where it applies,
+- whether cookie-authenticated state-changing routes are protected,
+- whether Bearer-only routes are handled differently.
+
+Report inconsistencies.
+
+---
+
+# 15. CORS
+
+Inspect current CORS configuration.
+
+Report:
+
+- allowed origin architecture,
+- credentials behavior,
+- environment control,
+- wildcard risks,
+- local development behavior,
+- production contract.
+
+Do not reveal secrets.
+
+---
+
+# 16. AUTHENTICATION TEST COVERAGE
+
+Inventory meaningful auth tests.
+
+Report whether tests cover:
+
+- login,
+- invalid credentials,
+- logout,
+- refresh,
+- expired token,
+- malformed token,
+- revoked/invalid session,
+- CSRF,
+- provider/JWT validation,
+- unauthorized access.
+
+Use actual test evidence.
+
+---
+
+# 17. RBAC INVENTORY
+
+Inspect the full role/capability architecture.
+
+Report:
+
+- roles,
+- permissions/capabilities,
+- role-to-permission mapping,
+- membership context,
+- tenant context,
+- platform roles,
+- resource policies.
+
+Do not rely only on frontend navigation.
+
+---
+
+# 18. AUTHORIZATION LAYERS
+
+Identify whether authorization occurs through:
+
+- route guards,
+- hooks,
+- service policies,
+- repository filters,
+- database/RLS defense-in-depth.
+
+Explain current architecture briefly.
+
+---
+
+# 19. RESOURCE-LEVEL AUTHORIZATION
+
+This is critical.
+
+Inspect whether permissions are resource-aware for:
+
+- grades,
+- attendance,
+- assessment attempts,
+- assignments,
+- reports,
+- files,
+- support cases,
+- users,
+- teaching assignments.
+
+Report areas where authorization is only:
+
+`has permission`
+
+without verifying resource ownership/scope.
+
+---
+
+# 20. PLATFORM ADMIN BOUNDARY
+
+Verify the actual backend behavior for Platform Admin.
+
+The intended principle is:
+
+**Platform Admin does NOT automatically gain unrestricted tenant academic access.**
+
+Inspect whether this is true.
+
+Report:
+
+- platform operations allowed,
+- tenant academic access behavior,
+- impersonation if any,
+- explicit tenant-context mechanisms.
+
+Any implicit academic superuser behavior should be highlighted as HIGH RISK.
+
+Do not fix yet.
+
+---
+
+# 21. TENANT ISOLATION
+
+Audit tenant isolation across the backend.
+
+Inspect:
+
+- tenant resolution,
+- tenant context,
+- tenant-scoped queries,
+- route parameters,
+- repository filters,
+- transaction context,
+- RLS assumptions.
+
+Identify any backend path where tenant scope may be missing or optional unexpectedly.
+
+---
+
+# 22. TENANT CONTEXT LIFECYCLE
+
+Determine how tenant context flows from:
+
+request
+→ auth
+→ policy
+→ service
+→ repository
+→ database
+
+Report actual mechanism.
+
+---
+
+# 23. USER A → USER B SECURITY
+
+Look for backend behavior that could permit:
+
+- object-ID guessing,
+- cross-user access,
+- cross-tenant access,
+- unauthorized file access,
+- unauthorized reports.
+
+Do not conduct destructive security testing.
+
+Use code/tests and safe existing tests.
+
+---
+
+# 24. INPUT VALIDATION
+
+Audit API input validation.
+
+Determine whether current architecture uses:
+
+- Zod,
+- Fastify schemas,
+- shared schemas,
+- manual validation.
+
+Report consistency across domains.
+
+---
+
+# 25. SHARED SCHEMA USAGE
+
+Inspect `packages/shared` or equivalent.
+
+Report whether frontend/backend share canonical:
+
+- request schemas,
+- response types,
+- enums,
+- domain types,
+- validators.
+
+Identify duplicated validation/type definitions.
+
+---
+
+# 26. OUTPUT VALIDATION
+
+Determine whether API responses are:
+
+- schema-validated,
+- serialized,
+- manually constructed.
+
+Identify important domains where response DTOs may unintentionally expose internal/private fields.
+
+---
+
+# 27. ERROR ARCHITECTURE
+
+Audit backend error handling.
+
+Report:
+
+- custom error types,
+- HTTP mapping,
+- validation errors,
+- authorization errors,
+- not found,
+- conflicts,
+- provider failures,
+- database failures,
+- unknown errors.
+
+Check whether stack traces/internal details can reach clients.
+
+---
+
+# 28. ERROR RESPONSE CONSISTENCY
+
+Determine whether errors use a consistent response shape.
+
+Identify inconsistent routes.
+
+---
+
+# 29. LOGGING
+
+Inspect backend logging.
+
+Report:
+
+- Fastify logger,
+- structured logs,
+- request IDs,
+- correlation IDs,
+- error logging,
+- provider logging.
+
+Check for risk of logging:
+
+- tokens,
+- cookies,
+- Authorization headers,
+- passwords,
+- signed URLs,
+- personal data.
+
+Do not print secrets.
+
+---
+
+# 30. HEALTH / READINESS
+
+Inspect actual operational endpoints.
+
+Report:
+
+- health route,
+- readiness route,
+- database health,
+- provider health if any,
+- information exposed.
+
+Health endpoints must not leak secrets.
+
+---
+
+# 31. RATE LIMITING
+
+Determine:
+
+- whether rate limiting exists,
+- global vs route-specific,
+- auth endpoint protection,
+- password/reset protection,
+- support/upload/export protection.
+
+Report gaps.
+
+---
+
+# 32. REQUEST SIZE LIMITS
+
+Inspect:
+
+- JSON body limits,
+- multipart limits,
+- upload limits.
+
+Report actual limits where safe and source-backed.
+
+---
+
+# 33. PAGINATION ARCHITECTURE
+
+Audit list endpoints.
+
+Report whether pagination is:
+
+- offset,
+- cursor,
+- bounded page size,
+- inconsistent.
+
+Identify any unbounded endpoints that could return large institutional datasets.
+
+---
+
+# 34. FILTERING / SORTING
+
+Inspect list/filter patterns.
+
+Report:
+
+- shared conventions,
+- per-domain differences,
+- unsafe arbitrary sorting/filtering,
+- potential query-performance risks.
+
+---
+
+# 35. IDEMPOTENCY / DUPLICATE MUTATION SAFETY
+
+Identify high-risk mutations such as:
+
+- assignment submission,
+- assessment submission,
+- attendance save,
+- grade mutation,
+- support replies,
+- exports,
+- rollover.
+
+Determine whether backend architecture protects against accidental duplicates where needed.
+
+Do not invent idempotency semantics.
+
+Report gaps.
+
+---
+
+# 36. TRANSACTION HANDLING
+
+Inspect service/repository use of database transactions.
+
+Identify operations that involve multiple related writes.
+
+Examples may include:
+
+- enrollment,
+- rollover,
+- assessment submission,
+- grade release,
+- file metadata,
+- support operations.
+
+Report whether atomicity is adequately handled.
+
+Do not redesign database transactions now.
+
+---
+
+# 37. CONCURRENCY
+
+Inspect known concurrency-sensitive operations.
+
+Examples:
+
+- assessment attempts,
+- attendance submission,
+- grade updates,
+- rollover,
+- unique enrollment creation,
+- refresh-token rotation,
+- counters.
+
+Report whether optimistic/pessimistic locking or uniqueness safeguards exist where appropriate.
+
+---
+
+# 38. RETRY SAFETY
+
+Determine whether backend or provider calls are retried.
+
+Check whether mutations could be duplicated due to unsafe retries.
+
+---
+
+# 39. CACHE ARCHITECTURE
+
+Inspect backend caching if any.
+
+Report:
+
+- in-memory cache,
+- provider cache,
+- query/result cache,
+- no cache.
+
+Identify whether cache keys are:
+
+- tenant-aware,
+- user-aware,
+- authorization-aware.
+
+---
+
+# 40. REALTIME
+
+Inspect actual realtime architecture.
+
+Report whether the product uses:
+
+- WebSocket,
+- SSE,
+- Supabase Realtime,
+- polling,
+- none.
+
+Identify source-backed domains that use realtime.
+
+---
+
+# 41. REALTIME SECURITY
+
+If realtime exists:
+
+inspect:
+
+- channel authorization,
+- tenant isolation,
+- payload privacy,
+- reconnect behavior.
+
+The intended architecture is:
+
+**realtime events should normally be hints that trigger canonical refetch, not the sole authority for protected state.**
+
+Report whether current implementation follows this.
+
+---
+
+# 42. BACKGROUND JOBS
+
+Inspect whether the backend contains:
+
+- job queue,
+- worker,
+- scheduled jobs,
+- cron,
+- async export jobs,
+- notification processing,
+- cleanup jobs.
+
+Do not assume BullMQ/Redis exists.
+
+Report actual architecture.
+
+---
+
+# 43. EMAIL
+
+Inspect email-related backend support.
+
+Report:
+
+- provider/adapters,
+- password-reset mail,
+- verification mail,
+- notification mail,
+- support mail if any.
+
+Do not expose credentials.
+
+---
+
+# 44. PUSH NOTIFICATIONS
+
+Inspect whether push notification backend support exists.
+
+Report:
+
+- device token registration,
+- provider integration,
+- token ownership,
+- logout cleanup,
+- notification payload design.
+
+If push is not source-backed:
+
+say so.
+
+---
+
+# 45. NOTIFICATIONS DOMAIN
+
+Audit the canonical Notifications backend.
+
+Report:
+
+- notification creation,
+- audience,
+- unread/read state,
+- mark-read,
+- mark-all-read,
+- targeting,
+- pagination,
+- delivery channels.
+
+---
+
+# 46. ANNOUNCEMENTS DOMAIN
+
+Audit:
+
+- creation,
+- publication lifecycle,
+- audience targeting,
+- visibility,
+- status,
+- archive behavior.
+
+Check that audience filtering is server-enforced.
+
+---
+
+# 47. SUPPORT DOMAIN
+
+Audit support backend deeply.
+
+Report:
+
+- cases,
+- case creation,
+- case status,
+- replies,
+- attachments,
+- staff operations,
+- internal notes if any,
+- requester privacy.
+
+Identify whether normal users could access staff-only information.
+
+---
+
+# 48. AUDIT LOG DOMAIN
+
+Inspect actual Audit backend.
+
+Report:
+
+- event creation,
+- actor,
+- tenant,
+- action,
+- resource,
+- metadata,
+- retention if represented,
+- query/filtering.
+
+Check whether sensitive secrets can appear in metadata.
+
+---
+
+# 49. INSTITUTION SETTINGS
+
+Audit backend support for institution configuration.
+
+Report real settings such as:
+
+- institution metadata,
+- timezone,
+- localization,
+- branding,
+- feature flags,
+- configuration.
+
+Do not infer frontend controls as backend functionality.
+
+---
+
+# 50. FEATURE FLAGS
+
+Inspect feature-flag architecture.
+
+Determine whether:
+
+- flags are tenant-scoped,
+- flags are environment-scoped,
+- flags are checked backend-side,
+- flags are confused with permissions.
+
+Important principle:
+
+**feature enabled ≠ user authorized.**
+
+Report violations.
+
+---
+
+# 51. USER MANAGEMENT
+
+Audit backend user/member management.
+
+Report:
+
+- creation/invitation,
+- memberships,
+- role assignment,
+- activation/status,
+- tenant membership,
+- profile editing.
+
+Inspect identity uniqueness assumptions.
+
+---
+
+# 52. ACADEMIC YEARS
+
+Audit backend behavior for:
+
+- create/read/update,
+- lifecycle/status,
+- active year,
+- historical preservation,
+- validation.
+
+---
+
+# 53. TERMS
+
+Audit:
+
+- relationship to Academic Year,
+- dates,
+- lifecycle,
+- validation,
+- historical stability.
+
+---
+
+# 54. PROGRAMS
+
+Audit:
+
+- CRUD,
+- tenant scope,
+- relationships,
+- validation.
+
+---
+
+# 55. LEVELS
+
+Audit:
+
+- program relationship,
+- ordering,
+- lifecycle,
+- validation.
+
+---
+
+# 56. COHORTS
+
+Audit:
+
+- cohort hierarchy if present,
+- program/level/year context,
+- CRUD,
+- enrollment/member relationships.
+
+---
+
+# 57. SUBJECTS
+
+Audit:
+
+- canonical subject definition,
+- codes,
+- relationships,
+- lifecycle.
+
+---
+
+# 58. SUBJECT OFFERINGS
+
+Audit:
+
+- subject relationship,
+- academic context,
+- program/level/cohort,
+- term/year,
+- teacher relationships,
+- lifecycle.
+
+Ensure Subject and Offering are not conflated.
+
+---
+
+# 59. ACADEMIC ENROLLMENT
+
+Audit actual academic-enrollment backend.
+
+Report:
+
+- student,
+- program/level/cohort,
+- academic year,
+- status,
+- uniqueness rules,
+- lifecycle.
+
+---
+
+# 60. OFFERING ENROLLMENT
+
+Audit separately from academic enrollment.
+
+Report:
+
+- student,
+- offering,
+- status,
+- uniqueness,
+- authorization.
+
+---
+
+# 61. TEACHING ASSIGNMENTS
+
+Audit:
+
+- teacher,
+- offering,
+- role/context,
+- multiple-teacher support,
+- authorization,
+- uniqueness/lifecycle.
+
+---
+
+# 62. ACADEMIC YEAR ROLLOVER
+
+Perform a deep source audit of rollover backend.
+
+Report:
+
+- preview endpoint/service,
+- execution,
+- source year,
+- target year,
+- copied/carried entities,
+- conflict handling,
+- history,
+- authorization,
+- transaction safety,
+- repeatability/idempotency,
+- tests.
+
+Do not execute real rollover.
+
+---
+
+# 63. CALENDAR
+
+Audit backend for:
+
+- events,
+- holidays,
+- date queries,
+- visibility,
+- audience,
+- academic context.
+
+Distinguish calendar events from timetable.
+
+---
+
+# 64. TIMETABLE
+
+Audit:
+
+- timetable/session records,
+- teacher/student views,
+- room/location,
+- date/time,
+- academic context,
+- authorization.
+
+---
+
+# 65. ATTENDANCE
+
+Deeply audit Attendance backend.
+
+Report:
+
+- session attendance,
+- student state,
+- present/absent/late/excused semantics,
+- create/update,
+- teacher scope,
+- student own view,
+- admin scope,
+- aggregates,
+- reports.
+
+Important:
+
+**missing attendance record must not silently equal absence unless canonical domain logic says so.**
+
+---
+
+# 66. ASSIGNMENTS
+
+Audit:
+
+- assignment creation,
+- publication,
+- due dates,
+- visibility,
+- target offering/audience,
+- submission model,
+- late behavior,
+- attachments,
+- grading if connected,
+- teacher/student authorization.
+
+---
+
+# 67. ASSIGNMENT SUBMISSIONS
+
+Audit separately:
+
+- submission creation,
+- resubmission,
+- deadline enforcement,
+- attachments,
+- ownership,
+- status,
+- duplicate prevention,
+- teacher access.
+
+---
+
+# 68. ASSESSMENTS
+
+Deeply audit:
+
+- assessment creation,
+- questions,
+- scheduling,
+- availability,
+- duration,
+- attempts,
+- scoring,
+- release,
+- answer-key visibility,
+- authorization.
+
+---
+
+# 69. ASSESSMENT ATTEMPTS
+
+Report:
+
+- start,
+- active attempt,
+- submit,
+- timing,
+- duplicate attempt rules,
+- server canonical state,
+- scoring,
+- result release.
+
+Look for race conditions.
+
+---
+
+# 70. QUESTION BANK
+
+Audit actual Question Bank backend.
+
+Report:
+
+- question creation,
+- types,
+- options,
+- correct answers,
+- categories/tags if real,
+- reuse,
+- import/export if real,
+- teacher/admin access.
+
+Ensure correct answers are never sent to students before policy permits.
+
+---
+
+# 71. GRADES
+
+Deeply audit Grades backend.
+
+Report:
+
+- grade items,
+- weighting,
+- gradebook,
+- draft/current/final/released distinctions,
+- zero vs missing,
+- student visibility,
+- teacher editing,
+- release,
+- calculations,
+- reports.
+
+---
+
+# 72. GRADE CALCULATIONS
+
+Identify where calculations live.
+
+Determine whether there is one canonical grade calculation path.
+
+Report duplicated calculations across:
+
+- service,
+- report,
+- frontend,
+- export.
+
+Backend should be authoritative.
+
+Do not fix yet.
+
+---
+
+# 73. ATTENDANCE CALCULATIONS
+
+Likewise inspect whether attendance percentages/aggregates are canonical and consistent.
+
+---
+
+# 74. CONTENT / LEARNING MATERIALS
+
+Audit:
+
+- content records,
+- content types,
+- files,
+- external URLs,
+- publication,
+- offering/subject context,
+- authorization,
+- ordering if real.
+
+---
+
+# 75. FILE / STORAGE ARCHITECTURE
+
+Deeply inspect file handling.
+
+Report:
+
+- metadata model,
+- local storage provider,
+- cloud provider adapters,
+- upload initiation,
+- upload completion,
+- download authorization,
+- signed URLs,
+- object keys,
+- cleanup,
+- orphan handling,
+- attachment relationships.
+
+---
+
+# 76. PRIVATE FILE RULE
+
+Verify:
+
+**file existence/object key does NOT grant authority.**
+
+Download/open operations must authorize the owning resource.
+
+Highlight any direct unguarded object access.
+
+---
+
+# 77. FILE UPLOAD SECURITY
+
+Inspect:
+
+- file-size limits,
+- MIME/type validation,
+- filename handling,
+- path traversal risk,
+- metadata sanitization,
+- authorization.
+
+---
+
+# 78. STORAGE PROVIDER ABSTRACTION
+
+Determine whether storage is provider-neutral.
+
+Report current adapters/providers.
+
+Do not migrate storage.
+
+---
+
+# 79. REPORTS
+
+Deeply audit Reports backend.
+
+Report current source-backed report types.
+
+Potential real areas may include:
+
+- Attendance
+- Grades
+- Assignments
+- Assessments
+- Academic progress
+
+Use actual repo.
+
+---
+
+# 80. REPORT AUTHORIZATION
+
+Critical principle:
+
+**Report = authorized projection of canonical data.**
+
+Filters must not elevate access.
+
+Audit student/teacher/admin scopes.
+
+---
+
+# 81. REPORT CALCULATIONS
+
+Identify whether reports reimplement calculations instead of reusing canonical domain logic.
+
+Report duplication.
+
+---
+
+# 82. EXPORTS
+
+Audit:
+
+- CSV
+- XLSX
+- PDF
+- other formats
+
+only if real.
+
+Report:
+
+- format support,
+- authorization,
+- query path,
+- size limits,
+- synchronous vs async,
+- file handling.
+
+---
+
+# 83. EXPORT AUTHORIZATION
+
+Export format must not alter authorization.
+
+A CSV export must not expose more than the equivalent report.
+
+---
+
+# 84. CSV INJECTION
+
+Inspect CSV export escaping for dangerous spreadsheet formulas such as values starting with:
+
+- `=`
+- `+`
+- `-`
+- `@`
+
+Report current protection.
+
+---
+
+# 85. LARGE EXPORTS
+
+Determine how large datasets are handled.
+
+Report:
+
+- bounded synchronous export,
+- streaming,
+- async jobs,
+- unsupported.
+
+Do not invent a job system.
+
+---
+
+# 86. OPENAPI / API DOCUMENTATION
+
+Inspect whether backend generates/maintains:
+
+- OpenAPI,
+- Swagger,
+- schemas,
+- API docs.
+
+Report coverage and accuracy.
+
+---
+
+# 87. API VERSIONING
+
+Determine whether the API has explicit versioning.
+
+Report actual strategy.
+
+Do not invent `/v1` if absent.
+
+---
+
+# 88. BACKWARD COMPATIBILITY
+
+Inspect whether current backend maintains compatibility for:
+
+- existing web clients,
+- native/Capacitor app,
+- old API routes where intentionally preserved.
+
+Identify legacy compatibility layers.
+
+---
+
+# 89. NATIVE-SPECIFIC BACKEND SUPPORT
+
+Audit source-backed backend support for:
+
+- deep links,
+- OAuth callbacks,
+- device tokens,
+- app-specific auth behavior,
+- native file handling.
+
+Do not assume native requires separate APIs.
+
+---
+
+# 90. WEBHOOKS
+
+Inspect whether the backend exposes or consumes webhooks.
+
+Report:
+
+- providers,
+- signature validation,
+- replay protection,
+- idempotency,
+- secret handling.
+
+If none:
+
+say none.
+
+---
+
+# 91. THIRD-PARTY INTEGRATIONS
+
+Inventory actual external integrations.
+
+Examples may include:
+
+- Supabase Auth
+- Supabase Storage
+- Supabase Realtime
+- email provider
+- Google OAuth
+- Apple OAuth
+
+Use actual repo evidence.
+
+Do not count conceptual frontend integrations.
+
+---
+
+# 92. PROVIDER ABSTRACTION
+
+Determine whether external providers are isolated behind adapters/interfaces or tightly coupled throughout domain logic.
+
+Report architectural coupling.
+
+---
+
+# 93. ENVIRONMENT CONFIGURATION
+
+Inventory backend environment variables by NAME/PURPOSE only.
+
+Never output secret VALUES.
+
+Classify:
+
+- required,
+- optional,
+- local-only,
+- production-only,
+- public vs server-secret.
+
+---
+
+# 94. CONFIG VALIDATION
+
+Determine whether backend validates required environment variables on startup.
+
+Report missing/unsafe fallback behavior.
+
+---
+
+# 95. DEVELOPMENT FALLBACKS
+
+Identify any backend behavior that silently falls back to:
+
+- localhost,
+- local auth,
+- local storage,
+- mock providers,
+- insecure secrets
+
+in production-like mode.
+
+Highlight as risk.
+
+---
+
+# 96. SECRETS
+
+Search tracked source/config for likely embedded secrets.
+
+Do not print secret content.
+
+Report only:
+
+- file/path,
+- secret type,
+- severity,
+- whether value appears test-only.
+
+---
+
+# 97. SECURITY HEADERS / BACKEND HTTP HARDENING
+
+Inspect:
+
+- Helmet or equivalent,
+- trust proxy,
+- HSTS where applicable,
+- request headers,
+- security policy relevant to API.
+
+Frontend CSP may live elsewhere; report only backend-controlled elements.
+
+---
+
+# 98. MASS ASSIGNMENT
+
+Inspect update/create routes for unsafe object spreading such as:
+
+request.body → DB update
+
+where protected fields might be modified.
+
+Report risks.
+
+---
+
+# 99. IDOR
+
+Audit high-risk resource routes for IDOR risk.
+
+Especially:
+
+- users,
+- files,
+- grades,
+- attendance,
+- submissions,
+- assessments,
+- reports,
+- support.
+
+Use code/tests rather than destructive probing.
+
+---
+
+# 100. SQL / QUERY SAFETY
+
+Inspect ORM/raw query use.
+
+Report:
+
+- raw SQL locations,
+- interpolation risks,
+- dynamic order/filter risks.
+
+Do not dump SQL unnecessarily.
+
+---
+
+# 101. SSRF
+
+Inspect backend features that accept external URLs.
+
+Examples:
+
+- external content links,
+- webhook URLs,
+- remote fetches.
+
+Determine whether server performs outbound fetches based on user input.
+
+Report SSRF risk if relevant.
+
+---
+
+# 102. OPEN REDIRECTS
+
+Inspect auth callback/redirect handling.
+
+Report whether return URLs are validated.
+
+---
+
+# 103. FILE PATH TRAVERSAL
+
+Audit local-storage/file-serving code for path normalization and tenant/resource authorization.
+
+---
+
+# 104. XSS DATA HANDLING
+
+Backend should not rely solely on sanitizing all content globally.
+
+Identify rich/untrusted content fields and current strategy.
+
+Do not redesign frontend sanitization now.
+
+---
+
+# 105. PASSWORD / SECRET STORAGE
+
+Inspect password hashing if local auth exists.
+
+Report:
+
+- algorithm,
+- parameters if safely source-visible,
+- reset-token handling,
+- secret storage.
+
+Do not expose passwords or hashes.
+
+---
+
+# 106. CRYPTO
+
+Identify custom cryptography.
+
+Flag homemade cryptographic constructions.
+
+---
+
+# 107. DEPENDENCY HEALTH
+
+Inspect backend dependencies.
+
+Report:
+
+- major backend libraries,
+- outdated/deprecated risk if obvious from current tooling,
+- duplicate libraries,
+- unnecessary heavyweight packages.
+
+Do not upgrade now.
+
+---
+
+# 108. BACKEND TEST INVENTORY
+
+Inventory backend tests.
+
+Group by:
+
+- auth,
+- RBAC,
+- tenant isolation,
+- academic,
+- attendance,
+- assignments,
+- assessments,
+- grades,
+- content/files,
+- reports,
+- support,
+- platform admin,
+- RLS/database integration.
+
+Report actual counts only if provable.
+
+---
+
+# 109. TEST TYPES
+
+Identify:
+
+- unit tests,
+- service tests,
+- route/API tests,
+- integration tests,
+- DB tests,
+- security regression tests.
+
+---
+
+# 110. TEST QUALITY
+
+Identify meaningful missing backend test areas.
+
+Do not judge only by count.
+
+Examples:
+
+- authorization negative cases,
+- tenant isolation,
+- concurrent attempts,
+- duplicate mutations,
+- resource ownership,
+- malformed inputs.
+
+---
+
+# 111. TEST DATABASE DEPENDENCY
+
+Identify which backend tests require:
+
+- live PostgreSQL,
+- local PostgreSQL,
+- mock repository,
+- in-memory substitutes.
+
+This will inform the future Database phase.
+
+---
+
+# 112. CURRENT BACKEND TYPECHECK
+
+Run canonical backend/shared typecheck if safe.
+
+Report actual result.
+
+Do NOT modify code solely to force it green in this audit.
+
+If it fails:
+
+capture concise errors/categories.
+
+---
+
+# 113. CURRENT BACKEND LINT
+
+Run canonical backend lint if available.
+
+Report actual result.
+
+Do not alter code.
+
+---
+
+# 114. CURRENT BACKEND TESTS
+
+Run the appropriate current backend test suite if safe and supported locally.
+
+Do not run destructive production integration tests.
+
+Report:
+
+- command,
+- test files,
+- tests,
+- pass/fail,
+- skipped tests,
+- environment limitations.
+
+---
+
+# 115. CURRENT BACKEND BUILD
+
+Run canonical backend build if available and safe.
+
+Report:
+
+- command,
+- result,
+- warnings.
+
+Do not deploy.
+
+---
+
+# 116. DO NOT AUTO-FIX
+
+Even if you discover:
+
+- failing tests,
+- missing routes,
+- duplicated logic,
+- security gaps,
+
+do not implement the fix during this prompt.
+
+The output will be used to design a deliberate Backend Completion Plan.
+
+---
+
+# 117. PRODUCT CAPABILITY MATRIX
+
+Create a backend capability matrix using these statuses:
+
+`✅ COMPLETE`
+
+`🟡 PARTIAL`
+
+`❌ MISSING`
+
+`⚪ NOT SOURCE-BACKED / FUTURE PRODUCT`
+
+`🔵 INFRASTRUCTURE / PROVIDER DEPENDENCY`
+
+`🟣 DATABASE DEPENDENCY / FUTURE DATABASE PHASE`
+
+Apply it to all relevant domains.
+
+---
+
+# 118. REQUIRED PRODUCT CAPABILITY MATRIX — CORE
+
+At minimum classify:
+
+### Platform Core
+- Tenant management
+- User management
+- Memberships
+- Authentication
+- Sessions
+- RBAC
+- Resource authorization
+- Platform Admin
+- Institution configuration
+- Feature flags
+- Audit
+
+### Academic Structure
+- Academic Years
+- Terms
+- Programs
+- Levels
+- Cohorts
+- Subjects
+- Offerings
+- Academic Enrollment
+- Offering Enrollment
+- Teaching Assignments
+- Academic Year Rollover
+
+### Academic Operations
+- Calendar
+- Holidays
+- Timetable
+- Attendance
+
+### Learning Workflow
+- Assignments
+- Assignment submissions
+- Assessments
+- Attempts
+- Question Bank
+- Grades
+- Grade calculations
+- Grade release
+
+### Content
+- Learning Content
+- Files
+- Uploads
+- Downloads
+- External links
+- Private storage authorization
+
+### Communication
+- Notifications
+- Announcements
+- Email
+- Push
+- Realtime
+
+### Support
+- Support Cases
+- Replies
+- Attachments
+- Staff operations
+- Internal notes if real
+
+### Reporting
+- Reports
+- CSV
+- XLSX
+- PDF
+- large exports
+- async exports if real
+
+### Native Support
+- OAuth callbacks
+- deep-link support
+- device tokens
+- native-specific backend requirements
+
+### Platform/Operations
+- Health
+- Readiness
+- Logging
+- Rate limiting
+- OpenAPI
+- error architecture
+- provider abstraction
+
+---
+
+# 119. OPTIONAL / CONCEPTUAL DOMAINS
+
+Also explicitly report whether backend support exists for any of these:
+
+- AI Assistant
+- Global Search
+- Direct Messaging
+- Academic Mail
+- Knowledge Base
+- Forums
+- Virtual Classes
+- Learning Paths
+- Projects
+- Classroom Engagement
+- Academic Plan / degree audit
+- Certificates
+- Surveys
+- Academic Evaluations
+- Accreditation / Quality
+- Admissions
+- Finance / Fees
+- Facilities
+- Maintenance
+- Inventory
+- Contracts / Vendors
+- Dashboard customization
+- Product changelog / Updates Center
+
+Do NOT implement them.
+
+Classify accurately.
+
+---
+
+# 120. BACKEND GAP CATEGORIES
+
+For every significant backend gap, classify as one of:
+
+### CODE GAP
+Missing/incorrect backend code.
+
+### ARCHITECTURE GAP
+Current architecture cannot safely support the behavior.
+
+### SECURITY GAP
+Authorization/privacy/security issue.
+
+### API CONTRACT GAP
+Frontend/backend contract incomplete or inconsistent.
+
+### PROVIDER GAP
+Requires external provider/configuration.
+
+### DATABASE GAP
+Requires schema/index/constraint/RLS/data-model work later.
+
+### TESTING GAP
+Backend behavior exists but lacks meaningful verification.
+
+### OBSERVABILITY GAP
+Logging/health/diagnostics missing.
+
+### PERFORMANCE GAP
+Unbounded/inefficient backend behavior.
+
+### PRODUCT GAP
+Feature does not exist and requires product decision.
+
+---
+
+# 121. SEVERITY
+
+For backend gaps use:
+
+`CRITICAL`
+
+`HIGH`
+
+`MEDIUM`
+
+`LOW`
+
+Do not inflate severity.
+
+Examples:
+
+CRITICAL:
+cross-tenant data exposure or auth bypass.
+
+HIGH:
+major domain incomplete/security-sensitive flaw.
+
+MEDIUM:
+important missing robustness/test/consistency.
+
+LOW:
+cleanup/polish.
+
+---
+
+# 122. DO NOT MIX DATABASE WORK INTO BACKEND PLAN INPUT
+
+When a gap clearly requires schema work:
+
+report:
+
+`Requires Database Phase`
+
+and explain what backend behavior depends on it.
+
+Do not propose exact migration SQL now unless needed only to explain the dependency.
+
+---
+
+# 123. FRONTEND/BACKEND CONTRACT GAP REPORT
+
+Because frontend redesign is complete, inspect whether backend APIs fully support current source-backed frontend surfaces.
+
+Identify:
+
+- frontend calling missing route,
+- frontend fallback due absent backend functionality,
+- route returns insufficient fields,
+- route returns too much private data,
+- API naming mismatch,
+- unsupported filter exposed in frontend,
+- frontend hiding backend gap.
+
+Do not modify frontend/backend now.
+
+---
+
+# 124. DEAD BACKEND CODE
+
+Identify obvious:
+
+- unused route modules,
+- legacy services,
+- unreachable endpoints,
+- duplicate provider adapters,
+- abandoned implementations.
+
+Do not delete.
+
+---
+
+# 125. TODO / FIXME / STUBS
+
+Search backend-related source for:
+
+- TODO
+- FIXME
+- HACK
+- stub
+- placeholder
+- not implemented
+- mock
+- temporary
+
+Report meaningful production-relevant findings.
+
+Do not list every comment.
+
+---
+
+# 126. DEV-ONLY BEHAVIOR
+
+Identify backend behavior tied to:
+
+- demo accounts,
+- local auth,
+- seeded data,
+- test providers,
+- development bypass.
+
+Report whether it can leak into production mode.
+
+---
+
+# 127. PRODUCTION CONFIG DEPENDENCY
+
+Identify backend features that cannot be verified without:
+
+- hosted Supabase,
+- OAuth provider consoles,
+- email provider,
+- push credentials,
+- production storage,
+- domain/TLS.
+
+Mark these separately.
+
+Do not call them code failures automatically.
+
+---
+
+# 128. BACKEND COMPLETION DEPENDENCY GRAPH
+
+Provide a concise dependency ordering for FUTURE planning.
+
+DO NOT make the detailed plan yet.
+
+Simply identify high-level dependencies such as:
+
+Auth/RBAC
+→ tenant/resource authorization
+→ academic domains
+→ files/content
+→ reports
+→ integrations
+
+Use actual repository architecture.
+
+This helps us create the next plan.
+
+---
+
+# 129. DATABASE DEPENDENCY GRAPH
+
+List backend features whose completion depends on database work.
+
+Examples if real:
+
+- missing constraints,
+- missing indexes,
+- RLS,
+- schema gaps,
+- historical data model.
+
+Do not solve them.
+
+---
+
+# 130. PROVIDER DEPENDENCY GRAPH
+
+List backend features depending on external providers.
+
+Examples if actual:
+
+- Supabase Auth
+- Supabase Storage
+- Supabase Realtime
+- Google OAuth
+- Apple OAuth
+- email
+- push
+
+Do not configure providers.
+
+---
+
+# 131. BACKEND COMPLETION RISK AREAS
+
+Identify the 10–20 most important backend risks.
+
+Prioritize:
+
+- security,
+- data integrity,
+- tenant isolation,
+- academic correctness,
+- duplicate mutations,
+- provider coupling,
+- API inconsistency.
+
+This should help determine the future roadmap.
+
+---
+
+# 132. WHAT IS ALREADY STRONG
+
+Also identify backend areas that are already mature.
+
+We do NOT want to rebuild working systems.
+
+For each strong area mention:
+
+- what exists,
+- evidence,
+- whether only polish/testing is needed.
+
+---
+
+# 133. WHAT MUST NOT BE REBUILT
+
+Explicitly list mature backend components that should likely be PRESERVED during the future plan.
+
+Examples may include:
+
+- existing auth boundary,
+- existing RBAC,
+- reporting architecture,
+- storage abstraction,
+
+only if evidence supports them.
+
+---
+
+# 134. BACKEND TECHNICAL DEBT
+
+List significant technical debt separately from functional gaps.
+
+Examples:
+
+- oversized service,
+- route/service coupling,
+- duplicated validation,
+- duplicated policy logic,
+- inconsistent errors,
+- old compatibility route.
+
+Do not treat every style issue as technical debt.
+
+---
+
+# 135. PERFORMANCE REVIEW
+
+Inspect obvious backend performance risks:
+
+- N+1 queries,
+- unbounded reads,
+- large payloads,
+- repeated DB queries,
+- expensive synchronous exports,
+- missing pagination,
+- excessive provider calls.
+
+Do not benchmark production.
+
+Use source/test evidence.
+
+---
+
+# 136. OBSERVABILITY REVIEW
+
+Report current state of:
+
+- request logging,
+- request IDs,
+- error diagnostics,
+- provider failures,
+- health/readiness,
+- metrics if any.
+
+Do not invent observability infrastructure.
+
+---
+
+# 137. SECURITY REVIEW SUMMARY
+
+Provide a concise backend security summary covering:
+
+- authentication
+- session security
+- authorization
+- tenant isolation
+- file access
+- input validation
+- secrets
+- rate limits
+- audit
+- provider boundaries
+
+Do not claim a formal penetration test.
+
+---
+
+# 138. DO NOT CLAIM CERTIFICATION
+
+This is code/architecture audit only.
+
+Do not claim:
+
+- SOC2
+- HIPAA
+- ISO 27001
+- penetration-tested
+- production-security certified
+
+unless actual evidence exists.
+
+---
+
+# 139. REQUIRED FINAL OUTPUT — FIRST LINE
+
+The first line must be:
+
+`BACKEND DISCOVERY AUDIT — COMPLETE`
+
+or:
+
+`BACKEND DISCOVERY AUDIT — INCOMPLETE`
+
+Use INCOMPLETE only if repository/environment limitations prevent a meaningful backend inventory.
+
+---
+
+# 140. REQUIRED FINAL OUTPUT — EXECUTIVE SUMMARY
+
+Give a concise executive summary containing:
+
+- current backend maturity,
+- strongest areas,
+- most incomplete areas,
+- most important security risks,
+- main Database Phase dependencies,
+- main provider dependencies,
+- whether the backend can now be planned accurately.
+
+---
+
+# 141. REQUIRED FINAL OUTPUT — ARCHITECTURE
+
+Report:
+
+### Backend stack
+actual versions where provable.
+
+### Entry points
+
+### Architecture style
+
+### Major domain modules
+
+### Shared packages
+
+### Data-access pattern
+
+### Provider adapters
+
+### Background/realtime infrastructure
+
+---
+
+# 142. REQUIRED FINAL OUTPUT — CAPABILITY MATRIX
+
+Provide the complete capability matrix requested earlier.
+
+Use:
+
+✅ COMPLETE  
+🟡 PARTIAL  
+❌ MISSING  
+⚪ NOT SOURCE-BACKED  
+🔵 PROVIDER DEPENDENCY  
+🟣 DATABASE DEPENDENCY
+
+Do not mark something complete because a frontend page exists.
+
+---
+
+# 143. REQUIRED FINAL OUTPUT — AUTH & SECURITY
+
+Report:
+
+- auth architecture
+- session/token model
+- CSRF
+- CORS
+- RBAC
+- resource policies
+- Platform Admin boundary
+- tenant isolation
+- rate limiting
+- secrets
+- security findings
+
+---
+
+# 144. REQUIRED FINAL OUTPUT — DOMAIN STATUS
+
+For each major source-backed domain report:
+
+- status
+- important files/modules
+- backend functionality
+- tests
+- key gap
+
+Keep each concise.
+
+---
+
+# 145. REQUIRED FINAL OUTPUT — API
+
+Report:
+
+- route/domain inventory
+- consistency
+- validation
+- errors
+- pagination
+- response DTOs
+- OpenAPI status
+- legacy/duplicate routes
+
+---
+
+# 146. REQUIRED FINAL OUTPUT — FILES / PROVIDERS
+
+Report:
+
+- storage
+- uploads/downloads
+- email
+- push
+- realtime
+- OAuth
+- provider abstractions
+
+with actual source status.
+
+---
+
+# 147. REQUIRED FINAL OUTPUT — TESTS
+
+Report ACTUAL:
+
+- backend test files
+- test count
+- PASS/FAIL
+- skipped tests
+- environment limitations
+
+If you run tests.
+
+Do not reuse old numbers.
+
+---
+
+# 148. REQUIRED FINAL OUTPUT — BUILD QUALITY
+
+Report actual:
+
+- typecheck
+- lint
+- build
+
+with commands and results where available.
+
+---
+
+# 149. REQUIRED FINAL OUTPUT — GAP LEDGER
+
+Produce a prioritized ledger.
+
+Use IDs such as:
+
+`BE-001`
+`BE-002`
+`BE-003`
+
+For each:
+
+- title
+- severity
+- category
+- affected domain
+- evidence
+- backend impact
+- database dependency? yes/no
+- provider dependency? yes/no
+- recommended future phase
+
+Do not implement fixes.
+
+---
+
+# 150. REQUIRED FINAL OUTPUT — DATABASE HANDOFF
+
+Create a dedicated section:
+
+`DATABASE PHASE HANDOFF`
+
+List all database-related dependencies discovered.
+
+Do NOT solve them.
+
+This will later become input to the separate Database phase.
+
+---
+
+# 151. REQUIRED FINAL OUTPUT — PRODUCT GAPS
+
+List unsupported product concepts separately.
+
+Do not mix them with backend bugs.
+
+Examples:
+
+`PRODUCT GAP — Direct Messaging`
+
+rather than:
+
+`Backend broken`.
+
+---
+
+# 152. REQUIRED FINAL OUTPUT — BACKEND ROADMAP INPUT
+
+End with a compact recommendation for how the future backend plan SHOULD be structured, for example:
+
+- Foundation/Security
+- Core Platform
+- Academic Structure
+- Academic Workflows
+- Content/Files
+- Communication
+- Support
+- Reports/Exports
+- Native/Providers
+- Hardening
+
+Do NOT write the detailed plan yet.
+
+We will create that separately from your report.
+
+---
+
+# 153. REQUIRED FINAL OUTPUT — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree status
+- existing changes
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 154. SUCCESS CONDITION
+
+If the audit successfully gives enough evidence to plan backend completion, end with:
+
+`BACKEND INVENTORY READY FOR MASTER PLAN`
+
+Do NOT begin implementation.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin the complete backend discovery audit now.
+
+Inspect the actual repository deeply.
+
+Do not modify the backend.
+
+Do not modify the database.
+
+Do not create migrations.
+
+Do not add features.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Return an evidence-based backend inventory, capability matrix, security/architecture analysis, prioritized backend gap ledger, and Database Phase handoff.
+
+The purpose is to give us enough precise information to create the next deliverable:
+
+# CAMPUS BACKEND COMPLETION MASTER PLAN
+
+Do not create that plan automatically.
+
+Stop after:
+
+`BACKEND INVENTORY READY FOR MASTER PLAN`

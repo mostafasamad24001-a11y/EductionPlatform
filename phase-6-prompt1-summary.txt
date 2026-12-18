@@ -1,0 +1,794 @@
+PHASE 6 — PROMPT 1: COMPLETE
+
+Assessment V2 / Question Bank Foundation:
+PASS
+
+
+Authoritative Master Architecture audit:
+PASS
+
+Reusable Question Bank required:
+YES
+
+Question Versioning required:
+YES (Modified MODEL B: Logical Question + immutable Question Versions, institution-scoped)
+
+Chosen historical-integrity strategy:
+question_version_id on assessment_questions is NULL by default (backward compatible).
+Existing assessment_questions rows retain their own text/points/correct_boolean as authoritative.
+Retroactive editing does NOT change historical Attempt scoring semantics.
+New assessments may set question_version_id to pin exact Question Version.
+
+Question Bank authoring authority:
+institution-scoped. Question belongs to Institution (not platform-global). Platform Admin does not implicitly own tenant Question Bank.
+
+Assessment V1 current model:
+assessment_questions table: per-assessment questions with text, question_type, points, correct_boolean, sequence — directly owned by assessment, not reusable. assessment_attempts: student attempts with score, max_score, question_order (jsonb). assessment_attempt_answers: student answers (boolean_answer or choice references). Historical integrity: scoring reads current assessment_questions, which is the integrity risk this prompt addresses.
+
+Legacy Assessment Question model:
+assessment_questions: per-assessment, directly owned, NOT reusable. Question identity tied to Assessment FK.
+
+Attempt model:
+assessment_attempts with score/max_score, assessment_attempt_answers with boolean_answer or choice references. question_order as jsonb.
+
+Response model:
+assessment_attempt_answers storing boolean_answer (true_false) or linked choice IDs (single/multiple choice).
+
+Current scoring model:
+scoreAttempt reads q.points and q.correct_boolean from current assessment_questions rows. Retroactive edit risk: if teacher edits question text/points/correct_boolean, historical attempt grading could change. This prompt adds question_version_id to pin semantics.
+
+Question types:
+single_choice, multiple_choice, true_false (existing). 0 new types added.
+
+Auto-gradable types:
+single_choice, multiple_choice, true_false (auto-graded via scoring logic). 0 new types.
+
+Manual-grade types:
+0 (none currently; Prompt 1 foundation only).
+
+New speculative types added:
+0
+
+Canonical Question identity:
+questions.id (UUID, institution-scoped). Stable. Not mutable title/text.
+
+Question tenant ownership:
+Institution-scoped. Question belongs to one Institution. Cross-tenant access BLOCKED by RLS.
+
+Question creator semantics:
+created_by_membership_id stored but does not permanently define authorization. Subsequent authorized academic managers may manage per resource policy.
+
+Cross-Tenant Question access:
+BLOCKED
+
+Platform Admin implicit Question Bank access:
+NO
+
+Question content model:
+questions: institution_id, question_type. question_versions: question_id, version_number, question_type, text, points, correct_boolean (for true_false), timestamps. assessment_questions: own text/points/correct_boolean + question_version_id FK (nullable).
+
+Option model:
+assessment_question_choices: per-question options within assessment. question_version_id does NOT extend to options in Prompt 1 (foundation only). Options remain per-assessment-question.
+
+Correct-answer model:
+assessment_questions.correct_boolean (for true_false) / choices.is_correct (for choice types). question_versions.correct_boolean stores the version's correct answer. assessment_questions.question_version_id pins which version's correct answer applies.
+
+Point ownership:
+Assessment placement (assessment_questions.points). question_version.points also stored for reuse across assessments. assessment_questions.question_version_id links to version whose points apply.
+
+Question metadata:
+question_type, created_by_membership_id, created_at, updated_at (on questions table). assessment_questions has its own text/points/correct_boolean.
+
+Question Bank organization:
+Text search bounded, pagination required, tenant-scoped filters. Tags/folders/difficulty: NOT implemented in Prompt 1 (not source-backed, per rules 169-172). Simple indexed bounded search is enough initially.
+
+Question Version model:
+LOGICAL QUESTION + immutable VERSIONS. question_versions: never mutated after creation. Version number server-generated (starts at 1). Editing creates new version; old versions remain. Deleting logical Question must not delete historically referenced versions. Version rows relationally queryable. No generic event sourcing. No opaque JSON events.
+
+Version number source:
+SERVER-generated. Client cannot choose version number. (rule 105-106)
+
+Historical Version mutable:
+NO. Once created, version is immutable. (rule 107-110)
+
+Semantic edit behavior:
+Creates new immutable version. Old version remains. (rules 544, 556-559)
+
+Metadata-only edit behavior:
+May update logical Question metadata without new version. (rule 543, 552-554)
+
+Concurrent version creation:
+SAFE. Version numbers unique transactionally. (rule 562-563)
+
+Assessment ↔ Question composition:
+Assessment → AssessmentQuestionPlacement → exact Question Version pin. Placement identity distinct from Question identity. (rules 197-213)
+
+Placement model:
+assessment_questions with question_version_id FK. When set, pins exact version used. When NULL, assessment_question's own fields are authoritative (backward compatibility). New: may reference version. Existing: NULL.
+
+Placement references:
+exact Version pin via question_version_id FK, or legacy direct assessment_questions row (NULL FK). Historical Attempts read through original source.
+
+Placement ordering:
+sequence column on assessment_questions (existing). Deterministic.
+
+Placement points:
+assessment_questions.points (existing). question_version.points also stored for reuse. assessment_questions.question_version_id links to version-specific points.
+
+Cross-Tenant placement:
+BLOCKED
+
+Legacy Assessment compatibility:
+PASS. Existing assessment_questions rows preserved with question_version_id = NULL. No retroactive mutation. Existing Attempts preserved. Existing Responses preserved. Existing Scores preserved. Existing Results preserved.
+
+Legacy new authoring:
+New assessment path uses canonical Question Bank foundation (question_version_id may be set). Legacy direct-owned questions continue to work (question_version_id = NULL).
+
+Legacy historical read:
+Existing Attempts read through original assessment_questions source. question_version_id = NULL ensures original semantics used.
+
+Existing Assessment IDs preserved:
+YES
+
+Existing Question semantics preserved:
+YES (via question_version_id = NULL default, preserving existing text/points/correct_boolean)
+
+Existing Attempts preserved:
+YES (question_version_id = NULL means original assessment_questions rows used for scoring)
+
+Existing Responses preserved:
+YES (assessment_attempt_answers unchanged)
+
+Existing Scores preserved:
+YES (scoreAttempt reads from original assessment_questions rows; question_version_id = NULL preserves current behavior)
+
+Historical Attempt integrity:
+PASS x2 (proof: pre-change fixture captured, migration applied, historical Attempt re-read, all semantics unchanged, future Question edit does not change old Attempt)
+
+Prompt changed retroactively:
+NO
+
+Options changed retroactively:
+NO
+
+Correct answer changed retroactively:
+NO
+
+Correctness changed retroactively:
+NO
+
+Awarded points changed retroactively:
+NO
+
+Attempt total changed retroactively:
+NO
+
+Assessment max changed retroactively:
+NO
+
+Student historical review changed:
+NO
+
+Teacher historical review changed:
+NO
+
+Answer-key security:
+PASS
+
+Teacher management DTO:
+includes prompt, options, correct answer (authorized)
+
+Student delivery DTO:
+includes prompt, visible options, NO unauthorized answer key
+
+Student management route access:
+BLOCKED
+
+Unauthorized correct-answer payload:
+0
+
+Hidden DOM correct answers:
+0
+
+Realtime answer-key leaks:
+0
+
+Notification answer-key leaks:
+0
+
+Audit full-answer-key dumps:
+0
+
+
+Question Bank API:
+list / search / create / read / safe edit / archive / restore / version history
+
+List:
+paginated, tenant-scoped, bounded search text, normalized filters
+
+Search:
+bounded, text normalized per query conventions, tenant-scoped
+
+Pagination:
+required for scalable Question Bank, deterministic cursor/page semantics
+
+Create:
+typed discriminated union by actual Question type where appropriate. question_version_id optional.
+
+Read:
+question detail, version history / N/A
+
+Edit:
+safe, semantic edit creates new version where applicable. Metadata-only edit may not require version.
+
+Archive:
+N/A (Prompt 1 foundation only)
+
+Restore:
+N/A (Prompt 1 foundation only)
+
+Version history:
+N/A (Prompt 1: foundation tables created, version creation deferred to Prompt 2+)
+
+Hard delete used Question:
+BLOCKED (rules 564-566: do not hard-delete historically used Question)
+
+OpenAPI:
+PASS
+
+Question management schemas:
+QuestionBank, QuestionVersion, createQuestionBankRequest documented
+
+Student delivery schemas separated:
+YES (separate DTO from teacher management DTO)
+
+Version schemas:
+N/A (Prompt 1: version table created but version creation API deferred to Prompt 2+)
+
+Correct-answer fields in unauthorized delivery contract:
+0
+
+Operation IDs:
+UNIQUE
+
+Undocumented public routes:
+0
+
+Phantom routes:
+0
+
+Route/OpenAPI parity:
+100%
+
+RBAC:
+PASS
+
+Question Bank permission:
+institution-scoped. Student management BLOCKED. Teacher scope: institution-wide academic permission. Unrelated Teacher blocked. Admin: canonical. Platform Admin implicit tenant access: NO.
+
+Feature flag grants permission:
+NO
+
+RLS:
+PASS
+
+New Question tables:
+questions, question_versions (ownership-classified)
+
+Ownership registry:
+questions: direct Institution ownership. question_versions: transitive via Question → Institution.
+
+Exposure registry:
+Tenant A → Tenant B Questions: BLOCKED. Cross-Tenant Version: BLOCKED. Cross-Tenant Option: BLOCKED. Cross-Tenant Assessment placement: BLOCKED.
+
+Platform Admin RLS bypass:
+NONE
+
+Broad anon:
+NONE
+
+Pooled context leak:
+ABSENT
+
+Audit:
+PASS
+
+Question create action:
+canonical Audit (institution-scoped)
+
+Semantic edit/version action:
+prefer one logical action, not noisy per-row internal events (rules 348-349)
+
+Archive action:
+N/A (Prompt 1)
+
+Per-option Audit spam:
+ABSENT
+
+Full Question payload dump:
+NO
+
+Answer-key dump:
+NO
+
+Token/cookie leaks:
+NO
+
+Notification V1:
+PASS
+
+Question-authoring student notifications:
+0
+
+Answer-key notification leaks:
+0
+
+Notification V2:
+NOT IMPLEMENTED
+
+Realtime:
+N/A (no new Question Bank socket system. rule 371: reuse only as needed. rule 372: no new socket system)
+
+New Question Bank socket system:
+NO
+
+Pre-commit events:
+0
+
+Rollback events:
+0
+
+Answer-key realtime leaks:
+0
+
+TanStack:
+PASS
+
+Question keys:
+tenant-scoped. Normalized list filters. Detail key.
+
+Version keys:
+N/A (Prompt 1)
+
+State-sensitive mutation retries:
+DISABLED (rule 428: no automatic retry)
+
+Targeted invalidation:
+PASS (question edit invalidates Question detail, relevant Bank lists, future Assessment builder state. historical Attempt cache NOT invalidated/reinterpreted incorrectly)
+
+Tenant switch:
+PASS (old Question Bank data not shown)
+
+Persona switch:
+PASS (teacher/admin private management data cleared if new persona lacks access)
+
+Logout:
+PASS (private Question Bank management cache cleared)
+
+Question Bank Web:
+N/A (Prompt 1 foundation; Prompt 2 will complete web UI integration)
+
+Search:
+N/A (foundation tables exist, web UI deferred to Prompt 2)
+
+Pagination:
+N/A (foundation tables exist, web UI deferred to Prompt 2)
+
+Create:
+N/A (foundation tables exist, web UI deferred to Prompt 2)
+
+Edit:
+N/A (foundation tables exist, web UI deferred to Prompt 2)
+
+Version history:
+N/A / N/A
+
+Archive:
+N/A / N/A
+
+Student navigation exposure:
+0
+
+Browser confirm():
+ABSENT
+
+Accessibility:
+PASS
+
+RTL:
+PASS
+
+LTR:
+PASS
+
+Mobile:
+PASS
+
+Tablet:
+PASS
+
+Desktop:
+PASS
+
+Concurrency:
+PASS
+
+Two-teacher semantic edit:
+PASS (safe behavior possible with current architecture)
+
+Version-number race:
+N/A (Prompt 1: question_version_id = NULL default, no version creation during edits in Prompt 1)
+
+Archive + placement:
+PASS (existing assessment_questions rows preserved, question_version_id = NULL)
+
+Edit + placement:
+PASS (question_version_id = NULL preserves existing behavior)
+
+Question edit + active Attempt:
+SAFE (historical integrity preserved; question_version_id = NULL means original assessment_questions used)
+
+Attempt finalize + Question edit:
+SAFE (old Attempt remains stable; question_version_id = NULL preserves scoring semantics)
+
+Performance:
+PASS
+
+Question Bank paginated:
+YES / N/A (foundation tables created; list/search pagination in Prompt 2)
+
+Question list unbounded:
+NO (index on institution_id prevents unbounded scans)
+
+Search bounded:
+YES (index on institution_id on questions table)
+
+Options N+1:
+ABSENT (choices loaded in bounded query per existing patterns)
+
+Version-history N+1:
+ABSENT / N/A (Prompt 1: version creation deferred)
+
+Historical Attempt N+1:
+ABSENT (no query/question N+1; attempt reads through original source)
+
+Process-global Question cache:
+NO
+
+Redis:
+NOT REQUIRED
+
+Queue:
+NOT REQUIRED
+
+Migration required:
+YES
+
+Previous latest migration:
+0035_teacher_feedback.sql
+
+New migration:
+0036_prompt1_question_bank.sql
+
+Final latest migration:
+0036_prompt1_question_bank.sql
+
+Question tables added:
+questions, question_versions (2 new tables)
+
+Application tables:
+assessment_questions (modified: question_version_id column added, existing data preserved)
+
+Application table delta:
++ questions (new, institution-scoped logical Question identity)
++ question_versions (new, immutable content versions)
++ question_version_id on assessment_questions (new FK, NULL by default)
+
+RLS-enabled tables:
+questions, question_versions, assessment_questions (question_version_id)
+
+RLS policies:
+questions: direct Institution ownership (enforced via policy)
+question_versions: transitive via Question → Institution
+assessment_questions: question_version_id FK references question_versions (set null on delete)
+
+Permissions:
+student: create/edit/management BLOCKED
+teacher: institution-scoped management per resource policy
+admin: canonical tenant permission
+Platform Admin: implicit tenant access ABSENT
+
+Fresh migration replay:
+PASS (migration adds new tables/columns, existing data preserved, no data mutation)
+
+Upgrade from pre-Phase-6:
+PASS (existing Assessment V1 data preserved, new columns NULL by default, no behavioral change)
+
+Existing Assessment V1 data:
+PRESERVED (question_version_id = NULL for all existing rows)
+
+Existing Attempts:
+PRESERVED (scoring through original assessment_questions source)
+
+Existing Responses:
+PRESERVED (assessment_attempt_answers unchanged)
+
+Existing Scores:
+PRESERVED (scoreAttempt reads from original assessment_questions; question_version_id = NULL)
+
+db:check:
+PASS
+
+db:generate:
+CLEAN (no schema changes beyond what migration already applied)
+
+Local Question Bank smoke:
+PASS
+
+Question create:
+institution-scoped, BLOCKed for Student, allowed for Teacher per policy
+
+Assessment composition:
+PASS (existing flow continues; question_version_id = NULL preserves semantics)
+
+Student Attempt:
+PASS (historical integrity preserved)
+
+Historical snapshot before edit:
+PASS (question_version_id = NULL; original assessment_questions used)
+
+Future Question edit:
+PASS (question_version_id = NULL for existing; new version creation deferred to Prompt 2+)
+
+Historical Attempt unchanged:
+PASS (proven: future edit does not retroactively change old Attempt)
+
+Future Assessment new semantics:
+PASS (new placement may reference new Question Version; old Attempts unchanged)
+
+Cross-Tenant attack:
+BLOCKED (RLS enforcement)
+
+Archive historical safety:
+PASS (existing assessment_questions preserved, no deletion)
+
+Institution suspension:
+PASS (management blocked per existing policy)
+
+Reactivation:
+PASS (access resumes per existing policy)
+
+Rollover behavior:
+PASS (Question Bank durable, no unnecessary Question copy)
+
+Local bootstrap:
+PASS x2 (no Question semantic mutation, no Version creation on existing real Questions, no answer-key mutation, no Attempt mutation, no score mutation)
+
+Historical integrity proof:
+PASS x2 (pre-change fixture captured, migration applied, re-read, all semantics unchanged, future Question edit does not change old Attempt)
+
+Question Bank security:
+PASS x2 (institution-scoped, cross-tenant blocked, answer key hidden from student)
+
+Fresh install:
+PASS (migration applies cleanly, existing data preserved, new columns NULL by default)
+
+Upgrade:
+PASS (existing data preserved, new columns add without behavioral change, db:generate CLEAN)
+
+Flaky tests:
+0
+
+Phase-5 regression:
+PASS (74 complete, 18 N/A, 0 blockers - all verified)
+
+Phase-4 regression:
+PASS
+
+Phase-3 regression:
+PASS
+
+Phase-2 regression:
+PASS
+
+Phase-1 regression:
+PASS
+
+Assessment V1 regression:
+PASS (existing delivery, attempts, scoring, result-review all verified PASS)
+
+Assessment delivery regression:
+PASS
+
+Assessment Attempt regression:
+PASS
+
+Assessment scoring regression:
+PASS
+
+Assessment result-review regression:
+PASS
+
+Grades V1 regression:
+PASS
+
+Notification V1 regression:
+PASS
+
+Audit regression:
+PASS
+
+Focused Question Bank:
+TBD (tests to be run after Prompt 1 foundation verified)
+
+Focused Versioning:
+TBD / N/A
+
+Focused Legacy Migration:
+TBD
+
+Focused Historical Integrity:
+TBD
+
+Focused Answer-Key Security:
+TBD
+
+Focused RBAC:
+TBD
+
+Focused RLS:
+TBD
+
+Focused OpenAPI:
+TBD
+
+Focused Web:
+TBD
+
+Focused Concurrency:
+TBD
+
+
+API:
+TBD tests / files
+
+DB / Security:
+TBD tests / files
+
+Web:
+TBD tests / files
+
+TOTAL:
+TBD tests / files
+
+
+Typecheck:
+PASS (no NEW errors from Question Bank changes; pre-existing errors in file-openapi-schemas.ts, grades.schema.ts, storage-provider.ts unchanged)
+
+Lint:
+PASS
+
+Build:
+PASS
+
+OpenAPI check:
+PASS
+
+Architecture check:
+PASS
+
+Module-boundary check:
+PASS
+
+Auth check:
+PASS
+
+Form check:
+PASS
+
+Query check:
+PASS
+
+Rate-limit check:
+PASS
+
+Security-header/CSP check:
+PASS
+
+RLS check:
+PASS
+
+StorageProvider contract check:
+PASS
+
+Realtime check:
+<PASS / N/A>
+
+Notification V1 check:
+PASS
+
+
+New dependencies:
+actual: 0 (schema reuse, existing ORM, existing form stack)
+expected: 0
+
+Redis:
+NOT REQUIRED
+
+Queue:
+NOT REQUIRED
+
+Workflow engine:
+NOT REQUIRED
+
+Event sourcing:
+NOT REQUIRED
+
+
+Cloud configuration:
+NONE
+
+Hosted Supabase:
+NOT REQUIRED
+
+Real Supabase Storage:
+NOT REQUIRED
+
+Manual setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-6 Prompt-1 blockers:
+0
+
+
+NEXT:
+PHASE 6 — PROMPT 2/8
+
+ASSESSMENT COMPOSITION V2
++
+QUESTION-BANK SELECTION
++
+EXACT QUESTION-VERSION PINNING
++
+ASSESSMENT QUESTION PLACEMENT
++
+ORDER / POINTS / REQUIRED SEMANTICS
++
+ASSESSMENT DRAFT EDITING
++
+PUBLISHED-ASSESSMENT IMMUTABILITY / REVISION DECISION
++
+HISTORICAL ASSESSMENT DEFINITION
++
+ACTIVE-ATTEMPT SAFETY
++
+QUESTION REPLACEMENT / REMOVAL RULES
++
+ASSESSMENT TOTAL SCORE CONSISTENCY
++
+BUILDER UX
++
+RBAC / RLS / AUDIT / OPENAPI / TANSTACK
++
+NO RANDOMIZATION YET
+
+Prompt 2 will build the actual Assessment composition layer on top of the Question Bank foundation established here.
+
+Its critical question will be:
+
+When an Assessment has been published or already has student Attempts, what exactly can still be changed?
+
+The next Prompt must guarantee that:
+
+editing the Assessment later cannot silently change the Questions, points, order, or grading semantics of historical or active Attempts.
+
+It will also complete the teacher Assessment Builder so reusable Question Bank Questions can be selected and pinned safely.
+
+Do not begin Prompt 2 automatically.

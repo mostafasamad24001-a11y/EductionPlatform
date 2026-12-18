@@ -1,0 +1,357 @@
+{
+  "generatedAt": "2026-12-18T17:49:31.440Z",
+  "results": [
+    {
+      "profile": "medium",
+      "dbName": "p29_medium",
+      "workflows": [
+        {
+          "id": "API-notifications-inbox",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 75.38,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-notifications-unread-count",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 2.22,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-gradebook-data",
+          "statements": {
+            "execute": 1,
+            "select": 1,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 2,
+          "roundTrips": 1,
+          "wallMs": 21.069,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-grade-roster",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 17.116,
+          "returnedRows": 20
+        },
+        {
+          "id": "API-manager-offerings",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 10.57,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-attendance-report",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 14.397,
+          "returnedRows": 20
+        },
+        {
+          "id": "API-attendance-offering-meta",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 2.115,
+          "returnedRows": 1
+        }
+      ],
+      "n1": {
+        "workflow": "attendance-alert.syncForEnrollmentIds",
+        "source": "apps/api/src/modules/attendance/attendance-alert.service.ts:317-341",
+        "runs": [
+          {
+            "n": 1,
+            "statements": {
+              "execute": 3,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 3,
+            "roundTrips": 3,
+            "wallMs": 8.769
+          },
+          {
+            "n": 5,
+            "statements": {
+              "execute": 7,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 7,
+            "roundTrips": 7,
+            "wallMs": 4.731
+          },
+          {
+            "n": 10,
+            "statements": {
+              "execute": 12,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 12,
+            "roundTrips": 12,
+            "wallMs": 6.461
+          },
+          {
+            "n": 20,
+            "statements": {
+              "execute": 22,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 22,
+            "roundTrips": 22,
+            "wallMs": 6.98
+          }
+        ],
+        "statementsPerAdditionalStudent": 1,
+        "confirmed": true
+      },
+      "errors": []
+    },
+    {
+      "profile": "large",
+      "dbName": "p29_large",
+      "workflows": [
+        {
+          "id": "API-notifications-inbox",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 76.213,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-notifications-unread-count",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 2.393,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-gradebook-data",
+          "statements": {
+            "execute": 1,
+            "select": 1,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 2,
+          "roundTrips": 1,
+          "wallMs": 16.747,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-grade-roster",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 9.969,
+          "returnedRows": 21
+        },
+        {
+          "id": "API-manager-offerings",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 9.128,
+          "returnedRows": 1
+        },
+        {
+          "id": "API-attendance-report",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 14.012,
+          "returnedRows": 30
+        },
+        {
+          "id": "API-attendance-offering-meta",
+          "statements": {
+            "execute": 1,
+            "select": 0,
+            "insert": 0,
+            "update": 0,
+            "delete": 0,
+            "transaction": 0
+          },
+          "total": 1,
+          "roundTrips": 1,
+          "wallMs": 1.657,
+          "returnedRows": 1
+        }
+      ],
+      "n1": {
+        "workflow": "attendance-alert.syncForEnrollmentIds",
+        "source": "apps/api/src/modules/attendance/attendance-alert.service.ts:317-341",
+        "runs": [
+          {
+            "n": 1,
+            "statements": {
+              "execute": 3,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 3,
+            "roundTrips": 3,
+            "wallMs": 4.924
+          },
+          {
+            "n": 5,
+            "statements": {
+              "execute": 7,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 7,
+            "roundTrips": 7,
+            "wallMs": 2.327
+          },
+          {
+            "n": 10,
+            "statements": {
+              "execute": 12,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 12,
+            "roundTrips": 12,
+            "wallMs": 4.926
+          },
+          {
+            "n": 20,
+            "statements": {
+              "execute": 22,
+              "select": 0,
+              "insert": 0,
+              "update": 0,
+              "delete": 0,
+              "transaction": 0
+            },
+            "total": 22,
+            "roundTrips": 22,
+            "wallMs": 15.949
+          }
+        ],
+        "statementsPerAdditionalStudent": 1,
+        "confirmed": true
+      },
+      "errors": []
+    }
+  ]
+}

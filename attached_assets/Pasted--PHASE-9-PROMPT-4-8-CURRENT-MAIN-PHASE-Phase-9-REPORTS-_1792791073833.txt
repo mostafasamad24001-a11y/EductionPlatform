@@ -1,0 +1,6005 @@
+نكمل الآن:
+
+PHASE 9 — PROMPT 4/~8
+
+CURRENT MAIN PHASE:
+Phase 9 — REPORTS V2 + EXPORTS
+
+COMPLETED:
+Prompt 1/~8 — Reports V2 Foundation
+Prompt 2/~8 — Attendance Reports V2
+Prompt 3/~8 — Grades / Gradebook Reports V2
+
+CURRENT:
+Prompt 4/~8 — Assignments + Assessments + Academic Progress Reports V2
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+4 Prompts في Phase 9.
+
+الخطة المتبقية تقريبًا:
+
+Prompt 5/~8
+EXPORT FOUNDATION
++
+CSV / XLSX / PDF WHERE SOURCE-BACKED
+
+Prompt 6/~8
+EXPORT OPERATIONS
++
+LARGE DATASETS
++
+DOWNLOAD SECURITY
++
+ASYNC / HISTORY DECISION WHERE SOURCE-BACKED
+
+Prompt 7/~8
+PHASE-9 ADVERSARIAL HARDENING
+
+Prompt 8/~8
+FINAL 100% INTEGRATED PHASE-9 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after Prompt 3.
+
+Do NOT rebuild:
+
+Reports V2 Foundation
+Attendance Reports V2
+Grade Reports V2
+Assignments V2
+Assessments V2
+Question Bank
+Gradebook V2
+
+Inspect actual repository state first.
+
+Do NOT assume exact:
+
+file names
+route names
+migration numbers
+table names
+permission names
+enum names
+test counts
+
+from this prompt.
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+
+هذا البرومبت خاص بـ:
+
+ASSIGNMENT REPORTS V2
++
+ASSESSMENT REPORTS V2
++
+ACADEMIC PROGRESS COMPOSITE ONLY IF SOURCE-BACKED
+
+
+ولا نريد الآن:
+
+CSV
+XLSX
+PDF
+Export Center
+async export workers
+scheduled reports
+emailed reports
+custom analytics builder
+
+إلا ما هو موجود فعلاً كـlegacy compatibility ولا يجوز كسره.
+
+
+أهم قاعدة:
+
+ASSIGNMENT REPORT
+≠
+NEW ASSIGNMENT LIFECYCLE ENGINE
+
+
+ASSESSMENT REPORT
+≠
+NEW ASSESSMENT SCORING ENGINE
+
+
+ACADEMIC PROGRESS
+≠
+NEW ACADEMIC SCORE FORMULA
+
+
+نريد Reports أن تكون projection/read layer فوق الـcanonical domains التي أنهيناها سابقًا.
+
+
+Assignment Report must reuse:
+
+Assignment lifecycle
+Submission lifecycle
+Due-date semantics
+Late semantics
+Missing/not-submitted semantics
+Submission Grade evidence
+Attachment/private-file boundaries
+
+Assessment Report must reuse:
+
+Assessment composition
+Attempt lifecycle
+Attempt limits
+Timing
+Submission/finalization
+Scoring
+Grading completion
+Result release
+Historical question/version binding
+
+Academic Progress, إذا كان source-backed، يجب أن يكون:
+
+COMPOSITION OF CANONICAL ATTENDANCE + GRADE + ASSIGNMENT + ASSESSMENT REPORT SEMANTICS
+
+وليس formula جديدة من اختراع Reports.
+
+
+كذلك:
+
+SUBMITTED
+≠
+GRADED
+
+GRADED
+≠
+RELEASED
+
+NOT_SUBMITTED
+≠
+SCORE_ZERO
+
+LATE
+≠
+MISSING
+
+ATTEMPT_STARTED
+≠
+ATTEMPT_SUBMITTED
+
+ATTEMPT_SUBMITTED
+≠
+SCORED
+
+SCORED
+≠
+GRADING_COMPLETE
+
+GRADING_COMPLETE
+≠
+RESULT_RELEASED
+
+
+والـStudent لا يجوز أن يحصل على:
+
+peer submission data
+peer assessment attempts
+unreleased results
+answer keys
+correct answers
+grading rubrics/internal feedback if hidden
+Teacher internal data
+
+من خلال Reports.
+
+
+النص كامل من البداية إلى النهاية داخل كتلة واحدة قابلة للنسخ.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 9 — REPORTS V2 + EXPORTS
+
+PROMPT 4 OF APPROXIMATELY 8
+
+ASSIGNMENTS + ASSESSMENTS + ACADEMIC PROGRESS REPORTS V2
++
+MASTER-ARCHITECTURE REQUIREMENT AUDIT
++
+REPORTS-V2 FOUNDATION REUSE
++
+PHASE-5 ASSIGNMENT / SUBMISSION RECONCILIATION
++
+PHASE-6 ASSESSMENT / ATTEMPT / SCORING RECONCILIATION
++
+PHASE-9 ATTENDANCE REPORT REUSE
++
+PHASE-9 GRADE REPORT REUSE
++
+NO DUPLICATE ASSIGNMENT LIFECYCLE
++
+NO DUPLICATE SUBMISSION LIFECYCLE
++
+NO DUPLICATE DUE / LATE FORMULA
++
+NO DUPLICATE ASSESSMENT ATTEMPT LOGIC
++
+NO DUPLICATE SCORING
++
+NO DUPLICATE ATTEMPT SELECTION
++
+NO ANSWER-KEY LEAK
++
+NO CORRECT-ANSWER LEAK
++
+NO UNRELEASED RESULT LEAK
++
+ASSIGNMENT REPORT FAMILY
++
+SUBMISSION STATUS REPORTS
++
+DUE / LATE / MISSING / SUBMITTED / GRADED SEMANTICS
++
+ASSIGNMENT SOURCE AUTHORITY
++
+SUBMISSION SOURCE AUTHORITY
++
+ASSESSMENT REPORT FAMILY
++
+ATTEMPT STATUS REPORTS
++
+STARTED / IN_PROGRESS / SUBMITTED / FINALIZED SEMANTICS
++
+SCORED / GRADING_COMPLETE / RELEASED SEMANTICS
++
+MULTIPLE ATTEMPT SEMANTICS
++
+CANONICAL ATTEMPT SELECTION
++
+ASSESSMENT RESULT PRIVACY
++
+STUDENT OWN ASSIGNMENT REPORT
++
+TEACHER / OFFERING ASSIGNMENT REPORT
++
+TENANT-ADMIN ASSIGNMENT REPORT
++
+STUDENT OWN ASSESSMENT REPORT
++
+TEACHER / OFFERING ASSESSMENT REPORT
++
+TENANT-ADMIN ASSESSMENT REPORT
++
+ACADEMIC PROGRESS COMPOSITE ONLY WHERE SOURCE-BACKED
++
+NO INVENTED PROGRESS SCORE
++
+NO INVENTED GPA
++
+NO INVENTED RANK
++
+NO INVENTED ENGAGEMENT SCORE
++
+NO INVENTED COMPLETION INDEX
++
+ACADEMIC YEAR
++
+PROGRAM / LEVEL / COHORT / OFFERING
++
+STUDENT FILTER
++
+DATE RANGE WHERE SOURCE-BACKED
++
+STATUS FILTERS
++
+SUMMARY METRICS
++
+DETAIL ROWS
++
+PAGINATION
++
+SORTING
++
+ROLE-SAFE PROJECTIONS
++
+SERVER-AUTHORITATIVE FILTERS
++
+SERVER-AUTHORITATIVE AGGREGATES
++
+RLS
++
+RBAC
++
+RESOURCE AUTHORIZATION
++
+API
++
+OPENAPI
++
+SHARED ZOD
++
+TANSTACK QUERY
++
+WEB
++
+ACCESSIBILITY
++
+RTL / LTR
++
+RESPONSIVE
++
+CACHE ISOLATION
++
+READ-ONLY REPORTING
++
+REALTIME INVALIDATION DECISION
++
+RATE LIMIT
++
+NO N+1
++
+PERFORMANCE
++
+FAILURE INJECTION
++
+CONCURRENCY
++
+FRESH INSTALL
++
+LEGACY UPGRADE
++
+FULL REGRESSION
++
+NO EXPORTS YET
++
+LOCAL-FIRST ONLY
++
+NO CLOUD
++
+NO COMMIT / PUSH
+
+
+Continue from the repository after successful completion of:
+
+PHASE 0 — LOCAL-FIRST FOUNDATION
+COMPLETE
+
+PHASE 1 — SECURITY / DATA FOUNDATION
+COMPLETE
+
+PHASE 2 — CORE ARCHITECTURE + SECURITY
+COMPLETE
+
+PHASE 3 — INSTITUTION CONFIGURATION + PLATFORM OPERATIONS
+COMPLETE
+
+PHASE 4 — ACADEMIC LIFECYCLE + CALENDAR
+CLOSED
+
+PHASE 5 — ASSIGNMENTS V2 + GENERALIZED STORAGE
+CLOSED
+
+PHASE 6 — ASSESSMENTS V2 + QUESTION BANK
+CLOSED
+
+PHASE 7 — GRADES V2 / WEIGHTED GRADEBOOK
+CLOSED
+
+PHASE 8 — ATTENDANCE INTELLIGENCE + NOTIFICATIONS V2 + SUPPORT
+CLOSED
+
+PHASE 9 — PROMPT 1
+REPORTS V2 FOUNDATION
+COMPLETE
+
+PHASE 9 — PROMPT 2
+ATTENDANCE REPORTS V2
+COMPLETE
+
+PHASE 9 — PROMPT 3
+GRADES / GRADEBOOK REPORTS V2
+COMPLETE
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 9 — Reports V2 + Exports
+
+CURRENT PROMPT:
+4 of approximately 8
+
+PHASE 9 COMPLETED BEFORE THIS PROMPT:
+3 / ~8
+
+PHASE 9 REMAINING AFTER SUCCESS:
+~4 / ~8
+
+Do not begin Prompt 5 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Implement canonical Reports V2 for:
+
+1. Assignments
+2. Student Submissions
+3. Assessments
+4. Attempts
+5. Scoring / grading-completion / result-release state
+6. Academic Progress composite only where explicitly source-backed.
+
+The implementation must prove that:
+
+7. Assignment Reports reuse canonical Assignment lifecycle.
+8. Submission Reports reuse canonical Submission lifecycle.
+9. Due/late semantics are not reimplemented.
+10. Missing/not-submitted semantics are not invented.
+11. Assignment grading remains source-owned.
+12. Assessment Reports reuse canonical Assessment lifecycle.
+13. Attempt Reports reuse canonical Attempt lifecycle.
+14. Assessment Reports do not rescore attempts.
+15. Reports use canonical Attempt selection where an aggregate/report requires one Attempt.
+16. Submitted does not equal scored.
+17. Scored does not automatically equal grading complete.
+18. grading complete does not automatically equal released.
+19. Student Reports never leak unreleased results.
+20. Student Reports never leak answer keys/correct answers.
+21. Teacher access remains resource-scoped.
+22. Tenant Admin remains tenant-scoped.
+23. Platform Admin does not receive implicit academic report access.
+24. Reports remain read-only.
+25. Academic Progress does not introduce duplicate academic formulas.
+26. Exports remain deferred.
+
+
+================================================================
+ABSOLUTE ASSIGNMENT REPORT RULE
+================================================================
+
+ASSIGNMENT REPORT
+=
+PROJECTION OF CANONICAL ASSIGNMENT / SUBMISSION DOMAIN
+
+NOT:
+
+NEW ASSIGNMENT STATE MACHINE.
+
+
+Before implementing:
+
+LOCATE the actual canonical Phase-5 lifecycle.
+
+Reuse its definitions for:
+
+- assignment status
+- availability
+- due dates
+- submission state
+- submittedAt
+- late semantics
+- withdrawn/cancelled/archived state
+- grading state
+- source-linked Grade evidence
+- attachment privacy.
+
+
+================================================================
+ABSOLUTE ASSESSMENT REPORT RULE
+================================================================
+
+ASSESSMENT REPORT
+=
+PROJECTION OF CANONICAL ASSESSMENT / ATTEMPT / SCORING DOMAIN
+
+NOT:
+
+NEW ASSESSMENT ENGINE.
+
+
+Reports must not:
+
+- create Attempt
+- resume Attempt
+- finalize Attempt
+- score Attempt
+- grade unanswered Questions
+- select current Question version
+- substitute a newer Question version
+- reveal correct answers
+- release results.
+
+
+================================================================
+ABSOLUTE ACADEMIC PROGRESS RULE
+================================================================
+
+If Academic Progress is source-backed:
+
+ACADEMIC PROGRESS
+=
+COMPOSITION OF CANONICAL REPORT DATA
+
+Potentially:
+
+Attendance
++
+Grades
++
+Assignments
++
+Assessments
+
+but only according to source.
+
+Do NOT invent:
+
+progress score
+engagement score
+completion percentage across unrelated domains
+student ranking
+success probability
+AI risk score
+GPA
+weighted academic index.
+
+
+================================================================
+PART A — MASTER ARCHITECTURE AUDIT
+================================================================
+
+1. Re-read authoritative source.
+
+2. Search:
+
+assignment report
+assignments report
+submission report
+student submission
+late submissions
+missing assignment
+overdue
+assignment completion
+assessment report
+assessment results
+attempt report
+quiz report
+exam report
+attempt status
+assessment performance
+academic progress
+student progress
+performance report
+course progress
+completion report.
+
+3. Search lifecycle terms:
+
+draft
+published
+open
+closed
+due
+late
+submitted
+not submitted
+graded
+ungraded
+released
+archived
+cancelled.
+
+4. Search Assessment states:
+
+attempt
+started
+in progress
+submitted
+finalized
+scored
+grading complete
+released
+answer key
+review.
+
+5. Search Academic Progress semantics.
+
+6. Search audience:
+
+Student
+Teacher
+Admin
+Platform Admin.
+
+7. Extract only source-backed report requirements.
+
+8. Build requirement matrix.
+
+9. Classify each:
+
+ASSIGNMENT_REPORT
+ASSESSMENT_REPORT
+ACADEMIC_PROGRESS
+EXPORT_LATER
+NOT_SOURCE_BACKED.
+
+
+================================================================
+PART B — AUDIT REPORTS FOUNDATION
+================================================================
+
+10. Inspect actual Prompt-1 Reports architecture.
+
+11. report definitions.
+
+12. auth.
+
+13. academic context.
+
+14. filters.
+
+15. date range.
+
+16. sorting.
+
+17. pagination.
+
+18. DTO patterns.
+
+19. Web shell.
+
+20. OpenAPI.
+
+21. TanStack.
+
+22. Reuse.
+
+
+================================================================
+PART C — AUDIT ASSIGNMENT DOMAIN
+================================================================
+
+23. Locate Assignment model.
+
+24. assignment lifecycle/status.
+
+25. publish/availability rules.
+
+26. due date.
+
+27. close date / N/A.
+
+28. Student Submission model.
+
+29. submission lifecycle.
+
+30. submittedAt.
+
+31. late semantics.
+
+32. missing/not-submitted semantics.
+
+33. draft semantics.
+
+34. grading state.
+
+35. feedback.
+
+36. rubric / N/A.
+
+37. attachments.
+
+38. Student submission files.
+
+39. source-linked Grade evidence.
+
+40. Teacher scope.
+
+41. Student projection.
+
+42. API.
+
+43. tests.
+
+44. RLS.
+
+45. permissions.
+
+
+================================================================
+PART D — AUDIT ASSESSMENT DOMAIN
+================================================================
+
+46. Locate Assessment model.
+
+47. assessment lifecycle.
+
+48. composition.
+
+49. Question/version binding.
+
+50. delivery rules.
+
+51. Attempt model.
+
+52. attempt start.
+
+53. attempt status.
+
+54. timer/expiry.
+
+55. attempt limits.
+
+56. finalization.
+
+57. answer persistence.
+
+58. scoring.
+
+59. manual grading / N/A.
+
+60. grading completion.
+
+61. result release.
+
+62. review visibility.
+
+63. answer-key visibility.
+
+64. multiple Attempt semantics.
+
+65. Gradebook adapter.
+
+66. API.
+
+67. RLS.
+
+68. permissions.
+
+69. tests.
+
+
+================================================================
+PART E — ASSIGNMENT STATE MAP
+================================================================
+
+Derive exact source meanings for:
+
+70. DRAFT.
+
+71. PUBLISHED.
+
+72. AVAILABLE.
+
+73. UPCOMING.
+
+74. OPEN.
+
+75. DUE.
+
+76. OVERDUE.
+
+77. CLOSED.
+
+78. ARCHIVED.
+
+79. CANCELLED.
+
+80. any actual repository states.
+
+Do not invent.
+
+
+================================================================
+PART F — SUBMISSION STATE MAP
+================================================================
+
+Derive exact meanings for:
+
+81. NOT_SUBMITTED.
+
+82. SUBMITTED.
+
+83. LATE.
+
+84. ON_TIME.
+
+85. DRAFT_SUBMISSION / N/A.
+
+86. RETURNED / N/A.
+
+87. GRADED.
+
+88. SUBMITTED_UNGRADED.
+
+89. GRADING_PENDING.
+
+90. WITHDRAWN / N/A.
+
+91. RESUBMITTED / N/A.
+
+92. other actual states.
+
+Do not invent.
+
+
+================================================================
+PART G — DUE / LATE SEMANTICS
+================================================================
+
+93. Locate one canonical due-date helper/service.
+
+94. Determine timezone.
+
+95. due instant/date.
+
+96. late boundary.
+
+97. grace period / N/A.
+
+98. extension / N/A.
+
+99. Student-specific extension / N/A.
+
+100. submission after due.
+
+101. submission before due.
+
+102. exact equality boundary.
+
+103. Do not reimplement in Reports.
+
+
+================================================================
+PART H — ASSIGNMENT MISSING SEMANTICS
+================================================================
+
+104. Missing Assignment submission is not automatically Grade zero.
+
+105. Use Submission/Grade domain semantics.
+
+106. Report may show "not submitted" or "missing" only according to canonical source.
+
+107. Do not infer Grade.
+
+
+================================================================
+PART I — ASSIGNMENT GRADED SEMANTICS
+================================================================
+
+108. Submission exists.
+
+109. Grade evidence exists.
+
+110. feedback/rubric completion.
+
+111. canonical graded state.
+
+112. Report consumes exact state.
+
+
+================================================================
+PART J — ASSIGNMENT REPORT FAMILY
+================================================================
+
+Determine source-backed report types.
+
+Candidates only:
+
+113. Student Own Assignment Report.
+
+114. Teacher / Offering Assignment Report.
+
+115. Tenant Admin Assignment Report.
+
+116. Submission Status Report.
+
+117. Late / Missing Assignment Report.
+
+118. Assignment completion summary.
+
+119. Do not implement all unless source requires.
+
+
+================================================================
+PART K — STUDENT ASSIGNMENT REPORT
+================================================================
+
+If source-backed:
+
+120. Student identity server-derived.
+
+121. own Assignments only.
+
+122. Academic Year.
+
+123. Offering.
+
+124. status filters where supported.
+
+125. due date.
+
+126. submission state.
+
+127. submittedAt.
+
+128. late state.
+
+129. Grade state.
+
+130. released Grade visibility exact.
+
+131. feedback only if Student already authorized.
+
+132. attachments only through existing Assignment UI, not necessarily Report.
+
+133. no peer data.
+
+
+================================================================
+PART L — STUDENT ASSIGNMENT SUMMARY
+================================================================
+
+Only source-backed:
+
+134. total relevant Assignments.
+
+135. upcoming.
+
+136. due.
+
+137. submitted.
+
+138. on-time.
+
+139. late.
+
+140. not submitted.
+
+141. graded.
+
+142. pending grading.
+
+143. completion rate / only if source defines.
+
+144. No invented productivity score.
+
+
+================================================================
+PART M — ASSIGNMENT COMPLETION RATE
+================================================================
+
+If source defines:
+
+145. locate denominator.
+
+146. archived/cancelled assignments.
+
+147. future Assignments.
+
+148. optional Assignment / N/A.
+
+149. Student not eligible for Assignment.
+
+150. do not invent denominator.
+
+
+================================================================
+PART N — TEACHER ASSIGNMENT REPORT
+================================================================
+
+If source-backed:
+
+151. Report permission.
+
+152. Teacher manages Offering.
+
+153. Assignment belongs Offering.
+
+154. Student population authorized.
+
+155. Assignment summary.
+
+156. submission status distribution.
+
+157. Student rows.
+
+158. pagination.
+
+159. Student drilldown in scope.
+
+
+================================================================
+PART O — TEACHER SUBMISSION DISTRIBUTION
+================================================================
+
+If source-backed:
+
+160. submitted on time.
+
+161. late.
+
+162. not submitted.
+
+163. graded.
+
+164. pending.
+
+165. no data.
+
+166. Define overlapping/non-overlapping categories explicitly.
+
+167. Do not double-count a late graded Submission into mutually exclusive summary unless metric intentionally allows multiple dimensions.
+
+
+================================================================
+PART P — TENANT ADMIN ASSIGNMENT REPORT
+================================================================
+
+168. Tenant only.
+
+169. hierarchy filters.
+
+170. Offering.
+
+171. Assignment.
+
+172. Student.
+
+173. status.
+
+174. no cross-Tenant.
+
+
+================================================================
+PART Q — ASSIGNMENT DATE RANGE
+================================================================
+
+175. Determine source-backed date filter.
+
+Potential choices:
+
+due date
+published date
+submitted date.
+
+176. Do not make ambiguous generic `dateRange`.
+
+177. Report definition should state which date dimension is filtered.
+
+
+================================================================
+PART R — ASSIGNMENT SORTING
+================================================================
+
+Source-backed:
+
+178. title.
+
+179. due date.
+
+180. submission status.
+
+181. Student name.
+
+182. submittedAt.
+
+183. Grade state.
+
+184. stable tie-break.
+
+185. no arbitrary DB field.
+
+
+================================================================
+PART S — ASSIGNMENT DETAIL ROW
+================================================================
+
+Potential safe fields:
+
+186. Assignment reference.
+
+187. title.
+
+188. Offering.
+
+189. due date.
+
+190. Student / staff reports.
+
+191. submission state.
+
+192. submittedAt.
+
+193. late status.
+
+194. Grade state.
+
+195. visible Grade / if authorized.
+
+196. no private file URLs.
+
+197. no signed URLs.
+
+
+================================================================
+PART T — ASSIGNMENT FILE PRIVACY
+================================================================
+
+198. Reports must not serialize private attachment URLs.
+
+199. If Report links to Assignment/Submission:
+use safe internal deep link.
+
+200. File authorization remains Phase-5 Storage authority.
+
+
+================================================================
+PART U — ASSESSMENT STATE MAP
+================================================================
+
+Derive exact source lifecycle:
+
+201. DRAFT.
+
+202. PUBLISHED.
+
+203. AVAILABLE.
+
+204. OPEN.
+
+205. CLOSED.
+
+206. ARCHIVED.
+
+207. any actual states.
+
+Do not invent.
+
+
+================================================================
+PART V — ATTEMPT STATE MAP
+================================================================
+
+Derive actual:
+
+208. NOT_STARTED / implicit.
+
+209. STARTED.
+
+210. IN_PROGRESS.
+
+211. SUBMITTED.
+
+212. AUTO_SUBMITTED / N/A.
+
+213. FINALIZED.
+
+214. EXPIRED.
+
+215. CANCELLED / N/A.
+
+216. INVALIDATED / N/A.
+
+217. other actual states.
+
+
+================================================================
+PART W — SCORING STATE MAP
+================================================================
+
+218. NOT_SCORED.
+
+219. SCORED.
+
+220. PARTIALLY_GRADED / N/A.
+
+221. GRADING_PENDING.
+
+222. GRADING_COMPLETE.
+
+223. RELEASED.
+
+224. REVIEW_VISIBLE / N/A.
+
+225. ANSWER_KEY_VISIBLE / N/A.
+
+226. Use actual source terminology.
+
+
+================================================================
+PART X — SUBMITTED ≠ SCORED
+================================================================
+
+227. An Attempt may be submitted but scoring incomplete.
+
+228. Report must preserve.
+
+229. no score zero placeholder.
+
+
+================================================================
+PART Y — SCORED ≠ GRADING COMPLETE
+================================================================
+
+230. Auto-scored Questions may exist while manual grading remains.
+
+231. If canonical domain supports:
+preserve pending manual component.
+
+
+================================================================
+PART Z — GRADING COMPLETE ≠ RELEASED
+================================================================
+
+232. Student cannot see result merely because grading complete if release is separate.
+
+233. Teacher/Admin visibility source-backed.
+
+
+================================================================
+PART AA — ASSESSMENT REPORT FAMILY
+================================================================
+
+Determine source-backed report types.
+
+Candidates only:
+
+234. Student Own Assessment Report.
+
+235. Teacher / Offering Assessment Report.
+
+236. Tenant Admin Assessment Report.
+
+237. Attempt Status Report.
+
+238. Assessment Result Report.
+
+239. Grading Completion Report.
+
+240. Do not implement unsupported families.
+
+
+================================================================
+PART AB — STUDENT ASSESSMENT REPORT
+================================================================
+
+If source-backed:
+
+241. Student identity server-derived.
+
+242. own Assessments/Attempts only.
+
+243. Academic Year.
+
+244. Offering.
+
+245. Assessment.
+
+246. attempt status.
+
+247. submittedAt.
+
+248. score only when released/visible.
+
+249. grading state.
+
+250. result release state safe.
+
+251. no peer Attempts.
+
+252. no answer key.
+
+253. no correct answers.
+
+
+================================================================
+PART AC — STUDENT MULTIPLE ATTEMPTS
+================================================================
+
+If multiple Attempts are source-backed:
+
+254. Report may list attempts if Student is authorized.
+
+255. Attempt number/order canonical.
+
+256. score visibility per Attempt exact.
+
+257. no arbitrary "best attempt" logic unless source defines.
+
+
+================================================================
+PART AD — TEACHER ASSESSMENT REPORT
+================================================================
+
+If source-backed:
+
+258. Teacher manages Offering.
+
+259. Assessment belongs authorized resource.
+
+260. Student population exact.
+
+261. Attempt status distribution.
+
+262. grading completion.
+
+263. result release status.
+
+264. scores where authorized.
+
+265. pagination.
+
+266. Student drilldown.
+
+
+================================================================
+PART AE — ADMIN ASSESSMENT REPORT
+================================================================
+
+267. Tenant only.
+
+268. Academic hierarchy.
+
+269. Assessment filters.
+
+270. Student.
+
+271. Attempt status.
+
+272. grading status.
+
+273. release status.
+
+274. cross-Tenant blocked.
+
+
+================================================================
+PART AF — PLATFORM ADMIN
+================================================================
+
+275. no implicit Assessment academic reports.
+
+276. no fake tenant membership.
+
+277. no hidden bypass.
+
+
+================================================================
+PART AG — CANONICAL ATTEMPT SELECTION
+================================================================
+
+Some reports may need one effective Attempt per Student.
+
+278. Locate existing Gradebook/Assessment selection semantics.
+
+279. first Attempt?
+
+280. latest?
+
+281. best?
+
+282. final submitted?
+
+283. source-selected?
+
+284. Do NOT guess.
+
+285. Reuse canonical helper.
+
+
+================================================================
+PART AH — ATTEMPT SELECTION PARITY
+================================================================
+
+286. Gradebook Assessment adapter selected Attempt.
+
+287. Assessment Report effective Attempt.
+
+288. Must match where Report semantics ask for effective Grade Attempt.
+
+
+================================================================
+PART AI — ALL-ATTEMPT REPORT
+================================================================
+
+If source requires attempt history:
+
+289. List actual Attempts.
+
+290. Do not collapse to effective Attempt.
+
+291. clear attempt sequence.
+
+292. source timestamps.
+
+293. status.
+
+
+================================================================
+PART AJ — SCORING
+================================================================
+
+294. Reports consume stored/canonical scoring.
+
+295. no Question-by-Question rescoring.
+
+296. no client score authority.
+
+297. no current Question version substitution.
+
+
+================================================================
+PART AK — HISTORICAL QUESTION SEMANTICS
+================================================================
+
+298. Attempt stays bound to exact semantic Question/version/snapshot.
+
+299. Report does not resolve current bank content and reinterpret historical answer.
+
+300. If Question text shown in staff report:
+use historical bound semantics according to Assessment architecture.
+
+
+================================================================
+PART AL — ANSWER KEY PRIVACY
+================================================================
+
+301. Student Report cannot expose:
+
+correctOption
+correctAnswer
+answerKey
+explanation hidden until review
+grading rubric internals
+
+unless canonical release/review rules explicitly allow.
+
+302. Prefer not to include answer-level content in Phase-9 Report unless source requires.
+
+
+================================================================
+PART AM — RESULT RELEASE
+================================================================
+
+303. Student result numeric fields only after canonical release.
+
+304. Staff visibility exact.
+
+305. Aggregate Student-facing metrics must not leak unreleased score.
+
+
+================================================================
+PART AN — TEACHER RESULT SUMMARY
+================================================================
+
+If source-backed:
+
+306. Attempted count.
+
+307. submitted count.
+
+308. pending count.
+
+309. grading-complete count.
+
+310. released count.
+
+311. average score / source-backed.
+
+312. no score count.
+
+313. Use exact denominators.
+
+
+================================================================
+PART AO — ASSESSMENT AVERAGE
+================================================================
+
+If source-backed:
+
+314. Which Attempt per Student?
+
+315. Which Students count?
+
+316. pending grading?
+
+317. unreleased?
+
+318. invalidated Attempts?
+
+319. zero score?
+
+320. Use source semantics.
+
+321. Do not average rounded display values.
+
+
+================================================================
+PART AP — ASSESSMENT DISTRIBUTION
+================================================================
+
+If source-backed:
+
+322. score distribution.
+
+323. bins source-backed.
+
+324. no invented letter grades.
+
+325. no Student peer distribution unless source allows.
+
+
+================================================================
+PART AQ — PASS / FAIL
+================================================================
+
+Only if Assessment has canonical pass threshold.
+
+326. reuse threshold.
+
+327. no invented 50%.
+
+328. no Report-specific pass logic.
+
+
+================================================================
+PART AR — TIME LIMIT REPORTING
+================================================================
+
+If source-backed:
+
+329. startedAt.
+
+330. submittedAt.
+
+331. elapsed duration.
+
+332. expired.
+
+333. But do not re-evaluate Attempt expiry in Reports using current clock if canonical Attempt is already finalized.
+
+334. Historical facts remain source.
+
+
+================================================================
+PART AS — LATE ASSESSMENT
+================================================================
+
+Do not automatically reuse Assignment "late".
+
+335. Assessment availability/expiry semantics are distinct.
+
+336. Use Assessment domain.
+
+
+================================================================
+PART AT — ASSESSMENT FILTERS
+================================================================
+
+Potential source-backed:
+
+337. Academic Year.
+
+338. Program.
+
+339. Level.
+
+340. Cohort.
+
+341. Offering.
+
+342. Assessment.
+
+343. Student.
+
+344. Attempt status.
+
+345. grading status.
+
+346. release status.
+
+347. date range.
+
+348. Validate resource scope.
+
+
+================================================================
+PART AU — ASSESSMENT SORTING
+================================================================
+
+Potential:
+
+349. Assessment title.
+
+350. Student name.
+
+351. startedAt.
+
+352. submittedAt.
+
+353. score.
+
+354. status.
+
+355. release state.
+
+356. allowed fields only.
+
+
+================================================================
+PART AV — ASSESSMENT DTO PRIVACY
+================================================================
+
+357. Student DTO.
+
+358. Teacher/Admin DTO.
+
+359. no answer key.
+
+360. no Question correctness metadata to Student.
+
+361. no peer.
+
+362. no unrelated PII.
+
+
+================================================================
+PART AW — ACADEMIC PROGRESS SOURCE AUDIT
+================================================================
+
+363. Search source for explicit Academic Progress Report.
+
+364. Determine exact meaning.
+
+365. Do not assume "progress" means combining everything.
+
+366. If source absent:
+Academic Progress Report = NOT SOURCE-BACKED.
+
+367. Do not implement composite.
+
+
+================================================================
+PART AX — IF ACADEMIC PROGRESS IS SOURCE-BACKED
+================================================================
+
+Then determine exact components.
+
+Possible source-backed components:
+
+368. Attendance.
+
+369. Grades.
+
+370. Assignment completion.
+
+371. Assessment completion/results.
+
+372. exact source.
+
+373. Do NOT invent weights between components.
+
+
+================================================================
+PART AY — NO PROGRESS SCORE INVENTION
+================================================================
+
+374. Do not create:
+
+Attendance 20%
+Grades 50%
+Assignments 15%
+Assessments 15%
+
+unless source explicitly says.
+
+
+================================================================
+PART AZ — COMPOSITE READ MODEL
+================================================================
+
+If source-backed:
+
+375. Compose existing report/domain read models.
+
+376. Do not duplicate formulas.
+
+377. Attendance uses Prompt 2 service.
+
+378. Grade uses Prompt 3 service.
+
+379. Assignment uses canonical Assignment report.
+
+380. Assessment uses canonical Assessment report.
+
+
+================================================================
+PART BA — COMPOSITE AUTHORIZATION
+================================================================
+
+381. Actor must be authorized for every component.
+
+382. Composite cannot use one broad permission to bypass domain scope.
+
+383. Student own only.
+
+384. Teacher intersection of authorized resources.
+
+385. Admin tenant.
+
+386. Platform Admin boundary.
+
+
+================================================================
+PART BB — PARTIAL COMPONENT DATA
+================================================================
+
+If Academic Progress exists:
+
+387. Missing Attendance data.
+
+388. no Grades.
+
+389. no Assignments.
+
+390. no Assessments.
+
+391. Do not coerce into zero overall score.
+
+392. Report component state explicitly.
+
+
+================================================================
+PART BC — PROGRESS SUMMARY
+================================================================
+
+Only if source-backed.
+
+393. Avoid one synthetic number unless source requires.
+
+394. Prefer component summaries if source says "progress overview" broadly.
+
+395. exact source decides.
+
+
+================================================================
+PART BD — REPORT REGISTRY
+================================================================
+
+396. Add source-backed Assignment definitions.
+
+397. Assessment definitions.
+
+398. Academic Progress / N/A.
+
+399. allowed audiences.
+
+400. filters.
+
+401. sorts.
+
+402. pagination.
+
+403. summary/detail.
+
+404. no Export implementation.
+
+
+================================================================
+PART BE — CATALOG
+================================================================
+
+405. Only authorized Reports visible.
+
+406. Assignment feature state.
+
+407. Assessment feature state.
+
+408. Progress only if source-backed.
+
+409. Student safe.
+
+410. Teacher resource scope.
+
+
+================================================================
+PART BF — ACADEMIC YEAR
+================================================================
+
+411. Reuse Reports foundation.
+
+412. Historical Year.
+
+413. closed Year.
+
+414. no current-year substitution.
+
+415. Assignment/Assessment resources must belong selected Year/context.
+
+
+================================================================
+PART BG — PROGRAM / LEVEL / COHORT / OFFERING
+================================================================
+
+416. Only source-backed filters.
+
+417. hierarchy consistent.
+
+418. Teacher cannot broaden scope.
+
+419. Student own resources.
+
+420. Admin tenant.
+
+
+================================================================
+PART BH — DATE RANGE
+================================================================
+
+421. Assignment report must specify date dimension.
+
+422. Assessment report must specify date dimension.
+
+423. Do not reuse one ambiguous `date`.
+
+424. Timezone canonical.
+
+425. no server-local drift.
+
+
+================================================================
+PART BI — STUDENT FILTER
+================================================================
+
+426. Staff authorized population only.
+
+427. Student own identity server-derived.
+
+428. no directory oracle.
+
+
+================================================================
+PART BJ — STATUS FILTERS
+================================================================
+
+429. Use canonical enums.
+
+430. no Report-only duplicate statuses.
+
+431. no arbitrary strings.
+
+
+================================================================
+PART BK — SUMMARY SEMANTICS
+================================================================
+
+432. Each summary metric has explicit denominator.
+
+433. Avoid overlapping status categories without clear labeling.
+
+434. zero vs no-data preserved.
+
+
+================================================================
+PART BL — ASSIGNMENT SUMMARY DENOMINATOR
+================================================================
+
+435. Assignment count may depend on Student eligibility/availability.
+
+436. do not count Assignments not assigned/available to Student if canonical domain excludes.
+
+437. use source.
+
+
+================================================================
+PART BM — ASSESSMENT SUMMARY DENOMINATOR
+================================================================
+
+438. Student eligible Assessments.
+
+439. attempted.
+
+440. submitted.
+
+441. completed.
+
+442. released.
+
+443. define distinct metrics.
+
+
+================================================================
+PART BN — ZERO SEMANTICS
+================================================================
+
+444. zero score valid.
+
+445. zero submissions valid count.
+
+446. zero late valid.
+
+447. no Assignments distinct from zero completion percentage if denominator empty.
+
+448. no Attempts distinct from score zero.
+
+
+================================================================
+PART BO — MISSING SEMANTICS
+================================================================
+
+449. missing Assignment submission.
+
+450. no Assessment Attempt.
+
+451. no Grade.
+
+452. no release.
+
+453. Distinct.
+
+
+================================================================
+PART BP — PAGINATION
+================================================================
+
+454. Assignment rows.
+
+455. Student submission rows.
+
+456. Assessment rows.
+
+457. Attempt rows.
+
+458. bounded.
+
+459. summary full filtered scope.
+
+460. no `all`.
+
+
+================================================================
+PART BQ — SORTING
+================================================================
+
+461. source-backed fields only.
+
+462. stable tie-break.
+
+463. null ordering.
+
+464. injection blocked.
+
+
+================================================================
+PART BR — RLS
+================================================================
+
+465. preserve Assignment RLS.
+
+466. Submission RLS.
+
+467. Assessment RLS.
+
+468. Attempt RLS.
+
+469. Question/answer privacy.
+
+470. no Report bypass.
+
+471. direct DB cross-Tenant tests.
+
+
+================================================================
+PART BS — TRANSITIVE OWNERSHIP
+================================================================
+
+472. Submission → Assignment → Offering/Tenant.
+
+473. Attempt → Assessment → Offering/Tenant.
+
+474. Answer → Attempt.
+
+475. score/result → Attempt.
+
+476. Ensure Reports cannot join around tenant ownership.
+
+
+================================================================
+PART BT — STUDENT PEER PRIVACY
+================================================================
+
+477. Student A/B same Offering.
+
+478. A cannot access B Submission report.
+
+479. A cannot access B Attempt report.
+
+480. no peer score.
+
+481. no peer completion state.
+
+
+================================================================
+PART BU — TEACHER RESOURCE SCOPE
+================================================================
+
+482. Teacher Offering A.
+
+483. Assignment A allowed.
+
+484. Assessment A allowed.
+
+485. Offering B same tenant blocked.
+
+486. Cohort filter cannot broaden.
+
+487. Student B outside scope blocked.
+
+
+================================================================
+PART BV — ADMIN
+================================================================
+
+488. own tenant.
+
+489. cross-Tenant blocked.
+
+490. hierarchy validated.
+
+
+================================================================
+PART BW — PLATFORM ADMIN
+================================================================
+
+491. direct Assignment report blocked unless explicit source.
+
+492. Assessment report blocked.
+
+493. no tenant academic bypass.
+
+
+================================================================
+PART BX — READ-ONLY
+================================================================
+
+494. Reports must not:
+
+submit Assignment
+grade Assignment
+change feedback
+create file
+start Attempt
+save answer
+finalize Attempt
+score Attempt
+release result.
+
+495. Run repeated read proof.
+
+
+================================================================
+PART BY — GET SIDE EFFECTS
+================================================================
+
+496. Assignment Report GET x10.
+
+497. Assessment Report GET x10.
+
+498. DB mutation count zero.
+
+499. Notifications zero.
+
+500. Realtime zero.
+
+501. Audit spam zero.
+
+
+================================================================
+PART BZ — REPORT / NOTIFICATION SEPARATION
+================================================================
+
+502. Viewing overdue Assignment report does not create reminder Notification.
+
+503. Viewing pending Assessment report does not create result Notification.
+
+504. Reports are read-only.
+
+
+================================================================
+PART CA — REALTIME INVALIDATION
+================================================================
+
+505. Assignment submission created/updated.
+
+506. Grade state changes.
+
+507. Assessment Attempt submitted.
+
+508. scoring completes.
+
+509. result released.
+
+510. relevant Report queries invalidated/refetched.
+
+511. no Report payload broadcast.
+
+
+================================================================
+PART CB — QUERY KEYS
+================================================================
+
+Include relevant:
+
+512. tenant.
+
+513. identity.
+
+514. persona.
+
+515. report key.
+
+516. Academic Year.
+
+517. hierarchy.
+
+518. Assignment/Assessment.
+
+519. Student.
+
+520. statuses.
+
+521. date range.
+
+522. sort.
+
+523. pagination.
+
+
+================================================================
+PART CC — CACHE TENANT SWITCH
+================================================================
+
+524. Tenant A report.
+
+525. switch B.
+
+526. A data absent.
+
+527. stale A response cannot populate B.
+
+
+================================================================
+PART CD — CACHE PERSONA SWITCH
+================================================================
+
+528. Admin broad report.
+
+529. switch Teacher.
+
+530. broad data absent.
+
+531. switch Student.
+
+532. own only.
+
+
+================================================================
+PART CE — LOGOUT
+================================================================
+
+533. private Assignment/Assessment report cache cleared.
+
+534. different user safe.
+
+
+================================================================
+PART CF — WEB ASSIGNMENT REPORT
+================================================================
+
+535. Reuse Reports shell.
+
+536. Student view / N/A.
+
+537. Teacher view / N/A.
+
+538. Admin view / N/A.
+
+539. filters.
+
+540. summary.
+
+541. detail.
+
+542. pagination.
+
+543. no operational mutation controls.
+
+
+================================================================
+PART CG — WEB ASSESSMENT REPORT
+================================================================
+
+544. Same shell.
+
+545. Student safe.
+
+546. Teacher safe.
+
+547. Admin.
+
+548. result visibility.
+
+549. attempt status.
+
+550. no answer-key fields.
+
+
+================================================================
+PART CH — ACADEMIC PROGRESS WEB
+================================================================
+
+Only if source-backed:
+
+551. Compose canonical components.
+
+552. no synthetic invented score.
+
+553. clear no-data states.
+
+554. no hidden peer data.
+
+
+================================================================
+PART CI — ASSIGNMENT DEEP LINKS
+================================================================
+
+555. Report row may link to Assignment detail.
+
+556. Student to own Assignment.
+
+557. Teacher authorized resource.
+
+558. deep link itself not authorization.
+
+
+================================================================
+PART CJ — ASSESSMENT DEEP LINKS
+================================================================
+
+559. Student to allowed Assessment/result page.
+
+560. Teacher authorized Assessment.
+
+561. Report must not construct review route that bypasses release policy.
+
+
+================================================================
+PART CK — ACCESSIBILITY
+================================================================
+
+562. status text.
+
+563. late state text.
+
+564. grading status.
+
+565. release status.
+
+566. tables.
+
+567. filters.
+
+568. no color-only meaning.
+
+569. keyboard.
+
+
+================================================================
+PART CL — RTL / LTR
+================================================================
+
+570. Arabic titles.
+
+571. Student names.
+
+572. due dates.
+
+573. timestamps.
+
+574. status labels.
+
+575. score values.
+
+576. tables.
+
+577. pagination.
+
+
+================================================================
+PART CM — RESPONSIVE
+================================================================
+
+578. Student mobile.
+
+579. Teacher roster tables.
+
+580. Assessment attempts.
+
+581. tablet.
+
+582. desktop.
+
+583. no essential data hidden.
+
+
+================================================================
+PART CN — API
+================================================================
+
+584. Add only source-backed Report endpoints.
+
+585. Assignment Report routes.
+
+586. Assessment Report routes.
+
+587. Academic Progress / N/A.
+
+588. typed filters.
+
+589. pagination.
+
+590. summary/detail.
+
+591. no Export.
+
+
+================================================================
+PART CO — STUDENT DTO
+================================================================
+
+592. own data.
+
+593. no peer.
+
+594. no hidden grade.
+
+595. no unreleased Assessment score.
+
+596. no answer key.
+
+597. no internal grading metadata.
+
+
+================================================================
+PART CP — STAFF DTO
+================================================================
+
+598. exact staff fields.
+
+599. no unnecessary PII.
+
+600. answer-key fields only if actual report requirement explicitly says staff report needs them; default avoid.
+
+
+================================================================
+PART CQ — OPENAPI
+================================================================
+
+601. report keys.
+
+602. filters.
+
+603. Assignment statuses.
+
+604. Submission statuses.
+
+605. Assessment statuses.
+
+606. Attempt statuses.
+
+607. scoring states.
+
+608. release state.
+
+609. summary schemas.
+
+610. row schemas.
+
+611. audience-safe response.
+
+612. errors.
+
+613. no Export endpoints.
+
+
+================================================================
+PART CR — SHARED ZOD
+================================================================
+
+614. Assignment Report filters.
+
+615. Submission row.
+
+616. Assignment summary.
+
+617. Assessment Report filters.
+
+618. Attempt row.
+
+619. Assessment summary.
+
+620. Academic Progress / N/A.
+
+621. reuse canonical domain enums.
+
+
+================================================================
+PART CS — NO DUPLICATE ENUMS
+================================================================
+
+622. Do not recreate Assignment status enum.
+
+623. Submission status.
+
+624. Attempt status.
+
+625. scoring status.
+
+626. release status.
+
+627. Reuse actual shared/domain contracts.
+
+
+================================================================
+PART CT — PERFORMANCE: ASSIGNMENTS
+================================================================
+
+628. Representative Offering.
+
+629. 100+ Students if practical.
+
+630. multiple Assignments.
+
+631. submissions.
+
+632. grading states.
+
+633. no Student N+1.
+
+634. no Assignment N+1.
+
+635. no Grade lookup N+1.
+
+
+================================================================
+PART CU — PERFORMANCE: ASSESSMENTS
+================================================================
+
+636. multiple Assessments.
+
+637. many Students.
+
+638. multiple Attempts.
+
+639. scoring records.
+
+640. no Attempt N+1.
+
+641. no Student N+1.
+
+642. no Question-level fetch unless report actually needs it.
+
+
+================================================================
+PART CV — BATCH READS
+================================================================
+
+643. If canonical lifecycle service is per Student:
+add batch-capable read path without copying semantics.
+
+644. single/batch parity tests.
+
+
+================================================================
+PART CW — QUERY PLAN / INDEX
+================================================================
+
+Audit:
+
+645. Assignment by Offering/due date.
+
+646. Submission by Assignment/Student.
+
+647. Assessment by Offering.
+
+648. Attempt by Assessment/Student/status.
+
+649. result/release by Attempt.
+
+650. Add index only with evidence.
+
+
+================================================================
+PART CX — NO REPORT CACHE TABLE
+================================================================
+
+651. No Assignment report cache.
+
+652. no Assessment report cache.
+
+653. no Academic Progress snapshot by default.
+
+654. canonical live read.
+
+
+================================================================
+PART CY — RATE LIMIT
+================================================================
+
+655. Student Reports.
+
+656. Teacher roster reports.
+
+657. Admin reports.
+
+658. practical but bounded.
+
+
+================================================================
+PART CZ — QUERY COST
+================================================================
+
+659. explicit Academic Year.
+
+660. bounded date ranges.
+
+661. bounded page size.
+
+662. no all-tenant/all-year accidental query.
+
+663. no raw answer payload dump.
+
+
+================================================================
+PART DA — MASS ASSIGNMENT
+================================================================
+
+Reject/ignore authority fields:
+
+664. tenantId.
+
+665. actorId.
+
+666. role.
+
+667. includePeers.
+
+668. includeHidden.
+
+669. includeUnreleased.
+
+670. includeAnswerKey.
+
+671. bypassRls.
+
+672. forceScore.
+
+673. forceAttempt.
+
+674. selectedAttemptOverride.
+
+675. lateOverride.
+
+676. gradeOverride.
+
+
+================================================================
+PART DB — FILTER INJECTION
+================================================================
+
+677. Assignment from another Offering.
+
+678. Assessment from another Offering.
+
+679. Student from another scope.
+
+680. invalid status.
+
+681. arbitrary operator.
+
+682. huge ID arrays.
+
+683. malformed dates.
+
+684. blocked.
+
+
+================================================================
+PART DC — SORT INJECTION
+================================================================
+
+685. arbitrary relation.
+
+686. SQL fragment.
+
+687. hidden score field.
+
+688. blocked.
+
+
+================================================================
+PART DD — XSS
+================================================================
+
+689. Assignment title.
+
+690. Assessment title.
+
+691. Student name.
+
+692. feedback text if shown.
+
+693. status label.
+
+694. safe.
+
+
+================================================================
+PART DE — ERROR PRIVACY
+================================================================
+
+695. peer Submission.
+
+696. peer Attempt.
+
+697. unreleased result.
+
+698. cross-Tenant resource.
+
+699. no sensitive enumeration.
+
+
+================================================================
+PART DF — LOG PRIVACY
+================================================================
+
+700. no Submission bodies.
+
+701. no private file metadata dump.
+
+702. no answer payload.
+
+703. no correct answers.
+
+704. no unreleased score dumps.
+
+705. no auth tokens.
+
+
+================================================================
+PART DG — HTTP CACHE PRIVACY
+================================================================
+
+706. academic reports private.
+
+707. no public CDN cache.
+
+708. service-worker safe.
+
+
+================================================================
+PART DH — BROWSER STORAGE
+================================================================
+
+709. no localStorage report rows.
+
+710. no sessionStorage attempt history.
+
+711. current query cache conventions only.
+
+
+================================================================
+PART DI — FAILURE INJECTION: ASSIGNMENT
+================================================================
+
+712. Assignment service failure.
+
+713. Submission resolver failure.
+
+714. Grade adapter failure.
+
+715. authorization failure.
+
+716. summary failure.
+
+717. detail failure.
+
+718. no partial leak.
+
+719. no side effects.
+
+
+================================================================
+PART DJ — FAILURE INJECTION: ASSESSMENT
+================================================================
+
+720. Attempt resolver failure.
+
+721. scoring state load failure.
+
+722. release resolver failure.
+
+723. authorization failure.
+
+724. no partial result leak.
+
+725. no rescoring.
+
+
+================================================================
+PART DK — CONCURRENCY: ASSIGNMENT
+================================================================
+
+726. Submission arrives during report.
+
+727. due boundary during read.
+
+728. Grade posted during read.
+
+729. coherent committed view.
+
+
+================================================================
+PART DL — CONCURRENCY: ASSESSMENT
+================================================================
+
+730. Attempt submitted during read.
+
+731. scoring completes during read.
+
+732. result released during read.
+
+733. coherent view.
+
+734. no Student unreleased race leak.
+
+
+================================================================
+PART DM — RELEASE RACE SECURITY
+================================================================
+
+735. Student requests report before release.
+
+736. release commits simultaneously.
+
+737. response must follow one coherent authorization/visibility state.
+
+738. no unreleased data exposure.
+
+
+================================================================
+PART DN — PARITY TESTS: ASSIGNMENT
+================================================================
+
+For same Assignment/Student:
+
+739. operational Assignment UI status
+=
+Report status.
+
+740. submission state equal.
+
+741. late state equal.
+
+742. Grade state equal.
+
+743. submittedAt equal.
+
+744. missing semantics equal.
+
+
+================================================================
+PART DO — PARITY TESTS: ASSESSMENT
+================================================================
+
+745. operational Assessment/Attempt state
+=
+Report state.
+
+746. attempt selection equal.
+
+747. score equal when visible.
+
+748. grading state equal.
+
+749. release state equal.
+
+750. no answer-key leak.
+
+
+================================================================
+PART DP — MULTIPLE ATTEMPT PARITY
+================================================================
+
+751. multiple Attempts.
+
+752. Gradebook adapter selection.
+
+753. Assessment Report effective result.
+
+754. exact same if Report uses effective Attempt.
+
+
+================================================================
+PART DQ — ZERO SCORE
+================================================================
+
+755. Assessment 0 score is real.
+
+756. Assignment Grade 0 real.
+
+757. Report 0.
+
+758. not missing.
+
+
+================================================================
+PART DR — NO ATTEMPT
+================================================================
+
+759. Student no Attempt.
+
+760. distinct from 0 score.
+
+761. distinct from failed Assessment unless source says.
+
+
+================================================================
+PART DS — NOT SUBMITTED ASSIGNMENT
+================================================================
+
+762. distinct from 0 Grade.
+
+763. exact Report state.
+
+
+================================================================
+PART DT — LATE SUBMISSION
+================================================================
+
+764. exact canonical due logic.
+
+765. boundary at due instant.
+
+766. timezone.
+
+767. extension / N/A.
+
+
+================================================================
+PART DU — CLOSED / ARCHIVED ASSIGNMENT
+================================================================
+
+768. historical data remains.
+
+769. no current availability confusion.
+
+770. report may still show history according to source.
+
+
+================================================================
+PART DV — CLOSED / ARCHIVED ASSESSMENT
+================================================================
+
+771. historical Attempts remain.
+
+772. result/release remains.
+
+773. no current bank version substitution.
+
+
+================================================================
+PART DW — ACADEMIC YEAR HISTORY
+================================================================
+
+774. Year N Assignments.
+
+775. Year N Assessments.
+
+776. Year N+1 separate.
+
+777. no rollover copy.
+
+
+================================================================
+PART DX — INACTIVE STUDENT
+================================================================
+
+778. historical Submission/Attempt preserved.
+
+779. staff report population uses canonical historical eligibility.
+
+780. current active flag alone must not erase history.
+
+
+================================================================
+PART DY — TEACHER HISTORICAL SCOPE
+================================================================
+
+781. source audit.
+
+782. do not assume current teacher assignment authorizes all historical resources.
+
+783. do not assume former teacher can never see old resources if source explicitly allows.
+
+784. use canonical authorization.
+
+
+================================================================
+PART DZ — ACADEMIC PROGRESS PARITY
+================================================================
+
+If implemented:
+
+785. Attendance component = Prompt-2 canonical Report.
+
+786. Grade component = Prompt-3 canonical Report.
+
+787. Assignment component = this Prompt canonical.
+
+788. Assessment component = this Prompt canonical.
+
+789. no formula drift.
+
+
+================================================================
+PART EA — ACADEMIC PROGRESS PRIVACY
+================================================================
+
+790. Student own.
+
+791. Teacher resource.
+
+792. Admin tenant.
+
+793. Platform Admin boundary.
+
+794. composite cannot leak component hidden values.
+
+
+================================================================
+PART EB — ACADEMIC PROGRESS CACHE
+================================================================
+
+795. query key includes all component context.
+
+796. source invalidation targeted.
+
+797. no stale hidden release data.
+
+
+================================================================
+PART EC — MIGRATION DECISION
+================================================================
+
+798. Expected migration:
+0.
+
+799. Reports should reuse Phase-5/6 schema.
+
+800. New index migration only if real query-plan need.
+
+801. maximum one cohesive index migration if required.
+
+802. no Report data table.
+
+803. no progress snapshot table unless explicit source.
+
+
+================================================================
+PART ED — LEGACY UPGRADE
+================================================================
+
+804. Use representative existing Assignment/Assessment history.
+
+805. Apply any index migration.
+
+806. Assignment rows unchanged.
+
+807. Submission rows unchanged.
+
+808. Assessment rows unchanged.
+
+809. Attempts unchanged.
+
+810. scores unchanged.
+
+811. release unchanged.
+
+812. Reports V1 preserved.
+
+813. no recalculation migration.
+
+814. no Notifications.
+
+
+================================================================
+PART EE — FRESH INSTALL
+================================================================
+
+815. clean PostgreSQL.
+
+816. full migrations.
+
+817. seed/bootstrap.
+
+818. Academic Year.
+
+819. Offering.
+
+820. Students.
+
+821. Assignments.
+
+822. submissions.
+
+823. on-time.
+
+824. late.
+
+825. not submitted.
+
+826. graded/pending.
+
+827. Assessments.
+
+828. attempts.
+
+829. submitted.
+
+830. scored.
+
+831. grading pending if supported.
+
+832. released/unreleased.
+
+833. Student Reports.
+
+834. Teacher Reports.
+
+835. Admin Reports.
+
+836. peer attacks.
+
+837. cross-Tenant.
+
+838. Platform Admin.
+
+839. Web/OpenAPI.
+
+
+================================================================
+PART EF — BOOTSTRAP
+================================================================
+
+840. x2.
+
+841. Assignment mutations 0.
+
+842. Assessment mutations 0.
+
+843. Attempts created 0.
+
+844. scores changed 0.
+
+845. releases 0.
+
+846. Notifications 0.
+
+
+================================================================
+PART EG — REGRESSION
+================================================================
+
+847. Phase 1:
+PASS.
+
+848. Phase 2:
+PASS.
+
+849. Phase 3:
+PASS.
+
+850. Phase 4:
+PASS.
+
+851. Phase 5:
+PASS.
+
+852. Phase 6:
+PASS.
+
+853. Phase 7:
+PASS.
+
+854. Phase 8:
+PASS.
+
+855. Phase 9 Prompt 1:
+PASS.
+
+856. Prompt 2:
+PASS.
+
+857. Prompt 3:
+PASS.
+
+858. Auth.
+
+859. Academic Structure.
+
+860. Calendar.
+
+861. Attendance.
+
+862. Assignments.
+
+863. Submission files.
+
+864. Assessments.
+
+865. Question Bank.
+
+866. Attempts.
+
+867. scoring.
+
+868. release.
+
+869. Grades.
+
+870. Notifications.
+
+871. Support.
+
+872. Storage.
+
+873. Audit.
+
+874. Platform Admin.
+
+875. Reports V1.
+
+876. Dashboard.
+
+
+================================================================
+PART EH — QUALITY GATES
+================================================================
+
+877. Master Architecture Assignment Report Audit:
+PASS.
+
+878. Master Architecture Assessment Report Audit:
+PASS.
+
+879. Academic Progress Audit:
+PASS.
+
+880. Reports Foundation Reuse:
+PASS.
+
+881. Assignment Domain Reuse:
+PASS.
+
+882. Submission Domain Reuse:
+PASS.
+
+883. Due/Late Semantics:
+PASS.
+
+884. Assessment Domain Reuse:
+PASS.
+
+885. Attempt Lifecycle:
+PASS.
+
+886. Scoring:
+PASS.
+
+887. Grading Completion:
+PASS.
+
+888. Release:
+PASS.
+
+889. Attempt Selection:
+PASS.
+
+890. Answer-Key Privacy:
+PASS.
+
+891. Student Assignment Report:
+PASS / N/A.
+
+892. Teacher Assignment Report:
+PASS / N/A.
+
+893. Admin Assignment Report:
+PASS / N/A.
+
+894. Student Assessment Report:
+PASS / N/A.
+
+895. Teacher Assessment Report:
+PASS / N/A.
+
+896. Admin Assessment Report:
+PASS / N/A.
+
+897. Academic Progress:
+PASS / N/A.
+
+898. Platform Admin:
+PASS.
+
+899. RLS:
+PASS.
+
+900. API:
+PASS.
+
+901. OpenAPI:
+PASS.
+
+902. Shared Zod:
+PASS.
+
+903. TanStack:
+PASS.
+
+904. Web:
+PASS.
+
+905. Accessibility:
+PASS.
+
+906. RTL:
+PASS.
+
+907. Responsive:
+PASS.
+
+908. Read-Only:
+PASS.
+
+909. Failure Injection:
+PASS.
+
+910. Concurrency:
+PASS.
+
+911. Performance:
+PASS.
+
+912. Migration:
+PASS.
+
+913. Fresh Install:
+PASS.
+
+914. Upgrade:
+PASS.
+
+915. Typecheck:
+PASS.
+
+916. Lint:
+PASS.
+
+917. Build:
+PASS.
+
+918. Architecture:
+PASS.
+
+919. Module Boundaries:
+PASS.
+
+920. Rate Limit:
+PASS.
+
+921. Security Headers:
+PASS.
+
+922. db:check:
+PASS.
+
+923. db:generate:
+CLEAN.
+
+
+================================================================
+PART EI — REPEATABILITY
+================================================================
+
+Run critical paths twice:
+
+924. Student Assignment Privacy:
+PASS x2.
+
+925. Teacher Assignment Scope:
+PASS x2.
+
+926. Student Assessment Privacy:
+PASS x2.
+
+927. Teacher Assessment Scope:
+PASS x2.
+
+928. Cross-Tenant:
+PASS x2.
+
+929. Platform Admin:
+PASS x2.
+
+930. Assignment parity:
+PASS x2.
+
+931. Late semantics:
+PASS x2.
+
+932. Assessment lifecycle parity:
+PASS x2.
+
+933. Attempt selection parity:
+PASS x2.
+
+934. Release privacy:
+PASS x2.
+
+935. Answer-key privacy:
+PASS x2.
+
+936. Academic Progress parity:
+<PASS x2 / N/A>.
+
+937. Tenant switch:
+PASS x2.
+
+938. Persona switch:
+PASS x2.
+
+939. Pooled context:
+PASS x2.
+
+940. Read-only:
+PASS x2.
+
+941. Local verify:
+PASS x2.
+
+942. Bootstrap:
+PASS x2.
+
+943. Fresh install:
+PASS.
+
+944. Upgrade:
+PASS.
+
+945. Flaky tests:
+0.
+
+
+================================================================
+STRICT OUT OF SCOPE
+================================================================
+
+DO NOT IMPLEMENT NOW:
+
+946. CSV.
+
+947. XLSX.
+
+948. PDF.
+
+949. browser print.
+
+950. Export Center.
+
+951. export history.
+
+952. async export workers.
+
+953. scheduled Reports.
+
+954. emailed Reports.
+
+955. custom report builder.
+
+956. custom progress formula.
+
+957. engagement score.
+
+958. AI performance prediction.
+
+959. student ranking.
+
+960. GPA unless already source-backed elsewhere.
+
+961. new Assignment lifecycle states.
+
+962. new Submission states.
+
+963. new Assessment states.
+
+964. new Attempt states.
+
+965. new scoring engine.
+
+966. new Question version semantics.
+
+967. answer-key release changes.
+
+968. new Grade logic.
+
+969. new Attendance logic.
+
+970. progress materialized warehouse.
+
+971. Redis.
+
+972. queue.
+
+973. analytics warehouse.
+
+974. cloud.
+
+975. hosted Supabase.
+
+976. Capacitor.
+
+977. full localization.
+
+978. production deployment.
+
+
+================================================================
+DEPENDENCY POLICY
+================================================================
+
+979. Expected runtime dependency delta:
+0.
+
+980. Reuse:
+
+Reports V2 Foundation
+Assignment domain
+Submission domain
+Assessment domain
+Attempt domain
+Grade Reports
+Attendance Reports
+React
+TanStack Query
+Zod
+Drizzle/PostgreSQL
+existing date/time helpers
+existing table/design components.
+
+981. Do NOT add:
+
+CSV library
+XLSX library
+PDF library
+chart library
+statistics library
+Redis
+queue
+analytics SDK.
+
+982. No unrelated package upgrades.
+
+983. No unnecessary lockfile churn.
+
+
+================================================================
+DOCUMENTATION
+================================================================
+
+Update living docs minimally with ACTUAL repository state.
+
+Record:
+
+984. Assignment Report families:
+<actual>
+
+985. Student Assignment Report:
+<actual / N/A>
+
+986. Teacher Assignment Report:
+<actual / N/A>
+
+987. Admin Assignment Report:
+<actual / N/A>
+
+988. canonical Assignment lifecycle source:
+<actual>
+
+989. canonical Submission lifecycle source:
+<actual>
+
+990. due/late semantics:
+<actual>
+
+991. missing/not-submitted:
+<actual>
+
+992. Assignment Grade integration:
+<actual>
+
+993. Assessment Report families:
+<actual>
+
+994. Student Assessment Report:
+<actual / N/A>
+
+995. Teacher Assessment Report:
+<actual / N/A>
+
+996. Admin Assessment Report:
+<actual / N/A>
+
+997. Attempt lifecycle source:
+<actual>
+
+998. scoring source:
+<actual>
+
+999. grading completion:
+<actual>
+
+1000. release:
+<actual>
+
+1001. Attempt selection:
+<actual>
+
+1002. answer-key privacy:
+<actual>
+
+1003. Academic Progress:
+<actual / N/A>
+
+1004. Progress components:
+<actual / N/A>
+
+1005. invented composite score:
+NO
+
+1006. Export:
+DEFERRED
+
+Do not create giant standalone implementation-report file.
+
+
+================================================================
+GIT BOUNDARY
+================================================================
+
+1007. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1008. Preserve unrelated worktree changes.
+
+
+================================================================
+FAILURE POLICY
+================================================================
+
+Do NOT obtain green status by:
+
+1009. reimplementing Assignment status logic.
+
+1010. recalculating late state with a second due-date formula.
+
+1011. assuming no Submission means Grade zero.
+
+1012. treating late as missing.
+
+1013. changing Submission state from a Report read.
+
+1014. creating Assignment reminders from Report reads.
+
+1015. creating Attempts from Reports.
+
+1016. finalizing Attempts from Reports.
+
+1017. rescoring Attempts.
+
+1018. selecting latest Attempt arbitrarily.
+
+1019. using current Question version for historical Attempt.
+
+1020. exposing correct answers.
+
+1021. exposing answer keys.
+
+1022. exposing unreleased score.
+
+1023. treating submitted as scored.
+
+1024. treating scored as released.
+
+1025. inventing Assessment pass threshold.
+
+1026. inventing Assignment completion denominator.
+
+1027. inventing Academic Progress score.
+
+1028. inventing GPA.
+
+1029. inventing rank.
+
+1030. broadening Teacher resource scope.
+
+1031. allowing Student peer access.
+
+1032. allowing Admin cross-Tenant access.
+
+1033. allowing Platform Admin implicit academic access.
+
+1034. hiding private values only in React.
+
+1035. querying whole tenant then filtering in Node.
+
+1036. adding persistent Report caches.
+
+1037. adding Export now.
+
+1038. adding CSV now.
+
+1039. adding XLSX now.
+
+1040. adding PDF now.
+
+1041. adding Redis.
+
+1042. adding queue.
+
+1043. broadening RLS.
+
+1044. logging private Submission/Attempt data.
+
+1045. public caching Reports.
+
+1046. connecting cloud.
+
+1047. requiring manual setup.
+
+1048. committing/pushing.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Assignment Report requirements re-read
+[ ] Assessment Report requirements re-read
+[ ] Academic Progress requirements re-read
+[ ] source-backed audiences identified
+[ ] filters identified
+[ ] metrics identified
+[ ] unsupported features marked N/A
+[ ] no invented reports
+
+REPORT FOUNDATION
+[ ] Prompt-1 foundation reused
+[ ] registry reused
+[ ] auth reused
+[ ] Academic Year reused
+[ ] filters reused
+[ ] sorting reused
+[ ] pagination reused
+[ ] Web shell reused
+
+ASSIGNMENT DOMAIN
+[ ] canonical Assignment lifecycle located
+[ ] canonical Submission lifecycle located
+[ ] due-date semantics located
+[ ] late semantics located
+[ ] Grade integration located
+[ ] no duplicate lifecycle
+
+ASSIGNMENT STATES
+[ ] exact repository states
+[ ] Draft
+[ ] Published/Open/etc. as actual
+[ ] Due
+[ ] Closed
+[ ] Archived
+[ ] no invented states
+
+SUBMISSION STATES
+[ ] Not Submitted
+[ ] Submitted
+[ ] Late
+[ ] Graded
+[ ] Pending
+[ ] other actual states
+[ ] no missing→0 coercion
+
+ASSIGNMENT STUDENT
+[ ] own-only
+[ ] peer blocked
+[ ] Academic Year
+[ ] Offering
+[ ] due date
+[ ] submission state
+[ ] Grade visibility
+[ ] no private file URL
+
+ASSIGNMENT TEACHER
+[ ] managed Offering only
+[ ] Student population exact
+[ ] status summary
+[ ] detail
+[ ] pagination
+[ ] Student drill-down authorized
+
+ASSIGNMENT ADMIN
+[ ] tenant only
+[ ] hierarchy filters
+[ ] cross-Tenant blocked
+
+LATE SEMANTICS
+[ ] canonical timezone
+[ ] due boundary
+[ ] grace/extension / N/A
+[ ] Report parity
+[ ] no duplicate formula
+
+ASSESSMENT DOMAIN
+[ ] Assessment lifecycle located
+[ ] Attempt lifecycle located
+[ ] scoring located
+[ ] grading-complete located
+[ ] release located
+[ ] Attempt selection located
+[ ] no duplicate engine
+
+ATTEMPT STATES
+[ ] actual states reused
+[ ] Started/In Progress
+[ ] Submitted
+[ ] Finalized
+[ ] Expired / actual
+[ ] no invented states
+
+SCORING STATES
+[ ] Submitted != Scored
+[ ] Scored != Grading Complete
+[ ] Grading Complete != Released
+[ ] pending states preserved
+[ ] zero score preserved
+
+ATTEMPT SELECTION
+[ ] canonical helper
+[ ] Gradebook parity
+[ ] no arbitrary latest Attempt
+[ ] multiple Attempt tests
+
+ASSESSMENT STUDENT
+[ ] own-only
+[ ] peer blocked
+[ ] score visibility exact
+[ ] release exact
+[ ] answer key leak 0
+[ ] correct answer leak 0
+
+ASSESSMENT TEACHER
+[ ] managed resource
+[ ] Student population
+[ ] Attempt summary
+[ ] grading state
+[ ] result state
+[ ] pagination
+
+ASSESSMENT ADMIN
+[ ] tenant only
+[ ] filters
+[ ] cross-Tenant blocked
+
+ANSWER PRIVACY
+[ ] no correct answer in Student Report
+[ ] no answer key
+[ ] no hidden explanation
+[ ] no rubric internals
+[ ] no current-version substitution
+
+ACADEMIC PROGRESS
+[ ] source-backed / N/A
+[ ] exact source meaning
+[ ] components source-backed
+[ ] Attendance reused
+[ ] Grades reused
+[ ] Assignments reused
+[ ] Assessments reused
+[ ] synthetic progress score 0 unless source
+[ ] GPA/rank not invented
+
+AUTHORIZATION
+[ ] Student self
+[ ] Teacher resource scope
+[ ] Tenant Admin tenant
+[ ] Platform Admin boundary
+[ ] filter-resource authorization
+[ ] auth before heavy query
+
+ACADEMIC YEAR
+[ ] active
+[ ] historical
+[ ] closed
+[ ] rollover history
+[ ] resource/year consistency
+
+FILTERS
+[ ] Program / N/A
+[ ] Level / N/A
+[ ] Cohort / N/A
+[ ] Offering
+[ ] Student
+[ ] Assignment / N/A
+[ ] Assessment / N/A
+[ ] status
+[ ] grading state / N/A
+[ ] release state / N/A
+[ ] date range / N/A
+[ ] unauthorized resources blocked
+
+SUMMARY
+[ ] typed
+[ ] denominators explicit
+[ ] overlapping status metrics clear
+[ ] zero vs no-data
+[ ] no invented metric
+
+DETAIL
+[ ] typed
+[ ] pagination
+[ ] stable sort
+[ ] safe fields
+[ ] no PII
+[ ] no private file URLs
+[ ] no answer keys
+
+RLS
+[ ] Assignment RLS
+[ ] Submission RLS
+[ ] Assessment RLS
+[ ] Attempt RLS
+[ ] result/release RLS
+[ ] no Reports bypass
+[ ] cross-Tenant 0
+[ ] missing context safe
+[ ] pooled context safe
+
+READ-ONLY
+[ ] Assignment Report x10
+[ ] Assessment Report x10
+[ ] Assignment mutations 0
+[ ] Submission mutations 0
+[ ] Attempts created 0
+[ ] Attempts finalized 0
+[ ] scores changed 0
+[ ] results released 0
+[ ] Notifications 0
+[ ] Realtime 0
+[ ] Audit spam 0
+
+API
+[ ] Assignment Report routes
+[ ] Assessment Report routes
+[ ] Academic Progress / N/A
+[ ] safe Student DTO
+[ ] safe staff DTO
+[ ] pagination
+[ ] no Export
+
+OPENAPI
+[ ] Assignment schemas
+[ ] Submission statuses
+[ ] Assessment schemas
+[ ] Attempt statuses
+[ ] scoring states
+[ ] release states
+[ ] Student/staff projections
+[ ] operation IDs unique
+[ ] undocumented 0
+[ ] phantom 0
+
+SHARED ZOD
+[ ] Assignment filters
+[ ] Assignment summary
+[ ] Submission rows
+[ ] Assessment filters
+[ ] Assessment summary
+[ ] Attempt rows
+[ ] Progress / N/A
+[ ] canonical enums reused
+[ ] duplicate semantic enums 0
+
+TANSTACK
+[ ] tenant
+[ ] identity
+[ ] persona
+[ ] Report key
+[ ] Academic Year
+[ ] Offering
+[ ] Student
+[ ] Assignment
+[ ] Assessment
+[ ] statuses
+[ ] date range
+[ ] sort
+[ ] pagination
+[ ] tenant switch
+[ ] persona switch
+[ ] logout
+[ ] stale response
+
+WEB
+[ ] Reports shell reused
+[ ] Student Assignment / N/A
+[ ] Teacher Assignment / N/A
+[ ] Admin Assignment / N/A
+[ ] Student Assessment / N/A
+[ ] Teacher Assessment / N/A
+[ ] Admin Assessment / N/A
+[ ] Progress / N/A
+[ ] no operational mutation duplication
+[ ] no fake Export UI
+[ ] no hidden private DOM data
+
+ACCESSIBILITY
+[ ] statuses textual
+[ ] release textual
+[ ] grading textual
+[ ] no color-only meaning
+[ ] filters
+[ ] tables
+[ ] pagination
+[ ] keyboard
+[ ] loading/error
+
+RTL / LTR
+[ ] Arabic
+[ ] English
+[ ] mixed names
+[ ] dates
+[ ] statuses
+[ ] scores
+[ ] tables
+
+CACHE
+[ ] Tenant A→B
+[ ] Admin→Teacher
+[ ] Teacher→Student
+[ ] Student A→B
+[ ] logout
+[ ] stale response
+[ ] release invalidation
+[ ] submission invalidation
+[ ] grading invalidation
+
+REALTIME
+[ ] no Report payload broadcast
+[ ] canonical source invalidation only
+[ ] HTTP remains authority
+
+RATE LIMIT
+[ ] Student
+[ ] Teacher
+[ ] Admin
+[ ] practical
+[ ] DOS-resistant
+
+PERFORMANCE
+[ ] Assignment representative fixture
+[ ] Assessment representative fixture
+[ ] 100+ Student or equivalent
+[ ] submission batching
+[ ] Attempt batching
+[ ] Grade lookup batching
+[ ] no Student N+1
+[ ] no Assignment N+1
+[ ] no Assessment N+1
+[ ] no Attempt N+1
+[ ] no Question-level overfetch
+[ ] indexes audited
+
+FAILURE INJECTION
+[ ] Assignment service failure
+[ ] Submission resolver failure
+[ ] Grade integration failure
+[ ] Attempt resolver failure
+[ ] scoring failure
+[ ] release resolver failure
+[ ] auth failure
+[ ] summary failure
+[ ] detail failure
+[ ] partial private response 0
+[ ] side effects 0
+
+CONCURRENCY
+[ ] Submission race
+[ ] due-boundary race
+[ ] Assignment Grade race
+[ ] Attempt submission race
+[ ] scoring race
+[ ] release race
+[ ] no unreleased leak
+[ ] coherent response
+
+SECURITY
+[ ] Student peer Assignment IDOR blocked
+[ ] Student peer Attempt IDOR blocked
+[ ] Teacher unmanaged Offering blocked
+[ ] broad Cohort bypass blocked
+[ ] Admin cross-Tenant blocked
+[ ] Platform Admin blocked
+[ ] includeAnswerKey attack blocked
+[ ] includeUnreleased attack blocked
+[ ] Attempt override blocked
+[ ] filter injection blocked
+[ ] sort injection blocked
+
+ERROR PRIVACY
+[ ] peer Submission safe
+[ ] peer Attempt safe
+[ ] unreleased Result safe
+[ ] cross-Tenant safe
+[ ] no SQL
+[ ] no stack
+[ ] no answer key
+
+XSS
+[ ] Assignment title
+[ ] Assessment title
+[ ] Student name
+[ ] feedback if shown
+[ ] safe rendering
+
+LOGGING
+[ ] Submission data not dumped
+[ ] Attempt answers not dumped
+[ ] correct answers not dumped
+[ ] unreleased scores not dumped
+[ ] tokens 0
+
+MIGRATION
+[ ] expected 0
+[ ] max 1 evidence-backed index migration
+[ ] no Report cache table
+[ ] no Progress snapshot table unless source
+[ ] no empty migration
+[ ] fresh replay
+[ ] upgrade
+[ ] db:check
+[ ] db:generate CLEAN
+
+FRESH INSTALL
+[ ] clean DB
+[ ] migrations
+[ ] Assignment lifecycle
+[ ] Submissions
+[ ] late/on-time
+[ ] Assessment lifecycle
+[ ] Attempts
+[ ] scoring
+[ ] release
+[ ] Student Reports
+[ ] Teacher Reports
+[ ] Admin Reports
+[ ] Progress / N/A
+[ ] peer attack
+[ ] cross-Tenant
+[ ] Platform Admin
+[ ] Web
+[ ] OpenAPI
+[ ] PASS
+
+UPGRADE
+[ ] Assignment history unchanged
+[ ] Submission history unchanged
+[ ] Assessment history unchanged
+[ ] Attempt history unchanged
+[ ] scoring unchanged
+[ ] release unchanged
+[ ] Reports V1 preserved
+[ ] recalculation migration 0
+[ ] fabricated Report rows 0
+[ ] Notifications 0
+[ ] PASS
+
+BOOTSTRAP
+[ ] PASS x2
+[ ] Assignment mutations 0
+[ ] Assessment mutations 0
+[ ] Attempts 0
+[ ] scores 0
+[ ] releases 0
+[ ] Notifications 0
+
+REGRESSION
+[ ] Phase 1 green
+[ ] Phase 2 green
+[ ] Phase 3 green
+[ ] Phase 4 green
+[ ] Phase 5 green
+[ ] Phase 6 green
+[ ] Phase 7 green
+[ ] Phase 8 green
+[ ] Phase 9 Prompt 1 green
+[ ] Prompt 2 green
+[ ] Prompt 3 green
+[ ] Auth green
+[ ] Academic Structure green
+[ ] Calendar green
+[ ] Attendance green
+[ ] Assignments green
+[ ] Storage green
+[ ] Assessments green
+[ ] Question Bank green
+[ ] Attempts green
+[ ] scoring green
+[ ] release green
+[ ] Grades green
+[ ] Notifications green
+[ ] Support green
+[ ] Audit green
+[ ] Platform Admin green
+[ ] Reports V1 green
+[ ] Dashboard green
+
+QUALITY
+[ ] Assignment Report Audit green
+[ ] Assessment Report Audit green
+[ ] Progress Audit green
+[ ] Assignment reuse green
+[ ] Submission reuse green
+[ ] Due/Late green
+[ ] Assessment reuse green
+[ ] Attempt lifecycle green
+[ ] scoring green
+[ ] release green
+[ ] Attempt selection green
+[ ] answer-key privacy green
+[ ] Student Assignment green / N/A
+[ ] Teacher Assignment green / N/A
+[ ] Admin Assignment green / N/A
+[ ] Student Assessment green / N/A
+[ ] Teacher Assessment green / N/A
+[ ] Admin Assessment green / N/A
+[ ] Academic Progress green / N/A
+[ ] Platform Admin green
+[ ] RLS green
+[ ] API green
+[ ] OpenAPI green
+[ ] TanStack green
+[ ] Web green
+[ ] Accessibility green
+[ ] RTL green
+[ ] Read-Only green
+[ ] Failure Injection green
+[ ] Concurrency green
+[ ] Performance green
+[ ] Migration green
+[ ] Fresh Install green
+[ ] Upgrade green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] Rate Limit green
+[ ] Security Headers green
+[ ] db:check green
+[ ] db:generate CLEAN
+
+REPEATABILITY
+[ ] Student Assignment Privacy PASS x2
+[ ] Teacher Assignment Scope PASS x2
+[ ] Student Assessment Privacy PASS x2
+[ ] Teacher Assessment Scope PASS x2
+[ ] Cross-Tenant PASS x2
+[ ] Platform Admin PASS x2
+[ ] Assignment parity PASS x2
+[ ] Late semantics PASS x2
+[ ] Assessment lifecycle parity PASS x2
+[ ] Attempt selection PASS x2
+[ ] Release privacy PASS x2
+[ ] Answer-key privacy PASS x2
+[ ] Academic Progress parity PASS x2 / N/A
+[ ] Tenant Switch PASS x2
+[ ] Persona Switch PASS x2
+[ ] Pooled Context PASS x2
+[ ] Read-Only PASS x2
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+DEPENDENCIES
+[ ] expected runtime delta 0
+[ ] no CSV
+[ ] no XLSX
+[ ] no PDF
+[ ] no chart library
+[ ] no Redis
+[ ] no queue
+[ ] no analytics SDK
+
+EXTERNAL
+[ ] cloud NONE
+[ ] hosted Supabase NOT REQUIRED
+[ ] external BI NONE
+[ ] manual setup NONE
+
+GIT
+[ ] no commit
+[ ] no push
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+Assignment Reporting:
+
+
+CANONICAL ASSIGNMENT
+        │
+        ▼
+CANONICAL SUBMISSION LIFECYCLE
+        │
+        ├── NOT SUBMITTED
+        ├── SUBMITTED
+        ├── LATE
+        ├── GRADING PENDING
+        └── GRADED
+        │
+        ▼
+ASSIGNMENT REPORT
+
+
+Not:
+
+
+REPORT
+  │
+  ▼
+if now > dueDate and no row
+  │
+  ▼
+"missing + zero grade"
+
+
+unless canonical domain explicitly defines exactly that.
+
+
+Assessment Reporting:
+
+
+CANONICAL ASSESSMENT
+        │
+        ▼
+CANONICAL ATTEMPT
+        │
+        ▼
+CANONICAL SCORING
+        │
+        ▼
+GRADING COMPLETE
+        │
+        ▼
+RELEASE STATE
+        │
+        ▼
+ASSESSMENT REPORT
+
+
+Not:
+
+
+REPORT
+  │
+  ▼
+READ ANSWERS
+  │
+  ▼
+RESCORE QUESTIONS
+
+
+Attempt lifecycle:
+
+
+STARTED
+≠
+SUBMITTED
+≠
+SCORED
+≠
+GRADING COMPLETE
+≠
+RELEASED
+
+
+Student privacy:
+
+
+STUDENT
+   │
+   ▼
+OWN SUBMISSIONS / ATTEMPTS
+
+
+STUDENT
+   │
+   X
+PEER SUBMISSIONS / ATTEMPTS
+
+
+Unreleased Assessment:
+
+
+SCORED RESULT
+   │
+   X
+STUDENT REPORT
+
+until canonical release allows it.
+
+
+Answer key:
+
+
+CORRECT ANSWER / ANSWER KEY
+      │
+      X
+STUDENT REPORT
+
+unless canonical review-release policy explicitly permits.
+
+
+Teacher:
+
+
+TEACHER
+   │
+   ▼
+MANAGED OFFERING
+   │
+   ▼
+AUTHORIZED ASSIGNMENTS / ASSESSMENTS / STUDENTS
+
+
+TEACHER
+   │
+   X
+OTHER OFFERING SAME TENANT
+
+
+Academic Progress, only if source-backed:
+
+
+            CANONICAL REPORT SERVICES
+            /        |        |       \
+           /         |        |        \
+          ▼          ▼        ▼         ▼
+    ATTENDANCE     GRADES  ASSIGNMENTS ASSESSMENTS
+           \         |        |         /
+            \        |        |        /
+             └───────┴────────┴───────┘
+                      │
+                      ▼
+              PROGRESS PROJECTION
+
+
+Not:
+
+
+ATTENDANCE × 20%
++
+GRADES × 50%
++
+ASSIGNMENTS × 15%
++
+ASSESSMENTS × 15%
+
+unless the Master Architecture explicitly defines that exact formula.
+
+
+Future Export architecture:
+
+
+CANONICAL ASSIGNMENT REPORT SERVICE
+            │
+            ├── WEB
+            └── EXPORT — LATER
+
+
+CANONICAL ASSESSMENT REPORT SERVICE
+            │
+            ├── WEB
+            └── EXPORT — LATER
+
+
+No duplicated Export business logic.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a separate giant implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate PASS values, file names, route names, migration IDs, test counts, states, formulas, or source requirements.
+
+Use approximately this format:
+
+
+PHASE 9 — PROMPT 4: COMPLETE
+
+Assignments + Assessments + Academic Progress Reports V2:
+PASS
+
+
+Master Architecture Audit:
+PASS
+
+Assignment Report families:
+<actual>
+
+Assessment Report families:
+<actual>
+
+Academic Progress:
+<actual / N/A>
+
+Invented Progress Score:
+NO
+
+
+Reports Foundation Reuse:
+PASS
+
+Registry:
+<actual>
+
+Authorization:
+<actual>
+
+Academic Context:
+<actual>
+
+Pagination:
+<actual>
+
+Web Shell:
+<actual>
+
+Duplicate Reports architecture:
+0
+
+
+Canonical Assignment Integration:
+PASS
+
+Assignment model:
+<actual>
+
+Submission model:
+<actual>
+
+Assignment lifecycle source:
+<actual>
+
+Submission lifecycle source:
+<actual>
+
+Due-date source:
+<actual>
+
+Late semantics:
+<actual>
+
+Grade integration:
+<actual>
+
+Duplicate lifecycle implementation:
+0
+
+
+Assignment States:
+<actual>
+
+
+Submission States:
+<actual>
+
+
+Student Assignment Report:
+<PASS / N/A>
+
+Identity:
+SERVER-DERIVED
+
+Academic Year:
+<actual>
+
+Offering:
+<actual>
+
+Summary:
+<actual>
+
+Rows:
+<actual>
+
+Due state:
+<actual>
+
+Submission state:
+<actual>
+
+Grade state:
+<actual>
+
+Peer Student:
+BLOCKED
+
+Private attachment URLs exposed:
+0
+
+
+Teacher Assignment Report:
+<PASS / N/A>
+
+Teacher scope:
+<actual>
+
+Managed Offering:
+ALLOWED
+
+Unmanaged Offering:
+BLOCKED
+
+Student population:
+<actual>
+
+Summary:
+<actual>
+
+Rows:
+<actual>
+
+Pagination:
+<actual>
+
+
+Tenant Admin Assignment Report:
+<PASS / N/A>
+
+Scope:
+TENANT ONLY
+
+Filters:
+<actual>
+
+Cross-Tenant:
+BLOCKED
+
+
+Due / Late Semantics:
+PASS
+
+Timezone:
+<actual>
+
+Due boundary:
+<actual>
+
+Grace period:
+<actual / N/A>
+
+Extension:
+<actual / N/A>
+
+Report-side duplicate formula:
+NO
+
+
+Canonical Assessment Integration:
+PASS
+
+Assessment model:
+<actual>
+
+Attempt model:
+<actual>
+
+Scoring source:
+<actual>
+
+Grading-complete source:
+<actual>
+
+Release source:
+<actual>
+
+Attempt selection source:
+<actual>
+
+Duplicate scoring engine:
+0
+
+
+Assessment States:
+<actual>
+
+
+Attempt States:
+<actual>
+
+
+Scoring / Release States:
+<actual>
+
+
+Student Assessment Report:
+<PASS / N/A>
+
+Identity:
+SERVER-DERIVED
+
+Academic Year:
+<actual>
+
+Offering:
+<actual>
+
+Assessment:
+<actual>
+
+Attempt history:
+<actual / N/A>
+
+Score visibility:
+<actual>
+
+Release:
+<actual>
+
+Peer Attempt:
+BLOCKED
+
+Answer Key:
+NOT EXPOSED
+
+Correct Answers:
+NOT EXPOSED
+
+Unreleased Score Leak:
+0
+
+
+Teacher Assessment Report:
+<PASS / N/A>
+
+Teacher scope:
+<actual>
+
+Managed Offering:
+ALLOWED
+
+Unmanaged Offering:
+BLOCKED
+
+Student population:
+<actual>
+
+Attempt summary:
+<actual>
+
+Grading state:
+<actual>
+
+Release state:
+<actual>
+
+Pagination:
+<actual>
+
+
+Tenant Admin Assessment Report:
+<PASS / N/A>
+
+Scope:
+TENANT ONLY
+
+Filters:
+<actual>
+
+Cross-Tenant:
+BLOCKED
+
+
+Attempt Selection:
+PASS
+
+Canonical rule:
+<actual>
+
+Gradebook/Report parity:
+PASS
+
+Arbitrary latest-Attempt selection:
+NO
+
+
+Scoring:
+PASS
+
+Report rescoring:
+NO
+
+Current Question-version substitution:
+NO
+
+Historical semantics:
+<actual>
+
+
+Release Privacy:
+PASS
+
+Submitted != Scored:
+YES
+
+Scored != Grading Complete:
+<actual>
+
+Grading Complete != Released:
+<actual>
+
+Student unreleased numeric leak:
+0
+
+Answer-key leak:
+0
+
+
+Academic Progress:
+<PASS / N/A>
+
+Source requirement:
+<actual>
+
+Components:
+<actual / N/A>
+
+Attendance source:
+<actual / N/A>
+
+Grade source:
+<actual / N/A>
+
+Assignment source:
+<actual / N/A>
+
+Assessment source:
+<actual / N/A>
+
+Synthetic Progress Formula:
+NONE / <actual source-backed formula>
+
+GPA invented:
+NO
+
+Rank invented:
+NO
+
+Engagement Score invented:
+NO
+
+
+Platform Admin:
+PASS
+
+Implicit Assignment Reports:
+NO
+
+Implicit Assessment Reports:
+NO
+
+Implicit Progress Reports:
+NO
+
+Fake Membership:
+NO
+
+RLS Bypass:
+NONE
+
+
+Academic Year:
+PASS
+
+Current:
+<actual>
+
+Historical:
+<actual>
+
+Closed:
+<actual>
+
+Rollover drift:
+0
+
+
+Filters:
+PASS
+
+Program:
+<actual / N/A>
+
+Level:
+<actual / N/A>
+
+Cohort:
+<actual / N/A>
+
+Offering:
+<actual>
+
+Student:
+<actual>
+
+Assignment:
+<actual / N/A>
+
+Assessment:
+<actual / N/A>
+
+Submission Status:
+<actual / N/A>
+
+Attempt Status:
+<actual / N/A>
+
+Grading Status:
+<actual / N/A>
+
+Release Status:
+<actual / N/A>
+
+Date Range:
+<actual / N/A>
+
+Unauthorized resource:
+BLOCKED
+
+
+Summary:
+PASS
+
+Assignment metrics:
+<actual>
+
+Assessment metrics:
+<actual>
+
+Progress metrics:
+<actual / N/A>
+
+Denominators:
+<actual>
+
+Invented metrics:
+0
+
+
+DTOs:
+PASS
+
+Student Assignment DTO:
+<actual>
+
+Staff Assignment DTO:
+<actual>
+
+Student Assessment DTO:
+<actual>
+
+Staff Assessment DTO:
+<actual>
+
+Progress DTO:
+<actual / N/A>
+
+PII overfetch:
+0
+
+Answer-key fields in Student DTO:
+0
+
+Correct-answer fields in Student DTO:
+0
+
+
+Sorting:
+PASS
+
+Assignment sorts:
+<actual>
+
+Assessment sorts:
+<actual>
+
+Stable tie-break:
+<actual>
+
+Injection:
+BLOCKED
+
+
+Pagination:
+PASS
+
+Strategy:
+<actual>
+
+Default:
+<actual>
+
+Max:
+<actual>
+
+Unlimited:
+NO
+
+
+Authorization:
+PASS
+
+Student peer Assignment:
+BLOCKED
+
+Student peer Attempt:
+BLOCKED
+
+Teacher unmanaged Offering:
+BLOCKED
+
+Teacher broader-scope bypass:
+BLOCKED
+
+Admin cross-Tenant:
+BLOCKED
+
+Platform Admin:
+BLOCKED
+
+Authorization before aggregation:
+YES
+
+
+RLS:
+PASS
+
+Assignment tables:
+<actual>
+
+Submission tables:
+<actual>
+
+Assessment tables:
+<actual>
+
+Attempt tables:
+<actual>
+
+Scoring/result tables:
+<actual>
+
+Cross-Tenant leaks:
+0
+
+Missing-context leaks:
+0
+
+Pooled-context leaks:
+0
+
+Report-specific bypass:
+NONE
+
+
+Read-Only:
+PASS
+
+Assignment Report executions:
+<actual>
+
+Assessment Report executions:
+<actual>
+
+Assignment mutations:
+0
+
+Submission mutations:
+0
+
+Attempts created:
+0
+
+Attempts finalized:
+0
+
+Scores changed:
+0
+
+Results released:
+0
+
+Notifications:
+0
+
+Realtime:
+0
+
+
+API:
+PASS
+
+Assignment Report routes:
+<actual>
+
+Assessment Report routes:
+<actual>
+
+Progress route:
+<actual / N/A>
+
+GET side effects:
+0
+
+Export routes added:
+0
+
+
+OpenAPI:
+PASS
+
+Documented routes:
+<actual>
+
+Undocumented:
+0
+
+Phantom:
+0
+
+Operation IDs:
+UNIQUE
+
+Runtime/spec parity:
+100%
+
+Student/staff projection separation:
+PASS
+
+
+Shared Zod:
+PASS
+
+Assignment filters:
+<actual>
+
+Assignment summary:
+<actual>
+
+Submission rows:
+<actual>
+
+Assessment filters:
+<actual>
+
+Assessment summary:
+<actual>
+
+Attempt rows:
+<actual>
+
+Academic Progress:
+<actual / N/A>
+
+Canonical enums reused:
+YES
+
+Duplicate lifecycle enums:
+0
+
+
+TanStack:
+PASS
+
+Query families:
+<actual>
+
+Tenant scoped:
+YES
+
+Identity scoped:
+YES
+
+Persona scoped:
+YES
+
+Report scoped:
+YES
+
+Academic-Year scoped:
+YES
+
+Resource scoped:
+YES
+
+Status scoped:
+YES
+
+Pagination scoped:
+YES
+
+Tenant-switch leaks:
+0
+
+Persona-switch leaks:
+0
+
+Logout leaks:
+0
+
+Stale-response leaks:
+0
+
+
+Web:
+PASS
+
+Student Assignment Report:
+<PASS / N/A>
+
+Teacher Assignment Report:
+<PASS / N/A>
+
+Admin Assignment Report:
+<PASS / N/A>
+
+Student Assessment Report:
+<PASS / N/A>
+
+Teacher Assessment Report:
+<PASS / N/A>
+
+Admin Assessment Report:
+<PASS / N/A>
+
+Academic Progress:
+<PASS / N/A>
+
+Operational mutation duplication:
+NO
+
+Fake Export UI:
+NONE
+
+
+Responsive:
+PASS
+
+Mobile:
+PASS
+
+Tablet:
+PASS
+
+Desktop:
+PASS
+
+
+Accessibility:
+PASS
+
+Status text:
+PASS
+
+Release text:
+PASS
+
+Grading text:
+PASS
+
+Color-only semantics:
+NO
+
+Keyboard:
+PASS
+
+
+RTL:
+PASS
+
+LTR:
+PASS
+
+Mixed Names:
+PASS
+
+Dates:
+PASS
+
+Scores:
+PASS
+
+
+Security:
+PASS
+
+Peer Assignment IDOR:
+BLOCKED
+
+Peer Attempt IDOR:
+BLOCKED
+
+Teacher unmanaged Offering:
+BLOCKED
+
+Teacher broad-scope bypass:
+BLOCKED
+
+Admin cross-Tenant:
+BLOCKED
+
+Platform Admin:
+BLOCKED
+
+includeAnswerKey:
+BLOCKED
+
+includeUnreleased:
+BLOCKED
+
+Attempt override:
+BLOCKED
+
+Filter injection:
+BLOCKED
+
+Sort injection:
+BLOCKED
+
+
+Answer-Key Privacy:
+PASS
+
+Student correct-answer fields:
+0
+
+Student answer-key fields:
+0
+
+Unreleased review fields:
+0
+
+Historical current-version substitution:
+0
+
+
+Cache Isolation:
+PASS
+
+Tenant A→B:
+PASS
+
+Admin→Teacher:
+PASS
+
+Teacher→Student:
+PASS
+
+Student A→B:
+PASS
+
+Logout:
+PASS
+
+Late stale response:
+BLOCKED
+
+
+Realtime / Invalidation:
+PASS
+
+Report payload broadcast:
+NO
+
+Submission invalidation:
+<actual>
+
+Grade invalidation:
+<actual>
+
+Attempt invalidation:
+<actual>
+
+Scoring invalidation:
+<actual>
+
+Release invalidation:
+<actual>
+
+HTTP source of truth:
+YES
+
+
+Performance:
+PASS
+
+Assignment fixture:
+<actual>
+
+Assessment fixture:
+<actual>
+
+Student population:
+<actual>
+
+Submission N+1:
+0
+
+Attempt N+1:
+0
+
+Student N+1:
+0
+
+Grade lookup N+1:
+0
+
+Question overfetch:
+0
+
+Indexes audited:
+<actual>
+
+
+Failure Injection:
+PASS
+
+Assignment service:
+SAFE
+
+Submission resolver:
+SAFE
+
+Grade integration:
+SAFE
+
+Attempt resolver:
+SAFE
+
+Scoring load:
+SAFE
+
+Release resolver:
+SAFE
+
+Authorization:
+SAFE
+
+Partial private response:
+0
+
+Side effects:
+0
+
+
+Concurrency:
+PASS
+
+Submission race:
+PASS
+
+Due-boundary race:
+PASS
+
+Assignment Grade race:
+PASS
+
+Attempt-submission race:
+PASS
+
+Scoring race:
+PASS
+
+Release race:
+PASS
+
+Unreleased race leak:
+0
+
+
+Migration required:
+YES / NO
+
+Previous latest:
+<actual>
+
+New migration:
+<actual / NONE>
+
+Reason:
+<actual / N/A>
+
+Report cache tables:
+NONE
+
+Progress snapshot:
+<NONE / source-backed actual>
+
+Fresh replay:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Legacy Upgrade:
+PASS
+
+Assignment drift:
+0
+
+Submission drift:
+0
+
+Assessment drift:
+0
+
+Attempt drift:
+0
+
+Scoring drift:
+0
+
+Release drift:
+0
+
+Reports V1:
+PASS
+
+Fabricated Report rows:
+0
+
+Recalculation migrations:
+0
+
+Notification side effects:
+0
+
+
+Fresh Install:
+PASS
+
+Assignments:
+PASS
+
+Submissions:
+PASS
+
+Late/On-Time:
+PASS
+
+Assessments:
+PASS
+
+Attempts:
+PASS
+
+Scoring:
+PASS
+
+Release:
+PASS
+
+Student Reports:
+<PASS / N/A>
+
+Teacher Reports:
+<PASS / N/A>
+
+Admin Reports:
+<PASS / N/A>
+
+Academic Progress:
+<PASS / N/A>
+
+Peer Privacy:
+PASS
+
+Cross-Tenant:
+PASS
+
+Platform Admin:
+PASS
+
+Web:
+PASS
+
+OpenAPI:
+PASS
+
+
+Bootstrap:
+PASS x2
+
+Assignment mutations:
+0
+
+Assessment mutations:
+0
+
+Attempts created:
+0
+
+Scores changed:
+0
+
+Release mutations:
+0
+
+Notifications:
+0
+
+
+Phase-9 Prompt-3 regression:
+PASS
+
+Phase-9 Prompt-2 regression:
+PASS
+
+Phase-9 Prompt-1 regression:
+PASS
+
+Phase-8 regression:
+PASS
+
+Phase-7 regression:
+PASS
+
+Phase-6 regression:
+PASS
+
+Phase-5 regression:
+PASS
+
+Phase-4 regression:
+PASS
+
+Phase-3 regression:
+PASS
+
+Phase-2 regression:
+PASS
+
+Phase-1 regression:
+PASS
+
+Reports V1 regression:
+PASS
+
+Dashboard regression:
+PASS
+
+
+Focused Assignment Report Tests:
+<actual>
+
+Focused Assessment Report Tests:
+<actual>
+
+Focused Academic Progress:
+<actual / N/A>
+
+Focused Assignment Lifecycle Parity:
+<actual>
+
+Focused Submission Parity:
+<actual>
+
+Focused Due/Late:
+<actual>
+
+Focused Attempt Lifecycle:
+<actual>
+
+Focused Attempt Selection:
+<actual>
+
+Focused Scoring:
+<actual>
+
+Focused Release Privacy:
+<actual>
+
+Focused Answer-Key Privacy:
+<actual>
+
+Focused Authorization:
+<actual>
+
+Focused RLS:
+<actual>
+
+Focused Cache:
+<actual>
+
+Focused Read-Only:
+<actual>
+
+Focused Failure Injection:
+<actual>
+
+Focused Concurrency:
+<actual>
+
+Focused Performance:
+<actual>
+
+Focused Fresh Install:
+<actual>
+
+Focused Upgrade:
+<actual>
+
+
+API:
+<actual tests/files>
+
+DB/Security:
+<actual tests/files>
+
+Web:
+<actual tests/files>
+
+Shared/Domain:
+<actual tests/files>
+
+TOTAL:
+<actual>
+
+
+Typecheck:
+PASS
+
+Lint:
+PASS
+
+Build:
+PASS
+
+OpenAPI:
+PASS
+
+Architecture:
+PASS
+
+Module Boundaries:
+PASS
+
+Auth:
+PASS
+
+Queries:
+PASS
+
+Rate Limit:
+PASS
+
+Security Headers:
+PASS
+
+RLS:
+PASS
+
+db:check:
+PASS
+
+db:generate:
+CLEAN
+
+
+Repeatability:
+PASS
+
+Student Assignment Privacy:
+PASS x2
+
+Teacher Assignment Scope:
+PASS x2
+
+Student Assessment Privacy:
+PASS x2
+
+Teacher Assessment Scope:
+PASS x2
+
+Cross-Tenant:
+PASS x2
+
+Platform Admin:
+PASS x2
+
+Assignment Parity:
+PASS x2
+
+Late Semantics:
+PASS x2
+
+Assessment Lifecycle Parity:
+PASS x2
+
+Attempt Selection:
+PASS x2
+
+Release Privacy:
+PASS x2
+
+Answer-Key Privacy:
+PASS x2
+
+Academic Progress:
+<PASS x2 / N/A>
+
+Tenant Switch:
+PASS x2
+
+Persona Switch:
+PASS x2
+
+Pooled Context:
+PASS x2
+
+Read-Only:
+PASS x2
+
+Local Verify:
+PASS x2
+
+Bootstrap:
+PASS x2
+
+Fresh Install:
+PASS
+
+Upgrade:
+PASS
+
+Flaky Tests:
+0
+
+
+New Dependencies:
+<actual / expected 0>
+
+CSV:
+NOT REQUIRED YET
+
+XLSX:
+NOT REQUIRED YET
+
+PDF:
+NOT REQUIRED YET
+
+Chart Library:
+NOT REQUIRED
+
+Redis:
+NOT REQUIRED
+
+Queue:
+NOT REQUIRED
+
+
+Cloud:
+NONE
+
+Hosted Supabase:
+NOT REQUIRED
+
+External BI:
+NONE
+
+Manual Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-9 Prompt-4 blockers:
+0
+
+
+NEXT:
+PHASE 9 — PROMPT 5/~8
+
+EXPORT FOUNDATION
++
+CSV / XLSX / PDF WHERE SOURCE-BACKED
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 9 — PROMPT 5 OF APPROXIMATELY 8
+
+EXPORT FOUNDATION
++
+MASTER-ARCHITECTURE EXPORT REQUIREMENT AUDIT
++
+CANONICAL REPORT → EXPORT PIPELINE
++
+NO SECOND REPORT QUERY PATH
++
+CSV EXPORT WHERE SOURCE-BACKED
++
+XLSX EXPORT WHERE SOURCE-BACKED
++
+PDF REPORT EXPORT WHERE SOURCE-BACKED
++
+FORMAT CAPABILITY MATRIX
++
+REPORT-SPECIFIC EXPORT ELIGIBILITY
++
+EXPORT AUTHORIZATION
++
+EXPORT FILTER PARITY
++
+EXPORT COLUMN PROJECTION
++
+EXPORT FIELD PRIVACY
++
+EXPORT METADATA
++
+SAFE FILENAMES
++
+CONTENT-TYPE / CONTENT-DISPOSITION
++
+CSV FORMULA-INJECTION DEFENSE
++
+XLSX CELL-INJECTION DEFENSE
++
+PDF SAFE RENDERING
++
+RTL / LTR EXPORTS
++
+ARABIC / ENGLISH TEXT
++
+DATE / NUMBER / PERCENTAGE FORMATTING
++
+NO UNRELEASED DATA LEAK
++
+NO PEER DATA LEAK
++
+NO PRIVATE FILE URL LEAK
++
+NO ANSWER-KEY LEAK
++
+NO REPORT AUTHORIZATION BYPASS
++
+STREAMING / BOUNDED MEMORY FOUNDATION
++
+SYNCHRONOUS EXPORT SIZE LIMIT
++
+ASYNC DECISION DEFERRED TO PROMPT 6 WHERE NEEDED
++
+PRIVATE DOWNLOAD
++
+NO PUBLIC STORAGE
++
+NO PERMANENT SIGNED URL
++
+AUDIT DECISION
++
+RATE LIMIT
++
+API
++
+OPENAPI
++
+WEB EXPORT ACTIONS
++
+NO CLOUD
++
+LOCAL-FIRST
+
+
+The central invariant for Prompt 5 is:
+
+EXPORT
+=
+AUTHORIZED RENDERING OF THE SAME CANONICAL REPORT DATA
+
+not:
+
+A SECOND SQL / CALCULATION SYSTEM.
+
+
+That means:
+
+ATTENDANCE WEB REPORT
+and
+ATTENDANCE CSV/XLSX/PDF
+
+must consume the same canonical Attendance Report semantics.
+
+GRADE WEB REPORT
+and
+GRADE EXPORT
+
+must use the same Grade Report semantics.
+
+ASSIGNMENT / ASSESSMENT exports must use the same canonical Report services.
+
+No:
+
+export-only Grade formula
+export-only Attendance percentage
+export-only Attempt selection
+export-only Student population query.
+
+Prompt 5 should establish safe format generation and synchronous bounded export foundation only.
+
+Large asynchronous exports, export job history, download lifecycle, retention, retries, and production-scale export orchestration belong to Prompt 6 if source-backed.
+
+Do not begin Phase 9 Prompt 5 automatically.

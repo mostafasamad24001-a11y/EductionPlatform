@@ -1,0 +1,4823 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 11 — PROMPT 2/~10
+
+CURRENT MAIN PHASE:
+Phase 11 — CAPACITOR NATIVE COMPLETION
+
+COMPLETED:
+Prompt 1/~10 — Native Architecture Re-Audit + Capacitor Baseline + Web/Native Boundary + iOS/Android Project Health
+
+CURRENT:
+Prompt 2/~10 — NATIVE APP SHELL + SAFE AREAS + STATUS BAR + SPLASH + VIEWPORT + KEYBOARD SHELL INTEGRATION
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+8 Prompts داخل Phase 11.
+
+الخطة المتبقية:
+
+Prompt 3/~10
+NATIVE AUTH
++
+OAUTH CALLBACKS
++
+DEEP LINKS
++
+SESSION RESTORATION
++
+APP RESUME/SUSPEND AUTH
+
+Prompt 4/~10
+IOS/ANDROID NAVIGATION
++
+SYSTEM/HARDWARE BACK
++
+EXTERNAL LINKS
++
+UNIVERSAL LINKS / APP LINKS WHERE SOURCE-BACKED
+
+Prompt 5/~10
+NATIVE FILES
++
+UPLOAD
++
+DOWNLOAD
++
+PICKER
++
+CAMERA/PHOTOS WHERE SOURCE-BACKED
++
+SHARE
++
+PERMISSIONS
+
+Prompt 6/~10
+NATIVE NETWORK + APP LIFECYCLE
++
+BACKGROUND/FOREGROUND
++
+RESUME RECONCILIATION
++
+ASSESSMENT/FORM STATE PRESERVATION
+
+Prompt 7/~10
+PUSH NOTIFICATIONS
++
+DEVICE TOKEN LIFECYCLE
++
+NATIVE NOTIFICATION DEEP LINKS
++
+ONLY IF SOURCE-BACKED
+
+Prompt 8/~10
+NATIVE ACCESSIBILITY
++
+PHONE/TABLET
++
+KEYBOARD
++
+TEXT SCALE
++
+ROTATION
++
+ARABIC/ENGLISH
++
+RTL/LTR
+
+Prompt 9/~10
+PHASE-11 ADVERSARIAL NATIVE HARDENING
+
+Prompt 10/~10
+FINAL PHASE-11 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after successful completion of Phase 11 Prompt 1.
+
+Do NOT repeat the Prompt-1 audit from zero.
+
+Use the ACTUAL findings from Prompt 1 as the native baseline.
+
+This Prompt is focused on:
+
+THE NATIVE APPLICATION SHELL.
+
+It is NOT:
+
+Auth/OAuth completion
+Deep-link completion
+file picker completion
+push completion
+lifecycle/business-state completion
+production signing
+App Store/Play release work.
+
+
+The goal is to make the existing React application sit correctly and professionally inside iOS/Android WebViews.
+
+We need to solve:
+
+SAFE AREAS
+STATUS BAR
+SPLASH
+EDGE-TO-EDGE
+VIEWPORT
+SYSTEM-BAR OVERLAP
+PHONE/TABLET SHELL
+PORTRAIT/LANDSCAPE
+MOBILE KEYBOARD SHELL BEHAVIOR
+FIXED/STICKY UI
+DRAWERS
+DIALOGS
+BOTTOM NAV
+TOPBAR
+SCROLL ROOT
+VISUAL STARTUP
+
+without changing domain behavior.
+
+
+THE ACTUAL REPOSITORY IS AUTHORITATIVE.
+
+THE MASTER ARCHITECTURE / ORIGINAL SOURCE IS AUTHORITATIVE.
+
+Do NOT assume exact:
+
+- Capacitor version
+- status-bar plugin
+- splash plugin
+- keyboard plugin
+- safe-area implementation
+- native config keys
+- system-bar colors
+- orientation policy
+- bottom navigation presence
+- iPad/tablet design
+- Android edge-to-edge defaults
+- iOS content inset behavior
+- current app background colors
+- dark mode
+- native theme
+- CSS breakpoints
+- WebView viewport settings
+
+from this prompt.
+
+Use Prompt-1 actual findings.
+
+
+أهم قاعدة:
+
+SAFE AREA
+≠
+ADD padding-top EVERYWHERE
+
+
+وأيضًا:
+
+STATUS BAR
+≠
+PUT A RANDOM COLOR ABOVE THE APP
+
+
+وأيضًا:
+
+NATIVE SHELL
+≠
+DIFFERENT DESIGN
+
+
+نريد:
+
+SAME WEB PRODUCT
++
+NATIVE-SAFE PRESENTATION
+
+
+وكذلك:
+
+TOP SAFE AREA
++
+TOPBAR HEIGHT
++
+STICKY HEADER
+
+يجب أن تعمل مع بعضها بطريقة واحدة واضحة.
+
+لا نريد:
+
+safe-area padding
++
+native inset
++
+header padding
++
+Capacitor content inset
+
+كلها تضيف فوق بعضها وتخلق double spacing.
+
+
+وكذلك:
+
+BOTTOM SAFE AREA
+يجب أن يحمي:
+
+bottom navigation
+sticky buttons
+dialogs/sheets
+form controls
+
+لكن لا يجعل كل صفحة فيها padding كبير بدون داعٍ.
+
+
+وأيضًا:
+
+SPLASH SCREEN
+لا يجب أن يكون:
+
+Native Splash
+→ White Flash
+→ Web Loading Splash
+→ App
+
+نريد startup سلس قدر الإمكان.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 11 — CAPACITOR NATIVE COMPLETION
+
+PROMPT 2 OF APPROXIMATELY 10
+
+NATIVE APP SHELL
++
+MASTER-ARCHITECTURE NATIVE SHELL RECONCILIATION
++
+PROMPT-1 BASELINE REUSE
++
+SAFE AREA SYSTEM
++
+IOS SAFE AREA
++
+ANDROID EDGE-TO-EDGE
++
+STATUS BAR
++
+SYSTEM BAR OVERLAP
++
+SPLASH SCREEN
++
+APP STARTUP
++
+WHITE-FLASH ELIMINATION
++
+VIEWPORT
++
+DYNAMIC VIEWPORT HEIGHT
++
+TOPBAR
++
+SIDEBAR
++
+BOTTOM NAVIGATION
++
+FIXED ACTIONS
++
+STICKY ACTIONS
++
+MODALS
++
+DIALOGS
++
+BOTTOM SHEETS
++
+DRAWERS
++
+TOASTS
++
+MOBILE KEYBOARD SHELL
++
+KEYBOARD RESIZE
++
+FOCUSED INPUT VISIBILITY
++
+SCROLL ROOT
++
+SCROLL LOCK
++
+IOS OVERSCROLL
++
+ANDROID SYSTEM BARS
++
+PHONE
++
+TABLET
++
+PORTRAIT
++
+LANDSCAPE
++
+SMALL HEIGHT
++
+LARGE TABLET
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+ZOOM / TEXT SCALE PRESERVATION
++
+ACCESSIBILITY PRESERVATION
++
+REDUCED MOTION
++
+NO DOUBLE INSETS
++
+NO DOUBLE SPLASH
++
+NO CONTENT JUMP
++
+NO DOMAIN CHANGES
++
+NO AUTH CHANGES
++
+NO ROUTE CHANGES
++
+NO CLOUD
++
+NO PRODUCTION SIGNING
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+
+PHASE 11:
+Prompt 1 — COMPLETE
+
+CURRENT:
+Prompt 2 — NATIVE APP SHELL
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 11 — Capacitor Native Completion
+
+CURRENT PROMPT:
+2 of approximately 10
+
+PHASE 11 COMPLETED BEFORE THIS PROMPT:
+1 / ~10
+
+PHASE 11 REMAINING AFTER SUCCESS:
+~8 / ~10
+
+Do not begin Prompt 3 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Implement and harden the native visual/application shell so the existing responsive React application behaves correctly inside iOS and Android WebViews without changing the Web/PWA product architecture.
+
+By the end of this Prompt:
+
+1. safe-area handling must have one clear source of truth.
+2. top system inset must not overlap the application.
+3. bottom system inset must protect interactive UI.
+4. safe-area padding must not be doubled.
+5. status-bar behavior must be intentional.
+6. Android edge-to-edge behavior must be intentional.
+7. splash behavior must be intentional.
+8. native launch must avoid obvious white/black flashes where technically controllable.
+9. app background must match startup/native shell appropriately.
+10. viewport sizing must work on mobile browser and WebView.
+11. `100vh`-style problems must be audited.
+12. mobile keyboard must not hide critical fields/actions.
+13. fixed/sticky elements must remain usable with keyboard.
+14. drawers/dialogs/sheets must honor safe areas.
+15. bottom navigation must honor bottom inset.
+16. top navigation/header must honor top inset.
+17. tablet layout must remain responsive rather than platform-sniffed.
+18. portrait/landscape behavior must follow source policy.
+19. small-height devices must remain usable.
+20. Arabic/English must work.
+21. RTL/LTR must work.
+22. text scaling/zoom accessibility must remain enabled.
+23. Web/PWA must not inherit unnecessary native padding.
+24. no native shell change may affect authorization/domain state.
+25. Phase-10 responsive/accessibility closure must remain green.
+
+
+================================================================
+ABSOLUTE RULE 1 — ONE SAFE-AREA SYSTEM
+================================================================
+
+There must be a clear architecture for:
+
+top
+right
+bottom
+left
+
+insets.
+
+Do not stack unrelated mechanisms blindly.
+
+
+================================================================
+ABSOLUTE RULE 2 — DO NOT ASSUME CSS env() IS ALWAYS ENOUGH
+================================================================
+
+Use actual platform behavior discovered in Prompt 1.
+
+If current Capacitor/WebView exposes safe-area env values correctly:
+prefer them.
+
+If actual native configuration requires additional integration:
+implement the minimum compatible solution.
+
+Do not add a native safe-area plugin without evidence.
+
+
+================================================================
+ABSOLUTE RULE 3 — DO NOT ASSUME A PLUGIN IS REQUIRED
+================================================================
+
+Native system bars/safe areas may already work with:
+
+Capacitor config
++
+CSS env variables
++
+existing layout.
+
+Only use plugin APIs when actual baseline requires them.
+
+
+================================================================
+ABSOLUTE RULE 4 — WEB/PWA MUST NOT RECEIVE NATIVE-ONLY INSET BUGS
+================================================================
+
+Web browser should not suddenly get:
+
+20px top padding
+34px bottom padding
+
+because native was fixed.
+
+Use environment-aware CSS/capability pattern carefully.
+
+
+================================================================
+ABSOLUTE RULE 5 — SAFE AREA DOES NOT BELONG TO EVERY PAGE
+================================================================
+
+Prefer shell/layout-level ownership.
+
+Individual components should consume safe-area variables only if they genuinely touch screen edges.
+
+
+================================================================
+ABSOLUTE RULE 6 — STATUS BAR OVERLAY MUST BE INTENTIONAL
+================================================================
+
+Either:
+
+A. content begins below system bar
+
+or
+
+B. WebView extends beneath it and shell accounts for safe-area.
+
+Do not accidentally combine both.
+
+
+================================================================
+ABSOLUTE RULE 7 — NO HARDCODED IPHONE INSETS
+================================================================
+
+Do not hardcode:
+
+44px
+47px
+34px
+
+as universal safe-area values.
+
+Use platform-provided/environment values.
+
+
+================================================================
+ABSOLUTE RULE 8 — KEYBOARD FIX ≠ DISABLE RESIZE EVERYWHERE
+================================================================
+
+Choose actual keyboard strategy based on current app shell and forms.
+
+Do not globally disable resize just because one page moves.
+
+
+================================================================
+ABSOLUTE RULE 9 — NATIVE SHELL MUST PRESERVE PHASE-10 ACCESSIBILITY
+================================================================
+
+Do not reintroduce:
+
+zoom disabled
+tiny touch targets
+focus hidden by fixed header
+keyboard traps
+unusable landscape.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO DOMAIN REMOUNT ON ORIENTATION/KEYBOARD
+================================================================
+
+Orientation/viewport change must not reset:
+
+forms
+Assessment Attempts
+Report filters
+selected Academic Year
+tenant/persona
+auth.
+
+
+================================================================
+PART A — PROMPT-1 FINDINGS REUSE
+================================================================
+
+1. Read Prompt-1 native baseline documentation/results.
+
+2. Re-inspect actual current native config only where necessary.
+
+3. Extract actual findings for:
+
+safe areas.
+
+4. status bar.
+
+5. splash.
+
+6. keyboard.
+
+7. orientation.
+
+8. phone/tablet.
+
+9. viewport.
+
+10. existing native plugins.
+
+Do not repeat unrelated Prompt-1 audits.
+
+
+================================================================
+PART B — SOURCE REQUIREMENTS
+================================================================
+
+Re-read source requirements specifically for:
+
+11. native visual shell.
+
+12. edge-to-edge.
+
+13. status bar.
+
+14. splash.
+
+15. orientation.
+
+16. phone/tablet.
+
+17. keyboard.
+
+18. native mobile UX.
+
+Do not invent visual requirements.
+
+
+================================================================
+PART C — CURRENT SHELL INVENTORY
+================================================================
+
+Identify actual root structure:
+
+19. index/root HTML.
+
+20. React root.
+
+21. global CSS.
+
+22. authenticated layout.
+
+23. public/auth layout.
+
+24. sidebar shell.
+
+25. topbar.
+
+26. bottom nav.
+
+27. route main container.
+
+28. modal portal/root.
+
+29. toast root.
+
+30. drawer root.
+
+
+================================================================
+PART D — SCROLL OWNERSHIP
+================================================================
+
+Determine actual scroll architecture:
+
+31. body/document scroll.
+
+32. app-shell scroll.
+
+33. nested main scroll.
+
+34. table scroll.
+
+35. dialog scroll.
+
+36. mobile drawer scroll.
+
+Document which element is the canonical page scroll owner.
+
+Avoid competing `overflow-hidden` / `h-screen` chains.
+
+
+================================================================
+PART E — SAFE-AREA VARIABLES
+================================================================
+
+Prefer canonical CSS variables such as conceptual:
+
+--safe-area-top
+--safe-area-right
+--safe-area-bottom
+--safe-area-left
+
+derived from actual environment.
+
+Do not require these exact names if repository already has a convention.
+
+
+================================================================
+PART F — SAFE-AREA FALLBACK
+================================================================
+
+37. Web/PWA fallback effectively zero unless browser itself exposes meaningful safe area.
+
+38. no desktop spacing regression.
+
+
+================================================================
+PART G — ROOT BACKGROUND
+================================================================
+
+39. html background.
+
+40. body background.
+
+41. root background.
+
+42. native WebView background.
+
+43. splash background.
+
+Align intentionally using existing design tokens/source branding.
+
+Do not invent a random new color.
+
+
+================================================================
+PART H — IOS TOP SAFE AREA
+================================================================
+
+Verify:
+
+44. status bar/notch.
+
+45. Dynamic Island area.
+
+46. portrait.
+
+47. landscape.
+
+48. topbar.
+
+49. auth pages.
+
+50. modal/fullscreen pages.
+
+No content under system UI unless intentionally designed.
+
+
+================================================================
+PART I — IOS BOTTOM SAFE AREA
+================================================================
+
+Verify:
+
+51. Home indicator.
+
+52. bottom nav.
+
+53. sticky form submit.
+
+54. Assessment controls.
+
+55. Support composer.
+
+56. dialogs/sheets.
+
+57. scroll content bottom padding.
+
+No control obscured.
+
+
+================================================================
+PART J — LANDSCAPE SIDE INSETS
+================================================================
+
+58. left safe area.
+
+59. right safe area.
+
+60. landscape phone.
+
+61. edge controls.
+
+No clipping near notch/rounded corners.
+
+
+================================================================
+PART K — ANDROID EDGE-TO-EDGE
+================================================================
+
+Based on actual target/Capacitor version:
+
+62. determine whether WebView draws under status/navigation bars.
+
+63. configure intentionally.
+
+64. avoid accidental overlap after Android edge-to-edge behavior changes.
+
+65. use supported current platform configuration.
+
+Do not rely on deprecated hacks if actual version has modern behavior.
+
+
+================================================================
+PART L — ANDROID STATUS BAR
+================================================================
+
+66. status bar icon contrast.
+
+67. status bar color/background behavior.
+
+68. edge-to-edge.
+
+69. theme compatibility.
+
+70. no unreadable white icons on white background.
+
+71. no unreadable dark icons on dark background.
+
+
+================================================================
+PART M — ANDROID NAVIGATION BAR
+================================================================
+
+72. bottom system navigation.
+
+73. gesture mode.
+
+74. 3-button mode where relevant.
+
+75. bottom nav/sticky controls.
+
+No overlap.
+
+
+================================================================
+PART N — SYSTEM BAR COLOR TOKENS
+================================================================
+
+Use existing app/shell tokens.
+
+If app supports multiple themes:
+use actual theme integration.
+
+If no theme support:
+do not add dark mode.
+
+
+================================================================
+PART O — STATUS BAR PLUGIN
+================================================================
+
+If installed and justified:
+
+76. centralize status-bar configuration.
+
+77. no per-page random calls.
+
+78. avoid repeated flicker on route changes.
+
+79. use supported API.
+
+If not needed:
+do not add.
+
+
+================================================================
+PART P — STATUS BAR STARTUP
+================================================================
+
+80. initial native style should match first rendered shell.
+
+81. avoid startup icon-color flash where controllable.
+
+
+================================================================
+PART Q — STATUS BAR + AUTH PAGES
+================================================================
+
+If auth/public background differs from authenticated shell:
+
+82. decide whether status bar should change.
+
+83. do not overcomplicate if one stable shell style is acceptable/source-backed.
+
+
+================================================================
+PART R — SPLASH SCREEN INVENTORY
+================================================================
+
+Identify actual:
+
+84. native launch screen.
+
+85. Capacitor Splash plugin.
+
+86. manual Web splash.
+
+87. root loading screen.
+
+88. auth bootstrap screen.
+
+
+================================================================
+PART S — SPLASH STRATEGY
+================================================================
+
+Target:
+
+NATIVE LAUNCH
+   │
+   ▼
+WEB ASSETS READY
+   │
+   ▼
+APP SHELL
+
+Avoid:
+
+NATIVE SPLASH
+→ WEB FAKE SPLASH
+→ AUTH LOADER
+→ PAGE
+
+unless source intentionally requires staged branding.
+
+
+================================================================
+PART T — SPLASH AUTO-HIDE
+================================================================
+
+Determine actual current behavior.
+
+89. If native auto-hide is sufficient:
+keep simple.
+
+90. If manual hide is already architecture:
+ensure deterministic.
+
+91. no arbitrary long timer.
+
+
+================================================================
+PART U — SPLASH FAILURE
+================================================================
+
+92. app should not remain permanently on splash if Web bootstrap errors.
+
+93. error state must eventually be visible.
+
+
+================================================================
+PART V — SPLASH TIMING
+================================================================
+
+Do not add artificial minimum duration solely for aesthetics unless source requires.
+
+No `setTimeout(3000)` hardcoded without need.
+
+
+================================================================
+PART W — SPLASH BACKGROUND
+================================================================
+
+94. match shell/loading background.
+
+95. no white flash between native and Web.
+
+
+================================================================
+PART X — WHITE/BLACK FLASH AUDIT
+================================================================
+
+Inspect:
+
+96. HTML initial background.
+
+97. body before CSS loads.
+
+98. root before React mounts.
+
+99. WebView background.
+
+100. splash exit.
+
+Fix actual flash paths.
+
+
+================================================================
+PART Y — FIRST PAINT
+================================================================
+
+101. avoid transparent root over wrong native background.
+
+102. preserve performance.
+
+103. no complex JS dependency before basic shell color.
+
+
+================================================================
+PART Z — APP BOOTSTRAP LOADER
+================================================================
+
+Use existing Prompt-5 neutral auth/capability/loading state.
+
+Do not create a new native-only fake app loader.
+
+
+================================================================
+PART AA — VIEWPORT META
+================================================================
+
+Audit actual viewport meta.
+
+104. width=device-width.
+
+105. initial scale.
+
+106. zoom restrictions.
+
+107. viewport-fit if relevant.
+
+Do not disable zoom.
+
+
+================================================================
+PART AB — VIEWPORT-FIT
+================================================================
+
+If safe-area CSS requires `viewport-fit=cover` for actual target:
+
+108. configure intentionally.
+
+109. then shell must handle insets correctly.
+
+Do not enable cover and forget safe areas.
+
+
+================================================================
+PART AC — USER SCALING
+================================================================
+
+110. `user-scalable=no` must not be introduced.
+
+111. maximum-scale must not block accessibility zoom.
+
+Preserve Phase-10 closure.
+
+
+================================================================
+PART AD — VIEWPORT HEIGHT
+================================================================
+
+Audit:
+
+112. `100vh`.
+
+113. `h-screen`.
+
+114. `min-h-screen`.
+
+115. `100dvh`.
+
+116. `svh/lvh`.
+
+117. custom CSS variables.
+
+Use appropriate modern viewport strategy based on actual browser/WebView compatibility.
+
+
+================================================================
+PART AE — ROOT HEIGHT ARCHITECTURE
+================================================================
+
+Avoid fragile:
+
+html h-full
+body h-full
+root h-full
+layout h-screen
+main h-screen
+
+causing nested overflow.
+
+Define clear root sizing.
+
+
+================================================================
+PART AF — DYNAMIC VIEWPORT
+================================================================
+
+118. mobile browser chrome.
+
+119. native WebView.
+
+120. keyboard.
+
+121. orientation.
+
+Critical pages should remain usable.
+
+
+================================================================
+PART AG — SMALL HEIGHT
+================================================================
+
+Test:
+
+122. landscape phone.
+
+123. split-screen/tablet.
+
+124. short browser window.
+
+Ensure:
+
+header
+main
+bottom actions
+
+do not consume full viewport.
+
+
+================================================================
+PART AH — FIXED TOPBAR
+================================================================
+
+If topbar fixed/sticky:
+
+125. include top safe-area exactly once.
+
+126. main content offset correctly.
+
+127. focused anchors not hidden.
+
+128. route focus visible.
+
+
+================================================================
+PART AI — SIDEBAR
+================================================================
+
+Desktop/tablet sidebar:
+
+129. no unnecessary native inset if it does not touch screen edge.
+
+130. top safe-area integration if full-height.
+
+131. bottom safe-area if actions sit at bottom.
+
+132. RTL side correct.
+
+
+================================================================
+PART AJ — MOBILE DRAWER
+================================================================
+
+133. top inset.
+
+134. bottom inset.
+
+135. close control.
+
+136. scroll.
+
+137. focus trap from Phase 10.
+
+138. no off-screen top/bottom controls.
+
+
+================================================================
+PART AK — BOTTOM NAV
+================================================================
+
+If actual:
+
+139. shell owns bottom safe-area.
+
+140. tab buttons remain normal height plus safe inset.
+
+141. content gets appropriate bottom clearance.
+
+142. no double safe-area on child page.
+
+143. RTL labeling unchanged.
+
+
+================================================================
+PART AL — BOTTOM NAV CONTENT OFFSET
+================================================================
+
+144. scrollable page content cannot end behind bottom navigation.
+
+145. use shell-level spacing/token.
+
+146. dialogs not blindly inherit page bottom-nav offset.
+
+
+================================================================
+PART AM — STICKY PRIMARY ACTION
+================================================================
+
+Audit:
+
+147. assignment submit.
+
+148. Assessment submit/navigation.
+
+149. admin save.
+
+150. forms.
+
+If sticky at bottom:
+must include safe-area.
+
+
+================================================================
+PART AN — STICKY ACTION + KEYBOARD
+================================================================
+
+151. keyboard opening must not push action unpredictably over input.
+
+152. action remains reachable.
+
+153. no overlapping focused field.
+
+
+================================================================
+PART AO — FIXED SUPPORT COMPOSER
+================================================================
+
+If actual support thread composer is bottom-fixed:
+
+154. safe area.
+
+155. keyboard.
+
+156. scrolling message history.
+
+157. no double bottom inset.
+
+
+================================================================
+PART AP — ASSESSMENT SHELL
+================================================================
+
+High-risk:
+
+158. timer/header.
+
+159. Question content.
+
+160. bottom Previous/Next/Submit controls.
+
+161. top safe area.
+
+162. bottom safe area.
+
+163. keyboard if text response exists.
+
+164. landscape.
+
+No Attempt state changes.
+
+
+================================================================
+PART AQ — GRADEBOOK NATIVE SHELL
+================================================================
+
+165. horizontal scroll.
+
+166. top/sticky headers.
+
+167. bottom safe area.
+
+168. landscape.
+
+169. no native padding duplicated per table.
+
+
+================================================================
+PART AR — REPORTS NATIVE SHELL
+================================================================
+
+170. filters.
+
+171. table.
+
+172. export actions.
+
+173. bottom nav clearance.
+
+174. safe-area dialogs.
+
+175. landscape.
+
+
+================================================================
+PART AS — CALENDAR NATIVE SHELL
+================================================================
+
+176. top controls.
+
+177. day/week/month navigation.
+
+178. bottom nav.
+
+179. landscape.
+
+180. no system-bar overlap.
+
+
+================================================================
+PART AT — MODAL ROOT
+================================================================
+
+Ensure portal/root mounted within direction/theme context and visually above shell.
+
+181. safe-area available to modal content.
+
+182. modal backdrop covers full native viewport.
+
+
+================================================================
+PART AU — DIALOG SAFE AREA
+================================================================
+
+183. centered dialog not clipped by notch/system bars.
+
+184. large/fullscreen mobile dialog respects insets.
+
+185. max height uses dynamic viewport.
+
+186. body scrolls.
+
+187. footer reachable.
+
+
+================================================================
+PART AV — BOTTOM SHEET
+================================================================
+
+If actual:
+
+188. bottom safe-area.
+
+189. drag handle not required unless existing component supports.
+
+190. close/action area.
+
+191. keyboard.
+
+192. max height.
+
+
+================================================================
+PART AW — TOAST POSITION
+================================================================
+
+193. top toast below top safe area/system bar.
+
+194. bottom toast above home indicator/bottom nav.
+
+195. source/current toast location preserved where possible.
+
+
+================================================================
+PART AX — TOOLTIP/POPOVER
+================================================================
+
+196. collision with safe-area edges.
+
+197. no off-screen content.
+
+
+================================================================
+PART AY — FULLSCREEN OVERLAYS
+================================================================
+
+198. loading.
+
+199. Assessment confirmation.
+
+200. mobile navigation.
+
+201. permissions later.
+
+Must cover true viewport but keep controls in safe bounds.
+
+
+================================================================
+PART AZ — BODY SCROLL LOCK
+================================================================
+
+Audit modals/drawers.
+
+202. lock page scroll.
+
+203. restore scroll.
+
+204. no stuck body after close.
+
+205. iOS WebView compatibility.
+
+
+================================================================
+PART BA — IOS OVERSCROLL
+================================================================
+
+Avoid blanket disabling unless actual UX defect.
+
+206. scroll should feel native.
+
+207. do not prevent normal scrolling/accessibility.
+
+
+================================================================
+PART BB — PULL / RUBBER-BAND EFFECT
+================================================================
+
+If overscroll exposes wrong background:
+fix root background rather than necessarily blocking overscroll.
+
+
+================================================================
+PART BC — NESTED SCROLL
+================================================================
+
+Audit:
+
+208. shell main.
+
+209. Gradebook.
+
+210. Reports table.
+
+211. dialog.
+
+212. Support thread.
+
+Avoid impossible nested scrolling on mobile.
+
+
+================================================================
+PART BD — KEYBOARD PLUGIN RECONCILIATION
+================================================================
+
+Use Prompt-1 actual finding.
+
+If plugin exists:
+
+213. inspect configured resize mode.
+
+214. evaluate actual need.
+
+If absent:
+do not add unless actual shell cannot meet requirements without it.
+
+
+================================================================
+PART BE — IOS KEYBOARD
+================================================================
+
+Verify:
+
+215. login.
+
+216. profile/settings form.
+
+217. Assignment submission.
+
+218. Support composer.
+
+219. Assessment text input if actual.
+
+Focused input visible.
+
+
+================================================================
+PART BF — ANDROID KEYBOARD
+================================================================
+
+Same representative flows.
+
+220. no bottom-nav overlap.
+
+221. no double resize.
+
+
+================================================================
+PART BG — KEYBOARD RESIZE MODES
+================================================================
+
+If current Capacitor Keyboard supports modes:
+
+222. Native.
+
+223. Body.
+
+224. Ionic.
+
+225. None.
+
+Choose based on actual architecture/version, not assumptions.
+
+Document the chosen mode and reason.
+
+
+================================================================
+PART BH — KEYBOARD + SAFE AREA
+================================================================
+
+When keyboard opens:
+
+226. do not retain giant bottom home-indicator padding if WebView already changes inset incorrectly.
+
+227. verify actual behavior.
+
+Do not code theoretical hacks without test evidence.
+
+
+================================================================
+PART BI — VISUAL VIEWPORT
+================================================================
+
+If needed for keyboard/floating UI:
+
+228. prefer existing standards.
+
+229. avoid brittle manual resize listeners unless necessary.
+
+
+================================================================
+PART BJ — MOBILE INPUT AUTOSCROLL
+================================================================
+
+230. focused input should be scrolled into view.
+
+231. sticky headers/footers must not cover it.
+
+
+================================================================
+PART BK — KEYBOARD DISMISSAL
+================================================================
+
+232. tapping normal non-input area behavior.
+
+233. navigation.
+
+234. submit.
+
+Do not add global blur hacks.
+
+
+================================================================
+PART BL — KEYBOARD ACCESSORY BAR
+================================================================
+
+Do not disable system accessibility controls without source reason.
+
+
+================================================================
+PART BM — INPUT FOCUS AFTER ROUTE
+================================================================
+
+Preserve Phase-10 route focus architecture.
+
+Do not auto-focus first input on every native route and trigger keyboard unnecessarily.
+
+
+================================================================
+PART BN — ORIENTATION SOURCE POLICY
+================================================================
+
+Use Prompt-1 source decision.
+
+235. If portrait-only:
+enforce only if explicitly required.
+
+236. If portrait+landscape:
+make both usable.
+
+237. tablet may differ only if source says.
+
+
+================================================================
+PART BO — NO ORIENTATION LOCK BY CSS
+================================================================
+
+Do not simulate unsupported orientation with overlays like:
+"Rotate your device"
+
+unless source explicitly requires.
+
+
+================================================================
+PART BP — PORTRAIT PHONE
+================================================================
+
+Test representative:
+
+238. auth.
+
+239. dashboard.
+
+240. Assignment.
+
+241. Assessment.
+
+242. Reports.
+
+243. Support.
+
+
+================================================================
+PART BQ — LANDSCAPE PHONE
+================================================================
+
+244. top/bottom bars.
+
+245. safe left/right.
+
+246. short height.
+
+247. dialogs.
+
+248. Assessment.
+
+249. keyboard.
+
+
+================================================================
+PART BR — TABLET PORTRAIT
+================================================================
+
+250. sidebar/drawer actual.
+
+251. content width.
+
+252. dialogs.
+
+253. Reports.
+
+254. Gradebook.
+
+
+================================================================
+PART BS — TABLET LANDSCAPE
+================================================================
+
+255. sidebar.
+
+256. split layouts.
+
+257. no phone-only shell.
+
+
+================================================================
+PART BT — IOS TABLET / ANDROID TABLET
+================================================================
+
+Do not branch layout solely on platform.
+
+Responsive width remains canonical.
+
+
+================================================================
+PART BU — BREAKPOINT PRESERVATION
+================================================================
+
+Reuse Phase-10 breakpoints.
+
+Do not create separate native breakpoint system.
+
+
+================================================================
+PART BV — NATIVE CLASS / ATTRIBUTE
+================================================================
+
+If environment-specific CSS is needed:
+
+258. use one canonical root class/data attribute derived from platform utility.
+
+Example concept:
+`data-platform="ios"`
+`data-platform="android"`
+`data-native="true"`
+
+Do not scatter hundreds of platform JS branches.
+
+
+================================================================
+PART BW — NATIVE CSS SCOPE
+================================================================
+
+259. native-only overrides should be narrow.
+
+260. Web/PWA unchanged.
+
+261. platform-specific overrides only when platform actually differs.
+
+
+================================================================
+PART BX — IOS-SPECIFIC CSS
+================================================================
+
+Use only for real:
+
+262. safe-area/WebView behavior.
+
+263. scroll/keyboard quirks.
+
+Not brand/style divergence.
+
+
+================================================================
+PART BY — ANDROID-SPECIFIC CSS
+================================================================
+
+Same rule.
+
+
+================================================================
+PART BZ — ROOT PLATFORM MARKER
+================================================================
+
+If implemented:
+
+264. deterministic at startup.
+
+265. no content flash from late marker application.
+
+266. test Web/iOS/Android.
+
+
+================================================================
+PART CA — APP STARTUP ORDER
+================================================================
+
+Review:
+
+267. native launch.
+
+268. HTML paint.
+
+269. React mount.
+
+270. auth bootstrap.
+
+271. locale hydration.
+
+272. direction.
+
+273. route.
+
+Avoid visible:
+
+LTR flash before RTL
+English flash before Arabic
+wrong background flash.
+
+
+================================================================
+PART CB — LOCALE STARTUP FLICKER
+================================================================
+
+Use Prompt-10 locale architecture.
+
+274. persisted Arabic should not visibly render English shell first if avoidable.
+
+275. do not block indefinitely for remote profile.
+
+
+================================================================
+PART CC — DIRECTION STARTUP FLICKER
+================================================================
+
+276. initial direction should derive as early as current architecture reasonably allows.
+
+277. no large left→right layout jump.
+
+
+================================================================
+PART CD — AUTH STARTUP
+================================================================
+
+Neutral shell/loading.
+
+No unauthorized nav flash.
+
+
+================================================================
+PART CE — STARTUP FAILURE
+================================================================
+
+If bootstrap fails:
+
+278. splash hides.
+
+279. Prompt-5 safe error state appears.
+
+280. user not trapped on blank screen.
+
+
+================================================================
+PART CF — APP BACKGROUND COLOR
+================================================================
+
+During overscroll/loading/shell transitions:
+consistent existing token.
+
+
+================================================================
+PART CG — SAFE AREA WITH PUBLIC/AUTH LAYOUT
+================================================================
+
+281. Login.
+
+282. Password reset / actual.
+
+283. OAuth callback page later.
+
+284. no top/bottom clipping.
+
+
+================================================================
+PART CH — SAFE AREA WITH AUTHENTICATED LAYOUT
+================================================================
+
+285. topbar/sidebar/bottom-nav.
+
+286. main content.
+
+
+================================================================
+PART CI — SAFE AREA WITH PLATFORM ADMIN
+================================================================
+
+287. same shell principles.
+
+No separate unsafe layout.
+
+
+================================================================
+PART CJ — SAFE AREA WITH FULLSCREEN PAGE
+================================================================
+
+Any actual fullscreen Assessment/reader:
+must explicitly consume safe area.
+
+
+================================================================
+PART CK — CSS CUSTOM PROPERTY OWNERSHIP
+================================================================
+
+If safe-area vars defined:
+
+288. define once globally.
+
+289. component tokens derive from them.
+
+290. no pages re-declare conflicting values.
+
+
+================================================================
+PART CL — COMPONENT SPACING TOKENS
+================================================================
+
+Potential derived concepts:
+
+header total height
+bottom nav total height
+page bottom clearance
+
+Use actual design system.
+
+Do not hardcode repeated `calc(64px + env(...))` in many files.
+
+
+================================================================
+PART CM — CALC AUDIT
+================================================================
+
+Search for repeated viewport/inset calculations.
+
+291. consolidate where practical.
+
+
+================================================================
+PART CN — FIXED HEIGHT AUDIT
+================================================================
+
+Search native/mobile critical layouts for:
+
+292. `height: 100vh`.
+
+293. hardcoded viewport height.
+
+294. fixed dialog heights.
+
+295. fixed drawer height.
+
+Fix actual defects.
+
+
+================================================================
+PART CO — `overflow: hidden` AUDIT
+================================================================
+
+296. root.
+
+297. body.
+
+298. shell.
+
+299. dialogs.
+
+Avoid trapping user content.
+
+
+================================================================
+PART CP — Z-INDEX AUDIT
+================================================================
+
+300. status bar does not participate in DOM z-index but top overlay assumptions reviewed.
+
+301. sidebar.
+
+302. mobile drawer.
+
+303. modal.
+
+304. toast.
+
+305. popover.
+
+No native-shell-induced stacking regression.
+
+
+================================================================
+PART CQ — SYSTEM COLOR SCHEME META
+================================================================
+
+If existing:
+preserve.
+
+Do not add theme behavior without source.
+
+
+================================================================
+PART CR — IOS INPUT ZOOM
+================================================================
+
+Preserve Phase-10 sufficiently readable input fonts.
+
+Do not disable zoom to suppress iOS focus zoom.
+
+
+================================================================
+PART CS — TEXT SCALING
+================================================================
+
+306. large accessibility text.
+
+307. headers.
+
+308. bottom nav.
+
+309. dialogs.
+
+310. sticky actions.
+
+No clipping.
+
+
+================================================================
+PART CT — SAFE AREA + TEXT SCALE
+================================================================
+
+Insets remain system-driven; UI grows inward rather than beyond visible area.
+
+
+================================================================
+PART CU — RTL SAFE AREA
+================================================================
+
+311. left/right insets map physically to device edges.
+
+312. logical app layout still RTL.
+
+Do not swap physical notch inset incorrectly.
+
+
+================================================================
+PART CV — LANDSCAPE NOTCH + RTL
+================================================================
+
+Test both side insets.
+
+Physical safe areas remain physical.
+
+
+================================================================
+PART CW — DIRECTIONAL CONTROLS
+================================================================
+
+Phase-10 icon behavior preserved in native shell.
+
+No second native mirroring.
+
+
+================================================================
+PART CX — TOAST RTL
+================================================================
+
+Safe area + RTL.
+
+No horizontal clipping.
+
+
+================================================================
+PART CY — DIALOG RTL
+================================================================
+
+Safe-area and dynamic viewport.
+
+No changed focus behavior.
+
+
+================================================================
+PART CZ — STATUS BAR + RTL
+================================================================
+
+No difference except visual alignment where app content begins.
+
+
+================================================================
+PART DA — REDUCED MOTION
+================================================================
+
+Splash/shell changes should respect reduced-motion where Web animations exist.
+
+Native launch screen itself is system behavior.
+
+
+================================================================
+PART DB — STARTUP ANIMATIONS
+================================================================
+
+Do not add elaborate transitions.
+
+Prefer visual stability.
+
+
+================================================================
+PART DC — ACCESSIBILITY FOCUS + SAFE AREA
+================================================================
+
+Route-focused h1/main must not sit behind top system/header inset.
+
+
+================================================================
+PART DD — SKIP LINK
+================================================================
+
+Native WebView keyboard use may be uncommon but behavior must remain valid.
+
+Safe area must not obscure it.
+
+
+================================================================
+PART DE — SCREEN READER
+================================================================
+
+Safe-area wrappers must not introduce meaningless landmarks/aria noise.
+
+
+================================================================
+PART DF — NATIVE SHELL WRAPPER SEMANTICS
+================================================================
+
+Layout divs remain presentation.
+
+Do not give them unnecessary roles.
+
+
+================================================================
+PART DG — SYSTEM BAR ACCESSIBILITY
+================================================================
+
+Status bar configuration should preserve icon contrast.
+
+No semantic DOM change.
+
+
+================================================================
+PART DH — MOBILE DRAWER SCREEN READER
+================================================================
+
+Background inert/focus behavior from Phase 10 preserved after native viewport changes.
+
+
+================================================================
+PART DI — KEYBOARD SCREEN READER
+================================================================
+
+Keyboard resize logic must not remove focused control from DOM.
+
+
+================================================================
+PART DJ — WEB FALLBACK
+================================================================
+
+Every new CSS helper/runtime shell utility must behave safely when Capacitor is absent.
+
+
+================================================================
+PART DK — PWA
+================================================================
+
+Verify:
+
+313. installable PWA/mobile browser.
+
+314. standalone display if actual.
+
+315. safe-area behavior in PWA with notches may also benefit from env variables.
+
+316. no double native-specific padding.
+
+
+================================================================
+PART DL — DESKTOP WEB
+================================================================
+
+317. safe-area effectively zero.
+
+318. no header height regression.
+
+319. no unwanted bottom padding.
+
+
+================================================================
+PART DM — MOBILE WEB
+================================================================
+
+320. browser chrome.
+
+321. dynamic viewport.
+
+322. keyboard.
+
+323. Phase-10 responsive behavior unchanged.
+
+
+================================================================
+PART DN — NATIVE-SPECIFIC SERVER DATA
+================================================================
+
+None.
+
+Do not ask backend for:
+`isNative=true`
+to alter domain DTOs.
+
+
+================================================================
+PART DO — NO DATABASE CHANGE
+================================================================
+
+Native shell must not require any DB migration.
+
+
+================================================================
+PART DP — NO API PROTOCOL CHANGE
+================================================================
+
+Expected:
+0.
+
+Do not change API just for safe-area/status-bar/splash.
+
+
+================================================================
+PART DQ — PLUGIN POLICY
+================================================================
+
+Potential existing plugins may be configured.
+
+Do not install:
+
+Camera
+Filesystem
+Push
+Network
+Browser
+App
+
+just because future prompts will need them.
+
+Prompt 2 may use an already-installed source-backed shell plugin such as status bar/splash/keyboard if actual baseline requires.
+
+If missing and genuinely required for this shell prompt:
+add only the minimal compatible official plugin.
+
+Document exact justification.
+
+
+================================================================
+PART DR — STATUS BAR PLUGIN ADDITION
+================================================================
+
+Only if:
+
+324. source requires control beyond existing configuration.
+
+325. actual native baseline cannot correctly support status bar without it.
+
+Otherwise no addition.
+
+
+================================================================
+PART DS — SPLASH PLUGIN ADDITION
+================================================================
+
+Same principle.
+
+
+================================================================
+PART DT — KEYBOARD PLUGIN ADDITION
+================================================================
+
+Only if actual shell keyboard behavior cannot be safely controlled using current system and source requires plugin behavior.
+
+Do not add speculatively.
+
+
+================================================================
+PART DU — CAPACITOR APP PLUGIN
+================================================================
+
+Lifecycle is Prompt 6.
+
+Do not add merely for Prompt 2 unless already baseline dependency.
+
+
+================================================================
+PART DV — CSS TEST HELPERS
+================================================================
+
+Prefer testing actual DOM/computed classes/viewport behavior using current testing stack.
+
+Do not build a custom layout engine.
+
+
+================================================================
+PART DW — MOBILE VIEWPORT TESTS
+================================================================
+
+Representative actual viewport classes:
+
+326. small phone portrait.
+
+327. standard phone portrait.
+
+328. phone landscape.
+
+329. tablet portrait.
+
+330. tablet landscape.
+
+331. desktop Web regression.
+
+
+================================================================
+PART DX — SAFE AREA TEST SIMULATION
+================================================================
+
+Where browser test environment permits:
+
+inject/test nonzero conceptual safe areas to verify shell arithmetic.
+
+Examples only:
+top > 0
+bottom > 0
+left/right > 0.
+
+Do not hardcode these simulation values into production.
+
+
+================================================================
+PART DY — TOP INSET TEST
+================================================================
+
+332. header top boundary.
+
+333. first focusable content.
+
+334. modal.
+
+
+================================================================
+PART DZ — BOTTOM INSET TEST
+================================================================
+
+335. bottom nav.
+
+336. sticky submit.
+
+337. Support composer.
+
+338. Assessment controls.
+
+
+================================================================
+PART EA — SIDE INSET TEST
+================================================================
+
+339. landscape.
+
+340. drawer.
+
+341. full-width toolbar.
+
+
+================================================================
+PART EB — ZERO INSET TEST
+================================================================
+
+342. Desktop/browser.
+
+No unnecessary gaps.
+
+
+================================================================
+PART EC — DOUBLE-INSET DETECTION
+================================================================
+
+Test shell where:
+
+native/system already offsets
++
+CSS env nonzero
+
+according to actual Capacitor config.
+
+Ensure architecture chooses one correct composition.
+
+
+================================================================
+PART ED — STATUS BAR TESTS
+================================================================
+
+Where static/runtime mocks permit:
+
+343. overlay state.
+
+344. style call.
+
+345. no repeated route calls.
+
+346. unsupported Web fallback safe.
+
+
+================================================================
+PART EE — SPLASH TESTS
+================================================================
+
+347. normal startup.
+
+348. bootstrap error.
+
+349. no permanent splash.
+
+350. no duplicate hide failure.
+
+351. no arbitrary delay.
+
+
+================================================================
+PART EF — STARTUP FLICKER TESTS
+================================================================
+
+Where automated visual timing cannot be proven:
+use DOM/config evidence and clearly label manual visual verification requirement.
+
+Do not fabricate "no flash" from unit tests alone.
+
+
+================================================================
+PART EG — KEYBOARD TESTS
+================================================================
+
+Simulate/layout where possible:
+
+352. input focus.
+
+353. keyboard-height/viewport reduction.
+
+354. sticky footer.
+
+355. bottom nav.
+
+356. dialog form.
+
+357. Support composer.
+
+No hidden focused input.
+
+
+================================================================
+PART EH — ORIENTATION TESTS
+================================================================
+
+358. portrait→landscape.
+
+359. landscape→portrait.
+
+360. form state.
+
+361. Assessment state.
+
+362. Report filters.
+
+No remount/domain reset.
+
+
+================================================================
+PART EI — RESIZE TESTS
+================================================================
+
+363. rapid viewport resize.
+
+364. no duplicate API calls caused by native shell.
+
+365. no duplicate responsive trees.
+
+
+================================================================
+PART EJ — SAFE AREA + MODAL TESTS
+================================================================
+
+366. small phone.
+
+367. long dialog.
+
+368. Arabic.
+
+369. keyboard.
+
+Footer reachable.
+
+
+================================================================
+PART EK — SAFE AREA + DRAWER TESTS
+================================================================
+
+370. top/bottom.
+
+371. focus.
+
+372. scroll.
+
+
+================================================================
+PART EL — SAFE AREA + TOAST TESTS
+================================================================
+
+373. top placement.
+
+374. bottom placement actual.
+
+375. Arabic long copy.
+
+
+================================================================
+PART EM — SAFE AREA + BOTTOM NAV TESTS
+================================================================
+
+376. active item.
+
+377. home indicator clearance.
+
+378. content bottom clearance.
+
+
+================================================================
+PART EN — SAFE AREA + ASSESSMENT TESTS
+================================================================
+
+379. timer.
+
+380. question.
+
+381. actions.
+
+382. landscape.
+
+383. no Attempt reset.
+
+
+================================================================
+PART EO — SAFE AREA + REPORT TESTS
+================================================================
+
+384. filters.
+
+385. table.
+
+386. export action.
+
+387. pagination.
+
+
+================================================================
+PART EP — SAFE AREA + GRADEBOOK TESTS
+================================================================
+
+388. horizontal table.
+
+389. sticky header/first column.
+
+390. bottom inset.
+
+391. landscape.
+
+
+================================================================
+PART EQ — IOS STATIC VALIDATION
+================================================================
+
+If iOS project present:
+
+392. Info.plist changes valid.
+
+393. status bar config consistent.
+
+394. orientation values source-backed.
+
+395. launch screen/splash config valid.
+
+396. no new unjustified privacy permission.
+
+
+================================================================
+PART ER — ANDROID STATIC VALIDATION
+================================================================
+
+If Android present:
+
+397. theme/system-bar config.
+
+398. edge-to-edge config.
+
+399. orientation source-backed.
+
+400. splash theme.
+
+401. no new unjustified permission.
+
+
+================================================================
+PART ES — IOS COMPILE
+================================================================
+
+If Xcode available:
+compile appropriate debug target.
+
+If unavailable:
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+Do not mark repository FAIL solely because current environment lacks Xcode if static validation passes.
+
+
+================================================================
+PART ET — ANDROID COMPILE
+================================================================
+
+If SDK/Gradle available:
+debug compile.
+
+Otherwise:
+report environment limitation honestly.
+
+
+================================================================
+PART EU — CAPACITOR SYNC
+================================================================
+
+If native config/plugins changed:
+
+402. fresh Web build.
+
+403. sync.
+
+404. inspect expected changes.
+
+405. no destructive unrelated native churn.
+
+
+================================================================
+PART EV — GENERATED ASSET DRIFT
+================================================================
+
+406. confirm sync did not overwrite approved custom native assets unexpectedly.
+
+
+================================================================
+PART EW — WEB TYPECHECK
+================================================================
+
+PASS required.
+
+
+================================================================
+PART EX — FULL TYPECHECK
+================================================================
+
+Run canonical workspace typecheck.
+
+
+================================================================
+PART EY — LINT
+================================================================
+
+Run full lint.
+
+
+================================================================
+PART EZ — BUILD
+================================================================
+
+Run actual aggregate build.
+
+
+================================================================
+PART FA — PHASE-10 RESPONSIVE REGRESSION
+================================================================
+
+407. mobile LTR.
+
+408. mobile RTL.
+
+409. tablet.
+
+410. desktop.
+
+411. zoom.
+
+412. keyboard/focus.
+
+413. dialogs.
+
+414. navigation.
+
+
+================================================================
+PART FB — PHASE-10 LOCALIZATION REGRESSION
+================================================================
+
+415. English.
+
+416. Arabic.
+
+417. locale switch.
+
+418. direction.
+
+419. long labels.
+
+
+================================================================
+PART FC — PHASE-10 UX STATE REGRESSION
+================================================================
+
+420. loading.
+
+421. errors.
+
+422. toasts.
+
+423. boundaries.
+
+Native shell must not cover/block these.
+
+
+================================================================
+PART FD — PHASE-10 ACCESSIBILITY REGRESSION
+================================================================
+
+424. skip link.
+
+425. visible focus.
+
+426. modal focus.
+
+427. keyboard.
+
+428. zoom allowed.
+
+
+================================================================
+PART FE — AUTH REGRESSION
+================================================================
+
+429. browser login.
+
+430. refresh.
+
+431. logout.
+
+432. no token-storage change.
+
+
+================================================================
+PART FF — PHASE-9 REGRESSION
+================================================================
+
+Representative:
+
+433. Report page.
+
+434. Export action.
+
+435. download/private error state.
+
+Native shell only; semantics unchanged.
+
+
+================================================================
+PART FG — NO DOMAIN CHANGE ASSERTION
+================================================================
+
+Verify no changes to:
+
+436. Attendance formula.
+
+437. Grades.
+
+438. Assessment scoring.
+
+439. Assignment lifecycle.
+
+440. Report calculations.
+
+441. authorization.
+
+
+================================================================
+PART FH — ROUTE REGRESSION
+================================================================
+
+442. root.
+
+443. nested route.
+
+444. direct route.
+
+445. 404.
+
+446. deep link baseline unchanged.
+
+
+================================================================
+PART FI — WEB/PWA SAFE AREA REGRESSION
+================================================================
+
+447. browser desktop.
+
+448. browser mobile.
+
+449. PWA standalone if current tests support.
+
+No unintended native spacing.
+
+
+================================================================
+PART FJ — PERFORMANCE SANITY
+================================================================
+
+Native shell fixes must not introduce:
+
+450. viewport state rerender on every pixel scroll.
+
+451. excessive resize listeners.
+
+452. layout thrashing.
+
+453. per-route status-bar calls unnecessarily.
+
+454. repeated splash APIs.
+
+455. expensive JS safe-area polling.
+
+
+================================================================
+PART FK — CSS-FIRST POLICY
+================================================================
+
+Use CSS for:
+
+456. safe-area spacing.
+
+457. responsive layout.
+
+458. dynamic viewport where possible.
+
+Use JS/plugin APIs only for real native system behavior.
+
+
+================================================================
+PART FL — RESIZE LISTENER CLEANUP
+================================================================
+
+If added:
+
+459. single canonical listener/hook.
+
+460. cleanup.
+
+461. no duplicate subscriptions.
+
+
+================================================================
+PART FM — KEYBOARD LISTENER CLEANUP
+================================================================
+
+If plugin listeners used:
+
+462. add/remove correctly.
+
+463. no multiple listener accumulation after navigation.
+
+
+================================================================
+PART FN — STATUS BAR SIDE EFFECT LOCATION
+================================================================
+
+If calls needed:
+place at shell/platform initialization layer.
+
+Not page component render bodies.
+
+
+================================================================
+PART FO — SPLASH SIDE EFFECT LOCATION
+================================================================
+
+Same.
+
+No route-level hide calls.
+
+
+================================================================
+PART FP — ROOT CLASS CLEANUP
+================================================================
+
+Platform/root classes should be deterministic.
+
+No stale `ios` class on Android mocked environment.
+
+
+================================================================
+PART FQ — TEST ENVIRONMENT SAFETY
+================================================================
+
+Capacitor APIs must be mockable/safe in Web tests.
+
+No tests crashing because native plugin unavailable in browser.
+
+
+================================================================
+PART FR — SERVER-SIDE IMPORT SAFETY
+================================================================
+
+No Capacitor import in shared server-executed modules if prohibited.
+
+
+================================================================
+PART FS — PRODUCTION ERROR SAFETY
+================================================================
+
+Native plugin errors normalized through Prompt-5 UX.
+
+No raw native exception to user.
+
+
+================================================================
+PART FT — NATIVE SHELL LOGGING
+================================================================
+
+No noisy logging of:
+
+464. viewport details every resize.
+
+465. device info.
+
+466. auth.
+
+467. keyboard contents.
+
+468. user data.
+
+
+================================================================
+PART FU — NO DEVICE FINGERPRINTING
+================================================================
+
+Do not collect device model/identifier for shell layout.
+
+
+================================================================
+PART FV — ORIENTATION STORAGE
+================================================================
+
+Do not persist orientation as user/domain setting unless source requires.
+
+
+================================================================
+PART FW — SAFE AREA STORAGE
+================================================================
+
+Never persist safe-area values.
+
+
+================================================================
+PART FX — KEYBOARD HEIGHT STORAGE
+================================================================
+
+Do not persist.
+
+
+================================================================
+PART FY — STATUS BAR PERSISTENCE
+================================================================
+
+Native state configured at runtime/app startup, not DB.
+
+
+================================================================
+PART FZ — SPLASH STATE
+================================================================
+
+Not DB.
+
+No new backend state.
+
+
+================================================================
+PART GA — DATABASE
+================================================================
+
+Expected migration:
+0.
+
+469. no device layout tables.
+
+470. no native shell table.
+
+471. no orientation table.
+
+472. no safe-area table.
+
+473. no migration.
+
+
+================================================================
+PART GB — OPENAPI
+================================================================
+
+Expected:
+NOT AFFECTED.
+
+If API changes:
+stop and justify why shell work somehow required it.
+
+It normally should not.
+
+
+================================================================
+PART GC — DEPENDENCIES
+================================================================
+
+Expected:
+0 new runtime deps unless a missing required official Capacitor shell plugin is objectively necessary.
+
+Any addition must:
+
+474. match Capacitor major.
+
+475. be official/preferred where possible.
+
+476. have source-backed need.
+
+477. not introduce permissions unrelated to shell.
+
+
+================================================================
+PART GD — PACKAGE LOCK SANITY
+================================================================
+
+478. pnpm-lock only.
+
+479. no npm/yarn lock.
+
+
+================================================================
+PART GE — DOCUMENTATION
+================================================================
+
+Update existing living docs minimally with ACTUAL:
+
+480. safe-area architecture.
+
+481. status-bar behavior.
+
+482. Android edge-to-edge.
+
+483. splash strategy.
+
+484. app startup sequence.
+
+485. viewport strategy.
+
+486. scroll-owner strategy.
+
+487. keyboard resize strategy.
+
+488. phone/tablet behavior.
+
+489. orientation policy.
+
+490. native-specific CSS/root marker.
+
+491. Web/PWA fallback behavior.
+
+492. current environment build limitations.
+
+493. Prompt-3 auth/deep-link handoff.
+
+Do NOT create giant standalone shell report.
+
+
+================================================================
+PART GF — GIT BOUNDARY
+================================================================
+
+494. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+495. Preserve unrelated worktree changes.
+
+
+================================================================
+PART GG — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+496. adding fixed 44px top inset.
+
+497. fixed 34px bottom inset.
+
+498. adding safe-area padding to every page.
+
+499. disabling status-bar overlay randomly.
+
+500. adding both native inset and CSS safe-area without understanding.
+
+501. forcing portrait because landscape breaks.
+
+502. hiding broken mobile actions.
+
+503. disabling zoom.
+
+504. disabling text scaling.
+
+505. globally disabling keyboard resize.
+
+506. removing bottom nav on native.
+
+507. making native use separate layout/business component tree.
+
+508. rebuilding Assessment screen only for native.
+
+509. remounting app on orientation.
+
+510. clearing domain state on keyboard resize.
+
+511. hardcoding iOS/Android based on user agent.
+
+512. adding camera/file/push plugins for future prompts.
+
+513. adding broad native permissions.
+
+514. changing auth.
+
+515. changing API.
+
+516. changing DB.
+
+517. adding cloud.
+
+518. claiming visual startup behavior PASS without actual evidence.
+
+519. claiming iOS build PASS if not run.
+
+520. claiming Android build PASS if not run.
+
+521. committing/pushing.
+
+
+================================================================
+PART GH — BLOCKING CONDITIONS
+================================================================
+
+Prompt 2 is NOT COMPLETE if:
+
+522. native topbar still overlaps system UI.
+
+523. critical bottom controls overlap home/system navigation area.
+
+524. safe-area is clearly double-applied.
+
+525. native shell breaks Web/PWA.
+
+526. splash can remain indefinitely.
+
+527. obvious startup blank/flash root cause remains where code/config can fix it.
+
+528. keyboard hides critical form action/input with no usable scroll/recovery.
+
+529. orientation change resets domain state.
+
+530. critical dialog unusable on phone.
+
+531. Assessment controls unusable in supported orientation.
+
+532. Arabic RTL native shell critically broken.
+
+533. zoom/text scaling disabled.
+
+534. native shell introduces an authorization/domain regression.
+
+535. Typecheck/build fails due Prompt-2 work.
+
+
+================================================================
+PART GI — QUALITY GATES
+================================================================
+
+Required source-backed gates:
+
+536. Prompt-1 Baseline Reuse:
+PASS.
+
+537. Master Architecture Shell Reconciliation:
+PASS.
+
+538. Safe Area Architecture:
+PASS.
+
+539. iOS Top Safe Area:
+PASS / N/A.
+
+540. iOS Bottom Safe Area:
+PASS / N/A.
+
+541. Landscape Side Insets:
+PASS / N/A.
+
+542. Android Edge-to-Edge:
+PASS / N/A.
+
+543. Android System Bars:
+PASS / N/A.
+
+544. Status Bar:
+PASS / N/A.
+
+545. Splash:
+PASS / N/A.
+
+546. Startup Background:
+PASS.
+
+547. White/Black Flash Code Path:
+PASS / MANUAL VISUAL CHECK REMAINING.
+
+548. Viewport:
+PASS.
+
+549. Dynamic Height:
+PASS.
+
+550. Scroll Root:
+PASS.
+
+551. Fixed Topbar:
+PASS.
+
+552. Mobile Drawer:
+PASS.
+
+553. Bottom Nav:
+PASS / N/A.
+
+554. Sticky Actions:
+PASS / N/A.
+
+555. Dialogs:
+PASS.
+
+556. Bottom Sheets:
+PASS / N/A.
+
+557. Toast Safe Area:
+PASS.
+
+558. Keyboard:
+PASS / N/A.
+
+559. Phone Portrait:
+PASS.
+
+560. Phone Landscape:
+PASS if source-supported.
+
+561. Tablet Portrait:
+PASS.
+
+562. Tablet Landscape:
+PASS.
+
+563. Arabic:
+PASS.
+
+564. English:
+PASS.
+
+565. RTL:
+PASS.
+
+566. LTR:
+PASS.
+
+567. Text Scaling:
+PASS.
+
+568. Zoom:
+PASS.
+
+569. Accessibility:
+PASS.
+
+570. Web:
+PASS.
+
+571. PWA:
+PASS / N/A.
+
+572. Typecheck:
+PASS.
+
+573. Lint:
+PASS.
+
+574. Web Build:
+PASS.
+
+575. API Build:
+PASS / actual.
+
+576. Capacitor Sync:
+PASS / N/A.
+
+577. Android Compile:
+PASS / ENV-LIMITED / N/A.
+
+578. iOS Compile:
+PASS / ENV-LIMITED / N/A.
+
+579. Architecture:
+PASS.
+
+580. Module Boundaries:
+PASS.
+
+581. OpenAPI:
+NOT AFFECTED.
+
+582. db:check:
+PASS.
+
+583. db:generate:
+CLEAN.
+
+
+================================================================
+PART GJ — REPEATABILITY
+================================================================
+
+Repeat critical shell paths:
+
+584. Safe-Area Zero Inset:
+PASS x2.
+
+585. Nonzero Top/Bottom Inset:
+PASS x2.
+
+586. Mobile LTR:
+PASS x2.
+
+587. Mobile RTL:
+PASS x2.
+
+588. Portrait:
+PASS x2.
+
+589. Landscape:
+PASS x2 / N/A.
+
+590. Dialog Safe Area:
+PASS x2.
+
+591. Drawer Safe Area:
+PASS x2.
+
+592. Bottom Nav:
+PASS x2 / N/A.
+
+593. Keyboard Form:
+PASS x2 / N/A.
+
+594. Support Composer Keyboard:
+PASS x2 / N/A.
+
+595. Assessment Shell:
+PASS x2.
+
+596. Orientation State Preservation:
+PASS x2.
+
+597. Web Regression:
+PASS x2.
+
+598. Locale/RTL Regression:
+PASS x2.
+
+599. Typecheck:
+PASS.
+
+600. Build:
+PASS x2 where practical.
+
+601. Capacitor Sync:
+PASS x2 / N/A.
+
+602. Flaky Core Tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Prompt-1 findings reused
+[ ] Master Architecture shell requirements checked
+[ ] no shell feature invented
+
+SAFE AREA
+[ ] one architecture
+[ ] top
+[ ] bottom
+[ ] left
+[ ] right
+[ ] zero fallback
+[ ] no hardcoded iPhone inset
+[ ] no double application
+[ ] shell owns common inset
+[ ] page-specific edge cases only where needed
+
+IOS
+[ ] notch/Dynamic Island
+[ ] home indicator
+[ ] portrait
+[ ] landscape if supported
+[ ] topbar
+[ ] bottom controls
+[ ] dialogs
+[ ] no broad ATS change
+[ ] no new privacy permission
+
+ANDROID
+[ ] edge-to-edge
+[ ] status bar
+[ ] navigation bar
+[ ] gesture mode
+[ ] 3-button mode consideration
+[ ] system-bar icon contrast
+[ ] no broad cleartext change
+[ ] no new dangerous permission
+
+STATUS BAR
+[ ] current plugin/config reused
+[ ] overlay deliberate
+[ ] icon contrast
+[ ] background
+[ ] startup behavior
+[ ] no route-call spam
+[ ] Web fallback safe
+
+SPLASH
+[ ] native launch strategy
+[ ] no duplicate web splash unless source-backed
+[ ] no arbitrary delay
+[ ] no permanent splash on bootstrap error
+[ ] background matches shell
+[ ] manual visual limitation honestly recorded
+
+STARTUP
+[ ] HTML background
+[ ] body background
+[ ] root background
+[ ] React mount
+[ ] auth loader
+[ ] locale initialization
+[ ] direction initialization
+[ ] no unauthorized nav flash
+[ ] no obvious preventable blank flash
+
+VIEWPORT
+[ ] viewport meta
+[ ] viewport-fit decision
+[ ] user zoom allowed
+[ ] no maximum-scale accessibility block
+[ ] dynamic viewport
+[ ] no critical 100vh bug
+
+SCROLL
+[ ] canonical scroll owner
+[ ] body/root overflow reviewed
+[ ] nested scroll
+[ ] dialogs
+[ ] Gradebook
+[ ] Reports
+[ ] Support
+[ ] no stuck scroll lock
+
+TOPBAR
+[ ] top inset
+[ ] content offset
+[ ] route focus visible
+[ ] Arabic
+[ ] English
+
+SIDEBAR
+[ ] desktop
+[ ] tablet
+[ ] top/bottom inset if edge-touching
+[ ] RTL
+[ ] no native-only design fork
+
+MOBILE DRAWER
+[ ] top inset
+[ ] bottom inset
+[ ] close reachable
+[ ] scroll
+[ ] focus
+[ ] backdrop
+[ ] RTL
+
+BOTTOM NAV
+[ ] actual / N/A
+[ ] bottom inset
+[ ] content clearance
+[ ] no double inset
+[ ] touch
+[ ] accessibility
+
+STICKY ACTIONS
+[ ] actual / N/A
+[ ] safe bottom
+[ ] keyboard
+[ ] no content overlap
+
+ASSESSMENT
+[ ] top safe area
+[ ] timer/header
+[ ] Question
+[ ] bottom actions
+[ ] portrait
+[ ] landscape if supported
+[ ] RTL
+[ ] no Attempt reset
+
+REPORTS
+[ ] safe layout
+[ ] filters
+[ ] export action
+[ ] pagination
+[ ] bottom clearance
+
+GRADEBOOK
+[ ] wide scroll
+[ ] sticky headers
+[ ] landscape
+[ ] bottom inset
+[ ] no semantic change
+
+CALENDAR
+[ ] controls
+[ ] event area
+[ ] safe area
+[ ] bottom nav
+[ ] landscape
+
+DIALOGS
+[ ] safe-area
+[ ] dynamic max height
+[ ] scroll body
+[ ] footer reachable
+[ ] keyboard
+[ ] focus trap preserved
+[ ] RTL
+
+BOTTOM SHEETS
+[ ] actual / N/A
+[ ] bottom inset
+[ ] height
+[ ] keyboard
+[ ] actions
+
+TOASTS
+[ ] top/bottom safe positioning
+[ ] long Arabic
+[ ] no system-bar overlap
+
+KEYBOARD
+[ ] actual plugin decision
+[ ] resize strategy
+[ ] login
+[ ] forms
+[ ] Assignment
+[ ] Support composer
+[ ] Assessment if text input
+[ ] focused field visible
+[ ] sticky actions
+[ ] no double resize
+[ ] no global blur hack
+
+ORIENTATION
+[ ] source policy
+[ ] phone
+[ ] tablet
+[ ] no unsupported forced lock
+[ ] state preservation
+[ ] form preservation
+[ ] Assessment preservation
+[ ] Report filter preservation
+
+PHONE
+[ ] portrait
+[ ] landscape if supported
+[ ] small width
+[ ] small height
+[ ] dialogs
+[ ] keyboard
+
+TABLET
+[ ] portrait
+[ ] landscape
+[ ] responsive breakpoints
+[ ] not UA-based
+[ ] Gradebook
+[ ] Reports
+
+LOCALIZATION
+[ ] English
+[ ] Arabic
+[ ] no startup language flash where controllable
+[ ] no second native locale state
+
+RTL/LTR
+[ ] root
+[ ] safe-area sides
+[ ] drawer
+[ ] dialogs
+[ ] bottom nav
+[ ] toasts
+[ ] landscape notch
+[ ] no duplicate mirroring
+
+BIDI
+[ ] technical strings unchanged
+[ ] native shell does not alter copy values
+
+ACCESSIBILITY
+[ ] zoom allowed
+[ ] text scaling
+[ ] focus visible
+[ ] route focus not hidden
+[ ] skip link not obscured
+[ ] touch targets preserved
+[ ] screen-reader semantics unchanged
+[ ] no native wrapper aria noise
+
+REDUCED MOTION
+[ ] no new mandatory motion
+[ ] shell functionality unchanged
+
+WEB
+[ ] zero/normal safe insets
+[ ] no top gap
+[ ] no bottom gap
+[ ] no native status-bar code crash
+[ ] mobile browser dynamic viewport
+[ ] desktop unchanged
+
+PWA
+[ ] actual / N/A
+[ ] standalone safe area
+[ ] no double inset
+[ ] service worker unchanged
+
+PLATFORM MARKER
+[ ] actual / N/A
+[ ] centralized
+[ ] deterministic
+[ ] no UA business logic
+[ ] Web
+[ ] iOS
+[ ] Android
+
+NATIVE CSS
+[ ] scoped
+[ ] minimal
+[ ] no duplicated design system
+[ ] no scattered hardcoded insets
+
+PERFORMANCE
+[ ] no per-scroll JS safe-area calculation
+[ ] no resize listener storm
+[ ] no repeated plugin calls
+[ ] no duplicate responsive trees
+[ ] no duplicate requests
+
+SECURITY
+[ ] no auth changes
+[ ] no role changes
+[ ] no API scope changes
+[ ] no new secrets
+[ ] no dangerous permissions
+[ ] no cleartext broadening
+
+DOMAIN
+[ ] Attendance unchanged
+[ ] Grades unchanged
+[ ] Assignments unchanged
+[ ] Assessments unchanged
+[ ] Reports unchanged
+[ ] authorization unchanged
+
+PHASE-10
+[ ] localization regression PASS
+[ ] RTL regression PASS
+[ ] IA regression PASS
+[ ] UX state regression PASS
+[ ] responsive regression PASS
+[ ] accessibility regression PASS
+
+PHASE-9
+[ ] Report representative PASS
+[ ] Export representative PASS
+[ ] private download semantics unchanged
+
+IOS STATIC
+[ ] plist valid / N/A
+[ ] orientation
+[ ] status-bar
+[ ] launch screen
+[ ] no permission creep
+[ ] compile if executable
+[ ] environment limitation honest
+
+ANDROID STATIC
+[ ] manifest valid / N/A
+[ ] edge-to-edge/theme
+[ ] orientation
+[ ] splash
+[ ] no permission creep
+[ ] compile if executable
+[ ] environment limitation honest
+
+CAPACITOR
+[ ] fresh Web build
+[ ] config
+[ ] sync if needed
+[ ] no unrelated native churn
+[ ] assets preserved
+
+API
+[ ] no protocol change
+[ ] OpenAPI NOT AFFECTED
+
+DB
+[ ] migration 0
+[ ] db:check PASS
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] 0 expected
+[ ] any plugin addition explicitly justified
+[ ] compatible Capacitor version
+[ ] no future-feature plugin spree
+[ ] no unrelated upgrade
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS as actual
+[ ] packages PASS
+[ ] Android compile actual status
+[ ] iOS compile actual status
+
+REPEATABILITY
+[ ] safe area PASS x2
+[ ] mobile LTR PASS x2
+[ ] mobile RTL PASS x2
+[ ] dialogs PASS x2
+[ ] drawer PASS x2
+[ ] keyboard PASS x2 / N/A
+[ ] Assessment shell PASS x2
+[ ] orientation preservation PASS x2
+[ ] Web regression PASS x2
+[ ] build PASS x2 where practical
+[ ] flaky core tests 0
+
+EXTERNAL
+[ ] production cloud NONE
+[ ] production signing NONE
+[ ] App Store NONE
+[ ] Google Play NONE
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+NATIVE SHELL:
+
+
+IOS / ANDROID SYSTEM UI
+          │
+          ▼
+   SAFE AREA / SYSTEM BARS
+          │
+          ▼
+      APP SHELL
+   ┌──────┼───────┐
+   ▼      ▼       ▼
+TOPBAR   MAIN   BOTTOM UI
+          │
+          ▼
+ SAME REACT ROUTES
+
+
+No page should independently guess system inset.
+
+
+================================================================
+SAFE AREA TARGET
+================================================================
+
+SYSTEM PROVIDED INSETS
+         │
+         ▼
+GLOBAL SAFE-AREA TOKENS
+         │
+     ┌───┼────┐
+     ▼   ▼    ▼
+ HEADER DRAWER BOTTOM NAV
+              │
+              ▼
+          PAGE CLEARANCE
+
+
+Not:
+
+Page A = 44px
+Page B = 47px
+Dialog = 20px
+Bottom nav = 34px
+
+
+================================================================
+STATUS BAR TARGET
+================================================================
+
+APP START
+   │
+   ▼
+ONE INTENTIONAL STATUS BAR CONFIG
+   │
+   ▼
+CORRECT CONTRAST
+   │
+   ▼
+SHELL ACCOUNTS FOR SYSTEM INSET
+
+
+No repeated route-by-route flicker.
+
+
+================================================================
+SPLASH TARGET
+================================================================
+
+NATIVE LAUNCH SCREEN
+       │
+       ▼
+WEBVIEW READY
+       │
+       ▼
+APP INITIAL SHELL
+       │
+       ▼
+AUTH / ROUTE CONTENT
+
+
+No:
+
+Splash
+→ white flash
+→ second fake splash
+→ app
+
+
+================================================================
+KEYBOARD TARGET
+================================================================
+
+INPUT FOCUSED
+      │
+      ▼
+KEYBOARD OPENS
+      │
+      ▼
+VIEWPORT / SHELL ADAPTS
+      │
+      ├── INPUT VISIBLE
+      ├── ACTION REACHABLE
+      └── NO DOUBLE RESIZE
+
+
+Domain state remains untouched.
+
+
+================================================================
+BOTTOM NAV TARGET
+================================================================
+
+VISIBLE VIEWPORT
+       │
+       ├── MAIN CONTENT
+       │
+       └── BOTTOM NAV
+              │
+              └── SAFE AREA
+
+
+Content bottom padding accounts for total navigation footprint exactly once.
+
+
+================================================================
+DIALOG TARGET
+================================================================
+
+SYSTEM TOP
+   │
+   ▼
+SAFE TOP
+   │
+   ▼
+DIALOG HEADER
+
+SCROLLABLE DIALOG BODY
+
+DIALOG FOOTER
+   │
+   ▼
+SAFE BOTTOM
+
+
+All critical actions reachable.
+
+
+================================================================
+PHONE / TABLET TARGET
+================================================================
+
+PLATFORM
+≠
+DEVICE CLASS
+
+
+IOS may be:
+phone
+tablet
+
+ANDROID may be:
+phone
+tablet
+
+Layout remains responsive-width-driven.
+
+
+================================================================
+WEB FALLBACK TARGET
+================================================================
+
+WEB:
+safe-area variables → zero/platform browser values
+native plugin calls → not required
+layout → normal Phase-10 Web behavior
+
+
+NATIVE:
+same React shell
++
+native system integration
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone native-shell report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- safe-area implementation
+- plugin names
+- resize mode
+- status-bar mode
+- splash timing
+- orientation policy
+- iOS/Android build results
+- test counts
+- PASS values
+
+If a required shell blocker remains:
+
+PHASE 11 — PROMPT 2: NOT COMPLETE
+
+and list exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 11 — PROMPT 2: COMPLETE
+or
+PHASE 11 — PROMPT 2: NOT COMPLETE
+
+
+Native App Shell:
+<PASS / NOT COMPLETE>
+
+
+Prompt-1 Baseline Reused:
+<PASS / FAIL>
+
+Master Architecture Shell Reconciliation:
+<PASS / FAIL>
+
+
+Safe Area Architecture:
+<PASS / FAIL>
+
+Canonical Implementation:
+<actual>
+
+Top:
+<actual>
+
+Bottom:
+<actual>
+
+Left/Right:
+<actual>
+
+Web Fallback:
+<actual>
+
+Hardcoded Device Insets:
+<0 / actual>
+
+Double-Inset Paths:
+<0 / actual>
+
+
+iOS Safe Area:
+<PASS / N/A / FAIL>
+
+Top:
+<actual>
+
+Home Indicator:
+<actual>
+
+Landscape Sides:
+<actual>
+
+Dialogs:
+<actual>
+
+Bottom Actions:
+<actual>
+
+
+Android Edge-to-Edge:
+<PASS / N/A / FAIL>
+
+System Bar Strategy:
+<actual>
+
+Status Bar:
+<actual>
+
+Navigation Bar:
+<actual>
+
+Gesture Navigation:
+<actual>
+
+3-Button Navigation:
+<actual>
+
+
+Status Bar:
+<PASS / N/A / FAIL>
+
+Plugin / Config:
+<actual>
+
+Overlay:
+<actual>
+
+Style:
+<actual>
+
+Background:
+<actual>
+
+Repeated Route Calls:
+<0 / actual>
+
+Web Fallback:
+<actual>
+
+
+Splash:
+<PASS / N/A / FAIL>
+
+Native Launch:
+<actual>
+
+Capacitor Plugin:
+<actual / N/A>
+
+Web Splash:
+<actual / N/A>
+
+Manual Hide:
+<actual / N/A>
+
+Artificial Delay:
+<0 / actual>
+
+Permanent Splash Failure Path:
+<0 / actual>
+
+Duplicate Splash:
+<0 / actual>
+
+
+Startup Visual Stability:
+<PASS / PARTIAL-MANUAL / FAIL>
+
+HTML Background:
+<actual>
+
+Body Background:
+<actual>
+
+Root Background:
+<actual>
+
+Native Background:
+<actual>
+
+Preventable White/Black Flash Paths:
+<0 / actual>
+
+Manual Visual Check Still Required:
+<actual / NONE>
+
+
+Viewport:
+<PASS / FAIL>
+
+Viewport Meta:
+<actual>
+
+viewport-fit:
+<actual>
+
+User Zoom Allowed:
+YES
+
+Dynamic Viewport Strategy:
+<actual>
+
+Critical `100vh` Defects:
+<0 / actual>
+
+
+Scroll Architecture:
+<PASS / FAIL>
+
+Canonical Scroll Owner:
+<actual>
+
+Nested Scroll Defects:
+<actual>
+
+Body Scroll-Lock Recovery:
+<PASS / N/A / FAIL>
+
+iOS Overscroll:
+<actual>
+
+
+Topbar:
+<PASS / FAIL>
+
+Top Safe Area:
+<actual>
+
+Main Content Offset:
+<actual>
+
+Route Focus Visibility:
+<PASS / FAIL>
+
+
+Sidebar:
+<PASS / N/A / FAIL>
+
+Safe-Area Integration:
+<actual>
+
+RTL:
+<PASS / FAIL>
+
+
+Mobile Drawer:
+<PASS / N/A / FAIL>
+
+Top Inset:
+<actual>
+
+Bottom Inset:
+<actual>
+
+Scroll:
+<PASS / FAIL>
+
+Focus:
+<PASS / FAIL>
+
+Off-Screen Controls:
+<0 / actual>
+
+
+Bottom Navigation:
+<PASS / N/A / FAIL>
+
+Safe Bottom:
+<actual>
+
+Content Clearance:
+<actual>
+
+Double Bottom Inset:
+<0 / actual>
+
+RTL:
+<PASS / FAIL>
+
+
+Sticky Actions:
+<PASS / N/A / FAIL>
+
+Safe Bottom:
+<actual>
+
+Keyboard:
+<actual>
+
+Content Overlap:
+<0 / actual>
+
+
+Dialogs:
+<PASS / FAIL>
+
+Safe Area:
+<PASS / FAIL>
+
+Dynamic Max Height:
+<actual>
+
+Scrollable Body:
+<PASS / FAIL>
+
+Footer Reachable:
+<PASS / FAIL>
+
+Keyboard:
+<PASS / FAIL>
+
+Focus Trap Regression:
+<0 / actual>
+
+
+Bottom Sheets:
+<PASS / N/A / FAIL>
+
+Safe Bottom:
+<actual>
+
+Keyboard:
+<actual>
+
+Viewport Fit:
+<actual>
+
+
+Toasts:
+<PASS / FAIL>
+
+Top System-Bar Collision:
+<0 / actual>
+
+Bottom System-Bar Collision:
+<0 / actual>
+
+Arabic Long Copy:
+<PASS / FAIL>
+
+
+Keyboard:
+<PASS / N/A / FAIL>
+
+Plugin:
+<actual / N/A>
+
+Resize Mode:
+<actual / N/A>
+
+Focused Input Visibility:
+<PASS / FAIL>
+
+Sticky Footer Interaction:
+<PASS / N/A / FAIL>
+
+Bottom Nav Interaction:
+<PASS / N/A / FAIL>
+
+Double Resize:
+<0 / actual>
+
+Listener Leaks:
+<0 / actual>
+
+
+Orientation:
+<PASS / FAIL>
+
+Source Policy:
+<actual>
+
+Phone Portrait:
+<PASS / FAIL>
+
+Phone Landscape:
+<PASS / N/A / FAIL>
+
+Tablet Portrait:
+<PASS / FAIL>
+
+Tablet Landscape:
+<PASS / N/A / FAIL>
+
+Domain State Reset On Rotation:
+<0 / actual>
+
+
+Phone:
+<PASS / FAIL>
+
+Small Width:
+<PASS / FAIL>
+
+Small Height:
+<PASS / FAIL>
+
+Dialogs:
+<PASS / FAIL>
+
+Assessment:
+<PASS / FAIL>
+
+
+Tablet:
+<PASS / FAIL>
+
+Responsive CSS Authority:
+YES
+
+UA Device-Class Branching:
+<0 / actual>
+
+Gradebook:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+
+Assessment Native Shell:
+<PASS / FAIL>
+
+Timer/Header Safe:
+<PASS / FAIL>
+
+Question Area:
+<PASS / FAIL>
+
+Bottom Controls:
+<PASS / FAIL>
+
+Landscape:
+<PASS / N/A / FAIL>
+
+Attempt Reset:
+0
+
+
+Reports Native Shell:
+<PASS / FAIL>
+
+Filters:
+<PASS / FAIL>
+
+Table:
+<PASS / FAIL>
+
+Export Action:
+<PASS / FAIL>
+
+Pagination:
+<PASS / FAIL>
+
+
+Gradebook Native Shell:
+<PASS / FAIL>
+
+Horizontal Scroll:
+<PASS / FAIL>
+
+Sticky Context:
+<actual>
+
+Bottom Safe Area:
+<PASS / FAIL>
+
+
+Calendar Native Shell:
+<PASS / FAIL>
+
+Controls:
+<PASS / FAIL>
+
+Safe Area:
+<PASS / FAIL>
+
+Landscape:
+<PASS / N/A / FAIL>
+
+
+Localization:
+PASS
+
+English:
+<PASS / FAIL>
+
+Arabic:
+<PASS / FAIL>
+
+Startup Locale Flash:
+<0 / actual/manual caveat>
+
+Second Native Locale State:
+NONE
+
+
+RTL / LTR:
+<PASS / FAIL>
+
+Root:
+<PASS / FAIL>
+
+Drawer:
+<PASS / FAIL>
+
+Dialogs:
+<PASS / FAIL>
+
+Bottom Nav:
+<PASS / N/A / FAIL>
+
+Landscape Safe Sides:
+<PASS / N/A / FAIL>
+
+Directional Regression:
+<0 / actual>
+
+
+Accessibility:
+<PASS / FAIL>
+
+User Zoom:
+ENABLED
+
+Text Scaling:
+ENABLED
+
+Route Focus Hidden By Header:
+<0 / actual>
+
+Critical Controls Hidden By Insets:
+<0 / actual>
+
+Screen Reader Regression:
+<0 / actual>
+
+Reduced Motion:
+<PASS / FAIL>
+
+
+Web Regression:
+<PASS / FAIL>
+
+Desktop:
+<PASS / FAIL>
+
+Mobile Browser:
+<PASS / FAIL>
+
+PWA:
+<PASS / N/A / FAIL>
+
+Native Padding Leaked To Desktop:
+<0 / actual>
+
+Unexpected Web Top/Bottom Gap:
+<0 / actual>
+
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Localization:
+<PASS / FAIL>
+
+RTL:
+<PASS / FAIL>
+
+Navigation:
+<PASS / FAIL>
+
+UX States:
+<PASS / FAIL>
+
+Responsive:
+<PASS / FAIL>
+
+Accessibility:
+<PASS / FAIL>
+
+
+Phase-9 Representative Regression:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / N/A / FAIL>
+
+Private Download:
+<PASS / N/A / FAIL>
+
+
+Domain Semantics Changed:
+NO
+
+Authorization Changed:
+NO
+
+API Protocol Changed:
+NO
+
+
+iOS Static Validation:
+<PASS / N/A / FAIL>
+
+Status Bar Config:
+<actual>
+
+Launch/Splash Config:
+<actual>
+
+Orientation:
+<actual>
+
+New Privacy Permissions:
+<NONE / actual>
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Android Static Validation:
+<PASS / N/A / FAIL>
+
+Edge-to-Edge/Theme:
+<actual>
+
+Status Bar:
+<actual>
+
+Navigation Bar:
+<actual>
+
+Splash:
+<actual>
+
+Orientation:
+<actual>
+
+New Dangerous Permissions:
+<NONE / actual>
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Capacitor Sync:
+<PASS / N/A / FAIL>
+
+Unexpected Native Churn:
+<0 / actual>
+
+Approved Native Assets Preserved:
+<YES / actual>
+
+
+Migration Required:
+NO
+
+New Migration:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+API:
+NOT AFFECTED
+
+OpenAPI:
+NOT AFFECTED
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+New Native Shell Plugins:
+<actual / NONE>
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+
+Repeatability:
+<PASS / FAIL>
+
+Safe Area:
+<PASS x2 / FAIL>
+
+Mobile LTR:
+<PASS x2 / FAIL>
+
+Mobile RTL:
+<PASS x2 / FAIL>
+
+Portrait:
+<PASS x2 / FAIL>
+
+Landscape:
+<PASS x2 / N/A / FAIL>
+
+Dialog Safe Area:
+<PASS x2 / FAIL>
+
+Drawer Safe Area:
+<PASS x2 / N/A / FAIL>
+
+Bottom Nav:
+<PASS x2 / N/A / FAIL>
+
+Keyboard Form:
+<PASS x2 / N/A / FAIL>
+
+Assessment Shell:
+<PASS x2 / FAIL>
+
+Orientation State Preservation:
+<PASS x2 / FAIL>
+
+Web Regression:
+<PASS x2 / FAIL>
+
+Build:
+<PASS x2 / FAIL>
+
+Capacitor Sync:
+<PASS x2 / N/A / FAIL>
+
+Flaky Core Tests:
+<actual>
+
+
+Manual Visual Checks Not Actually Performed:
+<actual / NONE>
+
+Known Environment-Only Limitations:
+<actual / NONE>
+
+Known Safe-Area Blockers:
+<0 OR exact>
+
+Known Status-Bar Blockers:
+<0 OR exact>
+
+Known Splash Blockers:
+<0 OR exact>
+
+Known Keyboard Blockers:
+<0 OR exact>
+
+Known Orientation/Device Blockers:
+<0 OR exact>
+
+Known Web/PWA Regressions:
+<0 OR exact>
+
+Known Phase-10 Regressions:
+<0 OR exact>
+
+Known Security/Privacy Regressions:
+<0 OR exact>
+
+
+Cloud:
+NONE
+
+Production Signing:
+NONE
+
+App Store:
+NONE
+
+Google Play:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-11 Prompt-2 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-2 gates pass:
+
+READY FOR PHASE 11 PROMPT 3
+
+Otherwise:
+
+NOT READY FOR PHASE 11 PROMPT 3
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 11 — PROMPT 3/~10
+
+NATIVE AUTH
++
+MASTER-ARCHITECTURE AUTH RECONCILIATION
++
+CAPACITOR WEBVIEW SESSION
++
+REFRESH COOKIE COMPATIBILITY
++
+CSRF
++
+OAUTH
++
+GOOGLE / APPLE / ACTUAL PROVIDERS
++
+SYSTEM BROWSER AUTH
++
+AUTH CALLBACKS
++
+CUSTOM URL SCHEMES
++
+UNIVERSAL / APP LINK AUTH CALLBACKS WHERE SOURCE-BACKED
++
+DEEP-LINK ROUTE RESTORATION
++
+SESSION BOOTSTRAP
++
+APP COLD START
++
+APP RESUME
++
+LOGOUT
++
+USER A→B
++
+TENANT/PERSONA ISOLATION
++
+NO ACCESS-TOKEN LOCALSTORAGE
++
+NO REFRESH-TOKEN PREFERENCES SHORTCUT
++
+NO AUTHORIZATION BY NATIVE STATE
++
+NO CLOUD PRODUCTION SETUP
++
+NO DOMAIN CHANGES
+
+
+Prompt 3 will solve the actual Native authentication/session/callback gaps discovered in Prompt 1 while preserving the canonical Fastify authorization boundary and Phase-10 security model.
+
+Do not begin Phase 11 Prompt 3 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

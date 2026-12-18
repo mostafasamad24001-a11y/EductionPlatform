@@ -1,0 +1,2776 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 9 OF 11
+# COMMUNICATIONS, SUPPORT & AUDIT HARDENING
+
+You are now authorized to begin:
+
+# PHASE 9 — COMMUNICATIONS, SUPPORT & AUDIT HARDENING
+
+Campus already contains substantial source-backed functionality for:
+
+- In-app Notifications
+- Notification Recipients
+- Notification Read/Unread State
+- External Notification Delivery
+- Delivery Attempts and Retries
+- Announcements
+- Audience Targeting
+- Support Cases
+- Support Replies
+- Support Attachments
+- Internal Staff Notes
+- Support Status Transitions
+- Audit Logs
+- Realtime Events
+
+Previous phases addressed API foundations, application-level security, background processing, delivery providers, academic workflows, and file/storage security.
+
+Phase 9 must consolidate these foundations into reliable communication, support, and audit workflows.
+
+The objective is:
+
+# COMPLETE, HARDEN, SECURE, AND VERIFY THE EXISTING COMMUNICATIONS, SUPPORT, AND AUDIT DOMAINS.
+
+Do not rebuild working systems.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before modifying anything, read the ACTUAL Phase 8 completion report.
+
+Proceed only if it ended with:
+
+`READY FOR PHASE 9 — COMMUNICATIONS, SUPPORT & AUDIT HARDENING`
+
+If Phase 8 contains unresolved blocking defects:
+
+STOP.
+
+Do not bypass earlier phases.
+
+---
+
+# 2. PRIMARY OBJECTIVES
+
+Phase 9 must inspect and harden:
+
+1. Notification creation
+2. Notification recipient resolution
+3. Notification visibility
+4. Read/unread state
+5. Notification pagination
+6. Notification deduplication
+7. Background delivery integration
+8. Announcement lifecycle
+9. Announcement targeting
+10. Announcement publication and archive behavior
+11. Support case creation
+12. Support case ownership
+13. Support replies
+14. Support staff operations
+15. Internal staff notes
+16. Support attachments
+17. Support status transitions
+18. Support privacy
+19. Audit event generation
+20. Audit metadata safety
+21. Audit query authorization
+22. Audit integrity
+23. Realtime communication security
+24. Transactional consistency
+25. Regression tests
+
+---
+
+# 3. ARCHITECTURAL PRINCIPLES
+
+Preserve these principles throughout Phase 9:
+
+## Notifications
+
+A canonical notification record is distinct from external delivery attempts.
+
+## Announcements
+
+Audience visibility must be enforced by the backend, not merely by frontend filtering.
+
+## Support
+
+The requester-visible conversation and internal staff-only information must remain strictly separated.
+
+## Audit
+
+Audit events are server-generated historical records, not ordinary editable business entities.
+
+## Realtime
+
+Realtime events should normally trigger authorized canonical refetching rather than becoming the sole authority for protected data.
+
+---
+
+# 4. DATABASE BOUNDARY
+
+The dedicated Database phase comes later.
+
+Do NOT:
+
+- create migrations
+- edit existing migrations
+- modify Drizzle schema
+- add notification tables
+- add support tables
+- add audit tables
+- modify RLS policies
+- add indexes
+- alter constraints
+- change database roles
+- change retention structures
+
+If a complete solution requires database changes, record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Implement only what can be safely supported by the current data model.
+
+Do not use temporary insecure workarounds to simulate missing database capabilities.
+
+---
+
+# 5. SAFE LOCAL TEST ENVIRONMENT
+
+Use the previously established isolated loopback-local PostgreSQL test environment.
+
+Before running DB-backed tests, verify that the database:
+
+- is local
+- is isolated
+- is test-only
+- is separate from development
+- is separate from production
+
+Never use the remote database target from the default `.env`.
+
+Use mocked or isolated local notification providers and file storage.
+
+Do not send real external communications.
+
+---
+
+# 6. START WITH CURRENT ARCHITECTURE INSPECTION
+
+Before changing code, inspect:
+
+- notification routes
+- notification services
+- notification recipient logic
+- notification delivery coordination
+- retry worker
+- reminder scheduler
+- provider adapters
+- announcement routes/services
+- audience policies
+- support routes/services
+- support authorization
+- support attachment relationships
+- audit services
+- audit event helpers
+- audit query routes
+- realtime/SSE infrastructure
+- shared schemas
+- frontend consumers
+- existing tests
+- relevant OpenAPI contracts
+
+Use the current repository as the source of truth.
+
+Do not assume earlier audit findings remain unchanged after Phases 1–8.
+
+---
+
+# 7. DOMAIN FLOW MAPS
+
+Map the actual current workflows before implementation.
+
+### Notifications
+
+Domain action
+
+→ recipient resolution
+
+→ canonical notification
+
+→ read/unread state
+
+→ delivery attempts
+
+→ external delivery where configured
+
+→ retry/terminal result
+
+→ realtime update
+
+### Announcements
+
+Authorized author
+
+→ draft
+
+→ audience selection
+
+→ publication
+
+→ authorized visibility
+
+→ archive or other supported lifecycle transition
+
+### Support
+
+Requester
+
+→ case creation
+
+→ authorized staff access
+
+→ replies
+
+→ attachments
+
+→ internal notes where supported
+
+→ status transitions
+
+→ resolution
+
+### Audit
+
+Authorized domain mutation
+
+→ canonical actor/resource context
+
+→ audit event construction
+
+→ safe metadata
+
+→ persistence
+
+→ authorized audit retrieval
+
+Use actual source terminology and lifecycle states.
+
+---
+
+# NOTIFICATIONS
+
+# 8. NOTIFICATION DOMAIN INVENTORY
+
+Inspect the actual Notification model.
+
+Determine:
+
+- notification record
+- notification type
+- title/body fields
+- tenant association
+- recipient association
+- related resource
+- creation timestamp
+- read state
+- external channels
+- delivery status
+- deduplication behavior
+
+Use only real fields and relationships.
+
+---
+
+# 9. CANONICAL NOTIFICATION RECORD
+
+A notification record represents the application-level notification.
+
+Do not create a second canonical notification every time external delivery is retried.
+
+Preserve the separation established in Phases 3 and 4 between:
+
+- notification creation
+- recipient state
+- delivery attempts
+
+---
+
+# 10. NOTIFICATION CREATION AUTHORITY
+
+Inspect which backend operations can generate notifications.
+
+Notification creation should originate from legitimate source-backed domain actions or explicitly authorized administrative workflows.
+
+Do not expose a generic notification-creation endpoint that allows arbitrary users to notify arbitrary recipients.
+
+---
+
+# 11. RECIPIENT RESOLUTION
+
+Inspect how recipients are determined.
+
+Potential source-backed inputs may include:
+
+- institution membership
+- academic enrollment
+- offering enrollment
+- teaching assignment
+- user ownership
+- support participation
+- announcement audience
+
+Recipient resolution must use canonical backend data.
+
+Do not trust arbitrary client-provided user IDs without authorization and relationship validation.
+
+---
+
+# 12. TENANT CONSISTENCY
+
+A tenant-scoped notification must not accidentally target a user outside the relevant institution.
+
+Verify tenant consistency at notification creation and recipient resolution.
+
+Platform-level notifications may have different legitimate scope.
+
+Do not conflate platform notifications with tenant notifications.
+
+---
+
+# 13. RECIPIENT DEDUPLICATION
+
+If a user qualifies through multiple audience relationships, ensure the same logical notification does not unintentionally create duplicate recipient records.
+
+Use the existing deduplication model.
+
+If stronger uniqueness requires database changes, record the dependency.
+
+---
+
+# 14. NOTIFICATION VISIBILITY
+
+Notification retrieval must be scoped to the authenticated recipient and authorized context.
+
+Institution membership alone must not authorize access to another user's private notifications.
+
+---
+
+# 15. CROSS-USER NOTIFICATION ACCESS
+
+Verify:
+
+User A cannot retrieve, mark as read, modify, or delete User B's private notifications.
+
+Even if User A knows the exact notification or recipient-record identifier.
+
+Add explicit regression tests.
+
+---
+
+# 16. CROSS-TENANT NOTIFICATION ACCESS
+
+Verify notification APIs cannot expose another institution's private notifications through:
+
+- institution filters
+- notification IDs
+- user IDs
+- related resource IDs
+- pagination parameters
+
+Use the Phase 2 authorization model.
+
+---
+
+# 17. PLATFORM ADMIN BOUNDARY
+
+Preserve:
+
+Platform Admin does not automatically receive unrestricted access to tenant users' private notifications or support information.
+
+Use explicit platform capabilities and actual product policy.
+
+---
+
+# 18. NOTIFICATION LIST
+
+Inspect notification list behavior.
+
+Verify:
+
+- authenticated recipient scope
+- tenant context where applicable
+- pagination
+- stable ordering
+- supported filters
+- read/unread filtering
+- safe output fields
+
+Use Phase 1 API contracts.
+
+---
+
+# 19. NOTIFICATION PAGINATION
+
+Notification history may become large.
+
+Ensure list queries are bounded.
+
+Do not load all historical notifications merely to display a small list.
+
+If required indexes are missing, record them for Database Phase.
+
+---
+
+# 20. READ / UNREAD STATE
+
+Inspect the canonical read-state model.
+
+Determine whether read state belongs to:
+
+- the notification
+- the notification recipient
+- another source-backed relationship
+
+Preserve recipient-specific state.
+
+One user's read action must not mark the same notification as read for other recipients.
+
+---
+
+# 21. MARK AS READ
+
+Verify mark-read operations are:
+
+- authenticated
+- recipient-scoped
+- tenant-consistent
+- safe under repeated requests
+
+A repeated mark-read request should not create unnecessary duplicate effects.
+
+---
+
+# 22. MARK ALL AS READ
+
+If source-backed, verify mark-all-read behavior.
+
+It must affect only the authenticated user's authorized notification set.
+
+Do not allow a supplied tenant or user filter to broaden access.
+
+---
+
+# 23. UNREAD COUNTS
+
+Inspect unread-count calculation.
+
+Ensure counts are:
+
+- recipient-specific
+- consistent with list visibility
+- correctly scoped
+- not negative
+- not stale due to incorrect cache keys
+
+Zero unread notifications must remain a legitimate numeric zero.
+
+---
+
+# 24. MARK AS UNREAD
+
+If this operation exists, preserve its actual semantics.
+
+If unsupported, do not invent it.
+
+---
+
+# 25. NOTIFICATION DELETION
+
+Inspect whether users may:
+
+- delete notifications
+- dismiss notifications
+- archive notifications
+
+Use actual source-backed behavior.
+
+Do not add deletion functionality automatically.
+
+---
+
+# 26. RELATED RESOURCE AUTHORIZATION
+
+A notification may contain a reference to another resource.
+
+Receiving a notification must not grant unrestricted access to that resource.
+
+Examples may include:
+
+- assignment
+- assessment
+- grade
+- attendance
+- support case
+- announcement
+
+The destination endpoint must perform its normal authorization checks.
+
+---
+
+# 27. NOTIFICATION LINKS
+
+If notifications contain navigation links, validate their construction.
+
+Prefer existing internal route identifiers or safe application paths.
+
+Do not introduce arbitrary external redirects.
+
+Do not include authentication tokens in notification links.
+
+---
+
+# 28. NOTIFICATION PAYLOAD PRIVACY
+
+Review notification metadata and payloads.
+
+Do not unnecessarily include:
+
+- answer keys
+- private grades belonging to another user
+- internal support notes
+- access tokens
+- storage credentials
+- signed URLs
+- full request bodies
+- sensitive provider metadata
+
+Return only information needed by the intended recipient.
+
+---
+
+# 29. NOTIFICATION DEDUPLICATION
+
+Inspect current logical deduplication mechanisms.
+
+Determine whether repeated domain events, retries, or scheduler ticks could create duplicate notifications.
+
+Preserve existing stable deduplication keys.
+
+Do not implement a universal platform-wide idempotency framework during Phase 9.
+
+---
+
+# 30. TRANSACTION CONSISTENCY
+
+Review notification generation relative to the originating domain transaction.
+
+A notification must not announce a successful academic action that was rolled back.
+
+Reuse the after-commit or transaction-aware coordination established earlier.
+
+---
+
+# 31. EXTERNAL DELIVERY INTEGRATION
+
+Verify existing notification workflows integrate correctly with the Phase 3 worker and Phase 4 providers.
+
+Expected relationships:
+
+canonical notification
+
+→ appropriate delivery attempts
+
+→ provider result
+
+→ retry or terminal failure
+
+Do not recreate worker or provider infrastructure.
+
+---
+
+# 32. EXTERNAL DELIVERY VS IN-APP STATE
+
+An external email failure must not incorrectly remove a valid in-app notification.
+
+Likewise, reading an in-app notification does not automatically mean an external delivery succeeded.
+
+Preserve the distinction.
+
+---
+
+# 33. DELIVERY STATUS PRIVACY
+
+If delivery status is exposed through an administrative API:
+
+verify authorization and output privacy.
+
+Do not reveal provider credentials or unrelated recipient information.
+
+Ordinary users should not receive internal provider diagnostics unless explicitly required by product semantics.
+
+---
+
+# 34. NOTIFICATION PREFERENCES
+
+Inspect whether notification preferences already exist.
+
+If source-backed:
+
+verify they are enforced consistently.
+
+If absent:
+
+do not create a complete preferences system automatically.
+
+Record:
+
+`PRODUCT GAP`
+
+or:
+
+`DATABASE PHASE DEPENDENCY`
+
+where appropriate.
+
+---
+
+# 35. REMINDER POLICIES
+
+Review reminder integration established in Phase 3.
+
+Do not invent new academic reminder types.
+
+Only existing approved policies should generate notifications.
+
+If no production reminder policies are registered, report that honestly.
+
+---
+
+# 36. NOTIFICATION FAILURE ISOLATION
+
+An external notification provider outage must not corrupt unrelated academic or support workflows.
+
+Preserve canonical business transactions.
+
+Use the existing persisted retry behavior.
+
+---
+
+# ANNOUNCEMENTS
+
+# 37. ANNOUNCEMENT DOMAIN INVENTORY
+
+Inspect the actual Announcement model.
+
+Determine:
+
+- author
+- institution
+- title
+- body
+- status
+- audience
+- publication time
+- archive time
+- attachments if real
+- creation/update timestamps
+
+Use actual repository fields.
+
+---
+
+# 38. ANNOUNCEMENT LIFECYCLE
+
+Determine the actual lifecycle.
+
+Known concepts may include:
+
+`DRAFT → PUBLISHED → ARCHIVED`
+
+Use actual status names and supported transitions.
+
+Do not invent new states.
+
+---
+
+# 39. ANNOUNCEMENT CREATION
+
+Verify creation requires the appropriate institution context and capability.
+
+Do not grant announcement publication authority merely because a user is authenticated or has a Teacher role.
+
+Use canonical permissions.
+
+---
+
+# 40. ANNOUNCEMENT AUTHORSHIP
+
+Author and institution ownership must derive from validated server-side context.
+
+Do not allow ordinary clients to impersonate another author or move an announcement to another institution.
+
+---
+
+# 41. DRAFT VISIBILITY
+
+Draft announcements must not appear in ordinary recipient feeds unless current product semantics explicitly allow it.
+
+Verify server-side enforcement.
+
+Do not rely on frontend filters.
+
+---
+
+# 42. ANNOUNCEMENT PUBLICATION
+
+Inspect publication behavior.
+
+Verify:
+
+- correct authorization
+- valid state transition
+- validated audience
+- valid institution context
+- transaction safety where multiple writes occur
+
+Do not assume publication automatically sends external messages.
+
+Use actual source-backed behavior.
+
+---
+
+# 43. PUBLICATION REPLAY
+
+Repeated publication requests must not create duplicate logical publication effects or duplicate notifications unnecessarily.
+
+Test behavior according to current domain semantics.
+
+---
+
+# 44. AUDIENCE INVENTORY
+
+Determine actual supported audience types.
+
+Potential examples may include:
+
+- institution-wide
+- role-based
+- program
+- level
+- cohort
+- offering
+- individual recipients
+
+Do not introduce audience types that are absent.
+
+---
+
+# 45. AUDIENCE VALIDATION
+
+Validate audience identifiers and relationships.
+
+Examples:
+
+- selected Cohort belongs to the same institution
+- selected Offering belongs to the correct tenant
+- selected recipient is eligible for the requested audience
+
+Use Phase 6 academic relationships.
+
+---
+
+# 46. AUDIENCE AUTHORIZATION
+
+The author's authority must cover the intended audience.
+
+A user authorized to publish to one Offering must not automatically gain institution-wide publication authority.
+
+Use actual product capabilities.
+
+---
+
+# 47. AUDIENCE FILTERING
+
+Audience visibility must be enforced in the backend query or equivalent authorized projection.
+
+Do not retrieve all announcements and hide unauthorized announcements in the browser.
+
+---
+
+# 48. STUDENT ANNOUNCEMENT VISIBILITY
+
+A Student should receive:
+
+- published announcements
+- for audiences they legitimately belong to
+- within the correct tenant context
+
+Do not return drafts or unrelated private audiences.
+
+---
+
+# 49. TEACHER ANNOUNCEMENT VISIBILITY
+
+Teacher visibility and authorship must follow actual Teaching Assignments and capabilities where applicable.
+
+Do not assume Teachers have unrestricted announcement access.
+
+---
+
+# 50. TENANT ADMIN ANNOUNCEMENTS
+
+Tenant Admin capabilities may permit broader management.
+
+Keep institution scope intact.
+
+---
+
+# 51. PLATFORM ADMIN ANNOUNCEMENTS
+
+Preserve platform/tenant separation.
+
+Do not give Platform Admin implicit authority to access or publish arbitrary private tenant announcements unless explicitly source-backed.
+
+---
+
+# 52. ANNOUNCEMENT UPDATE
+
+Inspect whether published announcements can be edited.
+
+Preserve current product semantics.
+
+If editing is allowed:
+
+verify appropriate authorization and audience consistency.
+
+Do not automatically redistribute notifications after every edit unless current behavior requires it.
+
+---
+
+# 53. ARCHIVE BEHAVIOR
+
+Verify archive transitions.
+
+Archived announcements should appear or disappear from ordinary feeds according to established product policy.
+
+Administrative/history access may differ.
+
+Do not silently delete historical announcements.
+
+---
+
+# 54. ANNOUNCEMENT DELETION
+
+Inspect whether deletion exists.
+
+Do not create destructive deletion operations if archive behavior is the intended lifecycle.
+
+---
+
+# 55. SCHEDULED PUBLICATION
+
+If scheduled publication exists:
+
+verify runtime integration and timing.
+
+If it does not exist:
+
+do not invent scheduled announcements simply because Phase 3 added a scheduler.
+
+---
+
+# 56. ANNOUNCEMENT ATTACHMENTS
+
+If attachments are source-backed, apply Phase 8 file authorization.
+
+Draft or audience-restricted announcement attachments must not be accessible through direct file IDs.
+
+---
+
+# 57. ANNOUNCEMENT CONTENT SAFETY
+
+Inspect how announcement content is stored and rendered.
+
+If HTML or rich text exists:
+
+ensure the existing sanitization/rendering contract is safe.
+
+Do not introduce an unrelated rich-text editor or content engine.
+
+---
+
+# 58. ANNOUNCEMENT LISTS
+
+Verify:
+
+- visibility scope
+- status filters
+- pagination
+- stable ordering
+- date filters where supported
+
+Do not expose unbounded administrative lists unnecessarily.
+
+---
+
+# SUPPORT
+
+# 59. SUPPORT DOMAIN INVENTORY
+
+Inspect actual Support architecture.
+
+Determine:
+
+- support case
+- requester
+- institution/platform scope
+- category
+- priority
+- status
+- assigned staff if real
+- replies
+- internal notes
+- attachments
+- timestamps
+- resolution metadata
+
+Use actual source-backed fields.
+
+---
+
+# 60. SUPPORT ARCHITECTURAL BOUNDARY
+
+Support is not necessarily direct messaging.
+
+Do not transform the existing case/ticket model into:
+
+- general chat
+- private messaging
+- academic mail
+- live customer-service chat
+
+Preserve the case-based support architecture.
+
+---
+
+# 61. SUPPORT CASE CREATION
+
+Verify authenticated users can create support cases according to actual product policy.
+
+Validate:
+
+- subject/title
+- description
+- category
+- relevant institution context
+- attachments where supported
+
+Do not trust arbitrary requester identity from client input.
+
+---
+
+# 62. REQUESTER OWNERSHIP
+
+The authenticated identity must be the canonical requester where product semantics require it.
+
+A user must not create or modify a case as another user without an explicitly authorized workflow.
+
+---
+
+# 63. SUPPORT CASE SCOPE
+
+Determine whether cases are:
+
+- user-owned
+- institution-scoped
+- platform-scoped
+- a combination
+
+Preserve existing distinctions.
+
+Do not mix tenant support and platform support without evidence.
+
+---
+
+# 64. REQUESTER CASE LIST
+
+Ordinary users should only see cases they are authorized to access.
+
+Do not return institution-wide support cases merely because the user belongs to that institution.
+
+---
+
+# 65. REQUESTER CASE DETAIL
+
+Student or User A must not retrieve User B's support case by changing its identifier.
+
+Verify using DB-backed regression tests.
+
+---
+
+# 66. SUPPORT STAFF ACCESS
+
+Inspect staff capabilities and scope.
+
+Determine which roles/capabilities may:
+
+- list support cases
+- view details
+- reply
+- change status
+- add internal notes
+- assign cases if supported
+
+Use canonical permissions.
+
+Do not hardcode unrestricted staff access.
+
+---
+
+# 67. TENANT SUPPORT STAFF BOUNDARY
+
+If tenant support staff exist:
+
+they must not access another institution's cases without explicit authorized scope.
+
+---
+
+# 68. PLATFORM SUPPORT STAFF BOUNDARY
+
+Platform support staff may have legitimate platform-support authority.
+
+That does not automatically grant access to arbitrary tenant academic records.
+
+Keep support capabilities distinct from academic capabilities.
+
+---
+
+# 69. SUPPORT REPLIES
+
+Inspect actual reply creation and retrieval.
+
+Verify:
+
+- case exists
+- caller has access to the case
+- case status permits replies according to current rules
+- author identity is server-controlled
+- attachments are authorized
+- visibility is correct
+
+---
+
+# 70. REQUESTER REPLY
+
+An ordinary requester may reply only to their authorized cases where allowed by lifecycle policy.
+
+They must not be able to create internal staff notes.
+
+---
+
+# 71. STAFF REPLY
+
+Staff replies must follow current support authorization and case scope.
+
+Do not allow staff role alone to bypass case scope.
+
+---
+
+# 72. INTERNAL NOTES — CRITICAL
+
+This is one of the most important privacy requirements in Phase 9.
+
+Internal staff notes must NEVER leak to ordinary requesters.
+
+Audit every relevant path:
+
+- case detail
+- reply list
+- case summary
+- search
+- exports
+- attachment downloads
+- notification generation
+- realtime events
+- API response DTOs
+- OpenAPI schemas
+
+Do not merely hide internal notes in the frontend.
+
+---
+
+# 73. INTERNAL NOTE CREATION
+
+Only appropriately authorized staff should create internal notes.
+
+A requester must not be able to set a privileged visibility field and create a staff-only note.
+
+Use validated server-side authorization.
+
+---
+
+# 74. INTERNAL NOTE OUTPUT CONTRACT
+
+Requester-visible DTOs must exclude internal notes and staff-only metadata.
+
+Prefer explicit safe projections rather than retrieving all fields and relying on accidental serialization behavior.
+
+---
+
+# 75. INTERNAL NOTE COUNTS
+
+Even when note content is hidden, counts or summary metadata may reveal internal activity.
+
+Ensure requester-visible counts follow the intended product policy.
+
+Do not include staff-only note counts in public conversation totals unless explicitly intended.
+
+---
+
+# 76. INTERNAL NOTE ATTACHMENTS
+
+Phase 8 established file authorization.
+
+Verify that files attached to internal staff notes cannot be accessed by the requester.
+
+The support case being visible to the requester does not mean every attachment inside it is visible.
+
+---
+
+# 77. INTERNAL NOTE NOTIFICATIONS
+
+Creating an internal staff note must not send its content to the requester through:
+
+- in-app notifications
+- external email
+- realtime payloads
+
+unless an explicitly approved product policy says otherwise.
+
+Staff-only information must remain staff-only.
+
+---
+
+# 78. SUPPORT ATTACHMENT OWNERSHIP
+
+Verify attachment association follows Phase 8 rules.
+
+Check:
+
+- correct case/reply
+- complete upload
+- authorized uploader
+- same tenant where applicable
+- correct visibility
+
+Do not permit arbitrary file association.
+
+---
+
+# 79. SUPPORT ATTACHMENT DOWNLOAD
+
+Download authorization must resolve through the specific support relationship.
+
+Knowing a file ID or object key must not grant access.
+
+---
+
+# 80. SUPPORT STATUS INVENTORY
+
+Determine actual allowed statuses.
+
+Potential examples may include:
+
+- open
+- in progress
+- waiting
+- resolved
+- closed
+
+Use actual repository enum values.
+
+Do not invent lifecycle states.
+
+---
+
+# 81. STATUS TRANSITIONS
+
+Verify allowed status transitions and associated permissions.
+
+Do not let arbitrary clients update status to any enum value merely because it passes basic validation.
+
+---
+
+# 82. REQUESTER STATUS AUTHORITY
+
+Determine whether requesters may:
+
+- close
+- reopen
+- mark resolved
+
+their cases.
+
+Use current product semantics.
+
+Do not grant new authority automatically.
+
+---
+
+# 83. STAFF STATUS AUTHORITY
+
+Staff status changes must follow canonical capabilities and case scope.
+
+---
+
+# 84. CLOSED CASE BEHAVIOR
+
+Determine actual rules for:
+
+- replies after closure
+- reopening
+- attachment access
+- historical visibility
+
+Preserve existing behavior.
+
+Do not invent automatic reopening.
+
+---
+
+# 85. SUPPORT PRIORITY
+
+If priority exists:
+
+validate who may set/change it.
+
+Do not allow privilege-bearing or staff-only fields to be modified through ordinary requester updates.
+
+---
+
+# 86. SUPPORT ASSIGNMENT
+
+If staff assignment exists:
+
+verify assignment eligibility and scope.
+
+If unsupported:
+
+do not build a support-agent assignment engine.
+
+---
+
+# 87. SUPPORT SEARCH
+
+If support search exists:
+
+ensure search operates only within already-authorized records.
+
+A search filter must not expand access.
+
+---
+
+# 88. SUPPORT PAGINATION
+
+Bound support lists and reply history.
+
+Do not silently truncate conversations without an explicit paging contract.
+
+Use Phase 1 pagination conventions.
+
+---
+
+# 89. SUPPORT AUDIT
+
+Inspect source-backed audit events for:
+
+- case status changes
+- privileged staff operations
+- other important transitions
+
+Do not place full private support messages in general audit metadata.
+
+---
+
+# 90. SUPPORT TRANSACTIONS
+
+Where one operation writes:
+
+- reply
+- case state
+- audit event
+- notification record
+
+review atomicity according to current architecture.
+
+External delivery should remain outside the canonical database transaction where appropriate.
+
+---
+
+# 91. SUPPORT DUPLICATE REQUESTS
+
+Inspect repeated support-case creation and reply submissions.
+
+Do not blindly retry mutations.
+
+Use existing domain-specific safeguards.
+
+If stronger durable idempotency requires new persistence, record a Database Phase dependency.
+
+---
+
+# 92. SUPPORT RATE LIMITING
+
+Review existing protections against excessive:
+
+- case creation
+- replies
+- attachment uploads
+
+Reuse Phase 2 rate-limit foundations.
+
+Do not invent arbitrary limits that break legitimate support conversations.
+
+---
+
+# 93. KNOWLEDGE BASE BOUNDARY
+
+The existing Support domain does not automatically imply a Knowledge Base.
+
+Do not invent:
+
+- help articles
+- article management
+- article search
+- FAQ CMS
+
+unless those capabilities are already source-backed.
+
+Record unsupported features as Product Gaps.
+
+---
+
+# AUDIT LOG
+
+# 94. AUDIT ARCHITECTURE INVENTORY
+
+Inspect actual Audit implementation.
+
+Determine:
+
+- event model
+- actor
+- tenant
+- action
+- resource
+- timestamp
+- metadata
+- event writer
+- transaction integration
+- query services
+- permissions
+- database integrity mechanisms
+
+Use actual repository evidence.
+
+---
+
+# 95. AUDIT PURPOSE
+
+The Audit Log should provide trustworthy historical evidence of important application actions.
+
+It is NOT:
+
+- a general application debug log
+- an analytics event stream
+- a place to store arbitrary request bodies
+- an ordinary editable user document
+
+Preserve the distinction.
+
+---
+
+# 96. SERVER-GENERATED ACTOR
+
+Audit actor identity must derive from trusted authenticated context.
+
+Ordinary clients must not control:
+
+- actor ID
+- actor role
+- tenant attribution
+- server timestamp
+- privileged event classification
+
+through arbitrary request fields.
+
+---
+
+# 97. AUDIT TENANT CONTEXT
+
+Tenant audit events must be associated with the correct institution.
+
+Platform-level events may legitimately have different scope.
+
+Do not allow arbitrary tenant attribution.
+
+---
+
+# 98. AUDIT RESOURCE CONTEXT
+
+Where events reference a resource:
+
+verify the resource type and identifier correctly describe the actual mutation.
+
+Do not record misleading audit events.
+
+---
+
+# 99. AUDIT ACTION CATALOG
+
+Inspect actual audit action names/constants.
+
+If a canonical catalog exists, reuse it.
+
+Do not create dozens of nearly identical event names for the same action.
+
+---
+
+# 100. AUDIT COVERAGE REVIEW
+
+Inspect meaningful source-backed audit coverage for:
+
+- institution changes
+- membership changes
+- role/permission-sensitive operations
+- academic administrative mutations
+- academic year rollover
+- attendance changes where expected
+- assessment administration
+- grade changes/release
+- announcement publication
+- support staff operations
+- important file/content mutations
+
+Do not require every read request or low-value UI action to generate an audit event.
+
+---
+
+# 101. AUDIT TRANSACTION INTEGRATION
+
+For important state-changing operations where current architecture expects audit consistency:
+
+the audit event should accurately correspond to the committed mutation.
+
+Review:
+
+- audit write inside transaction
+- after-commit behavior
+- failure handling
+
+Do not claim transactional atomicity where separate systems are involved.
+
+---
+
+# 102. ROLLED-BACK MUTATIONS
+
+A rolled-back transaction must not produce a misleading audit event claiming successful completion.
+
+Test representative transaction behavior.
+
+Do not confuse legitimate failed-action security logs with successful mutation audit events.
+
+---
+
+# 103. AUDIT FAILURE POLICY
+
+Determine how current architecture handles audit persistence failure.
+
+Do not silently swallow failures for actions where audit persistence is an explicit integrity requirement.
+
+Preserve the source-backed transaction/failure policy.
+
+---
+
+# 104. AUDIT METADATA
+
+Inspect how metadata is constructed.
+
+Prefer allow-listed event-specific metadata.
+
+Do not store:
+
+`metadata = request.body`
+
+or equivalent unrestricted objects.
+
+---
+
+# 105. SECRET EXCLUSION
+
+Audit metadata must not contain:
+
+- passwords
+- access tokens
+- refresh tokens
+- Authorization headers
+- session cookies
+- provider API keys
+- private storage credentials
+- signed URLs
+- database connection strings
+- raw private keys
+
+Fix genuine exposure risks.
+
+---
+
+# 106. PERSONAL DATA MINIMIZATION
+
+Avoid copying unnecessary personal information into audit records.
+
+Examples may include:
+
+- complete private messages
+- full support descriptions
+- assessment answers
+- unnecessary email addresses
+- complete file contents
+- unrestricted user profile objects
+
+Store only what is required for the legitimate audit purpose.
+
+---
+
+# 107. BEFORE / AFTER VALUES
+
+If the existing audit system records before/after changes:
+
+verify the fields are explicitly safe.
+
+Do not automatically serialize entire database records.
+
+---
+
+# 108. AUDIT METADATA SIZE
+
+Avoid unbounded metadata payloads.
+
+Use existing validation and reasonable source-backed limits.
+
+Do not arbitrarily discard important historical evidence.
+
+---
+
+# 109. AUDIT IMMUTABILITY
+
+Inspect application-level write behavior.
+
+Audit records must not be editable or deletable through ordinary APIs.
+
+Previous verification indicated that a database trigger protecting audit modifications exists.
+
+Do not assume this proves every production database role is unable to modify audit records.
+
+Database-level immutability verification remains a Database Phase responsibility.
+
+---
+
+# 110. AUDIT DELETE ENDPOINTS
+
+Do not create generic audit deletion or editing endpoints.
+
+Retention and controlled archival require deliberate Database/Operations decisions.
+
+---
+
+# 111. AUDIT RETENTION
+
+Determine whether a retention policy is actually implemented.
+
+Do not invent:
+
+- automatic deletion after a fixed period
+- unlimited retention guarantees
+- regulatory retention claims
+
+Record unresolved retention requirements for Database/Product review.
+
+---
+
+# 112. AUDIT QUERY AUTHORIZATION
+
+Audit retrieval must require explicit appropriate capabilities.
+
+Ordinary Students and Teachers must not automatically read institution-wide audit records.
+
+Use existing role/capability architecture.
+
+---
+
+# 113. TENANT AUDIT BOUNDARY
+
+A Tenant Admin must not query another institution's audit events by changing:
+
+- tenant ID
+- actor ID
+- resource ID
+- filters
+
+Verify with DB-backed tests.
+
+---
+
+# 114. PLATFORM AUDIT BOUNDARY
+
+Platform audit access must reflect actual platform capabilities.
+
+Do not assume Platform Admin can access every private tenant audit payload.
+
+If a legitimate platform-level audit projection exists, preserve its explicit scope.
+
+---
+
+# 115. AUDIT FILTERS
+
+Inspect source-backed filters such as:
+
+- actor
+- action
+- resource type
+- resource ID
+- date range
+- tenant
+- search
+
+Validate them.
+
+Filters must narrow authorized results.
+
+They must not create authority.
+
+---
+
+# 116. AUDIT PAGINATION
+
+Audit logs may grow substantially.
+
+Ensure:
+
+- bounded pages
+- stable ordering
+- validated limits
+- correct total semantics where provided
+
+Do not load the complete audit history.
+
+---
+
+# 117. AUDIT DATE RANGES
+
+Where date filtering exists:
+
+validate start/end ordering and supported formats.
+
+Do not silently reinterpret institution/server time.
+
+---
+
+# 118. AUDIT EXPORT
+
+If audit export exists:
+
+verify it follows the same authorized projection as the ordinary Audit API.
+
+Do not introduce new audit export formats during Phase 9.
+
+Phase 10 owns broader export consolidation.
+
+---
+
+# REALTIME
+
+# 119. REALTIME INVENTORY
+
+Inspect current realtime implementation.
+
+The previous discovery identified SSE and an in-process event bus.
+
+Verify actual current architecture.
+
+Determine:
+
+- connection authentication
+- subscription scope
+- event types
+- recipient targeting
+- connection lifecycle
+- reconnect behavior
+- frontend usage
+
+---
+
+# 120. REALTIME AUTHENTICATION
+
+Protected SSE or other realtime connections must authenticate correctly.
+
+Do not make private realtime channels public merely to simplify browser connectivity.
+
+---
+
+# 121. REALTIME TENANT SCOPE
+
+Verify event routing preserves tenant and user boundaries.
+
+User A must not receive User B's private notification or support event.
+
+A user from Tenant A must not receive private Tenant B events.
+
+---
+
+# 122. REALTIME PAYLOAD MINIMIZATION
+
+Prefer sending only necessary event hints or identifiers where current architecture permits.
+
+Avoid broadcasting full:
+
+- support cases
+- internal notes
+- private notification contents
+- grade information
+- audit metadata
+
+through realtime channels.
+
+---
+
+# 123. CANONICAL REFETCH
+
+Realtime events should not bypass API authorization.
+
+Where current frontend uses events to invalidate/refetch:
+
+preserve that architecture.
+
+The authorized REST API remains the canonical data source.
+
+---
+
+# 124. MEMBERSHIP REVOCATION
+
+Inspect what happens when an authenticated realtime subscriber loses membership or authorization.
+
+Do not claim immediate revocation unless implementation proves it.
+
+Where feasible, strengthen existing connection authorization checks and ensure event routing does not rely indefinitely on stale privileges.
+
+Record unresolved infrastructure/database requirements.
+
+---
+
+# 125. CONNECTION CLEANUP
+
+Ensure realtime connections and listeners are cleaned up on:
+
+- disconnect
+- process shutdown
+- relevant authentication/session termination where supported
+
+Avoid accumulating abandoned subscriptions.
+
+---
+
+# 126. MULTI-INSTANCE REALTIME LIMITATION
+
+If the event bus remains process-local:
+
+do not claim distributed realtime delivery.
+
+Do not introduce Redis or another event broker automatically.
+
+Record:
+
+`PHASE 11 / INFRASTRUCTURE DEPENDENCY`
+
+if multi-instance delivery remains limited.
+
+---
+
+# 127. MISSED REALTIME EVENTS
+
+The application should not depend entirely on receiving every SSE event.
+
+Canonical data should remain retrievable after reconnect or refresh.
+
+Do not implement a durable event-stream protocol if unsupported.
+
+---
+
+# CROSS-DOMAIN HARDENING
+
+# 128. API CONTRACTS
+
+Use Phase 1 standards for:
+
+- validation
+- success envelopes
+- errors
+- pagination
+- filtering
+- output DTOs
+- OpenAPI
+
+Do not introduce separate incompatible contract conventions for notifications, announcements, support, or audit.
+
+---
+
+# 129. AUTHORIZATION
+
+Use Phase 2 canonical authorization.
+
+Do not create parallel role checks.
+
+Do not infer permission from frontend visibility.
+
+---
+
+# 130. FILE SECURITY
+
+Use Phase 8 file authorization.
+
+Do not duplicate storage access logic inside support or announcement services.
+
+---
+
+# 131. BACKGROUND PROCESSING
+
+Reuse Phase 3 worker/retry infrastructure.
+
+Do not introduce a second scheduler or queue.
+
+---
+
+# 132. DELIVERY PROVIDERS
+
+Reuse Phase 4 provider abstraction.
+
+Do not directly integrate a different vendor inside a domain service.
+
+---
+
+# 133. DOMAIN EVENT COORDINATION
+
+Inspect whether notification and audit effects are duplicated across:
+
+- route handlers
+- domain services
+- transaction hooks
+- background workers
+
+Consolidate genuinely duplicated logic when safe.
+
+Do not create a large generic event framework unnecessarily.
+
+---
+
+# 134. MASS ASSIGNMENT
+
+Review sensitive create/update DTOs.
+
+Clients must not arbitrarily set:
+
+- requester identity
+- staff-only visibility
+- notification recipients
+- tenant ownership
+- audit actor
+- publication authority
+- delivery success state
+- privileged status
+
+Use allow-listed validated inputs.
+
+---
+
+# 135. ERROR PRIVACY
+
+Authorization failures must not disclose sensitive information about another user's:
+
+- notification
+- support case
+- announcement
+- audit event
+- attachment
+
+Use canonical safe errors.
+
+---
+
+# 136. LOGGING
+
+Structured operational logs should be useful without exposing unnecessary private content.
+
+Do not log full support messages, internal notes, credentials, or private notification payloads by default.
+
+---
+
+# 137. PERFORMANCE
+
+Review obvious issues such as:
+
+- unbounded notification lists
+- repeated unread-count queries
+- N+1 recipient resolution
+- unnecessary support reply loading
+- unbounded audit queries
+- excessive realtime fan-out
+
+Fix straightforward code-level issues.
+
+Record database indexes or infrastructure requirements for later phases.
+
+---
+
+# 138. FRONTEND COMPATIBILITY
+
+Inspect existing web/native API consumers before changing contracts.
+
+Preserve the already-closed frontend design.
+
+Make only minimal coordinated consumer changes when required to correct genuine security or contract defects.
+
+Do not redesign communication or support screens.
+
+---
+
+# 139. OPENAPI
+
+Update metadata and schemas for all touched routes.
+
+Ensure requester-facing support schemas do not advertise staff-only fields.
+
+Ensure audit and administrative routes document appropriate authentication requirements.
+
+Do not document unsupported capabilities.
+
+---
+
+# 140. PRODUCT SCOPE BOUNDARY
+
+Do NOT automatically build:
+
+- direct messaging
+- academic mail
+- live chat
+- chatrooms
+- forums
+- knowledge-base CMS
+- AI support chatbot
+- advanced customer-support automation
+- external messaging integrations
+- new notification channels
+- custom marketing campaigns
+- full notification preference centers
+
+unless already source-backed and explicitly in scope.
+
+Record unsupported concepts as Product Gaps.
+
+---
+
+# TESTING REQUIREMENTS
+
+# 141. TEST STRATEGY
+
+Add meaningful regression tests for changed behavior.
+
+Prioritize:
+
+- privacy
+- authorization
+- tenant isolation
+- audience visibility
+- lifecycle rules
+- duplicate behavior
+- transaction consistency
+- audit integrity
+- realtime event scope
+
+Use actual repository test conventions.
+
+---
+
+# 142. NOTIFICATION TEST MATRIX
+
+Test representative:
+
+- authorized notification list
+- unauthorized recipient access
+- cross-tenant denial
+- unread count
+- individual mark-read
+- repeated mark-read
+- mark-all-read scope
+- independent read state for multiple recipients
+- deduplication where supported
+- delivery failure does not corrupt in-app state
+
+---
+
+# 143. ANNOUNCEMENT TEST MATRIX
+
+Test representative:
+
+- authorized draft creation
+- unauthorized publication
+- draft visibility denial
+- successful publication
+- valid audience visibility
+- unrelated audience denial
+- cross-tenant audience rejection
+- archive behavior
+- repeated publication behavior
+- attachment visibility where supported
+
+---
+
+# 144. SUPPORT TEST MATRIX
+
+Test representative:
+
+- authorized case creation
+- requester own-case visibility
+- other requester denied
+- cross-tenant denial
+- authorized reply
+- unauthorized reply
+- allowed status transition
+- forbidden status transition
+- staff scope
+- attachment authorization
+
+---
+
+# 145. INTERNAL NOTE PRIVACY TESTS
+
+Dedicated regression tests are mandatory.
+
+Verify:
+
+1. Authorized staff can create internal notes.
+2. Ordinary requesters cannot create internal notes.
+3. Requester case-detail responses exclude internal notes.
+4. Requester reply lists exclude internal notes.
+5. Requester-visible counts follow the intended privacy policy.
+6. Internal note attachments are inaccessible to unauthorized requesters.
+7. Internal note content does not leak through notification or realtime payloads.
+
+Use actual supported surfaces.
+
+---
+
+# 146. AUDIT TEST MATRIX
+
+Test representative:
+
+- correct actor attribution
+- correct tenant attribution
+- correct resource attribution
+- safe metadata
+- forbidden secret fields excluded
+- unauthorized audit retrieval
+- cross-tenant audit retrieval denied
+- successful mutation audit consistency
+- rolled-back mutation behavior
+- absence of ordinary audit edit/delete capabilities
+
+---
+
+# 147. REALTIME TEST MATRIX
+
+Where supported by existing tooling, test:
+
+- authorized connection
+- unauthorized connection
+- user-specific event routing
+- cross-user event isolation
+- tenant-specific event routing
+- internal support note privacy
+- listener cleanup on disconnect
+
+Do not claim distributed behavior based on single-process tests.
+
+---
+
+# 148. PLATFORM ADMIN REGRESSION TESTS
+
+Ensure Phase 2 boundaries remain intact.
+
+Platform Admin must not gain arbitrary tenant academic, private notification, file, or support access merely through a platform role.
+
+Legitimate platform-support permissions must remain functional.
+
+---
+
+# 149. TRANSACTION TESTS
+
+Test representative multi-write workflows where partial failure would create inconsistent:
+
+- case state
+- reply history
+- announcement publication
+- notification records
+- audit events
+
+Use existing transaction architecture.
+
+---
+
+# 150. PROVIDER TEST SAFETY
+
+All delivery tests must use fake/mock/local providers.
+
+Do not send real email, SMS, or push notifications.
+
+---
+
+# 151. STORAGE TEST SAFETY
+
+Use isolated local/mock storage for attachment tests.
+
+Do not access or modify real user files.
+
+---
+
+# 152. TARGETED TESTS FIRST
+
+During development, run focused tests for:
+
+- Notifications
+- Announcements
+- Support
+- Internal Notes
+- Audit
+- Realtime
+
+After the final code change, run the full repository quality pipeline.
+
+---
+
+# FINAL QUALITY GATES
+
+# 153. TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or current canonical equivalent.
+
+Must PASS.
+
+---
+
+# 154. LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+or current canonical equivalent.
+
+Must PASS.
+
+Do not suppress legitimate errors.
+
+---
+
+# 155. FULL REPOSITORY TEST SUITE
+
+Run the complete canonical repository test workflow using the verified isolated loopback-local PostgreSQL test database.
+
+Report actual:
+
+- API test files and tests
+- Database unit test files and tests
+- Database integration test files and tests
+- Web test files and tests
+- total passed
+- total failed
+- total skipped
+
+Do not reuse previous phase results.
+
+---
+
+# 156. BUILD
+
+Run the canonical supported local/development build.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 157. OPENAPI
+
+Run existing OpenAPI contract verification.
+
+All touched communication, support, and audit routes must remain accurate.
+
+---
+
+# 158. DB CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current canonical equivalent.
+
+Known migration-order warnings may remain concerning:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+Do not modify existing migrations to remove warnings.
+
+---
+
+# 159. DATABASE SAFETY
+
+Confirm:
+
+- isolated loopback-local database used
+- no remote database contact
+- no production data access
+- no schema changes
+- no migration edits
+- no production RLS modifications
+
+---
+
+# 160. GIT SAFETY
+
+Unless separately authorized, do NOT run:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Read-only Git inspection is allowed.
+
+Preserve all earlier working-tree changes.
+
+Phase 9 source edits may remain in the working tree.
+
+---
+
+# 161. NO DEPLOYMENT
+
+Do not:
+
+- deploy API
+- deploy worker
+- modify hosted Supabase
+- change production storage
+- configure live delivery providers
+- send real communications
+- modify production secrets
+
+---
+
+# 162. DATABASE PHASE HANDOFF
+
+Record actual database-dependent findings such as:
+
+- notification recipient uniqueness
+- notification deduplication constraints
+- notification query indexes
+- support relationship constraints
+- support history requirements
+- audit retention
+- audit immutability
+- RLS enforcement
+- durable mutation idempotency
+- historical data integrity
+
+Do not implement database changes.
+
+---
+
+# 163. PHASE 10 HANDOFF
+
+Record findings relating to:
+
+- report authorization
+- CSV export privacy
+- audit export
+- support/report calculation duplication
+- API V1/V2 consolidation
+
+These belong to:
+
+`PHASE 10 — REPORTS, EXPORTS & API CONSOLIDATION`
+
+Do not begin Phase 10 here.
+
+---
+
+# 164. PHASE 11 HANDOFF
+
+Record actual operational requirements such as:
+
+- distributed SSE/event delivery
+- centralized rate limiting
+- provider monitoring
+- background-job monitoring
+- audit query performance
+- production observability
+- retention operations
+
+Do not introduce new infrastructure automatically.
+
+---
+
+# 165. PHASE 9 SUCCESS CRITERIA
+
+Phase 9 may be marked COMPLETE only if:
+
+1. Existing communication, support, and audit architecture was inspected.
+2. Notification recipients are resolved correctly.
+3. Notification read state is recipient-specific.
+4. Cross-user notification access is denied.
+5. Cross-tenant notification access is denied.
+6. Notification lists and counts are consistent.
+7. Notification retries do not unnecessarily duplicate canonical notifications.
+8. External delivery integration preserves in-app state.
+9. Announcement lifecycle is correctly enforced.
+10. Announcement audiences are validated.
+11. Announcement visibility is server-enforced.
+12. Draft announcements are protected.
+13. Publication and archive behavior are verified.
+14. Support case ownership is enforced.
+15. Support staff authorization is correctly scoped.
+16. Support reply authorization is verified.
+17. Support lifecycle transitions are validated.
+18. Internal notes are protected across requester-facing surfaces.
+19. Internal note attachments are protected.
+20. Internal note content does not leak through notifications or realtime events.
+21. Audit actor and tenant attribution are correct.
+22. Audit metadata excludes secrets and unnecessary private information.
+23. Ordinary APIs cannot edit/delete audit history.
+24. Audit retrieval is appropriately authorized.
+25. Realtime event routing preserves privacy and tenant boundaries.
+26. Existing worker/provider/storage architecture is reused.
+27. No unsupported communication products were invented.
+28. No database schema or migration changes occurred.
+29. Meaningful security and workflow regression tests pass.
+30. Typecheck passes.
+31. Lint passes.
+32. Full repository tests pass after final changes.
+33. Build passes.
+34. No Critical or High Phase 9 application-level blocker remains.
+
+---
+
+# REQUIRED FINAL REPORT
+
+# 166. FIRST LINE
+
+The first line must be exactly:
+
+`PHASE 9 — COMPLETE`
+
+or:
+
+`PHASE 9 — NOT COMPLETE`
+
+Do not force completion.
+
+---
+
+# 167. STARTING STATE
+
+Report:
+
+- Phase 8 readiness consumed
+- branch
+- starting HEAD
+- initial working-tree state
+- isolated local database strategy
+- isolated provider/storage strategy
+
+---
+
+# 168. DOMAIN STATUS MATRIX
+
+Provide:
+
+| Domain | Previous State | Final State | Main Hardening | Remaining Gap |
+|---|---|---|---|---|
+| Notifications | | | | |
+| Recipient Resolution | | | | |
+| Read/Unread State | | | | |
+| Delivery Integration | | | | |
+| Announcements | | | | |
+| Audience Targeting | | | | |
+| Support Cases | | | | |
+| Support Replies | | | | |
+| Internal Notes | | | | |
+| Support Attachments | | | | |
+| Support Lifecycle | | | | |
+| Audit Generation | | | | |
+| Audit Metadata | | | | |
+| Audit Retrieval | | | | |
+| Realtime | | | | |
+
+Use actual source and test evidence.
+
+---
+
+# 169. IMPLEMENTED CHANGES
+
+For each meaningful change, report:
+
+- file/module
+- original problem
+- implementation
+- security/reliability impact
+- compatibility impact
+- regression coverage
+
+Do not list trivial formatting edits.
+
+---
+
+# 170. NOTIFICATION STATUS
+
+Report:
+
+- canonical notification model
+- recipient resolution
+- tenant scope
+- read/unread behavior
+- pagination
+- unread counts
+- deduplication
+- background worker integration
+- external delivery interaction
+- limitations
+
+---
+
+# 171. ANNOUNCEMENT STATUS
+
+Report:
+
+- actual lifecycle
+- supported audience types
+- creation authorization
+- publication authorization
+- visibility
+- archive behavior
+- duplicate publication handling
+- attachments if supported
+
+Do not invent lifecycle states or audience types.
+
+---
+
+# 172. SUPPORT STATUS
+
+Report:
+
+- case model
+- requester ownership
+- staff capabilities
+- replies
+- attachments
+- actual status transitions
+- internal notes
+- case privacy
+- duplicate request behavior
+- known limitations
+
+---
+
+# 173. INTERNAL NOTE PRIVACY REPORT
+
+Provide a dedicated privacy matrix:
+
+| Surface | Staff Access | Requester Access | Test Evidence |
+|---|---|---|---|
+| Internal Note Content | | | |
+| Internal Note Creation | | | |
+| Case Detail | | | |
+| Reply List | | | |
+| Counts/Summaries | | | |
+| Note Attachments | | | |
+| Notifications | | | |
+| Realtime Events | | | |
+
+Report only verified behavior.
+
+Clearly identify unsupported surfaces.
+
+---
+
+# 174. AUDIT STATUS
+
+Report:
+
+- event model
+- actor attribution
+- tenant attribution
+- resource attribution
+- metadata construction
+- redaction
+- transaction integration
+- query authorization
+- immutability at application level
+- database-level limitations
+- retention status
+
+Do not claim production database audit immutability without verification.
+
+---
+
+# 175. REALTIME STATUS
+
+Report:
+
+- actual realtime technology
+- authentication
+- recipient scope
+- tenant scope
+- payload strategy
+- connection cleanup
+- single-instance verification
+- multi-instance limitations
+- canonical refetch behavior
+
+Do not claim distributed realtime support unless proven.
+
+---
+
+# 176. SECURITY FINDINGS
+
+Use IDs:
+
+`COM-SEC-001`
+
+`SUP-SEC-001`
+
+`AUD-SEC-001`
+
+`RT-SEC-001`
+
+For each meaningful finding report:
+
+- severity
+- affected domain
+- evidence
+- fix
+- regression test
+- remaining dependency
+
+Also explicitly report:
+
+`Critical findings remaining: N`
+
+`High findings remaining: N`
+
+---
+
+# 177. AUTHORIZATION MATRIX
+
+Report verified behavior for:
+
+- Student
+- Teacher
+- ordinary requester
+- authorized support staff
+- Tenant Admin
+- Platform Admin
+- unauthenticated user
+
+across the relevant Phase 9 domains.
+
+Do not make unsupported universal claims.
+
+---
+
+# 178. TEST RESULTS
+
+Report fresh results for:
+
+### Targeted Notification tests
+
+### Targeted Announcement tests
+
+### Targeted Support tests
+
+### Internal Note privacy tests
+
+### Audit tests
+
+### Realtime tests
+
+### Typecheck
+
+### Lint
+
+### Full repository tests
+
+### Build
+
+### OpenAPI
+
+### db:check
+
+For executed test suites, provide actual file/test/pass/fail/skip counts.
+
+All final checks must occur after the final source modification.
+
+---
+
+# 179. DATABASE SAFETY REPORT
+
+Confirm:
+
+- isolated loopback-local test DB used? YES/NO
+- remote database contacted? YES/NO
+- production data accessed or modified? YES/NO
+- schema changed? YES/NO
+- migration files edited? YES/NO
+- RLS policies modified? YES/NO
+
+---
+
+# 180. PROVIDER AND STORAGE SAFETY REPORT
+
+Confirm:
+
+- mock/local providers used? YES/NO
+- real external messages sent? YES/NO
+- production storage contacted? YES/NO
+- real user files accessed? YES/NO
+- production secrets exposed? YES/NO
+
+---
+
+# 181. DATABASE PHASE DEPENDENCIES
+
+List only actual findings.
+
+For each, explain:
+
+- affected backend behavior
+- why database work is necessary
+- remaining risk
+- recommended Database Phase verification
+
+Do not solve them.
+
+---
+
+# 182. PRODUCT GAPS
+
+List unsupported communication/support capabilities deliberately not implemented.
+
+Do not classify them as defects in existing domains.
+
+---
+
+# 183. PHASE 10 HANDOFF
+
+List actual report/export findings that belong to Phase 10.
+
+---
+
+# 184. PHASE 11 HANDOFF
+
+List actual operational, distributed realtime, monitoring, or performance dependencies that belong to Phase 11.
+
+---
+
+# 185. GIT REPORT
+
+Report:
+
+- branch
+- HEAD
+- final working-tree state
+- Phase 9 changed files
+- earlier changes preserved
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 186. PHASE 10 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 10 — REPORTS, EXPORTS & API CONSOLIDATION`
+
+or:
+
+`NOT READY FOR PHASE 10`
+
+If NOT READY, list only the exact blocking issues.
+
+Do not begin Phase 10 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 9 now.
+
+Read the ACTUAL Phase 8 completion report first.
+
+Inspect the current Notification, Announcement, Support, Audit, and Realtime architecture before modifying code.
+
+Preserve the existing source-backed product.
+
+Reuse the API foundation, authorization model, background worker, provider abstraction, academic relationships, and storage security established in earlier phases.
+
+Harden notification recipient scope, announcement audience visibility, support ownership, staff authorization, lifecycle transitions, and audit integrity.
+
+Treat internal support note privacy as a mandatory security requirement across API responses, attachments, notifications, and realtime events.
+
+Ensure audit metadata never contains secrets or unnecessary private data.
+
+Do not invent direct messaging, academic mail, knowledge-base systems, live chat, or other unsupported communication products.
+
+Use only isolated local PostgreSQL, local/mock storage, and fake delivery providers.
+
+Do not modify database schema or migrations.
+
+Do not contact production providers.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Run targeted regression tests and the complete fresh quality pipeline after the final source change.
+
+Return the required Phase 9 report and stop at the Phase 10 readiness decision.
+
+DO NOT BEGIN PHASE 10.

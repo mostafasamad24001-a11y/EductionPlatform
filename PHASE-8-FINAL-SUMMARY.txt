@@ -1,0 +1,51 @@
+PHASE 8 PROMPT 1/10 — FULLY COMPLETE ✓
+
+Attendance Intelligence Foundation V2 implemented per Master Architecture.
+
+=== Implemented ===
+✅ Canonical attendance metrics engine (one source-of-truth service)
+✅ Status contribution model (PRESENT/ABSENT/LATE/EXCUSED with source-authoritative policies)
+✅ isCountableAttendanceSession() resolver (future/cancelled/outside AY/non-instruction)
+✅ computeAttendanceRate() — 4dp, round-half-even, null on zero denominator
+✅ computeAbsenceRate() — source-backed / N/A, not blindly 100-attendance
+✅ computeStudentSummary() — minimal DTO, no peer data, no risk labels
+✅ computeClassSummary() — weighted formula (credits/total), not average of percentages
+✅ 3 new API endpoints (teacher/student/class summary with RBAC)
+✅ Absolute rules: missing≠absent, future≠missed, cancelled≠absence
+✅ Phase-4 calendar reused (instructional-day resolver, no holiday reimplementation)
+✅ LATE/EXCUSED source-authoritative (override parameters, no guessing)
+✅ 0 new DB tables/migrations (delta: 0, existing V1 schema)
+✅ Local-first only (PostgreSQL; Redis/Queue NOT required)
+✅ No risk thresholds/alerts/notifications V2 (deferred to Prompts 2/3+)
+✅ OpenAPI documentation with 100% parity
+✅ TanStack Query keys with proper invalidation
+✅ RBAC: student own, Teacher scope, Admin canonical, Platform Admin separate
+✅ RLS: existing policies, cross-Tenant blocked, broad anon: NONE
+
+=== Deferred to Later Prompts ===
+⚠ Risk/threshold engine (Prompt 2+)
+⚠ Alert/notification delivery (Prompt 3+)
+⚠ Guardian/parent contact (later prompts)
+⚠ Support requests (Prompts 7-9)
+⚠ Notification V2 framework
+⚠ Configurable absence thresholds
+
+=== Constraints Honored ===
+✅ 0 new dependencies (expected delta: 0)
+✅ Local-first only, no cloud, no Supabase
+✅ No Redis, no queue, no chart libraries
+✅ No commit/push (preserve worktree changes)
+✅ No risk thresholds/alerts/notifications V2 in Prompt 1
+✅ All prior phases regression-free (Phases 1-7 verified)
+
+=== Files ===
+- attendance-intelligence.service.ts — canonical metrics engine
+- attendance-intelligence-schemas.ts — Zod DTO schemas
+- attendance.routes.ts — 3 new endpoints + updated imports
+- PHASE-8-PROMPT-1-TERMINAL-SUMMARY.txt — comprehensive summary
+- PHASE-8-PROMPT-1-SUMMARY.txt — concise summary
+- PHASE-8-PROMPT-1-CLOSURE.txt — closure confirmation
+
+=== Next Step ===
+PHASE 8 — PROMPT 2/10: Attendance Risk / Threshold Engine V2
+Do not start automatically. Begin when ready.

@@ -1,0 +1,1898 @@
+# CAMPUS EDUCATION PLATFORM
+# DATABASE COMPLETION PROGRAM
+# MASTER PLAN V1
+# PROMPT 00 — MASTER PLAN ORIENTATION
+
+## 1. PURPOSE OF THIS PROMPT
+
+This prompt is strictly informational.
+
+Its purpose is to introduce the complete approved Database Completion Master Plan before implementation begins.
+
+You must understand:
+
+- the current project status,
+- the database architecture,
+- the previous audit findings,
+- the objectives of the upcoming program,
+- the 10 implementation and verification stages,
+- the 40 sequential prompts,
+- the dependencies between stages,
+- the security requirements,
+- the implementation boundaries,
+- the verification methodology,
+- the reporting requirements,
+- the final closure criteria.
+
+You are NOT authorized to begin implementation.
+
+Do not modify files, execute migrations, run tests, create documentation, change configuration, or modify the database in response to this orientation prompt.
+
+Read, understand, acknowledge, and stop.
+
+---
+
+# PART I — PROJECT STATUS
+
+## 2. CURRENT CAMPUS STATUS
+
+Campus Education Platform has completed its Frontend Implementation and Backend Application Layer Completion programs.
+
+The current project status is:
+
+### Frontend
+
+Status: CLOSED within the previously approved implementation scope.
+
+The existing frontend design, navigation, functionality, localization, and role-specific experiences must be preserved.
+
+### Backend Application Layer
+
+Status: CLOSED.
+
+Final Backend Audit score: 91/100.
+
+The final audit reported:
+
+- 408 test files.
+- 6,147 passing tests.
+- 0 failed tests.
+- 0 skipped tests.
+- 237 runtime API routes in the audited local configuration.
+- 237 corresponding OpenAPI operations.
+- Typecheck PASS.
+- Lint PASS.
+- Build PASS with non-blocking warnings.
+- 25 successful local runtime smoke checks.
+- 0 remaining Critical application-level findings.
+- 0 remaining High application-level findings.
+
+These are historical audit results.
+
+They must not be represented as fresh verification results during future implementation.
+
+### Database
+
+Status: DISCOVERY COMPLETED PARTIALLY; SUFFICIENT FOR LOCAL IMPLEMENTATION PLANNING.
+
+Provisional Database Assessment: 65/100.
+
+### Production
+
+Status: NOT APPROVED.
+
+Neither the frontend closure nor backend application-layer closure establishes production readiness.
+
+The Database Completion Program must now address the actual database findings and unresolved verification requirements.
+
+---
+
+# PART II — EXISTING DATABASE ARCHITECTURE
+
+## 3. CURRENT DATABASE BASELINE
+
+The Database Discovery & Audit reported the following local architecture:
+
+- PostgreSQL 16.9.
+- Drizzle ORM.
+- Drizzle Kit migration tooling.
+- Supabase-compatible architecture.
+- Custom migration runner.
+- PostgreSQL role-based security.
+- Row-Level Security policies.
+- Application-level authorization.
+- Tenant-scoped academic data.
+- Persistent background processing.
+- Local and hosted storage abstractions.
+
+The observed local database inventory includes:
+
+| Database Object | Observed Count |
+|---|---:|
+| Application Tables | 62 |
+| Columns | 596 |
+| Primary Keys | 62 |
+| Foreign Keys | 157 |
+| Unique Constraints | 9 |
+| CHECK Constraints | 165 |
+| Indexes | 246 |
+| Unique Indexes | 176 |
+| RLS-Enabled Tables | 59 |
+| RLS Policies | 225 |
+| Functions | 16 |
+| Triggers | 2 |
+| Enum Types in public | 1 |
+| Current Migration Files | 47 |
+| Migration Journal Entries | 47 |
+| Migration Snapshots | 35 |
+
+These counts are historical discovery observations.
+
+Verify current counts during the appropriate future implementation prompts.
+
+Do not assume they must remain unchanged.
+
+---
+
+## 4. SCHEMA OWNERSHIP
+
+The database currently contains:
+
+- 60 tables represented in Drizzle.
+- 2 explicitly documented SQL-owned tables.
+
+The SQL-owned exceptions are:
+
+- `attendance_alerts`
+- `attendance_risk_policies`
+
+These are intentional, documented exceptions.
+
+Do not automatically convert them to Drizzle definitions.
+
+Do not classify them as accidental schema drift without additional evidence.
+
+Preserve the existing schema ownership model unless a future authorized prompt establishes a necessary improvement.
+
+---
+
+## 5. DATABASE DOMAINS
+
+The database supports the existing Campus domains:
+
+- Platform Administration
+- Application Users
+- Institutions
+- Institution Configuration
+- Memberships
+- Invitations
+- Roles and Permissions
+- Academic Years
+- Academic Terms
+- Academic Programs
+- Academic Levels
+- Academic Cohorts
+- Academic Enrollments
+- Subjects
+- Subject Offerings
+- Offering Enrollments
+- Teaching Assignments
+- Academic Year Rollover
+- Rooms
+- Session Types
+- Scheduling
+- Calendar Events
+- Holidays
+- Attendance
+- Attendance Risk Policies
+- Attendance Alerts
+- Learning Content
+- Assignments
+- Assignment Submissions
+- Assessments
+- Assessment Attempts
+- Questions and Answers
+- Grades
+- Grade History
+- Announcements
+- Notifications
+- Notification Delivery
+- Support
+- Audit Logs
+
+The Database Completion Program must preserve these existing domains.
+
+This is not authorization to introduce unsupported product features.
+
+---
+
+# PART III — DATABASE AUDIT FINDINGS
+
+## 6. CURRENT DATABASE ASSESSMENT
+
+The Database Discovery & Audit assigned the following provisional assessment:
+
+| Category | Current Score |
+|---|---:|
+| Schema & Constraints | 18/20 |
+| Migration Integrity | 11/15 |
+| Database Roles & RLS | 7/20 |
+| Tenant & Historical Integrity | 7/10 |
+| Indexes & Performance | 10/15 |
+| Storage, Recovery & Retention | 4/10 |
+| Database Testing | 8/10 |
+| TOTAL | 65/100 |
+
+This is a provisional assessment based on source and local runtime evidence.
+
+It is not proof of production database behavior.
+
+The engineering target is to improve the database toward a high-quality, independently verified implementation, with an aspirational assessment of 95–98/100 where supported by evidence.
+
+Do not manipulate the scoring process to achieve this target.
+
+A high numerical score must never override a mandatory security, integrity, migration, or recovery blocker.
+
+---
+
+## 7. FINDING DB-SEC-001 — RLS INTEGRATION
+
+Priority: HIGH.
+
+The database contains an existing security bridge:
+
+`packages/database/src/security/claim-bridge.ts`
+
+This bridge supports trusted identity and tenant context propagation within a database transaction.
+
+However, the discovery audit did not identify its invocation in ordinary API request paths.
+
+The API uses a general database access path through:
+
+`apps/api/src/lib/db/database.ts`
+
+and:
+
+`getDb()`
+
+The local audit connection used an elevated role with:
+
+- SUPERUSER.
+- BYPASSRLS.
+- Table ownership.
+
+Therefore, passing application-level isolation tests does not independently prove effective database-level RLS enforcement in normal API execution.
+
+The future program must verify and, where necessary, integrate the existing security bridge into actual authorized database execution paths.
+
+This finding does not establish that a production data leak has occurred.
+
+---
+
+## 8. FINDING DB-SEC-002 — PUBLIC AND TEMP PRIVILEGES
+
+Priority: MEDIUM.
+
+The local database grants TEMPORARY privileges through PUBLIC.
+
+Revoking TEMP from an individual restricted role does not remove privileges inherited from PUBLIC.
+
+The upcoming program must inspect and harden effective privileges, including inherited grants.
+
+The program must also review privileged SECURITY DEFINER functions, ownership, execution grants, and search_path safety.
+
+Do not change production grants automatically.
+
+---
+
+## 9. FINDING DB-MIG-001 — MIGRATION ORDERING
+
+Priority: MEDIUM.
+
+The current migration history contains timestamp-order warnings involving:
+
+- `0030_academic_year_rollover`
+- `0043_soft_quicksilver`
+- `0045_default_year_trigger_repair`
+
+The current migration journal also transitions from:
+
+`0033_assignment_attachments`
+
+to:
+
+`0035_teacher_feedback`
+
+There is no current migration entry numbered 0034.
+
+The custom migration runner uses journal order and migration hashes.
+
+Therefore, irregular filenames or timestamps do not automatically prove that the custom migration runner executes migrations incorrectly.
+
+Investigate and verify actual behavior.
+
+Do not rewrite historical migration files merely to remove warnings.
+
+---
+
+## 10. FINDING DB-MIG-002 — UNKNOWN MIGRATION FINGERPRINT
+
+Priority: MEDIUM.
+
+The observed local development database contained:
+
+- 47 recognized current migrations.
+- 1 additional migration ledger entry with an unknown fingerprint.
+
+Total observed ledger entries: 48.
+
+The origin of the additional entry was not established.
+
+It must not be assumed to represent migration 0034.
+
+The program must investigate its provenance, evaluate its impact, and establish safe migration and upgrade verification requirements.
+
+Do not delete the unknown ledger entry.
+
+Do not invent a replacement migration.
+
+Do not approve upgrades of an affected database while its relevant migration history remains unsafe or unresolved.
+
+---
+
+## 11. FINDING DB-INT-001 — CROSS-TENANT MEMBERSHIP REFERENCES
+
+Priority: MEDIUM.
+
+Three existing membership references do not independently establish institution consistency through their current foreign keys:
+
+- `announcements.author_id`
+- `calendar_events.created_by_membership_id`
+- `holidays.created_by_membership_id`
+
+The application performs tenant validation, but the database relationship itself does not fully establish the intended institution match.
+
+The program must evaluate and implement appropriate database-level integrity protection while preserving legitimate existing data.
+
+---
+
+## 12. FINDING DB-INT-002 — GRADE HISTORY IMMUTABILITY
+
+Priority: MEDIUM.
+
+The `grade_entry_history` table is described as historical information that should not be modified or deleted.
+
+However, the discovery audit observed UPDATE and DELETE permissions and policies without a corresponding immutability trigger.
+
+The future program must enforce appropriate application-role protection for academic grade history.
+
+Audit Log immutability must also be verified under actual restricted database roles.
+
+Do not claim protection against every PostgreSQL superuser or authorized maintenance operation.
+
+---
+
+## 13. FINDING DB-PERF-001 — FOREIGN KEY INDEX COVERAGE
+
+Priority: MEDIUM; MEASUREMENT REQUIRED.
+
+The discovery audit reported:
+
+- 157 foreign keys.
+- 97 with suitable B-tree index coverage according to the structural inspection.
+- 60 candidates without suitable leading-column index coverage.
+
+This does NOT authorize creating 60 indexes.
+
+These are investigation candidates.
+
+Index changes must be justified through actual query patterns, representative datasets, query plans, workload characteristics, and measured impact.
+
+Do not optimize solely to improve an index-coverage percentage.
+
+---
+
+## 14. FINDING DB-OPS-001 — BACKUP AND RECOVERY
+
+Priority: HIGH.
+
+Historical local backup and restore exercises exist.
+
+However, the available evidence does not establish:
+
+- production backup configuration,
+- production backup retention,
+- production restore capability,
+- approved Recovery Point Objective,
+- approved Recovery Time Objective,
+- verified recovery of production storage objects.
+
+The program must establish safe and repeatable backup/restore tooling and execute an isolated synthetic recovery rehearsal.
+
+Actual production backup and recovery verification remains mandatory before release.
+
+---
+
+## 15. FINDING DB-OPS-002 — RETENTION AND ORPHAN MANAGEMENT
+
+Priority: MEDIUM.
+
+The repository contains documented limited cleanup behavior for pending uploads.
+
+The discovery audit did not establish:
+
+- comprehensive retention policies,
+- scheduled production cleanup,
+- complete orphan-object reconciliation,
+- approved historical data retention rules.
+
+The program must design and verify safe retention and reconciliation processes.
+
+Do not automatically delete grades, attendance, assessment history, audit history, support records, or user files.
+
+---
+
+## 16. FINDING DB-SCHEMA-001 — SQL-OWNED TABLES
+
+Priority: LOW.
+
+The two SQL-owned tables are documented and tested exceptions to the Drizzle schema ownership model.
+
+Preserve and verify their documentation and migration compatibility.
+
+Do not rebuild them without demonstrated necessity.
+
+---
+
+# PART IV — BACKEND DEPENDENCY LEDGER
+
+## 17. MANDATORY DEPENDENCIES
+
+The Backend Completion Program transferred six database dependencies into this program.
+
+| Dependency | Scope |
+|---|---|
+| DB-DEP-01 | Migration integrity and upgrade safety |
+| DB-DEP-02 | Runtime roles, least privilege and effective RLS |
+| DB-DEP-03 | Identity, tenant context and connection isolation |
+| DB-DEP-04 | Relational integrity, concurrency and academic history |
+| DB-DEP-05 | Performance, query plans and indexes |
+| DB-DEP-06 | Retention, orphan management, backup and recovery |
+
+Every dependency must remain tracked until independently resolved or explicitly assigned to a later production verification stage.
+
+Do not silently remove dependencies from the ledger.
+
+---
+
+# PART V — MASTER PLAN STRUCTURE
+
+## 18. PROGRAM SIZE
+
+The Database Completion Program contains:
+
+- 10 stages.
+- 40 sequential prompts.
+- 39 implementation, inspection, documentation and verification prompts.
+- 1 independent final audit prompt.
+
+This orientation is Prompt 00 and is not included in the 40-prompt implementation progress.
+
+Additional recovery prompts may be introduced only if actual blockers require them.
+
+The planned sequence must not be changed without authorization.
+
+---
+
+# STAGE 01 — DATABASE FOUNDATION & BASELINE
+
+## Prompts 01–04
+
+Cumulative progress after successful completion: 10%.
+
+### Prompt 01/40 — Database Evidence & Repository Baseline
+
+Establish the current repository and database evidence baseline.
+
+Preserve the Final Backend Audit, Database Discovery Audit, finding identifiers, dependency ledger, and approved Master Plan.
+
+Capture actual Git and source state.
+
+Establish persistent implementation reporting.
+
+Do not confuse historical reports with current verification.
+
+### Prompt 02/40 — Isolated Database Environment
+
+Establish safe and isolated local PostgreSQL environments for:
+
+- integration testing,
+- fresh installation,
+- migration upgrade testing,
+- restricted-role security testing,
+- concurrency testing,
+- backup and restore rehearsal.
+
+Verify separation from development and production databases.
+
+### Prompt 03/40 — Database Test Baseline
+
+Execute the current canonical safe verification pipeline.
+
+Capture actual:
+
+- API tests,
+- database unit tests,
+- database integration tests,
+- frontend tests,
+- typecheck,
+- lint,
+- build,
+- OpenAPI,
+- database checks.
+
+Establish a verified pre-modification baseline.
+
+### Prompt 04/40 — Architecture & Environment Contract
+
+Document actual database architecture, schema ownership, environment requirements, connection modes, role requirements, and production verification gaps.
+
+Prepare the architectural foundation for migration and security hardening.
+
+### Stage 01 Completion Gate
+
+`READY FOR STAGE 02 — MIGRATION INTEGRITY`
+
+---
+
+# STAGE 02 — MIGRATION INTEGRITY & UPGRADE SAFETY
+
+## Prompts 05–09
+
+Cumulative progress after successful completion: 22.5%.
+
+### Prompt 05/40 — Migration Chain & Journal Audit
+
+Inspect the complete migration chain, journal, snapshots, custom migration runner, migration hashes, transaction behavior, and historical ordering.
+
+Determine the actual source of truth for migration execution.
+
+### Prompt 06/40 — Unknown Migration Fingerprint Investigation
+
+Investigate:
+
+- the additional migration ledger fingerprint,
+- the numbering gap involving 0034,
+- known migration aliases,
+- available historical evidence,
+- affected database compatibility.
+
+Do not manufacture missing migration history.
+
+### Prompt 07/40 — Fresh Database Migration Verification
+
+Execute the complete migration chain on a newly created isolated database.
+
+Verify actual:
+
+- tables,
+- constraints,
+- indexes,
+- policies,
+- roles where supported,
+- functions,
+- triggers,
+- SQL-owned exceptions.
+
+Check fresh installation consistency.
+
+### Prompt 08/40 — Existing Database Upgrade Verification
+
+Construct representative historical database states using isolated synthetic data.
+
+Verify pending migrations can upgrade these states without unintended loss or corruption.
+
+Test relevant migration interruption, failure, repeated execution, and locking behavior.
+
+Do not upgrade the existing development database or any production database.
+
+### Prompt 09/40 — Migration Safety Hardening & Documentation
+
+Correct confirmed migration-runner or schema compatibility defects.
+
+Use safe forward-only changes where applicable.
+
+Document migration ordering, upgrade requirements, recovery procedures, and unresolved history limitations.
+
+Do not rewrite already-applied migration files without a separately approved and proven compatibility strategy.
+
+### Findings Addressed
+
+- DB-MIG-001.
+- DB-MIG-002.
+- DB-SCHEMA-001.
+- DB-DEP-01.
+
+### Stage 02 Completion Gate
+
+`READY FOR STAGE 03 — DATABASE ROLES & PRIVILEGES`
+
+---
+
+# STAGE 03 — DATABASE ROLES & LEAST PRIVILEGE
+
+## Prompts 10–13
+
+Cumulative progress after successful completion: 32.5%.
+
+### Prompt 10/40 — Database Role Architecture
+
+Design the appropriate role separation for:
+
+- migrations,
+- normal application runtime,
+- restricted tenant execution,
+- authorized identity bootstrap,
+- platform administration,
+- background processing,
+- maintenance,
+- testing.
+
+Reuse existing roles where appropriate.
+
+Do not introduce unnecessary roles.
+
+### Prompt 11/40 — Runtime Least-Privilege Hardening
+
+Implement the approved local role and privilege architecture.
+
+Ensure normal runtime connections do not require SUPERUSER, BYPASSRLS, unrestricted ownership, or unnecessary administrative capabilities.
+
+Preserve legitimate application operations.
+
+### Prompt 12/40 — PUBLIC Grants & Privileged Functions
+
+Review and harden:
+
+- effective TEMP privileges,
+- PUBLIC grants,
+- schema privileges,
+- function execution permissions,
+- default privileges,
+- SECURITY DEFINER ownership,
+- safe search_path behavior.
+
+Evaluate actual hosting compatibility without connecting to production.
+
+### Prompt 13/40 — Database Privilege Verification
+
+Verify the implemented roles using actual PostgreSQL connections.
+
+Test allowed and forbidden operations under non-owner, non-superuser, non-BYPASSRLS roles.
+
+Do not simulate restricted-role security using an elevated connection that silently bypasses the intended enforcement.
+
+### Findings Addressed
+
+- DB-SEC-001.
+- DB-SEC-002.
+- DB-DEP-02.
+
+### Stage 03 Completion Gate
+
+`READY FOR STAGE 04 — RLS & API INTEGRATION`
+
+---
+
+# STAGE 04 — RLS, TENANT ISOLATION & API INTEGRATION
+
+## Prompts 14–20
+
+Cumulative progress after successful completion: 50%.
+
+This is the highest-priority security stage.
+
+### Prompt 14/40 — Complete RLS Policy Audit
+
+Review all existing policies and classify:
+
+- directly tenant-scoped tables,
+- indirectly tenant-scoped tables,
+- identity tables,
+- platform tables,
+- global reference tables,
+- SQL-owned tables.
+
+Determine the correct enforcement model for every relevant access path.
+
+Do not assume all tables require identical policies.
+
+### Prompt 15/40 — Trusted Database Context Architecture
+
+Design the canonical relationship between:
+
+Verified identity
+
+→ Active membership
+
+→ Authorized institution
+
+→ Database transaction
+
+→ Trusted transaction-local claims
+
+→ Restricted database role
+
+→ RLS evaluation.
+
+Preserve application-level resource authorization.
+
+### Prompt 16/40 — Claim Bridge Integration
+
+Integrate the existing trusted security bridge into appropriate normal API database execution paths.
+
+Inspect existing `getDb()` usage and transaction boundaries.
+
+Ensure protected queries use the intended database context.
+
+Do not use a privileged connection as a silent fallback.
+
+### Prompt 17/40 — Transaction & Connection Pool Isolation
+
+Prevent context leakage across:
+
+- requests,
+- concurrent users,
+- institutions,
+- reused database connections,
+- successful transactions,
+- failed transactions,
+- rollbacks,
+- cancelled requests.
+
+Verify compatibility with the intended connection and pooler architecture.
+
+### Prompt 18/40 — Identity, Bootstrap & Platform Security
+
+Secure the distinct access paths required for:
+
+- authentication,
+- identity discovery,
+- membership discovery,
+- invitation acceptance,
+- platform administration,
+- legitimate global operations.
+
+Do not grant universal tenant access merely to make these workflows function.
+
+### Prompt 19/40 — Background Worker Database Security
+
+Establish appropriate restricted database execution for background jobs and scheduler operations.
+
+Preserve notification delivery, leasing, retries, and legitimate cross-tenant job coordination without granting unnecessary access to academic data.
+
+### Prompt 20/40 — Full RLS Security Verification
+
+Execute comprehensive database and API tests using actual restricted roles.
+
+Verify:
+
+- cross-tenant denial,
+- missing-context denial,
+- malformed-context denial,
+- membership validation,
+- revoked-membership behavior,
+- connection reuse isolation,
+- concurrent tenant isolation,
+- Student privacy,
+- Teacher scope,
+- Platform Admin boundaries,
+- background worker security.
+
+Explicitly distinguish database-level enforcement from application-level resource authorization.
+
+### Findings Addressed
+
+- DB-SEC-001.
+- DB-DEP-02.
+- DB-DEP-03.
+
+### Stage 04 Completion Gate
+
+`READY FOR STAGE 05 — RELATIONAL & HISTORICAL INTEGRITY`
+
+---
+
+# STAGE 05 — RELATIONAL & HISTORICAL INTEGRITY
+
+## Prompts 21–25
+
+Cumulative progress after successful completion: 62.5%.
+
+### Prompt 21/40 — Relational Integrity & Constraint Matrix
+
+Inspect all relevant primary keys, foreign keys, unique constraints, CHECK constraints, nullable relationships, tenant relationships, and historical dependencies.
+
+Establish the expected invariants from actual product behavior.
+
+### Prompt 22/40 — Cross-Tenant Composite Foreign Keys
+
+Address confirmed membership-reference integrity gaps in:
+
+- announcements,
+- calendar events,
+- holidays.
+
+Verify existing-data compatibility before applying stronger constraints.
+
+Do not silently delete or repair inconsistent records without an approved strategy.
+
+### Prompt 23/40 — Grade History & Audit Immutability
+
+Protect academic grade history and audit history against unauthorized:
+
+- UPDATE,
+- DELETE,
+- TRUNCATE where applicable,
+- inappropriate privileged application operations.
+
+Preserve legitimate history insertion and approved maintenance boundaries.
+
+### Prompt 24/40 — Constraints, Cascades & Lifecycle Safety
+
+Review and strengthen confirmed database integrity gaps involving:
+
+- CHECK constraints,
+- uniqueness,
+- nullability,
+- defaults,
+- referential integrity,
+- deletion behavior,
+- lifecycle states.
+
+Do not add arbitrary constraints unrelated to existing product semantics.
+
+### Prompt 25/40 — Academic Historical Integrity Verification
+
+Verify preservation of:
+
+- academic years,
+- terms,
+- programs,
+- cohorts,
+- enrollments,
+- grades,
+- attendance,
+- assessment attempts,
+- assignment history,
+- rollover history.
+
+Use isolated synthetic fixtures and actual database-level tests.
+
+### Findings Addressed
+
+- DB-INT-001.
+- DB-INT-002.
+- DB-DEP-04.
+
+### Stage 05 Completion Gate
+
+`READY FOR STAGE 06 — CONCURRENCY & PERSISTENCE`
+
+---
+
+# STAGE 06 — CONCURRENCY, TRANSACTIONS & DURABLE PERSISTENCE
+
+## Prompts 26–28
+
+Cumulative progress after successful completion: 70%.
+
+### Prompt 26/40 — Academic Concurrency & Transaction Safety
+
+Verify concurrent and repeated operations for:
+
+- academic year rollover,
+- enrollments,
+- attendance,
+- assignment submissions,
+- assessment attempt starts,
+- assessment finalization,
+- grade changes,
+- grade release.
+
+Correct confirmed database-level race conditions and integrity gaps.
+
+### Prompt 27/40 — Worker Leasing & Durable Idempotency
+
+Verify:
+
+- concurrent worker claims,
+- lease ownership,
+- stale lease recovery,
+- retry scheduling,
+- unique delivery attempts,
+- duplicate protection,
+- transaction failure recovery.
+
+Preserve the existing background processing architecture.
+
+Do not claim exactly-once external delivery without end-to-end evidence.
+
+### Prompt 28/40 — File Metadata & Attachment Integrity
+
+Verify:
+
+- attachment ownership,
+- tenant consistency,
+- object reference integrity,
+- incomplete upload states,
+- repeated finalization,
+- reference-aware removal,
+- database/storage partial failures.
+
+Do not contact live storage or modify real files.
+
+### Findings Addressed
+
+- DB-DEP-04.
+- Relevant persistence aspects of DB-DEP-06.
+
+### Stage 06 Completion Gate
+
+`READY FOR STAGE 07 — PERFORMANCE & INDEXING`
+
+---
+
+# STAGE 07 — DATABASE PERFORMANCE & INDEXING
+
+## Prompts 29–32
+
+Cumulative progress after successful completion: 80%.
+
+### Prompt 29/40 — Database Workload & Query Inventory
+
+Identify high-frequency and expensive database operations.
+
+Establish representative local workload fixtures and query-performance baselines.
+
+Inspect actual authorization, academic, reporting, notification, support, and worker queries.
+
+### Prompt 30/40 — Foreign Key & Composite Index Analysis
+
+Evaluate the 60 structurally identified foreign-key index candidates.
+
+Review:
+
+- column order,
+- selectivity,
+- existing composite indexes,
+- query patterns,
+- ordering,
+- join behavior,
+- write overhead,
+- constraint enforcement costs.
+
+Do not automatically recommend an index for every foreign key.
+
+### Prompt 31/40 — Evidence-Based Index & Query Optimization
+
+Implement only justified database indexes and narrowly necessary query improvements.
+
+Measure before-and-after behavior using comparable local fixtures.
+
+Preserve result correctness, tenant isolation, and API compatibility.
+
+Use safe forward migrations.
+
+### Prompt 32/40 — Connection Pooling & Scalability Verification
+
+Review:
+
+- database connection lifecycle,
+- pool configuration,
+- transaction duration,
+- connection reuse,
+- concurrent workload behavior,
+- query bounds,
+- local resource usage.
+
+Document production measurement requirements.
+
+Do not claim production capacity from local benchmarks.
+
+### Findings Addressed
+
+- DB-PERF-001.
+- DB-DEP-05.
+
+### Stage 07 Completion Gate
+
+`READY FOR STAGE 08 — BACKUP, RECOVERY & RETENTION`
+
+---
+
+# STAGE 08 — BACKUP, DISASTER RECOVERY & RETENTION
+
+## Prompts 33–36
+
+Cumulative progress after successful completion: 90%.
+
+### Prompt 33/40 — Backup Policy & Recovery Objectives
+
+Establish a proposed operational backup and recovery policy.
+
+Identify decisions requiring explicit approval, including:
+
+- Recovery Point Objective,
+- Recovery Time Objective,
+- backup frequency,
+- backup retention,
+- academic data retention,
+- backup ownership,
+- recovery responsibilities.
+
+Do not invent approved business requirements.
+
+### Prompt 34/40 — Backup Tooling & Security
+
+Implement or strengthen safe local backup tooling where required.
+
+Review:
+
+- backup integrity,
+- secret handling,
+- access control,
+- reproducibility,
+- database object coverage,
+- required role and policy restoration,
+- storage backup coordination.
+
+Do not configure a real production backup service.
+
+### Prompt 35/40 — Full Isolated Restore Rehearsal
+
+Execute a controlled restore into a separate disposable environment.
+
+Use synthetic database records and isolated test file objects.
+
+Verify:
+
+- migration state,
+- schema consistency,
+- relationships,
+- roles and security configuration,
+- restored academic records,
+- file-reference consistency,
+- application compatibility,
+- measured local recovery behavior.
+
+Do not restore over an existing database.
+
+### Prompt 36/40 — Retention & Orphan Reconciliation
+
+Define safe retention and reconciliation requirements for:
+
+- notifications,
+- delivery attempts,
+- pending uploads,
+- orphaned file metadata,
+- orphaned objects,
+- support history,
+- audit history,
+- academic history.
+
+Use dry-run-first mechanisms and reference-aware safeguards.
+
+Do not activate destructive retention policies without explicit approval.
+
+### Findings Addressed
+
+- DB-OPS-001.
+- DB-OPS-002.
+- DB-DEP-06.
+
+### Stage 08 Completion Gate
+
+`READY FOR STAGE 09 — DATABASE INTEGRATION & QUALITY`
+
+---
+
+# STAGE 09 — DATABASE INTEGRATION & FINAL QUALITY GATES
+
+## Prompts 37–39
+
+Cumulative progress after successful completion: 97.5%.
+
+### Prompt 37/40 — Restricted Runtime Integration Testing
+
+Verify the complete application database integration using the final restricted runtime architecture.
+
+Exercise actual supported workflows for:
+
+- Students,
+- Teachers,
+- Tenant Administrators,
+- Platform Administrators,
+- background processing.
+
+Verify normal successful operations and negative authorization scenarios.
+
+Do not run the application under an elevated database role merely to make tests pass.
+
+### Prompt 38/40 — Full Repository Quality & Regression
+
+Execute the complete canonical verification pipeline after all relevant implementation changes.
+
+Verify:
+
+- Typecheck.
+- Lint.
+- API tests.
+- Database unit tests.
+- Database integration tests.
+- Restricted-role RLS tests.
+- Cross-tenant tests.
+- Migration fresh-install tests.
+- Migration upgrade tests.
+- Concurrency tests.
+- Backup and restore tests.
+- Web tests.
+- OpenAPI.
+- Build.
+- Database integrity checks.
+
+Do not weaken existing assertions or skip failing tests.
+
+### Prompt 39/40 — Database Documentation & Final Handoff
+
+Consolidate all implementation evidence.
+
+Complete:
+
+- architecture documentation,
+- migration runbook,
+- security model,
+- database role matrix,
+- RLS coverage matrix,
+- performance report,
+- backup and restore runbook,
+- retention requirements,
+- dependency ledger,
+- production verification ledger,
+- final test evidence.
+
+Prepare the repository for independent final audit.
+
+### Stage 09 Completion Gate
+
+`READY FOR FINAL DATABASE AUDIT`
+
+---
+
+# STAGE 10 — INDEPENDENT FINAL DATABASE AUDIT
+
+## Prompt 40/40
+
+Cumulative progress after successful completion: 100%.
+
+### Prompt 40/40 — Independent Final Database Audit & Closure Decision
+
+Perform an independent read-only source audit of the completed database implementation.
+
+Execute fresh verification using authorized isolated environments.
+
+Independently inspect and challenge:
+
+- schema integrity,
+- migration history,
+- role architecture,
+- least privilege,
+- RLS enforcement,
+- API integration,
+- tenant isolation,
+- connection context,
+- relational constraints,
+- academic history,
+- concurrency,
+- background persistence,
+- performance,
+- backup and restore,
+- retention,
+- documentation,
+- test coverage,
+- remaining production dependencies.
+
+Produce a final evidence-based database assessment.
+
+The allowed final verdicts are:
+
+`FINAL DATABASE AUDIT — PASS`
+
+`FINAL DATABASE AUDIT — FAIL`
+
+`FINAL DATABASE AUDIT — BLOCKED`
+
+If all mandatory implementation-layer closure requirements pass, the final decision may be:
+
+`DATABASE IMPLEMENTATION LAYER — APPROVED FOR OFFICIAL CLOSURE`
+
+This does not mean production database readiness has been verified.
+
+Do not begin the next project stage automatically.
+
+---
+
+# PART VI — PRODUCTION DATABASE BOUNDARY
+
+## 19. NO LIVE SUPABASE REQUIREMENT DURING THE LOCAL PROGRAM
+
+The 40-prompt program is designed around safe local PostgreSQL development and verification.
+
+Do not require the user to create a new Supabase project merely to begin the program.
+
+Do not request production credentials during ordinary local implementation.
+
+Do not assume that any currently configured remote database is safe, available, or authorized.
+
+The default `.env` was previously reported to contain a remote database target.
+
+Do not use it for local implementation or test preparation.
+
+---
+
+## 20. LOCAL POSTGRESQL ENVIRONMENT
+
+Previously observed local configuration included:
+
+- PostgreSQL 16.9.
+- Host: `127.0.0.1`.
+- Port: `55432`.
+- Development database: `education_platform_dev`.
+- Historical isolated test database: `campus_phase05_test_20261123`.
+
+These are historical observations only.
+
+Future implementation prompts must verify actual runtime availability.
+
+Use separate disposable databases for migration, security, concurrency, and recovery verification.
+
+Do not overwrite the existing development database.
+
+Do not modify live `.env` files without separate authorization.
+
+---
+
+## 21. FUTURE SUPABASE ACTIVATION
+
+The following production requirements will be addressed separately when explicitly authorized:
+
+- Actual Supabase project configuration.
+- Production DATABASE_URL.
+- Production DATABASE_MIGRATION_URL.
+- Runtime database role.
+- Migration role.
+- Connection pooler compatibility.
+- Supabase Auth integration.
+- Supabase Storage configuration.
+- Private storage buckets.
+- Production secrets.
+- Production backup configuration.
+- Actual production role and RLS enforcement.
+- Production workload verification.
+
+Never print actual credentials or connection strings in reports.
+
+---
+
+## 22. FUTURE PRODUCTION VERIFICATION PROGRAM
+
+The local Database Completion Program does not include the later production database verification sequence.
+
+The currently proposed future sequence is:
+
+### PROD-DB-01
+
+Authorized production metadata and configuration verification.
+
+### PROD-DB-02
+
+Representative staging migration and restricted-runtime security verification.
+
+### PROD-DB-03
+
+Production backup configuration and isolated recovery verification.
+
+### PROD-DB-04
+
+Final production database readiness, connection, security, performance, and migration execution approval checks.
+
+These future prompts require separate authorization and suitable environments.
+
+Do not execute them during the current program.
+
+---
+
+# PART VII — IMPLEMENTATION RULES
+
+## 23. PRESERVE EXISTING ARCHITECTURE
+
+Do not rebuild Campus.
+
+Do not replace:
+
+- PostgreSQL.
+- Drizzle.
+- Fastify.
+- the existing shared contracts.
+- the existing academic domain architecture.
+- the existing worker architecture.
+- the existing storage abstraction.
+
+Make targeted and evidence-based improvements.
+
+---
+
+## 24. FRONTEND CLOSURE PROTECTION
+
+The frontend is already closed within its approved scope.
+
+Do not redesign:
+
+- pages,
+- navigation,
+- visual components,
+- dashboards,
+- localization,
+- role-specific experiences.
+
+Only narrowly necessary compatibility changes may be authorized by future implementation prompts.
+
+---
+
+## 25. BACKEND CLOSURE PROTECTION
+
+The Backend Application Layer is already closed.
+
+Database-related backend changes may be necessary for:
+
+- trusted database context propagation,
+- Claim Bridge integration,
+- restricted runtime connections,
+- transaction scoping,
+- worker execution context,
+- database constraint error handling,
+- narrowly necessary query improvements.
+
+These changes are permitted only when specifically authorized by the relevant future prompt.
+
+Do not reopen unrelated backend development.
+
+---
+
+## 26. SECURITY BEFORE PERFORMANCE
+
+Never weaken:
+
+- authentication,
+- authorization,
+- tenant isolation,
+- Student privacy,
+- Teacher scope,
+- Platform Admin boundaries,
+- private file authorization,
+- assessment answer-key protection,
+- grade-release protection,
+- support internal-note privacy.
+
+Performance improvements must preserve all relevant security and correctness guarantees.
+
+RLS is an additional database protection layer.
+
+It does not automatically replace application-level resource authorization.
+
+---
+
+## 27. MIGRATION SAFETY
+
+Do not:
+
+- rewrite applied historical migrations casually,
+- delete migration journal entries,
+- fabricate missing migrations,
+- manually alter historical fingerprints without evidence,
+- use destructive schema synchronization against existing databases,
+- apply unverified migrations to production.
+
+Prefer safe, forward-compatible migration strategies.
+
+Every future migration must be verified against fresh installation and relevant upgrade scenarios.
+
+---
+
+## 28. DATABASE DATA SAFETY
+
+Do not:
+
+- delete existing academic history,
+- truncate development databases,
+- reset real databases,
+- overwrite existing user data,
+- perform destructive cleanup,
+- read production student records,
+- export production private information.
+
+Use synthetic fixtures and isolated test environments.
+
+If existing records conflict with proposed constraints, report the inconsistency and require an approved remediation strategy.
+
+---
+
+## 29. NO UNNECESSARY INFRASTRUCTURE
+
+Do not automatically introduce:
+
+- Redis.
+- external queues.
+- message brokers.
+- read replicas.
+- table partitioning.
+- materialized views.
+- additional storage vendors.
+- new monitoring platforms.
+- external backup services.
+
+Introduce architectural complexity only when justified by actual evidence and authorized scope.
+
+---
+
+## 30. NO UNAPPROVED PRODUCT FEATURES
+
+Do not expand Campus into unrelated product domains during the database program.
+
+Examples of excluded features include:
+
+- finance,
+- payment processing,
+- admissions,
+- facilities management,
+- inventory,
+- contracts,
+- AI systems,
+- offline synchronization,
+- advanced GPA systems,
+- new transcript systems,
+- direct messaging,
+- additional report formats.
+
+The purpose is database completion, not product expansion.
+
+---
+
+## 31. GIT SAFETY
+
+Unless separately authorized, do not execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- destructive checkout or restore commands.
+
+Read-only Git inspection is permitted during authorized implementation prompts.
+
+Preserve all previous work.
+
+Do not discard a dirty working tree.
+
+---
+
+# PART VIII — SEQUENTIAL EXECUTION METHODOLOGY
+
+## 32. ONE PROMPT AT A TIME
+
+The 40 prompts will be delivered individually.
+
+Each prompt authorizes only its own defined scope.
+
+Do not:
+
+- implement future prompts early,
+- combine multiple stages without authorization,
+- skip prerequisites,
+- independently alter the approved sequence,
+- automatically begin the next prompt.
+
+Stop after completing and reporting the current authorized prompt.
+
+---
+
+## 33. PROMPT ENTRY REQUIREMENTS
+
+Before executing an implementation prompt:
+
+- verify the previous prompt's actual completion report,
+- verify relevant stage requirements,
+- inspect current repository state,
+- verify the required environment,
+- identify existing unresolved blockers.
+
+Do not trust the existence of a planning document as proof that its implementation occurred.
+
+If historical evidence is missing, report the problem and request recovery authorization rather than manufacturing a completion report.
+
+---
+
+## 34. PROMPT EXECUTION STRUCTURE
+
+Every future prompt will include:
+
+1. Prompt identity.
+2. Stage identity.
+3. Entry requirements.
+4. Objective.
+5. Current relevant evidence.
+6. Authorized implementation scope.
+7. Prohibited changes.
+8. Safety requirements.
+9. Targeted verification.
+10. Regression requirements.
+11. Completion criteria.
+12. Required final report.
+13. Next-prompt readiness decision.
+
+Follow the actual prompt instructions.
+
+---
+
+## 35. VERIFICATION REQUIREMENTS
+
+During implementation:
+
+- execute targeted tests after relevant changes,
+- verify affected security and integrity behavior,
+- preserve prior regression coverage,
+- execute stage-specific quality gates,
+- execute the full canonical suite at stage completion,
+- execute a fresh complete final pipeline before final audit.
+
+Do not represent historical test results as fresh results.
+
+Do not count skipped, excluded, blocked, or unexecuted tests as passing.
+
+Do not modify tests merely to produce a green result.
+
+---
+
+## 36. BASELINE TEST EXPECTATIONS
+
+The previous verified backend baseline was:
+
+| Suite | Files | Tests |
+|---|---:|---:|
+| API | 188 | 3,481 |
+| Database Unit | 5 | 92 |
+| Database Integration | 32 | 489 |
+| Web | 183 | 2,085 |
+| TOTAL | 408 | 6,147 |
+
+These counts are historical references.
+
+The Database Completion Program may legitimately increase or otherwise change them.
+
+The objective is meaningful verification and absence of regression, not artificially increasing test counts.
+
+---
+
+## 37. EVIDENCE CLASSIFICATION
+
+Distinguish:
+
+- SOURCE VERIFIED.
+- LOCAL RUNTIME VERIFIED.
+- AUTOMATED TEST VERIFIED.
+- RESTRICTED-ROLE VERIFIED.
+- SYNTHETIC RECOVERY VERIFIED.
+- MOCK PROVIDER VERIFIED.
+- HISTORICAL EVIDENCE.
+- DOCUMENTATION ONLY.
+- NOT VERIFIED.
+- BLOCKED.
+- NOT APPLICABLE.
+
+Do not treat these evidence categories as equivalent.
+
+---
+
+# PART IX — REPORTING AND DOCUMENTATION
+
+## 38. PERSISTENT COMPLETION REPORTS
+
+A previous backend phase was temporarily blocked because its completion report could not be located.
+
+We must prevent this problem from recurring.
+
+Starting with Prompt 01, future authorized work must establish persistent database implementation documentation.
+
+The proposed structure is:
+
+`docs/database-completion/`
+
+Containing:
+
+- `master-plan.md`
+- `master-checklist.md`
+- `progress-tracker.md`
+- `dependency-ledger.md`
+- `baseline/`
+- `stage-01/`
+- `stage-02/`
+- `stage-03/`
+- `stage-04/`
+- `stage-05/`
+- `stage-06/`
+- `stage-07/`
+- `stage-08/`
+- `stage-09/`
+- `final-database-audit.md`
+
+Adapt this structure to existing repository documentation conventions where necessary.
+
+Every completed prompt must have a corresponding persistent completion report.
+
+Do not create these files during Prompt 00.
+
+---
+
+## 39. REQUIRED PROMPT REPORT CONTENT
+
+Every future implementation report must include:
+
+- prompt number,
+- stage,
+- starting repository state,
+- previous completion evidence,
+- actual inspected modules,
+- implementation changes,
+- database objects affected,
+- migrations created where authorized,
+- security impact,
+- compatibility impact,
+- executed verification,
+- actual test counts,
+- failed or skipped tests,
+- unresolved findings,
+- remaining dependencies,
+- production limitations,
+- safety confirmation,
+- final readiness decision.
+
+Do not include secret values.
+
+---
+
+## 40. PROGRESS TRACKING
+
+Progress is based on successfully completed planned prompts.
+
+Each completed prompt represents 2.5% of the 40-prompt program.
+
+Do not advance progress merely because a prompt was received.
+
+Do not advance progress when a mandatory requirement fails.
+
+Recovery prompts do not automatically increase the planned progress percentage.
+
+The planned cumulative milestones are:
+
+| Stage | Prompts | Cumulative Progress |
+|---|---|---:|
+| Stage 01 | 01–04 | 10% |
+| Stage 02 | 05–09 | 22.5% |
+| Stage 03 | 10–13 | 32.5% |
+| Stage 04 | 14–20 | 50% |
+| Stage 05 | 21–25 | 62.5% |
+| Stage 06 | 26–28 | 70% |
+| Stage 07 | 29–32 | 80% |
+| Stage 08 | 33–36 | 90% |
+| Stage 09 | 37–39 | 97.5% |
+| Stage 10 | 40 | 100% |
+
+These percentages represent completed prompt count, not measured engineering effort or production readiness.
+
+---
+
+## 41. COMPLETION STATUS
+
+Every future prompt must end with one of:
+
+`PROMPT XX — COMPLETE`
+
+`PROMPT XX — NOT COMPLETE`
+
+`PROMPT XX — BLOCKED`
+
+A COMPLETE result requires actual evidence that the prompt's mandatory requirements pass.
+
+If COMPLETE, include the required next-prompt readiness statement.
+
+If NOT COMPLETE or BLOCKED, identify the exact remaining issues.
+
+Do not begin the next prompt automatically.
+
+---
+
+## 42. BLOCKER HANDLING
+
+If a blocker is discovered:
+
+- preserve existing work,
+- identify the exact issue,
+- determine its severity,
+- provide actual evidence,
+- explain the impact,
+- identify the required correction,
+- state whether user intervention is necessary.
+
+Do not bypass security or integrity requirements to maintain progress.
+
+Do not fabricate missing reports or verification evidence.
+
+---
+
+# PART X — FINAL DATABASE CLOSURE
+
+## 43. IMPLEMENTATION-LAYER CLOSURE REQUIREMENTS
+
+The Database Implementation Layer may be approved for closure only when:
+
+- schema integrity is verified,
+- fresh installation is verified,
+- representative migration upgrades are verified,
+- migration history limitations are accurately classified,
+- restricted database roles are implemented and verified locally,
+- effective RLS enforcement is demonstrated,
+- normal API database integration is verified,
+- tenant context isolation is demonstrated,
+- connection reuse does not leak context,
+- important academic relationships are protected,
+- grade history protection is verified,
+- concurrency requirements are verified,
+- background persistence remains correct,
+- justified performance improvements are verified,
+- isolated backup and restore succeeds,
+- retention and orphan-management requirements are documented,
+- mandatory regression tests pass,
+- no unresolved Critical or High implementation-layer blocker remains,
+- production dependencies remain visible.
+
+A historical evidence gap may be resolved through sufficient independent current verification, but historical evidence must not be fabricated.
+
+---
+
+## 44. PRODUCTION READINESS IS SEPARATE
+
+Successful local database implementation does not prove:
+
+- actual production database security,
+- actual production migration history,
+- hosted RLS effectiveness,
+- production workload capacity,
+- live Supabase Auth behavior,
+- live Supabase Storage behavior,
+- production backup availability,
+- successful production-provider recovery,
+- full system integration,
+- native-device readiness,
+- deployment readiness,
+- release approval.
+
+These requirements must remain tracked for the appropriate future stages.
+
+---
+
+## 45. FINAL PROJECT SEQUENCE
+
+The overall project sequence remains:
+
+1. Frontend Completion — CLOSED.
+2. Backend Application Layer — CLOSED.
+3. Database Discovery & Audit — PARTIAL, sufficient for local planning.
+4. Database Master Plan V1 — Defined.
+5. Database Implementation — Prompts 01–39.
+6. Independent Final Database Audit — Prompt 40.
+7. Full System Integration Audit.
+8. Production Database Verification.
+9. Production Infrastructure & Provider Configuration.
+10. Native and Physical Device Verification.
+11. Production Deployment.
+12. Final Release Approval.
+
+Do not automatically begin any stage outside the current authorized prompt.
+
+---
+
+# FINAL ORIENTATION INSTRUCTIONS
+
+You have now received the complete Database Completion Master Plan V1.
+
+The plan consists of:
+
+- 10 stages.
+- 40 sequential prompts.
+- 10 primary database findings.
+- 6 inherited backend database dependencies.
+- A controlled local PostgreSQL implementation environment.
+- Mandatory security and integrity verification.
+- Persistent implementation reporting.
+- Independent final database closure verification.
+- Separate future production verification.
+
+Your task for Prompt 00 is ONLY to understand and acknowledge this plan.
+
+Do not inspect or modify repository files.
+
+Do not create documentation.
+
+Do not run tests.
+
+Do not execute terminal commands.
+
+Do not initialize database environments.
+
+Do not create database roles.
+
+Do not execute migrations.
+
+Do not modify database records.
+
+Do not change configuration.
+
+Do not contact Supabase.
+
+Do not request production credentials.
+
+Do not install dependencies.
+
+Do not perform Git operations.
+
+Do not begin Prompt 01.
+
+Do not perform implementation.
+
+---
+
+# REQUIRED RESPONSE
+
+Return a concise acknowledgment containing:
+
+1. Confirmation that you understand the current Campus project status.
+2. Confirmation that you understand the 10 stages and 40 prompts.
+3. Confirmation that you understand the 10 primary audit findings.
+4. Confirmation that you understand the six inherited database dependencies.
+5. Confirmation that you understand the local-first PostgreSQL approach.
+6. Confirmation that live Supabase activation is not currently required.
+7. Confirmation that implementation will proceed one prompt at a time.
+8. Confirmation that future completion reports must be persistently documented.
+9. Confirmation that frontend and backend closure boundaries will be preserved.
+10. Confirmation that production readiness is a separate future decision.
+11. Confirmation that no files, database records, configuration, or Git state were changed.
+12. Confirmation that no implementation has started.
+
+Your response must begin with:
+
+`DATABASE MASTER PLAN V1 — UNDERSTOOD`
+
+Your response must end with:
+
+`PROMPT 00 — ORIENTATION COMPLETE`
+
+`READY FOR PROMPT 01/40 — DATABASE EVIDENCE & REPOSITORY BASELINE`
+
+After acknowledging the plan, STOP.
+
+Wait for the separately authorized Prompt 01.
+
+DO NOT BEGIN IMPLEMENTATION.

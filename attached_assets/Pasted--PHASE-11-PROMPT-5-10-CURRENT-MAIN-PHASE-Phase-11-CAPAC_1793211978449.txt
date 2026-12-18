@@ -1,0 +1,6662 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 11 — PROMPT 5/~10
+
+CURRENT MAIN PHASE:
+Phase 11 — CAPACITOR NATIVE COMPLETION
+
+COMPLETED:
+Prompt 1/~10 — Native Architecture Re-Audit + Capacitor Baseline + Web/Native Boundary + iOS/Android Project Health
+Prompt 2/~10 — Native App Shell + Safe Areas + Status Bar + Splash + Viewport + Keyboard Shell Integration
+Prompt 3/~10 — Native Auth + WebView Session + OAuth Callbacks + Deep Links + Session Restoration
+Prompt 4/~10 — Native Navigation + System/Hardware Back + External Links + General Deep-Link Routing
+
+CURRENT:
+Prompt 5/~10 — NATIVE FILES + UPLOADS + DOWNLOADS + PICKERS + SHARE + PERMISSIONS
+
+بعد نجاح هذا البرومبت يبقى تقريبًا:
+
+5 Prompts داخل Phase 11.
+
+المتبقي:
+
+Prompt 6/~10
+NATIVE NETWORK + APP LIFECYCLE
++
+BACKGROUND / FOREGROUND
++
+RESUME RECONCILIATION
++
+ASSESSMENT / FORM / UPLOAD STATE PRESERVATION
+
+Prompt 7/~10
+PUSH NOTIFICATIONS
++
+DEVICE TOKEN LIFECYCLE
++
+NATIVE NOTIFICATION DEEP LINKS
++
+ONLY IF SOURCE-BACKED
+
+Prompt 8/~10
+NATIVE ACCESSIBILITY
++
+PHONE / TABLET
++
+TEXT SCALE
++
+ROTATION
++
+KEYBOARD
++
+ARABIC / ENGLISH
++
+RTL / LTR
+
+Prompt 9/~10
+PHASE-11 ADVERSARIAL NATIVE HARDENING
+
+Prompt 10/~10
+FINAL PHASE-11 CLOSURE
+
+
+IMPORTANT:
+
+Continue from the ACTUAL CURRENT REPOSITORY after successful completion of Phase 11 Prompt 4.
+
+Use the ACTUAL file/storage findings from Prompt 1 and the actual existing file/upload/download architecture from earlier closed phases.
+
+Do NOT redesign Storage.
+
+Do NOT migrate storage providers.
+
+Do NOT make native device storage a new academic storage backend.
+
+Do NOT create a second upload pipeline for Native unless the actual platform genuinely needs an adapter at the device-selection/download/open layer.
+
+The canonical architecture remains conceptually:
+
+USER SELECTS FILE
+      │
+      ▼
+WEB / NATIVE DEVICE ADAPTER
+      │
+      ▼
+SAME APPLICATION UPLOAD SERVICE
+      │
+      ▼
+SAME FASTIFY AUTHORIZATION
+      │
+      ▼
+SAME STORAGE ABSTRACTION
+      │
+      ▼
+PRIVATE CANONICAL FILE
+
+and:
+
+PRIVATE FILE REQUEST
+      │
+      ▼
+AUTHORIZATION
+      │
+      ▼
+DOWNLOAD / TEMP ACCESS
+      │
+      ▼
+WEB DOWNLOAD
+or
+NATIVE OPEN / SHARE / SAVE
+      │
+      ▼
+TEMP DEVICE ARTIFACT CLEANUP
+
+
+أهم قاعدة:
+
+NATIVE FILE PICKER
+≠
+TRUST THE FILE
+
+
+الـBackend يبقى مسؤول عن:
+
+authorization
+tenant/resource scope
+file-size policy
+content/type policy
+storage path authority
+download authority
+
+
+وكذلك:
+
+NATIVE FILE PATH
+≠
+STORAGE KEY
+
+
+أي path على الجهاز:
+
+file://...
+content://...
+temporary path
+picker URI
+
+هو فقط LOCAL INPUT REFERENCE.
+
+لا يجوز استخدامه كـ:
+
+database storage path
+object key
+authorization identity.
+
+
+وكذلك:
+
+DOWNLOAD
+≠
+PUBLIC URL
+
+
+لا تجعل الملفات الخاصة Public حتى تعمل على iPhone/Android.
+
+ولا تجعل:
+
+signed/private URL
+→ stored permanently
+→ reused forever.
+
+
+وكذلك:
+
+CAMERA / PHOTO LIBRARY
+
+لا تطلب permission إذا لم يكن هناك feature source-backed يحتاجها.
+
+ولو standard file picker يستطيع اختيار الصورة بدون broad permission:
+استخدم الأقل privilege.
+
+
+وكذلك:
+
+ANDROID STORAGE
+
+لا تستخدم:
+
+MANAGE_EXTERNAL_STORAGE
+
+ولا legacy broad storage permission
+
+فقط حتى تستطيع download/open file.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 11 — CAPACITOR NATIVE COMPLETION
+
+PROMPT 5 OF APPROXIMATELY 10
+
+NATIVE FILES
++
+MASTER-ARCHITECTURE FILE REQUIREMENT RECONCILIATION
++
+PROMPT-1 FILE BASELINE REUSE
++
+PHASE-5 STORAGE ARCHITECTURE REUSE
++
+PHASE-9 EXPORT SECURITY REUSE
++
+FILE SELECTION
++
+WEB FILE INPUT
++
+DOCUMENT PICKER
++
+NATIVE FILE PICKER
++
+IOS FILES APP
++
+ANDROID DOCUMENT PROVIDER
++
+CONTENT URI
++
+FILE URI
++
+CAMERA WHERE SOURCE-BACKED
++
+PHOTO LIBRARY WHERE SOURCE-BACKED
++
+LEAST PRIVILEGE
++
+UPLOADS
++
+PRIVATE UPLOAD AUTHORIZATION
++
+MIME TYPE
++
+EXTENSION
++
+MAGIC / SERVER VALIDATION WHERE ACTUAL
++
+FILE SIZE
++
+FILENAME
++
+UNICODE
++
+BIDI
++
+PATH TRAVERSAL
++
+UPLOAD PROGRESS
++
+UPLOAD CANCELLATION
++
+UPLOAD RETRY SAFETY
++
+AUTH EXPIRY DURING UPLOAD
++
+NO DUPLICATE UPLOAD
++
+MULTIPLE FILES
++
+PARTIAL FAILURE
++
+DOWNLOADS
++
+PRIVATE DOWNLOAD AUTHORIZATION
++
+SIGNED URLS WHERE ACTUAL
++
+BLOB DOWNLOADS
++
+NATIVE TEMP FILE
++
+IOS SAVE / OPEN / SHARE
++
+ANDROID SAVE / OPEN / SHARE
++
+SHARE SHEET
++
+OPEN WITH
++
+EXTERNAL VIEWER
++
+TEMP FILE LIFECYCLE
++
+CACHE DIRECTORY
++
+DOCUMENT DIRECTORY ONLY IF SOURCE-BACKED
++
+NO SECRET FILE PERSISTENCE
++
+NO PUBLIC STORAGE MIGRATION
++
+REPORT / EXPORT DOWNLOADS
++
+ASSIGNMENT ATTACHMENTS
++
+SUBMISSION ATTACHMENTS
++
+SUPPORT ATTACHMENTS
++
+OTHER ACTUAL FILE SURFACES
++
+PERMISSIONS
++
+IOS PRIVACY STRINGS
++
+ANDROID SCOPED STORAGE
++
+NO MANAGE_EXTERNAL_STORAGE
++
+NO BROAD PHOTO PERMISSION UNLESS REQUIRED
++
+NO BROAD CAMERA PERMISSION UNLESS REQUIRED
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+ACCESSIBILITY
++
+WEB / PWA FALLBACK
++
+AUTH / TENANT / PERSONA ISOLATION
++
+RLS / RESOURCE AUTH PRESERVATION
++
+NO DOMAIN CHANGES
++
+NO CLOUD STORAGE MIGRATION
++
+NO PRODUCTION PROVIDER SETUP
++
+NO COMMIT / PUSH
+
+
+Continue from:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+PHASE 10 — CLOSED
+
+PHASE 11:
+Prompt 1 — COMPLETE
+Prompt 2 — COMPLETE
+Prompt 3 — COMPLETE
+Prompt 4 — COMPLETE
+
+CURRENT:
+Prompt 5 — NATIVE FILES + UPLOADS + DOWNLOADS
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 11 — Capacitor Native Completion
+
+CURRENT PROMPT:
+5 of approximately 10
+
+PHASE 11 COMPLETED BEFORE THIS PROMPT:
+4 / ~10
+
+PHASE 11 REMAINING AFTER SUCCESS:
+~5 / ~10
+
+Do not begin Prompt 6 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Make all source-backed file-selection, upload, private-download, open/share, and permission flows work correctly across:
+
+WEB
+PWA
+IOS
+ANDROID
+
+while preserving the existing private-storage security model and without creating a second native file-storage architecture.
+
+By the end of this Prompt:
+
+1. actual file-capability surfaces must be inventoried.
+2. file selection must work through the simplest secure cross-platform mechanism.
+3. native picker/plugin must be added only if actual Web input is insufficient.
+4. camera/photo access must be source-backed.
+5. permissions must be least-privilege.
+6. Android broad storage permission must not be used.
+7. iOS unnecessary privacy keys must not be added.
+8. selected local file references must be normalized safely.
+9. backend remains authority over upload acceptance.
+10. client MIME/extension checks remain UX only, not security authority.
+11. filenames must be handled safely.
+12. path traversal must be impossible.
+13. Unicode/bidi filenames must not corrupt extension display or authorization.
+14. upload progress must remain accurate.
+15. upload cancellation must not silently produce duplicate server artifacts.
+16. network/auth failure during upload must not blindly replay non-idempotently.
+17. multiple-file upload must handle partial failure explicitly.
+18. private files must remain private.
+19. native downloads must not require publicizing storage.
+20. report/export downloads must preserve Phase-9 authorization.
+21. signed URLs, if actual, must remain short-lived/authorized as designed.
+22. signed URLs must not become permanent cached secrets.
+23. native open/share may use temporary local artifacts.
+24. temp artifacts must be cleaned according to safe lifecycle.
+25. one user's local temp artifacts must not be surfaced to another user through app UI.
+26. logout must not leave app-indexed private file metadata accessible.
+27. User A→B must not expose A download/share history.
+28. cross-Tenant files must remain blocked.
+29. Platform Admin gets no implicit academic file access.
+30. Web/PWA file behavior must not regress.
+31. no cloud-storage provider migration should occur.
+32. no production storage configuration should be required.
+
+
+================================================================
+ABSOLUTE RULE 1 — CANONICAL STORAGE REMAINS SERVER-SIDE
+================================================================
+
+Device filesystem is NOT academic storage source of truth.
+
+Do not create:
+
+native file database
+device-synced academic folder
+native object-key authority
+offline canonical attachment store.
+
+
+================================================================
+ABSOLUTE RULE 2 — FILE PICKER OUTPUT IS UNTRUSTED INPUT
+================================================================
+
+Treat:
+
+name
+MIME
+extension
+size
+URI
+path
+
+as untrusted.
+
+Backend policy remains canonical.
+
+
+================================================================
+ABSOLUTE RULE 3 — MIME FROM CLIENT IS NOT SECURITY
+================================================================
+
+Do not trust `file.type`.
+
+Client validation is UX.
+
+Server validation remains authoritative.
+
+
+================================================================
+ABSOLUTE RULE 4 — EXTENSION IS NOT SECURITY
+================================================================
+
+`lecture.pdf.exe`
+or fake `.pdf`
+must not bypass backend type policy.
+
+
+================================================================
+ABSOLUTE RULE 5 — NEVER TRUST LOCAL PATH
+================================================================
+
+Never turn:
+
+content://...
+file://...
+/private/...
+/storage/...
+
+directly into canonical storage object key.
+
+
+================================================================
+ABSOLUTE RULE 6 — PRIVATE FILES STAY PRIVATE
+================================================================
+
+Do NOT:
+
+make bucket public
+expose persistent public URL
+disable download authorization
+put storage path in unrestricted DTO.
+
+
+================================================================
+ABSOLUTE RULE 7 — NO BROAD ANDROID STORAGE PERMISSION
+================================================================
+
+Do not request:
+
+MANAGE_EXTERNAL_STORAGE
+
+and avoid legacy READ/WRITE external storage where modern scoped/picker APIs suffice.
+
+
+================================================================
+ABSOLUTE RULE 8 — DO NOT REQUEST PHOTO/CAMERA PERMISSION WITHOUT NEED
+================================================================
+
+A generic document picker does not justify Camera or Photos permission.
+
+
+================================================================
+ABSOLUTE RULE 9 — NATIVE DOWNLOAD ≠ PERMANENT APP CACHE
+================================================================
+
+Use temporary/private device storage when opening/sharing where sufficient.
+
+Clean artifacts safely.
+
+
+================================================================
+ABSOLUTE RULE 10 — AUTH EXPIRY MUST NOT DUPLICATE UPLOADS
+================================================================
+
+No blind retry of a stateful upload/finalization request unless idempotency is proven.
+
+
+================================================================
+PART A — MASTER ARCHITECTURE FILE RE-READ
+================================================================
+
+1. Re-read authoritative source for:
+
+files.
+
+2. attachments.
+
+3. uploads.
+
+4. downloads.
+
+5. storage.
+
+6. camera.
+
+7. images.
+
+8. documents.
+
+9. share.
+
+10. exports.
+
+11. support attachments.
+
+12. Assignment attachments.
+
+13. Submission attachments.
+
+14. native picker.
+
+15. iOS Files.
+
+16. Android storage.
+
+17. permission policy.
+
+
+================================================================
+PART B — REUSE CLOSED STORAGE ARCHITECTURE
+================================================================
+
+Re-read actual Phase-5 implementation for:
+
+18. storage abstraction.
+
+19. file metadata.
+
+20. object/storage keys.
+
+21. authorization.
+
+22. upload endpoints.
+
+23. download endpoints.
+
+24. signed URLs / if actual.
+
+25. local storage provider.
+
+26. future Supabase provider boundary.
+
+Do not duplicate it.
+
+
+================================================================
+PART C — REUSE PHASE-9 EXPORT ARCHITECTURE
+================================================================
+
+Inspect actual:
+
+27. CSV downloads.
+
+28. XLSX / if supported.
+
+29. PDF / if supported.
+
+30. sync exports.
+
+31. async export artifacts / if actual.
+
+32. private download authority.
+
+33. expiry.
+
+34. filename/header protections.
+
+Native behavior must render/open/share those artifacts without changing export semantics.
+
+
+================================================================
+PART D — FILE SURFACE INVENTORY
+================================================================
+
+Search actual product for all file surfaces:
+
+35. Assignment instructor attachments.
+
+36. Student submissions.
+
+37. Support attachments.
+
+38. profile/avatar / if actual.
+
+39. institution logo/branding / if actual.
+
+40. content/admin resources.
+
+41. reports/exports.
+
+42. audit exports / if actual.
+
+43. calendar files / if actual.
+
+44. other actual upload/download surfaces.
+
+Classify each.
+
+
+================================================================
+PART E — CAPABILITY MATRIX
+================================================================
+
+Build internal matrix:
+
+SURFACE
+WEB SELECT
+IOS SELECT
+ANDROID SELECT
+UPLOAD
+DOWNLOAD
+OPEN
+SHARE
+CAMERA?
+PHOTO LIBRARY?
+PERMISSIONS
+AUTH SCOPE
+
+Do not create giant standalone report.
+
+
+================================================================
+PART F — CURRENT WEB FILE INPUT
+================================================================
+
+Audit actual `<input type="file">` usage.
+
+45. accept.
+
+46. multiple.
+
+47. capture.
+
+48. size checks.
+
+49. disabled state.
+
+50. reselect same file.
+
+51. drag/drop.
+
+52. mobile browser behavior.
+
+
+================================================================
+PART G — STANDARD FILE INPUT FIRST
+================================================================
+
+If standard Web file input inside Capacitor gives sufficient native OS picker behavior:
+
+53. KEEP IT.
+
+Do not add native picker just because it exists.
+
+
+================================================================
+PART H — NATIVE PICKER DECISION
+================================================================
+
+Add/use native Document/File Picker only if actual requirements prove Web input insufficient, such as source-backed need for:
+
+54. native Files/document-provider integration not working reliably.
+
+55. multiple URI handling unsupported by current input.
+
+56. native file metadata/access requirement.
+
+57. native share/open workflow.
+
+Document why.
+
+
+================================================================
+PART I — OFFICIAL / COMMUNITY PLUGIN POLICY
+================================================================
+
+Prefer maintained official/current compatible capability where sufficient.
+
+If community plugin is necessary:
+
+58. verify Capacitor-major compatibility.
+
+59. inspect maintenance.
+
+60. inspect permissions.
+
+61. avoid plugin with broad storage access if system picker can solve.
+
+
+================================================================
+PART J — PICKER RETURN NORMALIZATION
+================================================================
+
+Normalize selected file into application-facing representation containing only necessary data, conceptually:
+
+62. display name.
+
+63. size if known.
+
+64. MIME if known.
+
+65. Blob/File/binary source.
+
+66. ephemeral local URI if required.
+
+Do not expose raw platform path throughout UI.
+
+
+================================================================
+PART K — FILE URI HANDLING
+================================================================
+
+Audit:
+
+67. `file://`.
+
+68. `content://`.
+
+69. blob/object URL.
+
+70. Web File/Blob.
+
+71. native temp URI.
+
+Use platform APIs to safely access data.
+
+Do not string-concatenate local paths.
+
+
+================================================================
+PART L — ANDROID CONTENT URI
+================================================================
+
+Modern Android pickers commonly return provider-backed content URIs.
+
+72. do not assume filesystem path exists.
+
+73. do not try to manually derive `/storage/emulated/0/...`.
+
+74. use supported content access mechanism.
+
+75. respect temporary URI access lifecycle.
+
+
+================================================================
+PART M — IOS FILE PROVIDERS
+================================================================
+
+Files may come from:
+
+76. local device.
+
+77. iCloud Drive.
+
+78. third-party file provider.
+
+Do not assume local permanent physical path.
+
+Copy/read only as needed.
+
+
+================================================================
+PART N — SECURITY-SCOPED URL
+================================================================
+
+If current iOS/native picker requires security-scoped resource handling:
+
+79. use plugin/platform abstraction correctly.
+
+80. release access.
+
+Do not implement raw native code unless actual plugin requires.
+
+
+================================================================
+PART O — PICKER CANCELLATION
+================================================================
+
+User cancels:
+
+81. no error toast unless actual UX wants neutral handling.
+
+82. no stale "uploading".
+
+83. no zero-byte artifact.
+
+
+================================================================
+PART P — DOUBLE PICKER
+================================================================
+
+Rapid tap should not open multiple pickers or create duplicate upload attempt.
+
+Use minimal pending guard.
+
+
+================================================================
+PART Q — MULTIPLE SELECTION
+================================================================
+
+If surface supports multiple:
+
+84. preserve selection order only if meaningful.
+
+85. enforce max count if canonical policy exists.
+
+86. validate each file.
+
+87. report individual failures.
+
+Do not fail all automatically unless current product policy says atomic.
+
+
+================================================================
+PART R — SAME FILE RESELECTION
+================================================================
+
+After success/failure/cancel:
+
+88. user should be able to select the same file again.
+
+Reset input correctly.
+
+
+================================================================
+PART S — ACCEPT ATTRIBUTE
+================================================================
+
+Use accept for UX guidance.
+
+Do not treat it as security.
+
+
+================================================================
+PART T — CLIENT FILE SIZE
+================================================================
+
+Client may reject obviously oversized files using canonical/shared maximum.
+
+But backend remains authority.
+
+
+================================================================
+PART U — CANONICAL FILE LIMIT
+================================================================
+
+Reuse actual source-backed limit from repository.
+
+Do not invent a smaller native-only limit.
+
+
+================================================================
+PART V — MIME NORMALIZATION
+================================================================
+
+Handle missing/empty MIME.
+
+Do not assume all native providers return accurate MIME.
+
+
+================================================================
+PART W — EXTENSION NORMALIZATION
+================================================================
+
+Use safe final extension extraction for display only.
+
+Do not permit path separators.
+
+
+================================================================
+PART X — FILENAME SAFETY
+================================================================
+
+Test names:
+
+89. Arabic.
+
+90. English.
+
+91. mixed.
+
+92. spaces.
+
+93. long names.
+
+94. multiple dots.
+
+95. no extension.
+
+96. dotfile-like.
+
+97. emoji.
+
+98. combining Unicode.
+
+99. RTL text.
+
+100. bidi controls.
+
+101. slash.
+
+102. backslash.
+
+103. colon.
+
+104. null-like characters.
+
+105. CR/LF.
+
+106. quotes.
+
+
+================================================================
+PART Y — CANONICAL STORAGE NAME
+================================================================
+
+Do not use raw client filename as object key if current architecture already uses generated safe keys.
+
+Preserve canonical storage-key generation.
+
+
+================================================================
+PART Z — DISPLAY NAME
+================================================================
+
+Original filename may be stored/displayed according to current schema after normalization/safety policy.
+
+Do not mutate more than required.
+
+
+================================================================
+PART AA — PATH TRAVERSAL
+================================================================
+
+Block dangerous path interpretation:
+
+107. `../`.
+
+108. `..\`.
+
+109. encoded traversal.
+
+110. absolute paths.
+
+111. device paths.
+
+112. URL-style paths.
+
+Storage provider must treat canonical generated key, not raw name.
+
+
+================================================================
+PART AB — CONTENT-DISPOSITION SAFETY
+================================================================
+
+Preserve Phase-9 filename/header protections.
+
+Test:
+
+113. CRLF.
+
+114. quotes.
+
+115. non-ASCII.
+
+116. Arabic.
+
+117. extremely long filename.
+
+
+================================================================
+PART AC — UPLOAD PIPELINE INVENTORY
+================================================================
+
+Inspect actual upload flow:
+
+118. direct multipart to API.
+
+119. presigned upload / if actual.
+
+120. local provider upload.
+
+121. metadata creation.
+
+122. finalization.
+
+123. transaction boundaries.
+
+124. orphan cleanup.
+
+125. upload ID/idempotency if any.
+
+
+================================================================
+PART AD — DO NOT REWRITE UPLOAD PIPELINE
+================================================================
+
+Native selection should feed existing upload service wherever possible.
+
+
+================================================================
+PART AE — MULTIPART
+================================================================
+
+If existing API uses multipart:
+
+126. native binary must be converted/provided correctly.
+
+127. preserve form field names.
+
+128. preserve metadata validation.
+
+129. preserve CSRF/auth.
+
+130. no base64 unless genuinely required.
+
+
+================================================================
+PART AF — BASE64 POLICY
+================================================================
+
+Do NOT convert large files to Base64 merely for convenience.
+
+Reasons:
+
+memory overhead
+size overhead
+mobile instability.
+
+Use Blob/File/stream/native upload mechanism supported by current stack.
+
+
+================================================================
+PART AG — MEMORY PRESSURE
+================================================================
+
+Avoid reading multi-GB source-backed maximum entirely into JS memory if actual app supports very large files.
+
+Use existing scalable upload architecture.
+
+If current upload architecture itself cannot safely handle source-backed large files:
+identify real blocker and fix within existing storage design rather than building native public upload shortcut.
+
+
+================================================================
+PART AH — LARGE FILES
+================================================================
+
+Test practical representative sizes according to repository limits.
+
+Do not create actual multi-GB fixtures if environment impractical.
+
+Use controlled mocks/integration boundaries for huge-size policy.
+
+
+================================================================
+PART AI — UPLOAD PROGRESS
+================================================================
+
+Use actual upload transport capability.
+
+131. percent only when total known.
+
+132. indeterminate when unknown.
+
+133. 0/100 correct.
+
+134. no fake timer progress.
+
+
+================================================================
+PART AJ — MULTIPLE UPLOAD PROGRESS
+================================================================
+
+If multiple files:
+
+135. per-file status.
+
+136. aggregate only if meaningful.
+
+137. one failure should not incorrectly mark all successful.
+
+
+================================================================
+PART AK — UPLOAD STATES
+================================================================
+
+Canonical:
+
+selected
+validating
+uploading
+processing/finalizing if actual
+success
+failed
+cancelled
+
+Do not invent state if pipeline does not have it.
+
+
+================================================================
+PART AL — UPLOAD CANCELLATION
+================================================================
+
+If actual transport supports cancel:
+
+138. abort client transfer.
+
+139. server partial/orphan handling follows canonical design.
+
+140. UI becomes cancelled.
+
+141. no automatic restart.
+
+
+================================================================
+PART AM — CANCELLATION WITHOUT SERVER GUARANTEE
+================================================================
+
+Client abort does not always mean server didn't receive data.
+
+After uncertain completion:
+refetch canonical attachment/resource state before user retries if needed.
+
+
+================================================================
+PART AN — UPLOAD RETRY
+================================================================
+
+Retry must avoid duplicate artifact.
+
+Use:
+
+existing upload ID
+idempotency key
+canonical refetch
+or proven create semantics
+
+if available.
+
+Do not blindly repeat multipart POST after timeout.
+
+
+================================================================
+PART AO — AUTH EXPIRY BEFORE UPLOAD
+================================================================
+
+If token expires before request:
+
+142. canonical refresh first.
+
+143. one upload.
+
+
+================================================================
+PART AP — AUTH EXPIRY DURING UPLOAD
+================================================================
+
+If server returns 401:
+
+144. do not automatically replay entire stateful upload unless safe/idempotent.
+
+145. preserve selected file reference if still accessible.
+
+146. refresh auth.
+
+147. refetch resource state.
+
+148. allow explicit retry if needed.
+
+
+================================================================
+PART AQ — 403 DURING UPLOAD
+================================================================
+
+No auth refresh.
+
+Show forbidden.
+
+No file metadata should be created.
+
+
+================================================================
+PART AR — 409 DURING UPLOAD
+================================================================
+
+Handle actual conflict/idempotency semantics.
+
+No duplicate attachment.
+
+
+================================================================
+PART AS — 413 / FILE TOO LARGE
+================================================================
+
+If API uses 413:
+
+149. normalize localized file-too-large UX.
+
+150. preserve exact canonical max if safe to disclose.
+
+No generic 500.
+
+
+================================================================
+PART AT — 415 / UNSUPPORTED TYPE
+================================================================
+
+Normalize appropriately if actual API uses it.
+
+
+================================================================
+PART AU — NETWORK DROP DURING UPLOAD
+================================================================
+
+151. no blind auto-retry.
+
+152. status becomes failed/uncertain.
+
+153. canonical refetch where needed.
+
+154. explicit retry.
+
+
+================================================================
+PART AV — APP BACKGROUND DURING UPLOAD
+================================================================
+
+Prompt 6 handles full lifecycle.
+
+Prompt 5 must at minimum avoid claiming background upload durability unless actually supported.
+
+Do not add background-transfer framework here unless Master Architecture specifically requires it.
+
+
+================================================================
+PART AW — APP KILL DURING UPLOAD
+================================================================
+
+Do not claim upload continues.
+
+On next start:
+canonical server state/refetch determines outcome.
+
+No local "success" assumption.
+
+
+================================================================
+PART AX — UPLOAD DUPLICATE PREVENTION
+================================================================
+
+Test:
+
+155. double click.
+
+156. Enter + click where applicable.
+
+157. same file repeated.
+
+158. auth refresh.
+
+159. timeout retry.
+
+160. resume.
+
+No unintended duplicate artifact.
+
+
+================================================================
+PART AY — TENANT SCOPE
+================================================================
+
+Upload metadata/resource ownership derives from authorized server resource.
+
+Do not trust client tenantId beyond canonical schema/resource auth.
+
+
+================================================================
+PART AZ — PERSONA SCOPE
+================================================================
+
+Native picker does not broaden:
+
+Student
+Teacher
+Admin
+
+capabilities.
+
+
+================================================================
+PART BA — STUDENT UPLOAD
+================================================================
+
+Student may upload only source-authorized surfaces, e.g. actual submission/support flows.
+
+No Teacher/Admin attachment endpoint access.
+
+
+================================================================
+PART BB — TEACHER UPLOAD
+================================================================
+
+Only managed Offering/resource scope.
+
+
+================================================================
+PART BC — TENANT ADMIN UPLOAD
+================================================================
+
+Own Tenant configuration/content scope only.
+
+
+================================================================
+PART BD — PLATFORM ADMIN
+================================================================
+
+No implicit academic file upload/download access simply due platform role.
+
+
+================================================================
+PART BE — PRIVATE DOWNLOAD PIPELINE INVENTORY
+================================================================
+
+Inspect actual:
+
+161. authenticated endpoint.
+
+162. streaming.
+
+163. signed URL.
+
+164. temp URL.
+
+165. content disposition.
+
+166. storage provider.
+
+167. authorization checks.
+
+
+================================================================
+PART BF — PRIVATE DOWNLOAD AUTHORITY
+================================================================
+
+Every native download begins with same canonical authorization.
+
+Do not use raw object key as download authority.
+
+
+================================================================
+PART BG — SIGNED URLS
+================================================================
+
+If actual:
+
+168. generated only after authorization.
+
+169. bounded expiry.
+
+170. scoped to file/object.
+
+171. HTTPS future production.
+
+172. not logged.
+
+173. not permanently stored client-side.
+
+174. not reused beyond expiry.
+
+
+================================================================
+PART BH — SIGNED URL NATIVE OPEN
+================================================================
+
+If temporary URL can be opened externally:
+
+175. evaluate whether auth/sensitive URL may appear in browser history/logs.
+
+Prefer download-to-temp then open/share if privacy model requires.
+
+
+================================================================
+PART BI — DOWNLOAD TO MEMORY
+================================================================
+
+Small files may use Blob.
+
+Do not force huge exports/files fully into JS memory.
+
+
+================================================================
+PART BJ — DOWNLOAD TO TEMP FILE
+================================================================
+
+If native open/share requires local path:
+
+176. use app-private/cache temp location.
+
+177. random/canonical safe filename.
+
+178. extension preserved safely where needed.
+
+179. no raw object key exposure.
+
+
+================================================================
+PART BK — TEMP FILE DIRECTORY
+================================================================
+
+Prefer cache/temp area for ephemeral open/share.
+
+Do not put private download into public Documents directory unless user explicitly chooses Save/Export and source requires.
+
+
+================================================================
+PART BL — IOS FILE STORAGE
+================================================================
+
+Understand actual Files/share workflow.
+
+180. temp file may be shared/opened.
+
+181. user may choose save destination via system sheet if supported.
+
+No broad directory access required.
+
+
+================================================================
+PART BM — ANDROID SCOPED STORAGE
+================================================================
+
+Use:
+
+system picker
+share intent
+app-private cache
+MediaStore / document creation only if source requires
+
+rather than broad filesystem access.
+
+
+================================================================
+PART BN — MANAGE_EXTERNAL_STORAGE
+================================================================
+
+Must remain:
+NOT REQUESTED.
+
+
+================================================================
+PART BO — LEGACY WRITE_EXTERNAL_STORAGE
+================================================================
+
+Avoid for modern targets unless actual legacy support makes it unavoidable and source requires.
+
+Prefer scoped APIs.
+
+
+================================================================
+PART BP — DOWNLOAD DESTINATION
+================================================================
+
+Classify user action:
+
+182. OPEN.
+
+183. SHARE.
+
+184. SAVE/EXPORT.
+
+These are not necessarily the same implementation.
+
+
+================================================================
+PART BQ — OPEN FILE
+================================================================
+
+If source requires:
+
+185. download authorized file to temporary safe local artifact.
+
+186. invoke native viewer/open mechanism.
+
+187. handle no compatible app.
+
+188. no raw native exception.
+
+
+================================================================
+PART BR — SHARE FILE
+================================================================
+
+If source-backed:
+
+189. authorized download/local artifact.
+
+190. invoke OS share sheet.
+
+191. no extra broad permission.
+
+192. app remains stable after return.
+
+
+================================================================
+PART BS — SAVE FILE
+================================================================
+
+If source requires explicit save:
+
+193. use system document destination where practical.
+
+194. user chooses location.
+
+195. no arbitrary write to shared external storage.
+
+
+================================================================
+PART BT — SHARE TEXT VS SHARE FILE
+================================================================
+
+Keep file share capability distinct from general URL/text share.
+
+No accidental signed URL sharing if requirement is sharing the file itself.
+
+
+================================================================
+PART BU — EXTERNAL VIEWER
+================================================================
+
+Temporary private file may leave app sandbox through user-selected viewer/share.
+
+This is explicit user action.
+
+Do not automatically open unrelated external app.
+
+
+================================================================
+PART BV — NO VIEWER
+================================================================
+
+196. safe localized error.
+
+197. offer Save/Share if source allows.
+
+No crash.
+
+
+================================================================
+PART BW — FILE TYPE OPENING
+================================================================
+
+Use actual MIME/extension for OS hint only.
+
+Do not execute arbitrary binary.
+
+
+================================================================
+PART BX — EXECUTABLE FILES
+================================================================
+
+If storage policy allows arbitrary files, Native app must not try to execute.
+
+Only open through safe OS document handling.
+
+
+================================================================
+PART BY — HTML/SVG ACTIVE CONTENT
+================================================================
+
+Do not render arbitrary uploaded HTML/SVG inside privileged app DOM without sanitization/current storage policy.
+
+Native download/open should not convert it into trusted app content.
+
+
+================================================================
+PART BZ — PDF
+================================================================
+
+If current product downloads PDFs:
+native open/share may use external viewer/system.
+
+Do not create a new PDF editor/viewer in this prompt unless Education Template source already requires one.
+
+This phase is transport/device handling.
+
+
+================================================================
+PART CA — IMAGE PREVIEW
+================================================================
+
+If current app previews images:
+preserve existing sanitized/private URL strategy.
+
+Do not add Camera merely because images exist.
+
+
+================================================================
+PART CB — CAMERA SOURCE AUDIT
+================================================================
+
+Determine actual requirement.
+
+If no actual capture feature:
+Camera = N/A.
+
+Do not add plugin/permission.
+
+
+================================================================
+PART CC — CAMERA CAPTURE
+================================================================
+
+If explicitly source-backed:
+
+198. request camera contextually.
+
+199. handle denied.
+
+200. handle restricted.
+
+201. handle cancelled.
+
+202. resulting image is untrusted upload input.
+
+203. metadata handled safely.
+
+204. no automatic permanent gallery save unless source requires.
+
+
+================================================================
+PART CD — PHOTO LIBRARY SOURCE AUDIT
+================================================================
+
+If standard file picker can select images:
+prefer picker with no broad photo access.
+
+Only direct Photos API if source needs it.
+
+
+================================================================
+PART CE — LIMITED PHOTO ACCESS IOS
+================================================================
+
+If direct Photos access actual:
+handle limited selection semantics.
+
+Do not demand "full access" without need.
+
+
+================================================================
+PART CF — ANDROID PHOTO PICKER
+================================================================
+
+Prefer modern system Photo Picker where applicable rather than broad READ_MEDIA_IMAGES.
+
+
+================================================================
+PART CG — PHOTO PERMISSION DENIAL
+================================================================
+
+Localized safe UX.
+
+Do not block unrelated document upload.
+
+
+================================================================
+PART CH — CAMERA PERMISSION DENIAL
+================================================================
+
+Offer regular file picker if product permits.
+
+Do not repeatedly prompt.
+
+
+================================================================
+PART CI — PERMISSION PROMPT TIMING
+================================================================
+
+Never request Camera/Photos at app launch.
+
+Only at user action requiring it.
+
+
+================================================================
+PART CJ — IOS PRIVACY STRINGS
+================================================================
+
+Only source-backed native capabilities get usage descriptions.
+
+205. clear.
+
+206. user-facing.
+
+207. English/Arabic localization if app/native resources require.
+
+208. no unused microphone/location descriptions.
+
+
+================================================================
+PART CK — ANDROID PERMISSIONS
+================================================================
+
+Audit final manifest after plugins.
+
+209. INTERNET normal.
+
+210. camera only if actual.
+
+211. notification not this prompt unless existing.
+
+212. photo/media only if actual/direct.
+
+213. no location.
+
+214. no microphone.
+
+215. no broad storage.
+
+unless source explicitly requires.
+
+
+================================================================
+PART CL — PLUGIN-ADDED PERMISSIONS
+================================================================
+
+Plugins may inject permissions.
+
+Inspect merged manifest where tooling allows.
+
+Do not assume package install is permission-neutral.
+
+
+================================================================
+PART CM — IOS PLUGIN PRIVACY
+================================================================
+
+Inspect generated plist/privacy manifests after sync.
+
+No accidental usage descriptions.
+
+
+================================================================
+PART CN — SHARE PLUGIN
+================================================================
+
+If native file sharing required and official compatible Share plugin is absent:
+
+216. prove requirement.
+
+217. use minimal compatible official plugin.
+
+218. no unrelated permission.
+
+
+================================================================
+PART CO — FILESYSTEM PLUGIN
+================================================================
+
+If temporary native file creation is required and official Filesystem capability is absent:
+
+219. justify.
+
+220. use app-private/cache directory.
+
+221. do not become canonical storage layer.
+
+
+================================================================
+PART CP — FILE OPENER PLUGIN
+================================================================
+
+Only add if source needs "open with external viewer" and existing OS/share mechanisms cannot satisfy.
+
+Prefer minimal maintained solution.
+
+Avoid dependency if Share sheet suffices.
+
+
+================================================================
+PART CQ — FILE PICKER PLUGIN
+================================================================
+
+Only if native picker genuinely needed beyond HTML input.
+
+Do not install speculatively.
+
+
+================================================================
+PART CR — CAMERA PLUGIN
+================================================================
+
+Only source-backed.
+
+
+================================================================
+PART CS — HTTP PLUGIN
+================================================================
+
+Do not switch file downloads/uploads to native HTTP merely for convenience unless current fetch/WebView transport cannot safely support required binary handling.
+
+If needed:
+must preserve Prompt-3 auth/session architecture.
+
+
+================================================================
+PART CT — AUTH WITH NATIVE DOWNLOAD
+================================================================
+
+If browser fetch handles private endpoint:
+reuse API client/session.
+
+If native transfer adapter required:
+ensure same authorization and secure session model.
+
+Do not expose refresh token.
+
+
+================================================================
+PART CU — CSRF WITH UPLOAD
+================================================================
+
+Stateful upload/finalization follows canonical CSRF policy.
+
+Do not exempt multipart Native request.
+
+
+================================================================
+PART CV — DOWNLOAD GET + CSRF
+================================================================
+
+Do not invent CSRF requirement if existing canonical safe GET does not require it.
+
+Preserve current policy.
+
+
+================================================================
+PART CW — DOWNLOAD AUTH EXPIRY
+================================================================
+
+If access expires before private download:
+
+222. canonical refresh.
+
+223. safe GET may retry if semantics allow.
+
+224. one download.
+
+No duplicate export creation.
+
+
+================================================================
+PART CX — EXPORT CREATE VS EXPORT DOWNLOAD
+================================================================
+
+Important distinction:
+
+CREATE EXPORT ARTIFACT
+= stateful mutation.
+
+DOWNLOAD EXISTING EXPORT
+= authorized read.
+
+Do not conflate retry behavior.
+
+
+================================================================
+PART CY — REPORT EXPORT NATIVE FLOW
+================================================================
+
+Representative:
+
+User taps Export
+      │
+      ▼
+Phase-9 export pipeline
+      │
+      ▼
+artifact ready
+      │
+      ▼
+authorized download
+      │
+      ▼
+native temp file
+      │
+      ├── Open
+      ├── Share
+      └── Save if supported
+
+
+No second report renderer on Native.
+
+
+================================================================
+PART CZ — CSV
+================================================================
+
+Preserve encoding/CSV formula defenses.
+
+Native file handling must not decode/rewrite CSV content unnecessarily.
+
+
+================================================================
+PART DA — XLSX
+================================================================
+
+Treat as binary.
+
+Do not round-trip through text/Base64 unnecessarily.
+
+
+================================================================
+PART DB — PDF
+================================================================
+
+Treat as binary.
+
+No native regeneration.
+
+
+================================================================
+PART DC — FILENAME LOCALIZATION
+================================================================
+
+Human-friendly download filename may be localized only if existing export/storage architecture permits.
+
+Canonical object key unchanged.
+
+
+================================================================
+PART DD — ARABIC FILENAMES
+================================================================
+
+Test:
+
+225. Arabic report filename.
+
+226. Arabic Assignment attachment.
+
+227. mixed digits.
+
+228. bidi.
+
+228. extension remains readable.
+
+229. actual saved/opened file retains safe name.
+
+
+================================================================
+PART DE — DUPLICATE FILENAMES
+================================================================
+
+Saving to user-chosen destination:
+allow OS/system destination behavior to resolve duplicates.
+
+Do not overwrite silently unless explicit user choice.
+
+
+================================================================
+PART DF — TEMP FILE COLLISIONS
+================================================================
+
+Use unique temp path/key.
+
+Do not use raw filename as unique identifier.
+
+
+================================================================
+PART DG — TEMP FILE CLEANUP
+================================================================
+
+Define actual lifecycle:
+
+230. after share/open.
+
+231. after app start cleanup.
+
+232. cache eviction.
+
+233. logout cleanup for app-tracked private temp artifacts where appropriate.
+
+Avoid deleting file before external viewer receives it.
+
+
+================================================================
+PART DH — TEMP CLEANUP FAILURE
+================================================================
+
+Non-critical cleanup failure should not expose raw error to user.
+
+Avoid unbounded accumulation.
+
+Log safely if necessary without sensitive URL/token.
+
+
+================================================================
+PART DI — PROCESS KILL
+================================================================
+
+Old cache/temp artifacts may remain.
+
+On next app start:
+safe opportunistic cleanup according to app-owned directory.
+
+Do not scan/delete user Documents.
+
+
+================================================================
+PART DJ — USER A→B TEMP PRIVACY
+================================================================
+
+234. User A downloads private file.
+
+235. logout.
+
+236. User B logs in.
+
+App UI/history must not offer A file.
+
+If app-private temp persists, either safely clear identity-associated private temp artifacts or ensure unindexed/unreachable and cleanup policy.
+
+Do not delete files explicitly saved by user to external Documents.
+
+
+================================================================
+PART DK — TENANT A→B TEMP PRIVACY
+================================================================
+
+Same app-internal recent/share state must not surface A file in B context.
+
+
+================================================================
+PART DL — SHARE HISTORY
+================================================================
+
+Do not build custom in-app "recent shared files" unless source requires.
+
+OS share history is outside app authority.
+
+
+================================================================
+PART DM — DOWNLOAD HISTORY
+================================================================
+
+Do not create DB/device history merely for Native.
+
+
+================================================================
+PART DN — CACHE DIRECTORY
+================================================================
+
+Private ephemeral files:
+cache/private app directory.
+
+No public world-readable path.
+
+
+================================================================
+PART DO — PUBLIC DIRECTORY
+================================================================
+
+Only when user explicitly requests Save and platform/system API places it there.
+
+Do not silently copy every download publicly.
+
+
+================================================================
+PART DP — BACKUP POLICY
+================================================================
+
+Avoid intentionally placing short-lived sensitive artifacts into directories intended for long-term backup.
+
+Use cache/temp semantics.
+
+
+================================================================
+PART DQ — IOS ICLOUD BACKUP
+================================================================
+
+If Filesystem plugin uses persistent app Documents:
+avoid for temp private artifacts.
+
+No need for custom backup exclusion if using cache appropriately.
+
+
+================================================================
+PART DR — ANDROID BACKUP
+================================================================
+
+Same principle.
+
+
+================================================================
+PART DS — APP UNINSTALL
+================================================================
+
+App-private temp files are removed by OS.
+
+No custom handling required.
+
+
+================================================================
+PART DT — SIGNED URL LOGGING
+================================================================
+
+Do not log:
+
+237. entire signed URL.
+
+238. query signature.
+
+239. token.
+
+240. storage private path.
+
+
+================================================================
+PART DU — SIGNED URL IN ROUTER
+================================================================
+
+Do not navigate app route to signed URL.
+
+Use file adapter.
+
+
+================================================================
+PART DV — SIGNED URL IN SHARE
+================================================================
+
+Do not share signed URL when user intent is sharing file unless source explicitly wants link sharing and authorization semantics support it.
+
+
+================================================================
+PART DW — AUTHORIZED LINK SHARING
+================================================================
+
+If product later supports shareable links:
+that is a separate domain feature.
+
+Do not invent now.
+
+
+================================================================
+PART DX — FILE PREVIEW AUTH
+================================================================
+
+If current browser preview uses object URL/private Blob:
+revoke object URL when no longer needed.
+
+Do not leak indefinitely.
+
+
+================================================================
+PART DY — OBJECT URL CLEANUP
+================================================================
+
+241. image preview.
+
+242. PDF preview if actual.
+
+243. failed upload preview.
+
+Revoke when component/resource ends.
+
+
+================================================================
+PART DZ — BLOB URL SECURITY
+================================================================
+
+Do not treat blob URL as durable download reference.
+
+Do not persist it.
+
+
+================================================================
+PART EA — LARGE BLOB MEMORY
+================================================================
+
+Avoid keeping multiple huge Blob copies.
+
+Use streaming/current transport where possible.
+
+
+================================================================
+PART EB — FILE HASHING
+================================================================
+
+Do not add full-file client hashing unless canonical upload/idempotency architecture requires.
+
+It can be expensive on mobile.
+
+
+================================================================
+PART EC — DUPLICATE DETECTION
+================================================================
+
+Do not invent content deduplication feature.
+
+Prevent only accidental duplicate mutation.
+
+
+================================================================
+PART ED — MALWARE SCANNING
+================================================================
+
+Do not pretend client can determine file is safe.
+
+If source/backend lacks malware scanning:
+document as future security/provider concern only if architecture requires.
+
+Do not upload to external scanner now.
+
+
+================================================================
+PART EE — SERVER CONTENT VALIDATION
+================================================================
+
+Reverify existing backend validation remains.
+
+Do not weaken to accommodate Native provider MIME differences.
+
+If MIME can legitimately be missing:
+backend should use its canonical validation/fallback approach rather than blindly trust extension.
+
+
+================================================================
+PART EF — ZERO-BYTE FILE
+================================================================
+
+Test according to current policy.
+
+If invalid:
+reject clearly.
+
+
+================================================================
+PART EG — TRUNCATED FILE
+================================================================
+
+Do not mark upload success until server/storage canonical completion returns.
+
+
+================================================================
+PART EH — MULTIPART BOUNDARY ATTACK
+================================================================
+
+Use standard FormData/library.
+
+Do not manually concatenate multipart strings.
+
+
+================================================================
+PART EI — FILENAME HEADER INJECTION
+================================================================
+
+Client filename cannot add headers.
+
+Backend remains safe.
+
+
+================================================================
+PART EJ — FILE METADATA MASS ASSIGNMENT
+================================================================
+
+Do not permit client to set:
+
+244. storageKey.
+
+245. ownerId.
+
+246. tenantId.
+
+247. uploadedBy.
+
+248. visibility.
+
+249. authorized roles.
+
+250. checksum authority.
+
+unless specific canonical schema permits safe field.
+
+
+================================================================
+PART EK — ATTACHMENT RESOURCE BINDING
+================================================================
+
+Upload must bind to authorized canonical:
+
+Assignment
+Submission
+Support Case
+etc.
+
+No arbitrary resourceType/resourceId bypass if API accepts polymorphic attachment target.
+
+Validate strict allowlist + authorization.
+
+
+================================================================
+PART EL — CROSS-RESOURCE ATTACHMENT
+================================================================
+
+Student cannot attach to another Student's Submission by changing ID.
+
+
+================================================================
+PART EM — ORPHAN FILE
+================================================================
+
+If upload succeeds but metadata transaction fails:
+use existing cleanup architecture.
+
+Do not leave public orphan.
+
+If local provider supports cleanup, preserve.
+
+
+================================================================
+PART EN — METADATA CREATED BEFORE BINARY
+================================================================
+
+If actual architecture uses pending metadata:
+ensure failed upload cannot appear as downloadable complete file.
+
+
+================================================================
+PART EO — FILE STATUS
+================================================================
+
+Use actual states if canonical schema has them.
+
+Do not invent states without DB need.
+
+
+================================================================
+PART EP — NO DB MIGRATION EXPECTATION
+================================================================
+
+Prompt 5 should normally require:
+0 migration.
+
+Do not create Native-specific file table.
+
+
+================================================================
+PART EQ — STORAGE PROVIDER NEUTRALITY
+================================================================
+
+Native file adapter must not import local-storage-provider internals.
+
+It communicates through application/API layer.
+
+
+================================================================
+PART ER — FUTURE SUPABASE COMPATIBILITY
+================================================================
+
+Do not hardcode native behavior to current local filesystem backend.
+
+Future private provider should remain transparent through API.
+
+
+================================================================
+PART ES — LOCAL-FIRST
+================================================================
+
+All implementation/tests should work against current local provider/local PostgreSQL.
+
+No production bucket required.
+
+
+================================================================
+PART ET — FILE DOWNLOAD API RESPONSE
+================================================================
+
+Preserve:
+
+252. content type.
+
+253. content length if actual.
+
+254. content disposition.
+
+255. cache-control/private.
+
+256. no-store where sensitive/source-defined.
+
+257. auth.
+
+
+================================================================
+PART EU — HTTP CACHE
+================================================================
+
+Private authenticated file responses should not become public cache.
+
+Reverify current headers.
+
+
+================================================================
+PART EV — SERVICE WORKER
+================================================================
+
+If PWA service worker exists:
+private download responses must not be cached by service worker unexpectedly.
+
+Native app should not serve stale private files from SW.
+
+
+================================================================
+PART EW — RANGE REQUESTS
+================================================================
+
+If current storage/download supports ranges for large media/PDF:
+preserve.
+
+Do not implement from scratch unless required by existing feature.
+
+
+================================================================
+PART EX — STREAM ABORT
+================================================================
+
+Client cancellation should free resources where transport supports.
+
+No stuck loading state.
+
+
+================================================================
+PART EY — FILE PICKER ACCESSIBILITY
+================================================================
+
+258. visible label.
+
+259. accessible button.
+
+260. status announcements.
+
+261. errors associated.
+
+262. multiple-file list navigable.
+
+
+================================================================
+PART EZ — UPLOAD PROGRESS ACCESSIBILITY
+================================================================
+
+263. aria progress semantics where actual.
+
+264. success/failure announcement.
+
+265. no rapid spam every 1% to screen reader.
+
+
+================================================================
+PART FA — DOWNLOAD ACCESSIBILITY
+================================================================
+
+266. open/share/download actions named.
+
+267. disabled/pending state.
+
+268. no icon-only unlabeled actions.
+
+
+================================================================
+PART FB — SHARE SHEET ACCESSIBILITY
+================================================================
+
+Native OS handles sheet.
+
+App trigger remains accessible.
+
+
+================================================================
+PART FC — CAMERA ACCESSIBILITY
+================================================================
+
+If actual:
+button label describes action.
+
+No auto-launch at page load.
+
+
+================================================================
+PART FD — LOCALIZATION
+================================================================
+
+Any new UI strings require en/ar:
+
+269. Choose file.
+
+270. Choose files.
+
+271. Take photo / if actual.
+
+272. Choose photo / if actual.
+
+273. Uploading.
+
+274. Upload failed.
+
+275. Retry.
+
+276. Cancel.
+
+277. File too large.
+
+278. Unsupported file.
+
+279. Downloading.
+
+280. Opening.
+
+281. Sharing.
+
+282. Cannot open file.
+
+283. Permission denied.
+
+284. Partial upload failure.
+
+285. Save file / if actual.
+
+
+================================================================
+PART FE — PLURALIZATION
+================================================================
+
+File count strings use i18n pluralization.
+
+Arabic plural forms where relevant.
+
+
+================================================================
+PART FF — RTL
+================================================================
+
+286. upload list.
+
+287. filenames bidi-isolated.
+
+288. progress.
+
+289. actions.
+
+290. share/open icons non-directional.
+
+291. extension readable.
+
+
+================================================================
+PART FG — FILENAME BIDI
+================================================================
+
+Use `dir="auto"`/bidi isolation where appropriate for display.
+
+Do not mutate underlying filename.
+
+
+================================================================
+PART FH — NUMBER FORMATTING
+================================================================
+
+File sizes localized for display only.
+
+Canonical byte size numeric unchanged.
+
+
+================================================================
+PART FI — DATE FORMATTING
+================================================================
+
+Upload/download timestamps if displayed:
+existing centralized formatter.
+
+
+================================================================
+PART FJ — WEB FALLBACK
+================================================================
+
+Native adapter must have Web implementation.
+
+Web file selection should continue using standard browser controls.
+
+
+================================================================
+PART FK — PWA FALLBACK
+================================================================
+
+PWA should not require Capacitor plugin.
+
+Share may use Web Share API where existing/source-backed, otherwise download/copy fallback.
+
+
+================================================================
+PART FL — DESKTOP WEB
+================================================================
+
+Drag/drop and normal file input remain.
+
+Do not replace with Native picker on Web.
+
+
+================================================================
+PART FM — MOBILE WEB
+================================================================
+
+Browser picker remains.
+
+No Capacitor-only assumption.
+
+
+================================================================
+PART FN — NATIVE PLATFORM MARKER
+================================================================
+
+Use centralized platform utility from Prompt 1.
+
+No UA sniffing.
+
+
+================================================================
+PART FO — NATIVE FILE ADAPTER
+================================================================
+
+If needed, keep responsibilities minimal:
+
+292. select.
+
+293. read/normalize.
+
+294. write temp download.
+
+295. open/share/save.
+
+Do not handle authorization/domain calculations.
+
+
+================================================================
+PART FP — UPLOAD SERVICE
+================================================================
+
+Remain shared.
+
+Adapter output feeds canonical upload service.
+
+
+================================================================
+PART FQ — DOWNLOAD SERVICE
+================================================================
+
+Shared application layer requests authorized file.
+
+Native adapter handles device disposition afterward.
+
+
+================================================================
+PART FR — DOWNLOAD DISPOSITION
+================================================================
+
+Application-facing options could conceptually be:
+
+download
+open
+share
+
+but use existing product semantics; do not overabstract unnecessarily.
+
+
+================================================================
+PART FS — NATIVE ERROR NORMALIZATION
+================================================================
+
+Convert plugin errors to canonical user-safe categories:
+
+296. cancelled.
+
+297. permission denied.
+
+298. unavailable.
+
+299. unsupported.
+
+300. I/O failure.
+
+301. unknown.
+
+Do not surface raw Java/Objective-C/Swift exception.
+
+
+================================================================
+PART FT — CANCELLATION IS NOT FAILURE
+================================================================
+
+Picker/share cancellation should generally be neutral.
+
+No red destructive error unless actual operation failed.
+
+
+================================================================
+PART FU — PERMISSION DENIED
+================================================================
+
+Explain safely, optionally link to Settings only if source/current UX supports.
+
+Do not automatically open Settings without user action.
+
+
+================================================================
+PART FV — PERMANENTLY DENIED
+================================================================
+
+If plugin exposes:
+show contextual guidance.
+
+No repeated prompt loop.
+
+
+================================================================
+PART FW — PERMISSION STATE
+================================================================
+
+Do not persist permission as auth/domain state.
+
+OS remains authority.
+
+
+================================================================
+PART FX — PERMISSION RECHECK
+================================================================
+
+If user returns from Settings:
+Prompt 6 lifecycle will handle broader resume.
+
+For current flow:
+recheck when user explicitly retries.
+
+
+================================================================
+PART FY — DEVICE CAPABILITY MISSING
+================================================================
+
+No camera?
+fall back to file picker if actual product permits.
+
+
+================================================================
+PART FZ — SHARE UNAVAILABLE
+================================================================
+
+Fall back to Save/Open if source product supports.
+
+Do not invent external upload.
+
+
+================================================================
+PART GA — FILE VIEWER UNAVAILABLE
+================================================================
+
+Safe user message.
+
+Keep file available for alternate Save/Share if possible.
+
+
+================================================================
+PART GB — TEMP FILE PRIVACY
+================================================================
+
+Use opaque/random file name if original sensitive filename does not need external display.
+
+If user needs readable filename in share sheet:
+use sanitized display filename inside app-private temp directory.
+
+
+================================================================
+PART GC — SUPPORT ATTACHMENTS
+================================================================
+
+Re-test:
+
+302. requester can attach only own case.
+
+303. staff internal attachment visibility actual.
+
+304. internal notes/files not leaked to requester.
+
+305. native open/download respects same.
+
+
+================================================================
+PART GD — ASSIGNMENT ATTACHMENTS
+================================================================
+
+Teacher scope:
+managed Offering only.
+
+Student download:
+only published/authorized Assignment.
+
+
+================================================================
+PART GE — SUBMISSION ATTACHMENTS
+================================================================
+
+Student:
+own Submission.
+
+Teacher:
+authorized grading scope.
+
+Peer Student:
+blocked.
+
+
+================================================================
+PART GF — REPORT EXPORT FILES
+================================================================
+
+Audience exactly Phase-9 Report audience.
+
+No Native shortcut.
+
+
+================================================================
+PART GG — AUDIT FILES
+================================================================
+
+If audit export exists:
+admin authorization remains.
+
+
+================================================================
+PART GH — PLATFORM ADMIN FILES
+================================================================
+
+No implicit access to tenant academic attachments.
+
+
+================================================================
+PART GI — DELETED FILE
+================================================================
+
+Native open action on deleted/expired file:
+safe 404/expired UX.
+
+No stale temp mapping treated as current server authority.
+
+
+================================================================
+PART GJ — REPLACED FILE
+================================================================
+
+If resource replaces attachment:
+old temp artifact does not imply current server file.
+
+Refetch canonical metadata.
+
+
+================================================================
+PART GK — SIGNED URL EXPIRY
+================================================================
+
+If URL expires between authorization and Native download:
+regenerate only through authorized API.
+
+Do not extend locally.
+
+
+================================================================
+PART GL — DOWNLOAD DOUBLE TAP
+================================================================
+
+Avoid accidental duplicate temp downloads if same action pending.
+
+But allow intentional second download after completion.
+
+
+================================================================
+PART GM — SHARE DOUBLE TAP
+================================================================
+
+One share sheet at a time.
+
+
+================================================================
+PART GN — OPEN DOUBLE TAP
+================================================================
+
+One current open flow.
+
+
+================================================================
+PART GO — TEMP FILE IDENTITY
+================================================================
+
+Do not derive temp cache index solely from filename.
+
+Use file/resource/version identity where available without leaking secrets.
+
+
+================================================================
+PART GP — TEMP CACHE STALENESS
+================================================================
+
+If caching private downloaded file for same session improves UX:
+only if current source permits.
+
+Must validate file/version and identity context.
+
+Simpler default:
+ephemeral temp per action.
+
+
+================================================================
+PART GQ — NO OFFLINE FILE LIBRARY
+================================================================
+
+Do not create downloaded offline library in Prompt 5.
+
+That is a separate product feature.
+
+
+================================================================
+PART GR — NO BACKGROUND DOWNLOAD MANAGER
+================================================================
+
+Unless Master Architecture explicitly requires.
+
+Prompt 5 is foreground secure file operations.
+
+
+================================================================
+PART GS — NO BACKGROUND UPLOAD QUEUE
+================================================================
+
+Unless source requires.
+
+Prompt 6 handles lifecycle but not automatic queue invention.
+
+
+================================================================
+PART GT — NO MEDIA GALLERY
+================================================================
+
+Do not build Gallery feature.
+
+
+================================================================
+PART GU — NO IMAGE EDITING
+================================================================
+
+Do not add cropping/compression/editor unless source-backed.
+
+
+================================================================
+PART GV — IMAGE COMPRESSION
+================================================================
+
+Do not silently alter academic/user files.
+
+Only source-defined avatar/image workflow could compress.
+
+
+================================================================
+PART GW — EXIF
+================================================================
+
+Do not add metadata extraction.
+
+If camera images are actual and privacy policy requires stripping metadata, only then implement source-backed safe behavior.
+
+Do not invent.
+
+
+================================================================
+PART GX — FILE PREVIEW THUMBNAIL
+================================================================
+
+Preserve existing preview architecture.
+
+Do not generate heavy native thumbnails unless current UI requires.
+
+
+================================================================
+PART GY — MIME ICONS
+================================================================
+
+Presentation only.
+
+Unknown type has generic file icon.
+
+
+================================================================
+PART GZ — FILE EXTENSION SPOOF UI
+================================================================
+
+Display filename safely; file icon may use server canonical type where available rather than raw extension.
+
+
+================================================================
+PART HA — DOWNLOAD CONTENT TYPE
+================================================================
+
+Use server response/canonical metadata.
+
+Do not trust URL suffix.
+
+
+================================================================
+PART HB — OPEN CONTENT TYPE
+================================================================
+
+OS MIME hint should come from canonical response if available.
+
+
+================================================================
+PART HC — ZIP / ARCHIVES
+================================================================
+
+Do not auto-extract arbitrary archives.
+
+Open/share as file if policy permits.
+
+
+================================================================
+PART HD — HTML
+================================================================
+
+Do not open untrusted HTML inside authenticated app WebView.
+
+External OS document handling/download only if permitted.
+
+
+================================================================
+PART HE — SVG
+================================================================
+
+If previewed:
+existing sanitization policy must apply.
+
+Native transport must not introduce raw inline SVG execution.
+
+
+================================================================
+PART HF — SCRIPT FILES
+================================================================
+
+Never execute.
+
+
+================================================================
+PART HG — FILE NAMES IN TOASTS
+================================================================
+
+Escape/render as text.
+
+No markup injection.
+
+
+================================================================
+PART HH — FILENAME IN ARIA
+================================================================
+
+Safe text.
+
+No HTML.
+
+
+================================================================
+PART HI — FILE COUNT LIMIT
+================================================================
+
+Use actual canonical limit if present.
+
+No Native-specific arbitrary cap unless device memory protection requires a UI batch limit that does not alter backend policy; justify if used.
+
+
+================================================================
+PART HJ — SEQUENTIAL VS PARALLEL UPLOAD
+================================================================
+
+Use current architecture.
+
+If multiple large files cause memory/network pressure:
+bounded concurrency may be appropriate.
+
+Do not launch unbounded parallel uploads.
+
+
+================================================================
+PART HK — CONCURRENCY
+================================================================
+
+If implementing bounded concurrency:
+
+306. deterministic.
+
+307. per-file status.
+
+308. cancellation.
+
+309. no duplicated shared mutation.
+
+
+================================================================
+PART HL — PROGRESS THROTTLING
+================================================================
+
+Avoid rendering on every raw byte event if high frequency.
+
+Use reasonable UI update cadence if needed.
+
+
+================================================================
+PART HM — UPLOAD COMPONENT UNMOUNT
+================================================================
+
+If route changes:
+ensure callbacks do not update unmounted state.
+
+Do not silently assume transfer cancelled.
+
+
+================================================================
+PART HN — DOWNLOAD COMPONENT UNMOUNT
+================================================================
+
+Same.
+
+
+================================================================
+PART HO — ABORT CONTROLLER
+================================================================
+
+Reuse current API cancellation.
+
+Do not globally abort shared query/mutation incorrectly.
+
+
+================================================================
+PART HP — AUTH REFRESH DURING SAFE DOWNLOAD
+================================================================
+
+Private GET can be retried after single-flight refresh where canonical API client safely supports.
+
+Stateful export creation cannot.
+
+
+================================================================
+PART HQ — FILE DOWNLOAD RANGE
+================================================================
+
+If retrying partial download:
+only if current transport supports ranges.
+
+Do not manually stitch blindly.
+
+
+================================================================
+PART HR — CHECKSUM
+================================================================
+
+Do not invent checksum verification unless canonical metadata already supports.
+
+If available:
+can verify downloaded artifact where practical.
+
+
+================================================================
+PART HS — ERROR CATEGORIES
+================================================================
+
+Map:
+
+310. unauthorized/session.
+
+311. forbidden.
+
+312. not found.
+
+313. expired.
+
+314. too large.
+
+315. unsupported type.
+
+316. network.
+
+317. storage unavailable.
+
+318. permission denied.
+
+319. cancelled.
+
+320. unknown.
+
+Localized.
+
+
+================================================================
+PART HT — RAW STORAGE ERRORS
+================================================================
+
+Never show:
+
+ENOENT
+EACCES
+NSCocoaErrorDomain
+Java SecurityException
+storage provider path
+SQL
+stack.
+
+
+================================================================
+PART HU — LOGGING
+================================================================
+
+Do not log:
+
+321. signed URL.
+
+322. auth headers.
+
+323. local sensitive path unnecessarily.
+
+324. file contents.
+
+325. Support attachment private metadata.
+
+326. storage key if privacy policy treats internal.
+
+
+================================================================
+PART HV — TELEMETRY
+================================================================
+
+No new analytics.
+
+
+================================================================
+PART HW — IOS FILE COORDINATION
+================================================================
+
+Use plugin/system APIs.
+
+Do not implement risky custom Swift copying unless unavoidable.
+
+
+================================================================
+PART HX — ANDROID FILE PROVIDER
+================================================================
+
+If opening/sharing local app file requires FileProvider/content URI:
+use standard plugin/current native mechanism.
+
+Do not expose `file://` URI to external apps on modern Android.
+
+
+================================================================
+PART HY — ANDROID URI GRANTS
+================================================================
+
+Temporary read permission only as needed for external viewer/share.
+
+No broad storage access.
+
+
+================================================================
+PART HZ — IOS SHARE TEMP FILE
+================================================================
+
+Ensure file exists long enough for share sheet.
+
+Cleanup after safe lifecycle, not immediately before recipient reads.
+
+
+================================================================
+PART IA — DOWNLOAD NAME COLLISION IN TEMP
+================================================================
+
+Use unique directory/file.
+
+No overwrite other pending share.
+
+
+================================================================
+PART IB — TEMP FILE SIZE
+================================================================
+
+Large files can fill cache.
+
+327. pre-check expected size where known.
+
+328. handle write failure gracefully.
+
+329. cleanup failed partial.
+
+
+================================================================
+PART IC — LOW STORAGE
+================================================================
+
+Normalize storage-full error.
+
+No corrupted success state.
+
+
+================================================================
+PART ID — WRITE INTERRUPTION
+================================================================
+
+Temp write failure:
+delete partial if possible.
+
+No Open/Share success.
+
+
+================================================================
+PART IE — USER CANCELS SHARE
+================================================================
+
+Treat neutral.
+
+Temp cleanup safely later.
+
+
+================================================================
+PART IF — USER CANCELS SAVE
+================================================================
+
+Neutral.
+
+No success toast.
+
+
+================================================================
+PART IG — EXTERNAL APP RETURN
+================================================================
+
+Prompt 6 handles full lifecycle, but file action must preserve current route/state.
+
+
+================================================================
+PART IH — SYSTEM BACK DURING FILE UI
+================================================================
+
+Picker/share sheet is OS UI.
+
+Do not let Prompt-4 Android back coordinator double-pop app route when system picker consumes Back.
+
+Test/mocks where feasible.
+
+
+================================================================
+PART II — FILE PICKER + ROUTE CHANGE
+================================================================
+
+If picker open and route changes unexpectedly:
+result must be scoped to originating valid operation.
+
+Do not attach file to whatever new route is current.
+
+
+================================================================
+PART IJ — FILE PICKER + TENANT SWITCH
+================================================================
+
+High-risk:
+
+330. picker opened in Tenant A.
+
+331. user switches context somehow.
+
+332. picker returns file.
+
+Do not upload into B or stale A automatically.
+
+Operation should validate originating resource/context before mutation.
+
+
+================================================================
+PART IK — FILE PICKER + PERSONA SWITCH
+================================================================
+
+Same.
+
+No Admin file upload after switching Student.
+
+
+================================================================
+PART IL — FILE PICKER + LOGOUT
+================================================================
+
+Picker returns after logout:
+discard operation.
+
+Do not upload.
+
+
+================================================================
+PART IM — FILE PICKER + USER A→B
+================================================================
+
+Picker opened by A, callback arrives after B login:
+must not attach/upload under B.
+
+
+================================================================
+PART IN — SHARE + LOGOUT
+================================================================
+
+If share sheet already opened with local file, OS action may continue.
+
+App must not retain A file in B UI afterward.
+
+
+================================================================
+PART IO — DOWNLOAD + TENANT SWITCH
+================================================================
+
+Authorized download pending from A, user switches B before completion.
+
+Late response must not populate B's app UI/recent action.
+
+If bytes already downloaded:
+temp handling still identity-safe.
+
+
+================================================================
+PART IP — DOWNLOAD + PERSONA SWITCH
+================================================================
+
+Same.
+
+
+================================================================
+PART IQ — DOWNLOAD + LOGOUT
+================================================================
+
+Pending download completion after logout must not show protected A-specific success/open UI to signed-out/B user.
+
+Abort/discard where possible.
+
+
+================================================================
+PART IR — REPORT EXPORT + TENANT SWITCH
+================================================================
+
+Export creation/download remains context-keyed.
+
+No A artifact presented in B context.
+
+
+================================================================
+PART IS — UPLOAD + LOCALE SWITCH
+================================================================
+
+Operation continues.
+
+Labels change language.
+
+File/input state preserved.
+
+No duplicate upload.
+
+
+================================================================
+PART IT — UPLOAD + RTL/LTR SWITCH
+================================================================
+
+No transport reset.
+
+
+================================================================
+PART IU — DOWNLOAD + LOCALE SWITCH
+================================================================
+
+No duplicate request.
+
+Final localized status in current locale.
+
+
+================================================================
+PART IV — NATIVE SHELL REGRESSION
+================================================================
+
+File picker/share return must not break:
+
+333. status bar.
+
+334. safe area.
+
+335. keyboard.
+
+336. app shell.
+
+
+================================================================
+PART IW — NATIVE NAVIGATION REGRESSION
+================================================================
+
+External viewer/share/file picker interaction must not cause Prompt-4 back handler to navigate unexpectedly.
+
+
+================================================================
+PART IX — NATIVE AUTH REGRESSION
+================================================================
+
+Private file flows must use Prompt-3 canonical session.
+
+No separate file auth token.
+
+
+================================================================
+PART IY — FILE URL DEEP LINK
+================================================================
+
+Do not treat arbitrary downloaded file path as app deep link.
+
+
+================================================================
+PART IZ — ATTACHMENT DEEP LINK
+================================================================
+
+If app has attachment route:
+must authorize before download.
+
+
+================================================================
+PART JA — PHASE-10 UX STATES
+================================================================
+
+Upload/download states reuse global design:
+
+loading
+progress
+error
+retry
+empty
+
+No disconnected native design.
+
+
+================================================================
+PART JB — PHASE-10 RESPONSIVE
+================================================================
+
+File rows/actions work on:
+
+phone
+tablet
+desktop.
+
+
+================================================================
+PART JC — PHASE-10 ACCESSIBILITY
+================================================================
+
+No regression.
+
+
+================================================================
+PART JD — WEB DOWNLOAD REGRESSION
+================================================================
+
+Browser remains able to download/private-open using existing mechanism.
+
+Native adapter must not hijack Web behavior.
+
+
+================================================================
+PART JE — PWA DOWNLOAD REGRESSION
+================================================================
+
+No Capacitor dependency required.
+
+
+================================================================
+PART JF — TEST FIXTURE FILES
+================================================================
+
+Use safe small generated fixtures:
+
+337. valid PDF-like/source accepted type actual.
+
+338. image if actual.
+
+339. zero byte.
+
+340. invalid type.
+
+341. long filename.
+
+342. Arabic filename.
+
+343. path traversal filename.
+
+344. formula-like filename/content if relevant.
+
+Do not use sensitive real files.
+
+
+================================================================
+PART JG — PICKER TESTS
+================================================================
+
+Test:
+
+345. single valid.
+
+346. cancel.
+
+347. missing MIME.
+
+348. long filename.
+
+349. same file reselect.
+
+350. multiple / if supported.
+
+351. invalid count.
+
+352. context switch before result.
+
+353. logout before result.
+
+
+================================================================
+PART JH — CLIENT VALIDATION TESTS
+================================================================
+
+354. size.
+
+355. allowed type.
+
+356. unsupported.
+
+357. empty MIME.
+
+358. zero byte policy.
+
+UX only.
+
+
+================================================================
+PART JI — BACKEND VALIDATION REGRESSION
+================================================================
+
+Directly bypass client validation and send:
+
+359. oversized.
+
+360. unsupported MIME.
+
+361. spoofed extension.
+
+362. malformed metadata.
+
+363. cross-resource ID.
+
+Backend blocks canonically.
+
+
+================================================================
+PART JJ — FILENAME SECURITY TESTS
+================================================================
+
+364. `../evil.pdf`.
+
+365. `..\evil.pdf`.
+
+366. CRLF.
+
+367. slash.
+
+368. backslash.
+
+369. Arabic.
+
+370. emoji.
+
+371. bidi controls.
+
+372. huge name.
+
+No path/header injection.
+
+
+================================================================
+PART JK — UPLOAD TESTS
+================================================================
+
+373. success.
+
+374. 401.
+
+375. 403.
+
+376. 409 actual.
+
+377. 413.
+
+378. 415 actual.
+
+379. 422.
+
+380. 500.
+
+381. network drop.
+
+382. cancel.
+
+383. double click.
+
+384. auth refresh race.
+
+385. tenant switch.
+
+386. logout.
+
+
+================================================================
+PART JL — MULTIPLE UPLOAD TESTS
+================================================================
+
+If actual:
+
+387. all success.
+
+388. one failure.
+
+389. cancellation.
+
+390. bounded concurrency.
+
+391. retry failed only.
+
+392. no duplicate successful files.
+
+
+================================================================
+PART JM — DOWNLOAD TESTS
+================================================================
+
+393. authorized success.
+
+394. forbidden.
+
+395. not found.
+
+396. expired link/artifact.
+
+397. auth refresh.
+
+398. network failure.
+
+399. large file path.
+
+400. content disposition.
+
+401. filename safety.
+
+402. double tap.
+
+
+================================================================
+PART JN — NATIVE TEMP FILE TESTS
+================================================================
+
+403. write success.
+
+404. name collision.
+
+405. low-space simulated error.
+
+406. partial write failure.
+
+407. cleanup.
+
+408. logout cleanup/identity isolation.
+
+409. User A→B.
+
+
+================================================================
+PART JO — OPEN TESTS
+================================================================
+
+If actual:
+
+410. compatible viewer.
+
+411. no viewer.
+
+412. malformed temp path.
+
+413. permission.
+
+414. user cancel/return.
+
+No app crash.
+
+
+================================================================
+PART JP — SHARE TESTS
+================================================================
+
+If actual:
+
+415. successful sheet open.
+
+416. cancel.
+
+417. missing file.
+
+418. large file.
+
+419. Arabic filename.
+
+420. User A→B isolation.
+
+
+================================================================
+PART JQ — SAVE TESTS
+================================================================
+
+If actual:
+
+421. user destination.
+
+422. cancel.
+
+423. duplicate filename.
+
+424. permission/system error.
+
+No broad-storage permission.
+
+
+================================================================
+PART JR — CAMERA TESTS
+================================================================
+
+Only if source-backed:
+
+425. permission granted.
+
+426. denied.
+
+427. limited/unavailable.
+
+428. capture success.
+
+429. cancel.
+
+430. logout/context switch before result.
+
+431. upload validation afterward.
+
+
+================================================================
+PART JS — PHOTO PICKER TESTS
+================================================================
+
+Only if actual:
+
+432. selection.
+
+433. cancel.
+
+434. limited access.
+
+435. multiple.
+
+436. no broad permission where modern picker used.
+
+
+================================================================
+PART JT — PERMISSION TESTS
+================================================================
+
+437. not determined.
+
+438. granted.
+
+439. denied.
+
+440. permanently denied/restricted if API exposes.
+
+441. no request at startup.
+
+442. no repeated prompt loop.
+
+
+================================================================
+PART JU — ANDROID PERMISSION STATIC TEST
+================================================================
+
+Manifest must NOT contain unjustified:
+
+443. MANAGE_EXTERNAL_STORAGE.
+
+444. WRITE_EXTERNAL_STORAGE.
+
+445. broad READ_EXTERNAL_STORAGE.
+
+446. READ_MEDIA_IMAGES unless actual direct-media need.
+
+447. CAMERA unless actual.
+
+
+================================================================
+PART JV — IOS PRIVACY STATIC TEST
+================================================================
+
+Info.plist must NOT contain unjustified:
+
+448. Camera.
+
+449. Photo Library.
+
+450. Microphone.
+
+451. Location.
+
+Use exact actual keys from current iOS version/project.
+
+
+================================================================
+PART JW — SIGNED URL TESTS
+================================================================
+
+If actual:
+
+452. authorized generation.
+
+453. unauthorized blocked.
+
+454. expiry.
+
+455. scope.
+
+456. no permanent client persistence.
+
+457. no log.
+
+
+================================================================
+PART JX — SERVICE WORKER TEST
+================================================================
+
+If PWA actual:
+private file response not cached publicly/offline unexpectedly.
+
+
+================================================================
+PART JY — CACHE-CONTROL TEST
+================================================================
+
+Private downloads retain safe headers.
+
+
+================================================================
+PART JZ — CONTENT-DISPOSITION TEST
+================================================================
+
+458. English.
+
+459. Arabic.
+
+460. quotes.
+
+461. CRLF.
+
+462. long name.
+
+Safe.
+
+
+================================================================
+PART KA — REPORT EXPORT TEST
+================================================================
+
+463. create export.
+
+464. download.
+
+465. Native open/share actual.
+
+466. same rows/content as Web.
+
+467. no regeneration by Native.
+
+
+================================================================
+PART KB — SUPPORT PRIVACY TEST
+================================================================
+
+468. requester own attachment.
+
+469. other requester blocked.
+
+470. internal staff attachment blocked from requester if actual.
+
+471. cross-Tenant blocked.
+
+
+================================================================
+PART KC — ASSIGNMENT PRIVACY TEST
+================================================================
+
+472. Student published attachment.
+
+473. hidden/draft Assignment attachment blocked if source defines.
+
+474. teacher cross-Offering blocked.
+
+
+================================================================
+PART KD — SUBMISSION PRIVACY TEST
+================================================================
+
+475. Student own.
+
+476. peer blocked.
+
+477. Teacher authorized.
+
+478. cross-Offering blocked.
+
+
+================================================================
+PART KE — PLATFORM ADMIN FILE PRIVACY
+================================================================
+
+479. tenant academic attachment blocked absent explicit role/resource access.
+
+
+================================================================
+PART KF — RLS REPRESENTATIVE
+================================================================
+
+If file metadata tables protected by RLS:
+re-run representative policies.
+
+Native layer cannot bypass.
+
+
+================================================================
+PART KG — AUTHORIZATION LATE RESPONSE TEST
+================================================================
+
+480. download A.
+
+481. switch context.
+
+482. A completes.
+
+No B UI leak.
+
+
+================================================================
+PART KH — FILE OPERATION IDENTITY BINDING
+================================================================
+
+Any in-memory operation should carry initiating identity/context ID internally for stale-result rejection.
+
+Do not expose it as authority to server.
+
+
+================================================================
+PART KI — OPERATION STATE RESET
+================================================================
+
+On logout:
+clear pending UI/file selection state appropriately.
+
+Do not auto-upload after next login.
+
+
+================================================================
+PART KJ — TEMP OPERATION INDEX
+================================================================
+
+If maintaining temp-file map:
+memory-only/app-private minimal.
+
+No raw signed URL persistence.
+
+
+================================================================
+PART KK — NO RECENT FILE DB
+================================================================
+
+Do not add table for Native file history.
+
+
+================================================================
+PART KL — PLUGIN LISTENER CLEANUP
+================================================================
+
+If plugins use event listeners:
+
+483. register once.
+
+484. cleanup.
+
+485. no navigation accumulation.
+
+
+================================================================
+PART KM — FILE PICKER CALLBACK CLEANUP
+================================================================
+
+No stale promise state after cancellation.
+
+
+================================================================
+PART KN — OBJECT URL LEAK TEST
+================================================================
+
+Track create/revoke for Web previews.
+
+No unbounded object URLs.
+
+
+================================================================
+PART KO — MEMORY TEST
+================================================================
+
+Representative repeated select/cancel/upload does not retain huge Blob references unnecessarily.
+
+
+================================================================
+PART KP — PERFORMANCE
+================================================================
+
+Avoid:
+
+486. Base64 converting every file.
+
+487. loading huge downloads fully into React state.
+
+488. rerendering entire app for every progress byte.
+
+489. synchronous heavy file reads on main thread when avoidable.
+
+
+================================================================
+PART KQ — NATIVE MAIN THREAD
+================================================================
+
+Use plugin/system asynchronous APIs.
+
+No large synchronous JS processing.
+
+
+================================================================
+PART KR — TIMEOUT
+================================================================
+
+Do not add arbitrary short timeout that fails valid large uploads.
+
+Use existing network/upload policy.
+
+
+================================================================
+PART KS — RETRIES
+================================================================
+
+Queries/download safe retries can be bounded.
+
+Upload create/finalize requires idempotency proof.
+
+
+================================================================
+PART KT — BACKGROUND TRANSFER CLAIMS
+================================================================
+
+If no background transfer implementation:
+document foreground-only behavior honestly.
+
+Do not call it background capable.
+
+
+================================================================
+PART KU — IOS COMPILE
+================================================================
+
+If Xcode available:
+compile after plugin/native config changes.
+
+Otherwise:
+NOT EXECUTABLE IN CURRENT ENVIRONMENT.
+
+
+================================================================
+PART KV — ANDROID COMPILE
+================================================================
+
+If Android toolchain available:
+debug compile.
+
+Otherwise environment limitation.
+
+
+================================================================
+PART KW — CAPACITOR SYNC
+================================================================
+
+If plugins/native config changed:
+
+490. fresh Web build.
+
+491. cap sync.
+
+492. inspect plugin registration.
+
+493. inspect permission changes.
+
+494. no unrelated churn.
+
+
+================================================================
+PART KX — GENERATED NATIVE DIFF
+================================================================
+
+Review:
+
+495. iOS Pod/SPM change.
+
+496. Android Gradle.
+
+497. manifests.
+
+498. plist.
+
+499. privacy manifest.
+
+500. no surprise dangerous permission.
+
+
+================================================================
+PART KY — PLUGIN VERSION ALIGNMENT
+================================================================
+
+All added Capacitor plugins match current Capacitor major.
+
+No mixed majors.
+
+
+================================================================
+PART KZ — WEB TYPECHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART LA — FULL TYPECHECK
+================================================================
+
+Full workspace PASS.
+
+
+================================================================
+PART LB — LINT
+================================================================
+
+PASS.
+
+
+================================================================
+PART LC — BUILD
+================================================================
+
+Web/API/shared canonical build PASS.
+
+
+================================================================
+PART LD — OPENAPI
+================================================================
+
+If upload/download API contracts unchanged:
+NOT AFFECTED.
+
+If a real API schema/error change was necessary:
+update OpenAPI and runtime parity.
+
+
+================================================================
+PART LE — DATABASE
+================================================================
+
+Expected migration:
+0.
+
+No Native File table.
+
+No Temp File table.
+
+No Download History table.
+
+
+================================================================
+PART LF — DB CHECK
+================================================================
+
+PASS.
+
+
+================================================================
+PART LG — DB GENERATE
+================================================================
+
+CLEAN.
+
+
+================================================================
+PART LH — PHASE-5 STORAGE REGRESSION
+================================================================
+
+Re-run actual storage tests:
+
+501. upload auth.
+
+502. metadata.
+
+503. private download.
+
+504. cross-Tenant.
+
+505. storage key safety.
+
+506. provider-neutrality.
+
+
+================================================================
+PART LI — PHASE-9 EXPORT REGRESSION
+================================================================
+
+507. export generation.
+
+508. formula security.
+
+509. private download.
+
+510. filename.
+
+511. expiry / actual.
+
+512. no semantic drift.
+
+
+================================================================
+PART LJ — PHASE-10 REGRESSION
+================================================================
+
+513. localized file UI.
+
+514. RTL.
+
+515. responsive.
+
+516. errors.
+
+517. accessibility.
+
+
+================================================================
+PART LK — PROMPT-2 REGRESSION
+================================================================
+
+518. shell.
+
+519. keyboard.
+
+520. safe area.
+
+521. system share return.
+
+
+================================================================
+PART LL — PROMPT-3 REGRESSION
+================================================================
+
+522. auth.
+
+523. refresh.
+
+524. logout.
+
+525. no token leakage.
+
+
+================================================================
+PART LM — PROMPT-4 REGRESSION
+================================================================
+
+526. back.
+
+527. external URLs.
+
+528. system browser.
+
+529. app URL classification.
+
+530. picker/share system UI does not double-navigate.
+
+
+================================================================
+PART LN — FULL AUTHORIZATION REGRESSION
+================================================================
+
+531. Student own.
+
+532. peer blocked.
+
+533. Teacher managed Offering.
+
+534. Teacher cross-Offering blocked.
+
+535. Tenant Admin own.
+
+536. cross-Tenant blocked.
+
+537. Platform Admin implicit academic blocked.
+
+
+================================================================
+PART LO — FRESH WEB INSTALL
+================================================================
+
+Native file work should not alter DB/fresh-install fundamentals.
+
+Run canonical local verification as current workflow requires.
+
+
+================================================================
+PART LP — NATIVE STATIC IOS VALIDATION
+================================================================
+
+If iOS project present:
+
+538. plist valid.
+
+539. privacy keys exact.
+
+540. Files/Share plugin integration.
+
+541. no unnecessary entitlement.
+
+542. no broad ATS.
+
+
+================================================================
+PART LQ — NATIVE STATIC ANDROID VALIDATION
+================================================================
+
+543. merged manifest where possible.
+
+544. scoped storage.
+
+545. no MANAGE_EXTERNAL_STORAGE.
+
+546. no unnecessary READ/WRITE legacy.
+
+547. provider/plugin config.
+
+548. exported components safe.
+
+
+================================================================
+PART LR — NO CLOUD
+================================================================
+
+Do not:
+
+549. create Supabase Storage bucket.
+
+550. migrate local provider.
+
+551. upload to S3/R2/etc.
+
+552. configure production signed URL domains.
+
+Provider work is Phase 12.
+
+
+================================================================
+PART LS — NO PRODUCTION FILE SHARING DOMAIN
+================================================================
+
+Do not create public CDN.
+
+
+================================================================
+PART LT — NO ANTIVIRUS SaaS
+================================================================
+
+No external scanners now.
+
+
+================================================================
+PART LU — NO MEDIA CDN
+================================================================
+
+No.
+
+
+================================================================
+PART LV — NO OFFLINE FILE SYNC
+================================================================
+
+No.
+
+
+================================================================
+PART LW — NO AUTOMATIC DEVICE BACKUP FEATURE
+================================================================
+
+No.
+
+
+================================================================
+PART LX — NO DEVICE GALLERY SAVE
+================================================================
+
+Unless explicit source-backed action.
+
+
+================================================================
+PART LY — ARCHITECTURE
+================================================================
+
+Verify:
+
+553. domain does not import Capacitor Filesystem.
+
+554. API does not import Capacitor.
+
+555. shared schemas remain platform-safe.
+
+556. file adapter stays Web/platform layer.
+
+557. storage provider remains server layer.
+
+
+================================================================
+PART LZ — MODULE BOUNDARIES
+================================================================
+
+PASS.
+
+
+================================================================
+PART MA — DEPENDENCY POLICY
+================================================================
+
+Expected new dependencies:
+0 or only minimal source-backed official file/share/camera plugin(s) proven necessary.
+
+No dependency spree.
+
+
+================================================================
+PART MB — DO NOT ADD
+================================================================
+
+Do not add:
+
+558. native file manager framework.
+
+559. cloud storage SDK directly to client.
+
+560. S3 client.
+
+561. Supabase storage client as Native shortcut.
+
+562. background transfer manager unless source requires.
+
+563. image editor.
+
+564. compression SDK.
+
+565. document scanner.
+
+566. OCR.
+
+567. antivirus SDK.
+
+
+================================================================
+PART MC — DOCUMENTATION
+================================================================
+
+Update existing living docs minimally with ACTUAL:
+
+568. file selection architecture.
+
+569. Web vs Native selection.
+
+570. native picker decision.
+
+571. camera/photos decision.
+
+572. upload transport.
+
+573. upload retry/idempotency policy.
+
+574. download architecture.
+
+575. native temp-file strategy.
+
+576. Open/Share/Save behavior.
+
+577. signed URL behavior if actual.
+
+578. temp cleanup.
+
+579. iOS permissions.
+
+580. Android permissions.
+
+581. scoped-storage policy.
+
+582. source-backed file surfaces.
+
+583. environment build limitations.
+
+584. Prompt-6 lifecycle handoff.
+
+Do NOT create a giant standalone Native Files report.
+
+
+================================================================
+PART MD — GIT BOUNDARY
+================================================================
+
+585. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+586. Preserve unrelated worktree changes.
+
+
+================================================================
+PART ME — FAILURE POLICY
+================================================================
+
+Do NOT get green by:
+
+587. making storage public.
+
+588. returning permanent public URLs.
+
+589. trusting local device path.
+
+590. using raw filename as object key.
+
+591. trusting client MIME.
+
+592. trusting extension.
+
+593. bypassing backend file validation.
+
+594. disabling file-size limits.
+
+595. broadening Student upload permissions.
+
+596. broadening Teacher scope.
+
+597. granting Platform Admin tenant file access.
+
+598. exposing object storage keys.
+
+599. persisting signed URLs indefinitely.
+
+600. logging signed URLs.
+
+601. saving access/refresh token with temp file metadata.
+
+602. using MANAGE_EXTERNAL_STORAGE.
+
+603. using broad legacy storage permission without proof.
+
+604. asking Camera/Photos permission at startup.
+
+605. adding Camera when source doesn't need it.
+
+606. loading all large files into Base64.
+
+607. blindly replaying uploads after 401/network timeout.
+
+608. claiming background upload support without implementation.
+
+609. storing every private download permanently.
+
+610. failing to clear app-owned private temp artifacts safely.
+
+611. deleting user-saved external Documents on logout.
+
+612. opening arbitrary downloaded HTML inside app.
+
+613. executing file.
+
+614. bypassing Prompt-3 auth for Native HTTP.
+
+615. creating Native-only storage backend.
+
+616. adding cloud.
+
+617. claiming iOS/Android physical-device behavior not tested.
+
+618. weakening Phase-9 export security.
+
+619. committing/pushing.
+
+
+================================================================
+PART MF — BLOCKING CONDITIONS
+================================================================
+
+Prompt 5 is NOT COMPLETE if:
+
+620. source-required Native file selection does not work.
+
+621. Native flow requires unsafe broad storage permission.
+
+622. private file must be made public to work.
+
+623. file upload can bypass server authorization.
+
+624. cross-Tenant attachment access exists.
+
+625. Student peer file access exists.
+
+626. Platform Admin gains implicit tenant academic file access.
+
+627. raw local path becomes canonical storage key.
+
+628. path traversal exists.
+
+629. CRLF filename/header injection exists.
+
+630. upload retry can create duplicate attachments.
+
+631. auth refresh blindly duplicates upload.
+
+632. signed URL persists indefinitely.
+
+633. private temp artifact from A is surfaced to B.
+
+634. report/export security regresses.
+
+635. share/open exposes raw private storage key unnecessarily.
+
+636. required camera/photo permission handling is broken.
+
+637. web/PWA file workflow regresses.
+
+638. Prompt-3 auth regresses.
+
+639. Prompt-4 navigation regresses.
+
+640. Typecheck/build fails due Prompt-5 work.
+
+
+================================================================
+PART MG — QUALITY GATES
+================================================================
+
+Required source-backed:
+
+641. Master Architecture File Reconciliation:
+PASS.
+
+642. Phase-5 Storage Architecture Reused:
+PASS.
+
+643. Phase-9 Export Architecture Reused:
+PASS.
+
+644. File Surface Inventory:
+PASS.
+
+645. Web File Selection:
+PASS.
+
+646. iOS File Selection:
+PASS / N/A.
+
+647. Android File Selection:
+PASS / N/A.
+
+648. Native Picker:
+PASS / N/A.
+
+649. File URI Normalization:
+PASS / N/A.
+
+650. Android content://:
+PASS / N/A.
+
+651. iOS File Provider:
+PASS / N/A.
+
+652. Client Validation:
+PASS.
+
+653. Backend Validation:
+PASS.
+
+654. Filename Safety:
+PASS.
+
+655. Path Traversal:
+BLOCKED.
+
+656. Upload:
+PASS.
+
+657. Upload Progress:
+PASS / N/A.
+
+658. Upload Cancel:
+PASS / N/A.
+
+659. Upload Retry Safety:
+PASS.
+
+660. Duplicate Upload:
+0.
+
+661. Auth Expiry During Upload:
+PASS.
+
+662. Multiple Files:
+PASS / N/A.
+
+663. Partial Failure:
+PASS / N/A.
+
+664. Private Download:
+PASS.
+
+665. Signed URL:
+PASS / N/A.
+
+666. Native Temp File:
+PASS / N/A.
+
+667. Open File:
+PASS / N/A.
+
+668. Share File:
+PASS / N/A.
+
+669. Save File:
+PASS / N/A.
+
+670. Temp Cleanup:
+PASS / N/A.
+
+671. User A→B Temp Isolation:
+PASS.
+
+672. Cross-Tenant File Privacy:
+PASS.
+
+673. Student Peer File Privacy:
+PASS.
+
+674. Platform Admin Boundary:
+PASS.
+
+675. Reports/Exports Native Download:
+PASS.
+
+676. Support Attachments:
+PASS / N/A.
+
+677. Assignment Attachments:
+PASS / N/A.
+
+678. Submission Attachments:
+PASS / N/A.
+
+679. Camera:
+PASS / N/A.
+
+680. Photo Library:
+PASS / N/A.
+
+681. iOS Permissions:
+PASS / N/A.
+
+682. Android Scoped Storage:
+PASS / N/A.
+
+683. MANAGE_EXTERNAL_STORAGE:
+ABSENT.
+
+684. Broad Legacy Storage Permission:
+ABSENT / JUSTIFIED-LEGACY.
+
+685. Localization:
+PASS.
+
+686. RTL/Bidi Filenames:
+PASS.
+
+687. Accessibility:
+PASS.
+
+688. Web Regression:
+PASS.
+
+689. PWA Regression:
+PASS / N/A.
+
+690. Prompt-2 Regression:
+PASS.
+
+691. Prompt-3 Auth Regression:
+PASS.
+
+692. Prompt-4 Navigation Regression:
+PASS.
+
+693. Phase-10 Regression:
+PASS.
+
+694. Phase-9 Regression:
+PASS.
+
+695. Phase-5 Storage Regression:
+PASS.
+
+696. Authorization:
+PASS.
+
+697. RLS Representative:
+PASS.
+
+698. Typecheck:
+PASS.
+
+699. Lint:
+PASS.
+
+700. Web Build:
+PASS.
+
+701. API Build:
+PASS.
+
+702. Capacitor Sync:
+PASS / N/A.
+
+703. Android Build:
+PASS / ENV-LIMITED / N/A.
+
+704. iOS Build:
+PASS / ENV-LIMITED / N/A.
+
+705. Architecture:
+PASS.
+
+706. Module Boundaries:
+PASS.
+
+707. OpenAPI:
+PASS / NOT AFFECTED.
+
+708. db:check:
+PASS.
+
+709. db:generate:
+CLEAN.
+
+
+================================================================
+PART MH — REPEATABILITY
+================================================================
+
+Repeat high-risk file flows twice:
+
+710. Single File Select:
+PASS x2.
+
+711. Picker Cancel:
+PASS x2.
+
+712. Same File Reselect:
+PASS x2.
+
+713. Valid Upload:
+PASS x2.
+
+714. Double Upload Guard:
+PASS x2.
+
+715. Auth Expiry Upload:
+PASS x2.
+
+716. Network-Failure No Blind Replay:
+PASS x2.
+
+717. Cross-Tenant Upload:
+BLOCKED x2.
+
+718. Peer Submission File:
+BLOCKED x2.
+
+719. Private Download:
+PASS x2.
+
+720. Unauthorized Download:
+BLOCKED x2.
+
+721. Signed URL Expiry:
+PASS x2 / N/A.
+
+722. Temp Write:
+PASS x2 / N/A.
+
+723. Temp Cleanup:
+PASS x2 / N/A.
+
+724. Share:
+PASS x2 / N/A.
+
+725. Open:
+PASS x2 / N/A.
+
+726. User A→B Temp Isolation:
+PASS x2.
+
+727. Arabic Filename:
+PASS x2.
+
+728. Path Traversal Filename:
+BLOCKED x2.
+
+729. CRLF Filename:
+BLOCKED x2.
+
+730. Android Storage Permission:
+PASS x2 / N/A.
+
+731. iOS Permission:
+PASS x2 / N/A.
+
+732. Web Upload/Download Regression:
+PASS x2.
+
+733. Prompt-3 Auth:
+PASS x2.
+
+734. Prompt-4 Navigation:
+PASS x2.
+
+735. Local Verify:
+PASS x2 where canonical.
+
+736. Flaky Core Tests:
+0.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Master Architecture file requirements re-read
+[ ] Phase-5 storage reused
+[ ] Phase-9 export security reused
+[ ] actual file surfaces inventoried
+[ ] no capability invented
+
+FILE SELECTION
+[ ] Web input
+[ ] mobile Web
+[ ] iOS
+[ ] Android
+[ ] native picker only if justified
+[ ] cancel
+[ ] same-file reselect
+[ ] multiple files actual / N/A
+[ ] no duplicate picker
+
+IOS FILES
+[ ] actual / N/A
+[ ] Files provider compatible
+[ ] iCloud provider not assumed local path
+[ ] no permanent raw path assumption
+[ ] permissions minimized
+
+ANDROID FILES
+[ ] actual / N/A
+[ ] content URI supported
+[ ] no raw path conversion assumption
+[ ] scoped storage
+[ ] system picker
+[ ] no MANAGE_EXTERNAL_STORAGE
+
+NORMALIZATION
+[ ] display name
+[ ] size
+[ ] MIME
+[ ] binary/Blob source
+[ ] ephemeral URI isolated
+[ ] local path not storage key
+
+VALIDATION
+[ ] client size UX
+[ ] client accept UX
+[ ] backend canonical size
+[ ] backend canonical type
+[ ] spoofed extension
+[ ] empty MIME
+[ ] zero-byte policy
+[ ] malformed metadata
+
+FILENAMES
+[ ] English
+[ ] Arabic
+[ ] mixed
+[ ] spaces
+[ ] emoji
+[ ] Unicode
+[ ] bidi
+[ ] multiple dots
+[ ] no extension
+[ ] long
+[ ] slash
+[ ] backslash
+[ ] CRLF
+[ ] path traversal blocked
+[ ] header injection blocked
+
+STORAGE KEYS
+[ ] server-generated/canonical
+[ ] raw filename not authority
+[ ] client cannot set storageKey
+[ ] client cannot set ownerId
+[ ] client cannot set tenantId
+[ ] client cannot set visibility
+
+UPLOAD
+[ ] canonical service reused
+[ ] auth
+[ ] CSRF
+[ ] resource scope
+[ ] size
+[ ] type
+[ ] progress actual
+[ ] cancellation actual
+[ ] network failure
+[ ] auth expiry
+[ ] 403
+[ ] 409 actual
+[ ] 413
+[ ] 415 actual
+[ ] 422
+[ ] 5xx
+[ ] explicit safe retry
+[ ] duplicate upload 0
+
+MULTIPLE UPLOAD
+[ ] actual / N/A
+[ ] bounded concurrency
+[ ] per-file status
+[ ] partial failure
+[ ] successful file not duplicated on retry
+
+MEMORY
+[ ] no universal Base64
+[ ] no huge React state buffer
+[ ] no unbounded parallel upload
+[ ] object URLs cleaned
+
+CONTEXT RACES
+[ ] picker + logout
+[ ] picker + User A→B
+[ ] picker + Tenant switch
+[ ] picker + persona switch
+[ ] upload + locale switch
+[ ] upload + RTL switch
+[ ] late result rejected from stale context
+
+PRIVATE DOWNLOAD
+[ ] resource authorization
+[ ] storage key not authority
+[ ] Student own scope
+[ ] Teacher scope
+[ ] Tenant scope
+[ ] Platform Admin boundary
+[ ] 401
+[ ] 403
+[ ] 404
+[ ] expired
+[ ] network
+[ ] filename
+
+SIGNED URL
+[ ] actual / N/A
+[ ] authorized generation
+[ ] expiry
+[ ] scope
+[ ] not permanently persisted
+[ ] not logged
+[ ] not used as permanent route
+[ ] not shared accidentally
+
+TEMP FILE
+[ ] actual / N/A
+[ ] app-private/cache
+[ ] unique path
+[ ] no raw object-key path
+[ ] low-storage error
+[ ] partial cleanup
+[ ] lifecycle cleanup
+[ ] logout identity isolation
+[ ] User A→B isolation
+
+OPEN FILE
+[ ] actual / N/A
+[ ] authorized file first
+[ ] temp file
+[ ] safe MIME hint
+[ ] no compatible viewer UX
+[ ] no raw native error
+[ ] no executable launch logic
+
+SHARE
+[ ] actual / N/A
+[ ] authorized file
+[ ] temporary local artifact
+[ ] OS share sheet
+[ ] cancel neutral
+[ ] no signed URL unless explicit link-sharing feature
+[ ] no broad permission
+
+SAVE
+[ ] actual / N/A
+[ ] system destination
+[ ] user action
+[ ] duplicate-name behavior
+[ ] cancel neutral
+[ ] no silent public copy
+
+CAMERA
+[ ] source-backed / N/A
+[ ] contextual permission
+[ ] denied
+[ ] cancel
+[ ] unavailable
+[ ] output untrusted
+[ ] no automatic gallery save unless source-backed
+
+PHOTOS
+[ ] source-backed / N/A
+[ ] prefer system picker
+[ ] limited access handled if direct API actual
+[ ] no broad permission if not needed
+
+PERMISSIONS
+[ ] no request at launch
+[ ] least privilege
+[ ] denial safe
+[ ] restricted state safe
+[ ] no retry loop
+[ ] no authorization coupling
+
+ANDROID MANIFEST
+[ ] INTERNET
+[ ] no MANAGE_EXTERNAL_STORAGE
+[ ] no unjustified WRITE_EXTERNAL_STORAGE
+[ ] no unjustified READ_EXTERNAL_STORAGE
+[ ] no unjustified READ_MEDIA_IMAGES
+[ ] CAMERA only if actual
+[ ] plugin-added permissions inspected
+
+IOS PLIST
+[ ] camera description only if actual
+[ ] photo description only if actual
+[ ] no microphone if unused
+[ ] no location if unused
+[ ] privacy strings source-backed
+[ ] no unrelated permission
+
+REPORT EXPORTS
+[ ] CSV
+[ ] XLSX actual / N/A
+[ ] PDF actual / N/A
+[ ] Phase-9 pipeline
+[ ] Native does not rerender
+[ ] private download
+[ ] open/share/save actual
+[ ] same canonical rows
+
+SUPPORT
+[ ] own case
+[ ] staff scope
+[ ] internal note/file privacy
+[ ] cross-Tenant blocked
+
+ASSIGNMENTS
+[ ] published/authorized attachment
+[ ] Teacher managed Offering
+[ ] cross-Offering blocked
+
+SUBMISSIONS
+[ ] Student own
+[ ] peer blocked
+[ ] Teacher authorized
+[ ] cross-Offering blocked
+
+PLATFORM ADMIN
+[ ] no implicit academic file access
+
+CACHE / TEMP PRIVACY
+[ ] logout clears app-indexed private state
+[ ] A→B no A file UI
+[ ] Tenant A→B no A artifact
+[ ] external user-saved file not deleted by app logout
+[ ] no custom download-history DB
+
+SERVICE WORKER
+[ ] private download not public-cached
+[ ] PWA unchanged
+
+LOCALIZATION
+[ ] English
+[ ] Arabic
+[ ] file count pluralization
+[ ] error states
+[ ] upload states
+[ ] download states
+[ ] permission states
+[ ] new missing keys 0
+
+RTL/BIDI
+[ ] filenames
+[ ] extensions
+[ ] URLs
+[ ] progress
+[ ] buttons
+[ ] underlying name unchanged
+
+ACCESSIBILITY
+[ ] picker label
+[ ] file list
+[ ] progress
+[ ] error
+[ ] Open
+[ ] Share
+[ ] Download
+[ ] Camera actual / N/A
+[ ] status announcements not spammy
+
+WEB
+[ ] file picker
+[ ] drag/drop actual
+[ ] upload
+[ ] download
+[ ] preview
+[ ] no Capacitor dependency on Web path
+
+PWA
+[ ] actual / N/A
+[ ] browser picker
+[ ] Web Share actual / N/A
+[ ] no private SW cache
+
+PROMPT-2
+[ ] shell
+[ ] safe-area
+[ ] system UI return
+[ ] keyboard
+
+PROMPT-3
+[ ] canonical auth
+[ ] refresh
+[ ] logout
+[ ] no token storage regression
+
+PROMPT-4
+[ ] back
+[ ] picker/system UI interaction
+[ ] external link classification
+[ ] no double navigation
+
+PHASE-10
+[ ] localization
+[ ] RTL
+[ ] responsive
+[ ] UX states
+[ ] accessibility
+
+PHASE-9
+[ ] export authorization
+[ ] formula security
+[ ] filenames
+[ ] private artifact
+[ ] expiry actual / N/A
+
+PHASE-5
+[ ] provider neutrality
+[ ] private files
+[ ] upload auth
+[ ] download auth
+[ ] storage key safety
+
+AUTHORIZATION
+[ ] Student
+[ ] Teacher
+[ ] Tenant Admin
+[ ] Platform Admin
+[ ] cross-Tenant
+[ ] peer
+[ ] resource scope
+
+RLS
+[ ] representative file metadata isolation
+[ ] no Native bypass
+
+IOS
+[ ] plugin registration actual
+[ ] plist
+[ ] privacy keys
+[ ] no permission creep
+[ ] compile actual status
+
+ANDROID
+[ ] plugin registration actual
+[ ] scoped storage
+[ ] manifest
+[ ] no MANAGE_EXTERNAL_STORAGE
+[ ] no permission creep
+[ ] compile actual status
+
+CAPACITOR
+[ ] sync if plugin changes
+[ ] no unrelated native churn
+[ ] plugin major aligned
+
+API
+[ ] canonical upload/download
+[ ] no Native-only bypass endpoint
+[ ] OpenAPI PASS / NOT AFFECTED
+
+DB
+[ ] migration 0 expected
+[ ] no Native file table
+[ ] no temp-file table
+[ ] no download-history table
+[ ] db:check PASS
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] minimal
+[ ] no client cloud storage SDK
+[ ] no broad file-manager framework
+[ ] no unnecessary camera plugin
+[ ] no background-transfer framework unless source-backed
+[ ] no unrelated upgrades
+
+TYPECHECK
+[ ] PASS
+
+LINT
+[ ] PASS
+
+BUILD
+[ ] Web PASS
+[ ] API PASS
+[ ] shared PASS
+[ ] Android actual status
+[ ] iOS actual status
+
+REPEATABILITY
+[ ] select PASS x2
+[ ] cancel PASS x2
+[ ] upload PASS x2
+[ ] double upload guard PASS x2
+[ ] auth-expiry upload PASS x2
+[ ] network no replay PASS x2
+[ ] cross-Tenant upload BLOCKED x2
+[ ] private download PASS x2
+[ ] unauthorized download BLOCKED x2
+[ ] temp cleanup PASS x2 / N/A
+[ ] A→B isolation PASS x2
+[ ] Arabic filename PASS x2
+[ ] traversal BLOCKED x2
+[ ] CRLF BLOCKED x2
+[ ] Web regression PASS x2
+[ ] Prompt-3 auth PASS x2
+[ ] Prompt-4 nav PASS x2
+[ ] local verify PASS x2 / actual
+[ ] flaky core tests 0
+
+EXTERNAL
+[ ] no production storage provider
+[ ] no storage bucket migration
+[ ] no CDN
+[ ] no public bucket
+[ ] no antivirus SaaS
+[ ] no production signing
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+FILE SELECTION:
+
+
+USER
+ │
+ ▼
+WEB INPUT / NATIVE SYSTEM PICKER
+ │
+ ▼
+UNTRUSTED LOCAL FILE REFERENCE
+ │
+ ▼
+APPLICATION FILE ADAPTER
+ │
+ ▼
+CANONICAL UPLOAD SERVICE
+ │
+ ▼
+FASTIFY AUTH + RESOURCE AUTH
+ │
+ ▼
+SERVER VALIDATION
+ │
+ ▼
+PRIVATE STORAGE PROVIDER
+
+
+No device path becomes storage authority.
+
+
+================================================================
+UPLOAD TARGET
+================================================================
+
+SELECT FILE
+    │
+    ▼
+CLIENT UX VALIDATION
+    │
+    ▼
+ONE AUTHORIZED UPLOAD
+    │
+    ▼
+SERVER VALIDATION
+    │
+    ▼
+PRIVATE STORAGE
+    │
+    ▼
+CANONICAL ATTACHMENT METADATA
+
+
+On uncertain network failure:
+
+DO NOT BLINDLY REPLAY
+
+Instead:
+
+REFRESH AUTH IF NEEDED
++
+REFETCH RESOURCE STATE
++
+EXPLICIT SAFE RETRY
+
+
+================================================================
+PRIVATE DOWNLOAD TARGET
+================================================================
+
+USER REQUESTS FILE
+       │
+       ▼
+CANONICAL API AUTHORIZATION
+       │
+       ▼
+PRIVATE FILE RESPONSE / TEMP AUTHORIZED URL
+       │
+       ▼
+      WEB
+       │
+       └── Browser download
+
+or:
+
+     NATIVE
+       │
+       ▼
+APP-PRIVATE TEMP FILE
+       │
+   ┌───┼────┐
+   ▼   ▼    ▼
+ OPEN SHARE SAVE-if-supported
+       │
+       ▼
+TEMP CLEANUP
+
+
+No public bucket.
+
+
+================================================================
+ANDROID TARGET
+================================================================
+
+SYSTEM DOCUMENT PICKER
+        │
+        ▼
+content:// URI
+        │
+        ▼
+SUPPORTED CONTENT ACCESS
+        │
+        ▼
+UPLOAD
+
+
+Not:
+
+content:// URI
+→ guess `/storage/emulated/0`
+→ broad storage permission
+
+
+================================================================
+IOS TARGET
+================================================================
+
+FILES / DOCUMENT PROVIDER
+       │
+       ▼
+EPHEMERAL FILE ACCESS
+       │
+       ▼
+UPLOAD / TEMP COPY
+       │
+       ▼
+RELEASE/CLEANUP AS REQUIRED
+
+
+No assumption that iCloud file has permanent local path.
+
+
+================================================================
+PERMISSION TARGET
+================================================================
+
+USER TAPS FEATURE
+      │
+      ▼
+IS OS PERMISSION ACTUALLY REQUIRED?
+      │
+   ┌──┴────┐
+   ▼       ▼
+  NO      YES
+   │       │
+   ▼       ▼
+PROCEED   REQUEST CONTEXTUALLY
+             │
+        ┌────┴────┐
+        ▼         ▼
+     GRANTED    DENIED
+        │         │
+        ▼         ▼
+     PROCEED   SAFE UX
+
+
+Not:
+
+APP START
+→ CAMERA
+→ PHOTOS
+→ STORAGE
+→ EVERYTHING
+
+
+================================================================
+EXPORT TARGET
+================================================================
+
+PHASE-9 REPORT
+      │
+      ▼
+PHASE-9 EXPORT GENERATOR
+      │
+      ▼
+PRIVATE EXPORT ARTIFACT
+      │
+      ▼
+AUTHORIZED DOWNLOAD
+      │
+      ▼
+NATIVE TEMP FILE
+      │
+   OPEN / SHARE / SAVE
+
+
+Native must never recreate calculations.
+
+
+================================================================
+IDENTITY RACE TARGET
+================================================================
+
+USER A STARTS DOWNLOAD
+        │
+        ▼
+SWITCH / LOGOUT
+        │
+        ▼
+USER B
+        │
+        ▼
+LATE A DOWNLOAD COMPLETES
+        │
+        X
+MUST NOT APPEAR AS B FILE/UI STATE
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone Native Files report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- file surfaces
+- picker plugin
+- camera requirement
+- permissions
+- storage provider
+- upload transport
+- signed URL behavior
+- file-size limits
+- build results
+- test counts
+- PASS values
+
+If required Native File blockers remain:
+
+PHASE 11 — PROMPT 5: NOT COMPLETE
+
+and list exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 11 — PROMPT 5: COMPLETE
+or
+PHASE 11 — PROMPT 5: NOT COMPLETE
+
+
+Native Files + Upload + Download:
+<PASS / NOT COMPLETE>
+
+
+Master Architecture File Reconciliation:
+<PASS / FAIL>
+
+Phase-5 Storage Reused:
+<PASS / FAIL>
+
+Phase-9 Export Reused:
+<PASS / FAIL>
+
+
+Storage Provider:
+<actual>
+
+Private Storage:
+<PASS / FAIL>
+
+Public Bucket Introduced:
+NO
+
+
+File Surfaces:
+<actual>
+
+
+Web File Selection:
+<PASS / FAIL>
+
+iOS File Selection:
+<PASS / N/A / FAIL>
+
+Android File Selection:
+<PASS / N/A / FAIL>
+
+
+Native Picker:
+<actual / N/A>
+
+Reason:
+<actual / N/A>
+
+New Picker Plugin:
+<actual / NONE>
+
+
+Android content://:
+<PASS / N/A / FAIL>
+
+Raw Filesystem-Path Assumption:
+<0 / actual>
+
+
+iOS File Providers:
+<PASS / N/A / FAIL>
+
+Permanent Local-Path Assumption:
+<0 / actual>
+
+
+File Validation:
+<PASS / FAIL>
+
+Client Size UX:
+<actual>
+
+Backend Size Authority:
+<PASS / FAIL>
+
+Client MIME:
+<UX ONLY>
+
+Backend Type Authority:
+<PASS / FAIL>
+
+Spoofed Extension:
+<BLOCKED / actual>
+
+
+Filename Safety:
+<PASS / FAIL>
+
+Arabic:
+<PASS / FAIL>
+
+Unicode:
+<PASS / FAIL>
+
+Bidi:
+<PASS / FAIL>
+
+Path Traversal:
+BLOCKED
+
+CRLF Injection:
+BLOCKED
+
+Raw Filename As Storage Key:
+NO
+
+
+Upload:
+<PASS / FAIL>
+
+Transport:
+<actual>
+
+Auth:
+<PASS / FAIL>
+
+CSRF:
+<PASS / FAIL>
+
+Progress:
+<actual>
+
+Cancel:
+<actual / N/A>
+
+Retry:
+<actual>
+
+Duplicate Uploads:
+0
+
+Blind Non-Idempotent Retry:
+0
+
+
+Upload Error Handling:
+<PASS / FAIL>
+
+401:
+<actual>
+
+403:
+<actual>
+
+409:
+<actual / N/A>
+
+413:
+<actual>
+
+415:
+<actual / N/A>
+
+422:
+<actual>
+
+Network Failure:
+<actual>
+
+Server 5xx:
+<actual>
+
+
+Auth Expiry During Upload:
+<PASS / FAIL>
+
+Automatic Duplicate Replay:
+0
+
+
+Multiple Files:
+<PASS / N/A / FAIL>
+
+Partial Failure:
+<actual / N/A>
+
+Concurrency:
+<actual / N/A>
+
+
+Private Download:
+<PASS / FAIL>
+
+Authorization:
+<PASS / FAIL>
+
+Storage Key As Authority:
+NO
+
+Student Peer:
+BLOCKED
+
+Teacher Cross-Offering:
+BLOCKED
+
+Cross-Tenant:
+BLOCKED
+
+Platform Admin Implicit Academic:
+BLOCKED
+
+
+Signed URLs:
+<PASS / N/A / FAIL>
+
+Expiry:
+<actual / N/A>
+
+Permanent Client Persistence:
+NO
+
+Sensitive URL Logging:
+0
+
+
+Native Temporary Files:
+<PASS / N/A / FAIL>
+
+Directory:
+<actual / N/A>
+
+Private/App-Scoped:
+<YES / N/A>
+
+Unique Names:
+<YES / N/A>
+
+Cleanup:
+<actual / N/A>
+
+Partial Write Cleanup:
+<actual / N/A>
+
+
+User A → User B Temp Isolation:
+<PASS / FAIL>
+
+A Private File Surfaced To B:
+0
+
+
+Open File:
+<PASS / N/A / FAIL>
+
+Implementation:
+<actual / N/A>
+
+No-Compatible-Viewer UX:
+<actual / N/A>
+
+Raw Native Exceptions:
+0
+
+
+Share File:
+<PASS / N/A / FAIL>
+
+Implementation:
+<actual / N/A>
+
+Signed URL Shared Instead Of File:
+<NO / actual>
+
+Cancel:
+<actual / N/A>
+
+
+Save File:
+<PASS / N/A / FAIL>
+
+Implementation:
+<actual / N/A>
+
+Broad Storage Permission:
+NO
+
+
+Camera:
+<REQUIRED / NOT SOURCE-BACKED / N/A / FAIL>
+
+Plugin:
+<actual / N/A>
+
+Permission:
+<actual / N/A>
+
+Requested At Launch:
+NO
+
+
+Photo Library:
+<REQUIRED / NOT SOURCE-BACKED / N/A / FAIL>
+
+System Picker Preferred:
+<actual>
+
+Broad Photo Permission:
+<NO / actual>
+
+
+Android Permissions:
+<PASS / N/A / FAIL>
+
+MANAGE_EXTERNAL_STORAGE:
+ABSENT
+
+WRITE_EXTERNAL_STORAGE:
+<ABSENT / JUSTIFIED-LEGACY>
+
+READ_EXTERNAL_STORAGE:
+<ABSENT / JUSTIFIED-LEGACY>
+
+READ_MEDIA_IMAGES:
+<ABSENT / SOURCE-JUSTIFIED>
+
+CAMERA:
+<ABSENT / SOURCE-JUSTIFIED>
+
+Unexpected Dangerous Permissions:
+<0 / actual>
+
+
+iOS Privacy:
+<PASS / N/A / FAIL>
+
+Camera Description:
+<actual / N/A>
+
+Photo Description:
+<actual / N/A>
+
+Unused Privacy Descriptions:
+<0 / actual>
+
+
+Report / Export Native Files:
+<PASS / FAIL>
+
+CSV:
+<PASS / N/A>
+
+XLSX:
+<PASS / N/A>
+
+PDF:
+<PASS / N/A>
+
+Canonical Rows Changed:
+NO
+
+Native Re-Rendering:
+NO
+
+
+Support Attachments:
+<PASS / N/A / FAIL>
+
+Assignment Attachments:
+<PASS / N/A / FAIL>
+
+Submission Attachments:
+<PASS / N/A / FAIL>
+
+
+Localization:
+<PASS / FAIL>
+
+English:
+<PASS / FAIL>
+
+Arabic:
+<PASS / FAIL>
+
+Missing Prompt-5 Keys:
+0
+
+
+RTL / Bidi:
+<PASS / FAIL>
+
+Filename Isolation:
+<PASS / FAIL>
+
+Underlying Filename Mutation:
+0
+
+
+Accessibility:
+<PASS / FAIL>
+
+File Picker:
+<PASS / FAIL>
+
+Progress:
+<PASS / N/A / FAIL>
+
+File Actions:
+<PASS / FAIL>
+
+Status Announcements:
+<PASS / FAIL>
+
+
+Web Regression:
+<PASS / FAIL>
+
+Upload:
+<PASS / FAIL>
+
+Download:
+<PASS / FAIL>
+
+Drag/Drop:
+<PASS / N/A / FAIL>
+
+Preview:
+<PASS / N/A / FAIL>
+
+
+PWA Regression:
+<PASS / N/A / FAIL>
+
+
+Prompt-2 Native Shell Regression:
+<PASS / FAIL>
+
+Prompt-3 Auth Regression:
+<PASS / FAIL>
+
+Prompt-4 Navigation Regression:
+<PASS / FAIL>
+
+
+Phase-10 Regression:
+<PASS / FAIL>
+
+Phase-9 Export Regression:
+<PASS / FAIL>
+
+Phase-5 Storage Regression:
+<PASS / FAIL>
+
+
+Authorization:
+<PASS / FAIL>
+
+RLS Representative:
+<PASS / FAIL>
+
+
+Service Worker Private File Cache:
+<SAFE / N/A / FAIL>
+
+
+Private File Raw Storage Keys Exposed:
+<0 / actual>
+
+Persistent Signed URLs:
+<0 / actual>
+
+Private File Publicization:
+NO
+
+
+iOS Static Validation:
+<PASS / N/A / FAIL>
+
+New Privacy Permissions:
+<actual / NONE>
+
+File/Share Plugin Integration:
+<actual / N/A>
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Android Static Validation:
+<PASS / N/A / FAIL>
+
+Scoped Storage:
+<PASS / N/A / FAIL>
+
+MANAGE_EXTERNAL_STORAGE:
+NO
+
+Merged Manifest Unexpected Permissions:
+<0 / actual>
+
+Compile:
+<PASS / NOT EXECUTABLE IN CURRENT ENVIRONMENT / N/A / FAIL>
+
+
+Capacitor Sync:
+<PASS / N/A / FAIL>
+
+Unexpected Native Churn:
+<0 / actual>
+
+
+API Changes:
+<actual / NONE>
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+
+Migration Required:
+NO
+
+New Migration:
+NONE
+
+Native File Tables:
+NONE
+
+Temp File Tables:
+NONE
+
+Download History Tables:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Dependencies:
+<actual>
+
+New Runtime Dependencies:
+<actual / NONE>
+
+New File Plugins:
+<actual / NONE>
+
+New Share Plugin:
+<actual / NONE>
+
+New Camera Plugin:
+<actual / NONE>
+
+Client Cloud Storage SDK:
+NONE
+
+Background Transfer Framework:
+NONE
+
+Unrelated Upgrades:
+NONE
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Web Build:
+<PASS / FAIL>
+
+API Build:
+<PASS / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+
+Repeatability:
+<PASS / FAIL>
+
+File Select:
+<PASS x2 / FAIL>
+
+Picker Cancel:
+<PASS x2 / FAIL>
+
+Same File Reselect:
+<PASS x2 / FAIL>
+
+Upload:
+<PASS x2 / FAIL>
+
+Double Upload:
+<PASS x2 / FAIL>
+
+Auth Expiry Upload:
+<PASS x2 / FAIL>
+
+Network No-Blind-Replay:
+<PASS x2 / FAIL>
+
+Cross-Tenant Upload:
+<BLOCKED x2 / FAIL>
+
+Peer File:
+<BLOCKED x2 / FAIL>
+
+Private Download:
+<PASS x2 / FAIL>
+
+Unauthorized Download:
+<BLOCKED x2 / FAIL>
+
+Signed URL Expiry:
+<PASS x2 / N/A / FAIL>
+
+Temp Cleanup:
+<PASS x2 / N/A / FAIL>
+
+Share:
+<PASS x2 / N/A / FAIL>
+
+Open:
+<PASS x2 / N/A / FAIL>
+
+User A→B Temp Isolation:
+<PASS x2 / FAIL>
+
+Arabic Filename:
+<PASS x2 / FAIL>
+
+Path Traversal:
+<BLOCKED x2 / FAIL>
+
+CRLF Filename:
+<BLOCKED x2 / FAIL>
+
+Web Regression:
+<PASS x2 / FAIL>
+
+Prompt-3 Auth:
+<PASS x2 / FAIL>
+
+Prompt-4 Navigation:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / N/A / FAIL>
+
+Flaky Core Tests:
+<actual>
+
+
+Foreground-Only File Operations:
+<YES / actual>
+
+Background Transfer Support Claimed:
+<NO / actual source-backed>
+
+
+Manual Real-Device File Checks Not Performed:
+<actual / NONE>
+
+Known Environment-Only Limitations:
+<actual / NONE>
+
+
+Known Native Picker Blockers:
+<0 OR exact>
+
+Known Upload Blockers:
+<0 OR exact>
+
+Known Download Blockers:
+<0 OR exact>
+
+Known Permission Blockers:
+<0 OR exact>
+
+Known Temp-File Privacy Blockers:
+<0 OR exact>
+
+Known Storage Security Blockers:
+<0 OR exact>
+
+Known Phase-9 Export Regressions:
+<0 OR exact>
+
+Known Web/PWA Regressions:
+<0 OR exact>
+
+Known Prompt-3 Auth Regressions:
+<0 OR exact>
+
+Known Prompt-4 Navigation Regressions:
+<0 OR exact>
+
+
+Cloud Storage Migration:
+NONE
+
+Public Bucket:
+NONE
+
+CDN:
+NONE
+
+Production Provider Setup:
+NONE
+
+Production Signing:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-11 Prompt-5 blockers:
+<0 OR EXACT BLOCKERS>
+
+
+If all required Prompt-5 gates pass:
+
+READY FOR PHASE 11 PROMPT 6
+
+Otherwise:
+
+NOT READY FOR PHASE 11 PROMPT 6
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 11 — PROMPT 6/~10
+
+NATIVE NETWORK
++
+APP LIFECYCLE
++
+BACKGROUND / FOREGROUND
++
+APP ACTIVE / INACTIVE
++
+RESUME RECONCILIATION
++
+NETWORK OFFLINE / ONLINE
++
+TANSTACK QUERY NATIVE NETWORK INTEGRATION
++
+NO SECOND OFFLINE ENGINE
++
+SAFE READ REFRESH
++
+NO MUTATION REPLAY
++
+ASSESSMENT LIFECYCLE
++
+ACTIVE ATTEMPT RECONCILIATION
++
+TIMER / ANSWER STATE
++
+ASSIGNMENT FORM STATE
++
+ATTENDANCE EDIT STATE
++
+GRADEBOOK EDIT STATE
++
+SUPPORT COMPOSER STATE
++
+UPLOAD INTERRUPTION
++
+DOWNLOAD INTERRUPTION
++
+AUTH SESSION REVALIDATION
++
+DEEP-LINK / CALLBACK RESUME COORDINATION
++
+APP PROCESS DEATH
++
+SCREEN LOCK
++
+NETWORK FLAPPING
++
+BACKGROUND LONG DURATION
++
+USER A→B
++
+TENANT / PERSONA CONTEXT
++
+ARABIC / ENGLISH
++
+RTL / LTR
++
+NO BACKGROUND MUTATION QUEUE
++
+NO CLOUD
++
+NO DOMAIN SEMANTIC CHANGES
+
+
+Prompt 6 will harden the application against real native lifecycle/network transitions while preserving server state as canonical and preventing automatic duplicate mutations.
+
+Do not begin Phase 11 Prompt 6 automatically.
+
+Wait for the user to explicitly say:
+
+"التالي"

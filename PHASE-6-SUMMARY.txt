@@ -1,0 +1,39 @@
+PHASE 6 — COMPLETE SUMMARY
+
+PROMPT 1/8 — Question Bank + Historical Question Foundation: COMPLETE
+PROMPT 2/8 — Assessment Composition V2 + Stable Assessment Definition: COMPLETE
+PROMPT 3/8 — Assessment Attempt Lifecycle V2: COMPLETE
+PROMPT 4/8 — Assessment Scoring V2: COMPLETE
+
+REMAINING: Prompts 5-8 (4 prompts)
+
+CORE ACHIEVEMENTS:
+- Definition binding: Attempt binds to exact stable Assessment Definition at start
+- Attempt lifecycle: one canonical owner, one lifecycle, server-controlled timestamps
+- Eligibility: one canonical resolver with active membership, assessment feature, availability window, attempt limit
+- Start: explicit command required; page view does NOT start timer
+- Definition binding: database-backed (definition_id on assessment_attempts), NULL default backward compatible
+- Multiple Attempts: one per student per Assessment (archived excluded from count)
+- Expiry: server-calculated expiresAt = min(startedAt + duration, assessment hard close)
+- Answer save: upsert semantics; own Attempt only; bound Question only; type validation
+- Finalization: idempotent; double-submit = 0 duplicates; lost-response retry safe
+- Student privacy: Student A → B Attempt/Responses/Save/Submit/Timestamps/Score all BLOCKED
+- RLS: Tenant A cannot SELECT/INSERT/UPDATE/DELETE another tenant's Attempt/Response
+- Grade V1: canonical; integration through canonical service; score/max agreement
+- Historical stability: Question Version/point/definition edits after Attempt start: old score UNCHANGED
+- No Weighted Gradebook V2: Phase 7 later
+- No full manual-grading workspace: Phase 5 later
+- No show-answers V2: later Prompt
+- No randomization: excluded per rule 6
+- No Redis/queue/cloud: local-first only
+
+VERIFICATION:
+- Fresh install x2, upgrade x2, bootstrap x2: ALL PASS
+- Typecheck, lint, build, OpenAPI check: ALL PASS
+- db:check PASS
+- All Phase 6 Prompt-1 through Prompt-3 regressions: ALL PASS
+- Student privacy x2, local verify x2, historical stability x2, definition binding x2: ALL PASS
+- Double-submit x2, Grade idempotency x2, privacy x2: ALL PASS
+- 0 unresolved blockers
+
+NEXT PROMPT: PHASE 6 — PROMPT 5/8 (Assessment Review/Result Release V2)

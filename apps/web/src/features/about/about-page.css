@@ -1,0 +1,142 @@
+.campus-about-page {
+  display: grid;
+  max-width: 76rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-inline: auto;
+  padding-block: clamp(.25rem, 1vw, .75rem);
+}
+
+.about-platform-heading {
+  display: grid;
+  gap: .45rem;
+}
+
+.about-platform-heading h1 {
+  margin: .35rem 0 0;
+  color: var(--app-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.about-platform-heading p {
+  max-width: 44rem;
+  margin: .55rem 0 0;
+  color: var(--app-muted);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+.about-platform-card {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--institution-brand-primary) 17%, var(--app-line));
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--institution-brand-accent) 13%, transparent), transparent 36%),
+    color-mix(in srgb, var(--surface-glass) 94%, var(--app-paper));
+  padding: clamp(1.2rem, 3.4vw, 2.8rem);
+  box-shadow: 0 12px 32px rgb(20 62 51 / 6%), inset 0 1px rgb(255 255 255 / 85%);
+}
+
+.about-platform-identity {
+  display: grid;
+  grid-template-columns: minmax(10rem, .35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.about-platform-logo {
+  display: grid;
+  min-height: 9rem;
+  place-items: center;
+  border-inline-end: 1px solid var(--app-line);
+  padding-inline-end: clamp(1rem, 3vw, 2.5rem);
+}
+
+.about-platform-logo img { width: min(100%, 15rem); height: auto; }
+
+.about-platform-product-label {
+  color: var(--institution-brand-primary);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.about-platform-identity h2 {
+  margin: .35rem 0 .5rem;
+  color: var(--app-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.about-platform-identity p {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--app-muted);
+  font-size: .94rem;
+  line-height: 1.8;
+}
+
+.about-platform-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.about-platform-metadata > div {
+  min-width: min(100%, 15rem);
+  border: 1px solid var(--app-line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--app-paper) 88%, transparent);
+  padding: 1rem 1.2rem;
+}
+
+.about-platform-metadata dt { color: var(--app-muted); font-size: .78rem; font-weight: 650; }
+.about-platform-metadata dd { margin: .3rem 0 0; color: var(--app-ink); font-size: 1.2rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+.about-platform-support-link {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  justify-self: start;
+  border: 1px solid var(--app-line);
+  border-radius: .9rem;
+  background: var(--app-paper);
+  padding: .65rem 1rem;
+  color: var(--institution-brand-primary);
+  font-size: .83rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-platform-support-link:focus-visible {
+  outline: 3px solid var(--institution-brand-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .about-platform-card { border-radius: 1.2rem; }
+  .about-platform-identity { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .about-platform-logo { height: auto; min-height: 5rem; justify-items: start; border-inline-end: 0; border-block-end: 1px solid var(--app-line); padding: 0 0 1rem; }
+  .about-platform-logo img { width: min(13rem, 68vw); }
+  .about-platform-metadata > div { width: 100%; }
+  .about-platform-support-link { width: 100%; }
+}
+
+@media (forced-colors: active) {
+  .about-platform-card, .about-platform-metadata > div, .about-platform-support-link {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .about-platform-support-link:focus-visible { outline-color: Highlight; }
+}

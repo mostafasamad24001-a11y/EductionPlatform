@@ -1,0 +1,1870 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 11 OF 14
+# ADMISSIONS & ENROLLMENT + FINANCE & FEES + FACILITIES & RESOURCES + MAINTENANCE + INVENTORY + CONTRACTS & VENDORS
+
+You are now receiving the approved visual references for:
+
+**Frontend Redesign — Batch 11/14**
+
+This batch continues directly from the Campus Education Platform visual system established throughout Batches 1–10.
+
+Batch 11 focuses on:
+
+**Institutional Operations + Administrative Services + Resource Management**
+
+This is one of the most operationally oriented batches in the entire redesign program.
+
+The visual objective is to make complex institutional administration feel:
+
+- organized,
+- premium,
+- trustworthy,
+- efficient,
+- calm,
+- and easy to understand.
+
+This prompt is intentionally DESCRIPTIVE.
+
+It defines:
+
+- visual intent,
+- UX direction,
+- information hierarchy,
+- responsive behavior,
+- relationships between operational modules,
+- institutional tone,
+- and expected quality.
+
+It intentionally does NOT prescribe:
+
+- exact source files,
+- exact React components,
+- exact route names,
+- exact database structures,
+- exact API design,
+- exact CSS architecture,
+- exact implementation order,
+- or exact engineering details.
+
+Inspect the current repository and determine the strongest implementation strategy yourself.
+
+Use:
+
+**the supplied images for visual direction**
++
+**the current repository for functional truth**
++
+**existing domain architecture for product semantics**
++
+**senior product/frontend judgment for final implementation.**
+
+---
+
+# 1. BATCH 11 SCOPE
+
+The supplied visual references cover six institutional operations areas:
+
+1. Admissions & Enrollment
+2. Finance & Fees
+3. Facilities & Resources
+4. Maintenance
+5. Inventory
+6. Contracts & Vendors
+
+For each area there is:
+
+- Desktop reference
+- Mobile reference
+
+There are approximately:
+
+**12 primary visual references**
+
+plus:
+
+**1 Batch 11 overview board**
+
+Use the overview board for overall art direction.
+
+Use the individual desktop/mobile references for detailed guidance.
+
+---
+
+# 2. CRITICAL FUNCTIONAL RULE
+
+Unlike Batch 10, several Batch 11 concepts may NOT currently exist in the Education Platform as full product domains.
+
+The current application may already have:
+
+- users,
+- invitations,
+- memberships,
+- academic enrollment,
+- offering enrollment,
+- institution administration.
+
+However, dedicated domains such as:
+
+- Admissions
+- Student Applications
+- Tuition/Fees
+- Payments
+- Facilities
+- Maintenance
+- Inventory
+- Contracts
+- Vendors
+
+may be absent or partial.
+
+Before implementing each visual concept:
+
+inspect the actual repository and classify it as:
+
+A. Existing and source-backed  
+B. Existing but visually incomplete  
+C. Existing backend/domain with weak frontend  
+D. Safely mappable to an existing feature  
+E. Not currently source-backed
+
+For A–D:
+
+implement/refine appropriately.
+
+For E:
+
+DO NOT silently create a new institutional domain merely to match the concept image.
+
+Report it clearly.
+
+---
+
+# 3. GLOBAL VISUAL LANGUAGE
+
+Batch 11 must remain unmistakably part of Campus Education Platform.
+
+Continue using:
+
+- Deep academic emerald
+- Premium teal
+- Soft aqua
+- Selective academic gold
+- Cool white / jade-white background
+- Refined glass surfaces
+- Thin luminous borders
+- Soft shadows
+- Rounded geometry
+- Modern Arabic typography
+- Clean English typography
+- iOS-inspired refinement
+
+The experience should feel:
+
+- institutional,
+- reliable,
+- organized,
+- financially trustworthy,
+- operationally clear,
+- modern,
+- premium.
+
+Avoid:
+
+- generic ERP styling,
+- accounting-software gray,
+- overly industrial design,
+- warehouse-management aesthetics,
+- excessive table density,
+- heavy enterprise UI.
+
+---
+
+# 4. OPERATIONAL CHARACTER
+
+Batch 11 should make Campus feel capable of supporting the institution beyond teaching and learning.
+
+The visual character should communicate:
+
+**Institutional Control + Operational Confidence + Clear Oversight**
+
+without making the platform feel like a generic ERP.
+
+Campus remains an education-first product.
+
+---
+
+# 5. PRIMARY COLOR SYSTEM
+
+Continue the approved Campus palette.
+
+Approximate visual direction:
+
+Deep Emerald:
+`#0B4D42`
+
+Primary Emerald:
+`#0E7A6A`
+
+Supporting Teal/Aqua:
+existing Campus secondary family
+
+Academic Gold:
+approximately `#D4A76A`
+
+Canvas:
+cool white / pale jade / soft blue-white
+
+Semantic colors:
+
+Success:
+green
+
+Warning:
+amber
+
+Danger:
+coral/red
+
+Information:
+blue
+
+Use semantic colors for actual meaning.
+
+---
+
+# 6. MATERIAL SYSTEM
+
+Continue the premium Campus glass style.
+
+Use:
+
+- bright translucent surfaces,
+- restrained blur,
+- thin borders,
+- soft elevation,
+- cool surface tint,
+- subtle inner highlight.
+
+Operational screens may contain dense information.
+
+Do not allow glass effects to reduce:
+
+- readability,
+- table clarity,
+- numerical accuracy,
+- form usability.
+
+---
+
+# 7. APP SHELL CONTINUITY
+
+All desktop Batch 11 surfaces should remain inside the existing shared application shell.
+
+Preserve:
+
+- Campus/institution identity,
+- emerald sidebar,
+- role/capability-based navigation,
+- user context,
+- notifications,
+- content canvas.
+
+Mobile continues using:
+
+- compact native-style header,
+- safe-area behavior,
+- bottom navigation / More access,
+- touch-friendly controls.
+
+Do not create a separate ERP shell.
+
+---
+
+# 8. ADMISSIONS & ENROLLMENT — CORE CONCEPT
+
+The Admissions reference represents management of incoming student applications and registration.
+
+Conceptually it includes:
+
+- total applicants,
+- new applications,
+- applications under review,
+- acceptance rate,
+- application trend,
+- new application,
+- application management,
+- student registration,
+- online admission.
+
+However:
+
+VERIFY whether a true Admissions domain exists.
+
+Academic Enrollment is NOT automatically Admissions.
+
+---
+
+# 9. ADMISSIONS VS ACADEMIC ENROLLMENT
+
+This distinction is critical.
+
+Academic Enrollment:
+a student already belongs to the institution and is enrolled academically.
+
+Admissions:
+the process BEFORE or DURING becoming an admitted student.
+
+Do not relabel academic enrollment as admissions merely to satisfy the mockup.
+
+---
+
+# 10. IF ADMISSIONS EXISTS
+
+If the repository contains a real admissions/application domain:
+
+the visual direction should emphasize:
+
+- applicant pipeline,
+- application state,
+- review progress,
+- clear actions,
+- institutional context.
+
+The page should answer:
+
+- How many applications are active?
+- What requires review?
+- What has been accepted/rejected?
+- What needs action?
+
+---
+
+# 11. ADMISSION STATUS
+
+Possible source-backed states might include:
+
+- Submitted
+- Under Review
+- Accepted
+- Rejected
+- Waitlisted
+- Incomplete
+
+Use only actual lifecycle semantics.
+
+Do not invent admission states.
+
+---
+
+# 12. ADMISSION METRICS
+
+Do not hardcode:
+
+- applicant counts,
+- acceptance rate,
+- pending reviews,
+- monthly application counts.
+
+Only display canonical values if a real admissions domain exists.
+
+---
+
+# 13. APPLICATION TREND
+
+The concept includes a monthly admissions chart.
+
+Only show such a chart if:
+
+- application history exists,
+- time-series aggregation is canonical,
+- the metric is meaningful.
+
+Do not create analytics from incomplete paginated data.
+
+---
+
+# 14. ADMISSIONS — MOBILE
+
+If source-backed:
+
+mobile should focus on:
+
+- headline counts,
+- applications requiring attention,
+- new application or review action,
+- compact navigation.
+
+Complex review workflows may use dedicated detail screens.
+
+---
+
+# 15. IF ADMISSIONS DOES NOT EXIST
+
+Do not create a fake admissions module.
+
+Report:
+
+`Admissions is not currently source-backed as a dedicated domain.`
+
+Existing academic enrollment should remain separate.
+
+---
+
+# 16. FINANCE & FEES — CORE CONCEPT
+
+The Finance & Fees reference represents student fee/payment administration.
+
+Conceptually it includes:
+
+- invoices,
+- payments,
+- overdue balances,
+- monthly revenue,
+- payment status,
+- invoice creation,
+- payment history,
+- fee management,
+- refunds.
+
+This is a sensitive financial domain.
+
+It must not be invented casually.
+
+---
+
+# 17. DO NOT INVENT A FINANCIAL SYSTEM
+
+Do NOT create:
+
+- invoices,
+- payment records,
+- tuition balances,
+- financial ledger,
+- refunds,
+- payment gateways,
+- accounting rules,
+- tax logic
+
+during this frontend redesign batch unless source-backed.
+
+---
+
+# 18. IF FINANCE EXISTS
+
+If a real Fees/Payments domain exists:
+
+design it as a trustworthy institutional finance workspace.
+
+Visual priorities:
+
+- total invoices,
+- paid,
+- overdue,
+- payment state,
+- fee balance,
+- clear actions.
+
+The interface should feel precise and reliable.
+
+---
+
+# 19. FINANCIAL NUMBERS
+
+Use careful numeric presentation.
+
+Important considerations:
+
+- currency,
+- decimal precision,
+- localization,
+- thousand separators,
+- negative values,
+- zero balance.
+
+Do not copy numbers from the mockup.
+
+---
+
+# 20. CURRENCY
+
+Do not assume a specific currency unless current institution/product configuration defines one.
+
+Do not hardcode:
+
+- IQD,
+- USD,
+- EUR
+
+merely based on user location or concept imagery.
+
+Use actual source semantics.
+
+---
+
+# 21. PAYMENT STATUS
+
+Potential source-backed states:
+
+- Paid
+- Partially Paid
+- Overdue
+- Pending
+- Refunded
+
+Use only real states.
+
+---
+
+# 22. FINANCIAL PRIVACY
+
+Financial information is highly sensitive.
+
+Do not expose:
+
+- balances,
+- invoices,
+- payment history,
+- refunds
+
+to unauthorized personas.
+
+Students may see only their own authorized financial data if the product supports that.
+
+---
+
+# 23. FINANCIAL MUTATIONS
+
+Payment and invoice mutations must not be blindly retried.
+
+Avoid duplicate:
+
+- invoice creation,
+- payment recording,
+- refund submission.
+
+Preserve canonical server behavior.
+
+---
+
+# 24. FINANCE — MOBILE
+
+If source-backed:
+
+mobile should prioritize:
+
+- payment status,
+- outstanding amount,
+- invoice list,
+- safe high-level actions.
+
+Complex finance administration may remain desktop/tablet oriented.
+
+---
+
+# 25. IF FINANCE DOES NOT EXIST
+
+Do not create static invoices or fake balances.
+
+Report:
+
+`Finance & Fees is not currently source-backed.`
+
+This requires separate product architecture.
+
+---
+
+# 26. FACILITIES & RESOURCES — CORE CONCEPT
+
+The Facilities reference represents institutional physical assets and spaces.
+
+Conceptually it includes:
+
+- buildings,
+- classrooms,
+- laboratories,
+- special facilities,
+- occupancy/utilization,
+- room reservation,
+- facility management.
+
+The current product already contains Rooms in the timetable domain.
+
+Do not automatically assume a complete Facilities Management domain exists.
+
+---
+
+# 27. ROOMS VS FACILITIES
+
+Current Rooms may represent scheduling locations.
+
+A Facilities domain may represent:
+
+- buildings,
+- rooms,
+- labs,
+- capacity,
+- booking,
+- maintenance,
+- utilization.
+
+These are different scopes.
+
+Do not silently expand Rooms into a full facilities-management system.
+
+---
+
+# 28. IF FACILITIES EXISTS
+
+If real:
+
+use the visual direction shown.
+
+Possible overview data:
+
+- building count,
+- classroom count,
+- laboratory count,
+- special facility count,
+- occupancy/utilization.
+
+Only show real values.
+
+---
+
+# 29. FACILITY UTILIZATION
+
+The mockup shows occupancy/use percentages.
+
+Only display utilization if there is a canonical calculation.
+
+Do not derive it casually from timetable data unless the product explicitly defines the metric.
+
+---
+
+# 30. ROOM RESERVATION
+
+Do not create a booking/reservation engine unless source-backed.
+
+Timetable scheduling is not automatically general-purpose room booking.
+
+---
+
+# 31. FACILITY IMAGERY
+
+The concept includes a building image.
+
+Do not require photography.
+
+Use:
+
+- existing institution image if source-backed,
+- local/default academic visual,
+- or refined abstract illustration.
+
+Avoid external stock hotlinks.
+
+---
+
+# 32. FACILITIES — MOBILE
+
+If source-backed:
+
+mobile should show:
+
+- key facility counts,
+- major status,
+- utilization where real,
+- safe navigation to facility details.
+
+Keep the initial screen concise.
+
+---
+
+# 33. MAINTENANCE — CORE CONCEPT
+
+The Maintenance reference represents operational service requests.
+
+Conceptually it includes:
+
+- total requests,
+- completed,
+- under follow-up,
+- urgent,
+- recent requests,
+- create request,
+- all requests,
+- maintenance team,
+- maintenance reports.
+
+This may overlap conceptually with Support but should remain distinct if real.
+
+---
+
+# 34. MAINTENANCE VS SUPPORT
+
+Support:
+user/product/help cases.
+
+Maintenance:
+physical facility/equipment service requests.
+
+Do not reuse Support cases as maintenance tickets unless the product explicitly models them that way.
+
+---
+
+# 35. IF MAINTENANCE EXISTS
+
+If a maintenance domain exists:
+
+use a clear request/status workflow.
+
+Each request may expose:
+
+- title,
+- location/resource,
+- priority,
+- status,
+- submitted date,
+- assigned team if real.
+
+---
+
+# 36. MAINTENANCE STATUS
+
+Potential states may include:
+
+- New
+- Assigned
+- In Progress
+- Completed
+- Cancelled
+
+Use actual lifecycle only.
+
+---
+
+# 37. PRIORITY
+
+If the domain supports priority:
+
+use restrained semantic levels such as:
+
+Urgent:
+danger
+
+High:
+warning/danger
+
+Normal:
+neutral/information
+
+Do not invent priority if it does not exist.
+
+---
+
+# 38. URGENT REQUESTS
+
+The concept highlights urgent items.
+
+Use this only if priority and escalation are source-backed.
+
+Do not infer urgency from text.
+
+---
+
+# 39. MAINTENANCE — MOBILE
+
+If real:
+
+mobile should be highly action-oriented.
+
+Good priorities:
+
+- create maintenance request,
+- see current requests,
+- check status.
+
+Field/service users may rely heavily on mobile.
+
+Keep the interface efficient.
+
+---
+
+# 40. IF MAINTENANCE DOES NOT EXIST
+
+Do not create a fake maintenance ticket system.
+
+Report:
+
+`Maintenance Management is not currently source-backed.`
+
+---
+
+# 41. INVENTORY — CORE CONCEPT
+
+The Inventory reference represents management of institutional items/assets.
+
+Conceptually it includes:
+
+- stock level,
+- item categories,
+- available quantity,
+- low stock,
+- out of stock,
+- add item,
+- major categories.
+
+This is a distinct operations domain.
+
+---
+
+# 42. DO NOT INVENT INVENTORY
+
+Do NOT create:
+
+- inventory items,
+- stock movements,
+- warehouses,
+- purchase orders,
+- stock adjustments,
+- asset depreciation
+
+merely because the visual concept contains Inventory.
+
+---
+
+# 43. IF INVENTORY EXISTS
+
+If source-backed:
+
+the visual direction should emphasize:
+
+- stock health,
+- key categories,
+- low-stock risk,
+- simple item management.
+
+The dashboard should answer:
+
+- What do we have?
+- What is low?
+- What is unavailable?
+- What needs action?
+
+---
+
+# 44. INVENTORY LEVEL
+
+The concept includes an 84% stock-health ring.
+
+Only show this if a canonical metric exists.
+
+Do not invent global stock health.
+
+---
+
+# 45. ITEM COUNTS
+
+Use real counts.
+
+Do not derive full totals from a paginated subset.
+
+---
+
+# 46. INVENTORY CATEGORIES
+
+The visual concept shows examples such as:
+
+- Furniture
+- Educational supplies
+- Laboratory materials
+- Electronic devices
+
+These are examples only.
+
+Use real categories.
+
+---
+
+# 47. INVENTORY STATUS
+
+Potential source-backed status:
+
+Available
+Low Stock
+Out of Stock
+
+Use actual rules.
+
+Do not invent stock thresholds in the frontend.
+
+---
+
+# 48. INVENTORY — MOBILE
+
+If real:
+
+mobile should emphasize:
+
+- stock summary,
+- critical/low-stock items,
+- add/manage item,
+- category navigation.
+
+Complex stock management may remain more powerful on desktop/tablet.
+
+---
+
+# 49. IF INVENTORY DOES NOT EXIST
+
+Do not build static inventory cards.
+
+Report it as future institutional-operations scope.
+
+---
+
+# 50. CONTRACTS & VENDORS — CORE CONCEPT
+
+The Contracts & Vendors reference represents vendor and institutional-contract management.
+
+Conceptually it includes:
+
+- active contracts,
+- vendors,
+- contracts nearing expiration,
+- pending renewals,
+- contract list,
+- vendor management,
+- contract schedule,
+- renewal alerts.
+
+This is a major legal/operations domain.
+
+Do not assume it exists.
+
+---
+
+# 51. DO NOT INVENT CONTRACT MANAGEMENT
+
+Do NOT create:
+
+- vendor records,
+- contract documents,
+- renewal workflows,
+- procurement,
+- purchase orders,
+- legal approval,
+- contract signatures
+
+merely to match the mockup.
+
+---
+
+# 52. IF CONTRACTS/VENDORS EXIST
+
+If real:
+
+use a formal and restrained operational style.
+
+Prioritize:
+
+- contract title,
+- vendor,
+- status,
+- start/end dates,
+- renewal status,
+- upcoming expiry.
+
+Avoid decorative business-dashboard styling.
+
+---
+
+# 53. CONTRACT STATUS
+
+Possible real statuses:
+
+- Active
+- Expiring Soon
+- Expired
+- Pending Renewal
+
+Use actual domain semantics only.
+
+---
+
+# 54. EXPIRY ALERTS
+
+If contract expiry dates exist:
+
+show approaching expiry clearly.
+
+Do not invent arbitrary “30 day” threshold unless canonical business logic defines it.
+
+---
+
+# 55. CONTRACT DOCUMENTS
+
+If files are attached:
+
+preserve private storage and file authorization.
+
+Do not expose public URLs.
+
+---
+
+# 56. VENDOR INFORMATION
+
+Only display actual source-backed vendor fields.
+
+Do not invent:
+
+- phone,
+- address,
+- rating,
+- tax ID,
+- representative
+
+unless they are part of the model.
+
+---
+
+# 57. CONTRACTS & VENDORS — MOBILE
+
+If source-backed:
+
+mobile should emphasize:
+
+- key counts,
+- active/expiring contracts,
+- vendor navigation,
+- renewal alerts.
+
+Complex contract editing can remain desktop-oriented.
+
+---
+
+# 58. BATCH 11 MODULE RELATIONSHIPS
+
+Do not create isolated operational silos if the repository already relates concepts.
+
+Possible conceptual relationships:
+
+Admissions
+→ User/Student provisioning
+
+Finance
+→ Student account
+
+Facilities
+→ Rooms
+
+Maintenance
+→ Facility/resource
+
+Inventory
+→ Resources
+
+Contracts
+→ Vendors/Services
+
+However:
+
+do not invent cross-domain relationships without source support.
+
+---
+
+# 59. ADMISSIONS TO USER CREATION
+
+If admissions exists:
+
+accepted applicant → user/student provisioning may be a real workflow.
+
+Only expose if source-backed.
+
+Do not duplicate user creation logic.
+
+---
+
+# 60. FINANCE TO STUDENT
+
+If student fee accounts exist:
+
+use real identity/membership boundaries.
+
+Never infer finance ownership from email/name matching.
+
+---
+
+# 61. FACILITIES TO TIMETABLE
+
+Rooms may already be used by timetable.
+
+Preserve that architecture.
+
+Do not create a second duplicate room list.
+
+---
+
+# 62. MAINTENANCE TO FACILITIES
+
+If both domains exist:
+
+a maintenance request may reference a facility/resource.
+
+Use canonical identifiers.
+
+Do not match by text names.
+
+---
+
+# 63. INVENTORY TO FACILITIES
+
+Do not assume inventory items and facilities share the same model unless source-backed.
+
+---
+
+# 64. CONTRACTS TO VENDORS
+
+Use real references if supported.
+
+Do not duplicate vendor text into unrelated records.
+
+---
+
+# 65. DASHBOARD METRICS
+
+All six concept images contain metrics.
+
+Treat all values as illustrative.
+
+Only show real canonical aggregates.
+
+Do not hardcode:
+
+- 1,248 applicants,
+- 96% acceptance,
+- 425,000,000 revenue,
+- 92% paid,
+- 68% utilization,
+- 84% inventory,
+- 54 contracts.
+
+---
+
+# 66. REPORTING
+
+If Batch 11 domains exist and Reports already support them:
+
+integrate visually.
+
+If Reports do not support them:
+
+do not silently build operational analytics.
+
+---
+
+# 67. PERMISSIONS
+
+Batch 11 contains extremely sensitive administrative features.
+
+Use existing authorization architecture.
+
+Likely audiences may include:
+
+- Institution Admin
+- specific operational roles if supported
+
+Do not automatically grant access to:
+
+- teachers,
+- students,
+- Platform Admin
+
+unless actual policy permits it.
+
+---
+
+# 68. PLATFORM ADMIN BOUNDARY
+
+Platform Admin remains separate.
+
+Do not assume Platform Admin can view tenant:
+
+- admissions,
+- finances,
+- contracts,
+- inventory,
+- maintenance
+
+without an explicit tenant-resource policy.
+
+---
+
+# 69. TENANT ISOLATION
+
+All institutional operations data must be tenant-scoped.
+
+Institution A must never see Institution B:
+
+- applicants,
+- fees,
+- facilities,
+- maintenance requests,
+- inventory,
+- contracts,
+- vendors.
+
+---
+
+# 70. FINANCIAL SECURITY
+
+Never expose:
+
+- payment tokens,
+- payment-provider secrets,
+- bank data,
+- private financial credentials.
+
+---
+
+# 71. CONTRACT PRIVACY
+
+Contracts may contain sensitive commercial/legal information.
+
+Only authorized personas should access them.
+
+---
+
+# 72. INVENTORY SECURITY
+
+Inventory actions may affect institutional records.
+
+Do not expose management actions to normal users.
+
+---
+
+# 73. MAINTENANCE PRIVACY
+
+Maintenance reports may contain internal location/resource information.
+
+Use actual audience policy.
+
+---
+
+# 74. NO FAKE OPERATIONAL DATA
+
+The mockups are design references only.
+
+Do not seed fake data into production flows merely to make the pages look populated.
+
+Use:
+
+- real data,
+- loading states,
+- empty states.
+
+---
+
+# 75. EMPTY STATES
+
+Create high-quality empty states.
+
+Admissions:
+No applications.
+
+Finance:
+No invoices / no fee data.
+
+Facilities:
+No facilities configured.
+
+Maintenance:
+No requests.
+
+Inventory:
+No inventory records.
+
+Contracts:
+No contracts/vendors.
+
+Include a useful action only if authorized.
+
+---
+
+# 76. LOADING STATES
+
+Use geometry-aware skeletons.
+
+Admissions:
+metrics + application list.
+
+Finance:
+summary + invoice/payment skeleton.
+
+Facilities:
+facility-count + card skeleton.
+
+Maintenance:
+request-row skeleton.
+
+Inventory:
+stock summary + item skeleton.
+
+Contracts:
+contract-row skeleton.
+
+---
+
+# 77. ERROR STATES
+
+Use the existing Campus error language.
+
+Provide:
+
+- human-readable message,
+- safe retry,
+- restrained semantic styling.
+
+Do not expose raw financial/provider errors.
+
+---
+
+# 78. TABLES
+
+Many Batch 11 modules may require tables.
+
+Maintain Campus table language:
+
+- compact,
+- readable,
+- subtle separators,
+- restrained headers,
+- clear numeric alignment,
+- contextual actions.
+
+Do not use giant cards for every operational record on desktop.
+
+---
+
+# 79. MOBILE LISTS
+
+Mobile should convert dense records into:
+
+- compact cards,
+- list rows,
+- drill-down screens.
+
+Do not force wide tables.
+
+---
+
+# 80. FILTERS
+
+Use real source-backed filters.
+
+Potential examples:
+
+Admissions:
+status/date/program
+
+Finance:
+payment state/date
+
+Maintenance:
+status/priority
+
+Inventory:
+category/stock state
+
+Contracts:
+status/vendor/expiry
+
+Only if supported.
+
+---
+
+# 81. SEARCH
+
+Where actual search exists:
+
+use the established Campus search component.
+
+Do not add decorative search fields that do not work.
+
+---
+
+# 82. PRIMARY ACTIONS
+
+Examples conceptually:
+
+New Application
+Create Invoice
+Reserve Facility
+Create Maintenance Request
+Add Inventory Item
+New Contract
+
+Only show real and authorized actions.
+
+---
+
+# 83. DESTRUCTIVE ACTIONS
+
+Financial, contract, inventory, and facility changes may be high impact.
+
+Use existing confirmation patterns.
+
+Do not make destructive actions visually casual.
+
+---
+
+# 84. MUTATION SAFETY
+
+Do not blindly retry uncertain state-changing operations.
+
+Especially:
+
+- payments,
+- refunds,
+- invoices,
+- stock adjustment,
+- contract renewal,
+- maintenance updates,
+- admission decisions.
+
+---
+
+# 85. AUDIT
+
+If existing operational actions are auditable:
+
+preserve audit behavior.
+
+Do not fabricate audit events.
+
+---
+
+# 86. DATE & TIME
+
+Use localized and institution-aware formatting for:
+
+- application dates,
+- invoices,
+- maintenance requests,
+- contract expiry,
+- facility bookings.
+
+Do not copy concept dates.
+
+---
+
+# 87. CURRENCY & NUMERIC ALIGNMENT
+
+If Finance exists:
+
+numbers must be consistently aligned and formatted.
+
+Use source-defined currency.
+
+Do not infer currency from locale.
+
+---
+
+# 88. ARABIC RTL
+
+Batch 11 contains dense operational data.
+
+Explicitly verify RTL for:
+
+Admissions:
+- metrics,
+- application status.
+
+Finance:
+- monetary values,
+- tables,
+- invoice actions.
+
+Facilities:
+- occupancy/utilization.
+
+Maintenance:
+- status/priority.
+
+Inventory:
+- quantity and category.
+
+Contracts:
+- dates,
+- vendor/status.
+
+Arabic must feel intentional.
+
+---
+
+# 89. ENGLISH LTR
+
+All screens must remain equally polished in English.
+
+Avoid fixed directional positioning.
+
+---
+
+# 90. MIXED BIDI CONTENT
+
+Operational data may contain:
+
+- contract IDs,
+- invoice numbers,
+- room codes,
+- vendor names,
+- email addresses.
+
+Use proper bidi isolation.
+
+---
+
+# 91. MOBILE UX PHILOSOPHY
+
+Mobile operational screens should focus on:
+
+- status,
+- urgent work,
+- simple actions,
+- drill-down.
+
+Do not recreate full ERP dashboards on phones.
+
+---
+
+# 92. TABLET EXPERIENCE
+
+Tablet can be highly useful for:
+
+- admissions review,
+- maintenance,
+- inventory,
+- facilities.
+
+Use:
+
+- master/detail,
+- 2-column cards,
+- compact tables,
+- responsive side panels.
+
+Do not simply stretch phone layouts.
+
+---
+
+# 93. PERFORMANCE
+
+Potentially large datasets include:
+
+- applicants,
+- invoices,
+- inventory items,
+- contracts.
+
+Use bounded queries/pagination.
+
+Do not load entire institutional operations datasets into the browser.
+
+---
+
+# 94. NO NEW LARGE OPERATIONAL DOMAINS AUTOMATICALLY
+
+This deserves explicit repetition.
+
+Do not introduce new backend systems for:
+
+- Admissions
+- Finance
+- Facilities
+- Maintenance
+- Inventory
+- Contracts
+- Vendors
+
+during a frontend visual-redesign prompt unless those systems already exist.
+
+These require separate product planning and approval.
+
+---
+
+# 95. DESIGN SYSTEM REUSE
+
+By Batch 11, reuse the established Campus primitives heavily.
+
+Potential shared components:
+
+- AppShell
+- PageHeader
+- GlassPanel
+- MetricCard
+- ProgressRing
+- DataTable
+- StatusBadge
+- SearchField
+- FilterPills
+- PrimaryButton
+- EmptyState
+- Skeleton
+- MobileListRow
+- ConfirmationDialog
+- Sheet
+
+Do not create duplicate component families.
+
+---
+
+# 96. VISUAL ESSENCE PER AREA
+
+### Admissions & Enrollment
+Application pipeline and registration oversight.
+
+### Finance & Fees
+Financial clarity and payment status.
+
+### Facilities & Resources
+Physical institutional capacity and usage.
+
+### Maintenance
+Service requests and operational continuity.
+
+### Inventory
+Stock/resource availability.
+
+### Contracts & Vendors
+Commercial obligations and supplier oversight.
+
+---
+
+# 97. CREATIVE FREEDOM
+
+You are explicitly encouraged to improve the supplied references.
+
+Possible improvements include:
+
+- more realistic operations hierarchy,
+- better table density,
+- improved mobile workflows,
+- clearer financial status,
+- better urgent maintenance emphasis,
+- more useful facility presentation,
+- cleaner contract expiry handling,
+- better responsive filters.
+
+Do not reproduce generated-image artifacts.
+
+---
+
+# 98. REPOSITORY TRUTH > MOCKUP
+
+Examples:
+
+No Admissions domain:
+→ do not invent admissions.
+
+No Finance:
+→ do not build invoices.
+
+Rooms exist but no Facilities domain:
+→ do not imply full facility management.
+
+Support exists but no Maintenance:
+→ do not relabel Support.
+
+No Inventory:
+→ do not build static stock cards.
+
+No Contracts:
+→ do not display fake vendor agreements.
+
+---
+
+# 99. VISUAL DIRECTION REMAINS AUTHORITATIVE
+
+Where functionality genuinely exists:
+
+use the references as approved art direction.
+
+Preserve:
+
+- emerald Campus identity,
+- academic gold,
+- glass surfaces,
+- calm institutional tone,
+- clean mobile hierarchy,
+- premium administrative presentation.
+
+---
+
+# 100. REFERENCE ORDER
+
+Use the supplied images in this order.
+
+## DESKTOP
+
+1. Desktop Admissions & Enrollment
+2. Desktop Finance & Fees
+3. Desktop Facilities & Resources
+4. Desktop Maintenance
+5. Desktop Inventory
+6. Desktop Contracts & Vendors
+
+## MOBILE
+
+7. Mobile Admissions & Enrollment
+8. Mobile Finance & Fees
+9. Mobile Facilities & Resources
+10. Mobile Maintenance
+11. Mobile Inventory
+12. Mobile Contracts & Vendors
+
+The Batch 11 overview board may also be used as an additional global visual reference.
+
+---
+
+# 101. FEATURE SOURCE REPORT
+
+For EACH of the six areas, explicitly report at completion:
+
+FEATURE:
+<name>
+
+SOURCE STATUS:
+<EXISTING / PARTIAL / MAPPABLE / NOT SOURCE-BACKED>
+
+RELATED EXISTING DOMAIN:
+<actual>
+
+VISUAL DECISION:
+<redesigned / adapted / omitted>
+
+NEW PRODUCT DOMAIN CREATED:
+NO
+
+FUTURE PRODUCT WORK:
+<if needed>
+
+This is critical.
+
+---
+
+# 102. BATCH 11 SUCCESS STANDARD
+
+Batch 11 succeeds when:
+
+- existing operational capabilities become visually coherent,
+- no unsupported institutional systems are fabricated,
+- Admissions remains distinct from academic enrollment,
+- financial data appears only if real,
+- Facilities do not overstate Room functionality,
+- Maintenance exists only if source-backed,
+- Inventory exists only if source-backed,
+- Contracts/Vendors exist only if source-backed,
+- desktop remains highly productive,
+- mobile remains focused,
+- tablet UX is deliberate,
+- Arabic RTL is excellent,
+- English LTR is equally polished,
+- financial/commercial/privacy boundaries remain secure.
+
+---
+
+# 103. EXPECTED PRODUCT FEEL AFTER BATCH 11
+
+After Batch 11, Campus should either:
+
+A. Present existing institutional operations with the same premium quality as the academic product,
+
+or:
+
+B. Clearly establish which enterprise/institutional capabilities are future expansion areas without pretending they already exist.
+
+Both outcomes are valid.
+
+A truthful product is more important than a visually complete fake ERP.
+
+---
+
+# 104. FINAL PRINCIPLE
+
+Do not implement literal screenshots.
+
+Implement the REAL institutional operations experience represented by them.
+
+Use:
+
+**images for visual direction**
++
+**repository for functional truth**
++
+**existing domain boundaries for product meaning**
++
+**professional judgment for final UX.**
+
+If a domain does not exist:
+
+do not create a static frontend imitation.
+
+---
+
+# FINAL INSTRUCTION
+
+Proceed with:
+
+**Frontend Redesign — Batch 11/14**
+
+using the supplied desktop and mobile visual references.
+
+Continue the exact Campus visual language established throughout Batches 1–10.
+
+For each of:
+
+- Admissions & Enrollment
+- Finance & Fees
+- Facilities & Resources
+- Maintenance
+- Inventory
+- Contracts & Vendors
+
+first determine whether the current repository genuinely supports the feature.
+
+Where real functionality exists:
+
+redesign/refine it.
+
+Where functionality is partial:
+
+adapt the visual concept to the real product.
+
+Where a domain does not exist:
+
+do not implement fake pages, mock data, dead controls, or new backend architecture.
+
+Report the gap clearly.
+
+Do not weaken:
+
+- authorization,
+- tenant isolation,
+- financial privacy,
+- contract privacy,
+- resource ownership,
+- mutation safety.
+
+At completion provide a concise summary containing:
+
+- source status of all six Batch 11 features,
+- which screens were genuinely redesigned,
+- which concepts were adapted,
+- which concepts were omitted,
+- what existing domains were reused,
+- desktop/tablet/mobile improvements,
+- important differences from the references,
+- genuine future product requirements discovered,
+- and whether Batch 11 is ready for review.
+
+Do not automatically begin Batch 12.

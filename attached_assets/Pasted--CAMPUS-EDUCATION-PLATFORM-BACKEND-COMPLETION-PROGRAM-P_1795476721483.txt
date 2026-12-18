@@ -1,0 +1,1583 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# PHASE 3 OF 11
+# BACKGROUND JOBS + RELIABLE NOTIFICATION PROCESSING
+
+You are now authorized to begin:
+
+# PHASE 3 — BACKGROUND JOBS & RELIABLE NOTIFICATION PROCESSING
+
+This phase addresses one of the most important gaps discovered during the Backend Discovery Audit:
+
+Campus already contains backend logic related to:
+
+- notification delivery attempts,
+- retries,
+- leasing/claiming work,
+- reminder scheduling concepts,
+- post-transaction delivery coordination,
+
+but the repository audit did not prove that a reliable recurring worker/scheduler actually executes deferred work continuously.
+
+The objective of Phase 3 is therefore:
+
+# MAKE THE EXISTING BACKGROUND-PROCESSING MODEL ACTUALLY RELIABLE AND OPERABLE.
+
+Do NOT redesign the entire notification system.
+
+Do NOT introduce a heavy external job platform automatically.
+
+Use the smallest reliable architecture compatible with the existing repository.
+
+---
+
+# 1. ENTRY REQUIREMENT
+
+Before changing anything:
+
+Read the ACTUAL Phase 2 result.
+
+Proceed only if Phase 2 ended with:
+
+`READY FOR PHASE 3 — BACKGROUND JOBS & RELIABLE NOTIFICATION PROCESSING`
+
+If Phase 2 contains unresolved Critical/High security blockers:
+
+STOP.
+
+Do not bypass them.
+
+---
+
+# 2. PRIMARY OBJECTIVES
+
+Phase 3 must inspect and harden:
+
+1. existing deferred notification jobs
+2. retry records
+3. leasing/claiming
+4. reminder scheduling
+5. worker execution
+6. scheduler execution
+7. graceful shutdown
+8. retry/backoff
+9. duplicate protection
+10. failure handling
+11. stuck-job recovery
+12. worker observability
+13. concurrency safety
+14. multi-instance behavior
+15. test coverage
+
+The final result should make it clear whether Campus can reliably process deferred notification work without manual triggering.
+
+---
+
+# 3. DO NOT JUMP TO PHASE 4
+
+Phase 4 will handle:
+
+# NOTIFICATION DELIVERY PROVIDERS
+
+Therefore Phase 3 must NOT automatically implement production:
+
+- email provider
+- SMS provider
+- push provider
+- external communications provider
+
+Use existing mock/local/test providers where necessary.
+
+Phase 3 is about:
+
+# EXECUTION + RETRIES + SCHEDULING
+
+not external provider configuration.
+
+---
+
+# 4. DATABASE BOUNDARY
+
+The dedicated Database phase comes later.
+
+Do NOT:
+
+- create migrations
+- edit migrations
+- alter schema
+- add columns
+- add tables
+- change constraints
+- modify RLS policies
+- apply new production schema changes
+
+If reliable job processing requires a database-model change that does not already exist:
+
+record:
+
+`DATABASE PHASE DEPENDENCY`
+
+Do not silently redesign the job tables.
+
+Use the existing persisted job/retry model first.
+
+---
+
+# 5. SAFE TEST DATABASE
+
+Use only the safe local isolated PostgreSQL setup established during Phase 0.5.
+
+Never run job tests against:
+
+- remote DATABASE_URL
+- production Supabase
+- shared development database
+- production data
+
+Before DB-backed tests:
+
+verify loopback-local test configuration again.
+
+---
+
+# 6. START WITH CURRENT ARCHITECTURE INSPECTION
+
+Before writing code, inspect the actual existing notification/deferred-job architecture.
+
+Identify:
+
+- retry tables/models
+- delivery-attempt records
+- worker services
+- lease/claim functions
+- reminder scheduler
+- policy registry
+- post-transaction notification hooks
+- startup registration
+- shutdown handling
+- polling loops
+- timers
+- cron-like code
+- configuration variables
+- tests
+
+Do not assume the audit summary is exact.
+
+---
+
+# 7. BUILD A JOB FLOW MAP
+
+Map the actual current lifecycle:
+
+event/action
+
+→ notification record
+
+→ delivery attempt
+
+→ immediate send if applicable
+
+→ failure
+
+→ retry/deferred record
+
+→ worker claim
+
+→ provider call
+
+→ success/failure
+
+→ next retry or terminal failure
+
+Also map reminder flow:
+
+policy
+
+→ due reminder
+
+→ scheduled work
+
+→ notification creation/delivery
+
+This flow must be understood before modification.
+
+---
+
+# 8. CURRENT EXECUTION GAP
+
+The prior discovery suggested:
+
+- an initial post-transaction delivery path exists,
+- retry/deferred processing logic exists,
+- reminder scheduling logic exists,
+- but a recurring worker/scheduler was not clearly wired into runtime.
+
+Verify this in current code.
+
+Do NOT build another worker if a real one already exists but is merely misconfigured.
+
+---
+
+# 9. WORKER OWNERSHIP
+
+Determine where background processing logically belongs.
+
+Potential architectures may include:
+
+### Option A
+Inside the API process with controlled polling.
+
+### Option B
+A separate worker process/package.
+
+### Option C
+Existing repository worker entrypoint not currently wired.
+
+Choose based on actual repository design.
+
+Do not introduce a separate service solely because it seems fashionable.
+
+---
+
+# 10. PREFER MINIMAL OPERATIONAL COMPLEXITY
+
+Unless current architecture already depends on it:
+
+Do NOT automatically introduce:
+
+- Redis
+- BullMQ
+- RabbitMQ
+- Kafka
+- SQS
+- Temporal
+- Celery-style external systems
+
+A PostgreSQL-backed worker may be sufficient if the repository already models retries/leases there.
+
+Use evidence.
+
+---
+
+# 11. WORKER STARTUP
+
+If a worker should run automatically:
+
+ensure startup behavior is explicit and testable.
+
+Possible patterns:
+
+- API startup registers worker
+- dedicated worker command starts processor
+- environment flag controls worker activation
+
+Do not hide critical processing in an implicit side effect.
+
+---
+
+# 12. WORKER CONFIGURATION
+
+Inspect configuration needs such as:
+
+- worker enabled
+- poll interval
+- lease duration
+- batch size
+- retry limits
+- reminder scheduler enabled
+- concurrency
+
+Use existing config conventions.
+
+Do not hardcode production-specific timing unnecessarily.
+
+---
+
+# 13. SAFE DEFAULTS
+
+Development/test should not accidentally contact real providers.
+
+Production should not silently disable deferred processing unless intentionally configured.
+
+Invalid worker configuration should fail clearly or disable safely according to current architecture.
+
+---
+
+# 14. LEASING / CLAIMING
+
+Inspect current lease semantics.
+
+A reliable worker should prevent two processes from processing the same job simultaneously.
+
+Verify behavior around:
+
+- claim
+- lease owner
+- lease expiry
+- renewal if applicable
+- completion
+- failure
+- abandoned work
+
+Use existing database semantics.
+
+---
+
+# 15. MULTIPLE WORKERS
+
+Test whether two worker instances can safely race for the same pending job.
+
+Expected:
+
+only one should process a given leased job at a time.
+
+Do not rely solely on in-memory locks.
+
+---
+
+# 16. STALE LEASE RECOVERY
+
+If a worker crashes after claiming work:
+
+the job should not remain permanently stuck.
+
+Inspect whether lease expiry/reclaim exists.
+
+If current model supports it:
+
+ensure it works.
+
+If the schema cannot support it correctly:
+
+record a Database Phase dependency.
+
+---
+
+# 17. JOB BATCHING
+
+Inspect current worker batch size behavior.
+
+Avoid:
+
+- unbounded processing
+- selecting the entire retry table
+- holding large transactions too long
+
+Use bounded batches.
+
+---
+
+# 18. CONCURRENCY
+
+Choose worker concurrency according to actual provider/job semantics.
+
+Do not add high concurrency without reason.
+
+Protect:
+
+- database
+- provider limits
+- duplicate handling
+
+---
+
+# 19. RETRY POLICY
+
+Inspect existing retry logic.
+
+Determine whether it supports:
+
+- retryable failure
+- terminal failure
+- attempt count
+- next attempt time
+- max attempts
+- backoff
+
+Do not invent retry semantics without checking current data model.
+
+---
+
+# 20. RETRYABLE VS TERMINAL ERRORS
+
+Not every failure should retry forever.
+
+Examples conceptually:
+
+Retryable:
+- temporary provider failure
+- network timeout
+- rate-limit response
+
+Potentially terminal:
+- invalid destination
+- unsupported channel
+- permanently invalid payload
+
+Use actual provider abstraction and error model.
+
+Do not hardcode provider-specific rules prematurely.
+
+---
+
+# 21. BACKOFF
+
+If existing retry model supports delay:
+
+use a bounded backoff strategy.
+
+Avoid immediate tight retry loops.
+
+Do not create extremely long hidden delays without observability.
+
+---
+
+# 22. MAX ATTEMPTS
+
+Ensure retries terminate according to explicit rules.
+
+Do not allow infinite retry storms.
+
+Use existing domain/config values where available.
+
+---
+
+# 23. FAILURE STATE
+
+When a job exhausts retries:
+
+it should have a clear terminal state or equivalent.
+
+Do not leave it indistinguishable from pending work.
+
+If current schema supports only status/attempt count:
+
+use that canonical model.
+
+---
+
+# 24. IDEMPOTENCY
+
+Do not assume retries are harmless.
+
+Inspect whether notification delivery attempts already have deduplication identifiers or uniqueness rules.
+
+Ensure worker retries cannot create duplicate logical notifications unnecessarily.
+
+Do not implement a universal platform-wide idempotency system here.
+
+---
+
+# 25. NOTIFICATION CREATION VS DELIVERY
+
+Keep these concepts separate:
+
+### notification creation
+records user-facing notification data
+
+### delivery
+attempts external/in-app dispatch
+
+Do not create multiple canonical notification records for one retry unless current product semantics require it.
+
+---
+
+# 26. IN-APP NOTIFICATION STATE
+
+Do not damage:
+
+- read/unread
+- recipient mapping
+- notification history
+
+while hardening delivery workers.
+
+Worker retries should not recreate read-state data incorrectly.
+
+---
+
+# 27. TRANSACTION BOUNDARIES
+
+Inspect when jobs are created relative to domain transactions.
+
+Important principle:
+
+Do not send external delivery before the corresponding database transaction is safely committed if that could produce a notification about data that later rolls back.
+
+Prefer existing after-commit/post-transaction architecture.
+
+---
+
+# 28. POST-TRANSACTION DELIVERY
+
+If the current system has a post-transaction effect coordinator:
+
+inspect and preserve it.
+
+Determine:
+
+- when it runs
+- what happens on failure
+- whether failure is persisted for retry
+- whether transaction success is independent from external delivery success
+
+External provider failure should not normally roll back the academic action that generated the notification unless product semantics explicitly require that.
+
+---
+
+# 29. REMINDER SCHEDULER
+
+Inspect existing reminder scheduling infrastructure.
+
+Determine:
+
+- where policies are registered
+- how due reminders are identified
+- how duplicate reminders are avoided
+- how recurring policies work
+- whether scheduler has runtime entrypoint
+
+Do not invent reminder types.
+
+---
+
+# 30. EMPTY PRODUCTION REMINDER POLICY REGISTRY
+
+The discovery audit suggested the production reminder-policy registry may currently be empty.
+
+Verify this.
+
+If true:
+
+Do NOT invent arbitrary reminders just to make scheduler activity visible.
+
+The scheduler can be correctly implemented while having zero active policies.
+
+Report that clearly.
+
+---
+
+# 31. REMINDER POLICY SAFETY
+
+A reminder policy must be source-backed and product-approved.
+
+Do not automatically create reminders for:
+
+- grades
+- assessments
+- attendance
+- assignments
+
+unless current product already defines them.
+
+---
+
+# 32. REMINDER DEDUPLICATION
+
+If policies exist:
+
+ensure repeated scheduler ticks do not create duplicate reminders for the same logical event/window.
+
+Use existing persisted deduplication if available.
+
+---
+
+# 33. CLOCK / TIME HANDLING
+
+Inspect how scheduler determines current time.
+
+Use consistent UTC/timezone behavior.
+
+Do not mix:
+
+- server local time
+- institution local time
+- UTC
+
+without explicit semantics.
+
+Do not redesign timezone architecture here unless required for correctness.
+
+---
+
+# 34. TESTABLE CLOCK
+
+If current architecture supports dependency injection/fake clock:
+
+use it in tests.
+
+Avoid flaky tests depending on real waiting.
+
+Do not broadly refactor the app merely to mock time.
+
+---
+
+# 35. POLLING LOOP
+
+If worker uses polling:
+
+ensure it:
+
+- sleeps when no work
+- handles errors without crashing permanently
+- does not busy-spin
+- supports shutdown
+- does not start duplicate loops accidentally in one process
+
+---
+
+# 36. GRACEFUL SHUTDOWN
+
+Critical.
+
+When API/worker receives shutdown:
+
+- stop claiming new work
+- allow in-flight work to complete within reasonable bounds
+- release/expire leases safely
+- close timers
+- close DB resources through existing shutdown path
+
+Do not create process-hanging timers.
+
+---
+
+# 37. STARTUP DUPLICATION
+
+Ensure hot reload/tests do not accidentally start multiple background loops.
+
+Worker lifecycle must be explicit.
+
+---
+
+# 38. TEST ENVIRONMENT
+
+Background workers should NOT automatically run uncontrollably during unit/integration tests unless the test explicitly enables them.
+
+Prevent test flakiness.
+
+Use explicit test configuration.
+
+---
+
+# 39. DEVELOPMENT MODE
+
+Decide based on current architecture whether background jobs:
+
+- run normally in local development
+- are opt-in
+- use a shorter polling interval
+
+Do not send production communications.
+
+---
+
+# 40. HEALTH / READINESS
+
+Consider whether worker health belongs in existing health/readiness reporting.
+
+Do not overcomplicate the health endpoint.
+
+Potential information may include:
+
+- worker enabled
+- scheduler enabled
+- last successful tick
+
+only if current operational architecture can support it safely.
+
+Deep operations work remains Phase 11.
+
+---
+
+# 41. OBSERVABILITY
+
+Add/strengthen structured logging around:
+
+- worker start
+- worker stop
+- jobs claimed
+- successful processing
+- retry scheduling
+- exhausted retries
+- scheduler failures
+
+Do NOT log:
+
+- notification body unnecessarily
+- recipient private data
+- tokens
+- provider credentials
+
+---
+
+# 42. LOG VOLUME
+
+Do not generate high-volume logs for every idle poll.
+
+Idle operation should remain quiet.
+
+---
+
+# 43. REQUEST IDS VS JOB IDS
+
+HTTP request IDs may not exist in background jobs.
+
+Use existing job/delivery identifiers for correlation where available.
+
+Do not manufacture globally unique trace infrastructure unless necessary.
+
+---
+
+# 44. METRICS
+
+Do not add a full metrics platform during Phase 3.
+
+If current architecture already exposes counters/metrics:
+
+integrate appropriately.
+
+Otherwise structured logs and health status may be sufficient until Phase 11.
+
+---
+
+# 45. WORKER FAILURE ISOLATION
+
+One failed job should not terminate the entire worker loop.
+
+Catch failures at the appropriate job boundary.
+
+But do not swallow unexpected infrastructure failures silently.
+
+---
+
+# 46. DATABASE OUTAGE
+
+If PostgreSQL becomes unavailable:
+
+worker should fail/retry safely rather than corrupt state.
+
+Do not create an aggressive reconnect storm.
+
+Use existing DB/client behavior.
+
+---
+
+# 47. PROVIDER OUTAGE
+
+Provider failures should flow into retry semantics.
+
+Do not mark successful delivery when provider call fails.
+
+Use mock provider failures in tests.
+
+---
+
+# 48. PROCESS CRASH DURING DELIVERY
+
+Review the classic ambiguity:
+
+provider accepted delivery
+
+but process died before DB success was recorded.
+
+Determine what current architecture can guarantee.
+
+If exact-once delivery is impossible:
+
+do not claim exact-once.
+
+Aim for safe at-least-once behavior with deduplication where provider/domain supports it.
+
+Record unavoidable ambiguity honestly.
+
+---
+
+# 49. EXACTLY-ONCE CLAIMS
+
+Do not claim "exactly once" unless architecture truly proves it.
+
+Most external delivery systems cannot guarantee true exactly-once end to end.
+
+---
+
+# 50. MULTI-INSTANCE API DEPLOYMENT
+
+If background worker runs inside every API instance:
+
+verify lease logic makes this safe.
+
+If not:
+
+prefer a separate worker enable flag or dedicated process.
+
+Do not assume production uses only one instance forever.
+
+---
+
+# 51. PROCESS-LOCAL STATE
+
+Do not use process-local memory as the authoritative queue/lease state if multiple instances may exist.
+
+Existing PostgreSQL state should remain canonical where already designed that way.
+
+---
+
+# 52. WORKER COMMAND
+
+If a separate worker process is appropriate, add a clean canonical package script/entrypoint.
+
+Examples conceptually:
+
+`worker`
+`jobs`
+`notifications:worker`
+
+Use repository naming conventions.
+
+Do not add redundant scripts.
+
+---
+
+# 53. SCHEDULER COMMAND
+
+If scheduler and worker are distinct responsibilities:
+
+decide whether they belong in:
+
+- same process
+- separate loops
+- separate process
+
+based on current architecture.
+
+Avoid unnecessary operational complexity.
+
+---
+
+# 54. CONFIGURATION VALIDATION
+
+Any new worker-related env/config should be validated.
+
+Examples may include:
+
+- enabled flag
+- polling interval
+- lease duration
+- batch size
+
+Do not accept invalid negative/zero values silently.
+
+---
+
+# 55. SENSIBLE LIMITS
+
+Enforce reasonable bounds for config.
+
+Do not allow a typo such as:
+
+poll every 0 ms
+
+to create a CPU/DB storm.
+
+---
+
+# 56. NO PRODUCTION SECRET ADDITIONS
+
+Phase 3 should not require new provider credentials.
+
+Do not modify secret stores.
+
+---
+
+# 57. NO DEPLOYMENT
+
+Do not deploy worker/API.
+
+Do not change Render/Cloudflare/Supabase configuration.
+
+Phase 3 validates code locally.
+
+Production worker process configuration can be documented as future deployment requirement if needed.
+
+---
+
+# 58. TEST STRATEGY
+
+Add meaningful tests for the background-processing system.
+
+Prioritize:
+
+- claim
+- exclusive lease
+- retry
+- backoff
+- terminal failure
+- stale lease reclaim
+- worker shutdown
+- scheduler tick
+- duplicate prevention
+
+Use the safe local test DB.
+
+---
+
+# 59. LEASE CONCURRENCY TEST
+
+Create/use a deterministic DB-backed test where two workers compete for the same pending item.
+
+Verify only one successfully claims it.
+
+Do not rely on timing alone if database semantics can make the test deterministic.
+
+---
+
+# 60. RETRY TEST
+
+Test:
+
+attempt 1 fails
+
+→ job becomes retryable
+
+→ next-attempt time/state is correct
+
+→ later processing succeeds
+
+→ terminal state becomes successful
+
+Use fake provider behavior.
+
+---
+
+# 61. EXHAUSTION TEST
+
+Test repeated failures up to max attempts.
+
+Verify it becomes terminal/failed and is not retried forever.
+
+---
+
+# 62. STALE LEASE TEST
+
+If current model supports lease expiry:
+
+simulate expired lease.
+
+Verify another worker can reclaim it safely.
+
+---
+
+# 63. ACTIVE LEASE TEST
+
+Verify an unexpired lease cannot be stolen improperly.
+
+---
+
+# 64. BATCH TEST
+
+If worker processes batches:
+
+verify:
+
+- batch size bound
+- no duplicates
+- remaining jobs stay pending
+
+---
+
+# 65. WORKER SHUTDOWN TEST
+
+Where feasible:
+
+verify shutdown stops future polling/claiming.
+
+Avoid brittle real-time sleeps.
+
+---
+
+# 66. SCHEDULER TEST
+
+If scheduler is implemented:
+
+verify a tick:
+
+- evaluates due policies
+- creates appropriate work
+- avoids duplicates
+
+If no active policies exist:
+
+test infrastructure without inventing product reminders.
+
+---
+
+# 67. TRANSACTION TEST
+
+Verify notification/retry work is not persisted incorrectly when the generating domain transaction rolls back, where current architecture supports this contract.
+
+Do not rewrite unrelated business transactions.
+
+---
+
+# 68. MOCK PROVIDERS ONLY
+
+All Phase 3 tests must use:
+
+- mock
+- fake
+- local provider
+
+No real emails/SMS/push.
+
+---
+
+# 69. EXISTING FULL TEST BASELINE
+
+Previous verified repository baseline:
+
+- 398 test files
+- 5,977 tests
+- 0 failures
+- 0 skipped
+
+Do not reuse these counts as final evidence.
+
+After Phase 3 code changes:
+
+run fresh tests.
+
+The total count may increase.
+
+---
+
+# 70. TARGETED TESTS FIRST
+
+During implementation run focused tests for:
+
+- notification attempts
+- worker
+- scheduler
+- retry
+- leases
+
+before running the full repository suite.
+
+---
+
+# 71. FINAL TYPECHECK
+
+Run:
+
+`corepack pnpm run typecheck`
+
+or current canonical equivalent.
+
+Must PASS.
+
+---
+
+# 72. FINAL LINT
+
+Run:
+
+`corepack pnpm run lint`
+
+Must PASS.
+
+---
+
+# 73. FULL TEST SUITE
+
+Run the canonical complete repository test workflow against the safe local isolated PostgreSQL test DB.
+
+Must PASS unless a clearly unrelated pre-existing environment limitation appears.
+
+---
+
+# 74. BUILD
+
+Run the same supported local/development-target build process.
+
+Must PASS.
+
+Do not deploy.
+
+---
+
+# 75. DB CHECK
+
+Run:
+
+`corepack pnpm run db:check`
+
+or current equivalent.
+
+Known migration warnings may remain.
+
+Do not edit migrations.
+
+---
+
+# 76. NO DATABASE SCHEMA CHANGES
+
+If Phase 3 can be completed using the existing retry/job data model:
+
+do so.
+
+If not:
+
+stop the schema-related implementation and record:
+
+`DATABASE PHASE DEPENDENCY`.
+
+Do not create migrations.
+
+---
+
+# 77. PERFORMANCE
+
+Worker queries should be bounded.
+
+Avoid:
+
+- scanning entire tables repeatedly
+- loading all retry history
+- polling excessively
+
+Use existing relevant indexes/query patterns.
+
+Do not add indexes in this phase.
+
+If a necessary index is missing:
+
+record it for Database Phase.
+
+---
+
+# 78. QUERY OBSERVATION
+
+If local tests reveal obviously expensive repeated queries:
+
+improve query shape only if no schema/index change is needed.
+
+Otherwise defer.
+
+---
+
+# 79. SECURITY
+
+Background worker must preserve:
+
+- tenant scope
+- recipient scope
+- notification privacy
+
+Do not allow worker execution to bypass authorization semantics merely because it runs server-side.
+
+---
+
+# 80. SERVER-INTERNAL AUTHORITY
+
+A worker may operate with server authority, but it must only act on jobs that were legitimately created for the correct tenant/recipient.
+
+Do not trust arbitrary payload tenant/user IDs without validating persisted relationships where appropriate.
+
+---
+
+# 81. PAYLOAD VALIDATION
+
+Validate persisted job/delivery payloads before processing if current architecture supports typed payloads.
+
+A malformed persisted job must fail safely.
+
+---
+
+# 82. POISON JOB
+
+One permanently malformed job must not crash every worker iteration forever.
+
+It should move to a terminal failure or equivalent safe state according to current data model.
+
+---
+
+# 83. RETRY STORMS
+
+Protect against huge immediate retry bursts.
+
+Use batch bounds/backoff.
+
+Do not introduce provider DDoS behavior.
+
+---
+
+# 84. REMINDER STORMS
+
+Scheduler should not generate the same reminder repeatedly on every poll.
+
+Deduplication is mandatory for any active policy.
+
+---
+
+# 85. CLOCK SKEW
+
+Do not over-engineer distributed clock synchronization.
+
+Use database/server UTC conventions consistently.
+
+Document important assumptions.
+
+---
+
+# 86. PROCESS RESTART
+
+Verify pending work survives process restart because persisted state remains canonical.
+
+Do not rely on memory queue for durable work.
+
+---
+
+# 87. DEPLOYMENT MODEL REPORTING
+
+At the end, report what production will need operationally:
+
+For example:
+
+- API process only
+- API + worker process
+- worker-enabled environment flag
+- scheduler responsibility
+
+Do NOT configure production yet.
+
+---
+
+# 88. PHASE 4 BOUNDARY
+
+Any missing real email/SMS provider must be reported for Phase 4.
+
+Phase 3 can be complete even with mock providers, provided:
+
+- worker execution works
+- retry lifecycle works
+- provider adapter contract is correctly invoked
+
+Do not fail Phase 3 solely because real provider credentials are absent.
+
+---
+
+# 89. PHASE 11 BOUNDARY
+
+Defer broad:
+
+- metrics platform
+- distributed rate limiting
+- production monitoring
+- advanced observability
+
+to Phase 11.
+
+Phase 3 should still provide enough logging/health information to operate the worker sensibly.
+
+---
+
+# 90. GIT SAFETY
+
+Unless separately authorized, do NOT run:
+
+- git add
+- git commit
+- git push
+- git tag
+- git reset --hard
+- git clean -fd
+- git stash
+- git checkout .
+- git restore .
+
+Source edits may remain in the working tree.
+
+---
+
+# 91. PHASE 3 SUCCESS CRITERIA
+
+Phase 3 may be marked COMPLETE only if:
+
+1. Existing retry/job architecture was inspected.
+2. Deferred work has an actual runtime execution path.
+3. Worker lifecycle is explicit.
+4. Claim/lease behavior is safe.
+5. Concurrent workers cannot normally double-claim the same item.
+6. Stale work can recover where supported.
+7. Retry/backoff behavior is bounded.
+8. Terminal failures are handled.
+9. One poison job does not kill the worker.
+10. Scheduler lifecycle is implemented/verified where relevant.
+11. No fake reminder policies were invented.
+12. Shutdown behavior is safe.
+13. Multi-instance behavior is understood.
+14. Tests cover critical worker behavior.
+15. No production provider is required to verify the phase.
+16. No schema/migration change occurred.
+17. Typecheck passes.
+18. Lint passes.
+19. Full tests pass.
+20. Build passes.
+21. No Critical/High Phase 3 defect remains.
+
+---
+
+# 92. REQUIRED FINAL RESPONSE — FIRST LINE
+
+First line must be exactly:
+
+`PHASE 3 — COMPLETE`
+
+or:
+
+`PHASE 3 — NOT COMPLETE`
+
+---
+
+# 93. REQUIRED FINAL RESPONSE — STARTING STATE
+
+Report:
+
+### Starting state
+- Phase 2 readiness consumed
+- branch
+- starting HEAD
+- working-tree state
+- safe local test DB strategy
+
+---
+
+# 94. REQUIRED FINAL RESPONSE — PREVIOUS ARCHITECTURE
+
+Report:
+
+### Previous background architecture
+- notification creation
+- immediate delivery
+- retry storage
+- leasing
+- reminder scheduling
+- worker runtime before this phase
+
+Be concise and evidence-based.
+
+---
+
+# 95. REQUIRED FINAL RESPONSE — IMPLEMENTED ARCHITECTURE
+
+Report:
+
+### Final background architecture
+
+Include:
+
+- worker process/location
+- scheduler location
+- polling/execution model
+- batch size/config model
+- lease model
+- retry/backoff
+- terminal failure
+- graceful shutdown
+- multi-instance safety
+
+Do not expose secrets.
+
+---
+
+# 96. REQUIRED FINAL RESPONSE — CHANGES
+
+For each meaningful implementation change report:
+
+- file/module
+- problem
+- change
+- behavior after change
+
+---
+
+# 97. REQUIRED FINAL RESPONSE — JOB STATE
+
+Explain the actual lifecycle such as:
+
+`PENDING → CLAIMED → SUCCESS`
+
+or:
+
+`PENDING → CLAIMED → RETRY → ... → FAILED`
+
+Use the actual repository state model.
+
+Do not invent status names if code uses different names.
+
+---
+
+# 98. REQUIRED FINAL RESPONSE — REMINDERS
+
+Report:
+
+- scheduler implemented? YES/NO
+- runtime wired? YES/NO
+- active production reminder policies found: N
+- duplicate protection
+- any product reminder work deferred
+
+---
+
+# 99. REQUIRED FINAL RESPONSE — TESTS
+
+Report fresh:
+
+### Targeted worker tests
+- files
+- tests
+- result
+
+### Typecheck
+- PASS/FAIL
+
+### Lint
+- PASS/FAIL
+
+### Full repository tests
+- files
+- tests
+- passed
+- failed
+- skipped
+
+### Build
+- PASS/FAIL
+
+### db:check
+- PASS/FAIL + known warnings
+
+---
+
+# 100. REQUIRED FINAL RESPONSE — DATABASE SAFETY
+
+Confirm:
+
+- loopback-local test DB used
+- remote DB contacted? YES/NO
+- production data touched? YES/NO
+- schema changed? YES/NO
+- migration files changed? YES/NO
+
+---
+
+# 101. REQUIRED FINAL RESPONSE — DATABASE PHASE DEPENDENCIES
+
+List discovered needs such as:
+
+- missing worker index
+- lease constraint
+- job retention
+- cleanup
+- RLS issue
+
+only if actually discovered.
+
+Do not solve them.
+
+---
+
+# 102. REQUIRED FINAL RESPONSE — PHASE 4 HANDOFF
+
+List what remains specifically for:
+
+# PHASE 4 — NOTIFICATION DELIVERY PROVIDERS
+
+Examples:
+
+- real email adapter
+- provider config
+- delivery error mapping
+- production credentials
+
+Do not implement them in Phase 3.
+
+---
+
+# 103. REQUIRED FINAL RESPONSE — OPERATIONS HANDOFF
+
+List later Phase 11 needs such as:
+
+- metrics
+- distributed observability
+- production worker supervision
+- production health integration
+
+only where relevant.
+
+---
+
+# 104. REQUIRED FINAL RESPONSE — GIT
+
+Report:
+
+- branch
+- HEAD
+- working-tree status
+- changed files
+
+Confirm:
+
+`No Git mutation performed.`
+
+---
+
+# 105. PHASE 4 READINESS
+
+End with exactly one of:
+
+`READY FOR PHASE 4 — NOTIFICATION DELIVERY PROVIDERS`
+
+or:
+
+`NOT READY FOR PHASE 4`
+
+If NOT READY:
+
+list exact Phase 3 blockers.
+
+DO NOT begin Phase 4 automatically.
+
+---
+
+# FINAL INSTRUCTION
+
+Begin Phase 3 now.
+
+Read the actual Phase 2 result first.
+
+Inspect the existing retry, notification, lease, and reminder architecture before modifying anything.
+
+Wire a reliable runtime execution path using the smallest architecture compatible with the repository.
+
+Do not introduce Redis or an external queue automatically.
+
+Do not create fake reminder policies.
+
+Do not contact real providers.
+
+Use the safe local isolated PostgreSQL test environment.
+
+Do not modify database schema or migrations.
+
+Add meaningful concurrency/retry/lease tests.
+
+Run the complete quality pipeline after the final code change.
+
+Do not deploy.
+
+Do not perform Git mutation.
+
+Return the required Phase 3 report and stop at the Phase 4 readiness decision.
+
+DO NOT BEGIN PHASE 4.

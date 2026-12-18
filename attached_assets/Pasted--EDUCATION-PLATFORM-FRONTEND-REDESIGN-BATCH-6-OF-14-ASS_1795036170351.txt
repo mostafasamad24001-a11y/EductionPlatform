@@ -1,0 +1,1742 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 6 OF 14
+# ASSESSMENTS + ASSIGNMENTS + PROJECTS + CLASSROOM ENGAGEMENT + ACADEMIC RECORD + ACADEMIC ANALYTICS
+
+You are now receiving the approved visual references for:
+
+**Frontend Redesign — Batch 6/14**
+
+This batch continues directly from:
+
+- the approved Campus visual identity,
+- Batch 1 frontend foundation,
+- Batch 2 academic operations,
+- Batch 3 institutional/admin experience,
+- Batch 4 communication/discovery/calendar concepts,
+- Batch 5 student academic journey.
+
+Batch 6 focuses on deeper academic activity, academic tracking, classroom participation, and analytical presentation.
+
+This prompt is intentionally DESCRIPTIVE.
+
+It defines:
+
+- visual direction,
+- UX goals,
+- information hierarchy,
+- interaction expectations,
+- responsive behavior,
+- visual consistency,
+- and the intended product quality.
+
+It intentionally does NOT prescribe:
+
+- exact source files,
+- exact route names,
+- exact React components,
+- exact API implementation,
+- exact database schema,
+- exact CSS architecture,
+- exact state-management implementation,
+- or exact engineering sequence.
+
+Inspect the actual repository and determine the strongest implementation approach yourself.
+
+Use:
+
+**the attached images for visual direction**
++
+**the current repository for functional truth**
++
+**your own senior frontend/product judgment for implementation.**
+
+---
+
+# 1. BATCH 6 SCOPE
+
+This batch visually covers six major areas:
+
+1. Assessments & Exams
+2. Assignments
+3. Projects
+4. Classroom Engagement
+5. Academic Record
+6. Academic Analytics
+
+For each area there is:
+
+- Desktop reference
+- Mobile reference
+
+There are approximately:
+
+**12 primary visual references**
+
+plus:
+
+**1 Batch 6 overview board**
+
+Use the overview board for overall art direction.
+
+Use the individual desktop/mobile images as the detailed references.
+
+---
+
+# 2. IMPORTANT — THIS BATCH CONTAINS BOTH REAL AND POSSIBLY CONCEPTUAL AREAS
+
+Some Batch 6 areas are known to already exist strongly in the product:
+
+- Assessments
+- Assignments
+- Grades / academic results
+
+Other areas may be:
+
+- partially source-backed,
+- composable from existing data,
+- or not currently implemented as standalone modules.
+
+This is especially important for:
+
+- Projects
+- Classroom Engagement
+- Academic Record
+- Academic Analytics
+
+Before implementing any screen:
+
+inspect the actual current repository.
+
+Classify the concept as:
+
+A. Existing and implemented  
+B. Existing but visually incomplete  
+C. Existing backend/domain with weak frontend  
+D. Safely composable from existing canonical data  
+E. Not currently source-backed
+
+For A–D:
+
+refine or implement appropriately.
+
+For E:
+
+DO NOT silently create a new backend domain.
+
+Report it clearly.
+
+---
+
+# 3. GLOBAL VISUAL LANGUAGE
+
+Batch 6 must remain completely consistent with the Campus Education Platform identity.
+
+Continue using:
+
+- premium academic emerald,
+- supporting teal/aqua,
+- selective academic gold,
+- cool white and jade backgrounds,
+- sophisticated glass materials,
+- subtle borders,
+- soft shadows,
+- restrained gradients,
+- refined rounded geometry,
+- modern Arabic typography,
+- clean English typography,
+- iOS-inspired polish.
+
+The visual tone should feel:
+
+- academic,
+- serious,
+- refined,
+- analytical,
+- trustworthy,
+- modern.
+
+Avoid:
+
+- gaming aesthetics,
+- neon dashboards,
+- generic admin templates,
+- excessive chart decoration,
+- overly colorful analytics,
+- corporate finance-dashboard styling.
+
+---
+
+# 4. PRIMARY COLOR SYSTEM
+
+Continue the existing approved brand family.
+
+Approximate direction:
+
+Deep Emerald:
+`#0B4D42`
+
+Primary Emerald:
+`#0E7A6A`
+
+Supporting Teal/Aqua:
+existing Campus secondary tones
+
+Academic Gold:
+approximately `#D4A76A`
+
+Light Canvas:
+cool white / pale blue-white / jade-white
+
+Semantic colors:
+
+Success:
+green
+
+Warning:
+amber
+
+Danger:
+coral/red
+
+Information:
+blue
+
+Do not introduce a new palette.
+
+---
+
+# 5. MATERIAL SYSTEM
+
+Continue the premium glass design language.
+
+Use:
+
+- translucent surfaces,
+- low-opacity borders,
+- subtle blur,
+- soft elevation,
+- restrained shadows,
+- light surface highlights,
+- gentle tinting.
+
+Data-heavy screens should remain crisp.
+
+Charts and tables should not be obscured by decorative glass effects.
+
+---
+
+# 6. APP SHELL CONTINUITY
+
+All desktop Batch 6 screens should remain inside the same shared application shell.
+
+Preserve:
+
+- Campus/institution identity,
+- role-aware navigation,
+- emerald sidebar,
+- user context,
+- notifications,
+- main content canvas.
+
+Do not create another shell.
+
+Mobile should continue the established:
+
+- top region,
+- bottom navigation,
+- More menu,
+- safe-area behavior,
+- native-feeling layout.
+
+---
+
+# 7. ASSESSMENTS & EXAMS — DESKTOP
+
+The desktop Assessment reference presents a student-focused assessment list.
+
+It includes concepts such as:
+
+- page title,
+- short descriptive subtitle,
+- filters/tabs,
+- upcoming assessments,
+- ongoing assessments,
+- completed assessments,
+- type/status,
+- time/date,
+- duration,
+- score/points where source-authorized,
+- clear action.
+
+The screen should communicate urgency without stress.
+
+A student should immediately understand:
+
+- What assessments are available?
+- Which one is currently active?
+- What is upcoming?
+- What is finished?
+
+---
+
+# 8. ASSESSMENT STATUS VISUAL LANGUAGE
+
+Use refined status badges for real lifecycle states.
+
+Potential concepts may include:
+
+- Upcoming
+- Available
+- In Progress
+- Submitted
+- Completed
+- Released
+- Archived
+
+Use only actual source-backed states.
+
+Do not invent lifecycle semantics from the mockup.
+
+---
+
+# 9. ASSESSMENT PRIORITY
+
+The strongest visual priority should belong to:
+
+- assessments available now,
+- assessments starting soon,
+- actions that require student attention.
+
+Completed assessments should visually recede.
+
+Do not make all rows equally prominent.
+
+---
+
+# 10. ASSESSMENT ACTIONS
+
+Use real application behavior.
+
+Possible actions may include:
+
+- Start
+- Resume
+- View Result
+- View Details
+
+Only expose them when canonical assessment state permits them.
+
+Do not show an actionable Start button for a closed or unavailable assessment.
+
+---
+
+# 11. ASSESSMENT SECURITY
+
+Preserve all existing privacy rules.
+
+Do not expose:
+
+- answer keys,
+- correct answers,
+- unreleased scores,
+- teacher-only information,
+- other students’ attempts.
+
+Visual redesign must not weaken assessment security.
+
+---
+
+# 12. ASSESSMENTS — MOBILE
+
+The mobile Assessment reference uses a clean vertical list.
+
+It emphasizes:
+
+- assessment title,
+- course/subject,
+- state,
+- date/time,
+- duration,
+- obvious action.
+
+The mobile experience should feel highly focused.
+
+Avoid excessive metadata.
+
+---
+
+# 13. ASSIGNMENTS — DESKTOP
+
+The desktop Assignment reference presents a student-oriented task list.
+
+The visual hierarchy includes:
+
+- page title,
+- filters,
+- assignment title,
+- subject/course,
+- due date,
+- status,
+- contextual action.
+
+The screen should help the student quickly understand:
+
+- What needs to be done?
+- What is late?
+- What is submitted?
+- What is coming soon?
+
+---
+
+# 14. ASSIGNMENT STATUS
+
+Use actual lifecycle and submission semantics.
+
+Possible real states may include:
+
+- Draft
+- Published
+- Open
+- Closed
+- Submitted
+- Late
+- Archived
+
+Only use states the application truly supports.
+
+Do not invent a persistent “Late” state if lateness is only derived from due date.
+
+---
+
+# 15. ASSIGNMENT URGENCY
+
+Use subtle urgency.
+
+Overdue:
+soft danger treatment.
+
+Upcoming:
+soft warning treatment.
+
+Submitted/completed:
+success.
+
+Do not use bright alarm-style colors.
+
+The product should remain calm.
+
+---
+
+# 16. ASSIGNMENT LIST
+
+Desktop rows/cards should remain compact.
+
+Primary information:
+
+- title,
+- subject,
+- due date,
+- submission state.
+
+Secondary actions should remain subtle.
+
+Do not turn each assignment into a huge card.
+
+---
+
+# 17. ASSIGNMENTS — MOBILE
+
+The mobile reference uses:
+
+- compact filters,
+- stacked task cards,
+- status pills,
+- due date,
+- subject context.
+
+This is a good native pattern.
+
+Use a clear touch target for opening an assignment.
+
+---
+
+# 18. PROJECTS — CORE CONCEPT
+
+The Projects reference represents structured multi-step or collaborative academic work.
+
+It visually contains:
+
+- project title,
+- course/category,
+- progress percentage,
+- progress bar,
+- group/member context,
+- status,
+- milestone-like progress.
+
+However:
+
+VERIFY whether a true Projects domain exists.
+
+Assignments are NOT automatically Projects.
+
+Do not relabel assignments just to satisfy the image.
+
+---
+
+# 19. IF PROJECTS EXIST
+
+If the current repository has a genuine Projects domain:
+
+use the visual direction shown.
+
+Desktop project cards should emphasize:
+
+- title,
+- academic context,
+- progress,
+- participants/team if real,
+- current status,
+- important deadline/milestone if real.
+
+Use a clear progress bar.
+
+Keep cards compact enough for multiple projects.
+
+---
+
+# 20. PROJECT PROGRESS
+
+Only display progress if it is canonical.
+
+Do not invent:
+
+- 70%
+- 100%
+- arbitrary completion percentages.
+
+If progress is based on milestones/tasks and such data exists:
+
+use it.
+
+If not:
+
+do not fake visual progress.
+
+---
+
+# 21. PROJECT GROUP WORK
+
+The concept implies group projects.
+
+Only expose:
+
+- team size,
+- members,
+- collaboration state
+
+if real project membership exists.
+
+Do not invent group collaboration.
+
+---
+
+# 22. IF PROJECTS DO NOT EXIST
+
+Do not build a new Projects backend.
+
+Report:
+
+`Projects is not currently a source-backed standalone domain.`
+
+If existing Assignment functionality already covers the relevant use case:
+
+keep Assignments as the canonical domain.
+
+Do not duplicate it.
+
+---
+
+# 23. PROJECTS — MOBILE
+
+If source-backed:
+
+mobile project cards should focus on:
+
+- title,
+- context,
+- progress,
+- state.
+
+Avoid complex project-management UI on the first screen.
+
+Detailed project information can live on a dedicated detail route.
+
+---
+
+# 24. CLASSROOM ENGAGEMENT — CORE CONCEPT
+
+The Classroom Engagement reference contains concepts such as:
+
+- Polls
+- Surveys
+- Q&A
+- Classroom discussion
+- Recent activity
+
+This is a highly interactive concept.
+
+It may or may not exist.
+
+Inspect the repository first.
+
+---
+
+# 25. DO NOT INVENT LIVE CLASSROOM FEATURES
+
+Do NOT automatically create:
+
+- live polling,
+- classroom chat,
+- live Q&A,
+- anonymous voting,
+- discussion boards,
+- live surveys,
+
+merely because they appear in the reference.
+
+These require real backend/domain architecture.
+
+If absent:
+
+report the feature as not source-backed.
+
+---
+
+# 26. IF CLASSROOM ENGAGEMENT EXISTS
+
+If real classroom engagement tools exist, the page should feel dynamic but still academic.
+
+Use large simple action cards such as:
+
+- Poll
+- Survey
+- Q&A
+- Discussion
+
+with:
+
+- clear icon,
+- activity count if real,
+- current/open state,
+- recent activity.
+
+Do not use gaming-style visual language.
+
+---
+
+# 27. ENGAGEMENT ACTIVITY FEED
+
+If source-backed, recent activity may show:
+
+- poll opened,
+- question posted,
+- survey available,
+- discussion updated.
+
+Keep it concise.
+
+The purpose is awareness, not social-media scrolling.
+
+---
+
+# 28. ENGAGEMENT — MOBILE
+
+If source-backed:
+
+mobile should present a 2-column or stacked grid of primary engagement tools.
+
+Focus on:
+
+- touch targets,
+- strong labels,
+- current activity.
+
+Avoid dense real-time feeds on the initial screen.
+
+---
+
+# 29. ACADEMIC RECORD — CORE CONCEPT
+
+The Academic Record reference represents a formal academic transcript-like experience.
+
+It visually includes:
+
+- course/subject,
+- term/semester,
+- grade,
+- letter/classification,
+- filtering by academic context.
+
+This is conceptually closer to a cumulative student record than a simple current-semester Grades page.
+
+---
+
+# 30. ACADEMIC RECORD VS GRADES
+
+Do not duplicate the current Grades page without purpose.
+
+Think of:
+
+Grades:
+current/released grade view.
+
+Academic Record:
+historical/cumulative academic history.
+
+Only implement this distinction if real historical grade data exists.
+
+---
+
+# 31. IF ACADEMIC HISTORY EXISTS
+
+Use canonical data from:
+
+- Academic Years
+- Terms
+- Subject Offerings
+- Released Grades
+- Historical enrollments
+
+to create a truthful historical record.
+
+Do not invent a transcript format unsupported by the domain.
+
+---
+
+# 32. ACADEMIC RECORD TABLE
+
+Desktop visual direction:
+
+- clean formal table,
+- subject/course,
+- academic term,
+- numeric result,
+- classification/letter if real.
+
+The design should feel official and stable.
+
+Less decorative than a Dashboard.
+
+---
+
+# 33. HISTORICAL CONTEXT
+
+A student should be able to understand:
+
+- which academic year,
+- which term,
+- which subject,
+- what the released result was.
+
+Historical records must remain tied to correct academic context.
+
+---
+
+# 34. LETTER GRADE RULE
+
+Do not create a letter-grade conversion unless source-backed.
+
+If the current system only has numeric grades:
+
+show numeric grades.
+
+The mockup’s A/B+/A- values are visual examples only.
+
+---
+
+# 35. ACADEMIC RECORD — MOBILE
+
+The mobile reference converts the academic record into simple subject rows/cards.
+
+It emphasizes:
+
+- subject,
+- grade,
+- result classification.
+
+Use a compact, formal style.
+
+Avoid dense tables.
+
+---
+
+# 36. ACADEMIC ANALYTICS — CORE CONCEPT
+
+The Academic Analytics reference presents a higher-level student performance summary.
+
+It visually includes concepts such as:
+
+- attendance rate,
+- GPA/overall academic metric,
+- performance growth,
+- grade distribution,
+- term-by-term trend.
+
+This is an analytical concept.
+
+Do not assume the application currently contains a dedicated analytics engine.
+
+---
+
+# 37. ANALYTICS MUST BE CANONICAL
+
+Analytics should only be displayed if they can be produced from:
+
+- canonical backend calculations,
+- trusted report APIs,
+- existing domain summaries.
+
+Do not calculate complex academic analytics independently in the frontend.
+
+---
+
+# 38. DO NOT INVENT GPA
+
+The reference shows a GPA-like value such as:
+
+`3.54`
+
+Only show GPA if the application already defines it canonically.
+
+Do not create arbitrary conversion from percentage to GPA.
+
+---
+
+# 39. ATTENDANCE ANALYTICS
+
+Attendance percentage may already be source-backed.
+
+If yes:
+
+it can be reused as a summary card.
+
+Do not independently recalculate it differently from Attendance/Reports.
+
+---
+
+# 40. PERFORMANCE TREND
+
+The reference includes a trend chart.
+
+Only show a performance trend if:
+
+- historical data is source-backed,
+- comparable values are canonical,
+- academic periods are consistent.
+
+Do not draw a chart from unrelated grades.
+
+---
+
+# 41. GRADE DISTRIBUTION
+
+The reference includes an A/B/C/D distribution.
+
+Only display if such classification exists.
+
+If the current system only supports numeric grades:
+
+use a truthful alternative or omit the distribution.
+
+---
+
+# 42. ANALYTICS VISUAL STYLE
+
+Where analytics are real:
+
+use restrained visualizations.
+
+Preferred:
+
+- emerald line chart,
+- subtle grid,
+- gold highlight,
+- calm donut/progress chart.
+
+Avoid:
+
+- excessive chart decorations,
+- gradients on every series,
+- unnecessary legends.
+
+---
+
+# 43. ACADEMIC ANALYTICS — MOBILE
+
+The mobile reference prioritizes:
+
+- a small number of key metrics,
+- one trend visualization,
+- minimal clutter.
+
+This is a good pattern.
+
+Do not bring the entire desktop analytics dashboard into mobile.
+
+---
+
+# 44. BATCH 6 VISUAL HIERARCHY
+
+The visual essence of each area should be:
+
+### Assessments
+Urgency and exam readiness.
+
+### Assignments
+Task completion and deadlines.
+
+### Projects
+Progress and collaborative work — if real.
+
+### Classroom Engagement
+Participation and academic interaction — if real.
+
+### Academic Record
+Formal historical results.
+
+### Academic Analytics
+Trusted performance interpretation — if real.
+
+---
+
+# 45. FILTER LANGUAGE
+
+Reuse the existing Campus segmented controls and filter chips.
+
+Examples:
+
+Assessments:
+All / Upcoming / Current / Completed
+
+Assignments:
+All / Pending / Submitted / Late
+
+Academic Record:
+Year / Term
+
+Use only real source-backed filter semantics.
+
+---
+
+# 46. STATUS PILLS
+
+Use one consistent status-chip system.
+
+Properties:
+
+- compact,
+- readable,
+- subtle tint,
+- semantic color,
+- accessible text.
+
+Do not create a new badge style for every module.
+
+---
+
+# 47. PROGRESS BARS
+
+Projects or other progress-based areas may use horizontal progress bars.
+
+Use:
+
+- rounded tracks,
+- emerald fill,
+- clear percentage text where real.
+
+Do not rely on color alone.
+
+---
+
+# 48. CHARTS
+
+Charts should use:
+
+- emerald,
+- teal,
+- gold,
+- soft blue,
+- semantic colors only where meaningful.
+
+Avoid rainbow palettes.
+
+Charts must support:
+
+- Arabic RTL context,
+- responsive resize,
+- keyboard/screen-reader support where practical,
+- reduced-motion preferences.
+
+---
+
+# 49. TABLES
+
+Academic Record and certain assessment/admin views may use tables.
+
+Desktop table language:
+
+- subtle headers,
+- clean alignment,
+- light separators,
+- compact density,
+- strong row readability.
+
+Do not add thick gridlines.
+
+---
+
+# 50. CARDS
+
+Batch 6 cards should continue the established glass system.
+
+Use cards for:
+
+- assessment rows,
+- assignment rows,
+- project summaries,
+- engagement tools,
+- analytics metrics.
+
+Do not over-card table-style data.
+
+---
+
+# 51. MOBILE DESIGN
+
+The mobile references are intentionally simple.
+
+Use:
+
+- clear top title,
+- compact filters,
+- vertical cards,
+- touch-friendly actions,
+- native spacing.
+
+Do not shrink desktop layouts.
+
+---
+
+# 52. TABLET DESIGN
+
+Tablet is especially important for:
+
+- Assessments
+- Assignments
+- Academic Record
+- Analytics
+
+Use the extra width intelligently.
+
+Possible patterns:
+
+- 2-column card layouts,
+- compact table + summary,
+- split chart/metrics,
+- richer filters.
+
+Do not simply stretch mobile cards.
+
+---
+
+# 53. RTL
+
+The supplied references are Arabic-first.
+
+Explicitly verify:
+
+Assessments:
+- time/date placement,
+- status/action direction.
+
+Assignments:
+- due dates,
+- subject labels,
+- badges.
+
+Projects:
+- progress bars,
+- group/context.
+
+Engagement:
+- card ordering,
+- activity feed.
+
+Academic Record:
+- columns,
+- grades,
+- term labels.
+
+Analytics:
+- charts,
+- legends,
+- percentage/value alignment.
+
+Arabic should feel native.
+
+---
+
+# 54. ENGLISH
+
+English LTR must be equally polished.
+
+Do not hardcode RTL positioning.
+
+Long English course/assessment titles must wrap gracefully.
+
+---
+
+# 55. DATE / TIME
+
+Use canonical localized formatting.
+
+Relevant areas:
+
+- assessment start time,
+- due dates,
+- deadlines,
+- historical academic terms.
+
+Use institution timezone.
+
+Do not copy dates from mockups.
+
+---
+
+# 56. NUMERIC DATA
+
+Use real data for:
+
+- scores,
+- percentages,
+- grade values,
+- progress,
+- attendance.
+
+Do not hardcode sample values shown in images.
+
+---
+
+# 57. NO FAKE COUNTS
+
+Do not hardcode:
+
+- 12 completed assessments,
+- 4 assignments,
+- project percentages,
+- engagement activity counts.
+
+Use real data.
+
+If no canonical aggregate exists:
+
+omit or adapt.
+
+---
+
+# 58. ASSESSMENT SCORE VISIBILITY
+
+Only show scores when release policy allows it.
+
+Do not reveal scores before source-defined release.
+
+---
+
+# 59. PROJECT DATA PRIVACY
+
+If projects exist:
+
+do not expose other teams/groups unless user is authorized.
+
+---
+
+# 60. ENGAGEMENT PRIVACY
+
+If classroom interaction exists:
+
+maintain actual audience/participation rules.
+
+Do not expose private survey responses or restricted Q&A data.
+
+---
+
+# 61. ACADEMIC RECORD PRIVACY
+
+A student should only see their own record.
+
+Teacher/Admin access must remain resource-authorized.
+
+Platform Admin must not gain implicit academic access.
+
+---
+
+# 62. ANALYTICS PRIVACY
+
+Academic analytics can be highly sensitive.
+
+Do not expose:
+
+- peer performance,
+- unauthorized cohort averages,
+- hidden grades,
+- unreleased results.
+
+Every summary must remain authorization-safe.
+
+---
+
+# 63. NO NEW ANALYTICS BACKEND IN THIS BATCH
+
+Do not create a new:
+
+- analytics warehouse,
+- aggregation database,
+- statistics engine,
+- data mart
+
+merely to reproduce the visual reference.
+
+Reuse real existing reports or domain APIs.
+
+---
+
+# 64. NO NEW PROJECTS DOMAIN AUTOMATICALLY
+
+Do not create:
+
+- projects table,
+- project tasks,
+- teams,
+- milestones,
+
+unless explicitly approved separately.
+
+---
+
+# 65. NO NEW CLASSROOM ENGAGEMENT DOMAIN AUTOMATICALLY
+
+Do not create:
+
+- poll engine,
+- Q&A engine,
+- discussion backend,
+- live classroom WebSocket architecture
+
+during this frontend batch.
+
+---
+
+# 66. NO DUPLICATE ASSIGNMENT/ASSESSMENT ARCHITECTURE
+
+Assignments and Assessments are already core domains.
+
+Do not fork new implementations.
+
+Redesign/refine existing surfaces.
+
+---
+
+# 67. ACADEMIC RECORD MAY BE COMPOSABLE
+
+Unlike Projects or Classroom Engagement, Academic Record may be safely composable from existing historical grade/enrollment data.
+
+Determine this from the repository.
+
+If truthful and authorized:
+
+implement it.
+
+If the needed historical semantics are insufficient:
+
+report that limitation.
+
+---
+
+# 68. ACADEMIC ANALYTICS MAY BE PARTIAL
+
+Some analytics may already exist through Reports.
+
+If so:
+
+reuse those canonical summaries.
+
+Do not replicate calculations.
+
+If only certain metrics exist:
+
+show only those.
+
+A smaller truthful analytics screen is better than a larger fake one.
+
+---
+
+# 69. CROSS-MODULE CONSISTENCY
+
+The same assessment should not visually show one state in Assessments and another conflicting state in Analytics/Record.
+
+Use canonical lifecycle and shared formatting.
+
+---
+
+# 70. COMPONENT REUSE
+
+By Batch 6, reuse established components heavily.
+
+Possible reusable pieces include:
+
+- PageHeader
+- GlassPanel
+- FilterPills
+- StatusBadge
+- MetricCard
+- ProgressRing
+- ProgressBar
+- DataTable
+- ListRow
+- EmptyState
+- Skeleton
+- MobileCard
+- ChartContainer
+
+Use existing real components.
+
+Do not create duplicates just because names differ.
+
+---
+
+# 71. EMPTY STATES
+
+Design useful empty states.
+
+Assessments:
+No assessments available.
+
+Assignments:
+No assignments.
+
+Projects:
+No projects — if source-backed.
+
+Engagement:
+No active classroom activity.
+
+Academic Record:
+No released academic history.
+
+Analytics:
+Not enough data to show analysis.
+
+Use real translation resources.
+
+---
+
+# 72. LOADING STATES
+
+Use feature-shaped skeletons.
+
+Assessments:
+list-card skeleton.
+
+Assignments:
+task-list skeleton.
+
+Projects:
+progress-card skeleton.
+
+Engagement:
+action-grid skeleton.
+
+Record:
+table/rows skeleton.
+
+Analytics:
+metric/chart skeleton.
+
+---
+
+# 73. ERROR STATES
+
+Use the established Campus error system.
+
+Provide:
+
+- clear message,
+- safe retry,
+- subtle danger accent.
+
+Do not show raw technical errors.
+
+---
+
+# 74. PERMISSION STATES
+
+Do not expose management controls to students.
+
+Do not expose student-only actions to inappropriate personas.
+
+Use existing capability architecture.
+
+---
+
+# 75. RESPONSIVE BEHAVIOR
+
+Every source-backed Batch 6 surface should work on:
+
+- phone,
+- tablet,
+- laptop,
+- desktop.
+
+Avoid horizontal page overflow.
+
+Charts must resize cleanly.
+
+Tables need mobile-safe strategies.
+
+---
+
+# 76. LONG TEXT
+
+Support:
+
+- long assessment titles,
+- long assignment names,
+- long course titles,
+- Arabic/English mixed text.
+
+Use sensible truncation/wrapping.
+
+Do not allow layout breakage.
+
+---
+
+# 77. ACCESSIBILITY
+
+Maintain:
+
+- semantic headings,
+- accessible tables,
+- button labels,
+- chart textual summaries,
+- meaningful progress labels,
+- keyboard focus,
+- touch targets,
+- contrast,
+- reduced motion.
+
+Do not encode status only through color.
+
+---
+
+# 78. MOTION
+
+Use restrained motion.
+
+Good areas:
+
+- progress bars,
+- tab selection,
+- card hover,
+- chart appearance,
+- state change.
+
+Avoid gamified bounce/confetti.
+
+---
+
+# 79. PERFORMANCE
+
+Be careful with:
+
+- multiple charts,
+- large lists,
+- expensive blur,
+- heavy animation.
+
+Reuse existing charting capability if present.
+
+Do not add large dependencies without strong justification.
+
+---
+
+# 80. ANALYTICS PERFORMANCE
+
+Do not fetch enormous academic history just to draw a simple chart.
+
+Use bounded/canonical reporting APIs.
+
+Do not calculate analytics on huge client-side datasets.
+
+---
+
+# 81. CUSTOMER BRANDING
+
+Continue supporting institution theme overrides.
+
+The Campus identity is the default.
+
+Do not hardcode the green/gold values into every page component if semantic tokens already exist.
+
+---
+
+# 82. ACADEMIC TERMINOLOGY
+
+The application is reusable across:
+
+- Schools
+- Colleges
+- Universities
+- Institutes
+- Academies
+
+Avoid wording that assumes only university semantics.
+
+For example:
+
+Do not hardcode “semester GPA” everywhere if the platform may use terms/levels differently.
+
+Use existing localization/domain terms.
+
+---
+
+# 83. VISUAL PRIORITY
+
+The most important information should always be visually obvious.
+
+Assessments:
+what needs action now.
+
+Assignments:
+what is due.
+
+Projects:
+what is progressing — if real.
+
+Engagement:
+what is active — if real.
+
+Academic Record:
+what was officially achieved.
+
+Analytics:
+what the data truthfully indicates.
+
+---
+
+# 84. CREATIVE FREEDOM
+
+You are explicitly encouraged to improve the supplied designs.
+
+Possible improvements include:
+
+- clearer assessment urgency,
+- better assignment grouping,
+- stronger responsive project cards,
+- cleaner academic-record table,
+- more truthful analytics,
+- better mobile hierarchy,
+- stronger empty states,
+- better accessibility.
+
+Do not reproduce generated-image imperfections.
+
+---
+
+# 85. REPOSITORY TRUTH > MOCKUP
+
+Whenever the reference conflicts with the real product:
+
+the real product wins functionally.
+
+Examples:
+
+No Projects domain:
+→ do not invent Projects.
+
+No classroom polls:
+→ do not create polls.
+
+No GPA:
+→ do not show GPA.
+
+No letter-grade classification:
+→ do not show A/B/C distributions.
+
+No academic analytics:
+→ use real report summaries only or omit.
+
+---
+
+# 86. VISUAL DIRECTION REMAINS AUTHORITATIVE
+
+Where source-backed functionality exists:
+
+the supplied mockups remain the approved visual direction.
+
+Preserve:
+
+- emerald identity,
+- academic gold,
+- glass surfaces,
+- calm depth,
+- premium academic tone,
+- responsive native-feeling mobile layout.
+
+---
+
+# 87. REFERENCE ORDER
+
+Use the supplied images in this order.
+
+## DESKTOP
+
+1. Desktop Assessments & Exams
+2. Desktop Assignments
+3. Desktop Projects
+4. Desktop Classroom Engagement
+5. Desktop Academic Record
+6. Desktop Academic Analytics
+
+## MOBILE
+
+7. Mobile Assessments & Exams
+8. Mobile Assignments
+9. Mobile Projects
+10. Mobile Classroom Engagement
+11. Mobile Academic Record
+12. Mobile Academic Analytics
+
+The Batch 6 overview board may also be used as an overall visual reference.
+
+---
+
+# 88. IF A FEATURE IS NOT SOURCE-BACKED
+
+Report it clearly using this format:
+
+FEATURE:
+<name>
+
+SOURCE STATUS:
+<NOT SOURCE-BACKED / PARTIAL>
+
+EXISTING RELATED FUNCTIONALITY:
+<what actually exists>
+
+VISUAL DECISION:
+<adapted / omitted / mapped to another real feature>
+
+FUTURE PRODUCT WORK:
+<brief description>
+
+Do not hide missing product functionality behind static UI.
+
+---
+
+# 89. BATCH 6 SUCCESS STANDARD
+
+Batch 6 succeeds when:
+
+- Assessments are clearer and more premium,
+- Assignments are coherent with previous batches,
+- Projects are implemented only if real,
+- Classroom Engagement is implemented only if real,
+- Academic Record truthfully reflects historical data if available,
+- Academic Analytics uses only canonical data,
+- mobile layouts feel native,
+- tablet layouts are deliberate,
+- Arabic RTL is excellent,
+- English LTR is equally polished,
+- no fake academic metrics exist,
+- no privacy boundary is weakened.
+
+---
+
+# 90. PRODUCT FEEL AFTER BATCH 6
+
+By the end of this batch, Campus should feel much deeper academically.
+
+The product should communicate that it supports not just academic administration, but also:
+
+- assessment participation,
+- student work,
+- academic history,
+- performance insight,
+
+where the real product actually supports those capabilities.
+
+The experience should feel mature and institution-ready.
+
+---
+
+# 91. FINAL PRINCIPLE
+
+Do not implement literal screenshots.
+
+Implement the REAL academic experience represented by the screenshots.
+
+Use:
+
+**images for visual intent**
++
+**repository for product truth**
++
+**canonical backend/domain logic for academic meaning**
++
+**professional judgment for final UX.**
+
+A smaller truthful implementation is better than a visually complete fake product.
+
+---
+
+# FINAL INSTRUCTION
+
+Proceed with:
+
+**Frontend Redesign — Batch 6/14**
+
+using the supplied desktop and mobile reference images.
+
+Continue the Campus visual system established in previous batches.
+
+For Assessments and Assignments:
+
+reuse/refine the existing product architecture and previous design work.
+
+For Projects, Classroom Engagement, Academic Record, and Academic Analytics:
+
+first determine what the current repository genuinely supports.
+
+Do not invent unsupported academic functionality.
+
+Do not create fake data.
+
+Do not broaden authorization.
+
+At completion, provide a concise summary containing:
+
+- which Batch 6 areas were source-backed,
+- which existing screens were redesigned/refined,
+- which previous components were reused,
+- whether Projects are truly supported,
+- whether Classroom Engagement is truly supported,
+- whether a historical Academic Record can be composed safely,
+- which academic analytics are canonical and available,
+- which visual concepts were adapted or omitted,
+- mobile/tablet improvements,
+- important differences from the references,
+- genuine future product requirements discovered,
+- and whether Batch 6 is ready for review.
+
+Do not automatically begin Batch 7.

@@ -1,0 +1,1995 @@
+# EDUCATION PLATFORM — FRONTEND REDESIGN
+# BATCH 5 OF 14
+# STUDENT ACADEMIC JOURNEY + ATTENDANCE + TIMETABLE + ACADEMIC PLAN + GRADES + CERTIFICATES + ACADEMIC PROFILE
+
+You are now receiving the approved visual references for:
+
+**Frontend Redesign — Batch 5/14**
+
+This batch continues directly from:
+
+- the approved Campus visual identity,
+- Batch 1 frontend foundation and application shell,
+- Batch 2 core academic operations,
+- Batch 3 institutional/admin surfaces,
+- Batch 4 calendar, notifications, communication/discovery concepts.
+
+Batch 5 focuses primarily on the STUDENT ACADEMIC JOURNEY.
+
+The visual goal is to make the student experience feel:
+
+- organized,
+- motivating,
+- academically credible,
+- premium,
+- clear,
+- calm,
+- and deeply connected across the student’s entire learning path.
+
+This prompt is intentionally DESCRIPTIVE.
+
+It defines:
+
+- visual direction,
+- UX goals,
+- information hierarchy,
+- responsive behavior,
+- academic tone,
+- relationships between screens,
+- and quality expectations.
+
+It intentionally does NOT prescribe:
+
+- exact files,
+- exact React components,
+- exact routes,
+- exact database implementation,
+- exact API architecture,
+- exact CSS strategy,
+- exact state-management implementation,
+- or exact technical steps.
+
+Inspect the actual current repository and determine the best implementation strategy yourself.
+
+Use:
+
+**the supplied images for visual direction**
++
+**the repository for functional truth**
++
+**senior product/frontend judgment for the final result.**
+
+---
+
+# 1. BATCH 5 SCOPE
+
+The supplied visual references cover six student-oriented areas:
+
+1. Attendance
+2. Timetable
+3. Academic Plan / Degree Progress
+4. Grades
+5. Certificates
+6. Academic Profile / Student Portfolio
+
+Each area has:
+
+- Desktop reference
+- Mobile reference
+
+There are approximately:
+
+**12 primary visual references**
+
+plus:
+
+**1 Batch 5 overview board**
+
+Use the overview board as a general art-direction reference.
+
+Use the separate desktop/mobile images as the detailed references.
+
+---
+
+# 2. IMPORTANT — SOME AREAS OVERLAP PREVIOUS BATCHES
+
+Attendance, Timetable, and Grades were already represented in Batch 2.
+
+DO NOT unnecessarily rebuild those modules from scratch.
+
+Batch 5 presents them from a more STUDENT-CENTRIC perspective.
+
+Therefore:
+
+- preserve the established design system,
+- preserve prior functionality,
+- preserve previously improved components,
+- refine or extend the student experience only where useful.
+
+Do not create duplicate versions of the same product screens merely because a new mockup shows them differently.
+
+Think of Batch 5 as:
+
+**Student Academic Journey Refinement**
+
+rather than:
+
+**Another redesign of Batch 2.**
+
+---
+
+# 3. CRITICAL FUNCTIONAL TRUTH RULE
+
+Some concepts in Batch 5 may not exist in the current product.
+
+This is especially important for:
+
+- Academic Plan / Degree Progress
+- Certificates
+- Academic Portfolio
+- Achievements
+- Projects
+- Skills
+- Academic badges
+
+Before implementing each concept:
+
+inspect the actual repository.
+
+Classify each area as:
+
+A. Existing and already implemented  
+B. Existing but visually incomplete  
+C. Backend/domain exists but frontend is weak  
+D. Can be composed safely from existing canonical data  
+E. Not currently source-backed
+
+For A–D:
+
+implement or refine appropriately.
+
+For E:
+
+DO NOT silently create a new academic domain during this frontend redesign batch.
+
+Report the limitation clearly.
+
+The images define visual direction.
+
+They do NOT authorize new backend functionality.
+
+---
+
+# 4. GLOBAL DESIGN LANGUAGE
+
+Batch 5 must remain completely consistent with the existing Campus visual system.
+
+Continue using:
+
+- premium academic emerald,
+- teal and aqua support tones,
+- selective academic gold,
+- cool white / pale jade canvas,
+- sophisticated glass surfaces,
+- thin luminous borders,
+- soft shadows,
+- rounded geometry,
+- iOS-inspired polish,
+- excellent Arabic RTL,
+- clean English LTR.
+
+The product should feel:
+
+- academic,
+- trustworthy,
+- premium,
+- structured,
+- modern,
+- aspirational without becoming gamified.
+
+---
+
+# 5. STUDENT JOURNEY CHARACTER
+
+Batch 5 is about helping a student understand:
+
+- where they are,
+- how they are performing,
+- what they have completed,
+- what remains,
+- what official achievements they have,
+- and how their academic journey is progressing.
+
+The emotional tone should be:
+
+**clarity + achievement + confidence**
+
+not:
+
+**competition + gamification + pressure.**
+
+---
+
+# 6. DO NOT GAMIFY THE ACADEMIC EXPERIENCE
+
+Some visuals contain:
+
+- trophies,
+- medals,
+- progress rings,
+- certificates.
+
+These are used as elegant academic symbols.
+
+Do NOT turn the product into a gamification system.
+
+Do NOT add:
+
+- XP,
+- levels,
+- streaks,
+- leaderboards,
+- points,
+- ranks,
+
+unless those already exist in this Education Platform.
+
+Academic achievement is not the same as gamification.
+
+---
+
+# 7. PRIMARY COLOR DIRECTION
+
+Continue the approved Campus color system.
+
+Approximate visual family:
+
+Deep Academic Emerald:
+`#0B4D42`
+
+Primary Emerald:
+`#0E7A6A`
+
+Supporting Teal/Aqua:
+existing approved secondary tones
+
+Academic Gold:
+approximately `#D4A76A`
+
+Neutral Canvas:
+cool white / jade-white / pale blue-white
+
+Semantic colors remain distinct.
+
+Success:
+green
+
+Warning:
+amber
+
+Danger:
+coral/red
+
+Information:
+calm blue
+
+---
+
+# 8. GLASS MATERIAL
+
+Continue the established premium glass system.
+
+Use:
+
+- translucent white surfaces,
+- very subtle blur,
+- thin bright borders,
+- low-opacity shadows,
+- cool green/blue undertones,
+- refined elevation.
+
+The material should feel:
+
+- light,
+- modern,
+- expensive,
+- readable.
+
+Do not allow decorative glass effects to reduce data clarity.
+
+---
+
+# 9. APP SHELL
+
+Continue the App Shell already established in previous batches.
+
+Desktop:
+
+- emerald sidebar,
+- institution identity,
+- current user,
+- notifications,
+- content area,
+- capability-aware navigation.
+
+Mobile:
+
+- compact header,
+- safe-area aware content,
+- bottom navigation,
+- More navigation,
+- native-feeling transitions.
+
+Do not design a separate application shell specifically for students.
+
+One application.
+
+One design system.
+
+Role-aware content.
+
+---
+
+# 10. STUDENT-ORIENTED INFORMATION HIERARCHY
+
+Student screens should generally prioritize:
+
+1. Current personal status
+2. Most relevant academic information
+3. Progress
+4. Upcoming actions
+5. Detailed records
+
+Avoid exposing unnecessary administrative controls.
+
+Student screens should generally feel simpler and more focused than teacher/admin screens.
+
+---
+
+# 11. ATTENDANCE — DESKTOP
+
+The Batch 5 Attendance reference represents a STUDENT attendance summary rather than a teacher attendance-recording workflow.
+
+The page visually contains:
+
+- page title,
+- academic period/date context,
+- attendance percentage,
+- present count,
+- absent count,
+- late count,
+- subject-level attendance table,
+- attendance percentage by subject.
+
+The experience should answer immediately:
+
+- What is my overall attendance?
+- How many sessions did I attend?
+- How many did I miss?
+- Which subjects need attention?
+
+---
+
+# 12. ATTENDANCE SUMMARY
+
+The attendance summary should feel informative but calm.
+
+Use:
+
+Overall attendance:
+emerald progress ring / clear percentage
+
+Present:
+success green
+
+Absent:
+danger coral/red
+
+Late:
+warning amber
+
+Excused:
+appropriate neutral/information color where actual domain supports it.
+
+Never rely only on color.
+
+Use labels/icons.
+
+---
+
+# 13. ATTENDANCE SUBJECT BREAKDOWN
+
+Where real source data supports subject-level aggregation, provide a clean subject breakdown.
+
+Possible columns:
+
+- subject,
+- present,
+- absent,
+- late,
+- attendance rate.
+
+Use the actual current attendance semantics.
+
+Important invariant:
+
+**Missing attendance record is NOT automatically absence**
+
+unless the canonical attendance domain explicitly says otherwise.
+
+Do not change calculations for visual purposes.
+
+---
+
+# 14. ATTENDANCE — MOBILE
+
+The mobile Attendance reference emphasizes:
+
+- month/academic context,
+- large overall attendance ring,
+- present/absent/late summary,
+- one clear path to detailed attendance.
+
+This is an excellent student-mobile hierarchy.
+
+Keep the first screen concise.
+
+Detailed subject/session history can live below or on a dedicated detail screen according to existing product behavior.
+
+---
+
+# 15. ATTENDANCE REUSE FROM BATCH 2
+
+Do not rebuild the teacher attendance management interface.
+
+Batch 5 is primarily about the STUDENT read experience.
+
+Reuse shared:
+
+- attendance visual tokens,
+- status badges,
+- metric cards,
+- percentage rings,
+- date selectors.
+
+Maintain one coherent attendance design language.
+
+---
+
+# 16. TIMETABLE — DESKTOP
+
+The Batch 5 Timetable desktop reference presents the student’s weekly schedule.
+
+It emphasizes:
+
+- current academic week,
+- daily/weekly mode,
+- weekday columns,
+- session times,
+- subject blocks,
+- classroom/room information,
+- clean visual orientation.
+
+The student should understand the week at a glance.
+
+---
+
+# 17. TIMETABLE RELATION TO BATCH 2
+
+Timetable was already part of Batch 2.
+
+Do not create another timetable architecture.
+
+Use Batch 5 to refine:
+
+- student-specific visual hierarchy,
+- subject readability,
+- mobile schedule UX,
+- academic-context presentation.
+
+If Batch 2 implementation already fully satisfies the Batch 5 references:
+
+reuse it.
+
+Do not redesign for the sake of redesign.
+
+---
+
+# 18. TIMETABLE SUBJECT BLOCKS
+
+Use subtle visual differentiation between sessions.
+
+Potential presentation colors:
+
+- pale aqua,
+- light blue,
+- soft violet,
+- academic gold,
+- pale jade.
+
+Do not imply persistent subject colors unless such data actually exists.
+
+Presentation colors may remain deterministic/design-level if appropriate.
+
+---
+
+# 19. TIMETABLE — MOBILE
+
+The mobile reference presents the schedule as a chronological daily agenda.
+
+It includes:
+
+- daily/weekly selector,
+- current week/date navigation,
+- session cards,
+- time,
+- subject,
+- room.
+
+This is preferable to shrinking a multi-column calendar into a phone.
+
+The mobile student timetable should feel like a native agenda.
+
+---
+
+# 20. ACADEMIC PLAN — CORE CONCEPT
+
+The Academic Plan reference represents a student’s progress through their academic program.
+
+Conceptually it shows:
+
+- overall progress percentage,
+- earned credits/hours,
+- remaining credits/hours,
+- total required credits/hours,
+- semester/term progress,
+- completed terms,
+- current/in-progress terms,
+- degree/program requirements.
+
+This is a powerful product feature.
+
+BUT:
+
+do not assume it exists.
+
+Inspect the actual data model first.
+
+---
+
+# 21. ACADEMIC PLAN FUNCTIONAL MAPPING
+
+Possible existing source data may include:
+
+- Academic Program
+- Academic Level
+- Academic Year
+- Terms
+- Student Academic Enrollment
+- Subject Offerings
+- completed grades/results
+
+Determine whether these are sufficient to represent a canonical academic-progress view.
+
+Do NOT derive degree requirements through arbitrary frontend logic.
+
+---
+
+# 22. DO NOT INVENT CREDIT-HOUR SEMANTICS
+
+The reference shows examples such as:
+
+- 82 earned hours
+- 38 remaining hours
+- 120 total hours
+
+These are purely illustrative.
+
+Do not hardcode them.
+
+More importantly:
+
+do not assume the current Education Platform uses credit hours.
+
+Some institutions may use:
+
+- courses,
+- subjects,
+- stages,
+- units,
+- semesters,
+- levels.
+
+If the canonical schema does not model credit hours:
+
+do not invent them.
+
+Adapt the Academic Plan concept to the real academic structure.
+
+---
+
+# 23. ACADEMIC PLAN — ALTERNATIVE REAL MAPPING
+
+If credit-based progress is not source-backed, the same visual concept may instead represent real data such as:
+
+- completed academic levels,
+- completed terms,
+- current term,
+- subject completion,
+- program progression.
+
+Use the strongest truthful representation supported by the repository.
+
+---
+
+# 24. ACADEMIC PLAN OVERALL PROGRESS
+
+If a trustworthy canonical progress metric exists:
+
+use a refined emerald progress ring.
+
+If not:
+
+do not create a mathematically arbitrary percentage.
+
+A visually attractive fake 68% is unacceptable.
+
+---
+
+# 25. ACADEMIC PLAN TERM LIST
+
+The concept uses semester rows such as:
+
+- completed,
+- current/in progress,
+- remaining.
+
+This is a good visual language if real term progression exists.
+
+Each row can contain:
+
+- term/semester,
+- status,
+- actual units/subjects/credits where canonical,
+- drill-down action.
+
+Use real lifecycle semantics.
+
+---
+
+# 26. ACADEMIC PLAN — MOBILE
+
+The mobile reference focuses on:
+
+- overall progress,
+- simple progress metrics,
+- current academic path,
+- clear “view plan details” action.
+
+Do not make the phone screen too dense.
+
+The student should understand progress within seconds.
+
+---
+
+# 27. GRADES — DESKTOP
+
+The Batch 5 Grades reference is explicitly student-oriented.
+
+It visually contains:
+
+- page title,
+- academic term selector,
+- overall GPA/average concept,
+- overall grade/classification,
+- subject list,
+- numeric grade,
+- letter/result.
+
+Use actual grading semantics.
+
+---
+
+# 28. GRADES RELATION TO BATCH 2
+
+Gradebook was already redesigned/represented in Batch 2.
+
+Batch 5 focuses on:
+
+**student academic results**
+
+rather than:
+
+**teacher/admin grade management.**
+
+Reuse existing grade components and canonical data.
+
+Do not duplicate grade calculations.
+
+---
+
+# 29. GPA
+
+The concept image shows a GPA such as:
+
+`3.54`
+
+DO NOT implement GPA merely because the visual shows it.
+
+Only show GPA if the current system has a canonical GPA model/calculation.
+
+If not:
+
+use another real overall metric such as:
+
+- released overall percentage,
+- current overall grade,
+- subject results.
+
+Do not invent GPA conversion.
+
+---
+
+# 30. LETTER GRADES
+
+The concept shows:
+
+- A
+- B+
+- A-
+- etc.
+
+Only display letter grades if they are actually source-backed.
+
+Do not create a frontend-only grade-letter conversion unless the canonical domain already defines it.
+
+---
+
+# 31. GRADE VALUES
+
+Preserve the critical distinction:
+
+**0 = actual grade**
+
+**missing = missing/ungraded**
+
+Never hide a zero using truthy/falsy rendering.
+
+Do not display missing as 0.
+
+---
+
+# 32. RELEASED GRADES ONLY
+
+Students must see only source-authorized grade states.
+
+Do not expose:
+
+- draft grades,
+- unreleased grades,
+- internal teacher calculations,
+- hidden grade items.
+
+Visual redesign cannot change release policy.
+
+---
+
+# 33. GRADES — MOBILE
+
+The mobile reference shows:
+
+- academic term selection,
+- main academic metric,
+- subject rows,
+- numeric and letter result,
+- clear button to view full grade detail.
+
+This is an excellent mobile pattern.
+
+Keep it concise.
+
+Do not reproduce a wide desktop gradebook table on mobile.
+
+---
+
+# 34. CERTIFICATES — CORE CONCEPT
+
+The Certificates reference represents official academic records or awarded documents.
+
+Conceptually it includes:
+
+- certificate title,
+- category/type,
+- issue date,
+- official icon,
+- download action,
+- filters.
+
+However:
+
+VERIFY whether a certificates domain exists.
+
+Do not invent it if absent.
+
+---
+
+# 35. POSSIBLE CERTIFICATE TYPES IN THE CONCEPT
+
+The visual mockup suggests things like:
+
+- Academic Certificate
+- Excellence Certificate
+- Attendance Certificate
+
+These are examples only.
+
+Do not add these certificate types automatically.
+
+Use actual source-backed document types if any exist.
+
+---
+
+# 36. IF CERTIFICATES EXIST
+
+If a real certificates/documents system is already present:
+
+design it as a premium official-document library.
+
+Each certificate row/card can contain:
+
+- official icon,
+- title,
+- type,
+- issue date,
+- download/open action.
+
+The page should feel formal and trustworthy.
+
+Use gold sparingly for prestigious documents.
+
+---
+
+# 37. CERTIFICATE DOWNLOAD
+
+If downloadable certificate files exist:
+
+preserve current secure file authorization.
+
+Do not expose permanent public URLs.
+
+File existence does not equal authorization.
+
+Download actions must remain source-authorized.
+
+---
+
+# 38. CERTIFICATE VERIFICATION
+
+Do NOT invent:
+
+- QR verification,
+- public verification code,
+- blockchain verification,
+- certificate ID system
+
+unless these actually exist.
+
+---
+
+# 39. IF CERTIFICATES DO NOT EXIST
+
+Do not create a fake certificates page with static mock documents.
+
+Report:
+
+`Certificates are not currently source-backed.`
+
+Potential future product feature can be noted separately.
+
+Do not build a backend certificate engine during this frontend batch.
+
+---
+
+# 40. CERTIFICATES — MOBILE
+
+If source-backed, mobile should present:
+
+- category filters,
+- document list,
+- issue date,
+- clear download/open action.
+
+Use a clean native document-library style.
+
+---
+
+# 41. ACADEMIC PROFILE — CORE CONCEPT
+
+The Academic Profile reference represents a student’s academic identity and portfolio.
+
+The concept includes:
+
+- student identity,
+- academic role/context,
+- achievements,
+- projects,
+- certificates,
+- skills,
+- recent academic achievements.
+
+This is visually attractive.
+
+But several of those concepts may not exist in the current product.
+
+Inspect first.
+
+---
+
+# 42. ACADEMIC PROFILE IS NOT THE SAME AS ACCOUNT PROFILE
+
+Batch 3 already included the normal User Profile.
+
+Do not duplicate it.
+
+The Batch 5 Academic Profile concept should only exist if there is meaningful academic data to display.
+
+Account Profile:
+
+- name,
+- account,
+- password,
+- preferences.
+
+Academic Profile:
+
+- academic participation,
+- progress,
+- results,
+- official academic information.
+
+Keep these concerns separate.
+
+---
+
+# 43. SOURCE-BACKED ACADEMIC PROFILE
+
+A truthful academic profile may potentially compose existing data such as:
+
+- student identity,
+- institution,
+- program,
+- level,
+- cohort,
+- academic year,
+- enrollments,
+- grades,
+- attendance summary,
+- completed terms.
+
+Use only authorized data.
+
+This could be valuable even if the richer “portfolio” features do not exist.
+
+---
+
+# 44. ACHIEVEMENTS
+
+The reference includes achievements/trophies.
+
+Do NOT invent an achievements engine.
+
+If the Education Platform has no achievement domain:
+
+do not display fake achievement counts.
+
+Possible real replacement:
+
+- academic standing,
+- released grade summary,
+- certificates if real,
+- completed academic terms.
+
+---
+
+# 45. PROJECTS
+
+The mockup shows project counts.
+
+Do not assume an academic projects domain exists.
+
+Assignments are not automatically “projects.”
+
+Do not relabel arbitrary assignments as projects unless source semantics support it.
+
+---
+
+# 46. SKILLS
+
+The mockup shows skills.
+
+Do not create a skills/profile competency system unless source-backed.
+
+---
+
+# 47. ACADEMIC PROFILE VISUAL DIRECTION
+
+If a source-backed Academic Profile can be composed, make it feel:
+
+- formal,
+- personal,
+- academic,
+- achievement-oriented,
+- clean.
+
+Use:
+
+- identity area,
+- academic context,
+- key real summaries,
+- recent official academic records.
+
+Avoid social-media portfolio aesthetics.
+
+---
+
+# 48. ACADEMIC PROFILE — MOBILE
+
+The mobile reference presents a very simple student identity page.
+
+Potential sections:
+
+- student identity,
+- program/context,
+- real academic summaries,
+- relevant records.
+
+Only source-backed areas should appear.
+
+Use clean native rows/cards.
+
+---
+
+# 49. CROSS-SCREEN STUDENT JOURNEY
+
+The six areas should feel connected.
+
+A student may move:
+
+Attendance
+→ Timetable
+→ Academic Plan
+→ Grades
+→ Certificates
+→ Academic Profile.
+
+The design should create one coherent academic journey.
+
+Do not make each page feel like an isolated application.
+
+---
+
+# 50. NAVIGATION RELATIONSHIPS
+
+Where real routes exist, allow meaningful navigation.
+
+Examples:
+
+Academic Profile
+→ Grades
+
+Academic Plan
+→ Term details
+
+Attendance summary
+→ Attendance detail
+
+Certificate
+→ secure download
+
+Do not create dead cards.
+
+---
+
+# 51. VISUAL PROGRESS LANGUAGE
+
+Batch 5 uses progress frequently.
+
+Create one coherent visual language for:
+
+- attendance percentage,
+- program completion,
+- grade summary.
+
+Progress visualizations should use:
+
+- emerald,
+- soft supporting color,
+- clear numeric value,
+- accessible labels.
+
+Do not create five unrelated donut-chart styles.
+
+---
+
+# 52. PROGRESS RINGS
+
+Use progress rings sparingly.
+
+Good candidates:
+
+- overall attendance,
+- academic program progress.
+
+Avoid putting rings everywhere.
+
+They should remain meaningful.
+
+---
+
+# 53. ACADEMIC GOLD
+
+Batch 5 is one of the areas where gold can have more presence.
+
+Use it for:
+
+- official achievement,
+- certificate accent,
+- academic excellence,
+- award/medal symbols,
+- selected premium highlight.
+
+Still keep emerald as the dominant brand identity.
+
+---
+
+# 54. STUDENT IDENTITY
+
+Use the student’s actual identity.
+
+Potential display:
+
+- full name,
+- program/level/cohort,
+- avatar/initials.
+
+Do not use fake profile photos from the concept image.
+
+If no photo exists:
+
+use the established avatar fallback.
+
+---
+
+# 55. ACADEMIC CONTEXT
+
+Where useful, clearly show current context:
+
+- Academic Year
+- Term
+- Program
+- Level
+- Offering/subject
+
+Use existing terminology and source semantics.
+
+Avoid showing every context dimension simultaneously if it creates clutter.
+
+---
+
+# 56. FILTERS
+
+Reuse the established filter language.
+
+Potential filters:
+
+Attendance:
+period/subject
+
+Grades:
+academic term/year
+
+Certificates:
+category
+
+Use only real filtering capabilities.
+
+---
+
+# 57. SEMESTER / TERM SELECTORS
+
+Academic Plan and Grades may require term selection.
+
+Use the existing academic hierarchy.
+
+Do not assume every institution calls it “Semester.”
+
+Localization/custom terminology should remain respected where implemented.
+
+---
+
+# 58. TABLE DESIGN
+
+Desktop Attendance and Grades may use tables.
+
+Keep tables:
+
+- clean,
+- compact,
+- readable,
+- lightly separated,
+- professional.
+
+Avoid thick gridlines.
+
+Use subtle row hover.
+
+Mobile should use more native layouts.
+
+---
+
+# 59. STATUS BADGES
+
+Use consistent status pills.
+
+Potential real semantics:
+
+Completed
+Current
+In Progress
+Released
+Archived
+
+Do not invent lifecycle states.
+
+Use subtle semantic backgrounds.
+
+---
+
+# 60. CERTIFICATE ICONOGRAPHY
+
+If certificates exist, use formal academic iconography.
+
+Examples:
+
+- certificate seal,
+- ribbon,
+- academic document.
+
+Do not make certificate icons cartoonish.
+
+---
+
+# 61. ACADEMIC PROFILE ICONOGRAPHY
+
+Use refined icons for real categories such as:
+
+- academic program,
+- grades,
+- attendance,
+- certificates.
+
+Only show categories with real data.
+
+---
+
+# 62. MOBILE INFORMATION DENSITY
+
+Batch 5 mobile experiences should be especially focused.
+
+Avoid large data tables.
+
+Use:
+
+- headline summary,
+- 2–4 compact metrics,
+- list of important items,
+- clear action for details.
+
+The student should understand their academic state quickly.
+
+---
+
+# 63. TABLET EXPERIENCE
+
+Tablet is very important for students.
+
+Use available width intelligently.
+
+Possible patterns:
+
+- progress summary + details side by side,
+- timetable richer than mobile,
+- grade table where useful,
+- academic plan split view.
+
+Do not simply stretch mobile cards.
+
+---
+
+# 64. ARABIC RTL
+
+The supplied references are Arabic-first.
+
+Verify:
+
+Attendance:
+- percentages,
+- subject rows.
+
+Timetable:
+- time/date direction.
+
+Academic Plan:
+- progress details,
+- term rows.
+
+Grades:
+- subject/value alignment.
+
+Certificates:
+- date/download icon placement.
+
+Academic Profile:
+- identity and summary sections.
+
+Use logical layout.
+
+---
+
+# 65. ENGLISH LTR
+
+All pages must remain equally strong in English.
+
+Do not hardcode Arabic positional assumptions.
+
+Long English academic terms should not break layouts.
+
+---
+
+# 66. NUMBER PRESENTATION
+
+Be careful with:
+
+- percentages,
+- grade values,
+- credit/unit counts,
+- dates,
+- GPA if real.
+
+Use existing localization/formatting architecture.
+
+Do not create inconsistent numeral presentation across pages.
+
+---
+
+# 67. DATE / TIME
+
+Use institution-aware date/time formatting.
+
+Relevant for:
+
+- attendance period,
+- timetable sessions,
+- certificate issue date.
+
+Do not copy example dates from the mockups.
+
+---
+
+# 68. EMPTY STATES
+
+Design useful states such as:
+
+Attendance:
+No attendance records yet.
+
+Timetable:
+No sessions scheduled.
+
+Academic Plan:
+No academic-plan data available.
+
+Grades:
+No released grades.
+
+Certificates:
+No certificates available.
+
+Academic Profile:
+Only display source-backed sections.
+
+Use actual localization.
+
+---
+
+# 69. LOADING STATES
+
+Use geometry-aware skeletons.
+
+Attendance:
+metric + table skeleton.
+
+Timetable:
+schedule skeleton.
+
+Academic Plan:
+progress + term skeleton.
+
+Grades:
+summary + rows skeleton.
+
+Certificates:
+document-list skeleton.
+
+Academic Profile:
+identity + section skeleton.
+
+---
+
+# 70. ERROR STATES
+
+Use the same established Campus error language.
+
+Provide:
+
+- clear human-readable message,
+- subtle semantic styling,
+- safe retry where appropriate.
+
+Do not expose raw backend error details.
+
+---
+
+# 71. STUDENT PRIVACY
+
+Batch 5 contains highly sensitive academic data.
+
+Preserve strict authorization.
+
+A student must only see their own authorized:
+
+- attendance,
+- timetable context,
+- grades,
+- academic progress,
+- certificates,
+- academic profile data.
+
+Do not preload another student’s data and hide it visually.
+
+Authorization must remain server-enforced.
+
+---
+
+# 72. GRADE PRIVACY
+
+Never expose unreleased grade data.
+
+Never expose teacher-only grade history.
+
+Never expose peer grades.
+
+---
+
+# 73. ATTENDANCE PRIVACY
+
+Student sees only own attendance unless current policy explicitly says otherwise.
+
+---
+
+# 74. CERTIFICATE PRIVACY
+
+If certificates exist, download/open must remain authorization-controlled.
+
+---
+
+# 75. ACADEMIC PROFILE PRIVACY
+
+Do not accidentally expose private student information publicly.
+
+This is an authenticated academic profile, not automatically a public portfolio.
+
+---
+
+# 76. NO FAKE DATA
+
+All data in supplied images is conceptual.
+
+Do NOT hardcode:
+
+- `92%`
+- `68%`
+- `3.54`
+- `82 hours`
+- `120 hours`
+- student names,
+- subjects,
+- grades,
+- certificate titles,
+- achievement counts.
+
+Use actual real application data.
+
+---
+
+# 77. NO NEW ACADEMIC CALCULATIONS IN FRONTEND
+
+Do not independently calculate:
+
+- GPA,
+- weighted grade,
+- degree progress,
+- academic standing,
+- attendance risk
+
+unless an existing canonical shared/domain calculation supports it.
+
+The frontend presents canonical data.
+
+It does not become a second academic calculation engine.
+
+---
+
+# 78. REPORT / DASHBOARD REUSE
+
+If existing report APIs provide a safe student summary that can support a visual element:
+
+reuse them appropriately.
+
+Do not create duplicate aggregate logic.
+
+---
+
+# 79. ACADEMIC PLAN MAY BE A FUTURE FEATURE
+
+If the repository does not provide enough canonical data to implement a valid Academic Plan:
+
+do NOT fake one.
+
+Report:
+
+`Academic Plan / Degree Progress requires product/domain work beyond frontend redesign.`
+
+That is acceptable.
+
+---
+
+# 80. CERTIFICATES MAY BE A FUTURE FEATURE
+
+Likewise:
+
+if no certificates domain exists:
+
+report it.
+
+Do not create one merely to satisfy the mockup.
+
+---
+
+# 81. ACADEMIC PROFILE MAY BE PARTIAL
+
+A reduced Academic Profile based on existing academic data may be valid.
+
+For example:
+
+- identity,
+- program,
+- level,
+- attendance,
+- released grades.
+
+But do not fabricate:
+
+- skills,
+- achievements,
+- project counts,
+- certificates.
+
+---
+
+# 82. EXISTING DESIGN SYSTEM REUSE
+
+By Batch 5, reuse established:
+
+- AppShell,
+- page headers,
+- cards,
+- progress indicators,
+- metric blocks,
+- filters,
+- select controls,
+- badges,
+- table styles,
+- skeletons,
+- empty states,
+- buttons,
+- mobile navigation.
+
+Do not create new styles unnecessarily.
+
+---
+
+# 83. CONSISTENT STUDENT CARDS
+
+Student-focused summary cards should share:
+
+- radius,
+- spacing,
+- typography,
+- icon containers,
+- metadata style.
+
+Do not make every academic page invent its own metric-card design.
+
+---
+
+# 84. MOTION
+
+Use subtle motion.
+
+Good uses:
+
+- progress ring transition,
+- term expansion,
+- selector transitions,
+- detail navigation.
+
+Avoid celebratory/confetti-style motion.
+
+This remains an academic system.
+
+---
+
+# 85. ACCESSIBILITY
+
+Progress must not be represented only visually.
+
+For example:
+
+A 92% ring must still expose:
+
+- textual value,
+- meaningful label.
+
+Tables need proper semantics.
+
+Certificate download buttons need accessible labels.
+
+Mobile cards need logical focus/touch behavior.
+
+Respect reduced motion.
+
+---
+
+# 86. PERFORMANCE
+
+Do not introduce large chart libraries unnecessarily.
+
+Progress rings can often use:
+
+- CSS,
+- SVG,
+- existing library.
+
+Do not add heavy portfolio/certificate dependencies solely for visual design.
+
+---
+
+# 87. RESPONSIVE DESIGN
+
+Every source-backed Batch 5 feature must work across:
+
+- phone,
+- tablet,
+- laptop,
+- desktop.
+
+Do not overfit the supplied image resolution.
+
+Test with:
+
+- long names,
+- different subjects,
+- many records,
+- few records,
+- empty data.
+
+---
+
+# 88. CUSTOMER BRANDING
+
+Campus is the default identity.
+
+Institution brand overrides should continue working.
+
+Academic gold remains a default premium accent, but customer branding should integrate naturally.
+
+Do not hardcode the Campus logo/colors in page-level content where current theme tokens should be used.
+
+---
+
+# 89. ACADEMIC TERMINOLOGY
+
+Use the application's actual terminology.
+
+Do not assume:
+
+- credit,
+- semester,
+- GPA,
+- degree,
+
+when an institution/product configuration uses different concepts.
+
+The product is intended for:
+
+- schools,
+- colleges,
+- institutes,
+- universities,
+- academies.
+
+Keep the UI generic enough to support that product goal.
+
+---
+
+# 90. STUDENT EXPERIENCE PRINCIPLE
+
+A student should never need to understand the system’s internal data model.
+
+Present the academic journey using clear human language.
+
+The product should answer:
+
+- What do I have today?
+- Am I attending enough?
+- How am I performing?
+- What have I completed?
+- What remains?
+- What official academic records do I have?
+
+Only where real data supports the answer.
+
+---
+
+# 91. REFERENCE ORDER
+
+Use the uploaded images in this order.
+
+## DESKTOP
+
+1. Desktop Attendance
+2. Desktop Timetable
+3. Desktop Academic Plan
+4. Desktop Grades
+5. Desktop Certificates
+6. Desktop Academic Profile
+
+## MOBILE
+
+7. Mobile Attendance
+8. Mobile Timetable
+9. Mobile Academic Plan
+10. Mobile Grades
+11. Mobile Certificates
+12. Mobile Academic Profile
+
+The Batch 5 overview board may also be used for overall visual context.
+
+---
+
+# 92. FUNCTIONAL ESSENCE PER AREA
+
+### Attendance
+Personal attendance clarity.
+
+### Timetable
+Immediate understanding of schedule.
+
+### Academic Plan
+Progress through academic program — only if real.
+
+### Grades
+Clear, authoritative released academic results.
+
+### Certificates
+Official academic records — only if real.
+
+### Academic Profile
+Student academic identity and journey — only using source-backed data.
+
+---
+
+# 93. VISUAL ESSENCE
+
+Batch 5 should visually feel slightly more personal than administrative modules.
+
+Use:
+
+- student identity,
+- progression,
+- clear summaries,
+- official academic symbols.
+
+But remain professional.
+
+Do not make the product childish or social.
+
+---
+
+# 94. CREATIVE FREEDOM
+
+You are explicitly encouraged to improve the supplied images.
+
+Possible improvements:
+
+- stronger mobile hierarchy,
+- more efficient grade display,
+- better term navigation,
+- clearer attendance breakdown,
+- better academic progress visualization,
+- cleaner certificate library,
+- more truthful academic-profile composition.
+
+Do not reproduce generated-image mistakes.
+
+---
+
+# 95. REPOSITORY TRUTH > MOCKUP CONCEPT
+
+If a mockup concept is unsupported:
+
+do not fake it.
+
+Examples:
+
+No GPA domain:
+→ do not show GPA.
+
+No certificates:
+→ do not show fake certificates.
+
+No credit-hours:
+→ do not show credit hours.
+
+No achievements:
+→ do not show trophies/counts.
+
+No academic portfolio:
+→ compose only truthful academic information or omit the screen.
+
+---
+
+# 96. DO NOT CREATE BACKEND FEATURES AUTOMATICALLY
+
+This is primarily a frontend redesign batch.
+
+Do not introduce:
+
+- certificate tables,
+- GPA engine,
+- achievement tables,
+- skill tables,
+- student portfolio engine,
+- degree audit engine
+
+without explicit separate product approval.
+
+If needed, identify them as future product work.
+
+---
+
+# 97. IF A FEATURE IS NOT SOURCE-BACKED
+
+At the end report it in this format:
+
+FEATURE:
+<Academic Plan / Certificates / Academic Profile section>
+
+STATUS:
+<NOT SOURCE-BACKED / PARTIALLY SOURCE-BACKED>
+
+AVAILABLE REAL DATA:
+<brief>
+
+VISUAL ADAPTATION:
+<what was done>
+
+FUTURE PRODUCT WORK:
+<brief>
+
+Do not hide the mismatch.
+
+---
+
+# 98. EXPECTED RESULT
+
+After Batch 5, all REAL student academic screens should feel deeply coherent and premium.
+
+The student journey across:
+
+- Attendance,
+- Timetable,
+- Grades,
+- any valid Progress view,
+- any valid Official Records,
+- Academic Profile
+
+should feel unified.
+
+Batch 5 should strengthen Campus as a mature education product rather than merely add decorative pages.
+
+---
+
+# 99. VISUAL ACCEPTANCE STANDARD
+
+The batch succeeds visually when:
+
+- student screens look premium,
+- academic information is easy to understand,
+- progress indicators are consistent,
+- mobile UX feels native,
+- tablet UX is deliberate,
+- Arabic RTL is excellent,
+- English LTR is equally polished,
+- semantic colors are restrained,
+- gold is used appropriately,
+- privacy remains strong,
+- no fake data exists,
+- no unsupported academic feature is fabricated.
+
+---
+
+# 100. FINAL PRINCIPLE
+
+Do not implement the literal screenshot.
+
+Implement the TRUE STUDENT ACADEMIC EXPERIENCE represented by the screenshots.
+
+Use:
+
+**images for visual direction**
++
+**repository for product truth**
++
+**canonical domain data for academic meaning**
++
+**professional judgment for final UX.**
+
+---
+
+# FINAL INSTRUCTION
+
+Proceed with:
+
+**Frontend Redesign — Batch 5/14**
+
+using the supplied desktop and mobile visual references.
+
+Continue the exact Campus visual language established in previous batches.
+
+For Attendance, Timetable, and Grades:
+
+reuse and refine the work already established rather than duplicating architecture.
+
+For Academic Plan, Certificates, and Academic Profile:
+
+first determine exactly what the existing product can truthfully support.
+
+Do not invent unsupported academic functionality.
+
+At completion, provide a concise summary containing:
+
+- which Batch 5 features were already source-backed,
+- which screens were redesigned/refined,
+- which existing Batch 2 components were reused,
+- whether a true Academic Plan is currently supported,
+- whether Certificates are currently supported,
+- what real academic-profile information is available,
+- what visual concepts were omitted/adapted,
+- mobile/tablet improvements,
+- important differences from the mockups,
+- genuine future product requirements discovered,
+- and whether Batch 5 is ready for review.
+
+Do not automatically begin Batch 6.

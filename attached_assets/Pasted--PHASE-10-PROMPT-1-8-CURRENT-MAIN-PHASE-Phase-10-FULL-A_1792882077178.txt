@@ -1,0 +1,6388 @@
+نكمل الآن مباشرة إلى:
+
+PHASE 10 — PROMPT 1/~8
+
+CURRENT MAIN PHASE:
+Phase 10 — FULL APPLICATION LOCALIZATION + UX ARCHITECTURE
+
+PHASE 9:
+يجب أن تكون CLOSED قبل تنفيذ هذا البرومبت.
+
+إذا كانت النتيجة الفعلية للـPhase 9 في الـrepository أو آخر verification:
+
+PHASE 9 — NOT CLOSED
+
+فلا تتجاوزها بصمت.
+أصلح فقط blocker المتبقي إذا كان يمنع بدء Phase 10، ثم ابدأ هذا البرومبت عندما تكون Phase 9 فعلًا CLOSED.
+
+CURRENT:
+Prompt 1/~8 — Full Application Localization Inventory + i18n Architecture + String / Route / Validation / Error / Enum Audit
+
+بعد نجاح هذا البرومبت يبقى:
+
+7 Prompts في Phase 10.
+
+الخطة:
+
+Prompt 2/~8
+ARABIC + ENGLISH APPLICATION-WIDE LOCALIZATION
++
+LOCALE PERSISTENCE
++
+USER-FACING STRING MIGRATION
+
+Prompt 3/~8
+RTL / LTR STRUCTURAL UX HARDENING
++
+LAYOUT
++
+NAVIGATION
++
+TABLES
++
+FORMS
++
+ICONS
++
+DIRECTIONAL INTERACTIONS
+
+Prompt 4/~8
+ROLE-AWARE INFORMATION ARCHITECTURE
++
+NAVIGATION
++
+SIDEBAR
++
+BREADCRUMBS
++
+STUDENT / TEACHER / ADMIN UX
+
+Prompt 5/~8
+GLOBAL UX STATES
++
+LOADING
++
+EMPTY
++
+ERROR
++
+403 / 404 / 409 / 429
++
+TOASTS
++
+ERROR BOUNDARIES
+
+Prompt 6/~8
+RESPONSIVE
++
+ACCESSIBILITY
++
+KEYBOARD
++
+FOCUS
++
+MOBILE / TABLET / DESKTOP
+
+Prompt 7/~8
+PHASE-10 ADVERSARIAL LOCALIZATION / RTL / UX HARDENING
+
+Prompt 8/~8
+FINAL 100% PHASE-10 CLOSURE
+
+
+هذا البرومبت لا يطلب منك الآن ترجمة كل التطبيق بالكامل.
+
+الهدف هنا أولًا:
+
+نفهم أين موجود كل text وكل formatting وكل route label وكل validation/error/status label،
+
+ثم نبني Localization Architecture واحدة صحيحة قبل أن نبدأ الـfull translation في Prompt 2.
+
+
+أهم قاعدة:
+
+LOCALIZATION
+≠
+SEARCH-AND-REPLACE ARABIC STRINGS
+
+
+نريد:
+
+CANONICAL UI MESSAGE KEYS
++
+CANONICAL ENUM LABELS
++
+CANONICAL ERROR CODES
++
+CANONICAL DATE/TIME/NUMBER FORMATTERS
++
+LOCALE CONTEXT
++
+RTL/LTR FOUNDATION
++
+SAFE FALLBACKS
+
+
+وليس:
+
+كل component عنده قاموسه الخاص.
+
+
+كذلك:
+
+BACKEND BUSINESS ERROR CODE
+≠
+ENGLISH SENTENCE
+
+الـbackend يجب ألا يصبح مصدر ترجمة UI عبر strings عشوائية.
+
+مثلًا:
+
+WRONG:
+throw new Error("You are not allowed to view this report")
+
+ثم الـfrontend يحاول ترجمة النص.
+
+الصحيح:
+
+FORBIDDEN_REPORT_ACCESS
+
+ثم الـfrontend يترجم الـcode حسب locale،
+مع الحفاظ على safe fallback.
+
+
+كذلك:
+
+ENUM VALUE
+≠
+TRANSLATED LABEL
+
+مثلاً:
+
+SUBMITTED
+يبقى canonical code.
+
+في English UI:
+Submitted
+
+في Arabic UI:
+تم التسليم
+
+لا نغير قيمة الـdatabase أو API إلى العربية.
+
+
+كذلك:
+
+RTL
+≠
+text-align: right فقط.
+
+لكن structural RTL hardening الكامل سيكون Prompt 3.
+
+Prompt 1 يجهز architecture الصحيحة ويمنعنا من بناء translation system خاطئ من البداية.
+
+
+================================================================
+EDUCATION PLATFORM — MASTER ARCHITECTURE 100% COMPLETION PROGRAM
+================================================================
+
+PHASE 10 — FULL APPLICATION LOCALIZATION + UX ARCHITECTURE
+
+PROMPT 1 OF APPROXIMATELY 8
+
+FULL APPLICATION LOCALIZATION INVENTORY
++
+MASTER-ARCHITECTURE LOCALIZATION REQUIREMENT AUDIT
++
+ACTUAL REPOSITORY UI STRING AUDIT
++
+ARABIC / ENGLISH REQUIREMENT RECONCILIATION
++
+I18N ARCHITECTURE FOUNDATION
++
+LOCALE MODEL
++
+LOCALE SOURCE OF TRUTH
++
+LOCALE RESOLUTION
++
+LOCALE SWITCHING FOUNDATION
++
+LOCALE FALLBACK
++
+TRANSLATION-KEY ARCHITECTURE
++
+NAMESPACE STRATEGY
++
+NO COMPONENT-LOCAL TRANSLATION ISLANDS
++
+NO RAW ENUM LABELS
++
+NO RAW ERROR STRINGS
++
+NO DATABASE ENUM TRANSLATION
++
+NO ROUTE-ID TRANSLATION
++
+STATIC UI STRING AUDIT
++
+NAVIGATION STRING AUDIT
++
+PAGE TITLE AUDIT
++
+BUTTON / LABEL / PLACEHOLDER AUDIT
++
+TABLE HEADER AUDIT
++
+FORM AUDIT
++
+VALIDATION MESSAGE AUDIT
++
+API ERROR AUDIT
++
+DOMAIN ERROR-CODE AUDIT
++
+TOAST / BANNER / DIALOG AUDIT
++
+EMPTY / LOADING / ERROR STATE AUDIT
++
+STATUS / ENUM AUDIT
++
+ROLE LABEL AUDIT
++
+PERMISSION LABEL AUDIT
++
+ACADEMIC ENTITY LABEL AUDIT
++
+ATTENDANCE STATUS LABEL AUDIT
++
+GRADE STATUS LABEL AUDIT
++
+ASSIGNMENT STATUS LABEL AUDIT
++
+ASSESSMENT / ATTEMPT STATUS LABEL AUDIT
++
+NOTIFICATION STATUS LABEL AUDIT
++
+SUPPORT STATUS LABEL AUDIT
++
+REPORT / EXPORT LABEL AUDIT
++
+PLATFORM ADMIN LABEL AUDIT
++
+DATE / TIME AUDIT
++
+DATE-ONLY AUDIT
++
+TIMEZONE AUDIT
++
+NUMBER AUDIT
++
+PERCENTAGE AUDIT
++
+DECIMAL AUDIT
++
+FILE SIZE AUDIT
++
+PLURALIZATION AUDIT
++
+INTERPOLATION AUDIT
++
+RTL/LTR FOUNDATION
++
+HTML LANG
++
+HTML DIR
++
+DOCUMENT TITLE
++
+ARIA LABEL AUDIT
++
+TOOLTIP AUDIT
++
+SCREEN-READER STRING AUDIT
++
+ROUTE LABELS
++
+BREADCRUMB LABELS
++
+SIDEBAR LABELS
++
+MOBILE NAV LABELS
++
+SEARCH LABELS
++
+PAGINATION LABELS
++
+FILTER LABELS
++
+SORT LABELS
++
+EXPORT LABELS
++
+ERROR-CODE TRANSLATION BOUNDARY
++
+SERVER / CLIENT RESPONSIBILITY
++
+USER-GENERATED CONTENT MUST NOT BE TRANSLATED
++
+ACADEMIC CONTENT MUST NOT BE SILENTLY MACHINE-TRANSLATED
++
+INSTITUTION-CONFIGURED TEXT PRESERVATION
++
+TRANSLATION COMPLETENESS TOOLING
++
+MISSING-KEY DETECTION
++
+DUPLICATE-KEY DETECTION
++
+ORPHAN-KEY DETECTION WHERE PRACTICAL
++
+HARDCODED-STRING DETECTION FOUNDATION
++
+TEST ARCHITECTURE
++
+LOCAL-FIRST
++
+NO CLOUD TRANSLATION SERVICE
++
+NO AUTOMATIC MACHINE TRANSLATION
++
+NO FULL TRANSLATION MIGRATION YET
++
+NO MAJOR UX REDESIGN YET
++
+NO COMMIT / PUSH
+
+
+Continue from the ACTUAL repository after:
+
+PHASE 0 — COMPLETE
+PHASE 1 — COMPLETE
+PHASE 2 — COMPLETE
+PHASE 3 — COMPLETE
+PHASE 4 — CLOSED
+PHASE 5 — CLOSED
+PHASE 6 — CLOSED
+PHASE 7 — CLOSED
+PHASE 8 — CLOSED
+PHASE 9 — CLOSED
+
+
+==================================================
+PROGRAM POSITION
+==================================================
+
+CURRENT MAIN PHASE:
+Phase 10 — Full Application Localization + UX Architecture
+
+CURRENT PROMPT:
+1 of approximately 8
+
+PHASE 10 COMPLETED BEFORE THIS PROMPT:
+0 / ~8
+
+PHASE 10 REMAINING AFTER SUCCESS:
+~7 / ~8
+
+Do not begin Prompt 2 automatically.
+
+
+================================================================
+PRIMARY OBJECTIVE
+================================================================
+
+Build the canonical localization architecture and perform a comprehensive localization inventory across the actual application before the full Arabic/English migration.
+
+By the end of this Prompt we need to know:
+
+1. Exactly where user-facing strings currently live.
+2. Which strings are already localized.
+3. Which strings are hard-coded.
+4. Which strings are server-generated.
+5. Which labels come from enums/status codes.
+6. Which errors are canonical codes vs raw English.
+7. Which dates/numbers/percentages are formatted ad hoc.
+8. Which UI surfaces have RTL-sensitive semantics.
+9. Which user-generated/institution-generated content must remain untouched.
+10. Which frontend/API contracts require correction before translation.
+11. What the single canonical locale source of truth is.
+12. How locale switching will work.
+13. How fallback works.
+14. How translation keys are organized.
+15. How missing translations are detected.
+16. How tests will render both English and Arabic.
+17. How document `lang` and `dir` are synchronized.
+18. How future Prompt 2 can migrate all visible strings without architectural duplication.
+
+
+================================================================
+ABSOLUTE RULE 1 — SOURCE FIRST
+================================================================
+
+Before changing localization architecture:
+
+READ the actual authoritative product/Master Architecture documentation available in the repository.
+
+Search for:
+
+Arabic
+English
+language
+locale
+localization
+internationalization
+i18n
+RTL
+LTR
+direction
+translation
+multilingual
+bilingual
+Arabic UI
+English UI.
+
+Record the actual source-backed requirement.
+
+Do not infer more languages.
+
+
+================================================================
+ABSOLUTE RULE 2 — TWO LANGUAGES ONLY UNLESS SOURCE SAYS OTHERWISE
+================================================================
+
+Expected Phase-10 target is:
+
+Arabic
+English
+
+Do NOT create:
+
+French
+Spanish
+Kurdish
+Turkish
+German
+
+or generic dozens-of-locales infrastructure beyond what clean i18n architecture naturally supports.
+
+The product currently needs source-backed locales only.
+
+
+================================================================
+ABSOLUTE RULE 3 — NEVER TRANSLATE CANONICAL DATA VALUES
+================================================================
+
+Database / API values remain canonical.
+
+Examples:
+
+STUDENT
+TEACHER
+ADMIN
+
+PRESENT
+ABSENT
+LATE
+
+DRAFT
+PUBLISHED
+
+SUBMITTED
+GRADING_PENDING
+RELEASED
+
+must remain canonical codes.
+
+Translate only presentation labels.
+
+
+================================================================
+ABSOLUTE RULE 4 — USER CONTENT IS NOT UI COPY
+================================================================
+
+Do not translate:
+
+Student names
+Teacher names
+Institution names unless institution stores localized variants
+Program names entered by institution
+Course names unless localized fields explicitly exist
+Assignment titles entered by Teacher
+Assessment titles entered by Teacher
+Support messages
+Announcement content
+Notification user-generated content
+file names
+user comments
+submission content
+forum/Q&A content
+academic resources
+uploaded document content
+
+unless actual source explicitly defines localized variants.
+
+Localization applies to product UI copy, not arbitrary user data.
+
+
+================================================================
+ABSOLUTE RULE 5 — NO MACHINE TRANSLATION SERVICE
+================================================================
+
+Do NOT call:
+
+Google Translate API
+Gemini translation
+OpenAI translation API
+AWS Translate
+Azure Translator
+DeepL
+
+or any external service.
+
+Translations will be repository-owned application resources.
+
+
+================================================================
+ABSOLUTE RULE 6 — NO FULL TRANSLATION YET
+================================================================
+
+Prompt 1 builds:
+
+architecture
+inventory
+contracts
+foundation
+tests
+
+and may migrate a SMALL representative vertical slice only if needed to prove architecture.
+
+Prompt 2 performs application-wide Arabic/English string migration.
+
+Do not consume Prompt 2 scope here.
+
+
+================================================================
+ABSOLUTE RULE 7 — BACKEND ERRORS ARE CODES
+================================================================
+
+User-facing localization should not depend on matching arbitrary server English strings.
+
+Canonical pattern:
+
+{
+  code: "REPORT_FORBIDDEN",
+  message?: safe developer/fallback message,
+  details?: safe structured fields
+}
+
+Frontend maps:
+
+REPORT_FORBIDDEN
+→ localized UI message.
+
+Do NOT rewrite the entire API error system if an equivalent canonical code system already exists.
+
+Audit and extend only where necessary.
+
+
+================================================================
+ABSOLUTE RULE 8 — TRANSLATION IS NOT AUTHORIZATION
+================================================================
+
+Changing locale must not:
+
+change permissions
+change report scope
+change routing authority
+change tenant
+change role
+change data.
+
+Locale is presentation state.
+
+
+================================================================
+ABSOLUTE RULE 9 — RTL IS DOCUMENT DIRECTION, NOT DATA AUTHORITY
+================================================================
+
+Prompt 1 establishes:
+
+locale → direction mapping
+HTML dir
+HTML lang
+direction context
+
+Prompt 3 will deeply harden layouts/interactions.
+
+
+================================================================
+ABSOLUTE RULE 10 — NO HARDCODED BAGHDAD LOCALE ASSUMPTIONS
+================================================================
+
+Locale and timezone are separate.
+
+Arabic locale does NOT mean:
+
+Asia/Baghdad.
+
+English locale does NOT mean:
+
+UTC.
+
+Use canonical institution/user timezone architecture already established.
+
+
+================================================================
+PART A — MASTER ARCHITECTURE LOCALIZATION AUDIT
+================================================================
+
+1. Re-read source documentation.
+
+2. Search exact Arabic/English requirements.
+
+3. Search RTL.
+
+4. search language switching.
+
+5. search default language.
+
+6. search user preference.
+
+7. search institution branding/config.
+
+8. search date/number formatting.
+
+9. search accessibility requirements.
+
+10. search mobile/native language requirements.
+
+11. search server-generated communications.
+
+12. Build source requirement matrix:
+
+Requirement
+Source
+Current implementation
+Prompt-1 scope
+Prompt-2 scope
+Prompt-3+ scope.
+
+
+================================================================
+PART B — AUDIT CURRENT I18N LIBRARIES
+================================================================
+
+13. Inspect `package.json` files.
+
+14. Search dependencies for:
+
+i18next
+react-i18next
+formatjs
+react-intl
+lingui
+Intl wrappers
+custom translation system.
+
+15. Inspect existing locale files.
+
+16. hooks.
+
+17. providers.
+
+18. context.
+
+19. localStorage preferences.
+
+20. user profile preference.
+
+21. institution preference.
+
+22. `document.documentElement.lang`.
+
+23. `dir`.
+
+24. CSS RTL support.
+
+25. Determine whether current solution is:
+
+REUSE
+REFACTOR
+REPLACE.
+
+26. Do not add a second i18n framework.
+
+
+================================================================
+PART C — I18N LIBRARY DECISION
+================================================================
+
+27. Prefer current working library if suitable.
+
+28. If no localization library exists, choose the smallest mature architecture compatible with React 19 + TypeScript + Vite.
+
+29. Avoid overbuilding.
+
+30. Expected dependency delta:
+
+0 if suitable library already exists.
+
+Otherwise:
+minimal localization dependency only.
+
+31. No unrelated dependency upgrades.
+
+
+================================================================
+PART D — LOCALE DOMAIN
+================================================================
+
+Define canonical supported locale identifiers.
+
+Expected conceptual:
+
+en
+ar
+
+32. Use BCP-47-style identifiers appropriately.
+
+33. Do not create ambiguous:
+
+english
+arabic
+ARABIC.
+
+34. Central supportedLocale enum/schema.
+
+35. Shared only if API/profile persistence needs it.
+
+36. Frontend-only if locale is intentionally client-only.
+
+37. Source decides.
+
+
+================================================================
+PART E — DIRECTION MAPPING
+================================================================
+
+38. Central helper:
+
+ar → rtl
+en → ltr
+
+39. No repeated `locale === "ar"` checks throughout random components if avoidable.
+
+40. Expose canonical:
+
+getLocaleDirection(locale).
+
+
+================================================================
+PART F — LOCALE SOURCE OF TRUTH AUDIT
+================================================================
+
+Determine actual desired hierarchy.
+
+Possible sources:
+
+41. authenticated user preference.
+
+42. tenant/institution default.
+
+43. locally persisted anonymous preference.
+
+44. browser locale.
+
+45. product default.
+
+Do not guess ordering.
+
+Derive from source/current behavior.
+
+
+================================================================
+PART G — LOCALE RESOLUTION
+================================================================
+
+Implement one canonical locale resolution path.
+
+Example only:
+
+explicit current user preference
+→ institution default
+→ prior anonymous local preference
+→ supported browser language
+→ product fallback.
+
+Use actual source-backed order.
+
+
+================================================================
+PART H — UNSUPPORTED LOCALE
+================================================================
+
+46. Browser requests unsupported locale.
+
+47. malformed persisted value.
+
+48. old future locale.
+
+49. fall back safely.
+
+50. no crash.
+
+
+================================================================
+PART I — DEFAULT LOCALE
+================================================================
+
+51. Determine from source.
+
+52. Do not assume Arabic because Institution is in an Arabic-speaking market.
+
+53. Do not assume English because codebase is English.
+
+54. Record exact fallback.
+
+
+================================================================
+PART J — LOCALE PERSISTENCE ARCHITECTURE
+================================================================
+
+Audit whether language preference should be:
+
+55. profile-backed for authenticated users.
+
+56. local browser preference.
+
+57. institution default.
+
+58. combination.
+
+Prompt 1 establishes architecture.
+
+Prompt 2 can wire full UI.
+
+Do not introduce unnecessary DB migration unless source clearly requires persistent user locale and no existing field exists.
+
+
+================================================================
+PART K — AUTHENTICATED USER LOCALE
+================================================================
+
+If user preference source-backed:
+
+59. inspect User/Profile settings model.
+
+60. check existing preference/settings table.
+
+61. reuse before adding schema.
+
+62. validate locale server-side if stored.
+
+63. no arbitrary locale strings.
+
+
+================================================================
+PART L — ANONYMOUS LOCALE
+================================================================
+
+If login/public pages exist:
+
+64. support local preference where appropriate.
+
+65. safe localStorage key only for locale identifier.
+
+66. locale is not sensitive.
+
+67. do not store auth/session data with it.
+
+
+================================================================
+PART M — LOCALE SWITCHING FOUNDATION
+================================================================
+
+68. One canonical `setLocale`.
+
+69. validate supported locale.
+
+70. update i18n engine.
+
+71. update document lang.
+
+72. update document dir.
+
+73. persist according to architecture.
+
+74. invalidate/re-render locale-dependent UI.
+
+75. do NOT refetch all academic data merely due to locale unless labels are server-localized by design.
+
+
+================================================================
+PART N — LOCALE SWITCH RACE
+================================================================
+
+76. switch en→ar quickly.
+
+77. ar→en.
+
+78. final selection deterministic.
+
+79. no stale async translation load overwrites newer locale.
+
+
+================================================================
+PART O — TRANSLATION RESOURCE ARCHITECTURE
+================================================================
+
+Choose a maintainable resource structure.
+
+Example conceptual namespaces:
+
+common
+navigation
+auth
+dashboard
+academic
+calendar
+attendance
+assignments
+assessments
+grades
+notifications
+support
+reports
+admin
+errors
+validation
+settings
+
+80. Adapt to actual application.
+
+81. Do not create one massive 10,000-line file if namespaces are supported.
+
+82. Do not create one translation file per component either.
+
+
+================================================================
+PART P — KEY NAMING
+================================================================
+
+83. semantic stable keys.
+
+Good:
+
+reports.attendance.title
+common.actions.save
+errors.forbidden
+
+Avoid keys equal to English sentence:
+
+"Save changes"
+"You are not authorized..."
+
+84. English wording may change without changing semantic key.
+
+
+================================================================
+PART Q — TRANSLATION KEY TYPES
+================================================================
+
+85. If current tooling allows typed keys:
+enable/retain practical TypeScript support.
+
+86. Do not build an enormous custom code generator unless justified.
+
+87. Missing key detection more important than complicated types.
+
+
+================================================================
+PART R — RESOURCE COMPLETENESS
+================================================================
+
+88. English and Arabic resources should eventually have parity.
+
+Prompt 1:
+establish validation.
+
+Prompt 2:
+fill all content.
+
+89. Test missing keys.
+
+90. no silent key-name display in production unless fallback policy intentionally allows.
+
+
+================================================================
+PART S — FALLBACK LANGUAGE
+================================================================
+
+91. Define canonical fallback locale.
+
+92. Source/product choice.
+
+93. Missing Arabic key may fall back to English during migration only if architecture requires.
+
+94. Final Phase-10 closure should aim for zero required missing keys.
+
+
+================================================================
+PART T — DEVELOPMENT MISSING-KEY SIGNAL
+================================================================
+
+95. In development/test:
+make missing keys visible/loggable/testable.
+
+96. Avoid noisy production logging of user data.
+
+97. No network reporting needed.
+
+
+================================================================
+PART U — DUPLICATE TRANSLATION LOGIC AUDIT
+================================================================
+
+Search for:
+
+98. `locale ===`.
+
+99. `language ===`.
+
+100. `isArabic ?`.
+
+101. ternary Arabic/English strings.
+
+102. maps embedded inside components.
+
+103. custom `t()` helpers.
+
+104. duplicate status label maps.
+
+105. consolidate where appropriate.
+
+
+================================================================
+PART V — FULL STATIC STRING INVENTORY
+================================================================
+
+Audit `apps/web` recursively.
+
+Classify every user-facing hard-coded string.
+
+Categories:
+
+106. page heading.
+
+107. section heading.
+
+108. navigation.
+
+109. button.
+
+110. form label.
+
+111. placeholder.
+
+112. helper text.
+
+113. validation.
+
+114. error.
+
+115. success.
+
+116. toast.
+
+117. modal.
+
+118. confirmation.
+
+119. empty state.
+
+120. loading state.
+
+121. table header.
+
+122. filter.
+
+123. sort.
+
+124. pagination.
+
+125. tooltip.
+
+126. aria-label.
+
+127. badge.
+
+128. tab.
+
+129. breadcrumb.
+
+130. route title.
+
+131. document title.
+
+132. export label.
+
+133. status label.
+
+
+================================================================
+PART W — CODE STRING CLASSIFICATION
+================================================================
+
+Do NOT classify as localization candidates:
+
+134. CSS classes.
+
+135. query keys.
+
+136. API paths.
+
+137. internal logs.
+
+138. test fixture IDs.
+
+139. DB enum values.
+
+140. technical constants.
+
+141. field names.
+
+142. MIME types.
+
+143. file extensions.
+
+144. UUIDs.
+
+145. URLs.
+
+146. product data/user content.
+
+
+================================================================
+PART X — JSX TEXT AUDIT
+================================================================
+
+Search patterns:
+
+147. raw JSX text nodes.
+
+148. `<Button>Save</Button>`.
+
+149. `<h1>Dashboard</h1>`.
+
+150. `placeholder="Search"`.
+
+151. `title="..."`.
+
+152. `aria-label="..."`.
+
+153. toast strings.
+
+154. modal text.
+
+155. empty state text.
+
+
+================================================================
+PART Y — TEMPLATE LITERAL AUDIT
+================================================================
+
+156. user-facing template strings.
+
+157. `"${count} students"`.
+
+158. `"Welcome, ${name}"`.
+
+159. Move toward interpolation/pluralization architecture.
+
+
+================================================================
+PART Z — STRING CONCATENATION AUDIT
+================================================================
+
+160. `"Showing " + start + " to " + end`.
+
+161. no English grammar concatenation.
+
+162. use translation interpolation.
+
+
+================================================================
+PART AA — PLURALIZATION AUDIT
+================================================================
+
+Find strings involving counts:
+
+163. 1 student / 2 students.
+
+164. assignments.
+
+165. attempts.
+
+166. notifications.
+
+167. files.
+
+168. days.
+
+169. rows.
+
+170. reports.
+
+171. Arabic pluralization differs significantly from English.
+
+172. use library pluralization, not `count === 1 ?` across components.
+
+
+================================================================
+PART AB — INTERPOLATION SAFETY
+================================================================
+
+173. translated strings can interpolate:
+
+name
+count
+date
+report.
+
+174. interpolation values escaped/safely rendered according to library.
+
+175. do not render translation as raw HTML by default.
+
+
+================================================================
+PART AC — HTML TRANSLATIONS
+================================================================
+
+176. Avoid translation strings containing raw HTML.
+
+177. Use component interpolation/rich translation facilities only where necessary.
+
+178. no `dangerouslySetInnerHTML` for translations unless strong existing justified path with sanitization.
+
+
+================================================================
+PART AD — AUTH PAGES AUDIT
+================================================================
+
+Inventory:
+
+179. login.
+
+180. register.
+
+181. forgot password.
+
+182. reset password.
+
+183. email verification / N/A.
+
+184. OAuth buttons.
+
+185. session-expired messages.
+
+186. auth error messages.
+
+
+================================================================
+PART AE — NAVIGATION AUDIT
+================================================================
+
+Inventory:
+
+187. sidebar.
+
+188. top nav.
+
+189. mobile nav.
+
+190. breadcrumbs.
+
+191. account menu.
+
+192. settings menu.
+
+193. role-specific nav.
+
+194. Platform Admin nav.
+
+195. route titles.
+
+
+================================================================
+PART AF — DASHBOARD AUDIT
+================================================================
+
+196. cards.
+
+197. headings.
+
+198. empty states.
+
+199. actions.
+
+200. metrics labels.
+
+201. tooltips.
+
+
+================================================================
+PART AG — ACADEMIC STRUCTURE AUDIT
+================================================================
+
+202. Academic Year.
+
+203. Program.
+
+204. Level.
+
+205. Cohort.
+
+206. Offering.
+
+207. enrollment.
+
+208. roster.
+
+209. status labels.
+
+
+================================================================
+PART AH — CALENDAR AUDIT
+================================================================
+
+210. month/day/week labels.
+
+211. event types.
+
+212. today.
+
+213. previous/next.
+
+214. all-day.
+
+215. no events.
+
+216. holiday.
+
+217. non-instruction.
+
+218. calendar error messages.
+
+219. Date formatting must use Intl/canonical formatter rather than translated month strings manually where appropriate.
+
+
+================================================================
+PART AI — ATTENDANCE AUDIT
+================================================================
+
+220. Present.
+
+221. Absent.
+
+222. Late.
+
+223. Excused.
+
+224. risk labels.
+
+225. attendance percentage labels.
+
+226. Alert labels.
+
+227. no-data.
+
+228. threshold text.
+
+
+================================================================
+PART AJ — ASSIGNMENT AUDIT
+================================================================
+
+229. statuses.
+
+230. due.
+
+231. overdue.
+
+232. late.
+
+233. submitted.
+
+234. not submitted.
+
+235. graded.
+
+236. grading pending.
+
+237. attachments.
+
+238. upload actions.
+
+239. rubric labels / N/A.
+
+
+================================================================
+PART AK — ASSESSMENT AUDIT
+================================================================
+
+240. Assessment states.
+
+241. Attempt states.
+
+242. start.
+
+243. resume.
+
+244. submit.
+
+245. timer.
+
+246. score.
+
+247. grading pending.
+
+248. result released.
+
+249. review.
+
+250. Question navigation.
+
+251. confirmation dialogs.
+
+
+================================================================
+PART AL — GRADEBOOK AUDIT
+================================================================
+
+252. Grade Item.
+
+253. Category.
+
+254. weight.
+
+255. current Grade.
+
+256. final Grade.
+
+257. finalized.
+
+258. released.
+
+259. missing.
+
+260. pending.
+
+261. excluded.
+
+262. exempt / N/A.
+
+263. zero must remain numeric 0, not translated placeholder.
+
+
+================================================================
+PART AM — NOTIFICATIONS AUDIT
+================================================================
+
+264. notification center labels.
+
+265. read/unread.
+
+266. preferences.
+
+267. channels.
+
+268. delivery states if exposed.
+
+269. notification domain-generated content.
+
+270. Distinguish template-localized system notifications from user-entered announcement content.
+
+
+================================================================
+PART AN — SUPPORT AUDIT
+================================================================
+
+271. case statuses.
+
+272. create request.
+
+273. reply.
+
+274. internal note labels.
+
+275. priority/category / if source-backed.
+
+276. user-generated support messages stay untranslated.
+
+
+================================================================
+PART AO — REPORTS AUDIT
+================================================================
+
+277. Report names.
+
+278. filters.
+
+279. summary labels.
+
+280. no-data.
+
+281. pagination.
+
+282. sort.
+
+283. status labels.
+
+284. export actions.
+
+285. generatedAt.
+
+286. academic context.
+
+
+================================================================
+PART AP — EXPORT AUDIT
+================================================================
+
+287. Export.
+
+288. Download.
+
+289. CSV.
+
+290. XLSX.
+
+291. PDF.
+
+292. preparing.
+
+293. too large.
+
+294. failed.
+
+295. history / N/A.
+
+296. expired / N/A.
+
+297. queued/processing / N/A.
+
+
+================================================================
+PART AQ — ADMIN AUDIT
+================================================================
+
+298. Tenant Administration.
+
+299. institution settings.
+
+300. members.
+
+301. roles.
+
+302. features.
+
+303. branding.
+
+304. academic structure.
+
+305. audit log.
+
+306. Platform Admin operational UI.
+
+
+================================================================
+PART AR — SETTINGS AUDIT
+================================================================
+
+307. profile.
+
+308. language.
+
+309. appearance if present.
+
+310. notifications.
+
+311. account/security.
+
+312. sign out.
+
+313. destructive confirmations.
+
+
+================================================================
+PART AS — VALIDATION MESSAGE AUDIT
+================================================================
+
+Search:
+
+314. Zod messages.
+
+315. React Hook Form messages / N/A.
+
+316. custom validators.
+
+317. server validation messages.
+
+318. browser-native validation.
+
+319. map current strategy.
+
+
+================================================================
+PART AT — CLIENT VALIDATION ARCHITECTURE
+================================================================
+
+Prefer validators producing:
+
+320. validation code.
+
+321. params.
+
+322. UI localization.
+
+Example:
+
+validation.required
+
+with field label context.
+
+323. Avoid embedding final English in every Zod schema if schemas are UI-shared.
+
+
+================================================================
+PART AU — SHARED ZOD CHALLENGE
+================================================================
+
+If same Zod schemas are used server + Web:
+
+324. do not couple server schema to React i18n instance.
+
+325. errors may carry code/path.
+
+326. Web converts to localized message.
+
+327. API error remains stable.
+
+
+================================================================
+PART AV — SERVER VALIDATION
+================================================================
+
+328. API should expose structured validation issues.
+
+329. field path.
+
+330. canonical issue/code.
+
+331. safe parameters.
+
+332. avoid relying on Zod's default English sentence as user-facing final copy.
+
+
+================================================================
+PART AW — ERROR-CODE AUDIT
+================================================================
+
+Search all API/application errors.
+
+Classify:
+
+333. canonical error code.
+
+334. raw Error English.
+
+335. database error leaking.
+
+336. user-facing sentence.
+
+337. domain error.
+
+338. validation issue.
+
+339. network error.
+
+340. unknown fallback.
+
+
+================================================================
+PART AX — ERROR LOCALIZATION BOUNDARY
+================================================================
+
+341. Server owns:
+
+semantic error identity
+HTTP status
+safe structured context.
+
+342. Web owns:
+
+localized human-friendly presentation.
+
+343. Do not translate inside DB/domain core.
+
+
+================================================================
+PART AY — COMMON ERROR CATEGORIES
+================================================================
+
+Establish/verify translation keys for conceptual categories:
+
+344. unauthorized.
+
+345. forbidden.
+
+346. not found.
+
+347. conflict.
+
+348. validation.
+
+349. rate limited.
+
+350. unavailable.
+
+351. network.
+
+352. timeout.
+
+353. unknown.
+
+354. exact domain codes can be more specific.
+
+
+================================================================
+PART AZ — 401 / 403
+================================================================
+
+355. 401 auth/session semantics.
+
+356. 403 permission semantics.
+
+357. localized UI.
+
+358. do not merge incorrectly.
+
+
+================================================================
+PART BA — 404
+================================================================
+
+359. resource/page not found.
+
+360. avoid leaking hidden resource existence.
+
+
+================================================================
+PART BB — 409
+================================================================
+
+361. conflict message architecture.
+
+362. domain-specific conflict code.
+
+
+================================================================
+PART BC — 422
+================================================================
+
+363. validation/localized field errors.
+
+
+================================================================
+PART BD — 429
+================================================================
+
+364. localized rate-limit message.
+
+365. no auth refresh loop.
+
+
+================================================================
+PART BE — 5XX
+================================================================
+
+366. safe generic localized fallback.
+
+367. no stack/internal detail.
+
+
+================================================================
+PART BF — ENUM LABEL ARCHITECTURE
+================================================================
+
+Create/verify centralized label helpers/mapping for user-visible enums.
+
+368. Canonical enum remains value.
+
+369. label key derived through explicit safe mapping.
+
+370. Do not use `t(enumValue)` blindly if it creates unvalidated arbitrary key paths.
+
+
+================================================================
+PART BG — ROLE LABELS
+================================================================
+
+371. Student.
+
+372. Teacher.
+
+373. Admin.
+
+374. owner / other actual roles.
+
+375. Platform Admin.
+
+376. canonical role values unchanged.
+
+
+================================================================
+PART BH — FEATURE LABELS
+================================================================
+
+377. modules/features.
+
+378. localized display labels.
+
+379. feature keys remain canonical.
+
+
+================================================================
+PART BI — ATTENDANCE STATUS LABEL MAP
+================================================================
+
+380. actual statuses only.
+
+381. typed.
+
+382. missing unknown status should fail safely or fallback canonical code in development—not crash.
+
+
+================================================================
+PART BJ — GRADE STATUS LABEL MAP
+================================================================
+
+383. actual states from Phase 7/9.
+
+384. no invented states.
+
+
+================================================================
+PART BK — ASSIGNMENT STATUS LABEL MAP
+================================================================
+
+385. canonical actual enum.
+
+
+================================================================
+PART BL — ASSESSMENT / ATTEMPT STATUS LABEL MAP
+================================================================
+
+386. canonical actual enum.
+
+
+================================================================
+PART BM — SUPPORT STATUS LABEL MAP
+================================================================
+
+387. actual status enum.
+
+
+================================================================
+PART BN — EXPORT STATUS LABEL MAP
+================================================================
+
+388. if async source-backed.
+
+389. otherwise N/A.
+
+
+================================================================
+PART BO — DATE FORMATTER INVENTORY
+================================================================
+
+Search for:
+
+390. `toLocaleDateString`.
+
+391. `toLocaleString`.
+
+392. date-fns formatting.
+
+393. manual `${day}/${month}`.
+
+394. custom helpers.
+
+395. moment/dayjs / N/A.
+
+396. Centralize/standardize architecture where needed.
+
+
+================================================================
+PART BP — DATE-ONLY SEMANTICS
+================================================================
+
+397. Academic date-only values must remain date-only.
+
+398. locale formatting must not convert through UTC and shift date.
+
+399. test Arabic/English.
+
+
+================================================================
+PART BQ — TIMESTAMP SEMANTICS
+================================================================
+
+400. Timestamp/instant uses canonical timezone conversion.
+
+401. locale controls formatting language/order.
+
+402. timezone controls actual local clock.
+
+403. separate concerns.
+
+
+================================================================
+PART BR — TIMEZONE DISPLAY
+================================================================
+
+404. Use existing Institution/User timezone architecture.
+
+405. locale switch does not change timezone.
+
+
+================================================================
+PART BS — MONTH / WEEKDAY
+================================================================
+
+406. Prefer `Intl.DateTimeFormat`.
+
+407. do not hardcode English month names.
+
+408. Arabic localized automatically according to locale.
+
+
+================================================================
+PART BT — RELATIVE TIME
+================================================================
+
+If present:
+
+409. "2 hours ago".
+
+410. "in 3 days".
+
+411. use Intl.RelativeTimeFormat or existing utility.
+
+412. audit ad hoc strings.
+
+
+================================================================
+PART BU — NUMBER FORMATTER
+================================================================
+
+413. Central formatNumber.
+
+414. locale-aware.
+
+415. no semantic numeric transformation.
+
+
+================================================================
+PART BV — PERCENTAGE FORMATTER
+================================================================
+
+416. distinguish canonical numeric representation.
+
+417. avoid ×100 errors.
+
+418. locale formatting only.
+
+419. Grade/Attendance precision preserved.
+
+
+================================================================
+PART BW — DECIMAL FORMATTER
+================================================================
+
+420. canonical decimal precision.
+
+421. locale separators.
+
+422. no float recalculation.
+
+
+================================================================
+PART BX — FILE SIZE FORMATTER
+================================================================
+
+423. KB/MB/GB labels.
+
+424. locale-aware number.
+
+425. unit formatting.
+
+426. no duplicate helpers.
+
+
+================================================================
+PART BY — CURRENCY
+================================================================
+
+427. Search source/app.
+
+428. If none:
+N/A.
+
+429. Do not add currency architecture unnecessarily.
+
+
+================================================================
+PART BZ — ORDINALS
+================================================================
+
+430. Search strings like 1st/2nd.
+
+431. Arabic/English semantics differ.
+
+432. source/application needs only.
+
+
+================================================================
+PART CA — PLURALIZATION TEST CASES
+================================================================
+
+For Arabic test at least representative:
+
+433. 0.
+
+434. 1.
+
+435. 2.
+
+436. few.
+
+437. many.
+
+438. other.
+
+439. Let i18n library handle CLDR/plural rules.
+
+440. Do not implement Arabic plural grammar manually.
+
+
+================================================================
+PART CB — HTML DOCUMENT ATTRIBUTES
+================================================================
+
+On locale initialization/switch:
+
+441. `<html lang="...">`.
+
+442. `<html dir="...">`.
+
+443. correct at initial render.
+
+444. update synchronously enough to avoid wrong-direction flash where practical.
+
+
+================================================================
+PART CC — ROOT APPLICATION DIRECTION
+================================================================
+
+445. Ensure CSS/app can inherit direction.
+
+446. Avoid hardcoded `dir="ltr"` wrappers.
+
+447. locate existing overrides.
+
+
+================================================================
+PART CD — COMPONENT-SPECIFIC DIR
+================================================================
+
+448. Only use explicit `dir` where content semantics require.
+
+Examples:
+email
+URL
+code
+numeric identifier
+
+449. not every component.
+
+
+================================================================
+PART CE — USER-GENERATED MIXED DIRECTION
+================================================================
+
+450. Consider `dir="auto"` for suitable free-text user content if current design supports.
+
+451. Do not force translated UI direction onto all user text blindly.
+
+
+================================================================
+PART CF — ROUTE ARCHITECTURE AUDIT
+================================================================
+
+452. Current routes likely use stable English/internal paths.
+
+453. Source audit whether localized URLs are required.
+
+454. If not required:
+do NOT translate route paths.
+
+455. Keep internal stable routes.
+
+
+================================================================
+PART CG — ROUTE LABEL VS ROUTE PATH
+================================================================
+
+456. Route path:
+
+`/reports`
+
+may remain stable.
+
+457. Display label:
+Reports / التقارير
+
+localized.
+
+458. Separate.
+
+
+================================================================
+PART CH — BREADCRUMB ARCHITECTURE
+================================================================
+
+459. breadcrumb labels via translation keys.
+
+460. resource names remain raw user/institution data.
+
+Example:
+
+Reports > Attendance > Cohort A
+
+"Reports" and "Attendance" localized.
+"Cohort A" preserved unless localized data exists.
+
+
+================================================================
+PART CI — PAGE TITLE ARCHITECTURE
+================================================================
+
+461. route/page title localized.
+
+462. document title localized.
+
+463. product/institution name preserved.
+
+464. no stale title after locale switch.
+
+
+================================================================
+PART CJ — NAV CONFIG
+================================================================
+
+465. nav items should reference label keys, not hardcoded final text where practical.
+
+466. role logic remains separate from localization.
+
+
+================================================================
+PART CK — ICON DIRECTION AUDIT
+================================================================
+
+Inventory icons whose meaning is directional:
+
+467. arrows.
+
+468. chevrons.
+
+469. next/previous.
+
+470. back.
+
+471. forward.
+
+472. collapse sidebar.
+
+473. pagination.
+
+Prompt 3 will implement full mirroring.
+
+Prompt 1 only records architecture and obvious semantic helpers.
+
+
+================================================================
+PART CL — NON-DIRECTIONAL ICONS
+================================================================
+
+474. search.
+
+475. user.
+
+476. calendar.
+
+477. settings.
+
+478. plus.
+
+479. should not be mirrored just because RTL.
+
+
+================================================================
+PART CM — TEXT ALIGNMENT AUDIT
+================================================================
+
+480. `text-left`.
+
+481. `text-right`.
+
+482. `ml-*`.
+
+483. `mr-*`.
+
+484. `left-*`.
+
+485. `right-*`.
+
+486. absolute positioning.
+
+487. directional borders.
+
+488. Inventory for Prompt 3.
+
+Do not rewrite entire app now.
+
+
+================================================================
+PART CN — TAILWIND LOGICAL PROPERTIES AUDIT
+================================================================
+
+489. Determine current Tailwind support for:
+
+ms/me
+ps/pe
+start/end
+
+or equivalent.
+
+490. Plan Prompt 3 migration.
+
+491. no arbitrary CSS duplication.
+
+
+================================================================
+PART CO — TABLE AUDIT
+================================================================
+
+492. headings.
+
+493. sort labels.
+
+494. pagination.
+
+495. empty.
+
+496. actions.
+
+497. directional columns.
+
+498. numeric alignment.
+
+499. Prompt 3 structural RTL later.
+
+
+================================================================
+PART CP — FORM AUDIT
+================================================================
+
+500. labels.
+
+501. placeholders.
+
+502. descriptions.
+
+503. errors.
+
+504. select options.
+
+505. checkbox labels.
+
+506. date picker labels.
+
+507. file upload copy.
+
+508. submit/cancel.
+
+
+================================================================
+PART CQ — MODAL / DIALOG AUDIT
+================================================================
+
+509. title.
+
+510. body.
+
+511. confirm.
+
+512. cancel.
+
+513. destructive warning.
+
+514. accessibility label.
+
+
+================================================================
+PART CR — TOAST AUDIT
+================================================================
+
+515. success.
+
+516. error.
+
+517. warning.
+
+518. info.
+
+519. server-message fallback.
+
+520. Ensure toasts don't directly display raw unknown backend error strings where unsafe.
+
+
+================================================================
+PART CS — LOADING STATE AUDIT
+================================================================
+
+521. "Loading..."
+
+522. skeleton labels.
+
+523. aria-live messages.
+
+524. spinner labels.
+
+
+================================================================
+PART CT — EMPTY STATE AUDIT
+================================================================
+
+525. no data.
+
+526. no results.
+
+527. no assignments.
+
+528. no notifications.
+
+529. no reports.
+
+530. user action suggestions.
+
+
+================================================================
+PART CU — ACCESSIBILITY STRING AUDIT
+================================================================
+
+531. aria-label.
+
+532. aria-labelledby text.
+
+533. alt text.
+
+534. screen-reader-only text.
+
+535. live-region messages.
+
+536. visually hidden labels.
+
+537. All user-facing accessibility strings localizable.
+
+
+================================================================
+PART CV — IMAGE ALT TEXT
+================================================================
+
+538. decorative images use correct empty alt.
+
+539. meaningful UI images localizable alt.
+
+540. user-uploaded images use source metadata/appropriate generic label, not invented translation.
+
+
+================================================================
+PART CW — KEYBOARD SHORTCUT TEXT
+================================================================
+
+541. Search UI showing shortcut descriptions.
+
+542. labels localized.
+
+543. key names may remain conventional.
+
+
+================================================================
+PART CX — SEARCH UI
+================================================================
+
+544. search placeholder.
+
+545. no results.
+
+546. result category labels.
+
+547. counts.
+
+548. clear search.
+
+
+================================================================
+PART CY — FILTER UI
+================================================================
+
+549. "All".
+
+550. "Any".
+
+551. "Clear filters".
+
+552. "Apply".
+
+553. filter group labels.
+
+554. enum options localized.
+
+
+================================================================
+PART CZ — PAGINATION UI
+================================================================
+
+555. previous.
+
+556. next.
+
+557. page.
+
+558. showing X–Y of Z.
+
+559. pluralization/interpolation.
+
+560. direction-sensitive icons deferred Prompt 3.
+
+
+================================================================
+PART DA — FILE UPLOAD UI
+================================================================
+
+561. choose file.
+
+562. drag/drop.
+
+563. size limit.
+
+564. allowed type.
+
+565. upload progress.
+
+566. retry.
+
+567. delete.
+
+568. error.
+
+
+================================================================
+PART DB — NOTIFICATION TEMPLATE AUDIT
+================================================================
+
+If system notifications have server-generated text:
+
+569. determine whether Notification artifact stores final rendered text or semantic template/event.
+
+570. Do NOT redesign Notification V2 unless needed.
+
+571. Future multilingual notification delivery may require template localization.
+
+572. For Prompt 1, document actual behavior and boundary.
+
+
+================================================================
+PART DC — EMAIL/PUSH LOCALIZATION
+================================================================
+
+573. Search source.
+
+574. If delivery channels currently send system-generated strings:
+inventory.
+
+575. Do not implement full multilingual delivery now unless required by core architecture.
+
+576. Mark later within Phase 10 if source-backed.
+
+
+================================================================
+PART DD — API RESPONSE LABEL AUDIT
+================================================================
+
+577. API should generally return data/codes, not UI labels.
+
+578. Detect endpoints returning English display strings.
+
+579. Determine whether they are:
+
+domain data
+legacy convenience label
+actual user-generated text.
+
+580. Avoid needless breaking API changes.
+
+581. Move presentation labels to Web where safe.
+
+
+================================================================
+PART DE — SERVER-GENERATED REPORT LABELS
+================================================================
+
+Exports may require localized labels server-side.
+
+582. Existing Export renderer needs a localization-safe label strategy.
+
+583. It may consume locale + translation resource/service suitable for server.
+
+584. Do not duplicate translations manually between Web and API if shared resource architecture can safely reuse them.
+
+585. Avoid importing React/i18next browser instance into API.
+
+
+================================================================
+PART DF — SHARED TRANSLATION RESOURCES DECISION
+================================================================
+
+If both Web and server Export need same UI labels:
+
+586. consider shared pure translation resource package or compatible server i18n instance.
+
+587. no circular dependency.
+
+588. no browser APIs in server.
+
+589. exact architecture based on repository.
+
+
+================================================================
+PART DG — EXPORT LOCALE AUDIT
+================================================================
+
+590. determine Prompt-9 actual Export locale behavior.
+
+591. English labels only?
+
+592. user locale?
+
+593. institution locale?
+
+594. explicit locale?
+
+595. source decides.
+
+596. Prompt 1 establishes architecture, Prompt 2 fills translations.
+
+
+================================================================
+PART DH — CSV LOCALIZATION
+================================================================
+
+597. headers may need localization.
+
+598. data enums may need localized display labels.
+
+599. canonical machine values vs human-facing Export source decision.
+
+600. Do not alter numeric semantics.
+
+
+================================================================
+PART DI — XLSX/PDF LOCALIZATION
+================================================================
+
+If supported:
+
+601. headings.
+
+602. filters.
+
+603. statuses.
+
+604. dates.
+
+605. percentages.
+
+606. Arabic/RTL foundation.
+
+
+================================================================
+PART DJ — SERVER LOCALE VALIDATION
+================================================================
+
+If Export accepts locale:
+
+607. strict allowlist.
+
+608. no arbitrary ICU locale injection/path.
+
+609. fallback safe.
+
+
+================================================================
+PART DK — LOCALIZATION SECURITY
+================================================================
+
+610. translation key cannot select arbitrary file path.
+
+611. locale identifier cannot traverse directories.
+
+612. no dynamic `require(userLocale)` without allowlist.
+
+613. no remote translation loading from arbitrary URL.
+
+
+================================================================
+PART DL — TRANSLATION INJECTION
+================================================================
+
+614. translation resources are trusted repository assets.
+
+615. interpolation values untrusted.
+
+616. escape/safe-render interpolation.
+
+617. no arbitrary HTML injection.
+
+
+================================================================
+PART DM — USER CONTENT PRESERVATION TEST
+================================================================
+
+618. Arabic user name while English UI.
+
+619. English assignment title while Arabic UI.
+
+620. mixed-language support message.
+
+621. exact content preserved.
+
+622. only surrounding UI translated.
+
+
+================================================================
+PART DN — STATUS CODE PRESERVATION TEST
+================================================================
+
+623. switch locale.
+
+624. API canonical status remains same.
+
+625. only label changes.
+
+626. no DB mutation.
+
+
+================================================================
+PART DO — FILTER VALUE PRESERVATION
+================================================================
+
+627. selected canonical status filter remains same when locale changes.
+
+628. label changes.
+
+629. query semantics unchanged.
+
+
+================================================================
+PART DP — ROUTE PRESERVATION
+================================================================
+
+630. locale change should not unintentionally navigate to different academic resource.
+
+631. same route params.
+
+632. same tenant.
+
+633. same selected Academic Year where appropriate.
+
+
+================================================================
+PART DQ — QUERY CACHE PRESERVATION
+================================================================
+
+634. Locale switch should not leak/reload authority context.
+
+635. canonical academic queries can usually remain cached.
+
+636. locale-specific catalog/labels rerender.
+
+637. Avoid clearing all data unnecessarily.
+
+
+================================================================
+PART DR — LOCALE IN QUERY KEYS
+================================================================
+
+638. Add locale to query key only for server responses whose content genuinely varies by locale.
+
+639. Do not add locale to every domain query by default.
+
+640. Web-localized enum labels do not require API refetch.
+
+
+================================================================
+PART DS — LOCALE + AUTH CACHE ISOLATION
+================================================================
+
+641. locale preference does not replace tenant/identity/persona keying.
+
+642. existing privacy isolation preserved.
+
+
+================================================================
+PART DT — INITIAL BOOTSTRAP
+================================================================
+
+643. Resolve locale before or during app bootstrap safely.
+
+644. minimize wrong-language flash.
+
+645. auth bootstrap remains independent.
+
+646. no deadlock between locale and auth.
+
+
+================================================================
+PART DU — SSR
+================================================================
+
+647. Current app is Vite SPA unless actual repository says otherwise.
+
+648. If no SSR:
+do not build SSR i18n complexity.
+
+649. If SSR exists:
+inspect actual requirements.
+
+
+================================================================
+PART DV — LAZY ROUTES
+================================================================
+
+650. Translation namespaces can be lazy-loaded only if beneficial.
+
+651. Avoid premature complex chunk architecture.
+
+652. Missing resource loading should not block basic app shell indefinitely.
+
+
+================================================================
+PART DW — BUNDLE SIZE
+================================================================
+
+653. Audit translation resource strategy.
+
+654. Arabic + English are modest.
+
+655. Avoid enormous duplication.
+
+656. No network translation CDN.
+
+
+================================================================
+PART DX — OFFLINE/PWA
+================================================================
+
+657. translation assets bundled/local.
+
+658. language switching should not require external internet.
+
+659. no stale service-worker translation resource conflict.
+
+
+================================================================
+PART DY — CAPACITOR FUTURE COMPATIBILITY
+================================================================
+
+660. Phase 11 native comes later.
+
+661. i18n architecture should be web/Capacitor compatible.
+
+662. do not implement native packaging now.
+
+
+================================================================
+PART DZ — PERSISTED LOCALE MIGRATION
+================================================================
+
+If DB field required:
+
+663. inspect existing table/settings.
+
+664. prefer reuse.
+
+665. migration max one cohesive minimal migration.
+
+666. default semantics source-backed.
+
+667. existing users get deterministic fallback.
+
+668. no auth break.
+
+If no DB field needed:
+migration = 0.
+
+
+================================================================
+PART EA — NO MASS DB TRANSLATION
+================================================================
+
+669. Do not create translated copies of:
+
+Programs
+Offerings
+Assignments
+Assessments
+Notifications
+
+unless architecture explicitly has multilingual content fields.
+
+670. UI localization ≠ content localization.
+
+
+================================================================
+PART EB — BRANDING
+================================================================
+
+671. Product/institution name may remain brand text.
+
+672. navigation around it localizes.
+
+673. do not translate trademarks automatically.
+
+
+================================================================
+PART EC — LOCALIZED CONTENT FIELDS
+================================================================
+
+Search actual schema for:
+
+674. nameAr/nameEn.
+
+675. titleAr/titleEn.
+
+676. localized JSON.
+
+677. If they already exist:
+respect them.
+
+678. Do not invent parallel fields without source requirement.
+
+
+================================================================
+PART ED — ENUM DISPLAY FALLBACK
+================================================================
+
+679. Known canonical enum → translation key.
+
+680. Unknown value in development:
+visible safe fallback + diagnostic.
+
+681. Production:
+safe human-readable fallback according to conventions.
+
+682. no crash.
+
+
+================================================================
+PART EE — ERROR FALLBACK
+================================================================
+
+683. known code → specific translation.
+
+684. unknown safe server code → generic localized error.
+
+685. never show raw SQL/stack.
+
+686. raw safe server `message` may be developer fallback only according to current architecture.
+
+
+================================================================
+PART EF — VALIDATION FIELD LABELS
+================================================================
+
+687. Validation translation may need localized field label.
+
+688. do not duplicate full message for every form if reusable.
+
+689. But avoid grammatically broken generic Arabic messages.
+
+690. source/language quality matters.
+
+
+================================================================
+PART EG — KEY COLLISION AUDIT
+================================================================
+
+691. same semantic key not reused for unrelated meaning.
+
+Example:
+`common.open` can mean:
+open status
+open file
+open menu.
+
+692. distinguish when translation meaning differs.
+
+
+================================================================
+PART EH — TRANSLATION CONTEXT
+================================================================
+
+693. English words with multiple meanings need semantic context.
+
+694. Arabic wording should not be forced by English ambiguity.
+
+695. Use domain-specific keys where needed.
+
+
+================================================================
+PART EI — CAPITALIZATION
+================================================================
+
+696. Do not derive title-case automatically from translated strings.
+
+697. Arabic has no English-style capitalization.
+
+698. store appropriate final copy.
+
+
+================================================================
+PART EJ — STRING PUNCTUATION
+================================================================
+
+699. avoid concatenating punctuation outside translations where grammar/direction may change.
+
+700. interpolation handles full sentence.
+
+
+================================================================
+PART EK — COLONS
+================================================================
+
+701. Labels like `Name:` may need punctuation handling.
+
+702. do not build `t("name") + ":"` everywhere if RTL rendering becomes awkward.
+
+703. use design pattern appropriately.
+
+
+================================================================
+PART EL — SLASHED LABELS
+================================================================
+
+704. "Student/Teacher" style labels may need localized copy rather than string assembly.
+
+
+================================================================
+PART EM — CONFIRMATION COPY
+================================================================
+
+705. destructive operations need clear localizable title/body/actions.
+
+706. no generic ambiguous "Are you sure?" reused everywhere if context matters.
+
+
+================================================================
+PART EN — STATUS BADGE ARCHITECTURE
+================================================================
+
+707. style based on canonical status.
+
+708. label based on translation key.
+
+709. never style based on translated string.
+
+
+================================================================
+PART EO — FILTER LOGIC ARCHITECTURE
+================================================================
+
+710. filter compares canonical enum.
+
+711. displayed option translated.
+
+712. sorting by translated label only if UX specifically requires locale sorting.
+
+713. server filtering never receives translated label.
+
+
+================================================================
+PART EP — SORTING LABEL VS SORT VALUE
+================================================================
+
+714. Display:
+Student Name / اسم الطالب.
+
+715. API:
+`studentName`.
+
+716. locale does not mutate sort key.
+
+
+================================================================
+PART EQ — SEARCH
+================================================================
+
+717. UI labels localize.
+
+718. user data search remains data-driven.
+
+719. Do not transliterate names automatically.
+
+
+================================================================
+PART ER — ARABIC DIGITS
+================================================================
+
+720. Determine product decision:
+
+Latin digits under Arabic locale
+or locale-default Arabic numerals.
+
+721. Do not guess.
+
+722. Audit existing expectations.
+
+723. Configure Intl consistently.
+
+
+================================================================
+PART ES — CALENDAR SYSTEM
+================================================================
+
+724. Gregorian calendar expected unless source states otherwise.
+
+725. Arabic locale does not automatically mean Hijri calendar.
+
+726. Do not switch calendar system accidentally.
+
+
+================================================================
+PART ET — FIRST DAY OF WEEK
+================================================================
+
+727. Locale/institution calendar preference may affect.
+
+728. Audit actual existing Calendar architecture.
+
+729. Do not assume Arabic = Saturday.
+
+730. Keep academic Calendar semantics intact.
+
+
+================================================================
+PART EU — TIME FORMAT
+================================================================
+
+731. 12h/24h source/current preference.
+
+732. Locale may influence display if no explicit preference.
+
+733. Audit.
+
+734. do not alter stored times.
+
+
+================================================================
+PART EV — DATE PICKER
+================================================================
+
+735. inventory locale capability.
+
+736. month labels.
+
+737. weekday labels.
+
+738. direction.
+
+739. actual deep RTL fix later Prompt 3.
+
+
+================================================================
+PART EW — TABLE NUMERIC ALIGNMENT
+================================================================
+
+740. Audit only.
+
+741. Prompt 3 decides logical alignment.
+
+742. numeric data direction may need LTR isolation.
+
+
+================================================================
+PART EX — EMAIL / URL BIDI
+================================================================
+
+743. In RTL UI, emails/URLs need correct bidi isolation.
+
+744. inventory components.
+
+745. Prompt 3 structural implementation.
+
+
+================================================================
+PART EY — IDs / CODES BIDI
+================================================================
+
+746. UUIDs.
+
+747. course codes.
+
+748. file extensions.
+
+749. numeric IDs.
+
+750. may need `dir=ltr`/bidi isolation inside RTL.
+
+751. inventory.
+
+
+================================================================
+PART EZ — TRANSLATION TEST PROVIDER
+================================================================
+
+752. Create/standardize test helper rendering with locale.
+
+753. `renderWithProviders(..., { locale: "en" })`
+
+754. Arabic.
+
+755. preserve existing auth/query/router providers.
+
+
+================================================================
+PART FA — TEST BOTH LOCALES
+================================================================
+
+756. Representative smoke tests:
+
+login.
+navigation.
+Dashboard.
+forms.
+Attendance.
+Grades.
+Assignments.
+Assessments.
+Reports.
+Admin.
+
+757. Prompt 1 can use representative architecture tests, not full per-string translation tests yet.
+
+
+================================================================
+PART FB — MISSING KEY TEST
+================================================================
+
+758. both locales.
+
+759. all registered keys/resource structure.
+
+760. fail CI/local verify for actual required missing keys once migration reaches that stage.
+
+761. During Prompt 1 migration, allow clearly scoped temporary gaps only if Prompt 2 will fill them.
+
+
+================================================================
+PART FC — RESOURCE PARITY TEST
+================================================================
+
+762. Compare key trees.
+
+763. detect missing Arabic.
+
+764. detect missing English.
+
+765. no extra orphaning where practical.
+
+
+================================================================
+PART FD — DUPLICATE KEY DETECTION
+================================================================
+
+766. JSON/TS object duplicate keys may be compiler/parser dependent.
+
+767. ensure resource structure prevents accidental override.
+
+
+================================================================
+PART FE — HARDCODED STRING AUDIT TOOL
+================================================================
+
+Build or use a practical audit mechanism.
+
+768. Could be script/static scan.
+
+769. Must avoid impossible zero-false-positive perfection.
+
+770. Exclude tests/config/internal strings appropriately.
+
+771. Output actionable candidate locations.
+
+772. Prompt 2 will consume list.
+
+773. Do not add a heavy custom ESLint plugin unless justified.
+
+
+================================================================
+PART FF — BASELINE HARDCODED COUNT
+================================================================
+
+774. Record ACTUAL candidate count from scan.
+
+775. Categorize.
+
+776. Do not fabricate target 0 in Prompt 1.
+
+777. Prompt 2 aims to eliminate user-facing candidates.
+
+
+================================================================
+PART FG — DYNAMIC STRING AUDIT
+================================================================
+
+778. map labels.
+
+779. server messages.
+
+780. concatenation.
+
+781. conditional strings.
+
+782. `switch` returning English labels.
+
+783. `status.replace("_", " ")`.
+
+784. These often hide outside raw JSX scan.
+
+
+================================================================
+PART FH — STATUS HUMANIZATION ANTI-PATTERN
+================================================================
+
+785. Search for:
+
+status.toLowerCase()
+replaceAll("_", " ")
+capitalize()
+
+for user labels.
+
+786. Replace architecture with translation mapping where practical.
+
+
+================================================================
+PART FI — ROLE HUMANIZATION ANTI-PATTERN
+================================================================
+
+787. same.
+
+
+================================================================
+PART FJ — ERROR `.message` AUDIT
+================================================================
+
+788. Search UI for direct display:
+
+error.message
+err.message
+response.message
+
+789. classify safe localized vs raw backend/developer.
+
+790. move toward canonical error presentation.
+
+
+================================================================
+PART FK — NOTIFICATION RAW TEXT AUDIT
+================================================================
+
+791. System-generated semantic messages.
+
+792. user-entered messages.
+
+793. distinguish.
+
+
+================================================================
+PART FL — PAGE META AUDIT
+================================================================
+
+794. document title.
+
+795. meta description if app uses.
+
+796. public/auth pages.
+
+797. locale dependent where relevant.
+
+
+================================================================
+PART FM — LANGUAGE SWITCH UI SOURCE
+================================================================
+
+798. Search existing Settings/header language controls.
+
+799. Do not add multiple competing selectors.
+
+800. Prompt 1 may establish one minimal language-switch control only if needed to validate architecture.
+
+801. Full UX polish in Prompt 2/3.
+
+
+================================================================
+PART FN — LOCALE DISPLAY NAMES
+================================================================
+
+802. "English".
+
+803. "العربية".
+
+804. preferably autonyms.
+
+805. accessible labels.
+
+
+================================================================
+PART FO — LANGUAGE SWITCH AUTHORIZATION
+================================================================
+
+806. Every user may change own presentation locale according to source.
+
+807. no Admin permission required unless locale is institution-level only.
+
+808. distinguish personal preference vs institution default.
+
+
+================================================================
+PART FP — INSTITUTION DEFAULT LANGUAGE
+================================================================
+
+Search source/current configuration.
+
+809. If exists:
+reuse.
+
+810. If absent:
+do not invent institution locale setting unless Master Architecture requires.
+
+
+================================================================
+PART FQ — USER LANGUAGE PREFERENCE
+================================================================
+
+Search existing settings/profile.
+
+811. If exists:
+reuse.
+
+812. If source requires and absent:
+implement minimal field/service only if necessary.
+
+813. Otherwise local preference can remain client-only.
+
+
+================================================================
+PART FR — ACCOUNT SWITCH
+================================================================
+
+814. User A Arabic.
+
+815. logout.
+
+816. User B English.
+
+817. preference resolution exact.
+
+818. no User A preference overriding authenticated B unless browser preference is intentionally fallback.
+
+
+================================================================
+PART FS — TENANT SWITCH
+================================================================
+
+819. If institution default locale differs:
+
+resolve precedence according to source.
+
+820. User explicit preference may win or not according to architecture.
+
+821. test.
+
+
+================================================================
+PART FT — LOCALE HYDRATION
+================================================================
+
+822. Avoid render loop.
+
+823. avoid repeated preference API writes.
+
+824. locale init idempotent.
+
+
+================================================================
+PART FU — USER PREFERENCE FAILURE
+================================================================
+
+825. profile locale fetch fails.
+
+826. safe fallback.
+
+827. app still usable.
+
+828. no auth failure.
+
+
+================================================================
+PART FV — PREFERENCE SAVE FAILURE
+================================================================
+
+829. if server-persisted locale save fails:
+UI behavior clear.
+
+830. Do not corrupt user profile.
+
+831. decide optimistic/revert source-first.
+
+
+================================================================
+PART FW — LOCALE CHANGE DOES NOT RELOAD SESSION
+================================================================
+
+832. no forced logout.
+
+833. no token refresh just because locale changes.
+
+
+================================================================
+PART FX — API ACCEPT-LANGUAGE
+================================================================
+
+834. Audit whether current API uses it.
+
+835. Do not add globally unless server truly localizes response.
+
+836. If server Export needs locale, explicit validated locale may be cleaner.
+
+837. Avoid hidden behavior.
+
+
+================================================================
+PART FY — CACHE `Vary: Accept-Language`
+================================================================
+
+838. Only necessary if API content varies by header.
+
+839. do not introduce unnecessary cache complexity.
+
+
+================================================================
+PART FZ — SERVER SYSTEM LOGS
+================================================================
+
+840. Internal logs remain stable technical language/codes.
+
+841. Do not localize logs.
+
+
+================================================================
+PART GA — AUDIT EVENT NAMES
+================================================================
+
+842. Audit event type remains canonical code.
+
+843. UI audit viewer translates label.
+
+844. raw event metadata remains domain data.
+
+
+================================================================
+PART GB — PERMISSION NAMES
+================================================================
+
+845. permission code remains canonical.
+
+846. Admin UI label localized.
+
+847. do not mutate authorization policy names.
+
+
+================================================================
+PART GC — FEATURE FLAGS
+================================================================
+
+848. feature key remains canonical.
+
+849. settings label localized.
+
+850. no locale-dependent feature logic.
+
+
+================================================================
+PART GD — DATABASE VALUES
+================================================================
+
+851. Do not migrate existing canonical status values into Arabic.
+
+852. no translation columns for statuses.
+
+
+================================================================
+PART GE — URL QUERY VALUES
+================================================================
+
+853. filters in URL should remain canonical values.
+
+Example:
+
+`status=SUBMITTED`
+
+not:
+
+`status=تم-التسليم`.
+
+854. UI renders translated label.
+
+
+================================================================
+PART GF — FORM SUBMISSION VALUES
+================================================================
+
+855. Select shows Arabic label.
+
+856. submits canonical enum.
+
+857. test.
+
+
+================================================================
+PART GG — SERVER ERROR-CODE STABILITY
+================================================================
+
+858. Language switch does not alter error code.
+
+859. Web translation changes only.
+
+
+================================================================
+PART GH — EXPORT CANONICAL FILTERS
+================================================================
+
+860. Arabic labels in Export UI.
+
+861. request filters remain canonical values.
+
+
+================================================================
+PART GI — SERVER EXPORT LABEL LOCALIZATION
+================================================================
+
+862. renderer can receive locale.
+
+863. localized headers/status labels.
+
+864. canonical row semantics unchanged.
+
+
+================================================================
+PART GJ — CSV MACHINE/HUMAN TRADEOFF
+================================================================
+
+865. Re-read source.
+
+866. If CSV expected machine-readable:
+perhaps canonical codes may be appropriate.
+
+867. If human-facing:
+localized labels.
+
+868. Do not decide casually.
+
+869. Record actual behavior.
+
+
+================================================================
+PART GK — NUMBERING / PAGINATION
+================================================================
+
+870. pagination values remain numeric.
+
+871. label localized.
+
+872. direction later.
+
+
+================================================================
+PART GL — VALIDATION PATHS
+================================================================
+
+873. API path `email`/`name` remains stable.
+
+874. UI maps field path to localized field label.
+
+875. no translated field keys in protocol.
+
+
+================================================================
+PART GM — ERROR PARAMS
+================================================================
+
+876. safe params such as `max`, `min`, `count`.
+
+877. localize sentence client-side.
+
+878. no unsanitized HTML.
+
+
+================================================================
+PART GN — ERROR CODE UNKNOWN
+================================================================
+
+879. generic fallback.
+
+880. capture safe diagnostic in dev.
+
+881. no raw internal error to user.
+
+
+================================================================
+PART GO — TRANSLATION FILE SECURITY
+================================================================
+
+882. resources bundled.
+
+883. no executable code from user.
+
+884. if TS resource files:
+static.
+
+885. no dynamic evaluation.
+
+
+================================================================
+PART GP — JSON RESOURCE LOADING
+================================================================
+
+886. locale allowlist.
+
+887. static imports or safe map.
+
+888. no `../../${locale}.json` path from arbitrary locale.
+
+
+================================================================
+PART GQ — DEVELOPMENT HOT RELOAD
+================================================================
+
+889. translation changes should work with Vite dev flow.
+
+890. no custom build pipeline requiring cloud.
+
+
+================================================================
+PART GR — BUILD
+================================================================
+
+891. production build includes both locales.
+
+892. no missing resource import.
+
+
+================================================================
+PART GS — TREE SHAKING / CHUNKS
+================================================================
+
+893. no concern unless actual bundle regression significant.
+
+894. Keep architecture simple.
+
+
+================================================================
+PART GT — ARABIC FONT
+================================================================
+
+895. Audit existing font stack.
+
+896. Do not introduce/share external font files.
+
+897. If existing font supports Arabic:
+reuse.
+
+898. Full visual typography polish later Prompt 3/6.
+
+
+================================================================
+PART GU — ICON TEXT COMBINATIONS
+================================================================
+
+899. localized label changes width.
+
+900. identify buttons with fixed widths that may break Arabic.
+
+901. record for Prompt 3.
+
+
+================================================================
+PART GV — LONG TRANSLATION STRESS
+================================================================
+
+902. architecture tests can use intentionally long strings.
+
+903. detect obvious fixed-width assumptions.
+
+904. do not redesign all UI yet.
+
+
+================================================================
+PART GW — SCREEN SIZE INTERACTION
+================================================================
+
+905. Arabic strings may be longer.
+
+906. inventory mobile hotspots.
+
+907. Prompt 6 responsive pass later.
+
+
+================================================================
+PART GX — ACCESSIBILITY LANGUAGE
+================================================================
+
+908. correct html lang helps screen readers.
+
+909. locale switch updates it.
+
+910. modal/portal content inherits direction/language.
+
+
+================================================================
+PART GY — PORTALS
+================================================================
+
+Audit:
+
+911. dialogs.
+
+912. dropdowns.
+
+913. popovers.
+
+914. tooltips.
+
+915. toasts.
+
+916. Ensure direction context reaches portals.
+
+917. Deep layout fixes later.
+
+
+================================================================
+PART GZ — THIRD-PARTY COMPONENT LOCALE
+================================================================
+
+Audit libraries:
+
+918. date picker.
+
+919. table.
+
+920. rich text editor / N/A.
+
+921. calendar.
+
+922. file uploader.
+
+923. chart / N/A.
+
+924. Determine locale configuration APIs.
+
+925. Do not add replacement library yet.
+
+
+================================================================
+PART HA — REACT QUERY DEV/ERROR UI
+================================================================
+
+926. no raw query errors displayed.
+
+927. localize app-level presentation.
+
+
+================================================================
+PART HB — BROWSER NATIVE STRINGS
+================================================================
+
+928. Some file input/browser validation text may be browser-controlled.
+
+929. don't attempt impossible replacement unless custom control exists.
+
+
+================================================================
+PART HC — PRINT / EXPORT
+================================================================
+
+930. export-specific locale architecture.
+
+931. browser print / N/A.
+
+932. no full print redesign now.
+
+
+================================================================
+PART HD — ARIA LIVE
+================================================================
+
+933. loading/success/error messages localizable.
+
+934. no duplicate announcements due to locale switch.
+
+
+================================================================
+PART HE — TEST SNAPSHOTS
+================================================================
+
+935. Avoid brittle snapshots of entire translated pages.
+
+936. Prefer semantic assertions.
+
+
+================================================================
+PART HF — TEST SELECTORS
+================================================================
+
+937. Tests should not depend solely on English visible text where localization will change.
+
+938. Prefer roles/names using active locale or stable test IDs only when justified.
+
+939. Do not convert every test to test IDs.
+
+
+================================================================
+PART HG — E2E TEST LOCALE
+================================================================
+
+940. representative English.
+
+941. representative Arabic.
+
+942. locale switch.
+
+943. route preservation.
+
+944. auth preservation.
+
+
+================================================================
+PART HH — TEST DATABASE
+================================================================
+
+945. Locale switching must not mutate academic tables.
+
+946. only preference field if architecture stores it.
+
+
+================================================================
+PART HI — RLS
+================================================================
+
+947. Locale preference table/field RLS if new persistent data exists.
+
+948. User can update own locale only.
+
+949. cannot update another user's preference.
+
+950. tenant policy unchanged.
+
+
+================================================================
+PART HJ — API MASS ASSIGNMENT
+================================================================
+
+If locale profile endpoint exists:
+
+951. user cannot combine locale update with role/tenant/permission changes.
+
+952. schema allowlists field.
+
+
+================================================================
+PART HK — LOCALE VALUE ATTACKS
+================================================================
+
+Try:
+
+953. `../../etc`.
+
+954. `<script>`.
+
+955. `ar<script>`.
+
+956. huge string.
+
+957. null.
+
+958. object.
+
+959. array.
+
+960. unsupported locale.
+
+961. reject/fallback safely.
+
+
+================================================================
+PART HL — LOCALSTORAGE TAMPERING
+================================================================
+
+962. manually set invalid locale.
+
+963. app recovers.
+
+964. no crash.
+
+
+================================================================
+PART HM — PROFILE DB TAMPERING LEGACY
+================================================================
+
+965. unsupported old locale in fixture.
+
+966. app/API fallback safe.
+
+967. optionally normalize on next valid save, not destructive migration unless needed.
+
+
+================================================================
+PART HN — TRANSLATION KEY ATTACK
+================================================================
+
+968. user-controlled status/string cannot become arbitrary translation key path.
+
+969. explicit mapping.
+
+
+================================================================
+PART HO — PROTOTYPE KEYS
+================================================================
+
+970. `__proto__`.
+
+971. `constructor`.
+
+972. no object-map vulnerability through user values.
+
+
+================================================================
+PART HP — TRANSLATION RESOURCE PROTOTYPE SAFETY
+================================================================
+
+973. static resource access.
+
+974. no object merging from untrusted input.
+
+
+================================================================
+PART HQ — HTML DIRECTION INITIALIZATION
+================================================================
+
+975. first load locale.
+
+976. refresh.
+
+977. anonymous login page.
+
+978. authenticated page.
+
+979. no permanently wrong `dir`.
+
+
+================================================================
+PART HR — PAGE RELOAD
+================================================================
+
+980. locale persists according to architecture.
+
+981. no unexpected fallback after refresh.
+
+
+================================================================
+PART HS — MULTI-TAB LOCALE
+================================================================
+
+982. If local preference:
+decide whether storage event sync is desired.
+
+983. Do not broadcast auth tokens.
+
+984. locale can safely sync across tabs if architecture chooses.
+
+985. no need for complex channel unless justified.
+
+
+================================================================
+PART HT — USER PROFILE SYNC
+================================================================
+
+986. If locale server-backed:
+other device sees preference after login.
+
+987. only if source requires.
+
+
+================================================================
+PART HU — INSTITUTION CONFIG CHANGE
+================================================================
+
+988. If tenant default locale changes:
+explicit user preference precedence exact.
+
+989. no cross-Tenant cache.
+
+
+================================================================
+PART HV — REPORT CACHE
+================================================================
+
+990. locale switch does not weaken Phase-9 privacy.
+
+991. locale-specific Report catalog labels correct.
+
+
+================================================================
+PART HW — OPENAPI
+================================================================
+
+If API locale preference/export locale changed:
+
+992. update exact schemas.
+
+993. supported locale enum.
+
+994. no phantom field.
+
+995. runtime parity.
+
+
+================================================================
+PART HX — SHARED CONTRACTS
+================================================================
+
+996. SupportedLocale schema only where needed.
+
+997. no frontend translation dictionary in API contracts unless shared resource architecture intentionally uses package.
+
+
+================================================================
+PART HY — ARCHITECTURE
+================================================================
+
+998. localization module should not depend on domain implementations.
+
+999. domain UI consumes translation layer.
+
+1000. translation resources may depend only on safe shared primitives.
+
+1001. no circular dependencies.
+
+
+================================================================
+PART HZ — MODULE BOUNDARIES
+================================================================
+
+1002. API server i18n if needed remains server-safe.
+
+1003. no React import in API.
+
+1004. no Node-only import in Web.
+
+
+================================================================
+PART IA — MIGRATION EXPECTATION
+================================================================
+
+1005. Expected DB migration:
+0.
+
+1006. At most one minimal migration only if source-backed persistent User locale is missing.
+
+1007. Do not create:
+
+Translation table
+Locale table
+UIStrings table
+TranslatedEnum table.
+
+Static product UI translations belong in code/resources.
+
+
+================================================================
+PART IB — NO DATABASE TRANSLATION CMS
+================================================================
+
+1008. Do not build translation administration UI.
+
+1009. no runtime editable translation strings.
+
+1010. no tenant custom translation dictionary unless source says.
+
+
+================================================================
+PART IC — DEPENDENCY EXPECTATION
+================================================================
+
+1011. Expected dependency delta:
+0–1 localization dependency only.
+
+1012. No translation SDK.
+
+1013. no remote loader required.
+
+1014. no unrelated updates.
+
+
+================================================================
+PART ID — FRESH INSTALL
+================================================================
+
+1015. clean local DB.
+
+1016. migrations.
+
+1017. bootstrap.
+
+1018. Web starts.
+
+1019. English locale.
+
+1020. Arabic locale.
+
+1021. locale switch.
+
+1022. document lang.
+
+1023. document dir.
+
+1024. auth remains.
+
+1025. no domain mutation.
+
+1026. no cloud.
+
+
+================================================================
+PART IE — LEGACY UPGRADE
+================================================================
+
+1027. existing users.
+
+1028. existing settings.
+
+1029. invalid/missing old locale.
+
+1030. deterministic fallback.
+
+1031. no role drift.
+
+1032. no tenant drift.
+
+1033. no academic data drift.
+
+
+================================================================
+PART IF — PHASE-9 REGRESSION
+================================================================
+
+Localization architecture must not break:
+
+1034. Reports.
+
+1035. Exports.
+
+1036. report filters.
+
+1037. enum values.
+
+1038. export filenames.
+
+1039. Grade precision.
+
+1040. Attendance precision.
+
+1041. Student privacy.
+
+
+================================================================
+PART IG — PREVIOUS PHASE REGRESSION
+================================================================
+
+1042. Auth.
+
+1043. Tenant.
+
+1044. Academic structure.
+
+1045. Calendar.
+
+1046. Attendance.
+
+1047. Assignments.
+
+1048. Assessments.
+
+1049. Grades.
+
+1050. Notifications.
+
+1051. Support.
+
+1052. Storage.
+
+1053. Audit.
+
+1054. Platform Admin.
+
+
+================================================================
+PART IH — REPRESENTATIVE LOCALIZATION TESTS
+================================================================
+
+1055. English Login.
+
+1056. Arabic Login architecture.
+
+1057. navigation.
+
+1058. enum labels.
+
+1059. validation error.
+
+1060. API domain error.
+
+1061. date.
+
+1062. number.
+
+1063. percentage.
+
+1064. pluralization.
+
+1065. document lang/dir.
+
+1066. locale persistence.
+
+1067. invalid locale fallback.
+
+
+================================================================
+PART II — RTL FOUNDATION TESTS
+================================================================
+
+1068. `ar` → rtl.
+
+1069. `en` → ltr.
+
+1070. portal/dialog inherits.
+
+1071. switching updates.
+
+1072. route remains same.
+
+1073. auth remains same.
+
+
+================================================================
+PART IJ — USER CONTENT TESTS
+================================================================
+
+1074. English UI + Arabic Student name.
+
+1075. Arabic UI + English Assignment title.
+
+1076. mixed Support content.
+
+1077. exact preservation.
+
+
+================================================================
+PART IK — ENUM TESTS
+================================================================
+
+1078. canonical enum same before/after switch.
+
+1079. English label.
+
+1080. Arabic label resource architecture ready.
+
+1081. filter submission canonical.
+
+
+================================================================
+PART IL — ERROR TESTS
+================================================================
+
+1082. 401.
+
+1083. 403.
+
+1084. 404.
+
+1085. 409.
+
+1086. 422.
+
+1087. 429.
+
+1088. 500.
+
+1089. known domain code.
+
+1090. unknown domain code.
+
+
+================================================================
+PART IM — VALIDATION TESTS
+================================================================
+
+1091. required.
+
+1092. min/max.
+
+1093. invalid email.
+
+1094. invalid enum.
+
+1095. server validation.
+
+1096. architecture produces localizable output.
+
+
+================================================================
+PART IN — DATE TESTS
+================================================================
+
+1097. date-only.
+
+1098. instant.
+
+1099. English.
+
+1100. Arabic.
+
+1101. different process timezone.
+
+1102. DST timezone.
+
+1103. no date drift.
+
+
+================================================================
+PART IO — NUMBER TESTS
+================================================================
+
+1104. zero.
+
+1105. decimal.
+
+1106. negative.
+
+1107. percentage.
+
+1108. large count.
+
+1109. locale output.
+
+1110. underlying numeric value unchanged.
+
+
+================================================================
+PART IP — PLURAL TESTS
+================================================================
+
+1111. English singular/plural.
+
+1112. Arabic representative CLDR categories.
+
+1113. no component hardcoded plural branch where migrated representative slice uses i18n.
+
+
+================================================================
+PART IQ — STATIC AUDIT TEST
+================================================================
+
+1114. run hardcoded-string inventory.
+
+1115. record actual candidates.
+
+1116. exclude legitimate internal strings.
+
+1117. Prompt 2 receives actionable baseline.
+
+
+================================================================
+PART IR — NO FULL TRANSLATION CLAIM
+================================================================
+
+1118. Do not report:
+
+"All strings localized"
+
+in Prompt 1 unless repository already was fully localized.
+
+1119. Report actual baseline.
+
+
+================================================================
+PART IS — QUALITY GATES
+================================================================
+
+1120. Master Architecture Localization Audit:
+PASS.
+
+1121. Current i18n Architecture Audit:
+PASS.
+
+1122. Supported Locale Model:
+PASS.
+
+1123. Locale Source of Truth:
+PASS.
+
+1124. Locale Resolution:
+PASS.
+
+1125. Direction Mapping:
+PASS.
+
+1126. Document lang/dir:
+PASS.
+
+1127. Translation Resource Structure:
+PASS.
+
+1128. Key Naming:
+PASS.
+
+1129. Missing-key Foundation:
+PASS.
+
+1130. Hardcoded-string Audit:
+PASS.
+
+1131. Navigation Audit:
+PASS.
+
+1132. Form Audit:
+PASS.
+
+1133. Validation Audit:
+PASS.
+
+1134. Error Audit:
+PASS.
+
+1135. Enum Audit:
+PASS.
+
+1136. Date/Time Audit:
+PASS.
+
+1137. Number/Percentage Audit:
+PASS.
+
+1138. Pluralization Foundation:
+PASS.
+
+1139. User Content Boundary:
+PASS.
+
+1140. API Error Boundary:
+PASS.
+
+1141. Route Label/Path Separation:
+PASS.
+
+1142. Accessibility String Audit:
+PASS.
+
+1143. RTL Foundation:
+PASS.
+
+1144. Security:
+PASS.
+
+1145. Fresh Install:
+PASS.
+
+1146. Upgrade:
+PASS.
+
+1147. Phase-9 Regression:
+PASS.
+
+1148. Typecheck:
+PASS.
+
+1149. Lint:
+PASS.
+
+1150. Build:
+PASS.
+
+1151. OpenAPI:
+PASS where affected.
+
+1152. Architecture:
+PASS.
+
+1153. Module Boundaries:
+PASS.
+
+1154. db:check:
+PASS.
+
+1155. db:generate:
+CLEAN.
+
+
+================================================================
+PART IT — REPEATABILITY
+================================================================
+
+Run critical tests twice:
+
+1156. locale initialization:
+PASS x2.
+
+1157. en→ar:
+PASS x2.
+
+1158. ar→en:
+PASS x2.
+
+1159. invalid locale:
+PASS x2.
+
+1160. document lang/dir:
+PASS x2.
+
+1161. route preservation:
+PASS x2.
+
+1162. auth preservation:
+PASS x2.
+
+1163. user-content preservation:
+PASS x2.
+
+1164. enum canonical-value preservation:
+PASS x2.
+
+1165. date-only:
+PASS x2.
+
+1166. error-code presentation:
+PASS x2.
+
+1167. Local Verify:
+PASS x2.
+
+1168. Bootstrap:
+PASS x2.
+
+1169. Fresh Install:
+PASS.
+
+1170. Upgrade:
+PASS.
+
+1171. Flaky Tests:
+0.
+
+
+================================================================
+STRICT OUT OF SCOPE
+================================================================
+
+DO NOT DO IN PROMPT 1:
+
+1172. full application Arabic translation.
+
+1173. full application English copy rewrite.
+
+1174. complete RTL layout migration.
+
+1175. redesign sidebar.
+
+1176. redesign navigation.
+
+1177. redesign every page.
+
+1178. responsive overhaul.
+
+1179. full accessibility overhaul.
+
+1180. native localization.
+
+1181. translation management CMS.
+
+1182. machine translation.
+
+1183. external translation API.
+
+1184. localized DB status values.
+
+1185. translated API enum values.
+
+1186. translated route paths unless source explicitly requires.
+
+1187. translated UUIDs.
+
+1188. translated file names.
+
+1189. auto-translation of academic content.
+
+1190. auto-translation of Assignment titles.
+
+1191. auto-translation of user messages.
+
+1192. new GPA/Grade behavior.
+
+1193. new Attendance behavior.
+
+1194. new Reports behavior.
+
+1195. new Export format.
+
+1196. new cloud services.
+
+1197. Capacitor work.
+
+1198. Phase-11 native work.
+
+
+================================================================
+DEPENDENCY POLICY
+================================================================
+
+1199. Expected runtime delta:
+0 if current localization framework is suitable.
+
+1200. Otherwise:
+one minimal localization dependency set only if necessary.
+
+1201. Do not install multiple competing i18n libraries.
+
+1202. no cloud translation SDK.
+
+1203. no locale-data mega-package if browser Intl already handles requirement.
+
+1204. no unrelated upgrades.
+
+1205. no unnecessary lockfile churn.
+
+
+================================================================
+MIGRATION POLICY
+================================================================
+
+1206. Expected migration:
+0.
+
+1207. One minimal migration only if persistent locale preference is source-required and no suitable existing setting exists.
+
+1208. No translation tables.
+
+1209. no content duplication.
+
+1210. no translated enum columns.
+
+1211. no empty migration.
+
+
+================================================================
+DOCUMENTATION
+================================================================
+
+Update living architecture/progress docs minimally.
+
+Record ACTUAL:
+
+1212. supported locales.
+
+1213. default locale.
+
+1214. fallback locale.
+
+1215. locale source hierarchy.
+
+1216. persistence strategy.
+
+1217. i18n library.
+
+1218. translation resource structure.
+
+1219. namespace strategy.
+
+1220. direction mapping.
+
+1221. document lang/dir behavior.
+
+1222. validation localization strategy.
+
+1223. API error localization boundary.
+
+1224. enum-label strategy.
+
+1225. date/time formatter architecture.
+
+1226. number/percentage formatter architecture.
+
+1227. user-content boundary.
+
+1228. Export localization architecture.
+
+1229. current hardcoded-string baseline.
+
+1230. Prompt-2 migration scope.
+
+Do NOT create a giant standalone localization report file.
+
+
+================================================================
+GIT BOUNDARY
+================================================================
+
+1231. DO NOT run:
+
+git add
+git commit
+git push
+git tag
+git reset --hard
+git clean -fd
+
+1232. Preserve unrelated worktree changes.
+
+
+================================================================
+FAILURE POLICY
+================================================================
+
+Do NOT obtain green status by:
+
+1233. translating DB enum values.
+
+1234. changing API status values to Arabic.
+
+1235. creating component-specific translation maps everywhere.
+
+1236. using English sentences as translation keys.
+
+1237. showing raw backend `.message` to users.
+
+1238. hiding English strings only with CSS.
+
+1239. using `locale === "ar"` in hundreds of components.
+
+1240. hardcoding `text-align:right` as entire RTL solution.
+
+1241. treating Arabic locale as Baghdad timezone.
+
+1242. switching Gregorian Calendar to Hijri automatically.
+
+1243. translating user-generated content.
+
+1244. machine-translating academic content.
+
+1245. adding Google Translate/Gemini/other external translation.
+
+1246. changing Report filters from canonical enums to Arabic strings.
+
+1247. changing routes to Arabic without source requirement.
+
+1248. changing auth/session behavior during locale switch.
+
+1249. clearing privacy-scoped query caches incorrectly.
+
+1250. breaking Phase-9 Export semantics.
+
+1251. building full Prompt-2 translations now.
+
+1252. building full Prompt-3 RTL overhaul now.
+
+1253. adding localization CMS.
+
+1254. adding translation DB tables.
+
+1255. connecting cloud.
+
+1256. committing/pushing.
+
+
+================================================================
+FINAL ACCEPTANCE CHECKLIST
+================================================================
+
+SOURCE
+[ ] Master Architecture localization sections re-read
+[ ] Arabic requirement verified
+[ ] English requirement verified
+[ ] RTL requirement verified
+[ ] language preference requirement verified
+[ ] no extra language invented
+
+CURRENT ARCHITECTURE
+[ ] current library identified
+[ ] providers identified
+[ ] locale resources identified
+[ ] current direction logic identified
+[ ] current persistence identified
+[ ] duplicate localization systems identified
+[ ] reuse/refactor/replace decision complete
+
+SUPPORTED LOCALES
+[ ] canonical `en`
+[ ] canonical `ar`
+[ ] typed/validated
+[ ] unsupported locale safe
+[ ] no arbitrary dynamic locale loading
+
+LOCALE SOURCE
+[ ] user preference / actual
+[ ] institution default / actual
+[ ] local preference / actual
+[ ] browser preference / actual
+[ ] fallback / actual
+[ ] precedence documented
+
+PERSISTENCE
+[ ] strategy source-backed
+[ ] anonymous behavior
+[ ] authenticated behavior
+[ ] refresh persistence
+[ ] logout/account switch
+[ ] tenant switch
+[ ] invalid stored locale safe
+
+LOCALE SWITCH
+[ ] canonical setLocale
+[ ] en→ar
+[ ] ar→en
+[ ] route preserved
+[ ] auth preserved
+[ ] tenant preserved
+[ ] selected resource preserved
+[ ] no academic mutation
+
+DIRECTION
+[ ] centralized locale→dir
+[ ] html lang
+[ ] html dir
+[ ] initial load
+[ ] runtime switch
+[ ] portal inheritance audited
+[ ] hardcoded ltr wrappers identified
+
+TRANSLATION RESOURCES
+[ ] maintainable structure
+[ ] namespaces
+[ ] stable semantic keys
+[ ] no English-sentence keys as primary strategy
+[ ] no per-component islands
+[ ] fallback locale
+[ ] missing-key behavior
+[ ] resource parity test foundation
+
+USER CONTENT
+[ ] names untouched
+[ ] institution content untouched
+[ ] Assignment titles untouched
+[ ] Assessment titles untouched
+[ ] Support content untouched
+[ ] files untouched
+[ ] academic content untouched
+[ ] mixed-language content preserved
+
+STATIC STRING AUDIT
+[ ] auth
+[ ] nav
+[ ] dashboard
+[ ] academic
+[ ] calendar
+[ ] attendance
+[ ] assignments
+[ ] assessments
+[ ] grades
+[ ] notifications
+[ ] support
+[ ] reports
+[ ] exports
+[ ] admin
+[ ] settings
+[ ] dialogs
+[ ] toasts
+[ ] empty/loading/error
+[ ] accessibility strings
+
+VALIDATION
+[ ] client validation audited
+[ ] shared Zod audited
+[ ] API validation audited
+[ ] canonical code/path strategy
+[ ] localized presentation boundary
+[ ] no dependency on English Zod prose as final UI
+
+ERRORS
+[ ] 401
+[ ] 403
+[ ] 404
+[ ] 409
+[ ] 422
+[ ] 429
+[ ] 500
+[ ] known domain code
+[ ] unknown fallback
+[ ] direct raw `.message` displays audited
+[ ] no SQL/stack exposure
+
+ENUMS
+[ ] canonical values unchanged
+[ ] Role labels
+[ ] Attendance
+[ ] Grades
+[ ] Assignments
+[ ] Assessments
+[ ] Support
+[ ] Reports/Exports
+[ ] explicit safe mappings
+[ ] no translated API values
+
+ROUTES
+[ ] route paths audited
+[ ] localized paths source-backed / N/A
+[ ] labels separate from paths
+[ ] breadcrumbs localizable
+[ ] page titles localizable
+[ ] no resource navigation break on locale switch
+
+DATE/TIME
+[ ] date-only
+[ ] timestamps
+[ ] institution timezone
+[ ] locale separate from timezone
+[ ] month/day names
+[ ] relative time / N/A
+[ ] process-TZ independence
+[ ] DST-capable tests
+[ ] no Baghdad hardcode
+
+NUMBERS
+[ ] formatNumber
+[ ] percentage
+[ ] decimal
+[ ] zero
+[ ] negative
+[ ] file size
+[ ] precision preserved
+[ ] no ×100 bug
+[ ] Arabic digit policy source-reviewed
+
+PLURALIZATION
+[ ] library plural rules
+[ ] English
+[ ] Arabic representative categories
+[ ] hardcoded singular/plural branches audited
+
+INTERPOLATION
+[ ] safe
+[ ] no raw HTML
+[ ] full-sentence translation where grammar requires
+[ ] punctuation reviewed
+
+ARIA / ACCESSIBILITY
+[ ] aria-label
+[ ] screen-reader text
+[ ] alt text
+[ ] live regions
+[ ] tooltips
+[ ] document lang
+[ ] direction
+
+RTL FOUNDATION
+[ ] locale direction
+[ ] document direction
+[ ] directional icons inventory
+[ ] physical CSS properties inventory
+[ ] logical-property strategy prepared
+[ ] mixed content inventory
+[ ] full structural migration deferred to Prompt 3
+
+TABLES
+[ ] headers
+[ ] sort
+[ ] filters
+[ ] pagination
+[ ] actions
+[ ] statuses
+[ ] numeric formatting
+
+FORMS
+[ ] labels
+[ ] placeholders
+[ ] descriptions
+[ ] validation
+[ ] selects
+[ ] buttons
+[ ] confirmations
+
+REPORTS
+[ ] labels
+[ ] filters
+[ ] status labels
+[ ] summary labels
+[ ] Export labels
+[ ] canonical Report semantics unchanged
+
+EXPORTS
+[ ] server locale behavior audited
+[ ] CSV headers strategy
+[ ] XLSX / N/A
+[ ] PDF / N/A
+[ ] canonical numeric semantics unchanged
+[ ] canonical enum values not mutated
+[ ] no Phase-9 security regression
+
+API
+[ ] error localization boundary
+[ ] API labels audited
+[ ] locale field / N/A
+[ ] locale enum / N/A
+[ ] mass assignment safe
+[ ] no raw translated domain enums
+
+SHARED
+[ ] SupportedLocale / N/A
+[ ] no React dependency
+[ ] no server-browser boundary violation
+[ ] no duplicate semantic enums
+
+SECURITY
+[ ] locale path traversal blocked
+[ ] unsupported locale safe
+[ ] prototype-like locale/key attacks safe
+[ ] interpolation safe
+[ ] no dynamic arbitrary resource import
+[ ] no external translation loading
+[ ] no HTML injection through translations
+
+CACHE
+[ ] locale only added where response varies
+[ ] academic query identity preserved
+[ ] tenant/identity/persona isolation preserved
+[ ] no privacy regression
+
+AUTH
+[ ] locale switch no logout
+[ ] no token refresh loop
+[ ] auth bootstrap independent
+[ ] account switch preference exact
+
+PWA
+[ ] translation resources local
+[ ] no network translator
+[ ] service-worker behavior reviewed
+[ ] locale persists
+
+TEST ARCHITECTURE
+[ ] render helper supports en
+[ ] render helper supports ar
+[ ] locale switch tests
+[ ] invalid locale tests
+[ ] missing-key test
+[ ] resource parity test
+[ ] enum tests
+[ ] error tests
+[ ] date tests
+[ ] number tests
+[ ] plural tests
+[ ] user-content preservation tests
+
+HARDCODED AUDIT
+[ ] JSX scan
+[ ] placeholders
+[ ] aria
+[ ] toast
+[ ] dialogs
+[ ] conditional labels
+[ ] switch label maps
+[ ] status humanization
+[ ] direct error.message
+[ ] actual baseline count recorded
+
+MIGRATION
+[ ] expected 0
+[ ] locale preference migration only if source-required
+[ ] no translation table
+[ ] no translated enum columns
+[ ] no empty migration
+[ ] fresh replay
+[ ] upgrade
+[ ] db:check
+[ ] db:generate CLEAN
+
+DEPENDENCIES
+[ ] existing i18n reused OR minimal justified library
+[ ] competing i18n libraries 0
+[ ] translation cloud SDK 0
+[ ] unrelated upgrades 0
+
+FRESH INSTALL
+[ ] clean DB
+[ ] app bootstrap
+[ ] en
+[ ] ar
+[ ] switch
+[ ] html lang
+[ ] html dir
+[ ] auth
+[ ] no domain mutations
+[ ] no cloud
+[ ] PASS
+
+UPGRADE
+[ ] existing users
+[ ] missing locale
+[ ] invalid locale
+[ ] deterministic fallback
+[ ] no role drift
+[ ] no tenant drift
+[ ] no academic data drift
+[ ] PASS
+
+PHASE-9 REGRESSION
+[ ] Reports green
+[ ] Export green
+[ ] Student privacy green
+[ ] Grade precision green
+[ ] Attendance precision green
+[ ] filters canonical
+[ ] status enums canonical
+
+PREVIOUS PHASE REGRESSION
+[ ] Auth
+[ ] Academic Structure
+[ ] Calendar
+[ ] Attendance
+[ ] Assignments
+[ ] Assessments
+[ ] Grades
+[ ] Notifications
+[ ] Support
+[ ] Storage
+[ ] Audit
+[ ] Platform Admin
+
+QUALITY
+[ ] Master Architecture Localization Audit green
+[ ] i18n architecture green
+[ ] locale source green
+[ ] locale resolution green
+[ ] direction green
+[ ] resources green
+[ ] validation architecture green
+[ ] error architecture green
+[ ] enum architecture green
+[ ] formatter architecture green
+[ ] string inventory green
+[ ] accessibility audit green
+[ ] security green
+[ ] fresh install green
+[ ] upgrade green
+[ ] Typecheck green
+[ ] Lint green
+[ ] Build green
+[ ] OpenAPI green where affected
+[ ] Architecture green
+[ ] Module Boundaries green
+[ ] db:check green
+[ ] db:generate CLEAN
+
+REPEATABILITY
+[ ] locale initialization PASS x2
+[ ] en→ar PASS x2
+[ ] ar→en PASS x2
+[ ] invalid locale PASS x2
+[ ] html lang/dir PASS x2
+[ ] route preservation PASS x2
+[ ] auth preservation PASS x2
+[ ] user-content preservation PASS x2
+[ ] enum-value preservation PASS x2
+[ ] date-only PASS x2
+[ ] error-code presentation PASS x2
+[ ] Local Verify PASS x2
+[ ] Bootstrap PASS x2
+[ ] Fresh Install PASS
+[ ] Upgrade PASS
+[ ] Flaky Tests 0
+
+EXTERNAL
+[ ] machine translation NONE
+[ ] cloud translation NONE
+[ ] external i18n backend NONE
+[ ] manual provider credentials NONE
+
+GIT
+[ ] no git add
+[ ] no commit
+[ ] no push
+[ ] no tag
+[ ] no reset --hard
+[ ] no clean -fd
+
+
+================================================================
+FINAL TARGET ARCHITECTURE
+================================================================
+
+Locale resolution:
+
+
+          APP START
+             │
+             ▼
+      LOCALE RESOLVER
+             │
+    ┌────────┼─────────┐
+    │        │         │
+    ▼        ▼         ▼
+USER PREF  TENANT   BROWSER
+ / N/A     DEFAULT    PREF
+    │        │         │
+    └────────┼─────────┘
+             ▼
+       FALLBACK LOCALE
+             │
+             ▼
+       VALIDATED LOCALE
+             │
+       ┌─────┴─────┐
+       ▼           ▼
+   I18N LOCALE   DIRECTION
+                   │
+               ar → RTL
+               en → LTR
+
+
+Source-defined precedence only.
+
+
+================================================================
+UI TRANSLATION TARGET
+================================================================
+
+CANONICAL KEY
+      │
+      ├── ENGLISH RESOURCE
+      └── ARABIC RESOURCE
+
+
+Example:
+
+common.actions.save
+
+English:
+Save
+
+Arabic:
+حفظ
+
+
+Not:
+
+"Save" → translation key.
+
+
+================================================================
+ENUM TARGET
+================================================================
+
+DATABASE / API:
+
+SUBMITTED
+
+
+Presentation:
+
+SUBMITTED
+   │
+   ▼
+assignment.status.submitted
+   │
+   ├── Submitted
+   └── تم التسليم
+
+
+Never:
+
+Database = "تم التسليم"
+
+
+================================================================
+ERROR TARGET
+================================================================
+
+DOMAIN/API:
+
+REPORT_FORBIDDEN
+       │
+       ▼
+WEB ERROR PRESENTER
+       │
+       ▼
+errors.reportForbidden
+       │
+       ├── English
+       └── Arabic
+
+
+Not:
+
+throw "You can't view this report"
+       │
+       ▼
+string matching translation.
+
+
+================================================================
+VALIDATION TARGET
+================================================================
+
+VALIDATION ISSUE
+      │
+      ├── code
+      ├── field path
+      └── safe params
+             │
+             ▼
+     LOCALIZED UI MESSAGE
+
+
+================================================================
+DATE TARGET
+================================================================
+
+CANONICAL DATE / INSTANT
+       │
+       ├── TIMEZONE SEMANTICS
+       │
+       └── LOCALE FORMAT
+              │
+              ├── English
+              └── Arabic
+
+
+Locale does not change timezone.
+
+Locale does not change stored date.
+
+
+================================================================
+USER CONTENT TARGET
+================================================================
+
+ARABIC UI
+   │
+   ├── UI LABELS → Arabic
+   │
+   └── User-entered English Assignment title → unchanged
+
+
+ENGLISH UI
+   │
+   ├── UI LABELS → English
+   │
+   └── Arabic Student name → unchanged
+
+
+================================================================
+ROUTE TARGET
+================================================================
+
+CANONICAL ROUTE:
+
+/reports/attendance
+
+
+Display:
+
+English:
+Reports > Attendance
+
+Arabic:
+التقارير > الحضور
+
+
+unless source explicitly requires localized route paths.
+
+
+================================================================
+RTL FOUNDATION TARGET
+================================================================
+
+locale = ar
+   │
+   ├── html lang="ar"
+   └── html dir="rtl"
+
+
+locale = en
+   │
+   ├── html lang="en"
+   └── html dir="ltr"
+
+
+Full structural layout mirroring:
+PROMPT 3.
+
+
+================================================================
+EXPORT LOCALIZATION TARGET
+================================================================
+
+CANONICAL REPORT DATA
+        │
+        ▼
+EXPORT RENDERER
+        │
+        ├── locale
+        ├── timezone
+        └── canonical values
+        │
+        ▼
+LOCALIZED LABELS / FORMATTING
+
+
+Never change:
+
+authorization
+filters
+scores
+rates
+statuses
+domain semantics
+
+because locale changed.
+
+
+================================================================
+FINAL OUTPUT
+================================================================
+
+Do not create a giant standalone implementation-report file.
+
+Return only a concise terminal summary using ACTUAL repository values.
+
+Do NOT fabricate:
+
+- source requirements
+- libraries
+- locale persistence
+- migration IDs
+- hardcoded-string counts
+- test counts
+- PASS values
+
+If a required foundation gate is blocked:
+return NOT COMPLETE with exact blockers.
+
+
+Use approximately this format:
+
+
+PHASE 10 — PROMPT 1: COMPLETE
+or
+PHASE 10 — PROMPT 1: NOT COMPLETE
+
+
+Localization Inventory + i18n Architecture:
+<PASS / NOT COMPLETE>
+
+
+Master Architecture Localization Audit:
+<PASS / FAIL>
+
+Required Locales:
+<actual>
+
+RTL Required:
+<actual>
+
+Default Locale:
+<actual>
+
+Fallback Locale:
+<actual>
+
+Locale Preference Requirement:
+<actual>
+
+
+Current i18n System:
+<actual>
+
+Decision:
+<REUSE / REFACTOR / REPLACE>
+
+Library:
+<actual>
+
+New Dependencies:
+<actual / NONE>
+
+Competing i18n systems:
+<actual / 0>
+
+
+Locale Source of Truth:
+<PASS / FAIL>
+
+Resolution Order:
+<actual>
+
+User Preference:
+<actual / N/A>
+
+Institution Default:
+<actual / N/A>
+
+Anonymous Preference:
+<actual / N/A>
+
+Browser Locale:
+<actual / N/A>
+
+Unsupported Locale:
+<actual>
+
+
+Locale Persistence:
+<PASS / N/A / FAIL>
+
+Strategy:
+<actual>
+
+DB field:
+<actual / NONE>
+
+localStorage:
+<actual / N/A>
+
+Account Switch:
+<PASS / actual>
+
+Tenant Switch:
+<PASS / actual>
+
+
+Locale Switching:
+<PASS / FAIL>
+
+en → ar:
+<PASS / FAIL>
+
+ar → en:
+<PASS / FAIL>
+
+Route preserved:
+<YES / actual>
+
+Auth preserved:
+<YES / actual>
+
+Tenant preserved:
+<YES / actual>
+
+Academic data mutations:
+0
+
+
+Direction:
+<PASS / FAIL>
+
+English:
+LTR
+
+Arabic:
+RTL
+
+Central mapping:
+<actual>
+
+HTML lang:
+<PASS / FAIL>
+
+HTML dir:
+<PASS / FAIL>
+
+Portal direction:
+<actual>
+
+
+Translation Resources:
+<PASS / FAIL>
+
+Structure:
+<actual>
+
+Namespaces:
+<actual>
+
+Key strategy:
+<actual>
+
+Fallback behavior:
+<actual>
+
+Missing-key detection:
+<actual>
+
+Resource parity test:
+<actual>
+
+
+User Content Boundary:
+PASS
+
+Student names translated:
+NO
+
+Teacher names translated:
+NO
+
+Assignment titles translated automatically:
+NO
+
+Assessment titles translated automatically:
+NO
+
+Support messages translated automatically:
+NO
+
+Academic content machine-translated:
+NO
+
+
+Hardcoded User-Facing String Audit:
+PASS
+
+Candidate locations:
+<actual>
+
+Candidate count:
+<actual>
+
+Auth:
+<actual>
+
+Navigation:
+<actual>
+
+Dashboard:
+<actual>
+
+Academic:
+<actual>
+
+Calendar:
+<actual>
+
+Attendance:
+<actual>
+
+Assignments:
+<actual>
+
+Assessments:
+<actual>
+
+Grades:
+<actual>
+
+Notifications:
+<actual>
+
+Support:
+<actual>
+
+Reports:
+<actual>
+
+Exports:
+<actual>
+
+Admin:
+<actual>
+
+Settings:
+<actual>
+
+Accessibility:
+<actual>
+
+Prompt-2 migration baseline:
+READY / <blocker>
+
+
+Validation Localization:
+<PASS / FAIL>
+
+Client Validation:
+<actual>
+
+Shared Zod:
+<actual>
+
+API Validation:
+<actual>
+
+Canonical issue/code strategy:
+<actual>
+
+Raw English validation dependency:
+<actual>
+
+
+Error Localization:
+<PASS / FAIL>
+
+Canonical error-code system:
+<actual>
+
+Raw backend message usage:
+<actual>
+
+401:
+<actual>
+
+403:
+<actual>
+
+404:
+<actual>
+
+409:
+<actual>
+
+422:
+<actual>
+
+429:
+<actual>
+
+5xx fallback:
+<actual>
+
+Unknown code fallback:
+<actual>
+
+SQL/stack presented to user:
+0
+
+
+Enum Localization:
+PASS
+
+Role labels:
+<actual>
+
+Attendance statuses:
+<actual>
+
+Grade statuses:
+<actual>
+
+Assignment statuses:
+<actual>
+
+Assessment/Attempt statuses:
+<actual>
+
+Support statuses:
+<actual>
+
+Export statuses:
+<actual / N/A>
+
+Canonical enum values modified:
+NO
+
+
+Route Architecture:
+PASS
+
+Localized route paths:
+<source-backed / N/A>
+
+Stable route IDs/paths:
+<actual>
+
+Breadcrumb labels:
+<actual>
+
+Page titles:
+<actual>
+
+Locale switch route drift:
+0
+
+
+Date / Time:
+<PASS / FAIL>
+
+Canonical formatter:
+<actual>
+
+Date-only:
+<PASS / FAIL>
+
+Timestamp:
+<PASS / FAIL>
+
+Timezone source:
+<actual>
+
+Locale/Timezone separated:
+YES
+
+Process-TZ independence:
+<PASS / actual>
+
+DST test:
+<PASS / actual>
+
+Baghdad hardcode introduced:
+NO
+
+
+Numbers:
+<PASS / FAIL>
+
+Number formatter:
+<actual>
+
+Percentage formatter:
+<actual>
+
+Decimal precision:
+<actual>
+
+File size:
+<actual>
+
+Zero:
+PASS
+
+Negative:
+PASS
+
+Canonical numeric values modified:
+NO
+
+Arabic numeral policy:
+<actual>
+
+
+Pluralization:
+<PASS / FAIL>
+
+Library:
+<actual>
+
+English:
+<actual>
+
+Arabic:
+<actual>
+
+Manual component plural branches remaining:
+<actual>
+
+
+Interpolation:
+PASS
+
+Raw HTML translations:
+<actual / NONE>
+
+Interpolation escaping:
+<actual>
+
+
+Accessibility String Audit:
+PASS
+
+aria-label candidates:
+<actual>
+
+screen-reader text:
+<actual>
+
+alt text:
+<actual>
+
+live region:
+<actual>
+
+Document language:
+PASS
+
+
+RTL Foundation:
+PASS
+
+Directional CSS inventory:
+<actual>
+
+Directional icon inventory:
+<actual>
+
+Mixed-content inventory:
+<actual>
+
+Full RTL structural migration:
+DEFERRED TO PROMPT 3
+
+
+Reports Localization Architecture:
+PASS
+
+Report labels:
+<actual>
+
+Filter labels:
+<actual>
+
+Status labels:
+<actual>
+
+Report semantics changed:
+NO
+
+
+Export Localization Architecture:
+<PASS / N/A>
+
+Locale source:
+<actual>
+
+CSV labels:
+<actual / N/A>
+
+XLSX labels:
+<actual / N/A>
+
+PDF labels:
+<actual / N/A>
+
+Canonical values changed by locale:
+NO
+
+Phase-9 authorization changed:
+NO
+
+
+Security:
+PASS
+
+Invalid locale:
+SAFE
+
+Locale path traversal:
+BLOCKED
+
+Arbitrary resource import:
+BLOCKED
+
+Prototype-like key input:
+SAFE
+
+Translation HTML injection:
+BLOCKED / N/A
+
+External translation loading:
+NONE
+
+
+Cache / Query:
+PASS
+
+Locale added only where required:
+<actual>
+
+Tenant isolation:
+PRESERVED
+
+Identity isolation:
+PRESERVED
+
+Persona isolation:
+PRESERVED
+
+Academic query refetch on locale switch:
+<actual>
+
+
+Migration required:
+<YES / NO>
+
+Previous latest:
+<actual>
+
+New migration:
+<actual / NONE>
+
+Reason:
+<actual / N/A>
+
+Translation tables:
+NONE
+
+Translated enum columns:
+NONE
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / actual>
+
+
+Fresh Install:
+<PASS / FAIL>
+
+English:
+<PASS / FAIL>
+
+Arabic:
+<PASS / FAIL>
+
+Locale switch:
+<PASS / FAIL>
+
+HTML lang:
+<PASS / FAIL>
+
+HTML dir:
+<PASS / FAIL>
+
+Auth:
+<PASS / FAIL>
+
+Academic mutations:
+0
+
+Cloud:
+NONE
+
+
+Legacy Upgrade:
+<PASS / FAIL>
+
+Existing user fallback:
+<actual>
+
+Invalid locale fallback:
+<actual>
+
+Role drift:
+0
+
+Tenant drift:
+0
+
+Academic data drift:
+0
+
+
+Phase-9 Regression:
+<PASS / FAIL>
+
+Reports:
+<PASS / FAIL>
+
+Exports:
+<PASS / FAIL>
+
+Student Privacy:
+<PASS / FAIL>
+
+Attendance Precision:
+<PASS / FAIL>
+
+Grade Precision:
+<PASS / FAIL>
+
+Canonical Filters:
+<PASS / FAIL>
+
+
+Focused Localization Tests:
+<actual>
+
+Locale Resolution:
+<actual>
+
+Direction:
+<actual>
+
+Validation:
+<actual>
+
+Errors:
+<actual>
+
+Enums:
+<actual>
+
+Date/Time:
+<actual>
+
+Numbers:
+<actual>
+
+Pluralization:
+<actual>
+
+User Content:
+<actual>
+
+Security:
+<actual>
+
+
+Full/Applicable Regression:
+<actual>
+
+
+Typecheck:
+<PASS / FAIL>
+
+Lint:
+<PASS / FAIL>
+
+Build:
+<PASS / FAIL>
+
+OpenAPI:
+<PASS / NOT AFFECTED / FAIL>
+
+Architecture:
+<PASS / FAIL>
+
+Module Boundaries:
+<PASS / FAIL>
+
+db:check:
+<PASS / FAIL>
+
+db:generate:
+<CLEAN / FAIL>
+
+
+Repeatability:
+PASS
+
+Locale Initialization:
+<PASS x2 / FAIL>
+
+en→ar:
+<PASS x2 / FAIL>
+
+ar→en:
+<PASS x2 / FAIL>
+
+Invalid Locale:
+<PASS x2 / FAIL>
+
+HTML lang/dir:
+<PASS x2 / FAIL>
+
+Route Preservation:
+<PASS x2 / FAIL>
+
+Auth Preservation:
+<PASS x2 / FAIL>
+
+User Content Preservation:
+<PASS x2 / FAIL>
+
+Enum Value Preservation:
+<PASS x2 / FAIL>
+
+Date-Only:
+<PASS x2 / FAIL>
+
+Error-Code Presentation:
+<PASS x2 / FAIL>
+
+Local Verify:
+<PASS x2 / FAIL>
+
+Bootstrap:
+<PASS x2 / FAIL>
+
+Fresh Install:
+<PASS / FAIL>
+
+Upgrade:
+<PASS / FAIL>
+
+Flaky Tests:
+<actual>
+
+
+Cloud Translation:
+NONE
+
+Machine Translation:
+NONE
+
+External Translation API:
+NONE
+
+Manual Provider Setup:
+NONE
+
+Commit:
+NONE
+
+Push:
+NONE
+
+
+Known unresolved Phase-10 Prompt-1 blockers:
+<0 OR exact blockers>
+
+
+If all required Prompt-1 foundation gates are green:
+
+READY FOR PHASE 10 PROMPT 2
+
+Otherwise:
+
+NOT READY FOR PHASE 10 PROMPT 2
+
+
+Then stop.
+
+
+================================================================
+NEXT PROMPT — DO NOT IMPLEMENT NOW
+================================================================
+
+PHASE 10 — PROMPT 2/~8
+
+ARABIC + ENGLISH APPLICATION-WIDE LOCALIZATION
++
+FULL USER-FACING STRING MIGRATION
++
+AUTH
++
+NAVIGATION
++
+DASHBOARD
++
+ACADEMIC STRUCTURE
++
+CALENDAR
++
+ATTENDANCE
++
+ASSIGNMENTS
++
+ASSESSMENTS
++
+GRADES
++
+NOTIFICATIONS
++
+SUPPORT
++
+REPORTS
++
+EXPORTS
++
+ADMIN
++
+SETTINGS
++
+FORMS
++
+VALIDATION
++
+ERRORS
++
+DIALOGS
++
+TOASTS
++
+EMPTY / LOADING STATES
++
+STATUS LABELS
++
+ACCESSIBILITY STRINGS
++
+PAGE TITLES
++
+BREADCRUMBS
++
+DATE / NUMBER / PERCENTAGE LOCALIZATION
++
+PLURALIZATION
++
+LOCALE PERSISTENCE
++
+TRANSLATION COMPLETENESS
++
+ZERO REQUIRED MISSING KEYS
++
+ZERO USER-FACING HARDCODED ENGLISH/ARABIC WHERE THE TEXT BELONGS TO PRODUCT UI
++
+USER CONTENT PRESERVED
++
+CANONICAL API / DB ENUMS PRESERVED
++
+NO RTL STRUCTURAL OVERHAUL YET
++
+LOCAL-FIRST
+
+
+Prompt 2 will use the inventory and architecture created in Prompt 1 to perform the actual application-wide translation migration.
+
+Do not begin Phase 10 Prompt 2 automatically.

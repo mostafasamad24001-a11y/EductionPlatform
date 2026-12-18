@@ -1,0 +1,1247 @@
+# CAMPUS EDUCATION PLATFORM
+# BACKEND COMPLETION PROGRAM
+# MASTER PLAN ORIENTATION PROMPT
+# READ-ONLY — NO IMPLEMENTATION
+
+You are about to begin a new development stage for the Campus Education Platform:
+
+# BACKEND COMPLETION
+
+The frontend redesign program has already been completed and formally closed.
+
+The backend has also already undergone a separate read-only discovery audit.
+
+That discovery confirmed an important fact:
+
+# WE ARE NOT BUILDING THE BACKEND FROM SCRATCH.
+
+Campus already has a substantial real backend.
+
+The purpose of the upcoming work is to:
+
+- complete missing backend behavior,
+- harden existing architecture,
+- improve reliability,
+- strengthen authorization and tenant isolation,
+- complete unfinished source-backed workflows,
+- improve API consistency,
+- add missing operational infrastructure,
+- strengthen tests,
+- and prepare the backend for a separate later Database phase.
+
+This prompt exists ONLY to explain the full plan.
+
+DO NOT implement anything yet.
+
+DO NOT modify files.
+
+DO NOT start Phase 0 automatically.
+
+Read and understand the development roadmap first.
+
+---
+
+# 1. CURRENT BACKEND POSITION
+
+The current Campus backend already includes substantial real functionality.
+
+The repository contains architecture around:
+
+- Fastify
+- TypeScript
+- PostgreSQL
+- Drizzle ORM
+- Zod/shared schemas
+- Supabase-compatible authentication
+- multi-tenancy
+- RBAC/capabilities
+- institution memberships
+- Platform Administration
+- academic structure
+- academic enrollment
+- teaching assignments
+- timetable/calendar concepts
+- attendance
+- assignments
+- submissions
+- assessments
+- attempts
+- grading
+- learning content
+- file storage
+- notifications
+- announcements
+- support
+- reports
+- CSV exports
+- institution settings
+- audit logging
+- health/operations infrastructure
+
+Therefore:
+
+DO NOT approach the upcoming backend work as a greenfield rewrite.
+
+Existing mature systems should be preserved and improved.
+
+---
+
+# 2. THE BACKEND DISCOVERY AUDIT
+
+A separate Backend Discovery Audit has already been completed.
+
+That audit was intentionally read-only.
+
+It inspected:
+
+- backend architecture,
+- routes,
+- services,
+- authorization,
+- authentication,
+- tenant isolation,
+- academic domains,
+- notifications,
+- files/storage,
+- support,
+- reports,
+- audit logs,
+- provider integrations,
+- tests,
+- database-facing architecture.
+
+It did NOT perform implementation.
+
+It also intentionally deferred actual Database redesign to a later dedicated phase.
+
+The result of that audit is the basis of the Backend Completion Master Plan described below.
+
+---
+
+# 3. MAIN PRINCIPLE
+
+The backend completion program follows this principle:
+
+# PRESERVE WHAT IS STRONG.
+# COMPLETE WHAT IS PARTIAL.
+# FIX WHAT IS UNSAFE.
+# DO NOT REBUILD WHAT ALREADY WORKS.
+
+We do not want unnecessary architecture churn.
+
+We do not want a second backend architecture.
+
+We do not want the frontend redesign to trigger speculative backend features.
+
+---
+
+# 4. DATABASE WORK IS A SEPARATE FUTURE STAGE
+
+Backend Completion comes BEFORE Database Completion.
+
+During the Backend phase:
+
+You may inspect and use existing:
+
+- Drizzle schemas,
+- migrations,
+- repository code,
+- transaction logic,
+- database relationships,
+
+because backend behavior depends on them.
+
+However:
+
+DO NOT redesign the database unless a later prompt explicitly authorizes it.
+
+The dedicated Database phase will occur AFTER Backend Completion.
+
+Database-phase work may later include:
+
+- schema redesign,
+- migration review,
+- constraints,
+- indexes,
+- RLS policies,
+- runtime RLS context,
+- connection roles,
+- data retention,
+- orphan cleanup,
+- historical-data correctness,
+- schema additions.
+
+Whenever backend work discovers something that requires schema changes, record it as:
+
+`DATABASE PHASE DEPENDENCY`
+
+Do not silently solve it through ad-hoc backend work.
+
+---
+
+# 5. PRODUCT FEATURES ARE ALSO SEPARATE FROM BACKEND BUGS
+
+Previous visual concepts included many features that are not currently source-backed.
+
+Examples may include:
+
+- AI Assistant
+- full Offline Sync
+- Finance
+- Fees
+- Admissions
+- Facilities
+- Maintenance
+- Inventory
+- Contracts
+- Vendors
+- Surveys
+- Accreditation
+- Virtual Classes
+- Forums
+- Learning Paths
+- Academic Mail
+- advanced external integrations
+- custom Dashboard Builder
+- product changelog infrastructure
+
+Do NOT create these simply because earlier UI concepts contained them.
+
+These are:
+
+`PRODUCT EXPANSION`
+
+unless later explicitly approved.
+
+Backend Completion is primarily about finishing and strengthening the REAL Campus product already present in the repository.
+
+---
+
+# 6. BACKEND COMPLETION ROADMAP
+
+The upcoming backend program contains:
+
+# 12 PHASES
+
+numbered:
+
+# PHASE 0 → PHASE 11
+
+Each phase will later receive its own dedicated implementation prompt.
+
+Do not execute them from this orientation prompt.
+
+---
+
+# PHASE 0
+# BACKEND BASELINE VERIFICATION
+
+Before modifying backend code, we need a trustworthy technical baseline.
+
+Phase 0 will verify:
+
+- backend typecheck,
+- backend lint,
+- backend build,
+- shared-package validation,
+- backend test suite,
+- integration-test requirements,
+- test database requirements,
+- current failures,
+- environment limitations,
+- existing warnings.
+
+The previous discovery audit inspected tests but did not execute them.
+
+Therefore Phase 0 establishes:
+
+# THE REAL CURRENT BACKEND BASELINE.
+
+No backend completion work should begin until we know what currently passes and what currently fails.
+
+Phase 0 is verification first.
+
+Any pre-existing failures must be clearly separated from changes introduced later.
+
+---
+
+# PHASE 1
+# BACKEND FOUNDATION & API CONTRACT CLEANUP
+
+This phase will improve shared backend foundations without changing product semantics.
+
+Focus areas include:
+
+- request validation consistency,
+- response contract consistency,
+- error-envelope consistency,
+- pagination conventions,
+- filtering conventions,
+- shared Zod schemas,
+- OpenAPI correctness,
+- legacy API compatibility,
+- reports V1/V2 contract review,
+- route/service separation where needed,
+- common backend utilities.
+
+The goal is NOT to rewrite every endpoint.
+
+The goal is to reduce avoidable backend inconsistency.
+
+Existing frontend contracts must not be broken unnecessarily.
+
+---
+
+# PHASE 2
+# AUTHENTICATION, AUTHORIZATION & TENANT SECURITY HARDENING
+
+Campus already has significant authentication and RBAC infrastructure.
+
+The current architecture includes concepts such as:
+
+- Supabase JWT verification,
+- application user mapping,
+- tenant membership context,
+- roles,
+- capabilities,
+- Platform Admin separation,
+- tenant-scoped access.
+
+This phase will harden that existing architecture.
+
+It will review:
+
+- authentication behavior,
+- JWT validation,
+- session/token handling,
+- CSRF,
+- CORS,
+- rate limits,
+- role checks,
+- capability checks,
+- resource-level authorization,
+- tenant isolation at application level,
+- Platform Admin boundaries,
+- IDOR risks,
+- cross-user access,
+- cross-tenant access.
+
+IMPORTANT:
+
+This phase must NOT weaken the current security model.
+
+Also:
+
+Database-level RLS runtime verification belongs mainly to the later Database phase.
+
+The backend phase can strengthen application-level tenant authorization and prepare any necessary runtime context architecture, but it must not pretend RLS has been proven without database verification.
+
+---
+
+# PHASE 3
+# BACKGROUND JOBS & RELIABLE NOTIFICATION PROCESSING
+
+The discovery audit found an important gap:
+
+Campus already contains logic for:
+
+- notification delivery attempts,
+- retries,
+- leases,
+- reminder scheduling concepts,
+
+but there is no clearly proven recurring worker/scheduler executing the deferred work.
+
+This phase will establish the proper operational execution model.
+
+Possible responsibilities include:
+
+- worker lifecycle,
+- scheduler lifecycle,
+- retry execution,
+- backoff,
+- lease safety,
+- graceful shutdown,
+- failure handling,
+- job observability,
+- duplicate protection.
+
+The exact architecture must follow the current repository.
+
+Do not automatically introduce Redis, BullMQ, Kafka, or another job platform unless the repository actually requires it and a later implementation decision approves it.
+
+Prefer the smallest reliable architecture compatible with Campus.
+
+---
+
+# PHASE 4
+# NOTIFICATION DELIVERY PROVIDERS
+
+Campus already supports in-app notification data.
+
+External delivery is not yet proven as production-ready.
+
+This phase will review and complete the provider architecture for source-backed channels.
+
+Potential areas include:
+
+- email provider abstraction,
+- delivery adapter behavior,
+- retry integration,
+- provider errors,
+- logging,
+- delivery status,
+- configuration validation.
+
+Do NOT hardcode credentials.
+
+Do NOT expose provider secrets.
+
+Do NOT add SMS or push simply because concept screens displayed them.
+
+Only real approved communication channels should be completed.
+
+---
+
+# PHASE 5
+# CALENDAR, HOLIDAYS & SCHEDULING COMPLETION
+
+The discovery audit identified partial calendar infrastructure.
+
+Source code contains calendar functionality, but not every relevant route is fully registered or exposed.
+
+There is also holiday-related functionality without a complete API surface.
+
+This phase will complete the source-backed scheduling experience.
+
+Potential work includes:
+
+- registering legitimate existing calendar read routes,
+- completing holiday API access if supported by the current service model,
+- validating permissions,
+- date filtering,
+- calendar/timetable boundaries,
+- recurrence handling,
+- consistent response contracts,
+- relevant tests.
+
+Do not create a completely new calendar system.
+
+---
+
+# PHASE 6
+# ACADEMIC CORE HARDENING
+
+Campus already has a substantial academic model.
+
+This phase will review and harden:
+
+- Academic Years
+- Terms
+- Programs
+- Levels
+- Cohorts
+- Subjects
+- Offerings
+- Academic Enrollment
+- Offering Enrollment
+- Teaching Assignments
+- Academic Year Rollover
+
+Focus on:
+
+- validation,
+- authorization,
+- transactions,
+- conflict behavior,
+- lifecycle rules,
+- historical integrity,
+- error handling,
+- negative tests.
+
+Do not redesign the academic domain unnecessarily.
+
+Preserve existing terminology and semantics.
+
+---
+
+# PHASE 7
+# ACADEMIC WORKFLOWS
+# ATTENDANCE + ASSIGNMENTS + ASSESSMENTS + GRADES
+
+This is a major domain-hardening phase.
+
+It will cover source-backed workflows around:
+
+## Attendance
+
+- status semantics,
+- student visibility,
+- teacher scope,
+- admin scope,
+- aggregate correctness,
+- missing-record behavior,
+- transaction safety.
+
+Important principle:
+
+Missing attendance data must NOT automatically become absence unless canonical domain logic explicitly says so.
+
+## Assignments
+
+- assignment lifecycle,
+- visibility,
+- due dates,
+- submissions,
+- late behavior,
+- ownership,
+- attachments,
+- authorization,
+- duplicate-submission behavior.
+
+## Assessments
+
+- availability,
+- attempts,
+- timing,
+- answers,
+- scoring,
+- submission,
+- concurrency,
+- duplicate attempts,
+- student visibility,
+- result release behavior.
+
+## Grades
+
+- grade items,
+- gradebook,
+- zero vs missing,
+- history,
+- release,
+- teacher permissions,
+- student visibility,
+- canonical calculations.
+
+Any missing advanced grade model such as:
+
+- weighted categories,
+- GPA,
+- cumulative GPA,
+- formal final-grade approval,
+
+must NOT automatically be invented.
+
+If these require data-model changes:
+
+record them for the Database/Product phase.
+
+---
+
+# PHASE 8
+# CONTENT, FILES & STORAGE SECURITY
+
+Campus already has:
+
+- content records,
+- upload/download flows,
+- local storage abstraction,
+- Supabase Storage adapter concepts.
+
+This phase will harden the complete file lifecycle.
+
+Focus on:
+
+- upload authorization,
+- download authorization,
+- source-resource ownership,
+- MIME/type validation,
+- size limits,
+- filenames,
+- object keys,
+- signed URLs,
+- provider abstraction,
+- cleanup behavior,
+- orphan detection,
+- attachment relationships,
+- error behavior.
+
+Critical rule:
+
+# KNOWING A STORAGE OBJECT KEY MUST NEVER GRANT ACCESS.
+
+File access must always follow the authorization rules of the owning resource.
+
+Any database cleanup/retention requirements should be handed to the Database phase.
+
+---
+
+# PHASE 9
+# COMMUNICATIONS, SUPPORT & AUDIT HARDENING
+
+This phase will complete and harden existing communication/support systems.
+
+Areas include:
+
+## Notifications
+- read/unread state,
+- audience,
+- pagination,
+- delivery status.
+
+## Announcements
+- draft,
+- publish,
+- archive,
+- audience authorization.
+
+## Support
+- support cases,
+- replies,
+- attachments,
+- requester privacy,
+- staff operations,
+- internal notes,
+- status lifecycle.
+
+Important:
+
+Internal support notes must never leak to ordinary requesters.
+
+## Audit
+- actor,
+- tenant,
+- action,
+- resource,
+- metadata,
+- sensitive-data redaction,
+- filtering,
+- pagination,
+- transaction integration.
+
+Audit metadata must not contain secrets.
+
+---
+
+# PHASE 10
+# REPORTS, EXPORTS & API CONSOLIDATION
+
+Campus already supports source-backed reporting.
+
+This phase will harden and consolidate:
+
+- Attendance reports
+- Grade reports
+- Assignment reports
+- Assessment/attempt reports
+- student-facing authorized reports
+- CSV export
+
+The system must preserve the principle:
+
+# REPORT = AUTHORIZED PROJECTION OF CANONICAL DATA.
+
+Reports must not create their own security model.
+
+Exports must not expose more data than their corresponding report.
+
+Potential work includes:
+
+- V1/V2 consolidation strategy,
+- canonical calculations,
+- authorization,
+- pagination,
+- export limits,
+- CSV formula-injection protection,
+- error consistency,
+- removal of duplicated report logic where safe.
+
+Do NOT automatically add:
+
+- XLSX
+- PDF
+- async exports
+
+unless later explicitly approved or already source-backed.
+
+---
+
+# PHASE 11
+# OPERATIONS, PERFORMANCE & FINAL BACKEND AUDIT
+
+This is the final Backend Completion phase.
+
+It will review and harden:
+
+- health endpoints,
+- readiness,
+- structured logging,
+- request IDs,
+- error diagnostics,
+- environment validation,
+- secrets handling,
+- rate limiting,
+- provider failures,
+- request limits,
+- performance,
+- N+1 queries,
+- unbounded list endpoints,
+- large payloads,
+- dependency health,
+- observability,
+- backend technical debt.
+
+After implementation work is complete:
+
+we will perform a dedicated:
+
+# FINAL BACKEND AUDIT
+
+similar in philosophy to the Final Frontend Audit.
+
+The backend will only close after evidence-based verification.
+
+---
+
+# 7. BACKEND PRIORITIES IDENTIFIED BY DISCOVERY
+
+The discovery audit identified several important areas that influence this roadmap.
+
+High-priority examples include:
+
+## Deferred-job execution
+
+Retry/reminder processing logic exists, but recurring execution is not proven.
+
+## Database-level tenant isolation verification
+
+Application authorization exists, but production RLS/runtime connection behavior must later be verified.
+
+## External notification providers
+
+External delivery adapters are not yet production-proven.
+
+Additional areas include:
+
+- multi-instance rate limiting,
+- Calendar/Holiday API gaps,
+- retry/idempotency consistency,
+- production-provider verification,
+- response-contract consistency.
+
+These gaps guide the phase ordering.
+
+---
+
+# 8. DO NOT CONFUSE RLS WITH APPLICATION AUTHORIZATION
+
+Campus has application-level tenant authorization.
+
+That is currently important and must remain strong.
+
+PostgreSQL RLS is defense-in-depth.
+
+The later Database phase must determine:
+
+- actual production DB role,
+- whether the application connection bypasses RLS,
+- how tenant/user context reaches PostgreSQL,
+- whether RLS policies truly enforce isolation.
+
+Until then:
+
+do not claim RLS is a proven runtime security barrier.
+
+---
+
+# 9. DO NOT CREATE A UNIVERSAL IDEMPOTENCY SYSTEM WITHOUT NEED
+
+Some Campus domains already contain domain-specific duplicate protection.
+
+The discovery audit did not find one universal `Idempotency-Key` contract for every mutation.
+
+During backend implementation:
+
+evaluate idempotency per domain.
+
+Critical mutations may require stronger protection.
+
+But do not blindly apply a universal idempotency system to every endpoint.
+
+---
+
+# 10. PROTECT PRODUCT SEMANTICS
+
+Backend Completion must NOT redefine:
+
+- grading semantics,
+- attendance semantics,
+- enrollment rules,
+- assessment availability,
+- result-release rules,
+- tenant ownership,
+- permission semantics.
+
+Any product-semantic change must be deliberate and explicit.
+
+---
+
+# 11. PRESERVE THE FRONTEND CONTRACT
+
+The frontend has already completed a major redesign and passed its Final Frontend Audit.
+
+Backend improvements must therefore preserve valid existing frontend behavior.
+
+Do not casually break:
+
+- routes,
+- DTOs,
+- field names,
+- error expectations,
+- pagination,
+- authentication behavior.
+
+If a breaking API change is truly necessary:
+
+identify it explicitly before implementation and update dependent consumers deliberately.
+
+---
+
+# 12. TEST-DRIVEN HARDENING
+
+Every implementation phase should include meaningful verification.
+
+Tests should prioritize:
+
+- positive behavior,
+- negative authorization,
+- tenant isolation,
+- resource ownership,
+- malformed requests,
+- conflict cases,
+- duplicate requests,
+- concurrency,
+- privacy.
+
+Do not judge backend maturity purely by test count.
+
+---
+
+# 13. TYPECHECK / LINT / BUILD / TEST BASELINE
+
+Phase 0 will establish the baseline.
+
+After that, each implementation phase should preserve or improve:
+
+- backend typecheck,
+- lint,
+- tests,
+- build.
+
+At final closure:
+
+all relevant backend checks must be rerun AFTER the last code change.
+
+Old passing results must not be reused as final evidence.
+
+---
+
+# 14. NO FAKE PROVIDERS
+
+Do not simulate production readiness through fake adapters.
+
+Examples:
+
+Do not call a console logger an email provider.
+
+Do not label a development stub as production-ready SMS.
+
+Do not claim push support if no push architecture exists.
+
+Mocks may remain for tests/development.
+
+Production behavior must be reported honestly.
+
+---
+
+# 15. NO SECRET EXPOSURE
+
+Throughout all phases:
+
+Never output or log:
+
+- passwords,
+- access tokens,
+- refresh tokens,
+- Authorization headers,
+- cookies,
+- provider secrets,
+- private keys,
+- storage credentials,
+- database passwords.
+
+Environment-variable names may be discussed.
+
+Secret values must remain private.
+
+---
+
+# 16. GIT SAFETY
+
+Throughout the backend program, unless a future prompt explicitly authorizes it:
+
+Do NOT execute:
+
+- `git add`
+- `git commit`
+- `git push`
+- `git tag`
+- `git reset --hard`
+- `git clean -fd`
+- `git stash`
+- `git checkout .`
+- `git restore .`
+
+Do not discard unrelated user work.
+
+Read-only Git inspection is allowed.
+
+---
+
+# 17. DATABASE SAFETY
+
+Until the separate Database phase:
+
+Do NOT:
+
+- apply migrations,
+- delete migrations,
+- reset databases,
+- drop tables,
+- change production data,
+- redesign RLS policies,
+- perform destructive SQL.
+
+Backend implementation must respect the existing data model.
+
+When database work becomes necessary:
+
+record it.
+
+---
+
+# 18. PROVIDER SAFETY
+
+Do not:
+
+- configure production OAuth consoles,
+- modify live Supabase projects,
+- send real emails,
+- send real SMS,
+- publish push notifications,
+- change production credentials,
+- deploy services
+
+unless a later phase explicitly authorizes it.
+
+---
+
+# 19. PRODUCT EXPANSION RULE
+
+If during implementation you notice that an unsupported conceptual feature could be useful:
+
+do NOT build it automatically.
+
+Report:
+
+`PRODUCT EXPANSION OPPORTUNITY`
+
+Examples:
+
+- AI
+- Finance
+- Admissions
+- Forums
+- Virtual Classes
+- Advanced integrations
+
+Keep Backend Completion focused.
+
+---
+
+# 20. EACH PHASE MUST BE EVIDENCE-BASED
+
+Every future phase prompt will require you to:
+
+1. inspect the relevant current code,
+2. determine actual current behavior,
+3. implement only necessary changes,
+4. preserve existing behavior,
+5. add/update meaningful tests,
+6. run relevant verification,
+7. report exactly what changed,
+8. list any Database/Product/Provider dependencies discovered.
+
+Never implement from assumptions alone.
+
+---
+
+# 21. EXPECTED PHASE STATUS
+
+Each future phase should conclude with one of:
+
+`PHASE X — COMPLETE`
+
+or
+
+`PHASE X — NOT COMPLETE`
+
+Do not force completion.
+
+If blocked, identify the exact blocker.
+
+---
+
+# 22. DATABASE PHASE HANDOFF LEDGER
+
+Throughout Backend Completion maintain a conceptual ledger of issues classified as:
+
+`DATABASE PHASE DEPENDENCY`
+
+Examples may include:
+
+- new constraint required,
+- new index required,
+- schema field missing,
+- historical-data model issue,
+- RLS policy requirement,
+- DB connection role issue,
+- retention/cleanup schema requirement.
+
+Do NOT solve these early.
+
+At backend closure we will consolidate this ledger into the future:
+
+# DATABASE DISCOVERY & AUDIT
+
+---
+
+# 23. PROVIDER DEPENDENCY LEDGER
+
+Similarly maintain:
+
+`PROVIDER DEPENDENCY`
+
+for issues that require external services.
+
+Examples:
+
+- Supabase production settings,
+- email provider credentials,
+- OAuth provider configuration,
+- production storage,
+- distributed rate-limit store.
+
+Do not confuse missing credentials with broken backend code.
+
+---
+
+# 24. PRODUCT GAP LEDGER
+
+Maintain:
+
+`PRODUCT GAP`
+
+for features that do not exist because they have not been approved/built.
+
+Do not treat these as backend bugs.
+
+---
+
+# 25. BACKEND CLOSURE STANDARD
+
+At the end of all phases, the backend should ideally have:
+
+- no known Critical backend blocker,
+- no known High backend blocker,
+- strong authentication,
+- strong application-level tenant isolation,
+- correct Platform Admin boundaries,
+- mature academic workflows,
+- reliable background processing,
+- production-capable provider abstractions where approved,
+- secure file handling,
+- canonical reports,
+- consistent API contracts,
+- meaningful tests,
+- passing typecheck,
+- passing lint,
+- passing backend tests,
+- passing backend build,
+- documented database dependencies,
+- documented provider dependencies,
+- documented product gaps.
+
+Only then can Backend Completion be formally closed.
+
+---
+
+# 26. BACKEND CLOSURE DOES NOT MEAN DATABASE COMPLETION
+
+Even after Backend Completion:
+
+do NOT claim the entire Campus platform is production-ready.
+
+The dedicated Database stage still needs to verify and possibly improve:
+
+- schema,
+- migrations,
+- constraints,
+- indexes,
+- RLS,
+- connection roles,
+- runtime DB context,
+- production database state,
+- data retention,
+- integrity.
+
+Backend Completion means:
+
+# THE APPLICATION BACKEND LAYER IS COMPLETE ENOUGH TO PROCEED TO DATABASE COMPLETION.
+
+---
+
+# 27. AFTER DATABASE COMPLETION
+
+The future high-level sequence will be:
+
+Frontend — CLOSED
+
+↓
+
+Backend Completion
+
+↓
+
+Backend Final Audit
+
+↓
+
+Backend — CLOSED
+
+↓
+
+Database Discovery & Audit
+
+↓
+
+Database Completion Plan
+
+↓
+
+Database Implementation
+
+↓
+
+Database Final Audit
+
+↓
+
+Full Stack Integration & System Audit
+
+↓
+
+Production Infrastructure & Provider Verification
+
+↓
+
+Native/Store/Release Verification
+
+↓
+
+Production Release
+
+Do not jump ahead.
+
+---
+
+# 28. CURRENT PROGRAM ORDER
+
+The exact planned Backend Completion order is:
+
+**Phase 0 — Backend Baseline Verification**
+
+**Phase 1 — Backend Foundation & API Contract Cleanup**
+
+**Phase 2 — Authentication, Authorization & Tenant Security Hardening**
+
+**Phase 3 — Background Jobs & Reliable Notification Processing**
+
+**Phase 4 — Notification Delivery Providers**
+
+**Phase 5 — Calendar, Holidays & Scheduling Completion**
+
+**Phase 6 — Academic Core Hardening**
+
+**Phase 7 — Attendance, Assignments, Assessments & Grades**
+
+**Phase 8 — Content, Files & Storage Security**
+
+**Phase 9 — Communications, Support & Audit Hardening**
+
+**Phase 10 — Reports, Exports & API Consolidation**
+
+**Phase 11 — Operations, Performance & Final Backend Hardening**
+
+then:
+
+**Final Backend Audit**
+
+then:
+
+**Backend Closure**
+
+then:
+
+**Database Stage**
+
+---
+
+# 29. IMPORTANT: DO NOT START NOW
+
+This orientation prompt is informational only.
+
+Do NOT begin Phase 0.
+
+Do NOT run tests.
+
+Do NOT modify code.
+
+Do NOT change configuration.
+
+Do NOT change the database.
+
+Do NOT install dependencies.
+
+Do NOT deploy.
+
+Do NOT create commits.
+
+Your job for this prompt is ONLY to understand and acknowledge the Backend Completion roadmap.
+
+---
+
+# REQUIRED RESPONSE
+
+After reading this plan, respond only with a concise confirmation that you understand:
+
+1. Backend Completion consists of Phase 0 through Phase 11.
+2. The existing backend must be preserved and hardened rather than rebuilt.
+3. Database modifications are deferred to the later Database stage.
+4. Unsupported product concepts must not be invented.
+5. No implementation is authorized by this orientation prompt.
+6. The next instruction will explicitly begin:
+
+`PHASE 0 — BACKEND BASELINE VERIFICATION`
+
+Do not begin Phase 0 until that separate prompt is provided.

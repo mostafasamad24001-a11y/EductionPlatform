@@ -138,7 +138,12 @@ function buildMockDb() {
     if (executeCount === 2) return [{ application_user_id: "app-user-001" }];
     if (executeCount === 3) return [{ request_role: "authenticated" }];
     if (executeCount === 4) return tenantRow ? [tenantRow] : [];
-    return [];
+    // applyValidatedTenantContext revalidates the role and membership before
+    // writing tenant GUCs. These are separate reads, not the authorization query.
+    if (executeCount === 5) return [{ request_role: "authenticated" }];
+    if (executeCount === 6) return tenantRow ? [tenantRow] : [];
+    if (executeCount === 7) return [];
+    throw new Error(`Unexpected tenant fixture query #${executeCount}`);
   });
 
   return db;
@@ -168,7 +173,12 @@ function buildAuthorizationMockDb() {
     if (executeCount === 2) return [{ application_user_id: "app-user-001" }];
     if (executeCount === 3) return [{ request_role: "authenticated" }];
     if (executeCount === 4) return tenantRow ? [tenantRow] : [];
-    if (executeCount === 5) return [];
+    // applyValidatedTenantContext revalidates the role and membership before
+    // writing tenant GUCs. These are separate reads, not the authorization query.
+    if (executeCount === 5) return [{ request_role: "authenticated" }];
+    if (executeCount === 6) return tenantRow ? [tenantRow] : [];
+    if (executeCount === 7) return [];
+    if (executeCount !== 8) throw new Error(`Unexpected authorization fixture query #${executeCount}`);
     return (mockDbReturnValue.authorization ?? []).map((row) => ({
       role_key: row.roleKey,
       permission_key: row.permissionKey,

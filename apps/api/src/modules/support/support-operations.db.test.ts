@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomUUID } from "crypto";
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { getDb, closeDb } from "../../lib/db/database.js";
 import {
   institutions,
@@ -325,26 +325,11 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
-  if (!instA) return;
-  const db = getDb();
-  await db
-    .delete(support_case_attachments)
-    .where(eq(support_case_attachments.institution_id, instA));
-  await db.delete(support_case_messages).where(eq(support_case_messages.institution_id, instA));
-  await db
-    .delete(support_case_status_history)
-    .where(eq(support_case_status_history.institution_id, instA));
-  // Both tenants' cases must go before the memberships they reference.
-  await db
-    .delete(support_cases)
-    .where(inArray(support_cases.institution_id, [instA, instB]));
-  await db
-    .delete(institution_memberships)
-    .where(inArray(institution_memberships.id, [ownerMembership, peerMembership, foreignMembership]));
-  await db
-    .delete(application_users)
-    .where(inArray(application_users.id, [userOwner, userPeer, userForeign]));
-  await db.delete(institutions).where(inArray(institutions.id, [instA, instB]));
+  // Prompt 23 makes support_case_status_history append-only, including the
+  // three timeline transitions seeded here. Keep the complete synthetic
+  // fixture graph (per-run random tenant/user IDs), just like the other
+  // protected-history integration suites. The guarded disposable test DB
+  // owns its lifetime; no trigger bypass or DELETE of protected rows.
   await closeDb();
 }, 60_000);
 

@@ -161,11 +161,16 @@ export async function resolveTenantContext(
     throw new MembershipArchivedError();
   }
 
-  let validated: Awaited<ReturnType<typeof validateTenantContext>>;
   try {
-    validated = await validateTenantContext(
+    const validated = await validateTenantContext(
       db as Parameters<typeof validateTenantContext>[0],
       { institutionId, membershipId: row.membership_id },
+    );
+    // The bridge deliberately revalidates before installing tenant context.
+    // A revoked membership or missing role at either validation fails closed.
+    await applyValidatedTenantContext(
+      db as Parameters<typeof applyValidatedTenantContext>[0],
+      validated,
     );
   } catch (error) {
     if (error instanceof ClaimBridgeError) {
@@ -173,10 +178,6 @@ export async function resolveTenantContext(
     }
     throw error;
   }
-  await applyValidatedTenantContext(
-    db as Parameters<typeof applyValidatedTenantContext>[0],
-    validated,
-  );
 
   return {
     institution: {

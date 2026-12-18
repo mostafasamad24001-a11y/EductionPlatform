@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import { eq, sql, and, inArray } from "drizzle-orm";
+import { eq, sql, and } from "drizzle-orm";
 import {
   getTestDb,
   closeTestDb,
@@ -11,47 +11,18 @@ import {
   institutions,
   application_users,
   institution_memberships,
-  academic_years,
-  academic_terms,
-  academic_programs,
-  academic_levels,
-  academic_cohorts,
-  academic_enrollments,
-  subjects,
-  subject_offerings,
-  offering_enrollments,
   teaching_assignments,
   assessments,
   assessment_questions,
   assessment_question_choices,
-  assessment_attempts,
-  assessment_attempt_answers,
-  assessment_attempt_answer_choices,
-  assignments,
-  assignment_submissions,
-  announcements,
-  scheduled_sessions,
-  scheduled_session_teachers,
-  scheduled_session_recurrence_rules,
-  scheduled_session_recurrence_rule_weekdays,
-  scheduled_session_recurrence_rule_teachers,
-  rooms,
-  session_types,
-  invitations,
   notifications,
   notification_recipients,
-  content_items,
-  content_attachments,
   grade_items,
-  grade_entries,
-  grade_entry_history,
-  attendance_records,
 } from "@education-template/database/schema";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type * as schema from "@education-template/database/schema";
 import { FAMILY_METADATA_ALLOWLIST } from "./audit-log.metadata.js";
 import {
-  cleanupDisposableAuthUsersFromDb,
   createTrustedRequestDbProxy,
   insertDisposableAuthUser,
   type TrustedRequestIdentity,
@@ -179,10 +150,6 @@ const notificationService = await import(
   "../notification/notification.service.js"
 );
 
-const institutionIds: string[] = [];
-const userIds: string[] = [];
-const membershipIds: string[] = [];
-const authUserIds: string[] = [];
 const membershipAuthSubjects = new Map<string, string>();
 
 beforeAll(() => {
@@ -199,137 +166,12 @@ beforeAll(() => {
 });
 
 afterAll(async () => {
-  if (institutionIds.length) {
-    await db
-      .delete(audit_logs)
-      .where(inArray(audit_logs.institution_id, institutionIds));
-    await db
-      .delete(attendance_records)
-      .where(inArray(attendance_records.institution_id, institutionIds));
-    await db
-      .delete(grade_entry_history)
-      .where(inArray(grade_entry_history.institution_id, institutionIds));
-    await db
-      .delete(grade_entries)
-      .where(inArray(grade_entries.institution_id, institutionIds));
-    await db
-      .delete(grade_items)
-      .where(inArray(grade_items.institution_id, institutionIds));
-    await db
-      .delete(content_attachments)
-      .where(inArray(content_attachments.institution_id, institutionIds));
-    await db
-      .delete(content_items)
-      .where(inArray(content_items.institution_id, institutionIds));
-    await db
-      .delete(notification_recipients)
-      .where(inArray(notification_recipients.institution_id, institutionIds));
-    await db
-      .delete(notifications)
-      .where(inArray(notifications.institution_id, institutionIds));
-    await db
-      .delete(assignment_submissions)
-      .where(inArray(assignment_submissions.institution_id, institutionIds));
-    await db
-      .delete(assignments)
-      .where(inArray(assignments.institution_id, institutionIds));
-    await db
-      .delete(announcements)
-      .where(inArray(announcements.institution_id, institutionIds));
-    await db
-      .delete(assessment_attempt_answer_choices)
-      .where(inArray(assessment_attempt_answer_choices.institution_id, institutionIds));
-    await db
-      .delete(assessment_attempt_answers)
-      .where(inArray(assessment_attempt_answers.institution_id, institutionIds));
-    await db
-      .delete(assessment_attempts)
-      .where(inArray(assessment_attempts.institution_id, institutionIds));
-    await db
-      .delete(assessment_question_choices)
-      .where(
-        inArray(assessment_question_choices.institution_id, institutionIds),
-      );
-    await db
-      .delete(assessment_questions)
-      .where(inArray(assessment_questions.institution_id, institutionIds));
-    await db
-      .delete(assessments)
-      .where(inArray(assessments.institution_id, institutionIds));
-    await db
-      .delete(scheduled_session_teachers)
-      .where(inArray(scheduled_session_teachers.institution_id, institutionIds));
-    await db
-      .delete(scheduled_sessions)
-      .where(inArray(scheduled_sessions.institution_id, institutionIds));
-    await db
-      .delete(scheduled_session_recurrence_rule_teachers)
-      .where(inArray(scheduled_session_recurrence_rule_teachers.institution_id, institutionIds));
-    await db
-      .delete(scheduled_session_recurrence_rule_weekdays)
-      .where(inArray(scheduled_session_recurrence_rule_weekdays.institution_id, institutionIds));
-    await db
-      .delete(scheduled_session_recurrence_rules)
-      .where(inArray(scheduled_session_recurrence_rules.institution_id, institutionIds));
-    await db
-      .delete(session_types)
-      .where(inArray(session_types.institution_id, institutionIds));
-    await db
-      .delete(rooms)
-      .where(inArray(rooms.institution_id, institutionIds));
-    await db
-      .delete(invitations)
-      .where(
-        membershipIds.length
-          ? sql`(${inArray(invitations.membership_id, membershipIds)} OR ${inArray(invitations.created_by_membership_id, membershipIds)})`
-          : sql`false`,
-      );
-    await db
-      .delete(offering_enrollments)
-      .where(inArray(offering_enrollments.institution_id, institutionIds));
-    await db
-      .delete(teaching_assignments)
-      .where(inArray(teaching_assignments.institution_id, institutionIds));
-    await db
-      .delete(subject_offerings)
-      .where(inArray(subject_offerings.institution_id, institutionIds));
-    await db
-      .delete(subjects)
-      .where(inArray(subjects.institution_id, institutionIds));
-    await db
-      .delete(academic_enrollments)
-      .where(inArray(academic_enrollments.institution_id, institutionIds));
-    await db
-      .delete(academic_cohorts)
-      .where(inArray(academic_cohorts.institution_id, institutionIds));
-    await db
-      .delete(academic_levels)
-      .where(inArray(academic_levels.institution_id, institutionIds));
-    await db
-      .delete(academic_programs)
-      .where(inArray(academic_programs.institution_id, institutionIds));
-    await db
-      .delete(academic_terms)
-      .where(inArray(academic_terms.institution_id, institutionIds));
-    await db
-      .delete(academic_years)
-      .where(inArray(academic_years.institution_id, institutionIds));
-    await db
-      .delete(institution_memberships)
-      .where(inArray(institution_memberships.institution_id, institutionIds));
-    await db
-      .delete(institutions)
-      .where(inArray(institutions.id, institutionIds));
-  }
-  if (userIds.length) {
-    await db
-      .delete(application_users)
-      .where(inArray(application_users.id, userIds));
-  }
-  await cleanupDisposableAuthUsersFromDb(
-    db as Parameters<typeof cleanupDisposableAuthUsersFromDb>[0],
-    authUserIds,
-  );
+  // Prompt 23 protects grade_entry_history and audit_logs as append-only.
+  // The history also references grades, assessments, memberships and other
+  // fixture parents through RESTRICT foreign keys. As in the grade integration
+  // suites, retain the uniquely identified synthetic fixture graph on the
+  // guarded disposable test DB until that DB is discarded. Never disable
+  // historical-integrity triggers or attempt partial cascading cleanup.
   await closeTestDb();
 });
 
@@ -341,7 +183,6 @@ async function createInstitution(label: string) {
     slug: `audit-test-${id.slice(0, 8)}`,
     timezone: "UTC",
   });
-  institutionIds.push(id);
   return id;
 }
 
@@ -358,8 +199,6 @@ async function createUser(prefix: string) {
     last_name: "User",
     status: "active",
   });
-  userIds.push(id);
-  authUserIds.push(authSubjectId);
   return id;
 }
 
@@ -376,7 +215,6 @@ async function createMembership(
     user_id: userId,
     status,
   });
-  membershipIds.push(id);
   const authSubjectId = await db
     .select({ authUserId: application_users.auth_user_id })
     .from(application_users)

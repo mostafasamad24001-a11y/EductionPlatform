@@ -87,7 +87,10 @@ describe("resolveTenantContext", () => {
   const APP_USER_ID = "app-user-001";
   const INST_ID = "550e8400-e29b-41d4-a716-446655440000";
 
-  function mockDbQuery(result: Record<string, unknown> | null) {
+  function mockDbQuery(
+    result: Record<string, unknown> | null,
+    recheck: "active" | "role-lost" | "membership-revoked" = "active",
+  ) {
     const execute = vi.fn();
     if (!result) {
       execute.mockResolvedValueOnce([]);
@@ -106,9 +109,15 @@ describe("resolveTenantContext", () => {
         .mockResolvedValueOnce([{ application_user_id: APP_USER_ID }])
         .mockResolvedValueOnce([{ request_role: "authenticated" }])
         .mockResolvedValueOnce([tenantRow])
+        // applyValidatedTenantContext independently checks role + membership.
+        .mockResolvedValueOnce([
+          { request_role: recheck === "role-lost" ? null : "authenticated" },
+        ])
+        .mockResolvedValueOnce(recheck === "membership-revoked" ? [] : [tenantRow])
         .mockResolvedValueOnce([]);
     }
     mockGetDb.mockReturnValue({ execute });
+    return execute;
   }
 
   beforeEach(() => {
@@ -120,7 +129,7 @@ describe("resolveTenantContext", () => {
   });
 
   it("active institution + active membership → success", async () => {
-    mockDbQuery({
+    const execute = mockDbQuery({
       membershipId: "550e8400-e29b-41d4-a716-446655440001",
       membershipStatus: "active",
       institutionId: INST_ID,
@@ -136,7 +145,27 @@ describe("resolveTenantContext", () => {
     expect(ctx.institution.slug).toBe("test-school");
     expect(ctx.membership.id).toBe("550e8400-e29b-41d4-a716-446655440001");
     expect(ctx.membership.status).toBe("active");
+    expect(execute).toHaveBeenCalledTimes(7);
   });
+
+  it.each(["role-lost", "membership-revoked"] as const)(
+    "fails closed when the second validation detects %s",
+    async (recheck) => {
+      const execute = mockDbQuery({
+        membershipId: "550e8400-e29b-41d4-a716-446655440001",
+        membershipStatus: "active",
+        institutionId: INST_ID,
+        institutionName: "Test School",
+        institutionSlug: "test-school",
+        institutionStatus: "active",
+      }, recheck);
+
+      await expect(resolveTenantContext(APP_USER_ID, INST_ID))
+        .rejects.toThrow(InstitutionAccessDeniedError);
+      // No set_config: tenant authority was never installed.
+      expect(execute).toHaveBeenCalledTimes(recheck === "role-lost" ? 5 : 6);
+    },
+  );
 
   it("no row (nonexistent institution or no membership) → INSTITUTION_ACCESS_DENIED", async () => {
     mockDbQuery(null);

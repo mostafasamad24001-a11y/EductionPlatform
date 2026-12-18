@@ -27,6 +27,7 @@ const SAFE_ENV_KEYS = [
   "PNPM_HOME",
   "DATABASE_URL",
   "DATABASE_MIGRATION_URL",
+  "DATABASE_MIGRATION_OBJECT_ROLE",
   "TEST_DATABASE_URL",
   "DB_TEST_CONFIRMATION",
 ] as const;
@@ -117,6 +118,11 @@ async function main(): Promise<void> {
       DATABASE_MIGRATION_URL: testDatabaseUrl,
     });
     await runPnpm("test database migrations", ["run", "db:migrate"], testDatabaseEnvironment);
+    await runPnpm(
+      "test database restricted and request role grants",
+      ["--filter", "@education-template/database", "run", "local:db:prepare-rls-role", "--", "--database=TEST_DATABASE_URL"],
+      safeChildEnvironment(),
+    );
     await runPnpm("test system seed", ["run", "db:seed:system"], testDatabaseEnvironment);
     console.log(
       "LOCAL TEST DB READY: migrations applied and system roles/permissions seeded; demo tenant data was not seeded.",

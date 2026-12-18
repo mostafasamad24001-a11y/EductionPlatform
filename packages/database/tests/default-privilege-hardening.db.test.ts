@@ -7,6 +7,7 @@
  * suite then inspects effective privileges for PUBLIC, an unprivileged probe
  * login, and the approved restricted runtime path.
  */
+import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import postgres from "postgres";
 
@@ -17,6 +18,7 @@ const MIGRATOR_ROLE = "education_platform_migrator";
 const RUNTIME_ROLE = "education_platform_runtime";
 const RESTRICTED_ROLE = "education_platform_restricted";
 const PROBE_ROLE = "p12_default_probe";
+const PROBE_PASSWORD = randomUUID();
 const PROBE_SCHEMA = "p12_default_probe_schema";
 const TABLE = "public.p12_default_probe_table";
 const SEQUENCE = "public.p12_default_probe_seq";
@@ -31,7 +33,7 @@ type ReservedClient = Awaited<ReturnType<SqlClient["reserve"]>>;
 function roleUrl(role: string): string {
   const url = new URL(process.env["TEST_DATABASE_URL"] ?? "");
   url.username = role;
-  url.password = "";
+  url.password = role === PROBE_ROLE ? PROBE_PASSWORD : (process.env["TEST_DATABASE_ROLE_PASSWORD"] ?? "");
   return url.toString();
 }
 
@@ -49,7 +51,7 @@ beforeAll(async () => {
 
   await admin.unsafe(`DROP ROLE IF EXISTS "${PROBE_ROLE}"`);
   await admin.unsafe(`CREATE ROLE "${PROBE_ROLE}" LOGIN NOINHERIT NOSUPERUSER
-    NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS`);
+    NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '${PROBE_PASSWORD}'`);
   await admin.unsafe(`DROP SCHEMA IF EXISTS "${PROBE_SCHEMA}" CASCADE`);
   await admin.unsafe(
     `CREATE SCHEMA "${PROBE_SCHEMA}" AUTHORIZATION "${MIGRATOR_ROLE}"`,

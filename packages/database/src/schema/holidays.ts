@@ -72,6 +72,8 @@ export const holidays = pgTable("holidays", {
     table.start_date,
     table.end_date,
   ),
+  // Existing tenant composite unique index from migration 0058.
+  uniqueIndex("holidays_institution_id_id_unique").on(table.institution_id, table.id),
   // Indexes for efficient range queries
   index("holidays_institution_start_idx").on(
     table.institution_id,

@@ -13,6 +13,7 @@ import postgres from "postgres";
 import { closeTestDb, getTestDb } from "./helpers.js";
 
 const PROBE_ROLE = "p12_function_probe";
+const PROBE_PASSWORD = randomUUID();
 const RUNTIME_ROLE = "education_platform_runtime";
 const RESTRICTED_ROLE = "education_platform_restricted";
 const OWNER_ROLE = "education_platform_owner";
@@ -22,7 +23,7 @@ type SqlClient = ReturnType<typeof postgres>;
 function roleUrl(role: string): string {
   const url = new URL(process.env["TEST_DATABASE_URL"] ?? "");
   url.username = role;
-  url.password = "";
+  url.password = role === PROBE_ROLE ? PROBE_PASSWORD : (process.env["TEST_DATABASE_ROLE_PASSWORD"] ?? "");
   return url.toString();
 }
 
@@ -55,7 +56,7 @@ beforeAll(async () => {
   await admin.unsafe(`DROP ROLE IF EXISTS "${PROBE_ROLE}"`);
   await admin.unsafe(
     `CREATE ROLE "${PROBE_ROLE}" LOGIN NOINHERIT NOSUPERUSER NOCREATEDB
-     NOCREATEROLE NOREPLICATION NOBYPASSRLS`,
+     NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '${PROBE_PASSWORD}'`,
   );
   probe = postgres(roleUrl(PROBE_ROLE), {
     max: 1,

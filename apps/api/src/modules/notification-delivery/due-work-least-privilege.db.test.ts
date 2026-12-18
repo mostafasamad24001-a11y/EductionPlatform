@@ -45,7 +45,7 @@ function runtimeTestUrl(): string {
   if (!raw) throw new Error("TEST_DATABASE_URL is required for this suite");
   const url = new URL(raw);
   url.username = "education_platform_runtime";
-  url.password = "";
+  url.password = process.env["TEST_DATABASE_ROLE_PASSWORD"] ?? "";
   return url.toString();
 }
 

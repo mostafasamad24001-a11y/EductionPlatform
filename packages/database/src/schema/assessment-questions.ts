@@ -30,10 +30,7 @@ export const assessment_questions = pgTable(
     points: numeric("points", { precision: 8, scale: 2 }).notNull(),
     sequence: integer("sequence").notNull(),
     correct_boolean: boolean("correct_boolean"),
-    question_version_id: uuid("question_version_id").references(
-      () => question_versions.id,
-      { onDelete: "set null" },
-    ),
+    question_version_id: uuid("question_version_id"),
     ...timestamps,
   },
   (table) => [
@@ -72,6 +69,12 @@ export const assessment_questions = pgTable(
     index("assessment_questions_question_version_id_idx").on(
       table.question_version_id,
     ),
+    // Migration 0036 creates this FK inline; match its actual PostgreSQL name.
+    foreignKey({
+      columns: [table.question_version_id],
+      foreignColumns: [question_versions.id],
+      name: "assessment_questions_question_version_id_fkey",
+    }).onDelete("set null"),
     foreignKey({
       columns: [table.institution_id],
       foreignColumns: [institutions.id],

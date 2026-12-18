@@ -159,12 +159,29 @@ jobs:
       - name: Database - Validate the local environment contract
         run: pnpm run local:env:check
 
-      - name: Database - Provision the development database (create + auth schema)
+      - name: Database - Provision both disposable databases (create + auth schema)
         run: |
           pnpm --filter @education-template/database run local:db:prepare
-          pnpm run db:migrate
+          pnpm --filter @education-template/database run local:db:prepare -- --database=TEST_DATABASE_URL
 
-      - name: Database - Prepare ephemeral test database (provision, migrate, system seed)
+      - name: Database - Verify CI role bootstrap guards
+        run: node --test packages/database/scripts/ci-bootstrap-roles.test.mjs
+
+      - name: Database - Provision CI-only role identities before migrations
+        run: |
+          role_password="$(node -e 'process.stdout.write(require("node:crypto").randomBytes(32).toString("hex"))')"
+          echo "::add-mask::$role_password"
+          TEST_DATABASE_ROLE_PASSWORD="$role_password" node packages/database/scripts/ci-bootstrap-roles.mjs
+          echo "TEST_DATABASE_ROLE_PASSWORD=$role_password" >> "$GITHUB_ENV"
+
+      - name: Database - Migrate development database with designated object owner
+        env:
+          DATABASE_MIGRATION_OBJECT_ROLE: education_platform_owner
+        run: pnpm run db:migrate
+
+      - name: Database - Prepare ephemeral test database (migrate, role grants, system seed)
+        env:
+          DATABASE_MIGRATION_OBJECT_ROLE: education_platform_owner
         run: pnpm run test:prepare
 
       - name: API - Full test suite

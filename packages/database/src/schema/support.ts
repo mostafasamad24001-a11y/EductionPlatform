@@ -230,6 +230,8 @@ export const support_case_status_history = pgTable(
       sql`(${table.from_status} IS NULL) OR (${table.from_status} IN ('open', 'in_progress', 'resolved', 'closed'))`,
     ),
     check("support_case_status_history_to_ck", SUPPORT_CASE_STATUS_CK),
+    // Existing tenant composite unique index from migration 0058.
+    uniqueIndex("support_case_status_history_institution_id_id_unique").on(table.institution_id, table.id),
     index("support_case_status_history_case_idx").on(
       table.institution_id,
       table.case_id,

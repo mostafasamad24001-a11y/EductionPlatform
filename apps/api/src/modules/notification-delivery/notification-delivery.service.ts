@@ -519,11 +519,11 @@ async function recordProviderResult(
 /** Result of processing one claimed due retry (counting only). */
 export type RetryProcessingOutcome =
   | AttemptOutcomeKind
-  /** Intent row no longer exists (defensive: guarded by the claim). */
+  /** Missing data discovered through an authorized worker operation. */
   | "missing"
   /** Schedule/status moved on while we held the claim — nothing was sent. */
   | "not_due"
-  /** Claim released or stolen — nothing was sent. */
+  /** Claim authority absent, released or stolen — nothing was sent. */
   | "stale"
   /** Plan not eligible anymore: no send, no attempt, schedule cleared. */
   | "suppressed"
@@ -536,7 +536,7 @@ export type ReconcileOutcome =
   | "missing"
   /** Intent already reached a terminal state — nothing to do. */
   | "already_terminal"
-  /** Claim/replay reservation lost to another worker — nothing was sent. */
+  /** Claim authority absent or replay reservation lost — nothing was sent. */
   | "stale"
   /** No `in_progress` attempt remains (already closed elsewhere). */
   | "nothing_to_reconcile"
@@ -1193,27 +1193,11 @@ export function createNotificationDeliveryService(deps: NotificationDeliveryDeps
       leaseToken: string,
     ): Promise<RetryProcessingOutcome> {
       const snapshot = await loadWorkerDeliverySnapshot(db, intentId, leaseToken);
-      if (!snapshot) {
-        // Snapshot intentionally hides rows when the lease token does not match.
-        // Distinguish stolen/expired lease from a truly missing intent without
-        // leaking notification/recipient content (no business action either way).
-        const rows = await withRestrictedWorkerRole(db, (tx) =>
-          tx
-            .select({
-              status: notification_delivery_intents.status,
-              nextAttemptAt: notification_delivery_intents.next_attempt_at,
-              leaseToken: notification_delivery_intents.lease_token,
-            })
-            .from(notification_delivery_intents)
-            .where(eq(notification_delivery_intents.id, intentId))
-            .limit(1),
-        );
-        const row = rows[0];
-        if (!row) return "missing";
-        if (row.status !== "failed_retryable" || row.nextAttemptAt === null) return "not_due";
-        if (row.leaseToken !== leaseToken) return "stale";
-        return "missing";
-      }
+      // The lease-scoped snapshot deliberately returns no row for missing,
+      // unowned or previously released claims. A restricted worker cannot
+      // distinguish those cases via direct table reads (and must not try).
+      // Treat all absent snapshots as loss of claim authority, fail closed.
+      if (!snapshot) return "stale";
       const { intent, notification } = snapshot;
       if (intent.status !== "failed_retryable" || intent.next_attempt_at === null) {
         return "not_due"; // finished elsewhere (stale claim) — never re-send
@@ -1276,7 +1260,8 @@ export function createNotificationDeliveryService(deps: NotificationDeliveryDeps
       leaseToken: string,
     ): Promise<ReconcileOutcome> {
       const snapshot = await loadWorkerDeliverySnapshot(db, intentId, leaseToken);
-      if (!snapshot) return "missing";
+      // Same lease visibility contract as processDueRetry.
+      if (!snapshot) return "stale";
       const { intent, notification } = snapshot;
       if (
         intent.status === "succeeded" ||

@@ -311,6 +311,38 @@ describe("D3 stolen-lease guard", () => {
     expect(state!.status).toBe("failed_retryable"); // schedule untouched
     expect(state!.next_attempt_at).not.toBeNull();
   });
+
+  it("hides missing intents and live claims owned by another worker", async () => {
+    const fixture = await seedEmailOnly();
+    setFakeProviderBehavior("email", "temporary_failure");
+    await delivery.orchestrateDelivery(db, fixture.notificationId, {
+      institutionId: fixture.institutionId,
+    });
+    const [intent] = await intentsFor(fixture.notificationId);
+    expect(intent!.status).toBe("failed_retryable");
+    const token = randomUUID();
+    const at = new Date(Date.now() + RETRY_POLICY.firstRetryDelayMs + 1_000);
+    await db
+      .update(notification_delivery_intents)
+      .set({ lease_token: token, lease_until: new Date(at.getTime() + 30_000) })
+      .where(eq(notification_delivery_intents.id, intent!.id));
+    const stateBefore = await intentsFor(fixture.notificationId);
+    const attemptsBefore = await attemptsFor(fixture.notificationId);
+    const invocationsBefore = getFakeProviderInvocationCountForIntent(intent!.id);
+    const wrongToken = randomUUID();
+    const missingIntent = randomUUID();
+    setFakeProviderBehavior("email", "success");
+
+    expect(await delivery.processDueRetry(db, intent!.id, at, wrongToken)).toBe("stale");
+    expect(await delivery.processDueRetry(db, missingIntent, at, token)).toBe("stale");
+    expect(await delivery.reconcileAttempt(db, intent!.id, at, wrongToken)).toBe("stale");
+    expect(await delivery.reconcileAttempt(db, missingIntent, at, token)).toBe("stale");
+
+    expect(await intentsFor(fixture.notificationId)).toEqual(stateBefore);
+    expect(await attemptsFor(fixture.notificationId)).toEqual(attemptsBefore);
+    expect(getFakeProviderInvocationCountForIntent(intent!.id)).toBe(invocationsBefore);
+    expect(getFakeProviderInvocationCountForIntent(missingIntent)).toBe(0);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -349,6 +381,8 @@ describe("D4 duplicate retry processing", () => {
     // After the first processed retry the intent left failed_retryable, so
     // every subsequent call was refused without a send.
     expect(outcomes.filter((o) => o === "not_due" || o === "stale")).toHaveLength(9);
+    expect(outcomes[0]).toBe("succeeded");
+    expect(outcomes.slice(1)).toEqual(Array(9).fill("stale"));
     expect(getFakeProviderInvocationCountForIntent(intent!.id)).toBe(2); // #1 fail + #2 success
   });
 });

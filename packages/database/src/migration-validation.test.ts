@@ -54,8 +54,10 @@ describe("migration source validation", () => {
   it("accepts the current canonical chain and preserves its established timestamp exceptions", () => {
     const source = loadMigrationSource(drizzleDirectory, LEGACY_MIGRATION_HASHES);
 
-    expect(source.migrations).toHaveLength(55);
-    expect(source.migrations.at(-1)?.tag).toBe("0055_due_work_materialization_access");
+    // Explicit baseline: 64 canonical migrations through Prompt 28 (0064).
+    // Keep these independent of the journal to detect unexpected chain drift.
+    expect(source.migrations).toHaveLength(64);
+    expect(source.migrations.at(-1)?.tag).toBe("0064_prompt28_attachment_integrity");
     expect(source.distinctHistoricalAliasCount).toBe(0);
 
     const notification = source.migrations.find(

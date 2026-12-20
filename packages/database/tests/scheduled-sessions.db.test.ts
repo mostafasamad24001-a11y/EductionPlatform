@@ -40,18 +40,29 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  // Nuclear cleanup: remove ALL scheduled data first (including from concurrent txns)
-  await db.delete(scheduled_session_teachers);
-  await db.delete(scheduled_sessions);
-  if (offeringIds.length) await db.delete(subject_offerings).where(inArray(subject_offerings.id, offeringIds));
-  if (subjectIds.length) await db.delete(subjects).where(inArray(subjects.id, subjectIds));
-  if (cohortIds.length) await db.delete(academic_cohorts).where(inArray(academic_cohorts.id, cohortIds));
-  if (termIds.length) await db.delete(academic_terms).where(inArray(academic_terms.id, termIds));
-  if (yearIds.length) await db.delete(academic_years).where(inArray(academic_years.id, yearIds));
-  if (membershipIds.length) await db.delete(institution_memberships).where(inArray(institution_memberships.id, membershipIds));
-  if (appUserIds.length) await db.delete(application_users).where(inArray(application_users.id, appUserIds));
-  if (instIds.length) await db.delete(institutions).where(inArray(institutions.id, instIds));
-  await closeTestDb();
+  // The integration database is shared with other suites (and the API).
+  // Scope cleanup to institutions created by this suite, including rows
+  // committed by concurrent test transactions. Never delete global sessions
+  // or attendance records belonging to other tests.
+  try {
+    if (!instIds.length) return; // No fixtures were created.
+    await db.transaction(async (tx) => {
+      await tx.delete(scheduled_session_teachers)
+        .where(inArray(scheduled_session_teachers.institution_id, instIds));
+      await tx.delete(scheduled_sessions)
+        .where(inArray(scheduled_sessions.institution_id, instIds));
+      if (offeringIds.length) await tx.delete(subject_offerings).where(inArray(subject_offerings.id, offeringIds));
+      if (subjectIds.length) await tx.delete(subjects).where(inArray(subjects.id, subjectIds));
+      if (cohortIds.length) await tx.delete(academic_cohorts).where(inArray(academic_cohorts.id, cohortIds));
+      if (termIds.length) await tx.delete(academic_terms).where(inArray(academic_terms.id, termIds));
+      if (yearIds.length) await tx.delete(academic_years).where(inArray(academic_years.id, yearIds));
+      if (membershipIds.length) await tx.delete(institution_memberships).where(inArray(institution_memberships.id, membershipIds));
+      if (appUserIds.length) await tx.delete(application_users).where(inArray(application_users.id, appUserIds));
+      await tx.delete(institutions).where(inArray(institutions.id, instIds));
+    });
+  } finally {
+    await closeTestDb();
+  }
 });
 
 async function createInst(name: string): Promise<string> {

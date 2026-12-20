@@ -7,7 +7,7 @@
  *   3. Migration idempotence: re-apply 0020 → 0 new migrations
  *   4. Append-only trigger exists and fires
  *
- * Uses disposable databases on the test PostgreSQL server (127.0.0.1:55432).
+ * Uses disposable databases on the test PostgreSQL server configured by TEST_DATABASE_URL.
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { eq, sql } from "drizzle-orm";
@@ -33,9 +33,6 @@ if (!TEST_DATABASE_URL) {
   throw new Error("TEST_DATABASE_URL is required for audit migration tests.");
 }
 const testConnection = new URL(TEST_DATABASE_URL);
-const PG_HOST = testConnection.hostname;
-const PG_PORT = Number(testConnection.port || 5432);
-const PG_USER = decodeURIComponent(testConnection.username);
 const PG_DATABASE = `audit_migration_validation_${Date.now().toString(36)}`;
 
 let adminClient: ReturnType<typeof postgres>;
@@ -43,6 +40,13 @@ let adminClient: ReturnType<typeof postgres>;
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
+
+/** Preserve the configured credentials and URL options for each scratch DB. */
+function scratchClient(database: string): ReturnType<typeof postgres> {
+  const url = new URL(testConnection);
+  url.pathname = `/${database}`;
+  return postgres(url.toString(), { max: 1 });
+}
 
 function computeHash(sqlContent: string): string {
   return createHash("sha256").update(sqlContent).digest("hex");
@@ -215,12 +219,7 @@ async function getCounts(db: PostgresJsDatabase<typeof schema>) {
 
 beforeAll(async () => {
   assertSafeTestDatabaseUrl(process.env);
-  adminClient = postgres({
-    host: PG_HOST,
-    port: PG_PORT,
-    user: PG_USER,
-    database: "postgres",
-  });
+  adminClient = postgres(testConnection.toString(), { max: 1 });
 
   await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}"`);
   await adminClient.unsafe(`CREATE DATABASE "${PG_DATABASE}"`);
@@ -228,8 +227,11 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (adminClient) {
-    await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}"`);
-    await adminClient.end();
+    try {
+      await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}"`);
+    } finally {
+      await adminClient.end();
+    }
   }
 });
 
@@ -239,9 +241,7 @@ afterAll(async () => {
 
 describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade", () => {
   it("1. pre-0020 state: permissions=28, mappings=54, student=11, teacher=18, admin=25", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const entries = getJournalEntriesUpTo(19);
       await applyMigrations(client, entries);
@@ -261,9 +261,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("2. audit.read permission is ABSENT before 0020", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const [perm] = await db.select().from(permissions).where(eq(permissions.key, "audit.read"));
@@ -274,9 +272,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("3. audit_logs table is ABSENT before 0020", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const rows = await client.unsafe(`
         SELECT EXISTS (
@@ -291,9 +287,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("4. applying 0020 upgrades to: permissions=29, mappings=55, admin=26", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const entry0020 = getJournalEntriesUpTo(20).filter((e: { idx: number }) => e.idx === 20);
       await applyMigrations(client, entry0020);
@@ -311,9 +305,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("5. audit.read permission is PRESENT after 0020", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const [perm] = await db.select().from(permissions).where(eq(permissions.key, "audit.read"));
@@ -326,9 +318,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("6. audit_logs table is PRESENT after 0020", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const rows = await client.unsafe(`
         SELECT EXISTS (
@@ -370,9 +360,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("7. admin audit.read grant exists after 0020", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const [adminRole] = await db.select().from(roles).where(eq(roles.key, "admin"));
@@ -388,9 +376,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("8. student has no audit.read after 0020", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const [studentRole] = await db.select().from(roles).where(eq(roles.key, "student"));
@@ -406,9 +392,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("9. teacher has no audit.read after 0020", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const [teacherRole] = await db.select().from(roles).where(eq(roles.key, "teacher"));
@@ -424,9 +408,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("10. migration idempotence: re-applying 0020 produces 0 new migrations", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
 
@@ -451,9 +433,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("11. append-only trigger/function exists", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const rows = await client.unsafe(`
         SELECT EXISTS (
@@ -468,9 +448,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("12. no duplicate permission keys", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const allPerms = await db.select().from(permissions);
@@ -482,9 +460,7 @@ describe("Audit Log Migration 0020 — disposable pre-0020 → post-0020 upgrade
   });
 
   it("13. no duplicate role_permission pairs", async () => {
-    const client = postgres({
-      host: PG_HOST, port: PG_PORT, user: PG_USER, database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const allMappings = await db.select().from(role_permissions);

@@ -4,7 +4,7 @@
  * Proves the frozen deployment contract:
  *   pre-0019 state → apply 0019 → exact post-0019 counts.
  *
- * Uses disposable databases on the test PostgreSQL server (127.0.0.1:55432).
+ * Uses disposable databases on the test PostgreSQL server configured by TEST_DATABASE_URL.
  * Never modifies the historical validation database.
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -30,9 +30,6 @@ if (!TEST_DATABASE_URL) {
   throw new Error("TEST_DATABASE_URL is required for announcements migration tests.");
 }
 const testConnection = new URL(TEST_DATABASE_URL);
-const PG_HOST = testConnection.hostname;
-const PG_PORT = Number(testConnection.port || 5432);
-const PG_USER = decodeURIComponent(testConnection.username);
 const PG_DATABASE = `announcements_migration_validation_${Date.now().toString(36)}`;
 
 let adminClient: ReturnType<typeof postgres>;
@@ -41,6 +38,13 @@ let testDb: PostgresJsDatabase<typeof schema>;
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
+
+/** Preserve the configured credentials and URL options for each scratch DB. */
+function scratchClient(database: string): ReturnType<typeof postgres> {
+  const url = new URL(testConnection);
+  url.pathname = `/${database}`;
+  return postgres(url.toString(), { max: 1 });
+}
 
 function computeHash(sqlContent: string): string {
   return createHash("sha256").update(sqlContent).digest("hex");
@@ -359,13 +363,8 @@ async function getCounts(db: PostgresJsDatabase<typeof schema>) {
 
 beforeAll(async () => {
   assertSafeTestDatabaseUrl(process.env);
-  // Connect as superuser to create/drop disposable database
-  adminClient = postgres({
-    host: PG_HOST,
-    port: PG_PORT,
-    user: PG_USER,
-    database: "postgres",
-  });
+  // Use the guarded test connection to create/drop disposable databases.
+  adminClient = postgres(testConnection.toString(), { max: 1 });
 
   // Create disposable database
   await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}"`);
@@ -374,8 +373,11 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (adminClient) {
-    await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}"`);
-    await adminClient.end();
+    try {
+      await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}"`);
+    } finally {
+      await adminClient.end();
+    }
   }
 });
 
@@ -385,12 +387,7 @@ afterAll(async () => {
 
 describe("migration 0019 permission convergence", () => {
   it("1. pre-0019 state: permissions=26, student=10, teacher=17, admin=23, mappings=50", async () => {
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       // Apply migrations 0000 through 0018
       const entries = getJournalEntriesUpTo(18);
@@ -411,12 +408,7 @@ describe("migration 0019 permission convergence", () => {
   });
 
   it("2. applying 0019 upgrades to: permissions=28, student=11, teacher=18, admin=25, mappings=54", async () => {
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       // Apply 0019 (which includes DDL + permission data + role-mapping data)
       const entry0019 = getJournalEntriesUpTo(19).filter((e: { idx: number }) => e.idx === 19);
@@ -435,12 +427,7 @@ describe("migration 0019 permission convergence", () => {
   });
 
   it("3. exact new permission rows exist: announcements.read + announcements.manage", async () => {
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const rows = await db
@@ -455,12 +442,7 @@ describe("migration 0019 permission convergence", () => {
   });
 
   it("4. exact grant contract: student=read only, teacher=read only, admin=read+manage", async () => {
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
 
@@ -499,12 +481,7 @@ describe("migration 0019 permission convergence", () => {
   });
 
   it("5. no duplicate permission keys", async () => {
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const allPerms = await db.select().from(permissions);
@@ -516,12 +493,7 @@ describe("migration 0019 permission convergence", () => {
   });
 
   it("6. no duplicate role_permission pairs", async () => {
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: PG_DATABASE,
-    });
+    const client = scratchClient(PG_DATABASE);
     try {
       const db = drizzle(client, { schema });
       const allMappings = await db.select().from(role_permissions);
@@ -537,12 +509,7 @@ describe("migration 0019 permission convergence", () => {
     await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}_clean"`);
     await adminClient.unsafe(`CREATE DATABASE "${PG_DATABASE}_clean"`);
 
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: `${PG_DATABASE}_clean`,
-    });
+    const client = scratchClient(`${PG_DATABASE}_clean`);
     try {
       // Apply ALL migrations 0000→0019
       const entries = getJournalEntriesUpTo(19);
@@ -568,12 +535,7 @@ describe("migration 0019 permission convergence", () => {
     await adminClient.unsafe(`DROP DATABASE IF EXISTS "${PG_DATABASE}_idempotent"`);
     await adminClient.unsafe(`CREATE DATABASE "${PG_DATABASE}_idempotent"`);
 
-    const client = postgres({
-      host: PG_HOST,
-      port: PG_PORT,
-      user: PG_USER,
-      database: `${PG_DATABASE}_idempotent`,
-    });
+    const client = scratchClient(`${PG_DATABASE}_idempotent`);
     try {
       // Apply all migrations
       const entries = getJournalEntriesUpTo(19);

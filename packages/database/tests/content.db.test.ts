@@ -556,6 +556,7 @@ describe("Content database contract", () => {
         "object_key", "original_filename", "mime_type", "byte_size",
         "storage_state", "upload_expires_at",
         "created_at", "updated_at",
+        "content_sha256", // Added by 0064_prompt28_attachment_integrity.
       ]);
     });
 
